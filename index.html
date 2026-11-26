@@ -14651,6 +14651,24 @@ A['bv-editorial'] = function () { var el = document.querySelector('.bv-apr'); if
 var _loginOpenBV = A['login-open'];
 A['login-open'] = function (el) { if (S.view === 'bemvindo') S.bvLoginAgora = true; return _loginOpenBV.apply(this, arguments); };
 
+/* Com sessão iniciada mostra-se a página completa; só a parte de cima muda (Continuar / Alterar perfil) */
+function bvHeroOla() {
+  var p = perfilUser(), t = p && PERFIS[p.tipo] ? p.tipo : null, g = S.meuPerfil && S.meuPerfil.genero, nome = S.nome ? S.nome.split(' ')[0] : '';
+  var saud = g === 'f' ? 'Bem-vinda de volta' : g === 'm' ? 'Bem-vindo de volta' : 'Bem-vindo/a de volta';
+  return '<section class="bv-hero"><div class="bv-hero-in"><span class="bv-k">' + saud + ' ao LEXDESK</span><h1>Estude, pratique e ligue-se <b>a quem vive o Direito.</b></h1>' +
+    '<p>' + (nome ? 'Olá, ' + esc(nome) + '. ' : '') + (t ? 'O seu Início de ' + esc(PERFIS[t].curto.toLowerCase()) + ' está pronto.' : 'O seu Início está pronto.') + '</p>' +
+    '<div class="bv-hero-acts"><button class="btn wine bv-cont" data-a="bv-cont">Continuar <span aria-hidden="true">→</span></button><button class="bv-hero-link" data-a="bv-editorial">Conhecer a plataforma</button><button class="bv-hero-link" data-a="bv-escolher">Alterar perfil</button></div></div>' +
+    '<div class="bv-hero-caption"><span>LEXDESK</span><span>Estudo · Prática · Comunidade</span></div></section>';
+}
+var _vBemvindoCompleta = vBemvindo;
+vBemvindo = function () {
+  if (S.bvModo === 'ola' && !sessaoAtiva() && !S.connecting) S.bvModo = 'escolha';
+  if (S.bvModo !== 'ola') return _vBemvindoCompleta();
+  S.bvModo = 'escolha'; var h; try { h = _vBemvindoCompleta(); } finally { S.bvModo = 'ola'; }
+  var i = h.indexOf('<section class="bv-hero">'), j = i < 0 ? -1 : h.indexOf('</section>', i);
+  return i < 0 ? h : h.slice(0, i) + bvHeroOla() + h.slice(j + 10);
+};
+
 /* ---------- PERGUNTA DO DIA com ranking individual ---------- */
 var PD = { carregado: false, a_carregar: false, estado: 'idle', d: null, seq: 0, t0: 0, rk: { periodo: 'hoje', lista: null } };
 function pdHoje() { try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Lisbon' }).format(new Date()); } catch (e) { return ymd(new Date()); } }
@@ -18703,7 +18721,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='93baace85b0b';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='ebb74fbd1aa0';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
