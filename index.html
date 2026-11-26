@@ -2161,6 +2161,14 @@ body.bvp .main{background:#F6F7F8!important;color:#202A38!important}
 /* Telemóvel: a página de boas-vindas ocupa todo o ecrã, sem a barra superior da aplicação */
 body.bvp .main>.topbar{display:none!important}
 @media(max-width:900px){body.bvp .main{padding:0!important}}
+/* Contas no canto superior direito das boas-vindas */
+.bv .bv-acc .btn.gold{background:#7B1E2B;border-color:#7B1E2B;color:#fff}
+.bv-acc-me{display:inline-flex;align-items:center;gap:6px;color:#fff;font-size:12px;font-weight:600;padding:0 6px}
+.bv-acc-me:before{content:"";width:7px;height:7px;border-radius:50%;background:#7FD1A1}
+@media(max-width:520px){.bv-acc-me{display:none}.bv-acc .btn{font-size:11px;padding:0 8px}}
+.bv>.bv-hd{width:100%!important;max-width:none!important;margin:0!important;padding:20px 32px!important;box-sizing:border-box}
+.bv>.bv-hd .bv-acc{right:32px!important}
+@media(max-width:760px){.bv>.bv-hd{padding:14px 16px!important}.bv>.bv-hd .bv-acc{right:16px!important}}
 
 </style>
 </head>
@@ -14514,6 +14522,12 @@ var BV_ICON = {
   outro: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>'
 };
 function bvIc(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + BV_ICON[k] + '</svg>'; }
+/* canto superior direito: contas */
+function bvAcc() {
+  if (!sessaoAtiva()) return '<div class="bv-acc"><button class="btn ghost sm" data-a="bv-conta" data-id="entrar">Iniciar sessão</button><button class="btn gold sm" data-a="bv-conta" data-id="registo">Criar conta</button></div>';
+  var n = S.nome ? S.nome.split(' ')[0] : 'A minha conta';
+  return '<div class="bv-acc"><span class="bv-acc-me" title="Sessão iniciada">' + esc(n) + '</span><button class="btn ghost sm" data-a="logout">Terminar sessão</button><button class="btn gold sm" data-a="bv-cont">Entrar no Início →</button></div>';
+}
 function vBemvindo() {
   if (!ONB.anoDef && S.meuPerfil && /^ano\d$/.test(S.meuPerfil.estado || '')) { ONB.ano = Number(S.meuPerfil.estado.slice(3)); ONB.anoDef = true; }
   if (S.bvModo === 'ola' && !sessaoAtiva() && !S.connecting) S.bvModo = 'escolha';
@@ -14521,7 +14535,7 @@ function vBemvindo() {
   var t = ONB.tipo, nome = S.nome ? S.nome.split(' ')[0] : '', an = !S.bvAnim, abre = S.bvUlt !== t; S.bvAnim = true; S.bvUlt = t;
   var saud = S.meuPerfil && S.meuPerfil.genero === 'f' ? 'Bem-vinda' : S.meuPerfil && S.meuPerfil.genero === 'm' ? 'Bem-vindo' : 'Bem-vindo/a';
   var h = '<div class="bv' + (an ? ' an' : '') + '">';
-  h += '<header class="bv-hd"><span class="bv-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span>' + (sessaoAtiva() ? '' : '<div class="bv-acc"><button class="btn ghost sm" data-a="bv-conta" data-id="entrar">Iniciar sessão</button><button class="btn gold sm" data-a="bv-conta" data-id="registo">Criar conta</button></div>') + '</header>';
+  h += '<header class="bv-hd"><span class="bv-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span>' + bvAcc() + '</header>';
   h += '<section class="bv-hero"><div class="bv-hero-in"><span class="bv-k">' + saud + ' ao LEXDESK</span><h1>Estude, pratique e ligue-se <b>a quem vive o Direito.</b></h1><p>' + (nome ? 'Olá, ' + esc(nome) + '. ' : '') + 'Encontre recursos para aprender, testar conhecimentos e aproximar-se de uma comunidade que vive o Direito.</p><div class="bv-hero-acts"><button class="btn wine" data-a="bv-escolher">Começar agora <span aria-hidden="true">↓</span></button><button class="bv-hero-link" data-a="bv-editorial">Conhecer a plataforma</button></div></div><div class="bv-hero-caption"><span>LEXDESK</span><span>Estudo · Prática · Comunidade</span></div></section>';
   h += '<section class="bv-summary" aria-label="Resumo do LEXDESK"><div class="bv-summary-copy"><span class="eyebrow">Um espaço para o seu percurso jurídico</span><p>O LEXDESK reúne recursos de estudo e prática, e aproxima estudantes, estagiários, docentes e profissionais ligados ao Direito.</p></div><div class="bv-summary-points"><div><b>Estude</b><span>Matérias, exames e legislação</span></div><div><b>Pratique</b><span>Casos, perguntas e simulações</span></div><div><b>Conecte-se</b><span>Pessoas ligadas ao Direito</span></div></div><figure class="bv-summary-image"><img src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=900&q=82" alt="Estudantes a estudar em conjunto numa biblioteca" loading="lazy" decoding="async"></figure></section>';
   h += '<section class="bv-picker" id="bv-escolha" aria-labelledby="bv-pick-h"><div class="bv-picker-head"><span class="eyebrow">A sua experiência começa aqui</span><h2 id="bv-pick-h">Em que fase está?</h2><p>Escolha o seu perfil para adaptarmos o Início a si.</p></div>';
@@ -14575,7 +14589,7 @@ function vBemvindoOla() {
   var an = !S.bvAnim; S.bvAnim = true;
   var p = perfilUser(), t = p && PERFIS[p.tipo] ? p.tipo : null, g = S.meuPerfil && S.meuPerfil.genero, nome = S.nome ? S.nome.split(' ')[0] : '';
   var saud = g === 'f' ? 'Bem-vinda de volta' : g === 'm' ? 'Bem-vindo de volta' : 'Bem-vindo/a de volta';
-  return '<div class="bv bv-ola' + (an ? ' an' : '') + '"><header class="bv-hd"><span class="bv-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span></header>' +
+  return '<div class="bv bv-ola' + (an ? ' an' : '') + '"><header class="bv-hd"><span class="bv-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span>' + bvAcc() + '</header>' +
     '<section class="bv-hero"><div class="bv-hero-in"><span class="bv-k">' + saud + ' ao LEXDESK</span><h1>Estude, pratique e ligue-se <b>a quem vive o Direito.</b></h1>' +
     '<p>' + (nome ? 'Olá, ' + esc(nome) + '. ' : '') + (t ? 'O seu Início de ' + esc(PERFIS[t].curto.toLowerCase()) + ' está pronto.' : 'O seu Início está pronto.') + '</p>' +
     '<div class="bv-hero-acts"><button class="btn wine bv-cont" data-a="bv-cont">Continuar <span aria-hidden="true">→</span></button><button class="bv-hero-link" data-a="onb-abrir">Alterar perfil</button></div></div>' +
@@ -18689,7 +18703,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='a9909737c8b5';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='93baace85b0b';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
