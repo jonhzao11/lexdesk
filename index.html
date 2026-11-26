@@ -12328,11 +12328,11 @@ document.addEventListener('keydown', function (ev) {
 });
 
 /* ---------- PERFIL PÚBLICO: situação, biografia, fotografia e redes sociais ---------- */
-var EST_OPC = [['ano1', '1.º ano'], ['ano2', '2.º ano'], ['ano3', '3.º ano'], ['ano4', '4.º ano'], ['mestrado', 'Mestrado'], ['licenciado', 'Licenciatura concluída'], ['estagiario', 'Estágio na Ordem dos Advogados'], ['advogado', 'Advocacia'], ['docente', 'Docente'], ['outro', 'Outra situação']];
+var EST_OPC = [['ano1', '1.º ano'], ['ano2', '2.º ano'], ['ano3', '3.º ano'], ['ano4', '4.º ano'], ['mestrado', 'Mestrado'], ['licenciado', 'Licenciatura concluída'], ['estagiario', 'Estágio na Ordem dos Advogados'], ['advogado', 'Advocacia'], ['profissional', 'Profissional do Direito'], ['docente', 'Docente'], ['outro', 'Outra situação']];
 var EST_LBL = {
   ano1: ['Caloiro', 'Caloira', 'Caloiro/a'], ano2: ['2.º ano', '2.º ano', '2.º ano'], ano3: ['3.º ano', '3.º ano', '3.º ano'], ano4: ['4.º ano', '4.º ano', '4.º ano'],
   mestrado: ['Mestrando', 'Mestranda', 'Mestrando/a'], licenciado: ['Licenciado', 'Licenciada', 'Licenciado/a'],
-  estagiario: ['Advogado estagiário', 'Advogada estagiária', 'Advogado/a estagiário/a'], advogado: ['Advogado', 'Advogada', 'Advogado/a'], docente: ['Docente', 'Docente', 'Docente'], outro: ['', '', '']
+  estagiario: ['Advogado estagiário', 'Advogada estagiária', 'Advogado/a estagiário/a'], advogado: ['Advogado', 'Advogada', 'Advogado/a'], profissional: ['Profissional do Direito', 'Profissional do Direito', 'Profissional do Direito'], docente: ['Docente', 'Docente', 'Docente'], outro: ['', '', '']
 };
 var REDES = [['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/'], ['instagram', 'Instagram', 'https://www.instagram.com/'], ['x', 'X (Twitter)', 'https://x.com/'], ['tiktok', 'TikTok', 'https://www.tiktok.com/@'], ['github', 'GitHub', 'https://github.com/'], ['site', 'Site pessoal', '']];
 Social.prof = Social.prof || {};
@@ -13915,8 +13915,8 @@ function guardarPerfilUser(patch) {
   Object.keys(patch).forEach(function (k) { p[k] = patch[k]; }); Store.put(p);
   // sincroniza a situação do perfil público
   if (sessaoAtiva() && patch.tipo) {
-    var est = p.tipo === 'lic' ? 'ano' + Math.min(4, Math.max(1, p.ano || 1)) : { licd: 'licenciado', mest: 'mestrado', estag: 'estagiario', doc: 'docente' }[p.tipo];
-    if (p.tipo === 'prof' && S.meuPerfil && !S.meuPerfil.estado) est = 'outro';
+    var est = p.tipo === 'lic' ? 'ano' + Math.min(4, Math.max(1, p.ano || 1)) : { licd: 'licenciado', mest: 'mestrado', estag: 'estagiario', prof: 'profissional', doc: 'docente', outro: 'outro' }[p.tipo];
+    if (p.tipo === 'prof' && S.meuPerfil && S.meuPerfil.estado === 'advogado') est = 'advogado';
     if (est && (!S.meuPerfil || S.meuPerfil.estado !== est)) SB.from('profiles').update({ estado: est }).eq('id', Store.uid).then(function () { if (S.meuPerfil) S.meuPerfil.estado = est; scheduleRender(); });
   }
   return p;
@@ -14568,7 +14568,7 @@ var _onbTipo = A['onb-tipo'];
 A['onb-tipo'] = function (el) { if (S.view === 'bemvindo' && ONB.tipo === el.dataset.id) { ONB.tipo = null; onbPintar(); return; } _onbTipo(el); if (S.view !== 'bemvindo') return; var r = document.querySelector('.bv-o.on'); if (r) setTimeout(function () { var b = r.getBoundingClientRect(); if (b.bottom > window.innerHeight || b.top < 0) r.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 260); };
 
 /* ----- entrada pública: conta a partir da página de boas-vindas ----- */
-var BV_EST = { licd: 'licenciado', mest: 'mestrado', estag: 'estagiario', prof: 'advogado', doc: 'docente', outro: 'outro' };
+var BV_EST = { licd: 'licenciado', mest: 'mestrado', estag: 'estagiario', prof: 'profissional', doc: 'docente', outro: 'outro' };
 A['bv-conta'] = function (el) {
   if (ONB.tipo) lsSet('lexdesk_onb_pend', JSON.stringify({ tipo: ONB.tipo, ano: ONB.ano, areas: ONB.areas }));
   S.bvLoginAgora = true; A['login-open'](el);
@@ -14768,7 +14768,7 @@ heroB = function (t) {
 function sincronizarEstado() {
   // a situação escolhida no perfil público (registo ou «Editar perfil») prevalece: o painel adapta-se a ela
   var e = S.meuPerfil && S.meuPerfil.estado; if (!sessaoAtiva() || !e) return;
-  var mapa = { licenciado: 'licd', mestrado: 'mest', estagiario: 'estag', advogado: 'prof', docente: 'doc' }, tipo = /^ano\d$/.test(e) ? 'lic' : mapa[e];
+  var mapa = { licenciado: 'licd', mestrado: 'mest', estagiario: 'estag', advogado: 'prof', profissional: 'prof', docente: 'doc' }, tipo = /^ano\d$/.test(e) ? 'lic' : mapa[e];
   if (!tipo) return;
   var p = perfilUser(), ano = tipo === 'lic' ? Number(e.slice(3)) : (p && p.ano) || 1;
   if (!p || p.tipo !== tipo || (tipo === 'lic' && p.ano !== ano)) { S.syncEst = true; _guardarPerfilUserPD({ tipo: tipo, ano: ano, hidden: p && p.tipo === tipo ? p.hidden : null, ordem: p && p.tipo === tipo ? p.ordem : null }); S.syncEst = false; lsSet('lexdesk_onb', 'feito'); renderSide(); scheduleRender(); }
@@ -17963,7 +17963,7 @@ function n2Menu(g) {
     g.itens.map(function (x, i) {
       var on = S.view === x[0] || (x[0] === 'guias' && S.view === 'guia'), lbl = x[0] === 'workspaces' ? wsNome() : x[1];
       return '<button class="n2-i' + (on ? ' on' : '') + '" role="menuitem" data-go="' + x[0] + '" style="--i:' + i + '"><span class="n2-ii">' + (I[x[3]] || I.grid) + '</span><span class="n2-it"><b>' + esc(lbl) + (x[0] === 'mensagens' && dm ? ' <span class="nbadge">' + dm + '</span>' : '') + (x[0] === 'meet' && typeof MEET !== 'undefined' && MEET.nao ? ' <span class="nbadge">' + MEET.nao + '</span>' : '') + '</b><span>' + esc(x[2]) + '</span></span><span class="n2-ar">›</span></button>';
-    }).join('') + (g.id === 'mais' ? '<button class="n2-i" role="menuitem" data-a="onb-abrir" style="--i:' + g.itens.length + '"><span class="n2-ii">' + I.gear + '</span><span class="n2-it"><b>Mudar de fase</b><span>Perfil atual: ' + esc(PERFIS[tipoPerfil()].curto) + '</span></span></button>' : '') + '</div><div class="n2-mf">' + (N2.dicas[g.id] ? esc(N2.dicas[g.id]()) : '') + '<span class="n2-k"><kbd>Ctrl</kbd> <kbd>K</kbd> pesquisar</span></div></div>';
+    }).join('') + '</div><div class="n2-mf">' + (N2.dicas[g.id] ? esc(N2.dicas[g.id]()) : '') + '<span class="n2-k"><kbd>Ctrl</kbd> <kbd>K</kbd> pesquisar</span></div></div>';
 }
 /* ---------- grupos da barra superior por fase (mesmo desenho para todas) ---------- */
 var N2_DESC = {
@@ -17995,7 +17995,8 @@ function n2Grupos() {
   var gs = def.map(function (g) { return { id: g.id, curto: g.curto, nome: g.nome, ic: I[g.ic] ? g.ic : 'grid', cor: g.cor, lema: g.lema, itens: g.v.filter(function (k) { return NAV[k] || k === 'salas'; }).map(n2It) }; });
   var usados = ['painel', 'biblioteca', 'lei'];
   gs.concat(base).forEach(function (g) { (g.itens || []).forEach(function (x) { usados.push(x[0]); }); });
-  var mais = Object.keys(NAV).filter(function (k) { return usados.indexOf(k) < 0; }).map(n2It);
+  var fora = { docente: t !== 'doc', ordem: t === 'mest', agenda: t === 'mest' };
+  var mais = Object.keys(NAV).filter(function (k) { return usados.indexOf(k) < 0 && !fora[k]; }).map(n2It);
   var r = [gs[0], gs[1], base[0], base[1]].filter(Boolean);
   if (mais.length) r.push({ id: 'mais', nome: 'Mais', ic: 'grid', cor: 'c4', lema: 'Todas as outras ferramentas', itens: mais });
   return r;
@@ -18643,6 +18644,7 @@ function ckRender() {
   box.innerHTML = h || '<div class="empty" style="margin:10px">Sem resultados para «' + esc(CK.q) + '». Experimente um número de artigo (ex.: 483) ou uma sigla (ex.: CPC).</div>';
   var on = box.querySelector('.r.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' });
 }
+A['cmdk'] = function () { ckOpen(); };
 function ckOpen() {
   closeModal(); CK.q = ''; CK.sel = 0;
   var o = document.createElement('div'); o.className = 'overlay cmdk-ov'; o.id = 'ov';
@@ -18759,7 +18761,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='678f02a5ba58';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='e233f92c625e';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
