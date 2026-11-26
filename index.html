@@ -2169,6 +2169,9 @@ body.bvp .main>.topbar{display:none!important}
 .bv>.bv-hd{width:100%!important;max-width:none!important;margin:0!important;padding:20px 32px!important;box-sizing:border-box}
 .bv>.bv-hd .bv-acc{right:32px!important}
 @media(max-width:760px){.bv>.bv-hd{padding:14px 16px!important}.bv>.bv-hd .bv-acc{right:16px!important}}
+/* Telemóvel sem sessão: botões da barra superior sem tapar o logótipo */
+@media(max-width:520px){body.n2 .main>.topbar{justify-content:flex-end;left:auto!important;gap:6px}body.n2 .main>.topbar .btn.sm:not(.wine){display:none}}
+@media(max-width:400px){.tn-brand .word{display:none}}
 
 </style>
 </head>
@@ -17960,18 +17963,53 @@ function n2Menu(g) {
     g.itens.map(function (x, i) {
       var on = S.view === x[0] || (x[0] === 'guias' && S.view === 'guia'), lbl = x[0] === 'workspaces' ? wsNome() : x[1];
       return '<button class="n2-i' + (on ? ' on' : '') + '" role="menuitem" data-go="' + x[0] + '" style="--i:' + i + '"><span class="n2-ii">' + (I[x[3]] || I.grid) + '</span><span class="n2-it"><b>' + esc(lbl) + (x[0] === 'mensagens' && dm ? ' <span class="nbadge">' + dm + '</span>' : '') + (x[0] === 'meet' && typeof MEET !== 'undefined' && MEET.nao ? ' <span class="nbadge">' + MEET.nao + '</span>' : '') + '</b><span>' + esc(x[2]) + '</span></span><span class="n2-ar">›</span></button>';
-    }).join('') + '</div><div class="n2-mf">' + (N2.dicas[g.id] ? esc(N2.dicas[g.id]()) : '') + '<span class="n2-k"><kbd>Ctrl</kbd> <kbd>K</kbd> pesquisar</span></div></div>';
+    }).join('') + (g.id === 'mais' ? '<button class="n2-i" role="menuitem" data-a="onb-abrir" style="--i:' + g.itens.length + '"><span class="n2-ii">' + I.gear + '</span><span class="n2-it"><b>Mudar de fase</b><span>Perfil atual: ' + esc(PERFIS[tipoPerfil()].curto) + '</span></span></button>' : '') + '</div><div class="n2-mf">' + (N2.dicas[g.id] ? esc(N2.dicas[g.id]()) : '') + '<span class="n2-k"><kbd>Ctrl</kbd> <kbd>K</kbd> pesquisar</span></div></div>';
 }
+/* ---------- grupos da barra superior por fase (mesmo desenho para todas) ---------- */
+var N2_DESC = {
+  guias: 'Guias por tema, com esquemas e exemplos resolvidos', glossario: 'Os conceitos explicados em linguagem simples', atualidade: 'Novas leis, acórdãos e notícias',
+  mapapp: 'Fases, prazos e reações num só ecrã', mapapc: 'Da petição ao recurso, com prazos', exames: 'Perguntas com correção e base legal', casos: 'Hipóteses com método e resolução-modelo',
+  flashcards: 'Repetição espaçada para memorizar', calcheranca: 'Legítima e quota disponível, passo a passo', calculadoras: 'Custas, juros, prazos, crédito, penas, IMT',
+  minutas: 'Peças processuais, cartas e contratos', prazos: 'Contagem com férias judiciais, feriados e multa', agenda: 'Julgamentos, audiências, reuniões e lembretes',
+  workspaces: 'Reúna legislação, notas e documentos por assunto', ordem: 'Perguntas de deontologia e processo para o exame', dissertacao: 'Capítulos, prazos de entrega e bibliografia',
+  apontamentos: 'Partilhe e descarregue resumos', docente: 'Crie perguntas e casos para as turmas', cadeiras: 'O plano de estudos, as aulas e as avaliações',
+  aula: 'Tire notas, grave e transcreva as aulas', instituicoes: 'Faculdades, planos de estudos e contactos', biblioteca: 'Códigos e diplomas consolidados', salas: 'Estude em grupo, com temporizador'
+};
+var N2_IC = { prazos: 'hour', agenda: 'cal', ordem: 'badge', dissertacao: 'cap', docente: 'pen', calculadoras: 'calc', calcheranca: 'calc', glossario: 'glos', mapapp: 'layers', mapapc: 'layers' };
+function n2It(k) { if (k === 'salas') return ['salas', 'Salas de estudo', N2_DESC.salas, 'door']; return [k, NAV[k] ? NAV[k][0] : k, N2_DESC[k] || '', N2_IC[k] || (NAV[k] ? NAV[k][1] : 'grid')]; }
+var N2_PERFIL = {
+  licd: [{ id: 'passo', curto: 'Próximo', nome: 'Próximo passo', ic: 'target', cor: 'c1', lema: 'Estágio, mestrado ou concursos', v: ['ordem', 'prazos', 'calculadoras', 'minutas', 'workspaces'] },
+    { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Rever a matéria', v: ['guias', 'glossario', 'casos', 'exames', 'atualidade'] }],
+  mest: [{ id: 'invest', curto: 'Investigação', nome: 'Investigação', ic: 'cap', cor: 'c1', lema: 'A sua dissertação', v: ['dissertacao', 'workspaces', 'apontamentos', 'atualidade'] },
+    { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Consultar a matéria', v: ['guias', 'glossario', 'casos'] }],
+  estag: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
+    { id: 'prep', curto: 'Ordem', nome: 'Preparação', ic: 'target', cor: 'c3', lema: 'Exame de acesso à Ordem', v: ['ordem', 'casos', 'exames', 'guias', 'atualidade'] }],
+  prof: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
+    { id: 'consulta', nome: 'Consulta', ic: 'book', cor: 'c2', lema: 'Estar a par', v: ['atualidade', 'guias', 'glossario', 'mapapp', 'mapapc'] }],
+  doc: [{ id: 'ensino', nome: 'Ensino', ic: 'pen', cor: 'c1', lema: 'Preparar e dar aulas', v: ['docente', 'casos', 'exames', 'salas'] },
+    { id: 'aprender', nome: 'Matéria', ic: 'book', cor: 'c2', lema: 'Guias e conceitos', v: ['guias', 'glossario', 'atualidade'] }]
+};
+function n2Grupos() {
+  var t = tipoPerfil(), def = N2_PERFIL[t]; if (!def) return N2.grupos;
+  var base = N2.grupos.filter(function (g) { return g.id === 'lei' || g.id === 'comunidade'; });
+  var gs = def.map(function (g) { return { id: g.id, curto: g.curto, nome: g.nome, ic: I[g.ic] ? g.ic : 'grid', cor: g.cor, lema: g.lema, itens: g.v.filter(function (k) { return NAV[k] || k === 'salas'; }).map(n2It) }; });
+  var usados = ['painel', 'biblioteca', 'lei'];
+  gs.concat(base).forEach(function (g) { (g.itens || []).forEach(function (x) { usados.push(x[0]); }); });
+  var mais = Object.keys(NAV).filter(function (k) { return usados.indexOf(k) < 0; }).map(n2It);
+  var r = [gs[0], gs[1], base[0], base[1]].filter(Boolean);
+  if (mais.length) r.push({ id: 'mais', nome: 'Mais', ic: 'grid', cor: 'c4', lema: 'Todas as outras ferramentas', itens: mais });
+  return r;
+}
+N2.dicas.mais = function () { return '🧭 Ferramentas que não estão nos outros menus'; };
 var _renderSideN2 = renderSide;
 renderSide = function () {
-  document.body.classList.toggle('n2', tipoPerfil() === 'lic');
-  if (tipoPerfil() !== 'lic') return _renderSideN2();
+  document.body.classList.add('n2');
   document.body.classList.add('tn'); document.body.classList.toggle('bvp', S.view === 'bemvindo');
   if (typeof VIEW_LBL !== 'undefined' && VIEW_LBL.workspaces) VIEW_LBL.workspaces[0] = wsNome();
   var h = '<button class="brand nav tn-brand" data-go="painel" aria-label="LEXDESK, ir para o Início"><span class="mark logo">' + I.logo + '</span><span class="word"><b>LEX</b><span>DESK</span></span></button>';
   h += '<nav class="tn-bar n2-bar" aria-label="Navegação principal"><span class="n2-ind" aria-hidden="true"></span>';
   h += '<button class="n2-b' + (S.view === 'painel' ? ' on' : '') + '" data-go="painel"' + (S.view === 'painel' ? ' aria-current="page"' : '') + '>' + I.grid + '<span>Início</span><em class="n2-c">Início</em></button>';
-  N2.grupos.forEach(function (g) {
+  n2Grupos().forEach(function (g) {
     var on = n2Ativo(g);
     if (g.direto) { h += '<button class="n2-b' + (on ? ' on' : '') + '" data-go="' + g.direto + '"' + (on ? ' aria-current="page"' : '') + '>' + I[g.ic] + '<span>' + esc(g.nome) + '</span><em class="n2-c">' + esc(g.curto || g.nome) + '</em></button>'; return; }
     h += '<div class="n2-g' + (on ? ' on' : '') + (N2.aberto === g.id ? ' open' : '') + '" data-g="' + g.id + '"><button class="n2-b' + (on ? ' on' : '') + '" data-n2="' + g.id + '" aria-expanded="' + (N2.aberto === g.id) + '">' + I[g.ic] + '<span>' + esc(g.nome) + '</span><em class="n2-c">' + esc(g.curto || g.nome) + '</em>' + n2Badge(g) + '<svg class="n2-cv" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>' + n2Menu(g) + '</div>';
@@ -18721,7 +18759,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='ebb74fbd1aa0';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='678f02a5ba58';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
