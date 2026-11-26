@@ -9967,6 +9967,449 @@ var MINUTAS = [
   });
 })();
 
+/* LEXDESK — minutas profissionais, lote 2: trabalho, família e sucessões, contratos e sociedades (modelos originais) */
+(function () {
+  if (typeof MINUTAS === 'undefined') return;
+  var LOC = { k: 'local', l: 'Local' };
+  var ident = function (pre, quem) { return [{ k: pre + 'nome', l: quem + ' — nome ou firma' }, { k: pre + 'estado', l: quem + ' — estado civil (se pessoa singular)' }, { k: pre + 'prof', l: quem + ' — profissão (se pessoa singular)' }, { k: pre + 'cc', l: quem + ' — n.º de identificação civil ou de matrícula' }, { k: pre + 'nif', l: quem + ' — NIF / NIPC' }, { k: pre + 'morada', l: quem + ' — morada ou sede' }]; };
+  var num = function (x) { return Number(String(x || '').replace(/\./g, '').replace(',', '.')) || 0; };
+  var assinar = function (p, out, quem) { out.push('', _v(p.local, 'LOCAL') + ', ' + _hoje() + '.', ''); quem.forEach(function (q) { out.push(q, '', '_______________________________', ''); }); return out.join('\n').replace(/\n+$/, ''); };
+  /* contrato: lista de cláusulas [epígrafe, texto] */
+  var contrato = function (p, titulo, papeis, intro, cl, notas) {
+    var out = [titulo, '', 'Entre:', ''];
+    papeis.forEach(function (x, i) { out.push((i === 0 ? 'PRIMEIRO' : i === 1 ? 'SEGUNDO' : 'TERCEIRO') + ' OUTORGANTE (' + x[1] + '): ' + _ident(p, x[0]) + ';', ''); });
+    out.push(intro, '');
+    cl.filter(Boolean).forEach(function (c, i) { out.push('Cláusula ' + (i + 1) + '.ª — ' + c[0], c[1], ''); });
+    if (notas) out.push(notas, '');
+    out.push('Feito em ' + (papeis.length === 2 ? 'dois' : 'três') + ' exemplares de igual valor, ficando cada outorgante com um.');
+    return assinar(p, out, papeis.map(function (x) { return 'O ' + x[1] + ','; }));
+  };
+
+  /* ===================== TRABALHO ===================== */
+  MINUTAS.push({
+    id: 'nota_culpa', nome: 'Comunicação de intenção de despedimento e nota de culpa', area: 'Trabalho',
+    desc: 'Abertura do procedimento disciplinar com vista ao despedimento por facto imputável ao trabalhador.',
+    base: 'Nota de culpa e comunicação da intenção de despedir: art. 353.º do CT (cópia à comissão de trabalhadores e, sendo o caso, à associação sindical). O procedimento tem de começar nos 60 dias seguintes ao conhecimento da infração e o poder disciplinar prescreve um ano após a sua prática: art. 329.º. Suspensão preventiva: art. 354.º. Justa causa: art. 351.º.',
+    prazo: { d: 60, tipo: 'subst', ev: 'Data em que o empregador soube da infração', base: 'art. 329.º, n.º 2, do CT', nota: 'Prazo para iniciar o procedimento disciplinar.' },
+    campos: ident('e_', 'Empregador').concat([
+      { k: 't_nome', l: 'Trabalhador — nome' }, { k: 't_cat', l: 'Categoria profissional e local de trabalho' },
+      { k: 'factos', l: 'Factos imputados, com data, hora e local (um por linha)', t: 'area', ph: 'No dia 4 de setembro de 2026, cerca das 10h00, no armazém de Gaia, o trabalhador…' },
+      { k: 'deveres', l: 'Deveres violados', ph: 'deveres de assiduidade e de lealdade — art. 128.º, n.º 1, als. b) e f), do CT' },
+      { k: 'conhec', l: 'Data em que o empregador teve conhecimento dos factos' },
+      { k: 'susp', l: 'Determinar a suspensão preventiva do trabalhador (sem perda de retribuição)', t: 'check' },
+      { k: 'ct', l: 'Existe comissão de trabalhadores ou associação sindical a notificar', t: 'check' }, LOC]),
+    gerar: function (p) {
+      var f = _linhas(p.factos), out = ['Exmo.(a) Senhor(a)', _v(p.t_nome, 'NOME DO TRABALHADOR'), '', 'ASSUNTO: Comunicação da intenção de proceder ao despedimento com justa causa e nota de culpa', '',
+        _ident(p, 'e_') + ', na qualidade de entidade empregadora de V. Ex.ª, que exerce funções de ' + _v(p.t_cat, 'CATEGORIA E LOCAL DE TRABALHO') + ', comunica, nos termos do art. 353.º do Código do Trabalho, que é sua intenção proceder ao despedimento de V. Ex.ª com justa causa, pelos factos descritos na nota de culpa que se segue.', '', 'NOTA DE CULPA', ''];
+      (f.length ? f : ['[DESCRIÇÃO DE CADA FACTO, COM INDICAÇÃO DO DIA, HORA, LOCAL E DAS PESSOAS ENVOLVIDAS]']).forEach(function (x, i) { out.push((i + 1) + '.º', x, ''); });
+      var n = Math.max(f.length, 1);
+      out.push((n + 1) + '.º', 'Os factos chegaram ao conhecimento da entidade empregadora em ' + _v(p.conhec, 'DATA') + '.', '',
+        (n + 2) + '.º', 'Com a conduta descrita, V. Ex.ª violou ' + _v(p.deveres, 'DEVERES LABORAIS VIOLADOS E RESPETIVAS NORMAS') + '.', '',
+        (n + 3) + '.º', 'Atenta a sua gravidade e os efeitos produzidos, este comportamento compromete de forma definitiva a confiança necessária à manutenção do vínculo, o que integra justa causa de despedimento (art. 351.º, n.º 1, do CT).', '',
+        'Dispõe V. Ex.ª de 10 dias úteis para consultar o processo e responder por escrito a esta nota de culpa, podendo juntar documentos e requerer as diligências de prova que entenda pertinentes (art. 355.º do CT). O processo pode ser consultado em ' + _v(p.e_morada, 'LOCAL DE CONSULTA') + ', nos dias úteis, em horário de expediente.');
+      if (p.susp) out.push('', 'Mais se comunica que, nos termos do art. 354.º do CT, fica V. Ex.ª preventivamente suspenso(a) a partir da receção desta comunicação, mantendo o direito à retribuição, por se considerar a sua presença inconveniente para a averiguação dos factos.');
+      if (p.ct) out.push('', 'Cópia desta comunicação e da nota de culpa é remetida, nesta data, à comissão de trabalhadores e, sendo o trabalhador representante sindical, à respetiva associação sindical (art. 353.º, n.º 2, do CT).');
+      out.push('', 'Entrega por mão própria, com assinatura de recebido, ou por carta registada com aviso de receção.');
+      return assinar(p, out, ['A entidade empregadora,']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'resp_nota_culpa', nome: 'Resposta à nota de culpa', area: 'Trabalho',
+    desc: 'Defesa escrita do trabalhador no procedimento disciplinar, com impugnação dos factos e pedido de diligências.',
+    base: 'Prazo de 10 dias úteis para consultar o processo e responder: art. 355.º, n.º 1, do CT. Instrução e diligências requeridas: art. 356.º. Invalidade do procedimento: art. 382.º. Proporcionalidade da sanção: art. 330.º.',
+    prazo: { d: 10, tipo: 'uteis', ev: 'Data de receção da nota de culpa', base: 'art. 355.º, n.º 1, do CT', nota: 'Prazo do procedimento disciplinar (dias úteis: excluem-se sábados, domingos e feriados).' },
+    campos: [{ k: 'e_nome', l: 'Empregador — nome ou firma' }, { k: 't_nome', l: 'Trabalhador — nome' }, { k: 'rececao', l: 'Data de receção da nota de culpa' },
+      { k: 'aceita', l: 'Factos que aceita (um por linha, indicando o artigo da nota de culpa)', t: 'area' },
+      { k: 'impugna', l: 'Factos que impugna e versão do trabalhador (um por linha)', t: 'area', ph: 'Quanto ao art. 2.º: no dia indicado o trabalhador estava de baixa médica…' },
+      { k: 'contexto', l: 'Circunstâncias atenuantes (antiguidade, ausência de sanções, contexto)', t: 'area' },
+      { k: 'testem', l: 'Testemunhas a ouvir (uma por linha)', t: 'area' }, { k: 'docs', l: 'Documentos juntos (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var n = 0, out = ['Exmo.(a) Senhor(a) Instrutor(a) do procedimento disciplinar', _v(p.e_nome, 'ENTIDADE EMPREGADORA'), '', 'ASSUNTO: Resposta à nota de culpa', '',
+        _v(p.t_nome, 'NOME DO TRABALHADOR') + ', trabalhador(a) da entidade acima identificada, notificado(a) da nota de culpa em ' + _v(p.rececao, 'DATA') + ', vem, ao abrigo do art. 355.º do Código do Trabalho, apresentar a sua', '', 'RESPOSTA', '', 'nos termos seguintes:', ''];
+      var bl = function (t, l) { if (!l.length) return; out.push(t, ''); l.forEach(function (x) { n++; out.push(n + '.º', x, ''); }); };
+      bl('I — DOS FACTOS ACEITES', _linhas(p.aceita));
+      var imp = _linhas(p.impugna);
+      bl('II — DOS FACTOS IMPUGNADOS', imp.length ? imp : ['O(A) respondente não praticou os factos descritos em [ARTIGOS], que impugna por não corresponderem à verdade.']);
+      bl('III — DAS CIRCUNSTÂNCIAS A PONDERAR', _linhas(p.contexto).concat(['Ainda que algum facto viesse a provar-se, a sanção de despedimento seria excessiva face ao peso da falta e ao grau de culpa do(a) trabalhador(a) (art. 330.º, n.º 1, do CT), não se verificando a impossibilidade prática de manter a relação de trabalho exigida pelo art. 351.º.']));
+      out.push('Termos em que se requer o arquivamento do procedimento disciplinar ou, subsidiariamente, a aplicação de sanção conservatória.', '', 'DILIGÊNCIAS DE PROVA (art. 356.º do CT): requer-se a audição das seguintes testemunhas:');
+      var t = _linhas(p.testem); if (t.length) t.forEach(function (x, i) { out.push((i + 1) + '. ' + x); }); else out.push('1. [NOME E CONTACTO]');
+      var d = _linhas(p.docs); if (d.length) { out.push('', 'Junta:'); d.forEach(function (x, i) { out.push('Doc. ' + (i + 1) + ' — ' + x); }); }
+      return assinar(p, out, ['O(A) trabalhador(a),']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'decisao_desp', nome: 'Decisão de despedimento com justa causa', area: 'Trabalho',
+    desc: 'Decisão final fundamentada do procedimento disciplinar, a comunicar por escrito ao trabalhador.',
+    base: 'Decisão no prazo de 30 dias após os pareceres ou o fim do prazo para os emitir, sob pena de caducidade: art. 357.º, n.º 1, do CT. Fundamentação e ponderação da resposta: art. 357.º, n.os 4 e 5. Eficácia com a receção pelo trabalhador: art. 357.º, n.º 7.',
+    prazo: { d: 30, tipo: 'subst', ev: 'Data da receção dos pareceres ou do fim do prazo para os emitir', base: 'art. 357.º, n.º 1, do CT', nota: 'Decorrido este prazo sem decisão, o empregador perde o direito de sancionar (caducidade).' },
+    campos: [{ k: 'e_nome', l: 'Empregador — nome ou firma' }, { k: 't_nome', l: 'Trabalhador — nome' }, { k: 'dnc', l: 'Data da nota de culpa' },
+      { k: 'resposta', l: 'O trabalhador respondeu?', t: 'select', o: ['sim, por escrito', 'não respondeu no prazo'] },
+      { k: 'provados', l: 'Factos considerados provados (um por linha)', t: 'area' },
+      { k: 'naoprov', l: 'Factos não provados (um por linha)', t: 'area' },
+      { k: 'ponder', l: 'Apreciação da defesa e circunstâncias ponderadas', t: 'area' },
+      { k: 'parecer', l: 'Pareceres recebidos (comissão de trabalhadores / sindicato)', ph: 'não foram emitidos pareceres' }, LOC],
+    gerar: function (p) {
+      var out = ['Exmo.(a) Senhor(a)', _v(p.t_nome, 'NOME DO TRABALHADOR'), '', 'ASSUNTO: Decisão final do procedimento disciplinar', '',
+        'Concluída a instrução do procedimento disciplinar iniciado com a nota de culpa de ' + _v(p.dnc, 'DATA') + ', ' + _v(p.e_nome, 'ENTIDADE EMPREGADORA') + ' profere a seguinte decisão, nos termos do art. 357.º do Código do Trabalho.', '',
+        'I — TRAMITAÇÃO', 'V. Ex.ª ' + (p.resposta === 'não respondeu no prazo' ? 'não apresentou resposta no prazo legal.' : 'apresentou resposta escrita, tendo sido realizadas as diligências de prova requeridas que não se mostraram dilatórias ou impertinentes.') + ' Pareceres: ' + _v(p.parecer, 'PARECERES') + '.', '', 'II — FACTOS PROVADOS'];
+      var pr = _linhas(p.provados); (pr.length ? pr : ['[FACTOS PROVADOS]']).forEach(function (x, i) { out.push((i + 1) + '. ' + x); });
+      var np = _linhas(p.naoprov); if (np.length) { out.push('', 'III — FACTOS NÃO PROVADOS'); np.forEach(function (x, i) { out.push((i + 1) + '. ' + x); }); }
+      out.push('', (np.length ? 'IV' : 'III') + ' — FUNDAMENTAÇÃO', _v(p.ponder, 'APRECIAÇÃO DA DEFESA, DO GRAU DE CULPA, DA ANTIGUIDADE E DOS ANTECEDENTES DISCIPLINARES') + '.', 'A conduta provada, pela sua gravidade e efeitos, quebrou de forma irreparável a confiança indispensável à relação laboral, tornando imediata e praticamente impossível a sua manutenção (art. 351.º, n.º 1, do CT). Nenhuma sanção conservatória se mostra adequada.', '',
+        'DECISÃO: aplica-se a V. Ex.ª a sanção de despedimento com justa causa, sem indemnização ou compensação, produzindo efeitos com a receção desta comunicação.', '',
+        'Os créditos vencidos e os devidos pela cessação (retribuição, férias e subsídios proporcionais) serão pagos nos termos legais, sendo entregues o certificado de trabalho e a declaração para efeitos de proteção no desemprego.', '',
+        'Cópia desta decisão é remetida à comissão de trabalhadores e, se for o caso, à associação sindical (art. 357.º, n.º 6, do CT).');
+      return assinar(p, out, ['A entidade empregadora,']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'impug_desp', nome: 'Impugnação judicial do despedimento (guião do formulário)', area: 'Trabalho',
+    desc: 'Dados para o requerimento em formulário próprio que inicia a ação especial de impugnação da regularidade e licitude do despedimento.',
+    base: 'O trabalhador dispõe de 60 dias, contados desde que recebe a comunicação escrita do despedimento: art. 387.º, n.º 2, do CT. Início do processo e formulário: arts. 98.º-C e 98.º-D do CPT. Ilicitude: arts. 381.º e 382.º do CT; efeitos: arts. 389.º a 391.º. Aplica-se ao despedimento comunicado por escrito (facto imputável, extinção do posto de trabalho ou inadaptação).',
+    prazo: { d: 60, tipo: 'subst', juizo: true, ev: 'Data de receção da comunicação de despedimento', base: 'art. 387.º, n.º 2, do CT', nota: 'Terminando o prazo num dia em que os tribunais estão encerrados, o último dia passa a ser o dia útil imediato (art. 279.º, al. e), do CC). Confirme a contagem aplicável ao caso.' },
+    campos: [{ k: 'tribunal', l: 'Tribunal (juízo do trabalho)', ph: 'Juízo do Trabalho de Matosinhos' }].concat(ident('t_', 'Trabalhador')).concat(ident('e_', 'Empregador')).concat([
+      { k: 'modal', l: 'Modalidade de despedimento', t: 'select', o: ['despedimento por facto imputável ao trabalhador', 'despedimento por extinção do posto de trabalho', 'despedimento por inadaptação'] },
+      { k: 'dcom', l: 'Data de receção da comunicação de despedimento' }, { k: 'admissao', l: 'Data de admissão' }, LOC]),
+    gerar: function (p) {
+      var out = ['FORMULÁRIO DE OPOSIÇÃO AO DESPEDIMENTO — DADOS A PREENCHER', '', 'Tribunal: ' + _v(p.tribunal, 'JUÍZO DO TRABALHO COMPETENTE'), '', 'TRABALHADOR (requerente): ' + _ident(p, 't_') + '.', '', 'EMPREGADOR (requerido): ' + _ident(p, 'e_') + '.', '',
+        'Modalidade: ' + (p.modal || 'despedimento por facto imputável ao trabalhador') + '.', 'Data de admissão: ' + _v(p.admissao, 'DATA') + '.', 'Data de receção da decisão de despedimento: ' + _v(p.dcom, 'DATA') + '.', '',
+        'DECLARAÇÃO: o trabalhador declara que se opõe ao despedimento e requer que seja declarada a sua ilicitude ou irregularidade, com as legais consequências.', '',
+        'Junta: cópia da decisão de despedimento comunicada por escrito.', '',
+        'Notas práticas:', '— O formulário não contém articulado; os fundamentos são apresentados depois, se o empregador justificar o despedimento no articulado motivador (art. 98.º-J do CPT), cabendo ao trabalhador contestar.', '— Ponderar desde logo a opção entre reintegração e indemnização em substituição (arts. 389.º e 391.º do CT), que pode ser feita até ao termo da discussão em audiência final.', '— Pode ser requerida, em separado, a suspensão preventiva do despedimento (arts. 386.º do CT e 33.º-A e seguintes do CPT), no prazo de 5 dias úteis.'];
+      return assinar(p, out, ['O(A) trabalhador(a) / O(A) Advogado(a),']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'contrato_termo', nome: 'Contrato de trabalho a termo certo', area: 'Trabalho',
+    desc: 'Contrato escrito a termo resolutivo certo, com indicação concreta do motivo justificativo.',
+    base: 'Admissibilidade (necessidades temporárias): art. 140.º do CT. Forma e menções obrigatórias: art. 141.º (a falta de indicação concreta do motivo converte o contrato em contrato sem termo — art. 147.º). Duração máxima e renovações: arts. 148.º e 149.º. Período experimental: art. 112.º, n.º 2.',
+    campos: ident('e_', 'Empregador').concat(ident('t_', 'Trabalhador')).concat([
+      { k: 'funcoes', l: 'Atividade / categoria profissional' }, { k: 'local_t', l: 'Local de trabalho' },
+      { k: 'horario', l: 'Período normal de trabalho', ph: '40 horas semanais, de segunda a sexta-feira, das 9h00 às 18h00' },
+      { k: 'retrib', l: 'Retribuição base mensal (€)' }, { k: 'inicio', l: 'Data de início' }, { k: 'duracao', l: 'Duração', ph: '6 meses' },
+      { k: 'motivo', l: 'Motivo justificativo (factos concretos)', t: 'area', ph: 'Substituição da trabalhadora Marta Lopes, ausente por licença parental desde…' },
+      { k: 'alinea', l: 'Fundamento legal do motivo', ph: 'art. 140.º, n.º 2, al. a), do CT' },
+      { k: 'pexp', l: 'Período experimental', t: 'select', o: ['30 dias (contrato de duração igual ou superior a seis meses)', '15 dias (contrato de duração inferior a seis meses)', 'excluído por acordo'] },
+      { k: 'irct', l: 'Instrumento de regulamentação coletiva aplicável', ph: 'nenhum' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE TRABALHO A TERMO CERTO', [['e_', 'Empregador'], ['t_', 'Trabalhador']], 'É celebrado o presente contrato de trabalho a termo resolutivo certo, que se rege pelas cláusulas seguintes e, no omisso, pelo Código do Trabalho.', [
+        ['Objeto', 'O Trabalhador é admitido para exercer as funções de ' + _v(p.funcoes, 'CATEGORIA') + ', sob a autoridade e direção do Empregador.'],
+        ['Local e tempo de trabalho', 'O trabalho é prestado em ' + _v(p.local_t, 'LOCAL DE TRABALHO') + ', com o período normal de ' + _v(p.horario, 'HORÁRIO') + '.'],
+        ['Retribuição', 'O Trabalhador aufere a retribuição base mensal de ' + _euros(p.retrib) + ', paga até ao último dia útil de cada mês, acrescida dos subsídios de férias e de Natal nos termos legais.'],
+        ['Início e duração', 'O contrato inicia-se em ' + _v(p.inicio, 'DATA') + ' e é celebrado pelo prazo de ' + _v(p.duracao, 'DURAÇÃO') + ', renovando-se nos termos do art. 149.º do CT, salvo comunicação de caducidade.'],
+        ['Motivo justificativo', 'O presente contrato é celebrado a termo para satisfação de uma necessidade temporária, nos termos do ' + _v(p.alinea, 'FUNDAMENTO LEGAL') + ', em concreto: ' + _v(p.motivo, 'FACTOS QUE INTEGRAM O MOTIVO') + '. A relação entre o motivo e o prazo estipulado resulta de a necessidade se manter apenas durante esse período.'],
+        ['Período experimental', p.pexp === 'excluído por acordo' ? 'As partes acordam em excluir o período experimental.' : 'O período experimental é de ' + (p.pexp || '30 dias').replace(/ \(.*\)/, '') + '.'],
+        ['Regulamentação coletiva', 'Instrumento de regulamentação coletiva aplicável: ' + _v(p.irct, 'NENHUM') + '.'],
+        ['Informação', 'O Empregador presta ao Trabalhador, por escrito, a demais informação exigida pelo art. 106.º do CT, incluindo o regime de segurança social, o seguro de acidentes de trabalho e o fundo de compensação aplicável.']
+      ]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'acordo_revog', nome: 'Acordo de revogação do contrato de trabalho', area: 'Trabalho',
+    desc: 'Cessação do contrato por mútuo acordo, com compensação e menção do direito de arrependimento do trabalhador.',
+    base: 'Revogação por acordo e menções obrigatórias: art. 349.º do CT. Direito do trabalhador de fazer cessar o acordo até ao 7.º dia seguinte à celebração, salvo assinaturas reconhecidas presencialmente: art. 350.º. Presunção de quitação quando se estabelece compensação global: art. 349.º, n.º 5.',
+    campos: ident('e_', 'Empregador').concat(ident('t_', 'Trabalhador')).concat([
+      { k: 'admissao', l: 'Data de admissão' }, { k: 'efeitos', l: 'Data em que a cessação produz efeitos' },
+      { k: 'comp', l: 'Compensação pecuniária global (€)' }, { k: 'pagto', l: 'Forma e data de pagamento', ph: 'transferência bancária até 30 de novembro de 2026' },
+      { k: 'creditos', l: 'Créditos vencidos ou exigíveis incluídos', t: 'check' },
+      { k: 'desemp', l: 'Fundamento para efeitos de proteção no desemprego (se aplicável)', ph: 'redução de efetivos por reestruturação da empresa' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'ACORDO DE REVOGAÇÃO DO CONTRATO DE TRABALHO', [['e_', 'Empregador'], ['t_', 'Trabalhador']], 'Considerando que o Trabalhador presta atividade ao Empregador desde ' + _v(p.admissao, 'DATA DE ADMISSÃO') + ', as partes celebram o presente acordo, nos termos do art. 349.º do Código do Trabalho.', [
+        ['Revogação', 'As partes revogam, por mútuo acordo, o contrato de trabalho entre elas existente.'],
+        ['Data de celebração e de efeitos', 'O presente acordo é celebrado em ' + _hoje() + ' e a cessação produz efeitos em ' + _v(p.efeitos, 'DATA') + '.'],
+        ['Compensação', 'O Empregador paga ao Trabalhador a compensação pecuniária global de ' + _euros(p.comp) + ', por ' + _v(p.pagto, 'FORMA E DATA DE PAGAMENTO') + '.' + (p.creditos ? ' Na compensação incluem-se os créditos vencidos à data da cessação ou exigíveis em virtude desta.' : ' A compensação não inclui os créditos vencidos e exigíveis pela cessação (férias, subsídios e proporcionais), que serão pagos autonomamente.')],
+        (p.desemp || '').trim() ? ['Fundamento', 'A cessação insere-se no seguinte contexto: ' + p.desemp.trim() + ', comprometendo-se o Empregador a emitir a declaração de situação de desemprego com essa menção.'] : null,
+        ['Direito de fazer cessar o acordo', 'O Trabalhador pode fazer cessar o presente acordo mediante comunicação escrita ao Empregador até ao sétimo dia seguinte à data da sua celebração, entregando ou pondo à disposição a totalidade das quantias recebidas (art. 350.º do CT). Este direito não existe se as assinaturas forem objeto de reconhecimento presencial.'],
+        ['Documentos', 'O Empregador entrega ao Trabalhador o certificado de trabalho e os demais documentos devidos na cessação.']
+      ]);
+    }
+  });
+
+  /* ===================== FAMÍLIA E SUCESSÕES ===================== */
+  MINUTAS.push({
+    id: 'divorcio_mc', nome: 'Divórcio por mútuo consentimento na conservatória', area: 'Família e sucessões',
+    desc: 'Requerimento conjunto dos cônjuges ao conservador, com os acordos complementares.',
+    base: 'Modalidades e competência da conservatória: art. 1773.º do CC. Documentos e acordos que acompanham o requerimento: art. 1775.º, n.º 1 (relação de bens comuns ou partilha, responsabilidades parentais, alimentos ao cônjuge, casa de morada de família, convenção antenupcial). Conferência e apreciação dos acordos: art. 1776.º. Envio ao Ministério Público do acordo sobre filhos menores: art. 1776.º-A.',
+    campos: ident('c1_', 'Cônjuge 1').concat(ident('c2_', 'Cônjuge 2')).concat([
+      { k: 'casamento', l: 'Data e local do casamento, e conservatória do assento', ph: 'celebrado em 12 de junho de 2015, no Porto (assento n.º … da Conservatória do Registo Civil do Porto)' },
+      { k: 'regime', l: 'Regime de bens', t: 'select', o: ['comunhão de adquiridos', 'comunhão geral', 'separação de bens'] },
+      { k: 'conserv', l: 'Conservatória a que se dirige o pedido', ph: 'Conservatória do Registo Civil de Braga' },
+      { k: 'filhos', l: 'Filhos menores (nome e data de nascimento; um por linha)', t: 'area' },
+      { k: 'rp', l: 'Responsabilidades parentais', t: 'select', o: ['acordo junto (ver minuta própria)', 'já reguladas judicialmente — junta certidão', 'não há filhos menores'] },
+      { k: 'bens', l: 'Bens comuns e valores (um por linha)', t: 'area', ph: 'Fração autónoma «B», sita na Rua…, com o valor de 180 000 €' },
+      { k: 'alim', l: 'Alimentos entre cônjuges', ph: 'ambos prescindem de alimentos' },
+      { k: 'casa', l: 'Destino da casa de morada de família', ph: 'fica atribuída ao cônjuge 2, que suportará os encargos' },
+      { k: 'conv', l: 'Existe convenção antenupcial', t: 'check' }, LOC]),
+    gerar: function (p) {
+      var out = ['Ex.mo(a) Senhor(a) Conservador(a) do Registo Civil', _v(p.conserv, 'CONSERVATÓRIA'), '', _ident(p, 'c1_') + ', e', '', _ident(p, 'c2_') + ',', '',
+        'casados entre si, no regime de ' + (p.regime || 'comunhão de adquiridos') + ', por casamento ' + _v(p.casamento, 'DATA, LOCAL E ASSENTO') + ', vêm, ao abrigo dos arts. 1773.º, n.º 2, e 1775.º do Código Civil, requerer', '', 'DIVÓRCIO POR MÚTUO CONSENTIMENTO', '', 'declarando que é firme a vontade de ambos de dissolver o casamento e que estão de acordo quanto às questões seguintes:', '',
+        'A) BENS COMUNS — relação especificada, com os respetivos valores:'];
+      var b = _linhas(p.bens); if (p.regime === 'separação de bens' && !b.length) out.push('— Não existem bens comuns.'); else (b.length ? b : ['[BEM E VALOR]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'B) RESPONSABILIDADES PARENTAIS — ' + (p.rp === 'não há filhos menores' ? 'não existem filhos menores do casal.' : p.rp === 'já reguladas judicialmente — junta certidão' ? 'encontram-se reguladas por decisão judicial, de que se junta certidão.' : 'quanto aos filhos menores abaixo indicados, junta-se acordo sobre o exercício das responsabilidades parentais e alimentos:'));
+      if (p.rp !== 'não há filhos menores') _linhas(p.filhos).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'C) ALIMENTOS ENTRE CÔNJUGES — ' + _v(p.alim, 'ACORDO SOBRE ALIMENTOS') + '.', '', 'D) CASA DE MORADA DE FAMÍLIA — ' + _v(p.casa, 'DESTINO ACORDADO') + '.', '',
+        'E) CONVENÇÃO ANTENUPCIAL — ' + (p.conv ? 'junta-se certidão da escritura.' : 'não foi celebrada.'), '',
+        'Requerem a marcação da conferência prevista no art. 1776.º do Código Civil.', '', 'Juntam: certidão do assento de casamento' + (p.rp === 'não há filhos menores' ? '' : ', certidões de nascimento dos filhos') + ' e os acordos referidos.');
+      return assinar(p, out, ['O(A) Requerente,', 'O(A) Requerente,']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'acordo_rp', nome: 'Acordo de regulação das responsabilidades parentais', area: 'Família e sucessões',
+    desc: 'Residência, convívios, questões de particular importância e alimentos dos filhos menores.',
+    base: 'Exercício das responsabilidades parentais após o divórcio: art. 1906.º do CC (questões de particular importância exercidas em comum; atos da vida corrente pelo progenitor com quem o filho se encontra). Alimentos devidos ao filho: arts. 1905.º e 2003.º. Homologação recusada se o acordo não servir o interesse da criança: art. 1905.º, n.º 1. Processo tutelar: arts. 34.º e seguintes do RGPTC.',
+    campos: [{ k: 'p1', l: 'Progenitor 1 — nome' }, { k: 'p2', l: 'Progenitor 2 — nome' }, { k: 'filhos', l: 'Filho(s) — nome e data de nascimento (um por linha)', t: 'area' },
+      { k: 'resid', l: 'Residência', t: 'select', o: ['com o progenitor 1', 'com o progenitor 2', 'alternada, em semanas alternadas'] },
+      { k: 'convivio', l: 'Regime de convívios com o outro progenitor', t: 'area', ph: 'Fins de semana alternados, de sexta-feira à saída da escola até domingo às 20h00…' },
+      { k: 'ferias', l: 'Férias e datas festivas', t: 'area', ph: 'Metade das férias escolares de verão com cada progenitor; Natal e Ano Novo alternados…' },
+      { k: 'pensao', l: 'Pensão de alimentos mensal por filho (€)' }, { k: 'devedor', l: 'Progenitor que paga a pensão', t: 'select', o: ['progenitor 1', 'progenitor 2', 'não há pensão (residência alternada com despesas repartidas)'] },
+      { k: 'dia', l: 'Dia de pagamento', ph: 'até ao dia 8 de cada mês' }, { k: 'atual', l: 'Atualização anual', ph: 'de acordo com o índice de preços no consumidor publicado pelo INE' },
+      { k: 'extra', l: 'Repartição de despesas extraordinárias', ph: 'metade para cada progenitor, mediante apresentação do comprovativo' }, LOC],
+    gerar: function (p) {
+      var nf = _linhas(p.filhos), P1 = _v(p.p1, 'PROGENITOR 1'), P2 = _v(p.p2, 'PROGENITOR 2'), dev = p.devedor === 'progenitor 2' ? P2 : P1, res = p.resid === 'com o progenitor 2' ? P2 : P1;
+      var out = ['ACORDO SOBRE O EXERCÍCIO DAS RESPONSABILIDADES PARENTAIS', '', P1 + ' e ' + P2 + ', progenitores de:'];
+      (nf.length ? nf : ['[NOME DO FILHO], nascido(a) em [DATA]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'acordam no seguinte, tendo em vista o superior interesse da(s) criança(s):', '',
+        '1.ª Residência — ' + (p.resid === 'alternada, em semanas alternadas' ? 'a(s) criança(s) reside(m) alternadamente com cada um dos progenitores, por períodos semanais, com troca ao ' + '[DIA E HORA]' + '.' : 'a(s) criança(s) reside(m) com ' + res + '.'), '',
+        '2.ª Questões de particular importância — são decididas por ambos os progenitores, de comum acordo, salvo urgência manifesta, caso em que qualquer deles pode agir sozinho, informando o outro logo que possível. Os atos da vida corrente cabem ao progenitor com quem a criança se encontra em cada momento, que não pode contrariar as orientações educativas mais relevantes definidas por quem tem a residência habitual (art. 1906.º do CC).', '',
+        '3.ª Convívios — ' + _v(p.convivio, 'REGIME DE CONVÍVIOS') + '. Fica salvaguardado o contacto regular, por telefone ou videochamada, com o progenitor ausente.', '',
+        '4.ª Férias e datas festivas — ' + _v(p.ferias, 'REGIME DE FÉRIAS E DATAS FESTIVAS') + '.', '');
+      if (p.devedor === 'não há pensão (residência alternada com despesas repartidas)') out.push('5.ª Alimentos — cada progenitor suporta as despesas correntes durante o período em que a criança consigo reside, sendo as restantes despesas repartidas nos termos da cláusula seguinte.', '');
+      else out.push('5.ª Alimentos — ' + dev + ' entrega, a título de alimentos, a quantia mensal de ' + _euros(p.pensao) + ' por filho, ' + _v(p.dia, 'DIA DE PAGAMENTO') + ', por transferência para a conta indicada pelo outro progenitor, atualizável anualmente ' + _v(p.atual, 'CRITÉRIO DE ATUALIZAÇÃO') + '.', '');
+      out.push('6.ª Despesas extraordinárias — as despesas de saúde não comparticipadas, as escolares do início do ano letivo e as atividades extracurriculares acordadas são suportadas ' + _v(p.extra, 'CRITÉRIO DE REPARTIÇÃO') + '.', '',
+        '7.ª Alteração de morada — qualquer mudança de residência que interfira com este regime é comunicada ao outro progenitor com antecedência razoável.');
+      return assinar(p, out, ['O(A) Progenitor(a),', 'O(A) Progenitor(a),']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'inventario', nome: 'Requerimento de inventário e relação de bens', area: 'Família e sucessões',
+    desc: 'Inventário judicial para partilha da herança, apresentado pelo cabeça de casal, com relação de bens.',
+    base: 'Requerimento inicial do cabeça de casal: art. 1097.º do CPC (identificação do autor da herança, da qualidade de cabeça de casal, dos interessados, e junção da relação de bens, testamentos e escrituras de doação). Regras de valoração na relação de bens: art. 1098.º. Cabeça de casal: arts. 2079.º e 2080.º do CC.',
+    campos: [{ k: 'tribunal', l: 'Tribunal (juízo local cível do último domicílio do autor da herança)' }, { k: 'cc_nome', l: 'Cabeça de casal — identificação completa', t: 'area' },
+      { k: 'falecido', l: 'Autor da herança — nome, estado civil, data e lugar do óbito, último domicílio', t: 'area' },
+      { k: 'qualidade', l: 'Fundamento da qualidade de cabeça de casal', ph: 'cônjuge sobrevivo, não separado judicialmente (art. 2080.º, n.º 1, al. a), do CC)' },
+      { k: 'interessados', l: 'Interessados diretos na partilha e respetivas moradas (um por linha)', t: 'area' },
+      { k: 'testam', l: 'O autor da herança deixou testamento ou fez doações', t: 'check' },
+      { k: 'bens', l: 'Relação de bens: um por linha no formato «descrição | valor»', t: 'area', ph: 'Prédio urbano inscrito na matriz sob o art. 1234.º de Valongo | 95 000\nSaldo da conta n.º … no Banco … | 8 450' },
+      { k: 'passivo', l: 'Dívidas da herança: «descrição | valor» (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var rel = function (t, vazio) { var tot = 0, l = []; (_linhas(t).length ? _linhas(t) : [vazio]).forEach(function (x, i) { var s = x.split('|'); tot += num(s[1]); l.push('Verba n.º ' + (i + 1) + ' — ' + s[0].trim() + (s[1] ? ' — valor: ' + _euros(s[1].trim()) : '')); }); return { l: l, tot: tot }; };
+      var a = rel(p.bens, '[DESCRIÇÃO DO BEM] | [VALOR]'), pa = rel(p.passivo, '');
+      var out = ['Exmo.(a) Senhor(a) Juiz(a) de Direito', _v(p.tribunal, 'TRIBUNAL E JUÍZO'), '', _v(p.cc_nome, 'IDENTIFICAÇÃO DO CABEÇA DE CASAL') + ',', '', 'vem, nos termos dos arts. 1082.º e 1097.º do Código de Processo Civil, requerer', '', 'INVENTÁRIO', '', 'para partilha da herança aberta por óbito de ' + _v(p.falecido, 'AUTOR DA HERANÇA, DATA E LUGAR DO ÓBITO, ÚLTIMO DOMICÍLIO') + ', nos termos seguintes:', '',
+        '1.º', 'O requerente exerce as funções de cabeça de casal, na qualidade de ' + _v(p.qualidade, 'FUNDAMENTO') + '.', '', '2.º', 'São interessados diretos na partilha:'];
+      var it = _linhas(p.interessados); (it.length ? it : ['[NOME, RELAÇÃO COM O AUTOR DA HERANÇA E MORADA]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', '3.º', p.testam ? 'O autor da herança deixou disposições de última vontade e/ou realizou doações, cujas cópias se juntam.' : 'O autor da herança não deixou testamento nem realizou doações conhecidas do requerente.', '', 'RELAÇÃO DE BENS (art. 1098.º do CPC)', '', 'ATIVO:');
+      a.l.forEach(function (x) { out.push(x); });
+      out.push('Total do ativo: ' + (a.tot ? _euros(String(a.tot).replace('.', ',')) : '[TOTAL]'));
+      if (_linhas(p.passivo).length) { out.push('', 'PASSIVO:'); pa.l.forEach(function (x) { out.push(x); }); out.push('Total do passivo: ' + _euros(String(pa.tot).replace('.', ','))); }
+      out.push('', 'Requer a citação dos interessados para os termos do processo.', '', 'Valor: ' + (a.tot ? _euros(String(Math.max(a.tot - pa.tot, 0)).replace('.', ',')) : '[VALOR DOS BENS A PARTILHAR]') + '.', '', 'Junta: certidão de óbito, documentos comprovativos da qualidade de interessados, cadernetas prediais, extratos bancários, procuração forense e comprovativo da taxa de justiça.');
+      return assinar(p, out, ['O(A) Advogado(a),']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'testamento', nome: 'Testamento público (guião para o notário)', area: 'Família e sucessões',
+    desc: 'Disposições de última vontade a transmitir ao notário, respeitando a legítima dos herdeiros legitimários.',
+    base: 'Formas comuns: art. 2204.º do CC; testamento público lavrado pelo notário no seu livro de notas: art. 2205.º. Herdeiros legitimários e quotas: arts. 2156.º a 2161.º. Capacidade testamentária: arts. 2188.º e 2189.º. Revogabilidade: art. 2311.º.',
+    campos: [{ k: 'test', l: 'Testador(a) — identificação completa', t: 'area' }, { k: 'legitim', l: 'Herdeiros legitimários existentes (cônjuge, descendentes, ascendentes)', t: 'area' },
+      { k: 'disp', l: 'Disposições: uma por linha (herança, legados, quota disponível)', t: 'area', ph: 'Lega à sobrinha Beatriz Nunes o automóvel de matrícula …\nInstitui herdeiro da quota disponível o filho Duarte' },
+      { k: 'testamenteiro', l: 'Testamenteiro (opcional)' }, { k: 'revoga', l: 'Revoga testamentos anteriores', t: 'check' }, LOC],
+    gerar: function (p) {
+      var d = _linhas(p.disp), out = ['TESTAMENTO PÚBLICO — DISPOSIÇÕES A DECLARAR PERANTE O NOTÁRIO', '', 'TESTADOR(A): ' + _v(p.test, 'IDENTIFICAÇÃO COMPLETA') + '.', '', 'HERDEIROS LEGITIMÁRIOS: ' + _v(p.legitim, 'INDICAR OU DECLARAR QUE NÃO EXISTEM') + '.', '', 'DISPOSIÇÕES:'];
+      (d.length ? d : ['[DISPOSIÇÃO]']).forEach(function (x, i) { out.push((i + 1) + '. ' + x); });
+      if ((p.testamenteiro || '').trim()) out.push((d.length || 1) + 1 + '. Nomeia testamenteiro ' + p.testamenteiro.trim() + ', a quem confere os poderes legais.');
+      if (p.revoga) out.push('', 'Revoga todos os testamentos e disposições de última vontade anteriores.');
+      out.push('', 'Notas para a preparação:', '— As disposições que excedam a quota disponível ficam sujeitas a redução por inoficiosidade a pedido dos legitimários (arts. 2168.º e seguintes do CC).', '— O testamento é ato pessoal, insuscetível de ser feito por representante, e pode ser revogado a todo o tempo.', '— Levar documento de identificação do testador; se o notário o entender, intervêm testemunhas nos termos do Código do Notariado.', '— O texto definitivo é lavrado pelo notário: este guião serve apenas para organizar a vontade a declarar.');
+      return out.join('\n');
+    }
+  });
+
+  /* ===================== CONTRATOS E SOCIEDADES ===================== */
+  MINUTAS.push({
+    id: 'arrendamento', nome: 'Contrato de arrendamento para habitação', area: 'Contratos e sociedades',
+    desc: 'Arrendamento urbano habitacional com prazo certo, renda, caução e obras.',
+    base: 'Forma escrita: art. 1069.º do CC; aptidão do locado e elementos do contrato: art. 1070.º e DL n.º 160/2006. Prazo certo (mínimo de 1 ano, salvo arrendamentos de natureza transitória): art. 1095.º. Renovação e oposição: arts. 1096.º e 1097.º. Antecipação de rendas: art. 1076.º. Comunicação à AT pelo senhorio.',
+    campos: ident('s_', 'Senhorio').concat(ident('a_', 'Arrendatário')).concat([
+      { k: 'locado', l: 'Locado (morada, fração, artigo matricial, licença de utilização)', t: 'area' },
+      { k: 'renda', l: 'Renda mensal (€)' }, { k: 'pagar', l: 'Local / forma de pagamento', ph: 'transferência para o IBAN indicado pelo senhorio' },
+      { k: 'inicio', l: 'Data de início' }, { k: 'prazo', l: 'Prazo', ph: '3 anos' },
+      { k: 'caucao', l: 'Caução (€)' }, { k: 'antecip', l: 'Rendas pagas antecipadamente (n.º, máximo 3)' },
+      { k: 'renov', l: 'Renovação automática por períodos sucessivos', t: 'check' },
+      { k: 'animais', l: 'Regras sobre animais de companhia / sublocação', ph: 'sublocação proibida; animais de companhia permitidos' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE ARRENDAMENTO PARA HABITAÇÃO COM PRAZO CERTO', [['s_', 'Senhorio'], ['a_', 'Arrendatário']], 'É celebrado o presente contrato de arrendamento urbano para habitação, que se rege pelas cláusulas seguintes e pelo disposto nos arts. 1022.º e seguintes do Código Civil.', [
+        ['Objeto', 'O Senhorio dá de arrendamento ao Arrendatário o seguinte imóvel: ' + _v(p.locado, 'IDENTIFICAÇÃO DO LOCADO, ARTIGO MATRICIAL E LICENÇA DE UTILIZAÇÃO') + '.'],
+        ['Fim', 'O locado destina-se exclusivamente à habitação permanente do Arrendatário e do seu agregado familiar.'],
+        ['Prazo', 'O contrato tem início em ' + _v(p.inicio, 'DATA') + ' e é celebrado pelo prazo de ' + _v(p.prazo, 'PRAZO') + (p.renov ? ', renovando-se automaticamente no seu termo nos termos do art. 1096.º do CC, salvo oposição de qualquer das partes nos prazos legais.' : ', não se renovando no seu termo.')],
+        ['Renda', 'A renda mensal é de ' + _euros(p.renda) + ', vencendo-se no primeiro dia útil do mês anterior àquele a que respeita, e é paga por ' + _v(p.pagar, 'FORMA DE PAGAMENTO') + '. A renda é atualizada anualmente segundo o coeficiente legal publicado.'],
+        num(p.antecip) ? ['Antecipação de rendas', 'Na data da assinatura, o Arrendatário paga ' + p.antecip + ' renda(s) antecipada(s), de que o Senhorio dá quitação (art. 1076.º do CC).'] : null,
+        ['Caução', 'O Arrendatário entrega a quantia de ' + _euros(p.caucao) + ' a título de caução, a restituir no fim do contrato, deduzido o valor de danos ou rendas em falta.'],
+        ['Obras e conservação', 'As obras de conservação ordinária e extraordinária cabem ao Senhorio; o Arrendatário não pode fazer obras sem autorização escrita, salvo as de urgência previstas na lei.'],
+        ['Uso do locado', _v(p.animais, 'REGRAS SOBRE SUBLOCAÇÃO E ANIMAIS') + '.'],
+        ['Despesas', 'As despesas de consumo de água, eletricidade, gás e telecomunicações são da responsabilidade do Arrendatário; os encargos do condomínio e o IMI são do Senhorio.'],
+        ['Comunicações', 'As comunicações entre as partes são feitas por escrito, por carta registada com aviso de receção, para as moradas acima indicadas.']
+      ], 'O Senhorio procede à comunicação do contrato à Autoridade Tributária e ao pagamento do imposto do selo devido.');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'cpcv', nome: 'Contrato-promessa de compra e venda de imóvel', area: 'Contratos e sociedades',
+    desc: 'Promessa bilateral com sinal, prazo da escritura e, se pretendido, execução específica.',
+    base: 'Regime e forma (documento assinado pelas partes, com reconhecimento presencial das assinaturas e certificação da licença): art. 410.º do CC. Presunção de sinal: art. 441.º; efeitos do sinal: art. 442.º. Execução específica e convenção em contrário: art. 830.º. Eficácia real: art. 413.º.',
+    campos: ident('v_', 'Promitente-vendedor').concat(ident('c_', 'Promitente-comprador')).concat([
+      { k: 'imovel', l: 'Imóvel (descrição predial, artigo matricial, licença de utilização)', t: 'area' },
+      { k: 'preco', l: 'Preço (€)' }, { k: 'sinal', l: 'Sinal entregue na assinatura (€)' }, { k: 'reforco', l: 'Reforço de sinal (valor e data, opcional)' },
+      { k: 'escritura', l: 'Prazo para a escritura / DPA', ph: 'até 31 de março de 2027' },
+      { k: 'marca', l: 'Quem marca a escritura', t: 'select', o: ['o promitente-comprador', 'o promitente-vendedor'] },
+      { k: 'onus', l: 'O imóvel será vendido livre de ónus e encargos', t: 'check' },
+      { k: 'execesp', l: 'Admitir a execução específica apesar do sinal', t: 'check' },
+      { k: 'tradicao', l: 'Há entrega antecipada do imóvel (tradição)', t: 'check' }, LOC]),
+    gerar: function (p) {
+      var resto = num(p.preco) - num(p.sinal) - num((p.reforco || '').split(/\s/)[0]);
+      return contrato(p, 'CONTRATO-PROMESSA DE COMPRA E VENDA', [['v_', 'Promitente-vendedor'], ['c_', 'Promitente-comprador']], 'É celebrado o presente contrato-promessa, nos termos dos arts. 410.º e seguintes do Código Civil, que se rege pelas cláusulas seguintes.', [
+        ['Objeto', 'O Promitente-vendedor promete vender ao Promitente-comprador, que lhe promete comprar, o seguinte imóvel: ' + _v(p.imovel, 'DESCRIÇÃO PREDIAL, ARTIGO MATRICIAL E LICENÇA DE UTILIZAÇÃO') + (p.onus ? ', livre de quaisquer ónus, encargos ou responsabilidades.' : '.')],
+        ['Preço', 'O preço global é de ' + _euros(p.preco) + '.'],
+        ['Sinal e pagamento', 'Na data da assinatura, o Promitente-comprador entrega ' + _euros(p.sinal) + ' a título de sinal e princípio de pagamento, de que é dada quitação.' + ((p.reforco || '').trim() ? ' A título de reforço de sinal, entrega ' + p.reforco.trim() + '.' : '') + ' O remanescente' + (resto > 0 ? ', no valor de ' + _euros(String(resto).replace('.', ',')) + ',' : '') + ' é pago no ato da escritura.'],
+        ['Contrato prometido', 'A escritura pública ou o documento particular autenticado de compra e venda é celebrado ' + _v(p.escritura, 'PRAZO') + ', cabendo a ' + (p.marca || 'o promitente-comprador').replace(/^o /, 'o ') + ' a sua marcação, com aviso escrito à outra parte com, pelo menos, 15 dias de antecedência, indicando o dia, a hora e o local.'],
+        ['Incumprimento', 'Se o incumprimento definitivo for imputável ao Promitente-comprador, o Promitente-vendedor pode fazer seu o sinal; se for imputável ao Promitente-vendedor, o Promitente-comprador pode exigir o sinal em dobro' + (p.tradicao ? ' ou, havendo tradição da coisa, o seu valor à data do incumprimento, deduzido do preço' : '') + ' (art. 442.º do CC).'],
+        ['Execução específica', p.execesp ? 'As partes convencionam que, não obstante a existência de sinal, qualquer delas pode requerer a execução específica deste contrato, nos termos do art. 830.º do CC.' : 'As partes não afastam nem estipulam especialmente o regime do art. 830.º do CC, valendo a presunção legal decorrente da existência de sinal.'],
+        p.tradicao ? ['Tradição', 'O imóvel é entregue ao Promitente-comprador nesta data, que o passa a utilizar a título de mera tolerância até à celebração do contrato prometido.'] : null,
+        ['Forma', 'As assinaturas são reconhecidas presencialmente e certifica-se a existência da licença de utilização, nos termos do art. 410.º, n.º 3, do CC.']
+      ]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'prest_servicos', nome: 'Contrato de prestação de serviços', area: 'Contratos e sociedades',
+    desc: 'Prestação de serviços autónoma, com resultado, honorários, prazos e confidencialidade.',
+    base: 'Noção: art. 1154.º do CC; aplicação das regras do mandato às modalidades não reguladas: art. 1156.º. Cuidado com indícios de laboralidade (presunção do art. 12.º do CT). Cláusulas contratuais gerais, quando aplicável: DL n.º 446/85.',
+    campos: ident('c_', 'Cliente').concat(ident('p_', 'Prestador')).concat([
+      { k: 'servico', l: 'Serviços / resultado a proporcionar', t: 'area' }, { k: 'prazo', l: 'Prazo de execução ou duração', ph: 'de 1 de dezembro de 2026 a 31 de maio de 2027' },
+      { k: 'preco', l: 'Preço / honorários', ph: '2 400 € + IVA, pagos em três prestações mensais' }, { k: 'fatura', l: 'Prazo de pagamento das faturas', ph: '30 dias após a emissão' },
+      { k: 'denuncia', l: 'Pré-aviso de denúncia', ph: '30 dias' }, { k: 'conf', l: 'Incluir cláusula de confidencialidade e de propriedade dos resultados', t: 'check' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE PRESTAÇÃO DE SERVIÇOS', [['c_', 'Cliente'], ['p_', 'Prestador']], 'É celebrado o presente contrato de prestação de serviços, nos termos do art. 1154.º do Código Civil, que se rege pelas cláusulas seguintes.', [
+        ['Objeto', 'O Prestador obriga-se a proporcionar ao Cliente o seguinte resultado do seu trabalho: ' + _v(p.servico, 'DESCRIÇÃO DOS SERVIÇOS') + '.'],
+        ['Autonomia', 'O Prestador executa os serviços com autonomia técnica, com os seus próprios meios e sem sujeição a horário ou à direção do Cliente, que apenas define os objetivos a atingir.'],
+        ['Prazo', 'Os serviços são prestados ' + _v(p.prazo, 'PRAZO') + '.'],
+        ['Preço e pagamento', 'Como contrapartida, o Cliente paga ' + _v(p.preco, 'PREÇO') + ', mediante fatura, no prazo de ' + _v(p.fatura, 'PRAZO DE PAGAMENTO') + '. O atraso confere direito a juros de mora à taxa legal.'],
+        p.conf ? ['Confidencialidade e resultados', 'O Prestador guarda sigilo sobre a informação do Cliente a que tenha acesso, durante a vigência e nos três anos seguintes ao termo do contrato. Os resultados e materiais produzidos no âmbito do contrato pertencem ao Cliente após o pagamento integral do preço.'] : null,
+        ['Cessação', 'Qualquer das partes pode denunciar o contrato com o pré-aviso de ' + _v(p.denuncia, 'PRÉ-AVISO') + ', sendo devidos os serviços já prestados. O incumprimento grave permite a resolução imediata, por escrito.'],
+        ['Proteção de dados', 'Se o Prestador tratar dados pessoais por conta do Cliente, as partes celebram acordo de subcontratação nos termos do art. 28.º do RGPD.'],
+        ['Foro', 'Para os litígios emergentes deste contrato é competente o tribunal da comarca de ' + _v(p.local, 'LOCAL') + '.']
+      ]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'mutuo', nome: 'Contrato de mútuo (empréstimo)', area: 'Contratos e sociedades',
+    desc: 'Empréstimo de dinheiro entre particulares ou empresas, com plano de reembolso e juros.',
+    base: 'Noção: art. 1142.º do CC. Forma: acima de 2 500 € exige documento assinado pelo mutuário; acima de 25 000 €, escritura pública ou documento particular autenticado (art. 1143.º). Juros e usura: arts. 1145.º e 1146.º. Prazo: art. 1148.º. Imposto do selo sobre a utilização de crédito.',
+    campos: ident('m_', 'Mutuante').concat(ident('u_', 'Mutuário')).concat([
+      { k: 'valor', l: 'Capital mutuado (€)' }, { k: 'entrega', l: 'Forma de entrega', ph: 'transferência bancária realizada nesta data' },
+      { k: 'juro', l: 'Taxa de juro anual', ph: '4 %' }, { k: 'gratuito', l: 'Mútuo gratuito (sem juros)', t: 'check' },
+      { k: 'plano', l: 'Plano de reembolso', ph: '24 prestações mensais e sucessivas, vencendo-se a primeira em 5 de janeiro de 2027' },
+      { k: 'garantia', l: 'Garantia (opcional)', ph: 'fiança prestada por…' }, LOC]),
+    gerar: function (p) {
+      var v = num(p.valor), nota = v > 25000 ? 'Atenção: com capital superior a 25 000 €, a validade depende de escritura ou de documento particular autenticado (art. 1143.º do CC).' : v > 2500 ? 'Com capital superior a 2 500 €, o documento tem de ser assinado pelo mutuário (art. 1143.º do CC).' : '';
+      return contrato(p, 'CONTRATO DE MÚTUO', [['m_', 'Mutuante'], ['u_', 'Mutuário']], 'É celebrado o presente contrato de mútuo, nos termos dos arts. 1142.º e seguintes do Código Civil, que se rege pelas cláusulas seguintes.', [
+        ['Objeto', 'O Mutuante empresta ao Mutuário a quantia de ' + _euros(p.valor) + ', que este declara ter recebido por ' + _v(p.entrega, 'FORMA DE ENTREGA') + ', dando a respetiva quitação.'],
+        ['Juros', p.gratuito ? 'O mútuo é gratuito, não vencendo juros remuneratórios.' : 'O capital vence juros à taxa anual de ' + _v(p.juro, 'TAXA') + ', dentro dos limites do art. 1146.º do CC.'],
+        ['Reembolso', 'O Mutuário restitui o capital' + (p.gratuito ? '' : ' e os juros') + ' em ' + _v(p.plano, 'PLANO DE REEMBOLSO') + ', podendo antecipar total ou parcialmente o pagamento.'],
+        ['Incumprimento', 'A falta de pagamento de uma prestação importa o vencimento de todas (art. 781.º do CC), se o Mutuante o comunicar por escrito, concedendo ao Mutuário um prazo de 15 dias para regularizar.'],
+        (p.garantia || '').trim() ? ['Garantia', 'Em garantia do cumprimento: ' + p.garantia.trim() + '.'] : null,
+        ['Encargos', 'O imposto do selo e as demais despesas do contrato são suportados pelo Mutuário.']
+      ], nota);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'ata_ag', nome: 'Ata de assembleia geral (sociedade por quotas)', area: 'Contratos e sociedades',
+    desc: 'Ata de reunião de sócios com aprovação de contas, aplicação de resultados ou outras deliberações.',
+    base: 'Prova das deliberações e conteúdo mínimo da ata: art. 63.º do CSC. Convocatória nas sociedades por quotas (carta registada com 15 dias de antecedência, salvo exigência de outra forma): art. 248.º, n.º 3. Assembleia universal: art. 54.º. Aprovação de contas: arts. 65.º e 263.º.',
+    campos: [{ k: 'firma', l: 'Firma, sede, NIPC e capital social' }, { k: 'ata_n', l: 'N.º da ata' }, { k: 'dia', l: 'Data e hora da reunião' }, { k: 'lugar', l: 'Lugar da reunião' },
+      { k: 'pres', l: 'Presidente da mesa' }, { k: 'socios', l: 'Sócios presentes e valor nominal das quotas (um por linha)', t: 'area', ph: 'Ana Reis, titular de uma quota de 2 500 €\nPedro Vaz, titular de uma quota de 2 500 €' },
+      { k: 'universal', l: 'Assembleia universal (sem convocatória, todos presentes e de acordo)', t: 'check' },
+      { k: 'ordem', l: 'Ordem de trabalhos (um ponto por linha)', t: 'area', ph: 'Apreciar e votar o relatório de gestão e as contas do exercício de 2025\nDeliberar sobre a aplicação de resultados' },
+      { k: 'delib', l: 'Deliberação e votação de cada ponto (uma por linha, pela mesma ordem)', t: 'area', ph: 'Aprovado por unanimidade.\nResultado líquido de 12 300 € transferido para resultados transitados — aprovado por unanimidade.' }],
+    gerar: function (p) {
+      var o = _linhas(p.ordem), d = _linhas(p.delib), s = _linhas(p.socios);
+      var out = ['ATA N.º ' + _v(p.ata_n, 'N.º'), '', 'Aos ' + _v(p.dia, 'DIA E HORA') + ', reuniu em ' + _v(p.lugar, 'LUGAR') + ' a assembleia geral da sociedade ' + _v(p.firma, 'FIRMA, SEDE, NIPC E CAPITAL SOCIAL') + ', sob a presidência de ' + _v(p.pres, 'PRESIDENTE') + ', com a presença dos seguintes sócios:'];
+      (s.length ? s : ['[SÓCIO E VALOR NOMINAL DA QUOTA]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', p.universal ? 'Encontrando-se presente a totalidade do capital social e tendo todos os sócios concordado em reunir e tomar deliberações sobre os pontos abaixo indicados, a reunião realizou-se sem observância das formalidades prévias, nos termos do art. 54.º do CSC.' : 'A assembleia foi regularmente convocada por carta registada expedida com a antecedência legal, com a seguinte ordem de trabalhos:', '');
+      (o.length ? o : ['[PONTO DA ORDEM DE TRABALHOS]']).forEach(function (x, i) { out.push('Ponto ' + (i + 1) + ': ' + x); });
+      out.push('');
+      (o.length ? o : ['']).forEach(function (x, i) { out.push('Quanto ao ponto ' + (i + 1) + ', após discussão, foi deliberado: ' + (d[i] || '[TEOR DA DELIBERAÇÃO E RESULTADO DA VOTAÇÃO]')); });
+      out.push('', 'Nada mais havendo a tratar, foi encerrada a sessão, da qual se lavrou a presente ata, que vai ser assinada' + (p.universal ? ' por todos os sócios presentes.' : ' pelo presidente da mesa e pelos sócios presentes.'));
+      return out.concat([''], (s.length ? s : ['[SÓCIO]']).map(function (x) { return '_______________________________ (' + x.split(',')[0].trim() + ')'; })).join('\n');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'cessao_quotas', nome: 'Contrato de cessão de quota', area: 'Contratos e sociedades',
+    desc: 'Transmissão entre vivos de quota de sociedade por quotas, com consentimento da sociedade quando exigido.',
+    base: 'Forma escrita e consentimento da sociedade (dispensado entre cônjuges, ascendentes e descendentes ou sócios): art. 228.º do CSC. Eficácia perante a sociedade pela comunicação escrita: art. 228.º, n.º 3. Pedido de consentimento: art. 230.º. Registo comercial obrigatório.',
+    campos: ident('d_', 'Cedente').concat(ident('r_', 'Cessionário')).concat([
+      { k: 'soc', l: 'Sociedade (firma, sede, NIPC, capital)' }, { k: 'quota', l: 'Quota cedida (valor nominal)' }, { k: 'preco', l: 'Preço (€)' },
+      { k: 'pagto', l: 'Forma de pagamento', ph: 'pago integralmente nesta data por transferência bancária' },
+      { k: 'consent', l: 'Consentimento da sociedade', t: 'select', o: ['dado por deliberação dos sócios (junta ata)', 'dispensado — cessão entre sócios', 'dispensado — cessão entre cônjuges, ascendentes ou descendentes'] },
+      { k: 'renuncia', l: 'O cedente renuncia à gerência', t: 'check' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE CESSÃO DE QUOTA', [['d_', 'Cedente'], ['r_', 'Cessionário']], 'É celebrado o presente contrato de cessão de quota, nos termos do art. 228.º do Código das Sociedades Comerciais, que se rege pelas cláusulas seguintes.', [
+        ['Objeto', 'O Cedente é titular de uma quota com o valor nominal de ' + _euros(p.quota) + ' no capital da sociedade ' + _v(p.soc, 'FIRMA, SEDE, NIPC E CAPITAL') + ', que cede ao Cessionário, livre de ónus ou encargos, com todos os direitos e obrigações inerentes.'],
+        ['Preço', 'O preço da cessão é de ' + _euros(p.preco) + ', ' + _v(p.pagto, 'FORMA DE PAGAMENTO') + '.'],
+        ['Consentimento', p.consent && p.consent.indexOf('dispensado') === 0 ? 'O consentimento da sociedade é ' + p.consent + ' (art. 228.º, n.º 2, do CSC).' : 'A sociedade consentiu na cessão por deliberação dos sócios, cuja ata se anexa.'],
+        ['Declarações do Cedente', 'O Cedente declara que a quota se encontra integralmente realizada e que não existem prestações suplementares ou suprimentos por regularizar, salvo os que forem indicados em anexo.'],
+        p.renuncia ? ['Gerência', 'O Cedente renuncia, com efeitos imediatos, à gerência da sociedade, devendo a renúncia ser comunicada por escrito à sociedade e registada.'] : null,
+        ['Comunicação e registo', 'A cessão é comunicada por escrito à sociedade e promovida, no prazo legal, a respetiva inscrição no registo comercial, a cargo do Cessionário.']
+      ]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'nda', nome: 'Acordo de confidencialidade (NDA)', area: 'Contratos e sociedades',
+    desc: 'Proteção de informação confidencial trocada em negociações, unilateral ou recíproca.',
+    base: 'Liberdade contratual: art. 405.º do CC. Responsabilidade pré-contratual: art. 227.º. Cláusula penal: arts. 810.º a 812.º (redução equitativa). Segredos comerciais: arts. 313.º e seguintes do Código da Propriedade Industrial. Dados pessoais: RGPD.',
+    campos: ident('a_', 'Parte A').concat(ident('b_', 'Parte B')).concat([
+      { k: 'tipo', l: 'Tipo de acordo', t: 'select', o: ['recíproco', 'unilateral (só a Parte A divulga)'] },
+      { k: 'fim', l: 'Finalidade da troca de informação', ph: 'avaliação de uma possível parceria para distribuição de software jurídico' },
+      { k: 'duracao', l: 'Duração da obrigação de sigilo', ph: '5 anos após a última divulgação' },
+      { k: 'pena', l: 'Cláusula penal por violação (€, opcional)' }, LOC]),
+    gerar: function (p) {
+      var rec = (p.tipo || 'recíproco') === 'recíproco';
+      return contrato(p, 'ACORDO DE CONFIDENCIALIDADE', [['a_', 'Parte A'], ['b_', 'Parte B']], 'As partes pretendem trocar informação com a finalidade de ' + _v(p.fim, 'FINALIDADE') + ' e celebram o presente acordo, que se rege pelas cláusulas seguintes.', [
+        ['Informação confidencial', 'Considera-se confidencial toda a informação, em qualquer suporte, que ' + (rec ? 'uma parte revele à outra' : 'a Parte A revele à Parte B') + ' no âmbito da finalidade acima indicada, incluindo dados técnicos, comerciais, financeiros e de clientes, com exceção da que já seja pública sem violação deste acordo, já fosse conhecida licitamente pela parte recetora ou tenha de ser revelada por imposição legal ou judicial.'],
+        ['Obrigações', 'A parte recetora usa a informação apenas para a finalidade acordada, não a divulga a terceiros e limita o acesso aos colaboradores e consultores que dela necessitem, vinculando-os a deveres equivalentes.'],
+        ['Duração', 'As obrigações de sigilo vigoram durante ' + _v(p.duracao, 'DURAÇÃO') + '.'],
+        ['Devolução', 'Terminadas as negociações, ou a pedido da parte divulgadora, a informação é devolvida ou destruída, confirmando-se por escrito.'],
+        ['Ausência de outros compromissos', 'O presente acordo não obriga à celebração de qualquer contrato nem concede licença sobre direitos de propriedade intelectual.'],
+        num(p.pena) ? ['Cláusula penal', 'A violação do presente acordo obriga ao pagamento de ' + _euros(p.pena) + ' a título de cláusula penal, sem prejuízo da indemnização pelo dano excedente se assim for convencionado (art. 811.º do CC).'] : null,
+        ['Lei e foro', 'O acordo rege-se pela lei portuguesa, sendo competente o tribunal da comarca de ' + _v(p.local, 'LOCAL') + '.']
+      ]);
+    }
+  });
+
+  /* ===================== PRAZOS DAS MINUTAS JÁ EXISTENTES ===================== */
+  var PZ = {
+    contestacao: { d: 30, tipo: 'proc', ev: 'Data da citação', base: 'art. 569.º, n.º 1, do CPC' },
+    resposta: { d: 30, tipo: 'proc', ev: 'Data da notificação da contestação', base: 'art. 585.º do CPC', nota: 'Prazo da réplica. A resposta às exceções sem réplica faz-se, em regra, na audiência prévia ou no prazo fixado pelo juiz.' },
+    embargos: { d: 20, tipo: 'proc', ev: 'Data da citação do executado', base: 'art. 728.º, n.º 1, do CPC' },
+    recurso_civil: { d: 30, tipo: 'proc', ev: 'Data da notificação da decisão', base: 'art. 638.º, n.º 1, do CPC', nota: 'Processos urgentes e certas decisões têm prazo de 15 dias; reapreciação da prova gravada acresce 10 dias (art. 638.º, n.º 7).' },
+    rai: { d: 20, tipo: 'proc', ev: 'Data da notificação da acusação ou do arquivamento', base: 'art. 287.º, n.º 1, do CPP' },
+    contestacao_penal: { d: 20, tipo: 'proc', ev: 'Data da notificação do despacho que designa dia para julgamento', base: 'art. 311.º-B, n.º 1, do CPP' },
+    recurso_penal: { d: 30, tipo: 'proc', ev: 'Data da notificação ou do depósito da decisão', base: 'art. 411.º, n.º 1, do CPP' },
+    acusacao_assistente: { d: 10, tipo: 'proc', ev: 'Data da notificação da acusação do MP', base: 'art. 284.º, n.º 1, do CPP' },
+    acusacao_particular: { d: 10, tipo: 'proc', ev: 'Data da notificação do MP para acusar', base: 'art. 285.º, n.º 1, do CPP' },
+    pic: { d: 20, tipo: 'proc', ev: 'Data da notificação da acusação (lesado)', base: 'art. 77.º, n.os 2 e 3, do CPP', nota: 'Para o assistente, o pedido é deduzido no prazo da acusação (art. 77.º, n.º 1).' }
+  };
+  MINUTAS.forEach(function (m) { if (!m.prazo && PZ[m.id]) m.prazo = PZ[m.id]; });
+})();
+
 </script>
 <script>
 /* ---------- SERVIDOR LEXDESK (Supabase): contas, dados e ficheiros ---------- */
@@ -13485,7 +13928,7 @@ var PRESETS = [
   ['Embargos de executado (CPC)', 20, 'art. 728.º, n.º 1, do CPC'],
   ['Prazo supletivo geral (CPC)', 10, 'art. 149.º, n.º 1, do CPC'],
   ['Requerimento de abertura de instrução (CPP)', 20, 'art. 287.º, n.º 1, do CPP'],
-  ['Contestação do arguido (CPP)', 20, 'art. 315.º, n.º 1, do CPP'],
+  ['Contestação do arguido (CPP)', 20, 'art. 311.º-B, n.º 1, do CPP'],
   ['Recurso — prazo geral (CPP)', 30, 'art. 411.º, n.º 1, do CPP'],
   ['Prazo supletivo geral (CPP)', 10, 'art. 105.º, n.º 1, do CPP']
 ];
@@ -17059,7 +17502,7 @@ function escModal() {
 A['esc-editar'] = function () { escModal(); };
 A['esc-guardar'] = function () { var d = {}; ['adv', 'ced', 'advmorada', 'tel', 'email', 'local'].forEach(function (k) { var e = $('#esc-' + k); d[k] = e ? e.value.trim().slice(0, 200) : ''; }); lsSet('lexdesk_escritorio', JSON.stringify(d)); closeModal(); toast('Dados do escritório guardados.'); render(); };
 A['esc-limpar'] = function () { lsSet('lexdesk_escritorio', ''); closeModal(); toast('Dados do escritório apagados.'); render(); };
-var MIN_AREAS = ['Geral', 'Processo Civil', 'Cobrança e execução', 'Recursos', 'Processo Penal', 'Cartas e comunicações'];
+var MIN_AREAS = ['Geral', 'Processo Civil', 'Cobrança e execução', 'Recursos', 'Processo Penal', 'Trabalho', 'Família e sucessões', 'Contratos e sociedades', 'Cartas e comunicações'];
 vMinutas = function () {
   var d = escDados(), f = S.minArea || 'Todas', areas = ['Todas'].concat(MIN_AREAS.filter(function (a) { return MINUTAS.some(function (m) { return m.area === a; }); })).concat(MINUTAS.map(function (m) { return m.area; }).filter(function (a, i, l) { return MIN_AREAS.indexOf(a) < 0 && l.indexOf(a) === i; }));
   var h = '<div class="head"><div><h1>Gerador de minutas</h1><p class="sub">' + MINUTAS.length + ' modelos para estudantes e profissionais. Preencha os campos e obtenha a peça estruturada, pronta a rever, copiar ou descarregar em Word.</p></div></div>';
@@ -17079,8 +17522,38 @@ var _vMinutaESC = vMinuta;
 vMinuta = function () {
   var h = _vMinutaESC();
   var aviso = escTem() ? '<div class="note min-esc-n">✓ Assinatura e dados do mandatário preenchidos com os <button class="lnk" data-a="esc-editar">dados do escritório</button>.</div>' : '<div class="note min-esc-n">Dica: guarde os <button class="lnk" data-a="esc-editar">dados do escritório</button> para que a assinatura seja preenchida automaticamente.</div>';
-  return h.replace('<div class="split">', aviso + '<div class="split">');
+  return h.replace('<div class="split">', aviso + minPzCard() + '<div class="split">');
 };
+/* ---------- prazo calculado dentro de cada minuta ---------- */
+function minPzCalc(pz, ini) {
+  var d0 = new Date(ini + 'T00:00:00'); if (isNaN(d0)) return null;
+  var o = { extra: [], urgente: false, carnaval: false };
+  if (pz.tipo === 'proc') return calcPrazo({ inicio: d0, dias: pz.d, dilacao: 0, urgente: false, carnaval: false, extra: [] });
+  var d = new Date(d0), n = 0, log = [];
+  if (pz.tipo === 'uteis') { while (n < pz.d) { d = somaDias(d, 1); var w = d.getDay(), f = feriados(d.getFullYear())[ymd(d)]; if (w && w !== 6 && !f) n++; } return { termo: d, log: ['Contagem em dias úteis: excluem-se sábados, domingos e feriados nacionais.'] }; }
+  d = somaDias(d, pz.d); var t = new Date(d), mot;
+  if (pz.juizo) while ((mot = encerrado(t, o))) { log.push(dataCurta(ymd(t)) + ': tribunais encerrados (' + mot + ') — o termo passa para o dia útil seguinte.'); t = somaDias(t, 1); }
+  return { termo: t, log: ['Prazo substantivo, contado de forma contínua (art. 279.º do CC).'].concat(log) };
+}
+function minPzRes(pz, ini) {
+  var r = ini ? minPzCalc(pz, ini) : null; if (!r) return '<span style="color:var(--muted)">Indique a data para calcular o termo.</span>';
+  var h = '<b>Termo do prazo: ' + esc(dataCurta(ymd(r.termo))) + '</b>';
+  if (r.multa) h += '<br><span style="font-size:13px">Com multa (art. 139.º, n.º 5, do CPC / art. 107.º-A do CPP): ' + r.multa.map(function (x) { return esc(dataCurta(ymd(x))); }).join(', ') + '.</span>';
+  if (r.log.length) h += '<ul style="margin:6px 0 0;padding-left:18px;font-size:13px">' + r.log.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>';
+  return h;
+}
+function minPzCard() {
+  var m = minDef(), pz = m && m.prazo; if (!pz) return '';
+  S.minPz = S.minPz || {}; var ini = S.minPz[m.id] || '';
+  return '<div class="card min-pz" style="gap:8px;margin-bottom:14px"><h2 style="font-size:16px">⏱ Prazo: ' + pz.d + (pz.tipo === 'uteis' ? ' dias úteis' : ' dias') + ' <span style="font-weight:400;font-size:13px;color:var(--muted)">(' + esc(pz.base) + ')</span></h2>' +
+    (pz.nota ? '<p style="margin:0;font-size:13px;color:var(--muted)">' + esc(pz.nota) + '</p>' : '') +
+    '<label class="f" style="max-width:260px">' + esc(pz.ev) + '<input class="in" type="date" id="min-pz-ini" value="' + esc(ini) + '"></label><div id="min-pz-res">' + minPzRes(pz, ini) + '</div>' +
+    '<span style="font-size:12px;color:var(--muted)">' + (pz.tipo === 'proc' ? 'Ferramenta de apoio: confirme a data em que a citação ou notificação se considera efetuada, a eventual dilação e se o processo é urgente (nesse caso use o contador de prazos).' : 'Ferramenta de apoio: confirme sempre a contagem aplicável ao caso concreto.') + '</span></div>';
+}
+document.addEventListener('change', function (ev) {
+  if (ev.target.id !== 'min-pz-ini') return; var m = minDef(); if (!m || !m.prazo) return;
+  S.minPz = S.minPz || {}; S.minPz[m.id] = ev.target.value; var r = $('#min-pz-res'); if (r) r.innerHTML = minPzRes(m.prazo, ev.target.value);
+});
 
 /* ---------- MAPA DO PROCESSO PENAL (fases, quem decide, prazos e reações) ---------- */
 var MPP = [
@@ -18052,7 +18525,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='dbd59f50ff1f';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='cced234a31d4';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
