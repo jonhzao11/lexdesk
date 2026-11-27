@@ -2173,6 +2173,84 @@ body.bvp .main>.topbar{display:none!important}
 @media(max-width:520px){body.n2 .main>.topbar{justify-content:flex-end;left:auto!important;gap:6px}body.n2 .main>.topbar .btn.sm:not(.wine){display:none}}
 @media(max-width:400px){.tn-brand .word{display:none}}
 
+/* ===== Início do mestrado: painel da dissertação ===== */
+.ms-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ms-grid>.ms-capsc,.ms-grid>.ms-prov{grid-column:1/-1}
+.ms-c{animation:msIn .55s cubic-bezier(.2,.8,.2,1) both}
+.ms-grid>.ms-c:nth-child(2){animation-delay:.06s}.ms-grid>.ms-c:nth-child(3){animation-delay:.12s}.ms-grid>.ms-c:nth-child(4){animation-delay:.18s}.ms-grid>.ms-c:nth-child(5){animation-delay:.24s}.ms-grid>.ms-c:nth-child(6){animation-delay:.3s}.ms-grid>.ms-c:nth-child(7){animation-delay:.36s}
+@keyframes msIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ms-c .chip.gray{background:rgba(120,128,150,.14);color:var(--muted)}.ms-c .chip.blue{background:rgba(30,58,95,.1);color:#1E3A5F}.ms-c .chip.ok{background:rgba(31,122,74,.12);color:#1F7A4A}
+.ms-st{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:4px}
+.ms-vazio,.ms-nota,.ms-mais{font-size:13px;color:var(--muted);line-height:1.5}
+/* destaque com fases */
+.ms-dest{gap:8px}.ms-dest .bt-t{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ms-meta{display:flex;flex-direction:column;gap:5px;font-size:12.5px;opacity:.9}.ms-meta .bar{height:7px}
+.ms-fases{display:flex;gap:0;margin:6px 0 4px;position:relative}
+.ms-f{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:0;color:inherit;font:inherit;font-size:10.5px;cursor:pointer;position:relative;padding:0 2px;opacity:.62;transition:opacity .2s}
+.ms-f:hover,.ms-f.on,.ms-f.ok{opacity:1}
+.ms-f i{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;background:transparent;position:relative;z-index:1;transition:transform .25s,background .25s}
+.ms-f:before{content:"";position:absolute;top:6px;left:-50%;right:50%;height:2px;background:currentColor;opacity:.35}
+.ms-f:first-child:before{display:none}
+.ms-f.ok i{background:#E2C275;border-color:#E2C275}.ms-f.ok:before,.ms-f.on:before{opacity:.9;background:#E2C275}
+.ms-f.on i{background:#fff;border-color:#E2C275;box-shadow:0 0 0 4px rgba(226,194,117,.3);animation:msPulse 2.2s ease-in-out infinite}
+.ms-f span{text-align:center;line-height:1.15}
+@keyframes msPulse{50%{box-shadow:0 0 0 8px rgba(226,194,117,.08)}}
+/* capítulos */
+.ms-caps{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.ms-cap{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card,#fff);text-align:left;cursor:pointer;font:inherit;color:inherit;transition:transform .18s,box-shadow .18s,border-color .18s;animation:msIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.05s)}
+.ms-cap:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(14,18,34,.35);border-color:rgba(123,30,43,.35)}
+.ms-cn{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--wine-soft);color:var(--wine);font-weight:800}
+.ms-ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.ms-ct b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms-ct>span{font-size:12px;color:var(--muted)}.ms-ct .bar{height:6px}
+.ms-c .bar i,.ms-dest .bar i{animation:msBar 1s cubic-bezier(.2,.8,.2,1) both .2s}
+@keyframes msBar{from{width:0}}
+/* orientador */
+.ms-reu{display:flex;gap:14px;align-items:flex-start}
+.ms-reu-d{flex:0 0 62px;height:62px;border-radius:16px;background:linear-gradient(135deg,#7B1E2B,#1E3A5F);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.ms-reu-d b{font-size:24px}.ms-reu-d small{font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-top:3px;opacity:.85}
+.ms-reu-t{display:flex;flex-direction:column;gap:3px;font-size:14px;min-width:0}.ms-ult{font-size:12.5px;color:var(--muted)}
+.ms-tf,.ms-chk{display:flex;flex-direction:column;gap:6px}
+.ms-ti{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;cursor:pointer;transition:background .2s}
+.ms-ti:hover{background:rgba(123,30,43,.04)}
+.ms-ti input{width:18px;height:18px;accent-color:#7B1E2B;flex:0 0 auto}.ms-ti span{flex:1}
+.ms-ti.ok span{text-decoration:line-through;opacity:.55}
+.ms-ti .icon-btn{opacity:0;transition:opacity .2s}.ms-ti:hover .icon-btn{opacity:1}
+.ms-chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+/* bibliografia */
+.ms-funil{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ms-fu{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:rgba(123,30,43,.04)}
+.ms-fu b{font-size:24px;font-family:var(--serif);line-height:1}.ms-fu span{font-size:12px;color:var(--muted)}.ms-fu .bar{height:5px}
+.ms-tipos{display:flex;flex-wrap:wrap;gap:6px}
+.ms-normas{display:flex;flex-wrap:wrap;gap:6px}
+.ms-normas button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:6px 12px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;color:inherit;transition:all .2s}
+.ms-normas button.on{background:#7B1E2B;border-color:#7B1E2B;color:#fff}
+.ms-ex{padding:12px 14px;border-left:3px solid #C8962F;background:rgba(200,150,47,.07);border-radius:0 12px 12px 0}.ms-ex p{margin:4px 0 0;font-size:13.5px;line-height:1.5}
+.ms-flags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.ms-flags button{border:1px solid var(--line);background:transparent;border-radius:99px;padding:2px 9px;font:inherit;font-size:11.5px;cursor:pointer;color:var(--muted)}
+.ms-flags button.on{background:rgba(31,122,74,.12);border-color:transparent;color:#1F7A4A;font-weight:700}
+.ms-lei{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;padding-top:4px}.ms-lei label{display:flex;align-items:center;gap:6px}
+.ms-bt{flex-wrap:wrap}
+/* escrita */
+.ms-esc-k{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ms-esc-k>div{display:flex;flex-direction:column}.ms-esc-k b{font-family:var(--serif);font-size:28px;line-height:1}.ms-esc-k span{font-size:12px;color:var(--muted)}
+.ms-esc{position:relative;height:120px;display:grid;grid-template-columns:repeat(14,1fr);gap:5px;align-items:end;padding-top:8px}
+.ms-eb{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}
+.ms-eb i{width:100%;max-width:22px;height:calc(var(--h) * .82);border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,#B8475A,#7B1E2B);transform-origin:bottom;animation:msGrow .7s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.035s)}
+.ms-eb.ok i{background:linear-gradient(180deg,#E2C275,#C8962F)}
+.ms-eb.hj small{color:#7B1E2B;font-weight:800}
+.ms-eb small{font-size:10px;color:var(--muted)}
+.ms-el{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(200,150,47,.8);font-size:10px;color:#A0781F;text-align:right;line-height:0;padding-top:0}
+@keyframes msGrow{from{transform:scaleY(0)}}
+/* ECTS */
+.ms-anel{grid-template-columns:auto 1fr!important;display:grid!important;align-items:center;gap:16px}
+.ms-anel .ring{width:130px;height:130px}
+.ms-uc-k{display:flex;flex-direction:column;gap:2px}.ms-uc-k span{font-size:12px;color:var(--muted)}.ms-uc-k b{font-family:var(--serif);font-size:34px;line-height:1.05}.ms-uc-k small{font-size:12px;color:var(--muted)}
+.ms-perg{margin:10px 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+@media(max-width:900px){.ms-grid{grid-template-columns:1fr}.ms-chk{grid-template-columns:1fr}}
+@media(max-width:520px){.ms-funil{grid-template-columns:repeat(2,1fr)}.ms-f span{font-size:9px}.ms-esc-k b{font-size:22px}.ms-reu-d{flex-basis:52px;height:52px}}
+@media(prefers-reduced-motion:reduce){.ms-c,.ms-cap,.ms-eb i,.ms-c .bar i,.ms-f.on i{animation:none!important}}
+.ms-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.ms-col>.ms-c:nth-child(2){animation-delay:.12s}.ms-col>.ms-c:nth-child(3){animation-delay:.2s}
+
 </style>
 </head>
 <body>
@@ -17754,6 +17832,311 @@ document.addEventListener('change', function (ev) {
   S.minPz = S.minPz || {}; S.minPz[m.id] = ev.target.value; var r = $('#min-pz-res'); if (r) r.innerHTML = minPzRes(m.prazo, ev.target.value);
 });
 
+/* ===== LEXDESK — Início do mestrado: o painel da dissertação ===== */
+var MS_FASES = [['projeto', 'Projeto'], ['invest', 'Investigação'], ['redacao', 'Redação'], ['revisao', 'Revisão'], ['entrega', 'Entrega'], ['provas', 'Provas públicas']];
+var MS_CHECK = [
+  ['form', 'Formatação conforme as normas da faculdade (margens, letra, espaçamento, numeração)'],
+  ['capa', 'Capa e folha de rosto com os elementos exigidos'],
+  ['resumo', 'Resumo e abstract, com palavras-chave nas duas línguas'],
+  ['indice', 'Índice e lista de abreviaturas atualizados'],
+  ['cit', 'Citações e notas de rodapé uniformes, na norma escolhida'],
+  ['bib', 'Bibliografia final conferida com as obras citadas'],
+  ['jur', 'Jurisprudência citada com tribunal, data e número de processo'],
+  ['orig', 'Verificação de originalidade (antiplágio) realizada'],
+  ['orient', 'Versão final aprovada pelo orientador'],
+  ['decl', 'Declarações de originalidade e de autorização de depósito assinadas'],
+  ['dep', 'Depósito feito nos serviços académicos (papel e/ou digital)'],
+  ['juri', 'Júri nomeado e data das provas conhecida'],
+  ['apres', 'Apresentação preparada (10 a 20 minutos, conforme o regulamento)'],
+  ['sim', 'Simulação da defesa com respostas às perguntas prováveis']
+];
+var MS_PERG = ['Porque escolheu este tema e qual a sua utilidade prática?', 'Qual é a pergunta de investigação e a que conclusão chegou?', 'Que posição doutrinária ou jurisprudencial contraria a sua tese e como responde?', 'Que método seguiu e quais os limites do trabalho?', 'Se a lei fosse alterada amanhã, a sua conclusão mantinha-se?', 'O que faria de diferente se começasse de novo?'];
+
+function msD() {
+  var d = clone(diss());
+  ['capitulos', 'reunioes', 'prazos', 'biblio', 'tarefas', 'temas', 'ucs'].forEach(function (k) { if (!Array.isArray(d[k])) d[k] = []; });
+  d.escrita = d.escrita || { meta: 0, log: {} }; d.escrita.log = d.escrita.log || {};
+  d.check = d.check || {}; d.fase = d.fase || 'projeto';
+  return d;
+}
+function msGuardar(d) { dissGuardar(d); }
+function msPal(d) { return d.capitulos.reduce(function (s, c) { return s + (Number(c.palavras) || 0); }, 0); }
+function msSerie(d) {
+  var n = 0, x = hoje0(), log = d.escrita.log;
+  if (!(log[ymd(x)] > 0)) x.setDate(x.getDate() - 1);
+  while (log[ymd(x)] > 0) { n++; x.setDate(x.getDate() - 1); }
+  return { n: n, hoje: log[ymd(new Date())] || 0 };
+}
+function msFaseI(d) { var i = MS_FASES.findIndex(function (f) { return f[0] === d.fase; }); return i < 0 ? 0 : i; }
+
+/* ----- faixa «Em destaque»: contagem para a entrega e fases ----- */
+function msDestaque(d) {
+  var fi = msFaseI(d), n = d.entrega ? diasAte(d.entrega) : null, tot = msPal(d), p = d.metaPalavras ? Math.min(100, Math.round(100 * tot / d.metaPalavras)) : 0;
+  var passos = '<div class="ms-fases" role="list">' + MS_FASES.map(function (f, i) { return '<button role="listitem" class="ms-f' + (i < fi ? ' ok' : i === fi ? ' on' : '') + '" data-a="ms-fase" data-id="' + f[0] + '" title="Marcar a fase «' + f[1] + '»"><i></i><span>' + f[1] + '</span></button>'; }).join('') + '</div>';
+  var topo = n == null ? '<b class="bt-n sm">Sem data de entrega</b><span class="bt-s">Indique a data de entrega para ver a contagem decrescente.</span>'
+    : n < 0 ? '<b class="bt-n sm">Prazo ultrapassado</b><span class="bt-s">A entrega estava marcada para ' + dataLonga(d.entrega) + '.</span>'
+      : '<b class="bt-n"' + (n > 1 ? ' data-count="' + n + '"' : '') + '>' + (n === 0 ? 'Hoje' : n === 1 ? 'Amanhã' : n) + '</b>' + (n > 1 ? '<span class="bt-u">dias para a entrega</span>' : '') + '<span class="bt-t">' + esc(d.titulo || 'Dissertação de mestrado') + '</span>';
+  return '<div class="bt bt-dest ms-dest"><span class="bt-l">Em destaque · Dissertação</span>' + topo +
+    (d.metaPalavras ? '<div class="ms-meta"><div class="bar"><i style="width:' + p + '%"></i></div><span>' + tot.toLocaleString('pt-PT') + ' de ' + Number(d.metaPalavras).toLocaleString('pt-PT') + ' palavras · ' + p + '%</span></div>' : '') +
+    passos + '<div class="row"><button class="bt-p" data-a="ds-dados">' + (d.entrega ? 'Editar dados' : 'Definir entrega') + '</button><button class="bt-p" data-a="ms-abrir" data-id="cap">Abrir dissertação</button></div></div>';
+}
+function msTiles(d) {
+  var tot = msPal(d), sr = msSerie(d), feitos = d.capitulos.filter(function (c) { return c.estado === 3; }).length, cit = d.biblio.filter(function (b) { return b.citado; }).length;
+  return bt('Palavras escritas', tot, d.metaPalavras ? Math.min(100, Math.round(100 * tot / d.metaPalavras)) + '% da meta' : 'Defina uma meta de palavras', 'dissertacao', 'Capítulos', 'ms-abrir-cap') +
+    bt('Dias seguidos a escrever', sr.n, sr.hoje ? 'Hoje: ' + sr.hoje + ' palavras ✓' : 'Registe a escrita de hoje', 'dissertacao', 'Registar', 'ms-esc') +
+    bt('Capítulos fechados', feitos, 'de ' + d.capitulos.length + ' capítulos', 'dissertacao', 'Ver', 'ms-abrir-cap') +
+    bt('Bibliografia', d.biblio.length, cit + ' citadas · ' + d.biblio.filter(function (b) { return b.lido; }).length + ' lidas', 'dissertacao', 'Citar', 'ms-abrir-bib');
+}
+
+/* ----- blocos ----- */
+function msCard(id, tit, acoes, corpo, extra) { return '<section class="card ms-c ms-' + id + '"' + (extra || '') + '><div class="row" style="justify-content:space-between;gap:8px"><h2>' + tit + '</h2><div class="row" style="gap:6px">' + acoes + '</div></div>' + corpo + '</section>'; }
+function msCapitulos(d) {
+  var cor = ['gray', 'blue', 'wine', 'ok'];
+  var corpo = d.capitulos.length ? '<div class="ms-caps">' + d.capitulos.map(function (c, i) {
+    var p = c.meta ? Math.min(100, Math.round(100 * (Number(c.palavras) || 0) / c.meta)) : (c.estado === 3 ? 100 : c.estado * 30);
+    return '<button class="ms-cap" data-a="ds-cap-edit" data-id="' + c.id + '" style="--i:' + i + '"><span class="ms-cn">' + (i + 1) + '</span><span class="ms-ct"><b>' + esc(c.titulo) + '</b><span>' + (Number(c.palavras) || 0).toLocaleString('pt-PT') + (c.meta ? ' / ' + Number(c.meta).toLocaleString('pt-PT') : '') + ' palavras</span><div class="bar"><i style="width:' + p + '%"></i></div></span><span class="chip ' + cor[c.estado || 0] + '">' + EST_CAP[c.estado || 0] + '</span></button>';
+  }).join('') + '</div>' : '<div class="empty"><span>Divida a dissertação em capítulos e acompanhe as palavras de cada um. Ex.: Introdução, Enquadramento, Análise jurisprudencial, Conclusões.</span></div>';
+  return msCard('capsc', 'Capítulos', '<button class="btn sm wine" data-a="ds-cap-novo">' + I.plus + 'Capítulo</button>', corpo);
+}
+function msOrientador(d) {
+  var hoje = ymd(new Date()), prox = d.proxReuniao && d.proxReuniao >= hoje ? d.proxReuniao : null;
+  var ult = d.reunioes.slice().sort(function (a, b) { return b.data.localeCompare(a.data); })[0];
+  var tf = d.tarefas.slice().sort(function (a, b) { return (a.feito ? 1 : 0) - (b.feito ? 1 : 0); });
+  var corpo = '<div class="ms-reu"><div class="ms-reu-d">' + (prox ? '<b>' + Number(prox.slice(8)) + '</b><small>' + ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'][Number(prox.slice(5, 7)) - 1] + '</small>' : '<b>—</b><small>sem data</small>') + '</div><div class="ms-reu-t"><span class="eyebrow">Próxima reunião' + (d.orientador ? ' com ' + esc(d.orientador) : '') + '</span><span>' + (prox ? faltam(prox) : 'Marque a próxima reunião com o orientador.') + '</span>' + (ult ? '<span class="ms-ult">Última (' + dataCurta(ult.data) + '): ' + esc((ult.notas || '').slice(0, 120)) + ((ult.notas || '').length > 120 ? '…' : '') + '</span>' : '') + '</div></div>' +
+    '<div class="ms-st">Tarefas combinadas</div>' + (tf.length ? '<div class="ms-tf">' + tf.slice(0, 6).map(function (t) { return '<label class="ms-ti' + (t.feito ? ' ok' : '') + '"><input type="checkbox" data-ms-tf="' + t.id + '"' + (t.feito ? ' checked' : '') + '><span>' + esc(t.txt) + '</span><button class="icon-btn" data-a="ms-tf-del" data-id="' + t.id + '" aria-label="Apagar tarefa">' + I.trash + '</button></label>'; }).join('') + '</div>' + (tf.length > 6 ? '<span class="ms-mais">+ ' + (tf.length - 6) + ' tarefas</span>' : '') : '<span class="ms-vazio">Sem tarefas. Registe o que ficou combinado em cada reunião.</span>');
+  return msCard('orient', 'Orientador', '<button class="btn sm" data-a="ms-reu-data">Marcar reunião</button><button class="btn sm" data-a="ds-reu-novo">Registar reunião</button><button class="btn sm wine" data-a="ms-tf-novo">' + I.plus + 'Tarefa</button>', corpo);
+}
+function msBiblioCard(d) {
+  var n = d.biblio.length, c = function (k) { return d.biblio.filter(function (b) { return b[k]; }).length; };
+  var tipos = {}; d.biblio.forEach(function (b) { tipos[b.tipo || 'livro'] = (tipos[b.tipo || 'livro'] || 0) + 1; });
+  var est = S.dsCit || 'np';
+  var corpo = '<div class="ms-funil">' + [['Referências', n], ['Lidas', c('lido')], ['Fichadas', c('fichado')], ['Citadas', c('citado')]].map(function (x) { var p = n ? Math.round(100 * x[1] / n) : 0; return '<div class="ms-fu"><b data-count="' + x[1] + '">' + x[1] + '</b><span>' + x[0] + '</span><div class="bar"><i style="width:' + (x[0] === 'Referências' ? (n ? 100 : 0) : p) + '%"></i></div></div>'; }).join('') + '</div>' +
+    (n ? '<div class="ms-tipos">' + Object.keys(tipos).map(function (k) { return '<span class="chip gray">' + esc((BIB_TIPOS.filter(function (t) { return t[0] === k; })[0] || [k, k])[1]) + ' · ' + tipos[k] + '</span>'; }).join('') + '</div>' : '') +
+    '<div class="ms-st">Norma de citação</div><div class="ms-normas">' + CIT_NORMAS.map(function (x) { return '<button class="' + (est === x[0] ? 'on' : '') + '" data-a="ms-cit" data-id="' + x[0] + '" title="' + esc(x[2]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    (n ? '<div class="ms-ex"><span class="eyebrow">Exemplo na norma escolhida</span><p>' + citar(d.biblio[d.biblio.length - 1], est) + '</p></div>' : '<span class="ms-vazio">Acrescente livros, capítulos, artigos, acórdãos, legislação, teses e páginas web: as referências são formatadas automaticamente.</span>');
+  return msCard('bib', 'Bibliografia e fontes', '<button class="btn sm" data-a="ms-abrir-bib">Ver todas</button><button class="btn sm wine" data-a="ds-bib-novo">' + I.plus + 'Referência</button>', corpo);
+}
+function msAlertas(d) {
+  var kw = d.temas.map(norm).filter(Boolean), l = [];
+  if (kw.length && typeof updates === 'function') l = updates().filter(function (u) { var t = norm((u.titulo || '') + ' ' + (u.resumo || '') + ' ' + (u.area || '')); return kw.some(function (k) { return t.indexOf(k) >= 0; }); }).slice(0, 4);
+  var corpo = (kw.length ? '<div class="ms-tipos">' + d.temas.map(function (t) { return '<span class="chip blue">' + esc(t) + '</span>'; }).join('') + '</div>' : '') +
+    (!kw.length ? '<span class="ms-vazio">Indique as palavras-chave da sua tese (ex.: «responsabilidade civil», «inteligência artificial», «arrendamento») para ver aqui as novidades legislativas e os acórdãos sobre o tema.</span>'
+      : l.length ? '<div class="list">' + l.map(function (u) { return '<button class="li" data-a="upd-open" data-id="' + esc(u.id) + '"><span class="tx"><b>' + esc(u.titulo || '') + '</b><span>' + esc(CAT_CURTA[u.cat] || u.cat || '') + (u.data ? ' · ' + dataCurta(u.data) : '') + '</span></span></button>'; }).join('') + '</div>'
+        : '<span class="ms-vazio">Ainda não há publicações recentes com estas palavras-chave.</span>');
+  return msCard('alert', 'Alertas do seu tema', '<button class="btn sm" data-a="ms-temas">' + (kw.length ? 'Editar temas' : 'Definir temas') + '</button><button class="btn sm" data-go="atualidade">Atualidade</button>', corpo);
+}
+function msEscrita(d) {
+  var sr = msSerie(d), log = d.escrita.log, meta = Number(d.escrita.meta) || 0, dias = [], mx = meta || 1;
+  for (var i = 13; i >= 0; i--) { var x = hoje0(); x.setDate(x.getDate() - i); var k = ymd(x), v = Number(log[k]) || 0; mx = Math.max(mx, v); dias.push([k, v, x]); }
+  var barras = '<div class="ms-esc" role="img" aria-label="Palavras escritas nos últimos 14 dias">' + dias.map(function (z, i) { var h = Math.round(100 * z[1] / mx); return '<span class="ms-eb' + (meta && z[1] >= meta ? ' ok' : '') + (i === 13 ? ' hj' : '') + '" title="' + z[2].toLocaleDateString('pt-PT', { weekday: 'short', day: 'numeric', month: 'short' }) + ': ' + z[1] + ' palavras" style="--h:' + Math.max(h, z[1] ? 6 : 2) + '%;--i:' + i + '"><i></i><small>' + 'DSTQQSS'.charAt(z[2].getDay()) + '</small></span>'; }).join('') + (meta ? '<span class="ms-el" style="bottom:calc(' + Math.round(100 * meta / mx) + '% * .82 + 18px)">meta ' + meta + '</span>' : '') + '</div>';
+  var semana = dias.slice(7).reduce(function (s, z) { return s + z[1]; }, 0);
+  var corpo = '<div class="ms-esc-k"><div><b data-count="' + sr.n + '">' + sr.n + '</b><span>' + (sr.n === 1 ? 'dia seguido' : 'dias seguidos') + ' 🔥</span></div><div><b data-count="' + sr.hoje + '">' + sr.hoje + '</b><span>palavras hoje' + (meta ? ' / ' + meta : '') + '</span></div><div><b data-count="' + semana + '">' + semana + '</b><span>nos últimos 7 dias</span></div></div>' + barras;
+  return msCard('escr', 'Escrita diária', '<button class="btn sm" data-a="ms-esc-meta">Meta diária</button><button class="btn sm" data-a="ms-foco" id="ms-foco">' + msFocoTxt() + '</button><button class="btn sm wine" data-a="ms-esc">Registar hoje</button>', corpo);
+}
+function msUCs(d) {
+  var tot = d.ucs.reduce(function (s, u) { return s + (u.feita ? Number(u.ects) || 0 : 0); }, 0), alvo = Number(d.ectsTotal) || 0, p = alvo ? Math.min(100, Math.round(100 * tot / alvo)) : 0;
+  var notas = d.ucs.filter(function (u) { return u.feita && Number(u.nota); }), med = notas.length ? (notas.reduce(function (s, u) { return s + Number(u.nota) * (Number(u.ects) || 1); }, 0) / notas.reduce(function (s, u) { return s + (Number(u.ects) || 1); }, 0)) : 0;
+  var corpo = '<div class="mp-anel ms-anel"><div class="ring">' + svgRing(p) + '<div class="v"><b><span data-count="' + tot + '">' + tot + '</span></b><span>ECTS' + (alvo ? ' de ' + alvo : '') + '</span></div></div><div class="ms-uc-k"><span>Média ponderada</span><b>' + (med ? med.toFixed(1).replace('.', ',') : '—') + '</b><small>' + plural(notas.length, 'unidade com nota', 'unidades com nota') + '</small></div></div>' +
+    (d.ucs.length ? '<div class="list">' + d.ucs.map(function (u) { return '<div class="li" style="cursor:default"><label class="ms-ti' + (u.feita ? ' ok' : '') + '" style="flex:1;padding:0;border:0"><input type="checkbox" data-ms-uc="' + u.id + '"' + (u.feita ? ' checked' : '') + '><span><b>' + esc(u.nome) + '</b> · ' + (Number(u.ects) || 0) + ' ECTS' + (u.nota ? ' · ' + esc(String(u.nota)) + ' val.' : '') + (u.aval ? ' · ' + esc(u.aval) : '') + '</span></label><button class="icon-btn" data-a="ms-uc-edit" data-id="' + u.id + '" aria-label="Editar">' + I.pen + '</button></div>'; }).join('') + '</div>'
+      : '<span class="ms-vazio">Registe os seminários e unidades curriculares do ano curricular, com ECTS, avaliação e nota.</span>');
+  return msCard('ucs', 'Seminários e ECTS', '<button class="btn sm" data-a="ms-ects">Total do curso</button><button class="btn sm wine" data-a="ms-uc-novo">' + I.plus + 'Unidade</button>', corpo);
+}
+function msProvas(d) {
+  var ok = MS_CHECK.filter(function (c) { return d.check[c[0]]; }).length, p = Math.round(100 * ok / MS_CHECK.length), n = d.entrega ? diasAte(d.entrega) : null;
+  var perto = msFaseI(d) >= 3 || (n != null && n <= 90);
+  if (!perto && !S.msProvasAb) return msCard('prov', 'Preparar a entrega e as provas', '<button class="btn sm" data-a="ms-prov-ab">Ver lista</button>', '<span class="ms-vazio">A lista completa aparece aqui quando estiver na fase de revisão ou a menos de 90 dias da entrega. ' + ok + ' de ' + MS_CHECK.length + ' passos já feitos.</span>');
+  var corpo = '<div class="ms-meta"><div class="bar"><i style="width:' + p + '%"></i></div><span>' + ok + ' de ' + MS_CHECK.length + ' passos · ' + p + '%</span></div><div class="ms-chk">' + MS_CHECK.map(function (c) { return '<label class="ms-ti' + (d.check[c[0]] ? ' ok' : '') + '"><input type="checkbox" data-ms-chk="' + c[0] + '"' + (d.check[c[0]] ? ' checked' : '') + '><span>' + esc(c[1]) + '</span></label>'; }).join('') + '</div><span class="ms-nota">Confirme sempre os requisitos no regulamento do mestrado da sua faculdade.</span>';
+  return msCard('prov', 'Preparar a entrega e as provas', '<button class="btn sm" data-a="ms-defesa">Simular a defesa</button>', corpo);
+}
+function msPainel() { var d = msD(); return '<div class="ms-grid">' + msCapitulos(d) + '<div class="ms-col">' + msOrientador(d) + msBiblioCard(d) + '</div><div class="ms-col">' + msEscrita(d) + msAlertas(d) + msUCs(d) + '</div>' + msProvas(d) + '</div>'; }
+
+/* ----- composição do Início para o mestrado ----- */
+var _painelComporMS = painelCompor;
+painelCompor = function (P, pf) {
+  if (tipoPerfil() !== 'mest') return _painelComporMS(P, pf);
+  var Q = {}; for (var k in P) Q[k] = P[k];
+  Q.dissertacao = msPainel();
+  var h = _painelComporMS(Q, pf), d = msD();
+  var i = h.indexOf('<section class="bento"'), j = i < 0 ? -1 : h.indexOf('</section>', i);
+  if (i >= 0 && j > i) h = h.slice(0, i) + '<section class="bento ms-bento" aria-label="Indicadores da dissertação">' + msDestaque(d) + msTiles(d) + '</section>' + h.slice(j + 10);
+  if (h.indexOf('ms-grid') < 0) { var m = h.lastIndexOf('<div class="row" style="justify-content:center"><button class="btn sm" data-a="painel-pers">'); h = m > 0 ? h.slice(0, m) + msPainel() + h.slice(m) : h + msPainel(); }
+  return h;
+};
+
+/* ----- bibliografia: mais tipos e normas (NP 405, ISO 690, APA 7, Chicago, nota de rodapé) ----- */
+var BIB_TIPOS = [['livro', 'Livro'], ['capitulo', 'Capítulo de livro'], ['artigo', 'Artigo'], ['acordao', 'Acórdão'], ['legislacao', 'Legislação'], ['tese', 'Tese / dissertação'], ['web', 'Página web']];
+var CIT_NORMAS = [['np', 'NP 405', 'Norma Portuguesa NP 405-1 (e 405-4 para documentos eletrónicos)'], ['iso', 'ISO 690', 'ISO 690:2021, formato nome-título'], ['apa', 'APA 7', 'American Psychological Association, 7.ª edição'], ['chicago', 'Chicago', 'Chicago Manual of Style, 17.ª edição (notas e bibliografia)'], ['nota', 'Nota de rodapé', 'Primeira citação em nota de rodapé, no estilo habitual nas faculdades de Direito']];
+function bibAut(s) {
+  return String(s || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) {
+    var p = x.split(','), ap = p[0].trim(), nm = p.slice(1).join(',').trim();
+    var tc = function (t) { return t.toLowerCase().replace(/(^|[\s-])(\S)/g, function (m, a, b) { return a + b.toUpperCase(); }).replace(/\b(De|Da|Do|Das|Dos|E)\b/g, function (w) { return w.toLowerCase(); }); };
+    return { ap: tc(ap), nm: nm, AP: ap.toUpperCase(), ini: nm.split(/\s+/).filter(function (n) { return /^[A-ZÀ-Ý]/.test(n); }).map(function (n) { return n.charAt(0) + '.'; }).join(' ') };
+  });
+}
+function bibJ(l, sep, ult) { return l.length > 1 ? l.slice(0, -1).join(sep) + ult + l[l.length - 1] : (l[0] || ''); }
+var _citarBase = citar;
+citar = function (b, est) {
+  var t = b.tipo || 'livro', e = function (x) { return esc(x || ''); }, a = bibAut(b.autores), ano = b.ano || 's.d.', it = function (x) { return x ? '<i>' + e(x) + '</i>' : ''; };
+  var url = b.url ? ' Disponível em: ' + e(b.url) : '', pg = b.paginas ? e(b.paginas) : '';
+  var dip = e(b.diploma) + (b.data ? ', de ' + e(b.data) : '');
+  if (est === 'np' || !est) {
+    var A1 = a.map(function (x) { return x.AP + (x.nm ? ', ' + x.nm : ''); }).join('; ');
+    if (t === 'capitulo') return A1 + ' – ' + e(b.titulo) + '. In ' + (b.editores ? e(b.editores) + ' (coord.) – ' : '') + it(b.obra) + '.' + (b.edicao ? ' ' + e(b.edicao) + '.ª ed.' : '') + ' ' + e(b.local || 's.l.') + ': ' + e(b.editora || 's.n.') + ', ' + ano + '.' + (pg ? ' p. ' + pg + '.' : '');
+    if (t === 'legislacao') return 'PORTUGAL. Leis, decretos, etc. – ' + dip + '.' + (b.titulo ? ' ' + e(b.titulo) + '.' : '') + (b.publicacao ? ' ' + it(b.publicacao) + '.' : '') + url + (url ? '.' : '');
+    if (t === 'tese') return A1 + ' – ' + it(b.titulo) + '. ' + e(b.local || 's.l.') + ': ' + e(b.instituicao || 's.n.') + ', ' + ano + '. ' + e(b.grau || 'Dissertação de mestrado') + '.' + url + (url ? '.' : '');
+    if (t === 'web') return (A1 ? A1 + ' – ' : '') + it(b.titulo) + ' [Em linha].' + (b.site ? ' ' + e(b.site) + ',' : '') + ' ' + ano + '.' + (b.consulta ? ' [Consult. ' + e(b.consulta) + '].' : '') + url + (url ? '.' : '');
+    return _citarBase(b, 'np');
+  }
+  if (est === 'apa') {
+    var A2 = bibJ(a.map(function (x) { return x.ap + (x.ini ? ', ' + x.ini : ''); }), ', ', ', & ');
+    if (t === 'capitulo') return A2 + ' (' + ano + '). ' + e(b.titulo) + '. In ' + (b.editores ? e(b.editores) + ' (Coord.), ' : '') + it(b.obra) + (pg ? ' (pp. ' + pg + ')' : '') + '. ' + e(b.editora) + '.';
+    if (t === 'legislacao') return dip + '. (' + ano + '). ' + (b.publicacao ? it(b.publicacao) + '.' : '') + (b.url ? ' ' + e(b.url) : '');
+    if (t === 'tese') return A2 + ' (' + ano + '). ' + it(b.titulo) + ' [' + e(b.grau || 'Dissertação de mestrado') + ', ' + e(b.instituicao) + '].' + (b.url ? ' ' + e(b.url) : '');
+    if (t === 'web') return (A2 || e(b.site)) + (A2 ? '' : '.') + ' (' + ano + '). ' + it(b.titulo) + '.' + (A2 && b.site ? ' ' + e(b.site) + '.' : '') + (b.url ? ' ' + e(b.url) : '');
+    return _citarBase(b, 'apa');
+  }
+  if (est === 'iso') {
+    var A3 = a.map(function (x) { return x.AP + (x.nm ? ', ' + x.nm : ''); }).join('; ');
+    if (t === 'livro') return A3 + '. ' + it(b.titulo) + '.' + (b.edicao ? ' ' + e(b.edicao) + '.ª ed.' : '') + ' ' + e(b.local || 's.l.') + ': ' + e(b.editora || 's.n.') + ', ' + ano + '.';
+    if (t === 'capitulo') return A3 + '. ' + e(b.titulo) + '. In: ' + (b.editores ? e(b.editores) + ' (coord.). ' : '') + it(b.obra) + '.' + (b.edicao ? ' ' + e(b.edicao) + '.ª ed.' : '') + ' ' + e(b.local || 's.l.') + ': ' + e(b.editora || 's.n.') + ', ' + ano + (pg ? ', p. ' + pg : '') + '.';
+    if (t === 'artigo') return A3 + '. ' + e(b.titulo) + '. ' + it(b.revista) + '. ' + ano + (b.volume ? ', vol. ' + e(b.volume) : '') + (b.numero ? ', n.º ' + e(b.numero) : '') + (pg ? ', p. ' + pg : '') + '.' + (b.url ? ' Disponível em: ' + e(b.url) + '.' : '');
+    if (t === 'acordao') return 'PORTUGAL. ' + e(b.tribunal).toUpperCase() + '. ' + it('Acórdão de ' + (b.data || '') + ', processo n.º ' + (b.processo || '')) + '.' + (b.url ? ' [Em linha]. Disponível em: ' + e(b.url) + '.' : '');
+    if (t === 'legislacao') return 'PORTUGAL. ' + dip + '. ' + (b.titulo ? e(b.titulo) + '. ' : '') + (b.publicacao ? it(b.publicacao) + '. ' : '') + ano + '.' + (b.url ? ' Disponível em: ' + e(b.url) + '.' : '');
+    if (t === 'tese') return A3 + '. ' + it(b.titulo) + '. ' + e(b.grau || 'Dissertação de mestrado') + '. ' + e(b.local || 's.l.') + ': ' + e(b.instituicao || 's.n.') + ', ' + ano + '.' + (b.url ? ' Disponível em: ' + e(b.url) + '.' : '');
+    return (A3 ? A3 + '. ' : '') + it(b.titulo) + ' [em linha].' + (b.site ? ' ' + e(b.site) + ',' : '') + ' ' + ano + (b.consulta ? ' [consult. ' + e(b.consulta) + ']' : '') + '.' + (b.url ? ' Disponível em: ' + e(b.url) + '.' : '');
+  }
+  if (est === 'chicago') {
+    var A4 = bibJ(a.map(function (x, i) { return i === 0 ? x.ap + (x.nm ? ', ' + x.nm : '') : (x.nm ? x.nm + ' ' : '') + x.ap; }), ', ', ' e ');
+    if (t === 'livro') return A4 + '. ' + it(b.titulo) + '.' + (b.edicao ? ' ' + e(b.edicao) + '.ª ed.' : '') + ' ' + e(b.local || 's.l.') + ': ' + e(b.editora || 's.n.') + ', ' + ano + '.';
+    if (t === 'capitulo') return A4 + '. «' + e(b.titulo) + '». In ' + it(b.obra) + (b.editores ? ', coordenado por ' + e(b.editores) : '') + (pg ? ', ' + pg : '') + '. ' + e(b.local || 's.l.') + ': ' + e(b.editora || 's.n.') + ', ' + ano + '.';
+    if (t === 'artigo') return A4 + '. «' + e(b.titulo) + '». ' + it(b.revista) + (b.volume ? ' ' + e(b.volume) : '') + (b.numero ? ', n.º ' + e(b.numero) : '') + ' (' + ano + ')' + (pg ? ': ' + pg : '') + '.' + (b.url ? ' ' + e(b.url) + '.' : '');
+    if (t === 'acordao') return e(b.tribunal) + '. ' + it('Acórdão de ' + (b.data || '')) + ', processo n.º ' + e(b.processo) + '.' + (b.url ? ' ' + e(b.url) + '.' : '');
+    if (t === 'legislacao') return dip + '.' + (b.titulo ? ' ' + e(b.titulo) + '.' : '') + (b.publicacao ? ' ' + it(b.publicacao) + '.' : '') + (b.url ? ' ' + e(b.url) + '.' : '');
+    if (t === 'tese') return A4 + '. «' + e(b.titulo) + '». ' + e(b.grau || 'Dissertação de mestrado') + ', ' + e(b.instituicao) + ', ' + ano + '.' + (b.url ? ' ' + e(b.url) + '.' : '');
+    return (A4 ? A4 + '. ' : '') + '«' + e(b.titulo) + '». ' + (b.site ? e(b.site) + ', ' : '') + ano + '.' + (b.consulta ? ' Consultado em ' + e(b.consulta) + '.' : '') + (b.url ? ' ' + e(b.url) + '.' : '');
+  }
+  /* nota de rodapé: Nome APELIDO, Título, ed., Local, Editora, ano, p. __ */
+  var A5 = bibJ(a.map(function (x) { return (x.nm ? x.nm + ' ' : '') + x.AP; }), ', ', ' e '), pp = ', p. __.';
+  if (t === 'livro') return A5 + ', ' + it(b.titulo) + (b.edicao ? ', ' + e(b.edicao) + '.ª ed.' : '') + ', ' + e(b.local || 's.l.') + ', ' + e(b.editora || 's.n.') + ', ' + ano + pp;
+  if (t === 'capitulo') return A5 + ', «' + e(b.titulo) + '», in ' + (b.editores ? e(b.editores) + ' (coord.), ' : '') + it(b.obra) + ', ' + e(b.local || 's.l.') + ', ' + e(b.editora || 's.n.') + ', ' + ano + pp;
+  if (t === 'artigo') return A5 + ', «' + e(b.titulo) + '», ' + it(b.revista) + (b.volume ? ', vol. ' + e(b.volume) : '') + (b.numero ? ', n.º ' + e(b.numero) : '') + ', ' + ano + pp;
+  if (t === 'acordao') return 'Acórdão do ' + e(b.tribunal) + ' de ' + e(b.data) + ', proc. n.º ' + e(b.processo) + (b.url ? ', disponível em ' + e(b.url) : '') + '.';
+  if (t === 'legislacao') return dip + (b.publicacao ? ', publicado no ' + it(b.publicacao) : '') + '.';
+  if (t === 'tese') return A5 + ', ' + it(b.titulo) + ', ' + e(b.grau || 'Dissertação de mestrado') + ', ' + e(b.instituicao) + ', ' + ano + pp;
+  return (A5 ? A5 + ', ' : '') + '«' + e(b.titulo) + '», ' + (b.site ? e(b.site) + ', ' : '') + (b.url ? 'disponível em ' + e(b.url) : '') + (b.consulta ? ' (consultado em ' + e(b.consulta) + ')' : '') + '.';
+};
+bibForm = function (b) {
+  var t = b.tipo || 'livro', fld = function (id, lbl, v, ph) { return '<label class="f" style="flex:1 1 160px">' + lbl + '<input class="in" id="bb-' + id + '" value="' + esc(v || '') + '" placeholder="' + esc(ph || '') + '"></label>'; }, row = function () { return '<div class="row" style="gap:10px">' + [].join.call(arguments, '') + '</div>'; };
+  var aut = fld('autores', 'Autores (Apelido, Nome; separados por ;)', b.autores, 'SOUSA, Marta; NUNES, Pedro');
+  var h = '<div class="seg ms-bt">' + BIB_TIPOS.map(function (x) { return '<button type="button" class="' + (t === x[0] ? 'on' : '') + '" data-a="bb-tipo" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>';
+  if (t === 'acordao') h += row(fld('tribunal', 'Tribunal', b.tribunal, 'Supremo Tribunal de Justiça'), fld('data', 'Data', b.data, '12 de março de 2024')) + row(fld('processo', 'Processo n.º', b.processo, '123/20.0T8PRT.P1.S1'), fld('ano', 'Ano', b.ano, '2024')) + fld('url', 'Endereço (opcional)', b.url, 'https://www.dgsi.pt/…');
+  else if (t === 'legislacao') h += row(fld('diploma', 'Diploma', b.diploma, 'Decreto-Lei n.º 12/2025'), fld('data', 'Data', b.data, '3 de fevereiro')) + fld('titulo', 'Sumário (opcional)', b.titulo, 'Aprova o regime…') + row(fld('publicacao', 'Publicação', b.publicacao, 'Diário da República, 1.ª série, n.º 23'), fld('ano', 'Ano', b.ano)) + fld('url', 'Endereço (opcional)', b.url, 'https://diariodarepublica.pt/…');
+  else if (t === 'tese') h += aut + fld('titulo', 'Título', b.titulo) + row(fld('grau', 'Grau', b.grau, 'Dissertação de mestrado'), fld('instituicao', 'Instituição', b.instituicao, 'Faculdade de Direito da Universidade…')) + row(fld('local', 'Local', b.local, 'Porto'), fld('ano', 'Ano', b.ano)) + fld('url', 'Endereço do repositório (opcional)', b.url);
+  else if (t === 'web') h += fld('autores', 'Autores ou entidade (opcional)', b.autores) + fld('titulo', 'Título da página', b.titulo) + row(fld('site', 'Sítio', b.site, 'Portal da Justiça'), fld('ano', 'Ano', b.ano)) + row(fld('url', 'Endereço', b.url, 'https://…'), fld('consulta', 'Data de consulta', b.consulta, '15 de novembro de 2026'));
+  else if (t === 'capitulo') h += aut + fld('titulo', 'Título do capítulo', b.titulo) + row(fld('editores', 'Coordenador(es) da obra', b.editores, 'Ana Reis'), fld('obra', 'Título da obra', b.obra)) + row(fld('edicao', 'Edição', b.edicao), fld('local', 'Local', b.local, 'Coimbra'), fld('editora', 'Editora', b.editora), fld('ano', 'Ano', b.ano), fld('paginas', 'Páginas', b.paginas, '101-130'));
+  else if (t === 'artigo') h += aut + fld('titulo', 'Título', b.titulo) + row(fld('revista', 'Revista', b.revista), fld('volume', 'Volume', b.volume), fld('numero', 'N.º', b.numero)) + row(fld('ano', 'Ano', b.ano), fld('paginas', 'Páginas', b.paginas, '45-78')) + fld('url', 'Endereço / DOI (opcional)', b.url);
+  else h += aut + fld('titulo', 'Título', b.titulo) + row(fld('edicao', 'Edição', b.edicao, '3'), fld('local', 'Local', b.local, 'Coimbra'), fld('editora', 'Editora', b.editora), fld('ano', 'Ano', b.ano));
+  h += '<div class="ms-lei">' + [['lido', 'Lido'], ['fichado', 'Fichado'], ['citado', 'Citado na dissertação']].map(function (x) { return '<label><input type="checkbox" id="bb-' + x[0] + '"' + (b[x[0]] ? ' checked' : '') + '> ' + x[1] + '</label>'; }).join('') + '</div>';
+  return h;
+};
+lerBib = function () {
+  var o = { tipo: S.bbTipo || 'livro' };
+  ['autores', 'titulo', 'revista', 'volume', 'numero', 'ano', 'paginas', 'url', 'edicao', 'local', 'editora', 'tribunal', 'data', 'processo', 'editores', 'obra', 'diploma', 'publicacao', 'grau', 'instituicao', 'site', 'consulta'].forEach(function (k) { var e = $('#bb-' + k); if (e) o[k] = e.value.trim(); });
+  ['lido', 'fichado', 'citado'].forEach(function (k) { var e = $('#bb-' + k); if (e) o[k] = e.checked; });
+  return o;
+};
+function bibChave(b) { return String(b.autores || b.tribunal || b.diploma || b.titulo || '').toLowerCase(); }
+function msBiblioLista(d) {
+  var est = S.dsCit || 'np', f = S.msBibF || 'todas', l = d.biblio.slice().sort(function (a, b) { return bibChave(a).localeCompare(bibChave(b), 'pt'); });
+  if (f !== 'todas') l = l.filter(function (b) { return f === 'porler' ? !b.lido : b[f]; });
+  var norma = CIT_NORMAS.filter(function (x) { return x[0] === est; })[0];
+  return '<section class="card"><div class="row" style="justify-content:space-between;gap:8px"><h2>Bibliografia</h2><div class="row" style="gap:6px"><button class="btn sm" data-a="ds-bib-copiar">Copiar tudo</button><button class="btn sm wine" data-a="ds-bib-novo">' + I.plus + 'Referência</button></div></div>' +
+    '<div class="ms-normas">' + CIT_NORMAS.map(function (x) { return '<button class="' + (est === x[0] ? 'on' : '') + '" data-a="ds-cit" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<span style="font-size:12px;color:var(--muted)">' + esc(norma[2]) + '. Formatação automática aproximada: confirme sempre as regras exigidas pela sua faculdade e pelo orientador.' + (est === 'nota' ? ' Substitua «p. __» pela página citada; nas citações seguintes use a forma abreviada (Apelido, ob. cit., p.).' : '') + '</span>' +
+    '<div class="seg">' + [['todas', 'Todas'], ['porler', 'Por ler'], ['lido', 'Lidas'], ['fichado', 'Fichadas'], ['citado', 'Citadas']].map(function (x) { return '<button class="' + (f === x[0] ? 'on' : '') + '" data-a="ms-bib-f" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    (l.length ? '<ol class="bib">' + l.map(function (b) {
+      return '<li><span>' + citar(b, est) + '<span class="ms-flags">' + [['lido', 'Lido'], ['fichado', 'Fichado'], ['citado', 'Citado']].map(function (x) { return '<button class="' + (b[x[0]] ? 'on' : '') + '" data-a="ms-bib-flag" data-id="' + b.id + '" data-k="' + x[0] + '">' + (b[x[0]] ? '✓ ' : '') + x[1] + '</button>'; }).join('') + '<button data-a="ms-bib-copy1" data-id="' + b.id + '">Copiar</button></span></span><span class="row" style="gap:2px"><button class="icon-btn" data-a="ds-bib-edit" data-id="' + b.id + '" aria-label="Editar">' + I.pen + '</button><button class="icon-btn" data-a="ds-del" data-k="biblio" data-id="' + b.id + '" aria-label="Apagar">' + I.trash + '</button></span></li>';
+    }).join('') + '</ol>' : '<div class="empty"><span>' + (d.biblio.length ? 'Nenhuma referência neste filtro.' : 'Acrescente livros, capítulos, artigos, acórdãos, legislação, teses e páginas web. As referências são formatadas automaticamente na norma escolhida.') + '</span></div>') + '</section>';
+}
+var _vDissMS = vDissertacao;
+vDissertacao = function () {
+  var tab = S.dsTab || 'cap', d = msD();
+  if (['cap', 'prazos', 'biblio'].indexOf(tab) < 0) S.dsTab = 'cap';
+  var h = _vDissMS();
+  h = h.replace(/<div class="seg">(<button class="[^"]*" data-a="ds-tab"[\s\S]*?)<\/div>/, function (m, inner) { return '<div class="seg">' + inner + '<button class="' + (tab === 'escrita' ? 'on' : '') + '" data-a="ds-tab" data-id="escrita">Escrita</button><button class="' + (tab === 'ucs' ? 'on' : '') + '" data-a="ds-tab" data-id="ucs">Seminários e ECTS</button><button class="' + (tab === 'provas' ? 'on' : '') + '" data-a="ds-tab" data-id="provas">Entrega e provas</button></div>'; });
+  S.dsTab = tab;
+  var cut = function (marca) { var i = h.indexOf(marca); return i >= 0 ? h.slice(0, i) : h; };
+  if (tab === 'biblio') h = cut('<section class="card"><div class="row" style="justify-content:space-between"><h2>Bibliografia</h2>') + msBiblioLista(d);
+  else if (tab === 'escrita' || tab === 'ucs' || tab === 'provas') { h = cut('<section class="card"><div class="row" style="justify-content:space-between"><h2>Capítulos</h2>'); S.msProvasAb = true; h += tab === 'escrita' ? msEscrita(d) : tab === 'ucs' ? msUCs(d) : msProvas(d); }
+  return h.replace('<div class="head"><div><h1>Dissertação</h1>', '<div class="head"><div><span class="eyebrow">Fase: ' + MS_FASES[msFaseI(d)][1] + '</span><h1>Dissertação</h1>');
+};
+
+/* ----- sessão de foco (25 minutos) ----- */
+function msFocoTxt() { var f = S.msFoco; if (!f) return I.timer + 'Foco 25 min'; var r = Math.max(0, Math.round((f - Date.now()) / 1000)); return I.timer + Math.floor(r / 60) + ':' + String(r % 60).padStart(2, '0') + ' · parar'; }
+A['ms-foco'] = function () {
+  if (S.msFoco) { S.msFoco = null; clearInterval(S.msFocoT); render(); return; }
+  S.msFoco = Date.now() + 25 * 60000; clearInterval(S.msFocoT);
+  S.msFocoT = setInterval(function () { var b = $('#ms-foco'); if (S.msFoco && Date.now() >= S.msFoco) { S.msFoco = null; clearInterval(S.msFocoT); toast('Sessão de foco terminada. Registe as palavras escritas.'); A['ms-esc'](); return; } if (b) b.innerHTML = msFocoTxt(); }, 1000);
+  render(); toast('Sessão de foco de 25 minutos iniciada.');
+};
+/* ----- ações ----- */
+function msMod(fn) { var d = msD(); fn(d); msGuardar(d); render(); }
+function msAbrir(tab) { S.dsTab = tab; go('dissertacao'); }
+A['ms-abrir'] = function (el) { msAbrir(el.dataset.id || 'cap'); };
+A['ms-abrir-cap'] = function () { msAbrir('cap'); };
+A['ms-abrir-bib'] = function () { msAbrir('biblio'); };
+A['ms-fase'] = function (el) { msMod(function (d) { d.fase = el.dataset.id; }); toast('Fase atualizada: ' + MS_FASES.filter(function (f) { return f[0] === el.dataset.id; })[0][1] + '.'); };
+A['ms-cit'] = function (el) { S.dsCit = el.dataset.id; render(); };
+A['ms-bib-f'] = function (el) { S.msBibF = el.dataset.id; render(); };
+A['ms-bib-flag'] = function (el) { msMod(function (d) { d.biblio.forEach(function (b) { if (b.id === el.dataset.id) b[el.dataset.k] = !b[el.dataset.k]; }); }); };
+A['ms-bib-copy1'] = function (el) { var b = msD().biblio.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!b) return; var t = document.createElement('div'); t.innerHTML = citar(b, S.dsCit || 'np'); copiar(t.textContent); };
+A['ms-prov-ab'] = function () { S.msProvasAb = true; render(); };
+A['ms-esc'] = function () {
+  var d = msD(), k = ymd(new Date()), tot = msPal(d);
+  openModal('Escrita de hoje', '<label class="f">Palavras escritas hoje<input class="in" type="number" min="0" id="ms-ew" value="' + (d.escrita.log[k] || '') + '" placeholder="Ex.: 650"></label>' + (d.capitulos.length ? '<label class="f">Somar ao capítulo (opcional)<select class="in" id="ms-ec"><option value="">Não somar</option>' + d.capitulos.map(function (c) { return '<option value="' + c.id + '">' + esc(c.titulo) + '</option>'; }).join('') + '</select></label>' : '') + '<span style="font-size:12px;color:var(--muted)">Total atual da dissertação: ' + tot.toLocaleString('pt-PT') + ' palavras. Escrever todos os dias, nem que seja pouco, mantém a série.</span>',
+    '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="ms-esc-ok">Guardar</button>');
+};
+A['ms-esc-ok'] = function () {
+  var v = Math.max(0, Number($('#ms-ew').value) || 0), c = $('#ms-ec') ? $('#ms-ec').value : '', k = ymd(new Date());
+  msMod(function (d) { var ant = Number(d.escrita.log[k]) || 0; d.escrita.log[k] = v; if (c) d.capitulos.forEach(function (x) { if (x.id === c) x.palavras = Math.max(0, (Number(x.palavras) || 0) + v - ant); }); });
+  closeModal(); toast(v ? 'Registado: ' + v + ' palavras hoje.' : 'Registo de hoje apagado.');
+};
+A['ms-esc-meta'] = function () { var d = msD(); openModal('Meta diária de escrita', '<label class="f">Palavras por dia<input class="in" type="number" min="0" id="ms-em" value="' + (d.escrita.meta || '') + '" placeholder="Ex.: 500"></label>', '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="ms-esc-meta-ok">Guardar</button>'); };
+A['ms-esc-meta-ok'] = function () { var v = Math.max(0, Number($('#ms-em').value) || 0); msMod(function (d) { d.escrita.meta = v; }); closeModal(); };
+A['ms-reu-data'] = function () { var d = msD(); openModal('Próxima reunião com o orientador', '<label class="f">Data<input class="in" type="date" id="ms-rd" value="' + esc(d.proxReuniao || '') + '"></label><label class="f">Orientador(a)<input class="in" id="ms-ro" maxlength="120" value="' + esc(d.orientador || '') + '"></label><label class="row" style="gap:8px;font-size:13px"><input type="checkbox" id="ms-rag" checked> Acrescentar também à agenda</label>', '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="ms-reu-data-ok">Guardar</button>'); };
+A['ms-reu-data-ok'] = function () {
+  var dt = $('#ms-rd').value, o = $('#ms-ro').value.trim(), ag = $('#ms-rag').checked;
+  msMod(function (d) { d.proxReuniao = dt; d.orientador = o; });
+  if (dt && ag) Store.put({ id: uid('ag'), kind: 'agenda', tipo: 'Reunião', titulo: 'Reunião com o orientador' + (o ? ' (' + o + ')' : ''), data: dt, hora: '', local: '', notas: 'Dissertação' });
+  closeModal(); toast(dt ? 'Reunião marcada para ' + dataLonga(dt) + '.' : 'Data retirada.');
+};
+A['ms-tf-novo'] = function () { openModal('Nova tarefa', '<label class="f">O que ficou combinado<input class="in" id="ms-tt" maxlength="200" placeholder="Ex.: Rever a jurisprudência do STJ sobre o tema"></label>', '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="ms-tf-ok">Guardar</button>'); };
+A['ms-tf-ok'] = function () { var t = $('#ms-tt').value.trim(); if (!t) { toast('Escreva a tarefa.'); return; } msMod(function (d) { d.tarefas.push({ id: uid('tf'), txt: t, feito: false }); }); closeModal(); };
+A['ms-tf-del'] = function (el, ev) { if (ev) ev.preventDefault(); msMod(function (d) { d.tarefas = d.tarefas.filter(function (x) { return x.id !== el.dataset.id; }); }); };
+A['ms-temas'] = function () { var d = msD(); openModal('Temas da dissertação', '<label class="f">Palavras-chave (uma por linha)<textarea class="in" id="ms-tm" style="min-height:120px" placeholder="responsabilidade civil&#10;inteligência artificial">' + esc(d.temas.join('\n')) + '</textarea></label><span style="font-size:12px;color:var(--muted)">São usadas para destacar as publicações da Atualidade sobre o seu tema.</span>', '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="ms-temas-ok">Guardar</button>'); };
+A['ms-temas-ok'] = function () { var l = $('#ms-tm').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 12); msMod(function (d) { d.temas = l; }); closeModal(); };
+A['ms-ects'] = function () { var d = msD(); openModal('Créditos do curso', '<label class="f">Total de ECTS do mestrado<input class="in" type="number" min="0" id="ms-et" value="' + (d.ectsTotal || '') + '" placeholder="Ex.: 120"></label>', '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="ms-ects-ok">Guardar</button>'); };
+A['ms-ects-ok'] = function () { var v = Math.max(0, Number($('#ms-et').value) || 0); msMod(function (d) { d.ectsTotal = v; }); closeModal(); };
+function msUcForm(u) { return '<label class="f">Seminário ou unidade curricular<input class="in" id="ms-un" maxlength="160" value="' + esc(u.nome || '') + '"></label><div class="row" style="gap:10px"><label class="f" style="flex:1">ECTS<input class="in" type="number" min="0" step="0.5" id="ms-ue" value="' + esc(String(u.ects || '')) + '"></label><label class="f" style="flex:1">Nota (0 a 20)<input class="in" type="number" min="0" max="20" step="0.1" id="ms-uo" value="' + esc(String(u.nota || '')) + '"></label></div><label class="f">Avaliação<input class="in" id="ms-ua" maxlength="120" placeholder="Ex.: relatório escrito e apresentação oral" value="' + esc(u.aval || '') + '"></label><label class="row" style="gap:8px;font-size:13px"><input type="checkbox" id="ms-uf"' + (u.feita ? ' checked' : '') + '> Concluída</label>'; }
+A['ms-uc-novo'] = function () { S.msUc = {}; openModal('Nova unidade curricular', msUcForm(S.msUc), '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="ms-uc-ok">Guardar</button>'); };
+A['ms-uc-edit'] = function (el) { S.msUc = clone(msD().ucs.filter(function (u) { return u.id === el.dataset.id; })[0] || {}); openModal('Editar unidade curricular', msUcForm(S.msUc), '<button class="btn danger" data-a="ms-uc-del" style="margin-right:auto">Apagar</button><button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="ms-uc-ok">Guardar</button>'); };
+A['ms-uc-ok'] = function () {
+  var u = S.msUc; u.nome = $('#ms-un').value.trim(); u.ects = Number($('#ms-ue').value) || 0; u.nota = $('#ms-uo').value ? Math.min(20, Math.max(0, Number($('#ms-uo').value))) : ''; u.aval = $('#ms-ua').value.trim(); u.feita = $('#ms-uf').checked;
+  if (!u.nome) { toast('Indique o nome.'); return; }
+  msMod(function (d) { if (u.id) d.ucs = d.ucs.map(function (x) { return x.id === u.id ? u : x; }); else { u.id = uid('uc'); d.ucs.push(u); } }); closeModal();
+};
+A['ms-uc-del'] = function () { var id = S.msUc.id; msMod(function (d) { d.ucs = d.ucs.filter(function (x) { return x.id !== id; }); }); closeModal(); };
+A['ms-defesa'] = function () {
+  var d = msD(), l = MS_PERG.slice(); if (d.temas.length) l.unshift('Como se relaciona o tema «' + d.temas[0] + '» com a jurisprudência mais recente?');
+  openModal('Simular a defesa', '<p style="margin:0">Responda em voz alta, como se estivesse perante o júri, a cada pergunta, em 2 a 3 minutos. Cronometre-se.</p><ol class="ms-perg">' + l.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol><span style="font-size:12px;color:var(--muted)">Depois, peça ao orientador ou a um colega que faça de arguente.</span>', '<button class="btn wine" data-a="close">Fechar</button>');
+};
+document.addEventListener('change', function (e) {
+  var t = e.target; if (!t || !t.dataset) return;
+  if (t.dataset.msTf) msMod(function (d) { d.tarefas.forEach(function (x) { if (x.id === t.dataset.msTf) x.feito = t.checked; }); });
+  else if (t.dataset.msChk) msMod(function (d) { d.check[t.dataset.msChk] = t.checked; });
+  else if (t.dataset.msUc) msMod(function (d) { d.ucs.forEach(function (x) { if (x.id === t.dataset.msUc) x.feita = t.checked; }); });
+});
+
 /* ---------- MAPA DO PROCESSO PENAL (fases, quem decide, prazos e reações) ---------- */
 var MPP = [
   { id: 'not', nome: 'Notícia do crime', curto: 'Notícia', quem: 'Ministério Público e órgãos de polícia criminal', tema: 'queixa',
@@ -18761,7 +19144,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='e233f92c625e';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='309d821aa448';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
