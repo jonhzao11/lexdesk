@@ -2869,6 +2869,21 @@ var CASOS = [
 
 var DRE = 'https://diariodarepublica.pt/dr/home';
 var DIPLOMAS = [
+  { id: 'onu', sigla: 'Carta ONU', nome: 'Carta das Nações Unidas', fonte: 'Aviso n.º 66/91, DR I série, 22.5.1991', area: 'Direito Internacional',
+    url: 'https://diariodarepublica.pt/dr/detalhe/aviso/66-1991-643956',
+    arts: [['1.º', 'Objetivos das Nações Unidas'], ['2.º', 'Princípios (proibição do uso da força)'], ['33.º', 'Solução pacífica de controvérsias'], ['39.º', 'Ameaças à paz e atos de agressão'], ['41.º', 'Medidas sem uso da força'], ['42.º', 'Ação militar'], ['51.º', 'Legítima defesa']] },
+  { id: 'tij', sigla: 'Estatuto TIJ', nome: 'Estatuto do Tribunal Internacional de Justiça', fonte: 'Aviso n.º 66/91, DR I série, 22.5.1991', area: 'Direito Internacional',
+    url: 'https://diariodarepublica.pt/dr/detalhe/aviso/66-1991-643956',
+    arts: [['34.º', 'Só os Estados podem ser partes'], ['36.º', 'Competência e cláusula facultativa'], ['38.º', 'Fontes do direito internacional'], ['59.º', 'Efeito relativo das decisões'], ['65.º', 'Pareceres consultivos']] },
+  { id: 'cvdt', sigla: 'CVDT', nome: 'Convenção de Viena sobre o Direito dos Tratados (1969)', fonte: 'Resolução da AR n.º 67/2003, DR I-A, 7.8.2003', area: 'Direito Internacional',
+    url: 'https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/67-2003-645765',
+    arts: [['2.º', 'Definições (tratado, reserva)'], ['11.º', 'Modos de vinculação'], ['19.º', 'Formulação de reservas'], ['26.º', 'Pacta sunt servanda'], ['27.º', 'Direito interno e observância dos tratados'], ['31.º', 'Regra geral de interpretação'], ['46.º', 'Violação de normas internas sobre competência'], ['53.º', 'Ius cogens'], ['60.º', 'Violação substancial'], ['62.º', 'Alteração fundamental das circunstâncias']] },
+  { id: 'cnudm', sigla: 'CNUDM', nome: 'Convenção das Nações Unidas sobre o Direito do Mar', fonte: 'Resolução da AR n.º 60-B/97, DR I-A, 14.10.1997', area: 'Direito Internacional',
+    url: 'https://diariodarepublica.pt/dr/detalhe/resolucao-assembleia-republica/60-b-1997-152897',
+    arts: [['3.º', 'Largura do mar territorial'], ['17.º', 'Direito de passagem inofensiva'], ['33.º', 'Zona contígua'], ['56.º', 'Direitos do Estado costeiro na ZEE'], ['57.º', 'Largura da ZEE'], ['76.º', 'Plataforma continental'], ['87.º', 'Liberdade do alto mar']] },
+  { id: 'cvrd', sigla: 'CVRD', nome: 'Convenção de Viena sobre Relações Diplomáticas (1961)', fonte: 'Decreto-Lei n.º 48 295, Diário do Governo, 27.3.1968', area: 'Direito Internacional',
+    url: 'https://diariodarepublica.pt/dr/detalhe/decreto-lei/48295-1968-234966',
+    arts: [['22.º', 'Inviolabilidade das instalações da missão'], ['29.º', 'Inviolabilidade do agente diplomático'], ['31.º', 'Imunidade de jurisdição'], ['37.º', 'Família e pessoal da missão']] },
   { id: 'tue', sigla: 'TUE', nome: 'Tratado da União Europeia (versão consolidada)', fonte: 'JO C 202 de 7.6.2016', area: 'Direito da União Europeia',
     url: 'https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:12016M/TXT',
     arts: [['2.º', 'Valores da União'], ['4.º', 'Repartição de competências e cooperação leal'], ['5.º', 'Atribuição, subsidiariedade e proporcionalidade'], ['6.º', 'Direitos fundamentais e Carta'], ['13.º', 'Quadro institucional'], ['19.º', 'Tribunal de Justiça da União Europeia'], ['50.º', 'Saída da União']] },
@@ -3423,7 +3438,15 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
     D[k] = DISC[k];
     if (k === 'dip') { D.ue = { nome: 'Direito da União Europeia', curto: 'União Europeia', chave: ['união europeia', 'direito comunitário', 'direito europeu', 'integração europeia', 'instituições europeias'] }; }
   });
+  D.hd = { nome: 'História do Direito Português', curto: 'História do Direito', chave: ['história do direito', 'história das instituições', 'história do pensamento jurídico'] };
+  D.rom = { nome: 'Direito Romano', curto: 'Direito Romano', chave: ['direito romano'] };
+  D.econ = { nome: 'Economia Política', curto: 'Economia', chave: ['economia política', 'introdução à economia', 'economia'] };
+  D.cp = { nome: 'Ciência Política', curto: 'Ciência Política', chave: ['ciência política'] };
   DISC = D;
+  TEMAS.hd = [['met', 'Objeto, fontes e periodização'], ['med', 'Direito medieval e Ordenações Afonsinas'], ['ord', 'Ordenações e reformas pombalinas'], ['lib', 'Liberalismo, Constituições e codificação'], ['rom', 'O direito romano na tradição europeia']];
+  TEMAS.rom = [['hist', 'História e fontes do direito romano'], ['pess', 'Pessoas e família'], ['proc', 'Processo civil romano'], ['reais', 'Coisas, posse e propriedade'], ['obr', 'Obrigações e contratos']];
+  TEMAS.econ = [['conc', 'Conceitos fundamentais'], ['merc', 'Procura, oferta e mercado'], ['falh', 'Estruturas e falhas de mercado'], ['macro', 'Macroeconomia: PIB, inflação e desemprego'], ['pol', 'Políticas económicas e Constituição económica']];
+  TEMAS.cp = [['conc', 'Poder, Estado e soberania'], ['reg', 'Regimes políticos'], ['sist', 'Sistemas de governo'], ['elei', 'Sistemas eleitorais'], ['part', 'Partidos e participação política']];
   TEMAS.ied = [['noc', 'O Direito e as outras ordens normativas'], ['fins', 'Fins do Direito: justiça e segurança'], ['norma', 'A norma jurídica'], ['fontes', 'Fontes do Direito'], ['vig', 'Vigência e aplicação da lei no tempo'], ['interp', 'Interpretação e integração de lacunas'], ['ramos', 'Ramos do Direito'], ['tutela', 'Tutela dos direitos e autotutela']];
   TEMAS.ue = [['hist', 'Origem, natureza e valores da União'], ['comp', 'Competências da União'], ['inst', 'Instituições'], ['fontes', 'Fontes e atos jurídicos'], ['rel', 'Direito da União e direito nacional'], ['cont', 'Contencioso da União'], ['merc', 'Mercado interno e liberdades'], ['dirf', 'Cidadania e direitos fundamentais']];
 })();
@@ -5119,7 +5142,7 @@ var CASOS_MODELO = {
   N('rel', 'dpq6', 'A inconstitucionalidade orgânica ou formal de um tratado regularmente ratificado:', ['Não impede, em regra, a sua aplicação se a outra parte o aplicar', 'Impede sempre a aplicação', 'Torna o tratado inexistente', 'Obriga a nova ratificação'], 'Art. 277.º, n.º 2, da CRP.');
   N('suj', 'dpq7', 'Segundo a teoria dominante, o reconhecimento de um Estado tem natureza:', ['Declarativa', 'Constitutiva', 'Contratual', 'Penal'], 'O Estado existe por reunir os seus elementos.');
   N('paz', 'dpq8', 'O Conselho de Segurança pode decidir sanções económicas, sem uso da força armada, ao abrigo do:', ['Art. 41.º da Carta das Nações Unidas', 'Art. 51.º da Carta', 'Art. 2.º, n.º 4, da Carta', 'Art. 33.º da Carta'], 'Art. 41.º da Carta.');
-  N('esp', 'dpq9', 'A zona contígua pode estender-se até:', ['24 milhas marítimas', '12 milhas', '200 milhas', '350 milhas'], 'Art. 33.º da Convenção de Montego Bay (CNUDM).');
+  N('esp', 'dpq9', 'A zona contígua pode estender-se até:', ['24 milhas marítimas', '12 milhas', '200 milhas', '350 milhas'], 'Art. 33.º da CNUDM (Convenção de Montego Bay).');
   N('esp', 'dpq10', 'São atribuíveis ao Estado, para efeitos de responsabilidade internacional, os atos:', ['Dos seus órgãos, qualquer que seja a função que exerçam', 'Apenas do Governo', 'Apenas dos tribunais', 'Apenas dos militares'], 'Art. 4.º dos Artigos da CDI de 2001.');
   N('dh', 'dpq11', 'A queixa individual ao Tribunal Europeu dos Direitos Humanos deve ser apresentada no prazo de:', ['Quatro meses após a decisão interna definitiva', 'Seis anos', 'Trinta dias', 'Um ano após os factos'], 'Art. 35.º, n.º 1, da CEDH (redação do Protocolo n.º 15).');
 
@@ -5197,6 +5220,390 @@ var CASOS_MODELO = {
     ['Venda por propostas em carta fechada', 'pex', 'Modalidade-regra de venda de imóveis penhorados, com abertura das propostas na presença do juiz.', 'art. 816.º do CPC', []],
     ['Injunção', 'pex', 'Procedimento que permite obter rapidamente um título executivo para dívidas pecuniárias contratuais, se o devedor não se opuser.', 'art. 550.º do CPC', []],
     ['Sanção pecuniária compulsória', 'pex', 'Quantia fixada por cada período de atraso no cumprimento de uma prestação, destinada a pressionar o devedor a cumprir.', 'art. 868.º do CPC', []]
+  ].forEach(function (g) { GLOSS.push(g); });
+})();
+
+/* ---------- CADEIRAS DO 1.º ANO: casos e exercícios com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
+(function () {
+  function C(d, id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+
+  /* ===== História do Direito ===== */
+  C('hd', 'caso-hd1', 'O caso omisso em 1500 e em 1780',
+    'Um mercador de Lisboa e um comerciante genovês discutem a validade de um contrato de seguro marítimo, figura que nenhuma lei do reino nem nenhum costume regulam. O litígio surge, numa primeira hipótese, em 1500; numa segunda hipótese, em 1780.',
+    ['Que fontes devia o juiz aplicar em 1500?', 'O que mudou em 1780?', 'Que significado político tem essa mudança?'],
+    ['Ordem das fontes nas Ordenações (direito do reino, direito romano e canónico, Glosa e Bártolo, decisão régia).', 'Lei da Boa Razão (1769): boa razão, proibição da Glosa e de Bártolo, leis das nações civilizadas.', 'Absolutismo esclarecido e centralidade da lei régia.'],
+    [['Em 1500, vigoravam as Ordenações Afonsinas (as Manuelinas seriam concluídas pouco depois, com solução semelhante). Na falta de direito do reino, o juiz recorria ao direito romano, salvo nas matérias que envolvessem pecado, onde prevalecia o canónico; na falta destes, à Glosa de Acúrsio e à opinião de Bártolo; e, persistindo a dúvida, ao rei.'],
+      ['Em 1780, já vigorava a Lei da Boa Razão (1769). O direito romano só podia ser aplicado se conforme à boa razão, a Glosa e Bártolo deixaram de poder ser invocados, e nas matérias comerciais e marítimas o juiz devia atender às leis das nações cristãs, iluminadas e polidas. O seguro marítimo seria resolvido à luz dessas leis estrangeiras e dos princípios do direito natural.'],
+      ['A mudança traduz o absolutismo esclarecido: o rei afirma o monopólio da produção jurídica, desvaloriza a autoridade dos juristas medievais e abre o direito português às ideias iluministas e às necessidades do comércio, preparando a futura codificação.']]);
+  C('hd', 'caso-hd2', 'De Seabra ao Código de 1966',
+    'Em 1960, Helena, filha nascida fora do casamento, reclama a herança do pai. Em 1980, uma situação idêntica é apreciada por outro tribunal.',
+    ['Que código civil se aplicava em 1960 e qual o seu espírito?', 'Que mudanças trouxeram o Código de 1966 e a reforma de 1977?', 'Porque se diz que a Constituição de 1976 obrigou a rever o Código Civil?'],
+    ['Código Civil de 1867 (Seabra) e o seu modelo.', 'Código Civil de 1966 (sistemática germânica) e reforma de 1977.', 'Princípios constitucionais da igualdade e da não discriminação dos filhos.'],
+    [['Em 1960 vigorava ainda o Código Civil de 1867, do Visconde de Seabra, de inspiração liberal e individualista, organizado em função do sujeito de direitos e próximo do modelo francês, que tratava de forma desigual os filhos nascidos fora do casamento.'],
+      ['O Código de 1966, aprovado pelo Decreto-Lei n.º 47 344, adotou a sistemática alemã (Parte Geral, Obrigações, Coisas, Família, Sucessões). A reforma de 1977 eliminou as discriminações entre filhos nascidos dentro e fora do casamento e consagrou a igualdade dos cônjuges.'],
+      ['A Constituição de 1976 consagrou a igualdade e proibiu a discriminação dos filhos nascidos fora do casamento (art. 36.º, n.º 4, da CRP), tornando inconstitucionais várias normas do Código, o que impôs a revisão de 1977. Em 1980, Helena teria os mesmos direitos sucessórios que os filhos nascidos do casamento.']]);
+  N('hd', 'met', 'hdq1', 'Os documentos que nos revelam o Direito do passado designam-se:', ['Fontes de conhecimento', 'Fontes de produção', 'Fontes imediatas', 'Fontes mediatas'], 'Por contraste com as fontes de produção (modos de criação do Direito).');
+  N('hd', 'med', 'hdq2', 'As cartas que fixavam o estatuto jurídico de uma povoação designam-se:', ['Forais', 'Ordenações', 'Assentos', 'Estatutos'], 'Concedidas pelo rei ou por um senhor.');
+  N('hd', 'med', 'hdq3', 'A escola de Bolonha que explicava os textos romanos com notas designa-se:', ['Glosadores', 'Comentadores', 'Pandectística', 'Humanismo jurídico'], 'A Magna Glosa de Acúrsio sintetiza o seu trabalho.');
+  N('hd', 'med', 'hdq4', 'As Ordenações Afonsinas foram concluídas no reinado de:', ['D. Afonso V', 'D. Afonso Henriques', 'D. Afonso II', 'D. Afonso III'], 'Meados do século XV.');
+  N('hd', 'ord', 'hdq5', 'As Ordenações Filipinas foram promulgadas em:', ['1603', '1446', '1521', '1769'], 'No período da monarquia dual.');
+  N('hd', 'ord', 'hdq6', 'A Lei da Boa Razão, de 1769, proibiu a invocação:', ['Da Glosa de Acúrsio e da opinião de Bártolo', 'Das leis do reino', 'Do costume com mais de cem anos', 'Do direito natural'], 'E limitou o direito romano ao que fosse conforme à boa razão.');
+  N('hd', 'ord', 'hdq7', 'A reforma dos Estatutos da Universidade de Coimbra data de:', ['1772', '1290', '1834', '1911'], 'Reforma pombalina do ensino.');
+  N('hd', 'lib', 'hdq8', 'A primeira Constituição portuguesa é de:', ['1822', '1826', '1838', '1911'], 'Aprovada na sequência da Revolução liberal de 1820.');
+  N('hd', 'lib', 'hdq9', 'A Carta Constitucional de 1826 foi:', ['Outorgada por D. Pedro IV', 'Aprovada por Cortes Constituintes eleitas', 'Aprovada por referendo', 'Imposta pela República'], 'Previa o poder moderador do rei.');
+  N('hd', 'lib', 'hdq10', 'O Código Civil de 1867 é conhecido como:', ['Código de Seabra', 'Código de Ferreira Borges', 'Código de Veiga Beirão', 'Código de Varela'], 'Da autoria do Visconde de Seabra.');
+  N('hd', 'lib', 'hdq11', 'O Código Civil de 1966 adota a sistemática:', ['Germânica (pandectística)', 'Do Código Napoleão', 'Das Ordenações Filipinas', 'Do direito canónico'], 'Parte Geral seguida de Obrigações, Coisas, Família e Sucessões.');
+  N('hd', 'rom', 'hdq12', 'A compilação de Justiniano composta por Instituições, Digesto, Código e Novelas designa-se:', ['Corpus Iuris Civilis', 'Lei das XII Tábuas', 'Liber Iudiciorum', 'Decreto de Graciano'], 'Século VI d.C.');
+  N('hd', 'rom', 'hdq13', 'Bártolo pertence à escola dos:', ['Comentadores', 'Glosadores', 'Humanistas', 'Pandectistas'], 'Séculos XIV e XV.');
+  N('hd', 'lib', 'hdq14', 'A reforma do Código Civil que o adaptou à Constituição de 1976 data de:', ['1977', '1966', '1985', '2008'], 'Decreto-Lei n.º 496/77.');
+
+  /* ===== Direito Romano ===== */
+  C('rom', 'caso-rom1', 'O terreno vendido sem mancipatio',
+    'Públio, cidadão romano, vendeu a Marco um terreno situado em Itália e um conjunto de vasos de cerâmica. Recebeu o preço e entregou ambos, sem qualquer formalidade. Um ano e meio depois, arrependido, Públio quer recuperar o terreno, invocando que ainda é o seu proprietário.',
+    ['Quem é proprietário do terreno e dos vasos?', 'Que meios tem Marco para se defender?', 'Quando se tornaria Marco proprietário quiritário do terreno?'],
+    ['Res mancipi e nec mancipi; mancipatio e traditio.', 'Propriedade bonitária e proteção pretoriana (exceptio rei venditae et traditae, actio Publiciana).', 'Usucapio na Lei das XII Tábuas (dois anos para imóveis).'],
+    [['Os vasos são res nec mancipi e transmitem-se pela traditio com justa causa (a compra e venda): Marco é proprietário. O terreno em Itália é res mancipi, que exigia mancipatio ou in iure cessio; sem elas, Públio continua proprietário quiritário e Marco só tem a coisa in bonis (propriedade bonitária).'],
+      ['Se Públio reivindicar o terreno, Marco pode opor-lhe a exceptio rei venditae et traditae, concedida pelo pretor, paralisando a reivindicação. Se perder a posse para um terceiro, pode recorrer à actio Publiciana, que finge cumprido o prazo de usucapião.'],
+      ['Decorridos dois anos de posse do imóvel, com justa causa e boa-fé, Marco adquire a propriedade quiritária por usucapio. Como só passou um ano e meio, ainda falta meio ano, mas, entretanto, está protegido pelo pretor.']]);
+  C('rom', 'caso-rom2', 'O cavalo, o dinheiro e o escravo ferido',
+    'Caio emprestou gratuitamente a Tício o seu cavalo para uma viagem e, no mesmo dia, emprestou-lhe 100 sestércios, a devolver no mês seguinte. Durante a viagem, um escravo de Semprónio foi ferido pelo cavalo, que Tício conduzia de forma imprudente.',
+    ['Que contratos celebraram Caio e Tício e quando se formaram?', 'Que diferença há quanto à propriedade das coisas emprestadas?', 'Que responsabilidade tem Tício perante Semprónio?'],
+    ['Contratos reais: comodato e mútuo.', 'Transferência da propriedade no mútuo e não no comodato.', 'Delito de damnum iniuria datum e Lex Aquilia.'],
+    [['O empréstimo do cavalo é um comodato e o do dinheiro é um mútuo. Ambos são contratos reais: formam-se com a entrega da coisa (re), e não pelo simples acordo.'],
+      ['No mútuo, Tício torna-se proprietário dos sestércios e deve restituir igual quantidade do mesmo género. No comodato, Caio continua proprietário do cavalo e Tício só tem o uso, devendo restituir o mesmo animal.'],
+      ['Ferir culposamente um escravo alheio constitui damnum iniuria datum, delito regulado pela Lex Aquilia. Tício, que conduzia o cavalo com imprudência, responde perante Semprónio pelo dano. Esta lei deu nome à responsabilidade civil extracontratual (responsabilidade aquiliana).']]);
+  N('rom', 'hist', 'romq1', 'A primeira codificação escrita do direito romano, de meados do século V a.C., foi:', ['A Lei das XII Tábuas', 'O Corpus Iuris Civilis', 'O Édito Perpétuo', 'O Código Teodosiano'], 'Fixou o direito costumeiro e trouxe segurança à plebe.');
+  N('rom', 'hist', 'romq2', 'O direito criado pelos magistrados, sobretudo pelo pretor, designa-se:', ['Ius honorarium', 'Ius civile', 'Ius gentium', 'Ius naturale'], 'Destinava-se a auxiliar, suprir ou corrigir o ius civile.');
+  N('rom', 'hist', 'romq3', 'A parte do Corpus Iuris Civilis que reúne excertos dos juristas clássicos é:', ['O Digesto', 'As Instituições', 'O Código', 'As Novelas'], 'Também chamado Pandectas.');
+  N('rom', 'hist', 'romq4', 'O direito aplicável também aos estrangeiros designa-se:', ['Ius gentium', 'Ius civile', 'Ius honorarium', 'Ius publicum'], 'Desenvolvido sobretudo pelo pretor peregrino.');
+  N('rom', 'pess', 'romq5', 'A distinção entre pater familias e filhos sujeitos ao seu poder diz respeito ao:', ['Status familiae', 'Status libertatis', 'Status civitatis', 'Status personae'], 'Sui iuris e alieni iuris.');
+  N('rom', 'pess', 'romq6', 'A perda da liberdade constituía a capitis deminutio:', ['Máxima', 'Média', 'Mínima', 'Plena'], 'A média correspondia à perda da cidadania; a mínima, à mudança de família.');
+  N('rom', 'pess', 'romq7', 'A Constituição de Caracala, de 212 d.C., estendeu:', ['A cidadania romana a quase todos os habitantes livres do Império', 'A patria potestas às mães', 'O processo formulário às províncias', 'A escravatura aos devedores'], 'Também chamada Constitutio Antoniniana.');
+  N('rom', 'proc', 'romq8', 'No processo formulário, a fase perante o pretor designa-se:', ['In iure', 'Apud iudicem', 'Litis contestatio', 'Cognitio'], 'Nela se redigia a fórmula.');
+  N('rom', 'proc', 'romq9', 'A parte da fórmula que exprime a pretensão do autor é a:', ['Intentio', 'Condemnatio', 'Demonstratio', 'Adiudicatio'], 'A condemnatio contém a ordem de condenar ou absolver.');
+  N('rom', 'proc', 'romq10', 'O processo conduzido do início ao fim por um funcionário do Estado, no período imperial, é a:', ['Cognitio extra ordinem', 'Legis actio sacramento', 'Fase apud iudicem', 'Litis contestatio'], 'Acabou por substituir o processo formulário.');
+  N('rom', 'reais', 'romq11', 'Os terrenos em Itália, os escravos e os animais de tiro e carga eram:', ['Res mancipi', 'Res nec mancipi', 'Res nullius', 'Res communes'], 'Só se transmitiam por mancipatio ou in iure cessio.');
+  N('rom', 'reais', 'romq12', 'Na Lei das XII Tábuas, a usucapio de imóveis exigia posse durante:', ['Dois anos', 'Um ano', 'Dez anos', 'Trinta anos'], 'Um ano para móveis, dois para imóveis.');
+  N('rom', 'reais', 'romq13', 'A ação do proprietário para reaver a coisa de quem a possui é a:', ['Rei vindicatio', 'Actio negatoria', 'Actio Publiciana', 'Condictio indebiti'], 'A negatoria defende contra servidões inexistentes.');
+  N('rom', 'reais', 'romq14', 'A posse romana exigia:', ['Corpus e animus', 'Apenas título', 'Apenas registo', 'Mancipatio'], 'Poder de facto e intenção de ter a coisa como sua.');
+  N('rom', 'obr', 'romq15', 'A compra e venda romana (emptio venditio) era um contrato:', ['Consensual', 'Real', 'Verbal', 'Literal'], 'Formava-se pelo simples acordo das partes.');
+  N('rom', 'obr', 'romq16', 'O comodato era um contrato:', ['Real e gratuito', 'Consensual e oneroso', 'Verbal', 'Literal'], 'Formava-se pela entrega da coisa.');
+  N('rom', 'obr', 'romq17', 'A stipulatio formava-se por:', ['Pergunta e resposta congruentes em palavras solenes', 'Entrega da coisa', 'Escrita em registos', 'Simples acordo'], 'Contrato verbal.');
+  N('rom', 'obr', 'romq18', 'O dano injustamente causado a coisa alheia era regulado pela:', ['Lex Aquilia', 'Lei das XII Tábuas', 'Lex Poetelia', 'Lex Falcidia'], 'Origem da responsabilidade aquiliana.');
+
+  /* ===== Economia ===== */
+  C('econ', 'caso-econ1', 'O teto às rendas',
+    'Numa cidade universitária, o preço médio de equilíbrio de um quarto é de 500 euros. A câmara municipal, por regulamento, fixa um preço máximo de 300 euros. Ao mesmo tempo, abre uma nova universidade, que atrai mais 5000 estudantes.',
+    ['Que efeito tem a abertura da universidade no mercado, sem teto?', 'Que efeitos produz o preço máximo?', 'Que alternativas tem a câmara para tornar a habitação acessível?'],
+    ['Deslocação da procura e novo equilíbrio.', 'Preço máximo abaixo do equilíbrio: escassez.', 'Subsídios à procura, aumento da oferta (residências), incentivos fiscais.'],
+    [['O aumento do número de estudantes desloca a curva da procura para a direita: a quantidade procurada a cada preço aumenta. Sem intervenção, o preço de equilíbrio sobe acima dos 500 euros e a quantidade transacionada aumenta, à medida que alguns proprietários colocam mais quartos no mercado.'],
+      ['Um preço máximo de 300 euros, abaixo do equilíbrio, aumenta a quantidade procurada e reduz a oferecida: há escassez de quartos. Podem surgir listas de espera, pagamentos por fora, arrendamento informal e degradação dos quartos, porque os senhorios têm menos incentivo para investir.'],
+      ['Pode aumentar a oferta (residências públicas, incentivos à reabilitação, benefícios fiscais para arrendamento a estudantes) ou apoiar diretamente a procura (subsídios aos estudantes carenciados), atuando sem impedir o funcionamento do preço. Cada medida tem custos orçamentais e efeitos distributivos diferentes.']]);
+  C('econ', 'caso-econ2', 'A fábrica e o rio',
+    'Uma fábrica de papel produz 1000 toneladas por mês e lança efluentes num rio, prejudicando agricultores e pescadores a jusante. O preço do papel reflete apenas os custos privados da fábrica. A fábrica é a única do país neste tipo de papel.',
+    ['Que falhas de mercado existem?', 'Quais as consequências para a eficiência?', 'Que instrumentos de política pode o Estado usar?'],
+    ['Externalidade negativa e monopólio.', 'Sobreprodução face ao ótimo social (externalidade) e subprodução com preço elevado (monopólio).', 'Imposto pigouviano, limites de emissão, licenças transacionáveis, defesa da concorrência (art. 81.º da CRP).'],
+    [['Há uma externalidade negativa: o custo social da produção (incluindo os danos para agricultores e pescadores) é superior ao custo privado. Há ainda poder de mercado, porque a fábrica é monopolista.'],
+      ['A externalidade leva a produzir mais do que o socialmente desejável, porque a fábrica não suporta todos os custos. O monopólio, pelo contrário, leva a um preço mais alto e a uma produção inferior à de concorrência. Ambos geram perdas de eficiência.'],
+      ['O Estado pode aplicar um imposto sobre a poluição igual ao dano marginal, fixar limites de emissão, criar licenças transacionáveis ou impor responsabilidade civil pelos danos. Quanto ao monopólio, a Constituição incumbe o Estado de assegurar o funcionamento eficiente dos mercados e de reprimir os abusos de posição dominante (art. 81.º, al. f), da CRP), através da autoridade da concorrência e da regulação.']]);
+  N('econ', 'conc', 'ecq1', 'O valor da melhor alternativa sacrificada numa escolha designa-se:', ['Custo de oportunidade', 'Custo marginal', 'Custo fixo', 'Custo médio'], 'Conceito central da Economia.');
+  N('econ', 'conc', 'ecq2', 'Um ponto dentro da fronteira de possibilidades de produção indica:', ['Ineficiência na utilização dos recursos', 'Produção impossível', 'Crescimento económico', 'Pleno emprego'], 'Os pontos fora da fronteira são inatingíveis.');
+  N('econ', 'conc', 'ecq3', 'A afirmação «o salário mínimo deve subir» é de economia:', ['Normativa', 'Positiva', 'Experimental', 'Descritiva'], 'Envolve um juízo de valor.');
+  N('econ', 'merc', 'ecq4', 'Segundo a lei da procura, se o preço subir, a quantidade procurada:', ['Diminui', 'Aumenta', 'Mantém-se', 'Duplica'], 'Mantendo-se tudo o resto constante.');
+  N('econ', 'merc', 'ecq5', 'Uma má colheita de trigo tende a:', ['Deslocar a oferta para a esquerda e subir o preço', 'Deslocar a procura para a direita', 'Baixar o preço', 'Não ter efeitos'], 'Menos oferta a cada preço.');
+  N('econ', 'merc', 'ecq6', 'Um preço máximo fixado abaixo do preço de equilíbrio gera:', ['Escassez', 'Excedente', 'Equilíbrio', 'Inflação negativa'], 'A quantidade procurada excede a oferecida.');
+  N('econ', 'merc', 'ecq7', 'Um bem cujo consumo diminui quando o rendimento aumenta é um bem:', ['Inferior', 'Normal', 'De luxo', 'Complementar'], 'Por exemplo, produtos de marca branca para certos consumidores.');
+  N('econ', 'merc', 'ecq8', 'A procura de bens essenciais e sem substitutos próximos tende a ser:', ['Inelástica', 'Perfeitamente elástica', 'Elástica', 'Unitária sempre'], 'A quantidade varia pouco com o preço.');
+  N('econ', 'falh', 'ecq9', 'A poluição causada por uma fábrica a terceiros é um exemplo de:', ['Externalidade negativa', 'Bem público', 'Monopólio natural', 'Externalidade positiva'], 'Custo social superior ao privado.');
+  N('econ', 'falh', 'ecq10', 'Um bem não rival e não excludível é um:', ['Bem público', 'Bem privado', 'Bem de clube', 'Recurso comum'], 'Por exemplo, a defesa nacional.');
+  N('econ', 'falh', 'ecq11', 'Uma estrutura com poucas empresas interdependentes designa-se:', ['Oligopólio', 'Monopólio', 'Concorrência perfeita', 'Monopsónio'], 'Por exemplo, telecomunicações.');
+  N('econ', 'falh', 'ecq12', 'A incumbência do Estado de reprimir os abusos de posição dominante consta do:', ['Art. 81.º da CRP', 'Art. 18.º da CRP', 'Art. 288.º da CRP', 'Art. 202.º da CRP'], 'Art. 81.º, al. f), da CRP.');
+  N('econ', 'macro', 'ecq13', 'O PIB real distingue-se do nominal por:', ['Eliminar o efeito da variação dos preços', 'Incluir as importações', 'Excluir os serviços', 'Medir só o setor público'], 'Permite medir o crescimento efetivo da produção.');
+  N('econ', 'macro', 'ecq14', 'A subida generalizada e persistente do nível de preços designa-se:', ['Inflação', 'Deflação', 'Recessão', 'Estagnação'], 'Medida normalmente pelo índice de preços no consumidor.');
+  N('econ', 'macro', 'ecq15', 'O desemprego resultante do desajuste entre qualificações e postos de trabalho é:', ['Estrutural', 'Friccional', 'Cíclico', 'Sazonal'], 'O cíclico liga-se às recessões.');
+  N('econ', 'pol', 'ecq16', 'Na zona euro, as taxas de juro diretoras são fixadas:', ['Pelo Banco Central Europeu', 'Pelo Banco de Portugal', 'Pelo Governo', 'Pela Comissão Europeia'], 'No âmbito do Sistema Europeu de Bancos Centrais (art. 127.º do TFUE).');
+  N('econ', 'pol', 'ecq17', 'O objetivo primordial do Sistema Europeu de Bancos Centrais é:', ['A estabilidade dos preços', 'O pleno emprego', 'O crescimento das exportações', 'A redução dos impostos'], 'Art. 127.º, n.º 1, do TFUE.');
+  N('econ', 'pol', 'ecq18', 'A Constituição consagra a coexistência dos setores:', ['Público, privado e cooperativo e social', 'Público e privado apenas', 'Privado e estrangeiro', 'Público e militar'], 'Arts. 80.º e 82.º da CRP.');
+  N('econ', 'pol', 'ecq19', 'A diferença anual entre despesas e receitas públicas, quando aquelas são superiores, designa-se:', ['Défice orçamental', 'Dívida pública', 'Saldo primário positivo', 'Balança corrente'], 'A dívida é o stock acumulado.');
+
+  /* ===== Ciência Política ===== */
+  C('cp', 'caso-cp1', 'O Governo minoritário',
+    'Nas eleições para a Assembleia da República, o Partido A obtém 95 deputados, o Partido B 80, o C 30, o D 15 e o E 10 (num total de 230). O Presidente da República nomeia como Primeiro-Ministro o líder do Partido A. Meses depois, B, C e D aprovam em conjunto uma moção de censura.',
+    ['Como deve o Presidente escolher o Primeiro-Ministro?', 'Que consequência tem a aprovação da moção de censura?', 'Em que tipo de sistema de governo se enquadra esta situação?'],
+    ['Formação do Governo (art. 187.º da CRP).', 'Moção de censura e demissão do Governo (arts. 194.º e 195.º da CRP).', 'Semipresidencialismo e dupla responsabilidade (art. 190.º da CRP).'],
+    [['O Primeiro-Ministro é nomeado pelo Presidente, ouvidos os partidos representados na Assembleia e tendo em conta os resultados eleitorais (art. 187.º, n.º 1, da CRP). Não é obrigatório escolher o líder do partido mais votado, mas sim alguém com condições de ver o programa não rejeitado e de governar.'],
+      ['B, C e D somam 125 deputados, mais de metade dos 230. A aprovação de uma moção de censura por maioria absoluta dos deputados em efetividade de funções implica a demissão do Governo (art. 195.º, n.º 1, al. f), da CRP). O Presidente terá de ouvir os partidos e nomear novo Primeiro-Ministro ou, verificados os pressupostos, dissolver a Assembleia (art. 133.º, al. e), da CRP).'],
+      ['É um sistema semipresidencial: o Presidente é eleito por sufrágio direto e tem poderes relevantes, como a nomeação do Primeiro-Ministro e a dissolução, mas o Governo é politicamente responsável perante a Assembleia, que o pode derrubar (art. 190.º da CRP).']]);
+  C('cp', 'caso-cp2', 'O círculo de cinco deputados',
+    'Num círculo eleitoral que elege 5 deputados, as listas obtêm os seguintes votos: X 40 000, Y 25 000, Z 18 000, W 9 000.',
+    ['Como se distribuem os mandatos pelo método de Hondt?', 'O resultado é perfeitamente proporcional?', 'Que efeito teria transformar o país num único círculo nacional?'],
+    ['Método de Hondt (art. 149.º, n.º 1, da CRP).', 'Desvios à proporcionalidade e favorecimento dos maiores partidos.', 'Magnitude dos círculos e representação dos pequenos partidos.'],
+    [['Quocientes: X 40 000, 20 000, 13 333; Y 25 000, 12 500; Z 18 000, 9 000; W 9 000. Ordenando os cinco maiores: 40 000 (X), 25 000 (Y), 20 000 (X), 18 000 (Z) e 13 333 (X). Resultado: X 3, Y 1, Z 1, W 0.'],
+      ['Não. X teve cerca de 43% dos votos e obteve 60% dos mandatos; W, com quase 10%, não elegeu. O método de Hondt favorece os partidos maiores, sobretudo em círculos pequenos.'],
+      ['Um círculo nacional único aumentaria a magnitude e tornaria o resultado muito mais proporcional, permitindo a eleição de deputados de partidos pequenos, à custa de reduzir a ligação entre eleitos e regiões.']]);
+  N('cp', 'conc', 'cpq1', 'Segundo a CRP, a soberania reside:', ['No povo', 'No Estado', 'No Presidente da República', 'Na Assembleia da República'], 'Art. 3.º, n.º 1, da CRP.');
+  N('cp', 'conc', 'cpq2', 'A legitimidade assente em regras e procedimentos impessoais é, segundo Weber, a:', ['Legal-racional', 'Tradicional', 'Carismática', 'Revolucionária'], 'Típica dos Estados de direito.');
+  N('cp', 'conc', 'cpq3', 'Portugal é, quanto à forma de Estado:', ['Um Estado unitário com regiões autónomas', 'Um Estado federal', 'Uma confederação', 'Um Estado regional integral'], 'Art. 6.º da CRP.');
+  N('cp', 'conc', 'cpq4', 'Os elementos clássicos do Estado são:', ['Povo, território e poder político soberano', 'Governo, parlamento e tribunais', 'Nação, língua e religião', 'Partidos, sindicatos e Igreja'], 'Elementos constitutivos.');
+  N('cp', 'reg', 'cpq5', 'Um regime com partido único, ideologia oficial totalizante e mobilização de massas é:', ['Totalitário', 'Autoritário', 'Democrático', 'Semipresidencial'], 'Por exemplo, o nazismo e o estalinismo.');
+  N('cp', 'reg', 'cpq6', 'A forma republicana de governo é, na CRP:', ['Um limite material da revisão constitucional', 'Matéria de lei ordinária', 'Disponível por referendo', 'Matéria regulamentar'], 'Art. 288.º, al. b), da CRP.');
+  N('cp', 'reg', 'cpq7', 'O povo exerce o poder político, segundo a CRP, através:', ['Do sufrágio universal, do referendo e das demais formas previstas', 'Apenas das eleições legislativas', 'Dos partidos políticos exclusivamente', 'Das manifestações'], 'Art. 10.º, n.º 1, da CRP.');
+  N('cp', 'sist', 'cpq8', 'O sistema de governo português é geralmente qualificado como:', ['Semipresidencial', 'Presidencial', 'Parlamentar puro', 'Diretorial'], 'Presidente eleito diretamente e Governo responsável perante a Assembleia.');
+  N('cp', 'sist', 'cpq9', 'O Primeiro-Ministro é nomeado:', ['Pelo Presidente da República, ouvidos os partidos e tendo em conta os resultados eleitorais', 'Por eleição direta', 'Pela Assembleia da República por votação', 'Pelo Conselho de Estado'], 'Art. 187.º, n.º 1, da CRP.');
+  N('cp', 'sist', 'cpq10', 'O Governo é politicamente responsável:', ['Perante o Presidente da República e a Assembleia da República', 'Apenas perante os tribunais', 'Apenas perante o eleitorado', 'Perante o Tribunal Constitucional'], 'Art. 190.º da CRP.');
+  N('cp', 'sist', 'cpq11', 'No sistema presidencial típico:', ['O Presidente é Chefe de Estado e de Governo e não responde perante o Parlamento', 'O Governo depende da confiança do Parlamento', 'O Chefe de Estado é hereditário', 'O Presidente é eleito pelo Parlamento'], 'Por exemplo, os Estados Unidos.');
+  N('cp', 'elei', 'cpq12', 'O método de conversão de votos em mandatos para a Assembleia da República é:', ['O da média mais alta de Hondt', 'O de Sainte-Laguë', 'O maioritário a uma volta', 'O voto único transferível'], 'Art. 149.º, n.º 1, da CRP.');
+  N('cp', 'elei', 'cpq13', 'O Presidente da República é eleito:', ['Por maioria absoluta dos votos validamente expressos, com segunda volta se necessário', 'Pela Assembleia da República', 'Por maioria relativa', 'Pelo colégio de autarcas'], 'Arts. 121.º e 126.º da CRP.');
+  N('cp', 'elei', 'cpq14', 'Segundo as leis de Duverger, o sistema maioritário a uma volta tende a favorecer:', ['O bipartidarismo', 'O multipartidarismo extremo', 'O partido único', 'Governos de coligação'], 'O proporcional tende ao multipartidarismo.');
+  N('cp', 'part', 'cpq15', 'A CRP permite partidos de índole ou âmbito regional?', ['Não', 'Sim, sempre', 'Só nos Açores', 'Só com autorização do Tribunal Constitucional'], 'Art. 51.º, n.º 4, da CRP.');
+  N('cp', 'part', 'cpq16', 'Uma organização que procura influenciar as decisões públicas sem pretender exercer o poder é:', ['Um grupo de interesse', 'Um partido político', 'Um órgão de soberania', 'Uma autarquia'], 'Por exemplo, sindicatos e associações patronais.');
+  N('cp', 'part', 'cpq17', 'Uma pessoa pode estar inscrita simultaneamente em dois partidos políticos?', ['Não', 'Sim', 'Só em eleições autárquicas', 'Só se um for estrangeiro'], 'Art. 51.º, n.º 2, da CRP.');
+
+  [
+    ['Foral', 'hd', 'Carta concedida pelo rei ou por um senhor a uma povoação, fixando o seu estatuto jurídico, sobretudo fiscal, penal e municipal.', '', []],
+    ['Direito comum', 'hd', 'Conjunto formado pelo direito romano e pelo direito canónico, estudado nas universidades medievais e aplicado subsidiariamente.', '', ['ius commune']],
+    ['Ordenações do Reino', 'hd', 'Compilações do direito português: Afonsinas (século XV), Manuelinas (século XVI) e Filipinas (1603).', '', ['Ordenações']],
+    ['Lei da Boa Razão', 'hd', 'Lei pombalina de 1769 que limitou o direito romano ao conforme à boa razão e proibiu a invocação da Glosa e de Bártolo.', '', []],
+    ['Glosadores', 'hd', 'Juristas da escola de Bolonha (séculos XII-XIII) que explicavam os textos romanos com notas ou glosas.', '', []],
+    ['Comentadores', 'hd', 'Juristas dos séculos XIV-XV, como Bártolo, que adaptaram o direito romano às necessidades práticas.', '', ['pós-glosadores']],
+    ['Codificação', 'hd', 'Sistematização de um ramo do Direito num diploma único, geral e ordenado, típica do Estado liberal.', '', []],
+    ['Código de Seabra', 'hd', 'Código Civil português de 1867, da autoria do Visconde de Seabra, substituído pelo Código Civil de 1966.', '', ['Código Civil de 1867']],
+    ['Ius civile', 'rom', 'Direito próprio dos cidadãos romanos.', '', []],
+    ['Ius honorarium', 'rom', 'Direito criado pelos magistrados, em especial pelo pretor, para auxiliar, suprir ou corrigir o ius civile.', '', ['direito pretoriano']],
+    ['Ius gentium', 'rom', 'Direito aplicável também aos estrangeiros, menos formalista que o ius civile.', '', []],
+    ['Pater familias', 'rom', 'Chefe da família romana, sui iuris, titular da patria potestas sobre os descendentes.', '', []],
+    ['Patria potestas', 'rom', 'Poder do pater familias sobre os filhos e descendentes, que não cessava com a maioridade.', '', []],
+    ['Res mancipi', 'rom', 'Coisas de maior valor social (terrenos em Itália, escravos, animais de tiro e carga) que só se transmitiam por atos formais.', '', []],
+    ['Mancipatio', 'rom', 'Ato formal de transmissão das res mancipi, perante testemunhas e um portador da balança.', '', []],
+    ['Usucapio', 'rom', 'Aquisição da propriedade pela posse prolongada, com justa causa e boa-fé.', '', ['usucapião romana']],
+    ['Stipulatio', 'rom', 'Contrato verbal formado por pergunta e resposta congruentes em palavras solenes.', '', []],
+    ['Lex Aquilia', 'rom', 'Lei que regulou o dano injustamente causado a coisa alheia, origem da responsabilidade aquiliana.', '', []],
+    ['Processo formulário', 'rom', 'Processo civil romano clássico, dividido nas fases in iure (perante o pretor) e apud iudicem (perante o juiz).', '', []],
+    ['Custo de oportunidade', 'econ', 'Valor da melhor alternativa a que se renuncia quando se faz uma escolha.', '', []],
+    ['Escassez', 'econ', 'Insuficiência dos recursos face às necessidades, que obriga a fazer escolhas.', '', []],
+    ['Preço de equilíbrio', 'econ', 'Preço em que a quantidade procurada iguala a quantidade oferecida.', '', []],
+    ['Elasticidade-preço da procura', 'econ', 'Sensibilidade da quantidade procurada a variações do preço.', '', ['elasticidade']],
+    ['Externalidade', 'econ', 'Efeito de uma atividade económica sobre terceiros que não se reflete no preço.', '', []],
+    ['Bem público', 'econ', 'Bem não rival e não excludível, como a defesa nacional.', '', []],
+    ['PIB', 'econ', 'Valor dos bens e serviços finais produzidos num país num dado período.', '', ['produto interno bruto']],
+    ['Inflação', 'econ', 'Subida generalizada e persistente do nível de preços.', '', []],
+    ['Política monetária', 'econ', 'Atuação do banco central sobre as taxas de juro e a quantidade de moeda; na zona euro, cabe ao Banco Central Europeu.', 'art. 127.º do TFUE', []],
+    ['Constituição económica', 'econ', 'Conjunto das normas constitucionais sobre a organização económica e social.', 'art. 80.º da CRP', []],
+    ['Soberania', 'cp', 'Poder supremo na ordem interna e independente na ordem externa; na CRP, reside no povo.', 'art. 3.º da CRP', []],
+    ['Estado unitário', 'cp', 'Estado com um único centro de poder político soberano, podendo ter descentralização e autonomias.', 'art. 6.º da CRP', []],
+    ['Legitimidade', 'cp', 'Fundamento que leva os governados a aceitar o poder como justo.', '', []],
+    ['Sistema semipresidencial', 'cp', 'Sistema de governo com Presidente eleito diretamente e Governo responsável perante o Parlamento.', 'art. 190.º da CRP', ['semipresidencialismo']],
+    ['Moção de censura', 'cp', 'Instrumento pelo qual a Assembleia da República pode derrubar o Governo, se aprovada por maioria absoluta.', 'art. 194.º da CRP', []],
+    ['Método de Hondt', 'cp', 'Método de conversão de votos em mandatos pela média mais alta, usado nas eleições para a Assembleia da República.', 'art. 149.º da CRP', []],
+    ['Sistema eleitoral proporcional', 'cp', 'Sistema que distribui os mandatos em proporção dos votos obtidos por cada lista.', '', []],
+    ['Partido político', 'cp', 'Associação que procura conquistar e exercer o poder político através de eleições.', 'art. 51.º da CRP', []],
+    ['Totalitarismo', 'cp', 'Regime com partido único, ideologia oficial totalizante, polícia política e mobilização de massas.', '', []]
+  ].forEach(function (g) { GLOSS.push(g); });
+})();
+
+/* ---------- REFORÇO GERAL: casos e questões adicionais (texto original do LEXDESK) ---------- */
+(function () {
+  function C(d, id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+
+  /* ===== Direito Constitucional ===== */
+  C('con', 'caso-con3', 'O decreto-lei sobre o direito de reunião',
+    'Sem qualquer lei de autorização, o Governo aprovou um decreto-lei que passa a exigir autorização prévia do presidente da câmara para qualquer manifestação com mais de 50 pessoas. O decreto foi enviado ao Presidente da República para promulgação.',
+    ['O Governo tinha competência para aprovar este diploma?', 'Que pode fazer o Presidente da República?', 'E se o Tribunal Constitucional se pronunciar pela inconstitucionalidade?'],
+    ['Reserva relativa parlamentar quanto a direitos, liberdades e garantias (art. 165.º, n.º 1, al. b), da CRP); direito de reunião e manifestação sem autorização (art. 45.º da CRP).', 'Fiscalização preventiva (art. 278.º da CRP) e veto político (art. 136.º da CRP).', 'Efeitos da pronúncia pela inconstitucionalidade (art. 279.º da CRP).'],
+    [['Não. Os direitos, liberdades e garantias são matéria de reserva relativa da Assembleia da República (art. 165.º, n.º 1, al. b), da CRP): o Governo só pode legislar com autorização legislativa. O decreto-lei é organicamente inconstitucional. É também materialmente inconstitucional, porque a Constituição garante o direito de reunião e manifestação sem necessidade de qualquer autorização (art. 45.º da CRP), e uma restrição só é admissível nos termos do art. 18.º, n.ºs 2 e 3.'],
+      ['O Presidente pode requerer ao Tribunal Constitucional a fiscalização preventiva da constitucionalidade do decreto (art. 278.º, n.º 1, da CRP). Pode também, independentemente disso, vetá-lo politicamente; tratando-se de decreto do Governo, o veto é absoluto e o Governo não pode superá-lo (art. 136.º, n.º 4, da CRP).'],
+      ['Se o Tribunal se pronunciar pela inconstitucionalidade, o Presidente tem de vetar o decreto e devolvê-lo ao Governo, que não o pode promulgar sem expurgar a norma inconstitucional (art. 279.º, n.º 1, da CRP).']]);
+  N('con', 'leg', 'cnr1', 'Os direitos, liberdades e garantias são matéria de:', ['Reserva relativa da Assembleia da República', 'Reserva absoluta do Governo', 'Competência concorrente livre', 'Competência das regiões autónomas'], 'Art. 165.º, n.º 1, al. b), da CRP.');
+  N('con', 'fisc', 'cnr2', 'O veto do Presidente da República a um decreto do Governo é:', ['Absoluto', 'Suspensivo e superável pela Assembleia', 'Inexistente', 'Superável pelo Tribunal Constitucional'], 'Art. 136.º, n.º 4, da CRP.');
+  N('con', 'fisc', 'cnr3', 'Se o Tribunal Constitucional se pronunciar pela inconstitucionalidade em fiscalização preventiva, o Presidente:', ['Deve vetar o diploma', 'Pode promulgá-lo livremente', 'Deve submetê-lo a referendo', 'Deve dissolver a Assembleia'], 'Art. 279.º, n.º 1, da CRP.');
+  N('con', 'dir', 'cnr4', 'O direito de reunião e de manifestação exerce-se:', ['Sem necessidade de qualquer autorização', 'Com autorização prévia do Governo', 'Com autorização judicial', 'Só em recintos fechados'], 'Art. 45.º da CRP.');
+  N('con', 'dir', 'cnr5', 'As leis restritivas de direitos, liberdades e garantias:', ['Têm de ser gerais e abstratas e não podem ter efeito retroativo', 'Podem ser retroativas se forem urgentes', 'Podem ser individuais', 'Dispensam fundamento constitucional'], 'Art. 18.º, n.º 3, da CRP.');
+
+  /* ===== Direito Internacional Privado ===== */
+  N('dipr', 'geral', 'dprq1', 'A condição jurídica dos estrangeiros em Portugal assenta, em regra, no princípio da:', ['Equiparação aos nacionais quanto aos direitos civis', 'Reciprocidade absoluta', 'Exclusão de direitos civis', 'Aplicação da lei do país de origem'], 'Art. 14.º do CC.');
+  N('dipr', 'regra', 'dprq2', 'A lei pessoal das pessoas singulares é, segundo o CC:', ['A lei da nacionalidade', 'A lei do domicílio', 'A lei do lugar do nascimento', 'A lei escolhida pelo interessado'], 'Art. 31.º, n.º 1, do CC.');
+  N('dipr', 'regra', 'dprq3', 'A lei pessoal dos apátridas é, em regra:', ['A lei do lugar da residência habitual', 'A lei portuguesa sempre', 'A lei do último Estado de nacionalidade', 'A lei do lugar do nascimento'], 'Art. 32.º, n.º 1, do CC.');
+  N('dipr', 'regra', 'dprq4', 'Os direitos reais sobre coisas regem-se, em regra, pela:', ['Lei do país onde a coisa está situada', 'Lei pessoal do proprietário', 'Lei escolhida pelas partes', 'Lei do foro'], 'Art. 46.º, n.º 1, do CC (lex rei sitae).');
+  N('dipr', 'qualif', 'dprq5', 'A qualificação, no DIP português, faz-se segundo:', ['O conteúdo e a função das normas da lei designada, que integram o instituto em causa na regra de conflitos', 'A lei do foro apenas', 'A vontade das partes', 'A lei mais favorável'], 'Art. 15.º do CC.');
+  N('dipr', 'reenvio', 'dprq6', 'Quando a lei estrangeira designada remete para a lei portuguesa, o CC admite o reenvio para a lei portuguesa em certos casos, previstos no:', ['Art. 18.º do CC', 'Art. 22.º do CC', 'Art. 46.º do CC', 'Art. 62.º do CC'], 'Retorno ou devolução simples.');
+  N('dipr', 'reenvio', 'dprq7', 'A regra geral do CC sobre a referência à lei estrangeira é a de que esta se entende feita:', ['Ao direito material dessa lei, salvo disposição em contrário', 'Também às suas regras de conflitos, sempre', 'À Constituição desse Estado', 'À lei portuguesa'], 'Art. 16.º do CC.');
+  N('dipr', 'limites', 'dprq8', 'Não são aplicáveis os preceitos da lei estrangeira que ofendam os princípios fundamentais da ordem pública internacional do Estado português, segundo o:', ['Art. 22.º do CC', 'Art. 21.º do CC', 'Art. 15.º do CC', 'Art. 23.º do CC'], 'Exceção de ordem pública internacional.');
+  N('dipr', 'limites', 'dprq9', 'A manipulação do elemento de conexão para fugir à lei normalmente competente é irrelevante, segundo o:', ['Art. 21.º do CC', 'Art. 22.º do CC', 'Art. 19.º do CC', 'Art. 20.º do CC'], 'Fraude à lei.');
+  N('dipr', 'limites', 'dprq10', 'Os ordenamentos jurídicos com vários sistemas legislativos locais são regulados no:', ['Art. 20.º do CC', 'Art. 25.º do CC', 'Art. 46.º do CC', 'Art. 65.º do CC'], 'Ordenamentos plurilegislativos.');
+  N('dipr', 'pessoal', 'dprq11', 'A capacidade para contrair casamento rege-se, em relação a cada nubente, pela:', ['Respetiva lei pessoal', 'Lei do lugar da celebração', 'Lei portuguesa sempre', 'Lei da residência comum'], 'Art. 49.º do CC.');
+  N('dipr', 'pessoal', 'dprq12', 'Nas sucessões abertas após 17 de agosto de 2015, a lei aplicável é, em regra, segundo o Regulamento europeu das sucessões:', ['A lei da residência habitual do falecido no momento da morte', 'A lei da nacionalidade em todos os casos', 'A lei do lugar dos bens', 'A lei do foro'], 'Regulamento (UE) n.º 650/2012, art. 21.º; admite-se a escolha da lei da nacionalidade.');
+  N('dipr', 'romai', 'dprq13', 'No Regulamento Roma I, o contrato rege-se, em primeiro lugar, pela:', ['Lei escolhida pelas partes', 'Lei do lugar da celebração', 'Lei da nacionalidade do devedor', 'Lei do foro'], 'Art. 3.º do Regulamento Roma I.');
+  N('dipr', 'romaii', 'dprq14', 'No Regulamento Roma II, a regra geral para a responsabilidade extracontratual aponta para a lei do país:', ['Onde ocorre o dano', 'Onde ocorreu o facto gerador, sempre', 'Da nacionalidade do lesado', 'Do foro'], 'Art. 4.º, n.º 1, do Regulamento Roma II.');
+  N('dipr', 'compet', 'dprq15', 'No Regulamento Bruxelas I bis, a regra geral de competência internacional atribui-a aos tribunais do Estado:', ['Do domicílio do réu', 'Da nacionalidade do autor', 'Do lugar da celebração do contrato', 'Escolhido pelo autor livremente'], 'Art. 4.º do Regulamento (UE) n.º 1215/2012.');
+  N('dipr', 'reconh', 'dprq16', 'Em regra, uma sentença proferida noutro Estado-Membro da União, em matéria civil e comercial abrangida pelo Regulamento Bruxelas I bis:', ['É reconhecida sem necessidade de procedimento especial', 'Precisa sempre de revisão pelo tribunal da Relação', 'Não produz efeitos em Portugal', 'Precisa de homologação pelo Ministério Público'], 'Art. 36.º do Regulamento (UE) n.º 1215/2012; fora da União, revisão nos termos do CPC.');
+
+  /* ===== Direito Bancário e Seguros ===== */
+  N('banc', 'conta', 'bkq1', 'O dever de segredo bancário está consagrado no:', ['Art. 78.º do RGICSF', 'Art. 17.º do Regime do Crédito aos Consumidores', 'Art. 24.º do RJCS', 'Art. 4.º do DL n.º 291/2007'], 'As exceções constam do art. 79.º do RGICSF.');
+  N('banc', 'conta', 'bkq2', 'Os factos abrangidos pelo segredo bancário podem ser revelados, em primeiro lugar:', ['Com autorização do cliente', 'A pedido de qualquer credor', 'A pedido da imprensa', 'Livremente pelos funcionários'], 'Art. 79.º, n.º 1, do RGICSF.');
+  N('banc', 'credito', 'bkq3', 'No crédito aos consumidores, o direito de livre revogação deve ser exercido em:', ['14 dias de calendário', '30 dias úteis', '8 dias', '3 meses'], 'Art. 17.º, n.º 1, do DL n.º 133/2009.');
+  N('banc', 'credito', 'bkq4', 'O consumidor pode reembolsar antecipadamente o crédito:', ['A todo o tempo, mediante pré-aviso', 'Só no fim do contrato', 'Nunca', 'Só com acordo do credor'], 'Art. 19.º do DL n.º 133/2009.');
+  N('banc', 'cheque', 'bkq5', 'Para haver crime de cheque sem provisão, o cheque tem de ser, entre outros requisitos, de valor superior a:', ['150 euros', '50 euros', '1000 euros', 'Qualquer valor'], 'Art. 11.º do DL n.º 454/91.');
+  N('banc', 'seguro', 'bkq6', 'A validade do contrato de seguro:', ['Não depende de forma especial', 'Depende de escritura pública', 'Depende de registo', 'Depende de reconhecimento de assinaturas'], 'Art. 32.º, n.º 1, do RJCS; o segurador deve emitir a apólice.');
+  N('banc', 'seguro', 'bkq7', 'As omissões dolosas na declaração inicial do risco tornam o contrato de seguro:', ['Anulável, mediante declaração do segurador', 'Nulo', 'Inexistente', 'Válido sem consequências'], 'Art. 25.º, n.º 1, do RJCS.');
+  N('banc', 'seguro', 'bkq8', 'A falta de pagamento do prémio inicial na data do vencimento determina:', ['A resolução automática do contrato desde a celebração', 'A suspensão por 60 dias', 'A redução do capital seguro', 'Nada, se houver sinistro'], 'Art. 61.º, n.º 1, do RJCS.');
+  N('banc', 'auto', 'bkq9', 'A entidade que garante a reparação dos danos causados por veículos sem seguro é o:', ['Fundo de Garantia Automóvel', 'Banco de Portugal', 'Instituto de Seguros de Portugal apenas', 'Estado, através dos tribunais'], 'Art. 47.º do DL n.º 291/2007.');
+
+  /* ===== Prática Judiciária ===== */
+  N('pj', 'pi', 'pjr1', 'Os requisitos da petição inicial constam do:', ['Art. 552.º do CPC', 'Art. 569.º do CPC', 'Art. 283.º do CPP', 'Art. 77.º do CPP'], 'Designação do tribunal, partes, forma de processo, factos, pedido, valor e prova.');
+  N('pj', 'pi', 'pjr2', 'A recusa da petição pela secretaria está regulada no:', ['Art. 558.º do CPC', 'Art. 590.º do CPC', 'Art. 576.º do CPC', 'Art. 266.º do CPC'], 'Por exemplo, falta de indicação do valor da causa.');
+  N('pj', 'contest', 'pjr3', 'O prazo-regra para contestar é de:', ['30 dias a contar da citação', '20 dias a contar da citação', '10 dias', '15 dias úteis'], 'Art. 569.º, n.º 1, do CPC.');
+  N('pj', 'contest', 'pjr4', 'O réu que contradiz os factos articulados pelo autor defende-se por:', ['Impugnação', 'Exceção perentória', 'Exceção dilatória', 'Reconvenção'], 'Art. 571.º, n.º 2, do CPC.');
+  N('pj', 'contest', 'pjr5', 'Os factos não impugnados pelo réu consideram-se, em regra:', ['Admitidos por acordo', 'Controvertidos', 'Irrelevantes', 'Provados por documento'], 'Art. 574.º, n.º 2, do CPC.');
+  N('pj', 'contest', 'pjr6', 'As exceções que obstam ao conhecimento do mérito e levam à absolvição da instância são:', ['Dilatórias', 'Perentórias', 'Impróprias', 'Reconvencionais'], 'Art. 576.º, n.º 2, do CPC.');
+  N('pj', 'contest', 'pjr7', 'A reconvenção é admissível, entre outros casos, quando o pedido do réu:', ['Emerge do facto jurídico que serve de fundamento à ação ou à defesa', 'É de valor inferior ao da ação', 'Diz respeito a outra pessoa', 'É apresentado depois da audiência'], 'Art. 266.º, n.º 2, al. a), do CPC.');
+  N('pj', 'resp', 'pjr8', 'A réplica só é admissível para o autor:', ['Deduzir defesa quanto à matéria da reconvenção (e nas ações de simples apreciação negativa)', 'Responder a qualquer exceção', 'Alterar livremente o pedido', 'Juntar testemunhas novas'], 'Art. 584.º do CPC.');
+  N('pj', 'acmp', 'pjr9', 'O Ministério Público deduz acusação quando, no inquérito, tiverem sido recolhidos:', ['Indícios suficientes da prática do crime e da identidade do agente', 'Provas plenas do crime', 'Meras suspeitas', 'A confissão do arguido'], 'CPP, art. 283.º, n.º 1.');
+  N('pj', 'acass', 'pjr10', 'O assistente pode deduzir acusação, nos crimes públicos ou semipúblicos, até:', ['10 dias após a notificação da acusação do Ministério Público', '30 dias após o crime', 'Ao início do julgamento', '20 dias após o arquivamento'], 'Art. 284.º, n.º 1, do CPP.');
+  N('pj', 'acpart', 'pjr11', 'Nos crimes particulares, terminado o inquérito, o prazo do assistente para a acusação particular é de:', ['10 dias', '20 dias', '30 dias', '5 dias'], 'Art. 285.º, n.º 1, do CPP.');
+  N('pj', 'pic', 'pjr12', 'O pedido de indemnização pelos danos de um crime apresenta-se, em regra:', ['No processo penal respetivo', 'Sempre em ação civil separada', 'No tribunal administrativo', 'Por requerimento ao Ministério Público apenas'], 'Princípio de adesão (art. 71.º do CPP); exceções no art. 72.º.');
+
+  /* ===== História do Direito ===== */
+  C('hd', 'caso-hd3', 'As três Constituições de um avô',
+    'Um avô nascido em 1905 contava aos netos que tinha vivido sob três Constituições portuguesas diferentes e que, numa delas, não existia liberdade de criação de partidos.',
+    ['Que Constituições vigoraram durante a vida dele (até, por exemplo, 1990)?', 'A qual se refere quando fala da proibição de partidos?', 'Que diferenças essenciais tem a Constituição atual?'],
+    ['Constituições de 1911, 1933 e 1976 (e a Carta de 1826 até 1910).', 'Estado Novo e regime autoritário corporativo.', 'Estado de direito democrático, direitos fundamentais, pluralismo.'],
+    [['Nascido em 1905, viveu ainda sob a Carta Constitucional de 1826, até à implantação da República em 1910. Seguiram-se a Constituição de 1911, a de 1933 e a de 1976. Se contava apenas três, terá considerado as Constituições republicanas, ou as que conheceu já adulto.'],
+      ['À Constituição de 1933, do Estado Novo: embora formalmente previsse direitos, o regime era autoritário e corporativo, com um único movimento político autorizado (a União Nacional), censura e polícia política.'],
+      ['A Constituição de 1976 consagra o Estado de direito democrático, a soberania popular, o pluralismo político e partidário, um extenso catálogo de direitos fundamentais e a fiscalização jurisdicional da constitucionalidade pelo Tribunal Constitucional (criado com a revisão de 1982).']]);
+  N('hd', 'med', 'hdr1', 'O Código Visigótico, aplicado na Península antes da nacionalidade, designa-se:', ['Liber Iudiciorum', 'Corpus Iuris Civilis', 'Decreto de Graciano', 'Siete Partidas'], 'Século VII.');
+  N('hd', 'med', 'hdr2', 'As primeiras leis gerais portuguesas costumam atribuir-se a:', ['D. Afonso II, em 1211', 'D. Afonso Henriques, em 1143', 'D. Dinis, em 1290', 'D. João I, em 1385'], 'Cúria de Coimbra de 1211.');
+  N('hd', 'med', 'hdr3', 'O Estudo Geral (universidade) foi fundado em Portugal em:', ['1290', '1143', '1500', '1772'], 'Reinado de D. Dinis.');
+  N('hd', 'med', 'hdr4', 'No sistema das Ordenações, o direito canónico prevalecia sobre o romano nas matérias:', ['Que envolvessem pecado', 'Comerciais', 'Fiscais', 'Militares'], 'Critério do pecado.');
+  N('hd', 'med', 'hdr5', 'Na falta de direito do reino, de direito romano e canónico, recorria-se, nas Ordenações, à:', ['Glosa de Acúrsio e à opinião de Bártolo', 'Lei da Boa Razão', 'Doutrina francesa', 'Equidade dos juízes de fora'], 'E, em último caso, ao rei.');
+  N('hd', 'ord', 'hdr6', 'As Ordenações Manuelinas pertencem ao reinado de:', ['D. Manuel I', 'D. João II', 'D. Sebastião', 'Filipe II'], 'Início do século XVI.');
+  N('hd', 'ord', 'hdr7', 'As Ordenações Filipinas vigoraram em Portugal, em matéria civil, até:', ['Ao Código Civil de 1867', 'À Restauração de 1640', 'À Constituição de 1822', 'Ao Código Civil de 1966'], 'Substituídas pelo Código de Seabra.');
+  N('hd', 'ord', 'hdr8', 'Segundo a Lei da Boa Razão, o costume só era válido se, entre outros requisitos, tivesse mais de:', ['Cem anos', 'Dez anos', 'Trinta anos', 'Cinquenta anos'], 'E fosse conforme à boa razão e não contrário às leis.');
+  N('hd', 'ord', 'hdr9', 'Nas matérias comerciais e marítimas, a Lei da Boa Razão mandou atender:', ['Às leis das nações cristãs, iluminadas e polidas', 'Ao direito canónico', 'Aos forais', 'À Glosa'], 'Abertura ao direito estrangeiro.');
+  N('hd', 'ord', 'hdr10', 'Os assentos da Casa da Suplicação tinham como função:', ['Fixar com força obrigatória a interpretação das leis', 'Aprovar leis novas', 'Julgar crimes de lesa-majestade', 'Registar propriedades'], 'Figura que perdurou até ao século XX.');
+  N('hd', 'lib', 'hdr11', 'A Revolução liberal portuguesa ocorreu em:', ['1820', '1834', '1910', '1926'], 'No Porto, a 24 de agosto de 1820.');
+  N('hd', 'lib', 'hdr12', 'A Constituição de 1822 foi influenciada sobretudo pela:', ['Constituição espanhola de Cádis', 'Constituição norte-americana', 'Carta francesa de 1814', 'Constituição alemã de Weimar'], 'Modelo democrático e de soberania nacional.');
+  N('hd', 'lib', 'hdr13', 'O poder moderador, atribuído ao rei, caracterizava:', ['A Carta Constitucional de 1826', 'A Constituição de 1822', 'A Constituição de 1911', 'A Constituição de 1976'], 'Inspiração em Benjamin Constant.');
+  N('hd', 'lib', 'hdr14', 'O primeiro Código Comercial português, de 1833, é da autoria de:', ['Ferreira Borges', 'Veiga Beirão', 'Visconde de Seabra', 'Mello Freire'], 'Substituído pelo Código de Veiga Beirão de 1888.');
+  N('hd', 'lib', 'hdr15', 'A Constituição de 1911 consagrou um sistema de governo:', ['Parlamentarista', 'Presidencialista', 'Semipresidencialista', 'Corporativo'], 'Primeira República.');
+  N('hd', 'lib', 'hdr16', 'A Constituição de 1933 caracterizava-se como:', ['Autoritária e corporativa', 'Democrática e pluralista', 'Monárquica', 'Federal'], 'Estado Novo.');
+  N('hd', 'lib', 'hdr17', 'O Código Civil de 1966 foi aprovado pelo:', ['Decreto-Lei n.º 47 344', 'Decreto-Lei n.º 496/77', 'Lei n.º 65/78', 'Decreto-Lei n.º 262/86'], 'De 25 de novembro de 1966.');
+  N('hd', 'lib', 'hdr18', 'A Constituição de 1976 foi aprovada:', ['Pela Assembleia Constituinte eleita em 1975', 'Por referendo', 'Pelo Conselho da Revolução sozinho', 'Por decreto do Governo provisório'], 'Entrou em vigor a 25 de abril de 1976.');
+  N('hd', 'rom', 'hdr19', 'Os comentadores distinguiram-se dos glosadores por:', ['Adaptarem o direito romano às necessidades práticas da época', 'Limitarem-se a explicar o texto palavra a palavra', 'Rejeitarem o direito romano', 'Estudarem apenas o direito canónico'], 'Bártolo e Baldo.');
+  N('hd', 'rom', 'hdr20', 'A escola alemã do século XIX que construiu um sistema de conceitos abstratos a partir do direito romano é a:', ['Pandectística', 'Escola dos glosadores', 'Escola culta', 'Escola da exegese'], 'Base do BGB.');
+  N('hd', 'rom', 'hdr21', 'O humanismo jurídico estudou o direito romano numa perspetiva sobretudo:', ['Histórica e filológica', 'Prática e forense', 'Teológica', 'Económica'], 'Escola culta, século XVI.');
+  N('hd', 'met', 'hdr22', 'A grande linha de evolução do direito português da Idade Média ao liberalismo é a passagem:', ['Do pluralismo jurídico para o monopólio da lei do Estado', 'Da lei para o costume', 'Da codificação para o direito comum', 'Do direito escrito para o oral'], 'Centralização do poder normativo.');
+  N('hd', 'met', 'hdr23', 'A periodização clássica situa o período do direito comum e das Ordenações até:', ['Meados do século XVIII (reformas pombalinas)', 'Ao século XII', 'À Revolução de 1910', 'Ao Código Civil de 1966'], 'Seguem-se a fase pombalina e a liberal.');
+  N('hd', 'lib', 'hdr24', 'A Constituição de 1838 representou:', ['Um compromisso entre os modelos de 1822 e de 1826', 'O regresso ao absolutismo', 'A primeira Constituição republicana', 'Uma Carta outorgada'], 'Setembrismo.');
+  N('hd', 'lib', 'hdr25', 'O Código Penal português do século XIX que vigorou até 1982 foi o de:', ['1886 (versão reformada do de 1852)', '1867', '1911', '1933'], 'Substituído pelo Código Penal de 1982.');
+  N('hd', 'lib', 'hdr26', 'A Constituição de 1976 criou o Tribunal Constitucional:', ['Na revisão de 1982, que extinguiu o Conselho da Revolução', 'Na versão originária de 1976', 'Em 1997', 'Nunca, existindo só o Supremo'], 'Revisão constitucional de 1982.');
+
+  /* ===== Direito Romano ===== */
+  C('rom', 'caso-rom3', 'O filho magistrado e o processo contra o vizinho',
+    'Gaio, cidadão romano de 35 anos, é filho de Lúcio, ainda vivo. Gaio adquiriu um escravo com o dinheiro ganho como soldado e quer agora intentar uma ação contra o vizinho, que lhe causou danos na casa onde vive com o pai.',
+    ['Gaio é sui iuris ou alieni iuris? É proprietário do escravo?', 'Como seria conduzido o processo no período clássico?', 'Que delito pode estar em causa?'],
+    ['Status familiae, patria potestas e peculium castrense.', 'Processo formulário: fases in iure e apud iudicem, fórmula.', 'Damnum iniuria datum (Lex Aquilia).'],
+    [['Gaio é alieni iuris, porque está sujeito à patria potestas de Lúcio, que não cessa com a maioridade. Em regra, tudo o que adquiria entrava no património do pai, mas os bens adquiridos no serviço militar formavam o peculium castrense, de que o filho era titular. O escravo comprado com esse dinheiro pertence-lhe.'],
+      ['No processo formulário, a ação iniciava-se pela in ius vocatio do vizinho perante o pretor. Na fase in iure, o pretor concedia a ação e redigia a fórmula, com a intentio e a condemnatio; seguia-se a litis contestatio. Na fase apud iudicem, um juiz privado apreciava as provas e condenava, em regra, numa quantia em dinheiro. Como a casa é do pai, a legitimidade para agir pelos danos no edifício cabia, em princípio, a Lúcio.'],
+      ['Os danos culposamente causados à casa configuram damnum iniuria datum, delito regulado pela Lex Aquilia, que dava lugar a uma ação para obter o pagamento do valor do dano.']]);
+  N('rom', 'hist', 'romr1', 'A data tradicional da fundação de Roma é:', ['753 a.C.', '509 a.C.', '27 a.C.', '476 d.C.'], 'Início do período arcaico.');
+  N('rom', 'hist', 'romr2', 'O período clássico do direito romano corresponde sobretudo:', ['À época de ouro da jurisprudência, até ao século III d.C.', 'À monarquia', 'À compilação de Justiniano', 'À Idade Média'], 'Grandes juristas: Gaio, Papiniano, Paulo, Ulpiano.');
+  N('rom', 'hist', 'romr3', 'O manual de direito romano destinado ao ensino, que integra o Corpus Iuris Civilis, é:', ['As Instituições', 'O Digesto', 'O Código', 'As Novelas'], 'Inspirado nas Instituições de Gaio.');
+  N('rom', 'hist', 'romr4', 'As constituições imperiais posteriores ao Código de Justiniano designam-se:', ['Novelas', 'Pandectas', 'Responsa', 'Senatusconsultos'], 'Novellae Constitutiones.');
+  N('rom', 'hist', 'romr5', 'O magistrado que criava direito através do seu édito, para os cidadãos, era o:', ['Pretor urbano', 'Cônsul', 'Censor', 'Tribuno da plebe'], 'O pretor peregrino atuava nas relações com estrangeiros.');
+  N('rom', 'hist', 'romr6', 'As deliberações aprovadas apenas pela plebe, que passaram a vincular todos, designam-se:', ['Plebiscitos', 'Senatusconsultos', 'Éditos', 'Responsa'], 'Lex Hortensia, 287 a.C.');
+  N('rom', 'pess', 'romr7', 'Os bens que o pater familias confiava à administração do filho ou do escravo formavam o:', ['Pecúlio', 'Dote', 'Fideicomisso', 'Legado'], 'Peculium.');
+  N('rom', 'pess', 'romr8', 'Os bens adquiridos pelo filho no serviço militar formavam o:', ['Peculium castrense', 'Peculium profecticium', 'Dote', 'Patrimonium'], 'De que o filho era titular.');
+  N('rom', 'pess', 'romr9', 'A curatela protegia, entre outros:', ['Os furiosi (dementes) e os pródigos', 'Os impúberes sui iuris apenas', 'Os escravos', 'Os magistrados'], 'A tutela protegia os impúberes e as mulheres.');
+  N('rom', 'pess', 'romr10', 'A mudança de família (por exemplo, por adoção) constituía a capitis deminutio:', ['Mínima', 'Média', 'Máxima', 'Nula'], 'Alteração do status familiae.');
+  N('rom', 'pess', 'romr11', 'O escravo, no direito romano, era juridicamente:', ['Uma coisa, sem personalidade jurídica', 'Um cidadão de segunda', 'Um peregrino', 'Um alieni iuris com plena capacidade'], 'Podia atuar por conta do senhor.');
+  N('rom', 'proc', 'romr12', 'O processo arcaico, oral e muito formalista, designa-se:', ['Legis actiones', 'Processo formulário', 'Cognitio extra ordinem', 'Processo canónico'], 'Um erro nas palavras podia fazer perder a causa.');
+  N('rom', 'proc', 'romr13', 'O momento que fixava o litígio no fim da fase in iure é a:', ['Litis contestatio', 'In ius vocatio', 'Condemnatio', 'Restitutio in integrum'], 'Impedia nova discussão da mesma questão.');
+  N('rom', 'proc', 'romr14', 'O meio de defesa do réu inserido na fórmula, como a exceptio doli, designa-se:', ['Exceptio', 'Intentio', 'Demonstratio', 'Adiudicatio'], 'Paralisava a pretensão do autor.');
+  N('rom', 'proc', 'romr15', 'No processo formulário, o juiz da fase apud iudicem era:', ['Um particular', 'Um funcionário imperial', 'O próprio pretor', 'O Senado'], 'Escolhido pelas partes ou de uma lista.');
+  N('rom', 'reais', 'romr16', 'A transmissão das res nec mancipi fazia-se por:', ['Traditio', 'Mancipatio obrigatória', 'In iure cessio exclusivamente', 'Testamento'], 'Entrega com justa causa.');
+  N('rom', 'reais', 'romr17', 'A propriedade protegida pelo pretor quando faltava a forma civil designa-se:', ['Bonitária', 'Quiritária', 'Provincial', 'Peregrina'], 'Res in bonis.');
+  N('rom', 'reais', 'romr18', 'A ação do proprietário contra quem invoca uma servidão inexistente é a:', ['Actio negatoria', 'Rei vindicatio', 'Actio Publiciana', 'Actio legis Aquiliae'], 'Defesa da liberdade do prédio.');
+  N('rom', 'reais', 'romr19', 'O usufruto é, no direito romano:', ['Uma servidão pessoal', 'Uma servidão predial', 'Um contrato real', 'Uma forma de propriedade quiritária'], 'Direito real sobre coisa alheia.');
+  N('rom', 'reais', 'romr20', 'A aquisição de coisas sem dono por apropriação designa-se:', ['Ocupação', 'Acessão', 'Especificação', 'Tradição'], 'Res nullius.');
+  N('rom', 'obr', 'romr21', 'Nas fontes das obrigações, Justiniano acrescentou aos contratos e delitos:', ['Os quase-contratos e os quase-delitos', 'Os pactos e os legados', 'As promessas unilaterais', 'Os costumes'], 'Gaio distinguia apenas contratos e delitos.');
+  N('rom', 'obr', 'romr22', 'O mútuo era um contrato real pelo qual:', ['Se transferia a propriedade de coisas fungíveis, a restituir em igual género e quantidade', 'Se emprestava gratuitamente uma coisa a restituir em espécie', 'Se guardava uma coisa alheia', 'Se constituía uma garantia'], 'Distinção face ao comodato.');
+
+  /* ===== Economia ===== */
+  C('econ', 'caso-econ3', 'A crise e o orçamento',
+    'Um país da zona euro entra em recessão: o PIB real cai 3%, o desemprego sobe para 11% e a inflação baixa para 0,5%. O Governo pondera baixar o IRS e aumentar o investimento público, embora a dívida pública já seja elevada.',
+    ['Que tipo de política propõe o Governo e com que efeitos esperados?', 'Que pode fazer o Banco de Portugal quanto às taxas de juro?', 'Que riscos e limites existem?'],
+    ['Política orçamental expansionista e efeito multiplicador.', 'Política monetária do BCE (art. 127.º do TFUE; art. 102.º da CRP).', 'Défice, dívida e regras orçamentais europeias.'],
+    [['Uma política orçamental expansionista: menos impostos e mais despesa pública aumentam o rendimento disponível e a procura agregada, estimulando a produção e o emprego, com um efeito multiplicador sobre o PIB.'],
+      ['Nada de autónomo: na zona euro, as taxas de juro diretoras são decididas pelo Banco Central Europeu, no quadro do Sistema Europeu de Bancos Centrais (art. 127.º do TFUE). O Banco de Portugal integra esse sistema e participa nas decisões, mas não fixa sozinho a política monetária (art. 102.º da CRP).'],
+      ['A expansão aumenta o défice e a dívida, o que pode subir os juros exigidos pelos mercados e chocar com as regras orçamentais europeias. Parte do estímulo pode escoar-se para importações. É por isso necessário ponderar a dimensão, a duração e a qualidade das medidas.']]);
+  N('econ', 'conc', 'ecr1', 'As famílias, as empresas, o Estado e o resto do mundo são:', ['Agentes económicos', 'Fatores de produção', 'Setores de propriedade', 'Mercados'], 'Intervenientes na atividade económica.');
+  N('econ', 'conc', 'ecr2', 'O ramo da Economia que estuda as decisões de famílias e empresas é a:', ['Microeconomia', 'Macroeconomia', 'Econometria', 'Contabilidade nacional'], 'A macroeconomia estuda os agregados.');
+  N('econ', 'conc', 'ecr3', 'Uma economia que combina mercado e intervenção pública designa-se:', ['Economia mista', 'Economia planificada', 'Economia de subsistência', 'Economia de troca direta'], 'Modelo da Constituição portuguesa.');
+  N('econ', 'conc', 'ecr4', 'Trabalho, terra e capital são:', ['Fatores de produção', 'Bens de consumo', 'Agentes económicos', 'Rendimentos'], 'Recursos usados para produzir.');
+  N('econ', 'merc', 'ecr5', 'Bens que se consomem em conjunto, como impressoras e tinteiros, são:', ['Complementares', 'Substitutos', 'Inferiores', 'Públicos'], 'A subida do preço de um reduz a procura do outro.');
+  N('econ', 'merc', 'ecr6', 'Se o preço da manteiga subir, a procura de margarina (substituto) tende a:', ['Aumentar', 'Diminuir', 'Manter-se', 'Desaparecer'], 'Deslocação da procura para a direita.');
+  N('econ', 'merc', 'ecr7', 'Um preço acima do equilíbrio provoca:', ['Excedente', 'Escassez', 'Equilíbrio', 'Aumento da procura'], 'A quantidade oferecida excede a procurada.');
+  N('econ', 'merc', 'ecr8', 'Uma variação do preço do próprio bem provoca:', ['Um movimento ao longo da curva da procura', 'Uma deslocação da curva da procura', 'O desaparecimento do mercado', 'Uma alteração dos gostos'], 'As deslocações resultam de outros determinantes.');
+  N('econ', 'merc', 'ecr9', 'Um imposto sobre um bem com procura muito inelástica é suportado:', ['Sobretudo pelos consumidores', 'Sobretudo pelos produtores', 'Pelo Estado', 'Igualmente por todos, sempre'], 'Quem reage menos ao preço suporta mais o imposto.');
+  N('econ', 'falh', 'ecr10', 'Em concorrência perfeita, as empresas são:', ['Tomadoras de preço', 'Fixadoras de preço', 'Monopolistas', 'Reguladoras'], 'Nenhuma influencia o preço de mercado.');
+  N('econ', 'falh', 'ecr11', 'A vacinação, que beneficia também quem não se vacinou, é exemplo de:', ['Externalidade positiva', 'Externalidade negativa', 'Bem inferior', 'Monopólio'], 'Benefício social superior ao privado.');
+  N('econ', 'falh', 'ecr12', 'O problema do «passageiro clandestino» está associado:', ['Aos bens públicos', 'Aos bens de luxo', 'À inflação', 'Ao comércio externo'], 'Ninguém quer pagar por um bem de que pode beneficiar sem pagar.');
+  N('econ', 'falh', 'ecr13', 'A situação em que uma das partes num contrato sabe mais do que a outra designa-se:', ['Informação assimétrica', 'Concorrência perfeita', 'Externalidade', 'Custo de oportunidade'], 'Pode gerar seleção adversa e risco moral.');
+  N('econ', 'falh', 'ecr14', 'Um imposto destinado a corrigir uma externalidade negativa designa-se, na teoria económica:', ['Imposto pigouviano', 'Imposto progressivo', 'Imposto de selo', 'Imposto indireto genérico'], 'Em homenagem a Arthur Pigou.');
+  N('econ', 'macro', 'ecr15', 'Pela ótica da despesa, o PIB é igual a:', ['Consumo + investimento + despesa pública + exportações líquidas', 'Salários + lucros apenas', 'Exportações − importações', 'Receitas fiscais'], 'Ótica da despesa.');
+  N('econ', 'macro', 'ecr16', 'O desemprego resultante de mudanças de emprego e da procura do primeiro emprego é:', ['Friccional', 'Estrutural', 'Cíclico', 'Oculto'], 'Normal numa economia dinâmica.');
+  N('econ', 'macro', 'ecr17', 'Uma descida generalizada e persistente dos preços designa-se:', ['Deflação', 'Inflação', 'Desinflação', 'Estagflação'], 'A desinflação é a redução do ritmo da inflação.');
+  N('econ', 'macro', 'ecr18', 'A conta que regista as transações de bens, serviços e rendimentos com o exterior é a:', ['Balança corrente', 'Balança financeira', 'Conta de capital', 'Dívida pública'], 'Parte da balança de pagamentos.');
+  N('econ', 'pol', 'ecr19', 'Uma redução de impostos para estimular a economia é uma política orçamental:', ['Expansionista', 'Restritiva', 'Monetária', 'Neutra'], 'Aumenta a procura agregada.');
+  N('econ', 'pol', 'ecr20', 'O Banco de Portugal é, segundo a CRP:', ['O banco central nacional, que exerce funções nos termos da lei e das normas internacionais', 'Um banco comercial do Estado', 'Uma direção-geral do Ministério das Finanças', 'Um órgão de soberania'], 'Art. 102.º da CRP.');
+  N('econ', 'pol', 'ecr21', 'A subordinação do poder económico ao poder político democrático é:', ['Um princípio fundamental da organização económico-social', 'Uma norma do Código Comercial', 'Uma regra do TFUE', 'Uma recomendação do BCE'], 'Art. 80.º, al. a), da CRP.');
+
+  /* ===== Ciência Política ===== */
+  C('cp', 'caso-cp3', 'O novo partido e a eleição presidencial',
+    'Na primeira volta de uma eleição presidencial, os votos validamente expressos repartem-se assim: candidato A 42%, B 31%, C 18%, D 9%. Um grupo de apoiantes de C pretende fundar um partido «da Beira Interior», só para defender os interesses dessa região.',
+    ['Algum candidato foi eleito na primeira volta?', 'Como se realiza a segunda volta?', 'O partido regional pode ser constituído?'],
+    ['Eleição por maioria absoluta dos votos validamente expressos (art. 126.º, n.º 1, da CRP).', 'Segundo sufrágio entre os dois mais votados (art. 126.º, n.ºs 2 e 3, da CRP).', 'Proibição de partidos de índole ou âmbito regional (art. 51.º, n.º 4, da CRP).'],
+    [['Não. É eleito o candidato que obtenha mais de metade dos votos validamente expressos, sem contar os votos em branco (art. 126.º, n.º 1, da CRP). A, com 42%, não atingiu esse limiar.'],
+      ['Realiza-se um segundo sufrágio até ao 21.º dia subsequente à primeira votação, ao qual concorrem apenas os dois candidatos mais votados que não tenham retirado a candidatura, A e B (art. 126.º, n.ºs 2 e 3, da CRP). Será eleito o que obtiver mais votos.'],
+      ['Não. A Constituição proíbe a constituição de partidos que, pela sua designação ou objetivos programáticos, tenham índole ou âmbito regional (art. 51.º, n.º 4, da CRP). Os apoiantes podem criar uma associação cívica, atuar dentro de um partido nacional ou, nas eleições autárquicas, apresentar listas de grupos de cidadãos eleitores.']]);
+  N('cp', 'conc', 'cpr1', 'O poder político distingue-se de outros poderes sociais por:', ['Poder impor decisões vinculativas a toda a comunidade, com recurso à força legítima', 'Basear-se apenas no prestígio', 'Exercer-se só no plano económico', 'Depender da adesão individual'], 'Monopólio da coação legítima.');
+  N('cp', 'conc', 'cpr2', 'A legitimidade que assenta nas qualidades excecionais de um líder é, segundo Weber:', ['Carismática', 'Tradicional', 'Legal-racional', 'Democrática'], 'Tipos ideais de dominação.');
+  N('cp', 'conc', 'cpr3', 'Um Estado composto por Estados federados com Constituição própria é:', ['Federal', 'Unitário', 'Regional', 'Confederal'], 'Exemplos: Alemanha, Estados Unidos.');
+  N('cp', 'conc', 'cpr4', 'Segundo a CRP, o Estado subordina-se:', ['À Constituição e funda-se na legalidade democrática', 'Apenas à lei ordinária', 'Ao Governo', 'Aos tratados acima da Constituição'], 'Art. 3.º, n.º 2, da CRP.');
+  N('cp', 'conc', 'cpr5', 'Os órgãos de soberania devem observar:', ['A separação e a interdependência estabelecidas na Constituição', 'A hierarquia do Governo sobre os tribunais', 'A supremacia do Presidente', 'A fusão de poderes'], 'Art. 111.º, n.º 1, da CRP.');
+  N('cp', 'reg', 'cpr6', 'Um regime com pluralismo limitado, sem ideologia totalizante, é geralmente qualificado como:', ['Autoritário', 'Totalitário', 'Democrático', 'Federal'], 'Classificação de Juan Linz.');
+  N('cp', 'reg', 'cpr7', 'A democracia em que os cidadãos decidem diretamente, por exemplo por referendo, é a democracia:', ['Direta', 'Representativa', 'Corporativa', 'Orgânica'], 'A CRP combina ambas.');
+  N('cp', 'reg', 'cpr8', 'São órgãos de soberania em Portugal:', ['O Presidente da República, a Assembleia da República, o Governo e os Tribunais', 'O Governo e as autarquias', 'Os partidos e os sindicatos', 'O Conselho de Estado e o Provedor de Justiça'], 'Art. 110.º, n.º 1, da CRP.');
+  N('cp', 'reg', 'cpr9', 'O pluralismo de expressão e organização política é, na CRP:', ['Um limite material da revisão constitucional', 'Uma matéria de lei ordinária', 'Uma norma revogável por referendo', 'Uma recomendação'], 'Art. 288.º da CRP.');
+  N('cp', 'sist', 'cpr10', 'No sistema parlamentar, o Governo:', ['Depende da confiança do Parlamento', 'É independente do Parlamento', 'É eleito diretamente pelo povo', 'Responde apenas perante o Chefe de Estado'], 'Exemplos: Alemanha, Reino Unido.');
+  N('cp', 'sist', 'cpr11', 'A moção de censura ao Governo pode ser apresentada por iniciativa de:', ['Um quarto dos deputados em efetividade de funções ou qualquer grupo parlamentar', 'Apenas o Presidente', 'Um único deputado', 'O Tribunal Constitucional'], 'Art. 194.º, n.º 1, da CRP.');
+  N('cp', 'sist', 'cpr12', 'Implica a demissão do Governo, entre outros casos:', ['A rejeição do programa do Governo', 'A aprovação de uma lei', 'Um veto presidencial', 'Uma decisão de um tribunal judicial'], 'Art. 195.º, n.º 1, al. d), da CRP.');
+  N('cp', 'sist', 'cpr13', 'O poder de dissolver a Assembleia da República cabe:', ['Ao Presidente da República, ouvidos os partidos e o Conselho de Estado', 'Ao Primeiro-Ministro', 'Ao Tribunal Constitucional', 'À própria Assembleia por maioria simples'], 'Art. 133.º, al. e), da CRP.');
+  N('cp', 'sist', 'cpr14', 'O Presidente só pode demitir o Governo quando necessário para:', ['Assegurar o regular funcionamento das instituições democráticas, ouvido o Conselho de Estado', 'Escolher um Primeiro-Ministro do seu partido', 'Aprovar o Orçamento', 'Evitar eleições'], 'Art. 195.º, n.º 2, da CRP.');
+  N('cp', 'elei', 'cpr15', 'O recenseamento eleitoral é, segundo a CRP:', ['Oficioso, obrigatório, permanente e único', 'Voluntário e periódico', 'Feito por cada partido', 'Facultativo para emigrantes sempre'], 'Art. 113.º, n.º 2, da CRP.');
+  N('cp', 'elei', 'cpr16', 'O método de Hondt tende a:', ['Favorecer ligeiramente os partidos maiores', 'Favorecer os partidos mais pequenos', 'Produzir proporcionalidade perfeita', 'Eliminar os partidos médios'], 'Sobretudo em círculos pequenos.');
+  N('cp', 'elei', 'cpr17', 'A proporcionalidade real de um sistema eleitoral depende muito da:', ['Magnitude dos círculos eleitorais', 'Cor dos boletins', 'Data das eleições', 'Duração da campanha'], 'Círculos maiores, maior proporcionalidade.');
+  N('cp', 'elei', 'cpr18', 'Na segunda volta da eleição presidencial concorrem:', ['Os dois candidatos mais votados que não tenham retirado a candidatura', 'Todos os candidatos', 'Os três mais votados', 'Apenas o mais votado'], 'Art. 126.º, n.º 3, da CRP.');
+  N('cp', 'elei', 'cpr19', 'Num sistema maioritário uninominal a uma volta, é eleito em cada círculo:', ['O candidato com mais votos', 'O candidato com mais de 50%', 'Uma lista proporcional', 'O candidato mais velho'], 'Maioria relativa.');
+  N('cp', 'part', 'cpr20', 'Os partidos políticos devem reger-se, segundo a CRP, pelos princípios:', ['Da transparência, da organização e gestão democráticas e da participação dos membros', 'Do segredo e da hierarquia', 'Da confessionalidade', 'Da representação regional'], 'Art. 51.º, n.º 5, da CRP.');
+  N('cp', 'part', 'cpr21', 'Os partidos políticos não podem usar denominações relacionadas com:', ['Religiões ou igrejas', 'Valores políticos', 'Cores', 'Datas históricas'], 'Art. 51.º, n.º 3, da CRP.');
+  N('cp', 'part', 'cpr22', 'Os sindicatos e as associações patronais são, na Ciência Política, exemplos de:', ['Grupos de interesse', 'Partidos políticos', 'Órgãos de soberania', 'Autarquias'], 'Procuram influenciar o poder.');
+  N('cp', 'part', 'cpr23', 'Um sistema partidário em que dois grandes partidos alternam no poder é:', ['Bipartidário', 'De partido único', 'Multipartidário polarizado', 'Dominante'], 'Exemplo clássico: Estados Unidos.');
+
+  /* ===== Glossário de Direito Internacional Privado ===== */
+  [
+    ['Elemento de conexão', 'dipr', 'Fator da situação (nacionalidade, residência habitual, lugar da coisa, lugar do dano) que a regra de conflitos usa para designar a lei aplicável.', 'art. 31.º do CC', ['conexão']],
+    ['Lei pessoal', 'dipr', 'Lei que rege o estado, a capacidade, as relações de família e as sucessões; no CC, é a lei da nacionalidade.', 'arts. 25.º e 31.º do CC', []],
+    ['Lex rei sitae', 'dipr', 'Lei do lugar onde a coisa se encontra, competente para os direitos reais.', 'art. 46.º do CC', ['lei da situação da coisa']],
+    ['Qualificação', 'dipr', 'Operação de determinar se uma questão cabe no conceito-quadro de uma regra de conflitos.', 'art. 15.º do CC', []],
+    ['Reenvio', 'dipr', 'Situação em que a regra de conflitos estrangeira designada remete para outra lei, a do foro (retorno) ou de um terceiro Estado (transmissão).', 'arts. 16.º a 19.º do CC', ['devolução']],
+    ['Ordem pública internacional', 'dipr', 'Limite à aplicação da lei estrangeira quando esta ofenda os princípios fundamentais do Estado português.', 'art. 22.º do CC', []],
+    ['Fraude à lei (DIP)', 'dipr', 'Manipulação do elemento de conexão para afastar a lei normalmente competente, que é irrelevante.', 'art. 21.º do CC', []],
+    ['Ordenamento plurilegislativo', 'dipr', 'Ordem jurídica com vários sistemas legislativos locais, como os Estados Unidos ou o Reino Unido.', 'art. 20.º do CC', []],
+    ['Competência internacional', 'dipr', 'Determinação dos Estados cujos tribunais podem julgar uma situação internacional.', '', []],
+    ['Revisão e confirmação de sentença estrangeira', 'dipr', 'Processo pelo qual uma decisão de um tribunal de Estado terceiro passa a produzir efeitos em Portugal.', '', ['revisão de sentença']]
   ].forEach(function (g) { GLOSS.push(g); });
 })();
 
@@ -5806,6 +6213,418 @@ GUIAS.adm = {
     exemplo: ['A Direção-Geral indeferiu, em 10 de março, o pedido de Tiago para exercer funções em regime de acumulação. A notificação chegou no dia 12. Tiago reclamou no dia 20 e não obteve resposta. Até quando pode impugnar o ato no tribunal administrativo?', 'O prazo de impugnação de ato anulável é de três meses (art. 58.º, n.º 1, al. b), do CPTA), contado da notificação. A reclamação suspendeu esse prazo (art. 59.º, n.º 4, do CPTA), que volta a correr com a decisão da reclamação ou com o fim do prazo para a decidir. Em alternativa à mera anulação, Tiago pode cumular o pedido de condenação à prática do ato devido (art. 66.º do CPTA).'],
     erros: ['Propor no tribunal comum uma ação contra a Administração em matéria de relação jurídica administrativa.', 'Esquecer que a nulidade é invocável sem prazo, mas a anulabilidade tem prazo curto.', 'Pedir só a anulação quando o interesse do particular exige a condenação à prática do ato.'],
     artigos: ['art. 212.º da CRP', 'art. 268.º da CRP', 'art. 4.º do ETAF', 'art. 37.º do CPTA', 'art. 50.º do CPTA', 'art. 51.º do CPTA', 'art. 55.º do CPTA', 'art. 58.º do CPTA', 'art. 59.º do CPTA', 'art. 66.º do CPTA', 'art. 67.º do CPTA', 'art. 109.º do CPTA', 'art. 112.º do CPTA', 'art. 120.º do CPTA']
+  }
+};
+
+/* Matéria explicada — cadeiras do 1.º ano: História do Direito, Economia, Ciência Política e Direito Romano (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+
+GUIAS.hd = {
+  met: {
+    sub: 'Objeto da História do Direito, fontes históricas e periodização da história jurídica portuguesa.',
+    ideia: 'A História do Direito explica como chegámos ao Direito que hoje temos. Muitos institutos atuais, como os direitos reais, os contratos ou a codificação, só se compreendem bem conhecendo a sua origem e evolução.',
+    conceitos: [
+      ['Objeto', 'Estuda a formação e a evolução das normas e instituições jurídicas ao longo do tempo, relacionando-as com o contexto político, social, económico e cultural.'],
+      ['Fontes históricas', 'Distinguem-se as fontes de conhecimento (documentos que nos revelam o Direito do passado: diplomas, foros, cartas, sentenças, obras de juristas) das fontes de produção (os modos de criação do Direito em cada época: lei, costume, jurisprudência, doutrina).'],
+      ['Periodização clássica', 'Costuma distinguir-se: o Direito anterior à nacionalidade (romano, germânico e muçulmano); o período da individualização do Direito português (séculos XII e XIII); o período do direito comum e das Ordenações (até meados do século XVIII); a fase pombalina; e o período liberal e da codificação, que se prolonga até hoje.'],
+      ['Direito e contexto', 'Cada período reflete uma forma de organização do poder: o pluralismo jurídico medieval, a afirmação da lei régia no Estado moderno, o legalismo e a codificação no Estado liberal.']
+    ],
+    regime: [
+      ['Pluralismo e centralização', 'A grande linha de evolução é a passagem de uma pluralidade de ordens jurídicas (costumes locais, direito canónico, direito senhorial) para o monopólio progressivo da lei do Estado.'],
+      ['Continuidade', 'Muitas soluções do Código Civil atual têm raízes romanas, recebidas através do direito comum e das Ordenações.']
+    ],
+    esquema: { tipo: 'lista', itens: ['Antes da nacionalidade: direito romano, visigótico e muçulmano', 'Séculos XII-XIII: costumes, forais e primeiras leis gerais', 'Séculos XIII-XVIII: receção do direito comum e Ordenações', 'Século XVIII: reformas pombalinas e Lei da Boa Razão', 'Séculos XIX-XXI: liberalismo, constitucionalismo e codificação'] },
+    exemplo: ['Um investigador encontra uma carta de foral concedida por um rei a uma vila no século XIII. Que tipo de fonte é e o que revela?', 'É uma fonte de conhecimento do Direito local medieval. Revela o estatuto jurídico dos habitantes do concelho: direitos e deveres, tributos, organização municipal e regras penais e processuais, mostrando o pluralismo jurídico da época.'],
+    erros: ['Confundir fontes de conhecimento com fontes de produção do Direito.', 'Estudar os institutos isolados do contexto político e social.', 'Pensar que a história do Direito português começa apenas com as Ordenações.'],
+    artigos: []
+  },
+  med: {
+    sub: 'Direito peninsular antes da nacionalidade, costumes e forais, direito canónico, receção do direito comum (romano e canónico) e Ordenações Afonsinas.',
+    ideia: 'No período medieval coexistiam várias ordens jurídicas: costumes locais, forais concedidos pelo rei ou pelos senhores, direito canónico da Igreja e, a partir do século XIII, o direito romano renascido nas universidades. A afirmação do poder régio passou pela criação de leis gerais e, mais tarde, pela compilação nas Ordenações.',
+    conceitos: [
+      ['Herança visigótica', 'O Código Visigótico (Liber Iudiciorum), do século VII, aplicava-se territorialmente na Península e continuou a ser referência em certas regiões depois da invasão muçulmana.'],
+      ['Costume e forais', 'O costume foi a principal fonte do Direito na Alta Idade Média. Os forais eram cartas concedidas pelo rei ou por um senhor a uma povoação, fixando o seu estatuto jurídico, sobretudo regras fiscais, penais e de organização municipal.'],
+      ['Direito canónico', 'Direito da Igreja, aplicado não só às matérias religiosas, mas também ao casamento, aos testamentos e a certos crimes, e com tribunais próprios.'],
+      ['Receção do direito comum', 'A partir do século XII, a escola de Bolonha recupera o estudo do Corpus Iuris Civilis de Justiniano (glosadores e, depois, comentadores). O direito romano e o canónico formam o «direito comum», ensinado nas universidades, incluindo a de Lisboa-Coimbra, fundada em 1290.'],
+      ['Leis gerais', 'Os reis portugueses começam a legislar para todo o reino a partir do século XIII (as leis de Afonso II, de 1211, são as primeiras normalmente referidas).'],
+      ['Ordenações Afonsinas', 'Compilação concluída no reinado de D. Afonso V (meados do século XV), em cinco livros, que organizou o direito do reino e fixou a ordem de aplicação das fontes, com o direito romano e o canónico como direito subsidiário.']
+    ],
+    regime: [
+      ['Hierarquia de fontes nas Ordenações', 'Aplicava-se primeiro o direito do reino (leis, estilos da Corte e costumes); na sua falta, o direito romano ou o canónico (este nas matérias que envolvessem pecado); e, depois, a Glosa de Acúrsio e a opinião de Bártolo, recorrendo-se em último caso ao rei.'],
+      ['Fortalecimento do poder régio', 'A legislação geral e a compilação traduzem a centralização do poder e a progressiva substituição do pluralismo local por um direito do reino.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Fonte', 'Origem', 'Âmbito'], linhas: [
+      ['Costume', 'Prática local', 'Territórios e comunidades'],
+      ['Foral', 'Carta régia ou senhorial', 'Um concelho concreto'],
+      ['Lei geral', 'Rei', 'Todo o reino'],
+      ['Direito canónico', 'Igreja', 'Matérias eclesiásticas e casamento'],
+      ['Direito romano (direito comum)', 'Universidades', 'Subsidiário']
+    ] },
+    exemplo: ['No século XV, surge num tribunal português uma questão sobre um contrato que não está prevista em nenhuma lei do reino nem em costume. Que fonte deveria aplicar o juiz?', 'Segundo a ordem fixada nas Ordenações Afonsinas, na falta de direito do reino aplicar-se-ia o direito romano, salvo se a questão envolvesse pecado, caso em que prevalecia o direito canónico. Na falta destes, recorria-se à Glosa de Acúrsio e à opinião de Bártolo e, em última instância, à decisão do rei.'],
+    erros: ['Confundir foral (estatuto de um concelho) com lei geral do reino.', 'Pensar que o direito romano se aplicava diretamente como lei principal: era subsidiário.', 'Esquecer o peso do direito canónico no casamento e nas sucessões.'],
+    artigos: []
+  },
+  ord: {
+    sub: 'Ordenações Manuelinas e Filipinas, absolutismo, reformas pombalinas, Lei da Boa Razão e reforma dos Estatutos da Universidade.',
+    ideia: 'As Ordenações Manuelinas e Filipinas consolidam o direito do reino. No século XVIII, o pensamento iluminista e o absolutismo esclarecido levam o Marquês de Pombal a reformar profundamente o sistema de fontes, limitando o direito romano e afirmando o primado da lei régia.',
+    conceitos: [
+      ['Ordenações Manuelinas', 'Nova compilação, do reinado de D. Manuel I (início do século XVI), que reorganizou as Ordenações Afonsinas, beneficiando da imprensa.'],
+      ['Ordenações Filipinas', 'Promulgadas em 1603, no período da monarquia dual, vigoraram em Portugal, no essencial, até ao Código Civil de 1867, e no Brasil ainda mais tempo.'],
+      ['Lei da Boa Razão (1769)', 'Lei pombalina que restringiu a aplicação do direito romano às normas conformes à «boa razão» (os princípios do direito natural e das gentes, e as leis das nações civilizadas), proibiu o recurso à Glosa e a Bártolo, e regulou os assentos da Casa da Suplicação.'],
+      ['Estatutos da Universidade (1772)', 'Reforma do ensino jurídico em Coimbra, valorizando o direito pátrio, o direito natural e a história, segundo o método sintético-demonstrativo.'],
+      ['Absolutismo esclarecido', 'O rei concentra o poder legislativo, e a lei torna-se a fonte de Direito por excelência, preparando o terreno para a codificação.']
+    ],
+    regime: [
+      ['Costume após 1769', 'O costume só valia se fosse conforme à boa razão, não contrário às leis e com mais de cem anos.'],
+      ['Assentos', 'Decisões da Casa da Suplicação que fixavam a interpretação das leis com força obrigatória, figura que sobreviveu até ao final do século XX.']
+    ],
+    esquema: { tipo: 'passos', itens: [['Ordenações Afonsinas', 'Século XV, D. Afonso V.'], ['Ordenações Manuelinas', 'Século XVI, D. Manuel I.'], ['Ordenações Filipinas', '1603, monarquia dual.'], ['Lei da Boa Razão', '1769, Pombal.'], ['Estatutos da Universidade', '1772.']] },
+    exemplo: ['Depois de 1769, um advogado invoca num tribunal uma opinião de Bártolo para resolver um caso omisso. O argumento é atendível?', 'Não. A Lei da Boa Razão proibiu a invocação da Glosa de Acúrsio e da opinião de Bártolo como fontes subsidiárias. O direito romano só podia ser aplicado se fosse conforme à boa razão, isto é, aos princípios do direito natural e das gentes.'],
+    erros: ['Situar a Lei da Boa Razão no reinado de D. Manuel: é pombalina, de 1769.', 'Pensar que as Ordenações Filipinas cessaram com a Restauração de 1640: vigoraram até ao Código Civil de 1867.', 'Confundir a Lei da Boa Razão com uma codificação.'],
+    artigos: []
+  },
+  lib: {
+    sub: 'Revolução liberal, Constituições portuguesas (1822 a 1976), movimento codificador, Código Civil de 1867 (Seabra) e Código Civil de 1966.',
+    ideia: 'O liberalismo trouxe a separação de poderes, as Constituições escritas e a ideia de um Direito sistematizado em códigos gerais e abstratos. Em Portugal, o Código Civil de 1867 marcou a viragem; o Código Civil de 1966, ainda em vigor, inspirou-se sobretudo na pandectística alemã.',
+    conceitos: [
+      ['Revolução liberal de 1820', 'Pôs fim ao absolutismo e levou à primeira Constituição portuguesa, a de 1822, de inspiração democrática e influenciada pela Constituição espanhola de Cádis.'],
+      ['Constituições monárquicas', 'Carta Constitucional de 1826 (outorgada por D. Pedro IV, com poder moderador do rei) e Constituição de 1838. A Carta vigorou, com intervalos, até 1910.'],
+      ['Constituições republicanas', 'Constituição de 1911 (Primeira República, parlamentarista), Constituição de 1933 (Estado Novo, autoritária e corporativa) e Constituição de 1976, aprovada após o 25 de Abril de 1974, que consagra o Estado de direito democrático.'],
+      ['Codificação', 'Sistematização de um ramo do Direito num diploma único, geral, abstrato e ordenado. Em Portugal: Código Comercial de 1833 (Ferreira Borges) e de 1888 (Veiga Beirão), Código Penal de 1852 e 1886, Código Civil de 1867 (da autoria do Visconde de Seabra) e Código Civil de 1966.'],
+      ['Código Civil de 1966', 'Aprovado pelo Decreto-Lei n.º 47 344, adota a sistemática germânica (Parte Geral, Obrigações, Coisas, Família e Sucessões) e foi profundamente revisto em 1977 para se adaptar à Constituição de 1976.']
+    ],
+    regime: [
+      ['Significado político da codificação', 'Os códigos traduzem a igualdade formal dos cidadãos perante a lei, a segurança jurídica e a centralidade da lei como expressão da vontade geral.'],
+      ['Reforma de 1977', 'Eliminou soluções incompatíveis com a igualdade entre os cônjuges e com a não discriminação dos filhos nascidos fora do casamento.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Constituição', 'Regime', 'Traço marcante'], linhas: [
+      ['1822', 'Monarquia constitucional', 'Primeira Constituição; soberania nacional'],
+      ['1826 (Carta)', 'Monarquia constitucional', 'Outorgada; poder moderador'],
+      ['1838', 'Monarquia constitucional', 'Compromisso entre 1822 e 1826'],
+      ['1911', 'República', 'Parlamentarismo'],
+      ['1933', 'Estado Novo', 'Autoritária e corporativa'],
+      ['1976', 'República democrática', 'Estado de direito democrático']
+    ] },
+    exemplo: ['Porque se diz que o Código Civil de 1966 segue o modelo alemão e o de 1867 seguia, em grande parte, o modelo francês?', 'O Código de Seabra organizava-se em função do sujeito de direitos (capacidade, aquisição, fruição e defesa dos direitos), próximo do espírito do Código Napoleão. O Código de 1966 adota a sistemática da pandectística alemã, com uma Parte Geral seguida de livros sobre obrigações, coisas, família e sucessões, tal como o BGB.'],
+    erros: ['Dizer que a primeira Constituição portuguesa é a de 1826: é a de 1822.', 'Confundir o Código Civil de 1867 (Seabra) com o de 1966.', 'Esquecer a grande reforma do Código Civil em 1977.'],
+    artigos: []
+  },
+  rom: {
+    sub: 'Influência do direito romano na formação do direito português e europeu: o Corpus Iuris Civilis, os glosadores e comentadores, o usus modernus e a pandectística.',
+    ideia: 'O direito romano não morreu com o Império: foi estudado, adaptado e aplicado durante séculos, e as suas categorias, como obrigação, contrato, propriedade ou posse, estão na base dos códigos civis europeus, incluindo o português.',
+    conceitos: [
+      ['Corpus Iuris Civilis', 'Compilação mandada fazer pelo imperador Justiniano no século VI, composta pelas Instituições, o Digesto, o Código e as Novelas. Foi a base do estudo do direito romano na Europa medieval.'],
+      ['Glosadores', 'Escola de Bolonha (séculos XII e XIII), que explicava os textos romanos com notas ou glosas; a Magna Glosa de Acúrsio sintetiza este trabalho.'],
+      ['Comentadores', 'Juristas dos séculos XIV e XV, como Bártolo e Baldo, que adaptaram o direito romano às necessidades práticas da época, criando novas construções jurídicas.'],
+      ['Humanismo jurídico e usus modernus', 'O humanismo estudou o direito romano numa perspetiva histórica e filológica; o usus modernus pandectarum adaptou-o à prática dos tribunais alemães.'],
+      ['Pandectística', 'Escola alemã do século XIX que construiu, a partir das fontes romanas, um sistema de conceitos abstratos, base do BGB e, através dele, do Código Civil português de 1966.']
+    ],
+    regime: [
+      ['Direito subsidiário', 'Em Portugal, o direito romano foi direito subsidiário nas Ordenações e, depois de 1769, apenas na medida em que fosse conforme à boa razão.'],
+      ['Herança atual', 'Expressões como pacta sunt servanda, usucapião, enfiteuse, servidão ou culpa in contrahendo revelam a origem romana de muitos institutos.']
+    ],
+    esquema: { tipo: 'passos', itens: [['Justiniano', 'Corpus Iuris Civilis, século VI.'], ['Glosadores', 'Bolonha, séculos XII-XIII.'], ['Comentadores', 'Séculos XIV-XV.'], ['Humanismo e usus modernus', 'Séculos XVI-XVIII.'], ['Pandectística', 'Século XIX, base do BGB e do CC de 1966.']] },
+    exemplo: ['Num exame pergunta-se qual a ligação entre Bártolo e o direito português. O que responder?', 'Bártolo foi um dos principais comentadores do século XIV. A sua opinião foi fonte subsidiária do direito português nas Ordenações, depois do direito romano e da Glosa de Acúrsio, até ser proibida a sua invocação pela Lei da Boa Razão de 1769.'],
+    erros: ['Confundir glosadores (explicação dos textos) com comentadores (adaptação prática).', 'Pensar que o Corpus Iuris Civilis é um código moderno.', 'Esquecer a ligação entre pandectística e o Código Civil de 1966.'],
+    artigos: []
+  }
+};
+
+GUIAS.econ = {
+  conc: {
+    sub: 'Objeto da Economia, escassez, custo de oportunidade, agentes económicos, microeconomia e macroeconomia.',
+    ideia: 'A Economia estuda como as sociedades usam recursos escassos para satisfazer necessidades ilimitadas. Como não se pode ter tudo, cada escolha implica renunciar a uma alternativa: é a ideia de custo de oportunidade, central em toda a disciplina.',
+    conceitos: [
+      ['Escassez', 'Os recursos (trabalho, terra, capital, tempo) são limitados face às necessidades. A escassez obriga a escolher o que produzir, como produzir e para quem.'],
+      ['Custo de oportunidade', 'Valor da melhor alternativa a que se renuncia quando se faz uma escolha. O custo de estudar à noite é, por exemplo, o salário ou o lazer de que se abdica.'],
+      ['Fronteira de possibilidades de produção', 'Representa as combinações máximas de dois bens que uma economia pode produzir com os recursos e a tecnologia disponíveis. Pontos dentro da fronteira indicam ineficiência; pontos fora são inatingíveis.'],
+      ['Agentes económicos', 'Famílias (consomem e fornecem trabalho), empresas (produzem), Estado (presta serviços, tributa e regula) e resto do mundo (exportações e importações).'],
+      ['Micro e macroeconomia', 'A microeconomia estuda as decisões de famílias e empresas e o funcionamento dos mercados concretos; a macroeconomia estuda agregados como o produto, o emprego, a inflação e a balança externa.']
+    ],
+    regime: [
+      ['Economia positiva e normativa', 'A economia positiva descreve o que é (por exemplo, o efeito de um imposto no preço); a normativa diz o que deve ser (se esse imposto é justo).'],
+      ['Sistemas económicos', 'Economia de mercado, economia planificada e economia mista. A Constituição portuguesa consagra uma economia mista, com coexistência dos setores público, privado e cooperativo e social (arts. 80.º e 82.º da CRP).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Conceito', 'Pergunta a que responde'], linhas: [['Escassez', 'Porque temos de escolher?'], ['Custo de oportunidade', 'Quanto custa realmente uma escolha?'], ['Fronteira de possibilidades de produção', 'O que é possível produzir?'], ['Microeconomia', 'Como decidem famílias e empresas?'], ['Macroeconomia', 'Como evolui a economia no seu todo?']] },
+    exemplo: ['Rita pode trabalhar num café ao sábado e ganhar 60 euros, ou ir a uma formação gratuita de direito do trabalho. Qual é o custo de oportunidade da formação?', 'É o rendimento de 60 euros que deixa de ganhar (e o descanso a que renuncia, se o valorizar). Mesmo sendo a formação gratuita, tem um custo económico: a melhor alternativa sacrificada.'],
+    erros: ['Pensar que algo gratuito não tem custo de oportunidade.', 'Confundir afirmações positivas com normativas.', 'Esquecer que a CRP consagra a coexistência de três setores de propriedade.'],
+    artigos: ['art. 80.º da CRP', 'art. 82.º da CRP']
+  },
+  merc: {
+    sub: 'Procura e oferta, determinantes, equilíbrio de mercado, excedentes e escassez, elasticidade-preço e efeitos de preços máximos e mínimos.',
+    ideia: 'Num mercado, compradores e vendedores encontram-se e o preço ajusta-se até a quantidade procurada igualar a quantidade oferecida. Perceber o que desloca a procura e a oferta permite prever o efeito de uma seca, de um imposto ou de um teto às rendas.',
+    conceitos: [
+      ['Lei da procura', 'Mantendo-se tudo o resto constante, quando o preço de um bem sobe, a quantidade procurada desce. A curva da procura é negativamente inclinada.'],
+      ['Determinantes da procura', 'Rendimento (bens normais e inferiores), preços de bens substitutos e complementares, gostos, expectativas e número de compradores. A alteração de um destes fatores desloca a curva.'],
+      ['Lei da oferta', 'Quando o preço sobe, a quantidade oferecida aumenta. A oferta depende ainda dos custos de produção, da tecnologia e das expectativas.'],
+      ['Equilíbrio', 'Preço em que a quantidade procurada iguala a oferecida. Acima do equilíbrio há excedente; abaixo há escassez, e o preço tende a ajustar-se.'],
+      ['Elasticidade-preço da procura', 'Mede a sensibilidade da quantidade procurada a variações do preço. Bens com poucos substitutos e essenciais (medicamentos, combustíveis) têm procura inelástica.']
+    ],
+    regime: [
+      ['Preços máximos', 'Um preço máximo fixado abaixo do equilíbrio (por exemplo, um teto às rendas) gera escassez: a quantidade procurada excede a oferecida.'],
+      ['Preços mínimos', 'Um preço mínimo acima do equilíbrio (por exemplo, o salário mínimo, se acima do equilíbrio) pode gerar excedente, como desemprego no mercado de trabalho.'],
+      ['Impostos sobre bens', 'Um imposto desloca a oferta, aumenta o preço pago pelo consumidor e reduz a quantidade transacionada; a repartição do encargo depende das elasticidades.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Acontecimento', 'Curva afetada', 'Efeito no preço e quantidade'], linhas: [['Aumento do rendimento (bem normal)', 'Procura desloca-se para a direita', 'Preço sobe, quantidade sobe'], ['Má colheita', 'Oferta desloca-se para a esquerda', 'Preço sobe, quantidade desce'], ['Nova tecnologia', 'Oferta desloca-se para a direita', 'Preço desce, quantidade sobe'], ['Subida do preço de um substituto', 'Procura desloca-se para a direita', 'Preço sobe, quantidade sobe']] },
+    exemplo: ['O Governo fixa um teto às rendas abaixo do preço de equilíbrio. Que efeitos se podem esperar?', 'A quantidade procurada de casas para arrendar aumenta e a oferecida diminui (alguns senhorios retiram casas do mercado ou deixam de investir), gerando escassez. Podem surgir listas de espera, mercados paralelos e degradação da qualidade das habitações.'],
+    erros: ['Confundir deslocação da curva (muda um determinante) com movimento ao longo da curva (muda o preço).', 'Pensar que um preço máximo abaixo do equilíbrio não tem efeitos na quantidade oferecida.', 'Esquecer que a elasticidade determina quem suporta um imposto.'],
+    artigos: []
+  },
+  falh: {
+    sub: 'Estruturas de mercado (concorrência perfeita, monopólio, oligopólio, concorrência monopolística), falhas de mercado e intervenção do Estado.',
+    ideia: 'O mercado nem sempre produz resultados eficientes. Quando há poder de mercado, externalidades, bens públicos ou informação assimétrica, justifica-se a intervenção do Estado, através da regulação, de impostos, de subsídios ou da provisão pública.',
+    conceitos: [
+      ['Concorrência perfeita', 'Muitos compradores e vendedores, produto homogéneo, livre entrada e saída e informação perfeita. As empresas são tomadoras de preço.'],
+      ['Monopólio', 'Um só vendedor com barreiras à entrada. O monopolista fixa um preço mais alto e produz menos do que em concorrência, gerando perda de eficiência.'],
+      ['Oligopólio e concorrência monopolística', 'O oligopólio tem poucas empresas interdependentes (telecomunicações, combustíveis); a concorrência monopolística tem muitas empresas com produtos diferenciados (restaurantes, vestuário).'],
+      ['Externalidades', 'Efeitos de uma atividade sobre terceiros que não são refletidos no preço: negativos (poluição) ou positivos (vacinação, investigação).'],
+      ['Bens públicos', 'Não rivais e não excludíveis (defesa nacional, iluminação pública). O mercado subproduz estes bens por causa do problema do «passageiro clandestino».'],
+      ['Informação assimétrica', 'Uma das partes sabe mais do que a outra (seguros, carros usados), podendo gerar seleção adversa e risco moral.']
+    ],
+    regime: [
+      ['Defesa da concorrência', 'A Constituição incumbe o Estado de assegurar o funcionamento eficiente dos mercados e a equilibrada concorrência entre empresas, reprimindo os abusos de posição dominante (art. 81.º, al. f), da CRP), e a política comercial visa a concorrência salutar (art. 99.º da CRP).'],
+      ['Instrumentos de correção', 'Impostos sobre externalidades negativas (taxa de carbono), subsídios a positivas, regulação setorial, informação obrigatória e provisão pública de bens públicos.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Estrutura', 'N.º de empresas', 'Poder sobre o preço', 'Exemplo'], linhas: [['Concorrência perfeita', 'Muitas', 'Nenhum', 'Mercados agrícolas grossistas'], ['Concorrência monopolística', 'Muitas', 'Pequeno', 'Restauração'], ['Oligopólio', 'Poucas', 'Significativo', 'Telecomunicações'], ['Monopólio', 'Uma', 'Elevado', 'Rede de distribuição elétrica']] },
+    exemplo: ['Uma fábrica polui um rio, prejudicando pescadores a jusante, sem pagar por isso. Que falha de mercado existe e como pode o Estado corrigi-la?', 'Trata-se de uma externalidade negativa: o custo social da produção é superior ao custo privado. O Estado pode impor um imposto sobre a poluição, fixar limites de emissões, criar licenças transacionáveis ou responsabilizar civilmente a fábrica pelos danos.'],
+    erros: ['Pensar que monopólio significa necessariamente preços ilegais: o problema é a ineficiência e o abuso.', 'Confundir bens públicos com bens fornecidos pelo Estado.', 'Esquecer as externalidades positivas.'],
+    artigos: ['art. 81.º da CRP', 'art. 99.º da CRP']
+  },
+  macro: {
+    sub: 'Produto interno bruto, crescimento, inflação, desemprego, ciclos económicos e balança de pagamentos.',
+    ideia: 'A macroeconomia olha para a economia como um todo. Três indicadores dominam o debate público: o crescimento do PIB, a inflação e o desemprego. Compreendê-los é essencial para perceber as notícias e as políticas públicas.',
+    conceitos: [
+      ['Produto interno bruto', 'Valor de todos os bens e serviços finais produzidos num país durante um período. Pode calcular-se pela ótica da produção, da despesa (consumo, investimento, despesa pública e exportações líquidas) ou do rendimento.'],
+      ['PIB nominal e real', 'O nominal é medido a preços correntes; o real elimina o efeito da variação dos preços, permitindo medir o crescimento efetivo da produção.'],
+      ['Inflação', 'Subida generalizada e persistente do nível de preços, normalmente medida pelo índice de preços no consumidor. Reduz o poder de compra e pode resultar de excesso de procura ou de aumentos de custos.'],
+      ['Desemprego', 'Situação de quem está disponível e procura trabalho sem o encontrar. Distingue-se o friccional (mudança de emprego), o estrutural (desajuste entre qualificações e postos de trabalho) e o cíclico (recessões).'],
+      ['Ciclos económicos', 'Alternância de fases de expansão e recessão da atividade económica em torno da tendência de crescimento.']
+    ],
+    regime: [
+      ['Balança de pagamentos', 'Regista as transações de um país com o exterior: balança corrente (bens, serviços, rendimentos), de capital e financeira.'],
+      ['Limitações do PIB', 'Não mede a distribuição do rendimento, o trabalho doméstico não remunerado, a qualidade ambiental nem o bem-estar em sentido amplo.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Indicador', 'O que mede', 'Problema associado'], linhas: [['PIB real', 'Produção a preços constantes', 'Recessão quando cai'], ['Índice de preços', 'Nível geral de preços', 'Inflação ou deflação'], ['Taxa de desemprego', 'Ativos sem emprego', 'Perda de rendimento e capital humano'], ['Balança corrente', 'Transações correntes com o exterior', 'Défice e endividamento externo']] },
+    exemplo: ['Num ano, o PIB nominal de um país cresceu 6%, mas os preços subiram 4%. Quanto cresceu, aproximadamente, a economia em termos reais?', 'Cerca de 2%. O crescimento real obtém-se, de forma aproximada, subtraindo a inflação ao crescimento nominal: 6% − 4% = 2%. Grande parte do aumento do PIB nominal reflete apenas a subida dos preços.'],
+    erros: ['Confundir PIB nominal com PIB real.', 'Pensar que inflação é a subida do preço de um só bem.', 'Ignorar que o PIB não mede a distribuição do rendimento.'],
+    artigos: []
+  },
+  pol: {
+    sub: 'Política orçamental (receitas, despesas, défice e dívida), política monetária do Banco Central Europeu, Constituição económica portuguesa e União Económica e Monetária.',
+    ideia: 'O Estado influencia a economia sobretudo através do orçamento (impostos e despesa pública). Nos países do euro, a política monetária (taxas de juro, quantidade de moeda) já não é nacional: cabe ao Banco Central Europeu. A Constituição portuguesa fixa os princípios desta intervenção.',
+    conceitos: [
+      ['Política orçamental', 'Uso da receita e da despesa pública para estabilizar a economia, redistribuir o rendimento e afetar recursos. Pode ser expansionista (mais despesa ou menos impostos) ou restritiva.'],
+      ['Défice e dívida', 'Há défice orçamental quando a despesa pública excede a receita num ano; a dívida pública é o stock acumulado dos défices. As regras da União exigem disciplina orçamental aos Estados.'],
+      ['Política monetária', 'Na zona euro, é definida pelo Banco Central Europeu, no quadro do Sistema Europeu de Bancos Centrais, cujo objetivo primordial é a estabilidade dos preços (art. 127.º do TFUE). O principal instrumento são as taxas de juro diretoras.'],
+      ['Banco de Portugal', 'É o banco central nacional e exerce as suas funções nos termos da lei e das normas internacionais a que o Estado se vincule (art. 102.º da CRP), integrando o Eurosistema.'],
+      ['Constituição económica', 'Conjunto de normas constitucionais sobre a organização económica: subordinação do poder económico ao poder político democrático, coexistência de setores, liberdade de iniciativa e propriedade dos meios de produção (art. 80.º da CRP) e incumbências prioritárias do Estado (art. 81.º da CRP).']
+    ],
+    regime: [
+      ['Orçamento do Estado', 'Contém a discriminação das receitas e despesas do Estado e o orçamento da segurança social e é elaborado em harmonia com as grandes opções do planeamento (art. 105.º da CRP).'],
+      ['Política monetária e estabilidade', 'Ao perder a moeda própria, Portugal deixou de poder desvalorizar a moeda ou fixar taxas de juro, restando a política orçamental e as reformas estruturais como instrumentos nacionais.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Política', 'Quem decide', 'Instrumentos'], linhas: [['Orçamental', 'Governo e Assembleia da República', 'Impostos, despesa pública, transferências'], ['Monetária', 'Banco Central Europeu', 'Taxas de juro, compra de ativos'], ['Estrutural', 'Estado (e União)', 'Reformas do mercado de trabalho, justiça, concorrência']] },
+    exemplo: ['Perante uma forte subida da inflação na zona euro, que medida típica pode tomar o Banco Central Europeu e com que efeito esperado?', 'Pode subir as taxas de juro diretoras. O crédito fica mais caro, o consumo e o investimento desaceleram e a pressão sobre os preços diminui, de acordo com o objetivo primordial de estabilidade de preços (art. 127.º do TFUE). O efeito secundário é um possível abrandamento do crescimento e do emprego.'],
+    erros: ['Atribuir ao Banco de Portugal a fixação das taxas de juro: na zona euro cabe ao BCE.', 'Confundir défice (fluxo anual) com dívida (stock).', 'Esquecer que a Constituição consagra uma economia mista.'],
+    artigos: ['art. 80.º da CRP', 'art. 81.º da CRP', 'art. 102.º da CRP', 'art. 105.º da CRP', 'art. 127.º do TFUE']
+  }
+};
+
+GUIAS.cp = {
+  conc: {
+    sub: 'Poder político, legitimidade, Estado e os seus elementos, soberania e formas de Estado (unitário, regional, federal).',
+    ideia: 'A Ciência Política estuda o poder: quem o tem, como o obtém, como o exerce e porque é obedecido. O Estado é a forma moderna de organização do poder político, caracterizado por um povo, um território e um poder soberano.',
+    conceitos: [
+      ['Poder político', 'Capacidade de impor decisões vinculativas a uma comunidade, se necessário com recurso à força legítima.'],
+      ['Legitimidade', 'Fundamento que leva os governados a aceitar o poder como justo. Max Weber distinguiu a legitimidade tradicional, a carismática e a legal-racional, esta típica dos Estados de direito.'],
+      ['Elementos do Estado', 'Povo (conjunto dos cidadãos), território (espaço onde o Estado exerce o seu poder) e poder político soberano.'],
+      ['Soberania', 'Poder supremo na ordem interna e independente na ordem externa. Na CRP, a soberania, una e indivisível, reside no povo (art. 3.º, n.º 1, da CRP).'],
+      ['Formas de Estado', 'Estado unitário (um único centro de poder político, eventualmente com descentralização), Estado regional (regiões com autonomia política) e Estado federal (Estados federados com Constituição própria). Portugal é um Estado unitário que respeita o regime autonómico insular dos Açores e da Madeira (art. 6.º da CRP).']
+    ],
+    regime: [
+      ['Estado de direito democrático', 'O Estado subordina-se à Constituição e funda-se na legalidade democrática (art. 3.º, n.º 2, da CRP), e o poder político pertence ao povo (art. 108.º da CRP).'],
+      ['Separação de poderes', 'Os órgãos de soberania devem observar a separação e a interdependência estabelecidas na Constituição (art. 111.º da CRP).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Forma de Estado', 'Centros de poder político', 'Exemplo'], linhas: [['Unitário', 'Um', 'Portugal (com regiões autónomas), França'], ['Regional', 'Um Estado e regiões com autonomia política', 'Itália, Espanha'], ['Federal', 'Federação e Estados federados', 'Alemanha, Estados Unidos, Brasil']] },
+    exemplo: ['Os Açores e a Madeira têm parlamento e governo próprios. Isso faz de Portugal um Estado federal?', 'Não. Portugal é um Estado unitário (art. 6.º, n.º 1, da CRP): as regiões autónomas têm autonomia política e legislativa, mas não têm Constituição própria nem soberania. Trata-se de um Estado unitário com regionalização política insular.'],
+    erros: ['Confundir Estado unitário com Estado centralizado.', 'Dizer que a soberania pertence ao Estado ou ao Governo: na CRP reside no povo.', 'Esquecer que a legitimidade legal-racional assenta em regras e procedimentos.'],
+    artigos: ['art. 3.º da CRP', 'art. 6.º da CRP', 'art. 108.º da CRP', 'art. 111.º da CRP']
+  },
+  reg: {
+    sub: 'Regimes democráticos, autoritários e totalitários; democracia representativa e direta; Estado de direito e direitos fundamentais.',
+    ideia: 'Os regimes políticos distinguem-se pela forma como o poder é adquirido, exercido e limitado. Na democracia, o poder resulta de eleições livres, é limitado por direitos fundamentais e controlado por tribunais independentes; nos regimes autoritários e totalitários, esses limites não existem ou são fictícios.',
+    conceitos: [
+      ['Democracia', 'Regime em que o poder pertence ao povo, que o exerce através do sufrágio universal, igual, direto, secreto e periódico, do referendo e de outras formas previstas (art. 10.º, n.º 1, da CRP), com pluralismo e alternância.'],
+      ['Democracia representativa e direta', 'Na representativa, os cidadãos elegem quem decide; na direta, decidem eles próprios, por exemplo por referendo. A CRP combina ambas, com predomínio da representativa.'],
+      ['Autoritarismo', 'Regime com pluralismo limitado, poder concentrado e restrições às liberdades, mas sem uma ideologia que pretenda controlar toda a sociedade (o Estado Novo português é frequentemente apontado como exemplo).'],
+      ['Totalitarismo', 'Regime com partido único, ideologia oficial que pretende abranger todos os aspetos da vida, polícia política e mobilização de massas (nazismo, estalinismo).'],
+      ['Estado de direito', 'Subordinação do poder ao Direito, garantia de direitos fundamentais, separação de poderes e controlo jurisdicional da atuação pública.']
+    ],
+    regime: [
+      ['Limites à revisão constitucional', 'A CRP protege, como limites materiais da revisão, entre outros, a forma republicana de governo, os direitos, liberdades e garantias e o pluralismo de expressão e organização política (art. 288.º da CRP).'],
+      ['Partidos políticos', 'Concorrem para a organização e expressão da vontade popular, no respeito pela independência nacional e pela democracia política (art. 10.º, n.º 2, da CRP; art. 51.º da CRP).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['', 'Democracia', 'Autoritarismo', 'Totalitarismo'], linhas: [['Pluralismo', 'Pleno', 'Limitado', 'Inexistente'], ['Eleições', 'Livres e competitivas', 'Controladas ou inexistentes', 'Plebiscitárias'], ['Ideologia', 'Plural', 'Difusa', 'Oficial e totalizante'], ['Direitos fundamentais', 'Garantidos', 'Restringidos', 'Negados']] },
+    exemplo: ['Um país realiza eleições periódicas, mas os partidos da oposição são proibidos e a imprensa é controlada. É uma democracia?', 'Não. A existência de eleições não basta: a democracia exige eleições livres e competitivas, pluralismo político, liberdade de expressão e de imprensa e possibilidade real de alternância. Trata-se de um regime autoritário com fachada eleitoral.'],
+    erros: ['Identificar democracia apenas com a existência de eleições.', 'Confundir autoritarismo e totalitarismo.', 'Esquecer que a democracia constitucional limita também as maiorias.'],
+    artigos: ['art. 10.º da CRP', 'art. 51.º da CRP', 'art. 288.º da CRP']
+  },
+  sist: {
+    sub: 'Sistemas de governo parlamentar, presidencial e semipresidencial; o sistema de governo português.',
+    ideia: 'O sistema de governo define como se relacionam os órgãos políticos, sobretudo o Chefe de Estado, o Parlamento e o Governo. A questão central é perante quem o Governo é politicamente responsável.',
+    conceitos: [
+      ['Sistema parlamentar', 'O Governo resulta da maioria parlamentar e é politicamente responsável perante o Parlamento, que o pode derrubar; o Chefe de Estado tem funções sobretudo simbólicas (Reino Unido, Alemanha, Espanha).'],
+      ['Sistema presidencial', 'O Presidente é simultaneamente Chefe de Estado e de Governo, eleito pelo povo, e não responde politicamente perante o Parlamento, que também não pode ser dissolvido por ele (Estados Unidos).'],
+      ['Sistema semipresidencial', 'Combina um Presidente eleito por sufrágio direto, com poderes significativos, e um Governo responsável perante o Parlamento (França, Portugal).'],
+      ['Sistema português', 'O Presidente da República é eleito por sufrágio universal e direto (art. 121.º da CRP); o Primeiro-Ministro é nomeado pelo Presidente, ouvidos os partidos e tendo em conta os resultados eleitorais (art. 187.º da CRP); o Governo responde perante o Presidente e perante a Assembleia da República (art. 190.º da CRP).']
+    ],
+    regime: [
+      ['Instrumentos de responsabilidade', 'A Assembleia pode aprovar moções de censura ao Governo (art. 194.º da CRP) e a sua aprovação por maioria absoluta implica a demissão do Governo, tal como a rejeição do programa ou de uma moção de confiança (art. 195.º da CRP).'],
+      ['Poderes do Presidente', 'Entre outros, dissolver a Assembleia da República, nomear e exonerar o Primeiro-Ministro e marcar as eleições (art. 133.º da CRP), além do veto e do pedido de fiscalização preventiva.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Sistema', 'Eleição do Chefe de Estado', 'Responsabilidade do Governo', 'Exemplo'], linhas: [['Parlamentar', 'Indireta ou hereditária', 'Perante o Parlamento', 'Alemanha, Reino Unido'], ['Presidencial', 'Direta', 'Não há Governo autónomo do Presidente', 'Estados Unidos'], ['Semipresidencial', 'Direta', 'Perante o Parlamento (e, em certos casos, o Presidente)', 'Portugal, França']] },
+    exemplo: ['Depois de eleições legislativas, nenhum partido tem maioria absoluta. Como se forma o Governo em Portugal?', 'O Presidente da República ouve os partidos representados na Assembleia e, tendo em conta os resultados eleitorais, nomeia o Primeiro-Ministro (art. 187.º, n.º 1, da CRP). O Governo apresenta o programa à Assembleia; se for rejeitado por maioria absoluta, o Governo é demitido (art. 195.º da CRP).'],
+    erros: ['Classificar Portugal como sistema presidencial.', 'Pensar que o Primeiro-Ministro é eleito diretamente pelos cidadãos.', 'Esquecer a dupla responsabilidade do Governo (art. 190.º da CRP).'],
+    artigos: ['art. 121.º da CRP', 'art. 133.º da CRP', 'art. 187.º da CRP', 'art. 190.º da CRP', 'art. 194.º da CRP', 'art. 195.º da CRP']
+  },
+  elei: {
+    sub: 'Sistemas eleitorais maioritários e proporcionais, método de Hondt, círculos eleitorais e efeitos sobre o sistema partidário.',
+    ideia: 'O sistema eleitoral converte votos em mandatos. A escolha entre um sistema maioritário ou proporcional tem consequências profundas: favorece governos estáveis ou uma representação mais fiel das opiniões, e molda o número de partidos.',
+    conceitos: [
+      ['Sistema maioritário', 'Em cada círculo é eleito o candidato com mais votos (maioria relativa) ou com maioria absoluta, eventualmente com segunda volta. Tende a favorecer o bipartidarismo e maiorias de governo.'],
+      ['Sistema proporcional', 'Os mandatos distribuem-se em proporção dos votos de cada lista, favorecendo a representação de vários partidos e, frequentemente, governos de coligação.'],
+      ['Método de Hondt', 'Divide-se o número de votos de cada lista sucessivamente por 1, 2, 3… e atribuem-se os mandatos aos maiores quocientes. É o método previsto para a Assembleia da República (art. 149.º, n.º 1, da CRP) e favorece ligeiramente os partidos maiores.'],
+      ['Círculos eleitorais', 'A magnitude dos círculos (número de deputados eleitos em cada um) condiciona a proporcionalidade real: em círculos pequenos, só os maiores partidos elegem.'],
+      ['Leis de Duverger', 'Formulação clássica segundo a qual o sistema maioritário a uma volta tende ao bipartidarismo e o proporcional ao multipartidarismo.']
+    ],
+    regime: [
+      ['Princípios do direito eleitoral', 'O sufrágio direto, secreto e periódico é a regra geral de designação dos titulares de órgãos eletivos, e o recenseamento é oficioso, obrigatório, permanente e único (art. 113.º da CRP).'],
+      ['Eleição presidencial', 'O Presidente é eleito por sufrágio universal e direto, por maioria absoluta dos votos validamente expressos, com segunda volta se nenhum candidato a obtiver (arts. 121.º e 126.º da CRP).']
+    ],
+    esquema: { tipo: 'passos', itens: [['Contar os votos de cada lista no círculo', 'Por exemplo, A 10 000, B 6 000, C 3 000.'], ['Dividir por 1, 2, 3…', 'A: 10 000, 5 000, 3 333; B: 6 000, 3 000; C: 3 000.'], ['Ordenar os quocientes', '10 000 (A), 6 000 (B), 5 000 (A), 3 333 (A), 3 000 (B ou C)…'], ['Atribuir os mandatos', 'Com 4 mandatos: A 3, B 1, C 0.']] },
+    exemplo: ['Num círculo que elege 5 deputados, as listas obtêm: A 12 000 votos, B 9 000, C 4 000. Como se distribuem os mandatos pelo método de Hondt?', 'Quocientes: A 12 000, 6 000, 4 000; B 9 000, 4 500, 3 000; C 4 000. Ordenando: 12 000 (A), 9 000 (B), 6 000 (A), 4 500 (B), 4 000 (empate entre A e C). O quinto mandato é disputado por A e C, com quocientes iguais. A lei eleitoral da Assembleia da República manda atribuí-lo, nesse caso, à lista com menos votos, ou seja, a C. Resultado: A 2, B 2, C 1.'],
+    erros: ['Confundir representação proporcional com proporcionalidade perfeita: o método de Hondt favorece os maiores.', 'Esquecer o efeito da dimensão dos círculos.', 'Pensar que o Presidente é eleito pela Assembleia.'],
+    artigos: ['art. 113.º da CRP', 'art. 121.º da CRP', 'art. 149.º da CRP']
+  },
+  part: {
+    sub: 'Partidos políticos, grupos de interesse, opinião pública, participação política e sociedade civil.',
+    ideia: 'A democracia não funciona só com instituições: precisa de partidos que organizem a competição política, de grupos que representem interesses e de cidadãos informados e participativos.',
+    conceitos: [
+      ['Partidos políticos', 'Associações que procuram conquistar e exercer o poder político através de eleições, apresentando programas e candidatos. Concorrem para a organização e expressão da vontade popular (art. 10.º, n.º 2, da CRP).'],
+      ['Liberdade de associação partidária', 'Todos podem constituir ou participar em partidos, mas ninguém pode estar inscrito simultaneamente em mais de um (art. 51.º da CRP). São proibidos partidos de índole ou âmbito regional.'],
+      ['Grupos de interesse e de pressão', 'Organizações (sindicatos, associações patronais, ordens profissionais, movimentos cívicos) que procuram influenciar as decisões públicas sem pretenderem exercer o poder.'],
+      ['Opinião pública e comunicação social', 'O debate público e a liberdade de imprensa são condições da democracia, permitindo o escrutínio dos governantes.'],
+      ['Participação política', 'Inclui o voto, a militância, a petição, a manifestação e a participação em consultas e orçamentos participativos.']
+    ],
+    regime: [
+      ['Sistemas partidários', 'Classificam-se pelo número e peso dos partidos: partido dominante, bipartidário, multipartidário moderado ou polarizado.'],
+      ['Financiamento e transparência', 'O financiamento dos partidos e das campanhas é regulado por lei e sujeito a fiscalização, para garantir igualdade de oportunidades e evitar a corrupção.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Ator', 'Objetivo', 'Exemplo'], linhas: [['Partido político', 'Conquistar e exercer o poder', 'Partidos com assento parlamentar'], ['Grupo de interesse', 'Influenciar decisões', 'Sindicatos, confederações patronais'], ['Movimento social', 'Mobilizar para uma causa', 'Movimentos ambientais'], ['Comunicação social', 'Informar e escrutinar', 'Imprensa, rádio, televisão']] },
+    exemplo: ['Um grupo de cidadãos dos Açores quer criar um partido que só concorra às eleições na região, para defender interesses açorianos. É possível?', 'Não. A Constituição proíbe partidos de índole ou âmbito regional (art. 51.º da CRP). Os cidadãos podem, porém, criar uma associação cívica ou integrar-se num partido nacional, ou apresentar listas de grupos de cidadãos nas eleições autárquicas, nos termos da lei.'],
+    erros: ['Confundir partidos (procuram o poder) com grupos de interesse (procuram influenciá-lo).', 'Esquecer a proibição de partidos regionais.', 'Reduzir a participação política ao voto.'],
+    artigos: ['art. 10.º da CRP', 'art. 51.º da CRP']
+  }
+};
+
+GUIAS.rom = {
+  hist: {
+    sub: 'Períodos da história de Roma e do direito romano, fontes (costume, leis, plebiscitos, éditos dos magistrados, jurisprudência, constituições imperiais) e compilação de Justiniano.',
+    ideia: 'O direito romano desenvolveu-se ao longo de mais de mil anos, desde a fundação de Roma até Justiniano. A sua força esteve sobretudo na criação casuística dos juristas e dos pretores, que foram resolvendo problemas concretos e criando conceitos ainda hoje usados.',
+    conceitos: [
+      ['Períodos', 'Costuma distinguir-se o direito arcaico (da fundação, em 753 a.C., à Lei das XII Tábuas e até ao século III a.C.), o clássico (até ao século III d.C., período de ouro da jurisprudência), o pós-clássico e o justinianeu (século VI d.C.).'],
+      ['Lei das XII Tábuas', 'Primeira codificação escrita do direito romano, de meados do século V a.C., que fixou regras costumeiras e trouxe maior segurança à plebe.'],
+      ['Ius civile e ius honorarium', 'O ius civile era o direito próprio dos cidadãos romanos; o ius honorarium foi criado pelos magistrados, sobretudo pelo pretor, através do seu édito, para auxiliar, suprir ou corrigir o ius civile.'],
+      ['Ius gentium', 'Direito aplicável também aos estrangeiros (peregrinos), mais flexível e menos formalista, desenvolvido pelo pretor peregrino.'],
+      ['Jurisprudência', 'Os jurisconsultos (como Gaio, Papiniano, Paulo, Ulpiano e Modestino) davam pareceres e escreviam obras que construíram o sistema do direito romano.'],
+      ['Corpus Iuris Civilis', 'Compilação de Justiniano (século VI): Instituições (manual), Digesto ou Pandectas (excertos dos juristas clássicos), Código (constituições imperiais) e Novelas (constituições posteriores).']
+    ],
+    regime: [
+      ['Fontes de produção', 'Costume (mores maiorum), leis comiciais, plebiscitos, senatusconsultos, éditos dos magistrados, respostas dos jurisprudentes e constituições imperiais.'],
+      ['Importância do pretor', 'Através da concessão de ações e exceções, o pretor adaptou o direito às novas realidades económicas, sem alterar formalmente o ius civile.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Período', 'Datas aproximadas', 'Marco'], linhas: [['Arcaico', '753 a.C. – século III a.C.', 'Lei das XII Tábuas'], ['Clássico', 'Século II a.C. – século III d.C.', 'Pretor e grandes juristas'], ['Pós-clássico', 'Séculos III-V d.C.', 'Vulgarização do direito'], ['Justinianeu', 'Século VI d.C.', 'Corpus Iuris Civilis']] },
+    exemplo: ['O pretor concede proteção a um comprador que recebeu uma coisa sem as formalidades exigidas pelo ius civile para a transferir. Que fonte de direito está em causa?', 'O ius honorarium, criado pelo pretor através do seu édito. O comprador não era proprietário segundo o ius civile, mas o pretor protegia-o com meios processuais próprios (a chamada propriedade bonitária), corrigindo o formalismo do direito civil.'],
+    erros: ['Confundir ius civile (dos cidadãos) com ius gentium (aplicável também a estrangeiros).', 'Pensar que o Corpus Iuris Civilis é do período clássico: é justinianeu.', 'Esquecer o papel criador do pretor.'],
+    artigos: []
+  },
+  pess: {
+    sub: 'Personalidade e capacidade jurídica, status libertatis, civitatis e familiae, família romana, patria potestas, tutela e curatela.',
+    ideia: 'Em Roma, nem todo o ser humano tinha plena capacidade jurídica. A posição de cada pessoa dependia de três estados: ser livre ou escravo, cidadão ou estrangeiro, e chefe de família ou sujeito ao poder de outro.',
+    conceitos: [
+      ['Status libertatis', 'Distinção entre livres e escravos. O escravo era considerado coisa e não tinha personalidade jurídica, embora pudesse atuar em certos negócios por conta do senhor.'],
+      ['Status civitatis', 'Distinção entre cidadãos romanos, latinos e peregrinos. Só o cidadão gozava plenamente do ius civile. Em 212 d.C., a Constituição de Caracala estendeu a cidadania a quase todos os habitantes livres do Império.'],
+      ['Status familiae', 'Distinção entre o pater familias (sui iuris, independente) e os filhos e outras pessoas sujeitas ao seu poder (alieni iuris).'],
+      ['Patria potestas', 'Poder do pater familias sobre os descendentes, que originalmente incluía o poder de vida e de morte e a titularidade de todo o património familiar, atenuado ao longo do tempo.'],
+      ['Capitis deminutio', 'Perda ou alteração de um dos estados: máxima (perda da liberdade), média (perda da cidadania) e mínima (mudança de família).']
+    ],
+    regime: [
+      ['Tutela e curatela', 'A tutela protegia os impúberes sui iuris e, durante muito tempo, as mulheres; a curatela protegia os furiosi (dementes), os pródigos e, mais tarde, os menores de 25 anos.'],
+      ['Pecúlio', 'Bens que o pater familias confiava à administração do filho ou do escravo, permitindo-lhes participar na vida económica.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Status', 'Distinção', 'Perda (capitis deminutio)'], linhas: [['Libertatis', 'Livres / escravos', 'Máxima'], ['Civitatis', 'Cidadãos / latinos / peregrinos', 'Média'], ['Familiae', 'Sui iuris / alieni iuris', 'Mínima']] },
+    exemplo: ['Um filho de 40 anos, cidadão romano e magistrado, vive ainda sob a patria potestas do pai. Podia ser proprietário de bens?', 'Em princípio não: sendo alieni iuris, o que adquiria entrava no património do pater familias. Podia, no entanto, administrar um pecúlio e, com o tempo, foram admitidas exceções, como o peculium castrense (bens adquiridos no serviço militar), de que o filho era titular.'],
+    erros: ['Confundir status civitatis com status familiae.', 'Pensar que a maioridade fazia cessar a patria potestas: não fazia.', 'Atribuir personalidade jurídica ao escravo.'],
+    artigos: []
+  },
+  proc: {
+    sub: 'Processo das legis actiones, processo formulário (fases in iure e apud iudicem, fórmula) e cognitio extra ordinem.',
+    ideia: 'O direito romano pensava em termos de ações: ter um direito era, na prática, ter uma ação para o fazer valer. O processo evoluiu de um sistema rígido e oral para o processo formulário, criado pelo pretor, e daí para um processo estatal conduzido por funcionários.',
+    conceitos: [
+      ['Legis actiones', 'Processo arcaico, oral e muito formalista, em que as partes tinham de pronunciar palavras rituais; um erro podia fazer perder a causa.'],
+      ['Processo formulário', 'Introduzido gradualmente e generalizado no período clássico. Dividia-se em duas fases: in iure, perante o pretor, que fixava o objeto do litígio numa fórmula escrita; e apud iudicem, perante um juiz privado, que apreciava as provas e proferia a sentença.'],
+      ['A fórmula', 'Documento com as instruções ao juiz, composto pela designação do juiz, a intentio (pretensão do autor), a condemnatio (ordem de condenar ou absolver) e, em certos casos, a demonstratio e a adiudicatio. Podia incluir exceções a favor do réu.'],
+      ['Litis contestatio', 'Momento final da fase in iure, que fixava o litígio e impedia que a mesma questão voltasse a ser discutida.'],
+      ['Cognitio extra ordinem', 'Processo do período imperial, conduzido do início ao fim por um funcionário do Estado, com possibilidade de recurso, que acabou por substituir o processo formulário.']
+    ],
+    regime: [
+      ['Actio e direito subjetivo', 'Os romanos não partiam de uma teoria abstrata dos direitos, mas das ações concedidas no édito do pretor; daí a importância do sistema de ações.'],
+      ['Exceptio', 'Meio de defesa do réu inserido na fórmula, como a exceptio doli (dolo) ou a exceptio metus (coação), que permitia paralisar a pretensão do autor.']
+    ],
+    esquema: { tipo: 'passos', itens: [['In ius vocatio', 'O autor chama o réu perante o pretor.'], ['Fase in iure', 'O pretor concede ou recusa a ação e redige a fórmula.'], ['Litis contestatio', 'Fixação do litígio.'], ['Fase apud iudicem', 'O juiz privado aprecia as provas.'], ['Sentença', 'Condenação pecuniária ou absolvição.']] },
+    exemplo: ['Um réu foi levado a celebrar um contrato por dolo do autor, que agora exige o cumprimento. No processo formulário, como se defendia?', 'Pedindo ao pretor que inserisse na fórmula a exceptio doli. O juiz deveria condenar se a pretensão do autor fosse fundada, salvo se se provasse o dolo, caso em que absolvia o réu.'],
+    erros: ['Confundir a fase in iure (perante o pretor) com a fase apud iudicem (perante o juiz).', 'Pensar que o juiz do processo formulário era um funcionário público: era um particular.', 'Esquecer que a condenação no processo formulário era, em regra, pecuniária.'],
+    artigos: []
+  },
+  reais: {
+    sub: 'Classificação das coisas, posse e interditos, propriedade (quiritária e bonitária), modos de aquisição (mancipatio, in iure cessio, traditio, usucapio, ocupação) e direitos reais sobre coisa alheia.',
+    ideia: 'O direito romano construiu as categorias fundamentais dos direitos reais: a distinção entre posse e propriedade, os modos de aquisição e as servidões. O Código Civil português conserva muitas destas soluções.',
+    conceitos: [
+      ['Res mancipi e nec mancipi', 'As res mancipi (terrenos em Itália, escravos, animais de tiro e carga, servidões rústicas) só se transmitiam por atos formais; as restantes coisas (nec mancipi) transmitiam-se pela simples entrega (traditio).'],
+      ['Posse', 'Poder de facto sobre uma coisa (corpus) com intenção de a ter como sua (animus). Era protegida pelo pretor através dos interditos possessórios, independentemente da propriedade.'],
+      ['Propriedade quiritária e bonitária', 'A quiritária era a propriedade do ius civile, reservada a cidadãos e adquirida pelos modos civis; a bonitária era protegida pelo pretor quando, por exemplo, uma res mancipi fora entregue sem formalidades.'],
+      ['Modos de aquisição', 'Mancipatio e in iure cessio (formais, do ius civile), traditio (entrega com justa causa), usucapio (aquisição pela posse prolongada), ocupação (coisas sem dono) e acessão.'],
+      ['Usucapio', 'Aquisição da propriedade pela posse continuada durante o tempo legal (na Lei das XII Tábuas, um ano para móveis e dois para imóveis), com justo título e boa-fé.'],
+      ['Iura in re aliena', 'Direitos sobre coisa alheia: servidões prediais e pessoais (como o usufruto), enfiteuse, superfície e garantias reais (penhor e hipoteca).']
+    ],
+    regime: [
+      ['Tutela da propriedade', 'A rei vindicatio permitia ao proprietário reivindicar a coisa de quem a possuísse; a actio negatoria defendia-o contra quem invocasse uma servidão inexistente.'],
+      ['Herança atual', 'A usucapião, o usufruto, as servidões, a superfície e a hipoteca existem no Código Civil português, com fundamento romano.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Modo', 'Natureza', 'Coisas abrangidas'], linhas: [['Mancipatio', 'Formal, ius civile', 'Res mancipi'], ['In iure cessio', 'Formal, perante o magistrado', 'Res mancipi e nec mancipi'], ['Traditio', 'Entrega com justa causa', 'Res nec mancipi'], ['Usucapio', 'Posse prolongada', 'Coisas suscetíveis de usucapião'], ['Ocupação', 'Apropriação', 'Coisas sem dono (res nullius)']] },
+    exemplo: ['Lúcio vendeu e entregou um terreno em Itália a Marco, sem mancipatio. Quem é proprietário e como pode Marco consolidar a sua posição?', 'Segundo o ius civile, Lúcio continua proprietário quiritário, porque o terreno é res mancipi e exigia mancipatio ou in iure cessio. Marco tem a propriedade bonitária, protegida pelo pretor, e torna-se proprietário quiritário por usucapio decorridos dois anos de posse.'],
+    erros: ['Confundir posse (poder de facto) com propriedade (direito).', 'Pensar que a traditio bastava para transmitir res mancipi.', 'Esquecer que o usufruto é um direito real sobre coisa alheia.'],
+    artigos: []
+  },
+  obr: {
+    sub: 'Noção de obligatio, fontes das obrigações (contratos, delitos, quase-contratos e quase-delitos), contratos reais, verbais, literais e consensuais, e pactos.',
+    ideia: 'A obrigação romana é um vínculo jurídico que obriga alguém a uma prestação a favor de outrem. A grande divisão das fontes, entre contratos e delitos, e a classificação dos contratos chegaram até aos códigos modernos.',
+    conceitos: [
+      ['Obligatio', 'Vínculo jurídico pelo qual somos constrangidos a cumprir uma prestação segundo o direito da nossa cidade, na definição das Instituições de Justiniano. A prestação podia consistir em dar (dare), fazer (facere) ou prestar (praestare).'],
+      ['Fontes das obrigações', 'Gaio distinguiu os contratos e os delitos; Justiniano acrescentou os quase-contratos (gestão de negócios, pagamento indevido) e os quase-delitos.'],
+      ['Contratos reais', 'Formam-se pela entrega da coisa: mútuo, comodato, depósito e penhor.'],
+      ['Contratos verbais e literais', 'Os verbais formam-se pela pronúncia de palavras solenes (stipulatio: pergunta e resposta congruentes); os literais, pela inscrição em registos contabilísticos.'],
+      ['Contratos consensuais', 'Formam-se pelo simples acordo das partes: compra e venda (emptio venditio), locação (locatio conductio), sociedade e mandato. São a origem do princípio do consensualismo.'],
+      ['Delitos', 'Atos ilícitos que geravam obrigação de pagar uma pena: furto (furtum), roubo, dano injusto (damnum iniuria datum, regulado pela Lex Aquilia) e injúria.']
+    ],
+    regime: [
+      ['Pactos', 'Acordos não incluídos nos tipos contratuais, inicialmente sem ação (nuda pacta), mas que o pretor e o direito posterior foram protegendo em certos casos.'],
+      ['Herança atual', 'A responsabilidade aquiliana deu nome à responsabilidade civil extracontratual; o consensualismo e a tipologia dos contratos (mútuo, comodato, depósito, compra e venda) mantêm-se no Código Civil.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Tipo de contrato', 'Como se forma', 'Exemplos'], linhas: [['Real (re)', 'Entrega da coisa', 'Mútuo, comodato, depósito, penhor'], ['Verbal (verbis)', 'Palavras solenes', 'Stipulatio'], ['Literal (litteris)', 'Escrita em registos', 'Nomina transcripticia'], ['Consensual (consensu)', 'Simples acordo', 'Compra e venda, locação, sociedade, mandato']] },
+    exemplo: ['Caio emprestou a Tício o seu cavalo para uma viagem, gratuitamente, devendo Tício devolvê-lo no fim do mês. Que contrato celebraram e quando se formou?', 'Um comodato, contrato real gratuito: formou-se com a entrega do cavalo, e não com o simples acordo. Tício ficou obrigado a restituir o mesmo cavalo. Se fosse um empréstimo de dinheiro, a restituir em igual quantidade, seria um mútuo.'],
+    erros: ['Confundir mútuo (coisas fungíveis, transmite a propriedade) com comodato (coisa não fungível, uso gratuito).', 'Dizer que a compra e venda romana era um contrato real: era consensual.', 'Esquecer que os delitos romanos geravam sobretudo penas privadas.'],
+    artigos: []
   }
 };
 
@@ -6639,7 +7458,7 @@ GUIAS.dip = {
       ['Meios auxiliares', 'Jurisprudência e doutrina', 'Acórdãos do TIJ'],
       ['Ius cogens', 'Norma imperativa inderrogável', 'Proibição do genocídio']
     ] },
-    exemplo: ['Durante décadas, quase todos os Estados costeiros passaram a exercer jurisdição exclusiva sobre a pesca até 200 milhas, convencidos de que tinham direito a isso, sem protestos relevantes. Que fonte de Direito se formou?', 'Formou-se um costume internacional: há uma prática geral, constante e uniforme (elemento material) acompanhada da convicção de obrigatoriedade (opinio iuris). Mais tarde, essa regra foi codificada em tratado, com a zona económica exclusiva (art. 57.º da Convenção de Montego Bay (CNUDM)). Em Portugal, o costume vigora automaticamente (art. 8.º, n.º 1, da CRP).'],
+    exemplo: ['Durante décadas, quase todos os Estados costeiros passaram a exercer jurisdição exclusiva sobre a pesca até 200 milhas, convencidos de que tinham direito a isso, sem protestos relevantes. Que fonte de Direito se formou?', 'Formou-se um costume internacional: há uma prática geral, constante e uniforme (elemento material) acompanhada da convicção de obrigatoriedade (opinio iuris). Mais tarde, essa regra foi codificada em tratado, com a zona económica exclusiva (art. 57.º da CNUDM (Convenção de Montego Bay)). Em Portugal, o costume vigora automaticamente (art. 8.º, n.º 1, da CRP).'],
     erros: ['Dizer que a jurisprudência do TIJ é fonte autónoma: é meio auxiliar.', 'Esquecer o elemento psicológico do costume (opinio iuris).', 'Pensar que um tratado pode derrogar uma norma de ius cogens.'],
     artigos: ['art. 8.º da CRP', 'art. 38.º do Estatuto do TIJ', 'art. 53.º da Convenção de Viena de 1969']
   },
@@ -6750,7 +7569,7 @@ GUIAS.dip = {
     sub: 'Território e espaços marítimos (mar territorial, zona contígua, ZEE, plataforma continental, alto mar), imunidades e responsabilidade internacional do Estado.',
     ideia: 'O Estado exerce poderes diferentes consoante o espaço: plena soberania no território e no mar territorial, poderes funcionais na zona económica exclusiva, e liberdade no alto mar. Quando viola uma obrigação internacional, incorre em responsabilidade e deve reparar.',
     conceitos: [
-      ['Mar territorial', 'Faixa de mar até 12 milhas marítimas a partir das linhas de base, sobre a qual o Estado costeiro exerce soberania, com o direito de passagem inofensiva dos navios estrangeiros (art. 3.º da Convenção de Montego Bay (CNUDM)).'],
+      ['Mar territorial', 'Faixa de mar até 12 milhas marítimas a partir das linhas de base, sobre a qual o Estado costeiro exerce soberania, com o direito de passagem inofensiva dos navios estrangeiros (art. 3.º da CNUDM (Convenção de Montego Bay)).'],
       ['Zona contígua', 'Até 24 milhas, onde o Estado pode exercer o controlo necessário para prevenir e reprimir infrações às suas leis aduaneiras, fiscais, de imigração e sanitárias (art. 33.º da Convenção).'],
       ['Zona económica exclusiva', 'Até 200 milhas, com direitos de soberania para explorar e gerir os recursos naturais, mantendo os outros Estados as liberdades de navegação e sobrevoo (arts. 56.º e 57.º da Convenção).'],
       ['Plataforma continental', 'Leito e subsolo marinhos que prolongam naturalmente o território terrestre, pelo menos até 200 milhas, onde o Estado tem direitos exclusivos de exploração dos recursos (art. 76.º da Convenção). Portugal apresentou um pedido de extensão da sua plataforma.'],
@@ -6769,9 +7588,9 @@ GUIAS.dip = {
       ['ZEE', 'Até 200 milhas', 'Direitos de soberania sobre os recursos'],
       ['Alto mar', 'Além da ZEE', 'Liberdade; jurisdição do Estado de bandeira']
     ] },
-    exemplo: ['Um navio de pesca estrangeiro pesca sem autorização a 150 milhas da costa portuguesa. Outro navio estrangeiro, de mercadorias, atravessa o mar territorial português sem parar. Que poderes tem Portugal?', 'A 150 milhas está na zona económica exclusiva, onde Portugal tem direitos de soberania sobre os recursos vivos (art. 56.º da Convenção de Montego Bay (CNUDM)): pode fiscalizar, apresar o navio e aplicar sanções. Quanto ao navio de mercadorias, goza do direito de passagem inofensiva no mar territorial, desde que contínua, rápida e não prejudicial à paz e segurança.'],
+    exemplo: ['Um navio de pesca estrangeiro pesca sem autorização a 150 milhas da costa portuguesa. Outro navio estrangeiro, de mercadorias, atravessa o mar territorial português sem parar. Que poderes tem Portugal?', 'A 150 milhas está na zona económica exclusiva, onde Portugal tem direitos de soberania sobre os recursos vivos (art. 56.º da CNUDM (Convenção de Montego Bay)): pode fiscalizar, apresar o navio e aplicar sanções. Quanto ao navio de mercadorias, goza do direito de passagem inofensiva no mar territorial, desde que contínua, rápida e não prejudicial à paz e segurança.'],
     erros: ['Confundir zona económica exclusiva (direitos sobre recursos) com mar territorial (soberania).', 'Pensar que a imunidade do Estado é absoluta para todos os atos.', 'Esquecer que só há responsabilidade se o comportamento for atribuível ao Estado.'],
-    artigos: ['arts. 3.º, 33.º, 56.º, 57.º e 76.º da Convenção de Montego Bay (CNUDM)', 'arts. 2.º, 4.º, 20.º a 25.º e 31.º dos Artigos da CDI sobre responsabilidade do Estado']
+    artigos: ['arts. 3.º, 33.º, 56.º, 57.º e 76.º da CNUDM (Convenção de Montego Bay)', 'arts. 2.º, 4.º, 20.º a 25.º e 31.º dos Artigos da CDI sobre responsabilidade do Estado']
   },
   dh: {
     sub: 'Sistema universal (Declaração Universal, Pactos), sistema europeu (CEDH e Tribunal Europeu dos Direitos Humanos), direito internacional humanitário e direito penal internacional.',
@@ -7771,6 +8590,43 @@ GUIAS.fam.partilha = {
     'Esquecer as tornas quando os bens atribuídos excedem a quota.'
   ],
   artigos: ['art. 2029.º do CC', 'art. 2101.º do CC', 'art. 2102.º do CC', 'art. 2119.º do CC', 'art. 2121.º do CC']
+};
+
+/* Matéria explicada — Família: filiação, parentesco e alimentos (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.fam = GUIAS.fam || {};
+GUIAS.fam.filia = {
+  sub: 'Parentesco e afinidade (linhas e graus), estabelecimento da maternidade e da paternidade, impugnação e investigação, responsabilidades parentais e obrigação de alimentos.',
+  ideia: 'O Direito da Família não regula só o casamento: o parentesco, a afinidade e a filiação determinam quem tem deveres para com quem. A filiação materna resulta do nascimento; a paterna presume-se em relação ao marido da mãe ou estabelece-se por reconhecimento. Uma vez estabelecida, gera responsabilidades parentais e o dever de alimentos.',
+  conceitos: [
+    ['Fontes das relações familiares', 'O casamento, o parentesco, a afinidade e a adoção (art. 1576.º do CC).'],
+    ['Parentesco', 'Vínculo entre duas pessoas em que uma descende da outra (linha reta) ou ambas descendem de um progenitor comum (linha colateral) (arts. 1578.º e 1580.º do CC). Cada geração forma um grau (art. 1579.º).'],
+    ['Contagem dos graus', 'Na linha reta há tantos graus quantas as pessoas da linha, excluindo o progenitor; na colateral sobe-se por um ramo e desce-se pelo outro, sem contar o progenitor comum (art. 1581.º do CC). Assim, pai e filho estão no 1.º grau da linha reta; irmãos no 2.º grau da colateral; tio e sobrinho no 3.º grau da colateral; primos direitos no 4.º grau.'],
+    ['Afinidade', 'Vínculo entre cada cônjuge e os parentes do outro (art. 1584.º do CC): a sogra é afim em 1.º grau da linha reta, o cunhado em 2.º grau da linha colateral.'],
+    ['Estabelecimento da filiação', 'A maternidade resulta do facto do nascimento; a paternidade presume-se em relação ao marido da mãe e, fora do casamento, estabelece-se pelo reconhecimento, por perfilhação ou decisão judicial (art. 1796.º do CC). Os direitos e deveres da filiação só são atendíveis depois de esta estar legalmente estabelecida, mas o estabelecimento tem eficácia retroativa (art. 1797.º do CC).'],
+    ['Presunção de paternidade', 'Presume-se que o filho nascido ou concebido na constância do matrimónio tem como pai o marido da mãe (art. 1826.º, n.º 1, do CC).'],
+    ['Perfilhação', 'Ato pessoal e livre pelo qual o pai reconhece o filho, podendo ser feito por procurador com poderes especiais (art. 1849.º do CC). A perfilhação de um filho maior só produz efeitos com o seu assentimento (art. 1857.º do CC).']
+  ],
+  regime: [
+    ['Impugnação da paternidade presumida', 'Só nos casos previstos na lei (art. 1838.º do CC). Têm legitimidade o marido da mãe, a mãe, o filho e, em certos casos, o Ministério Público, devendo provar que a paternidade do marido é manifestamente improvável (art. 1839.º do CC). Prazos: o marido, três anos desde que conheceu as circunstâncias; a mãe, três anos após o nascimento; o filho, até dez anos depois da maioridade ou emancipação, ou três anos depois de conhecer as circunstâncias (art. 1842.º do CC).'],
+    ['Investigação da paternidade', 'O filho pode pedir o reconhecimento judicial da paternidade (art. 1869.º do CC), beneficiando de presunções, como a posse de estado, a declaração escrita do pretenso pai ou a convivência durante o período legal da conceção (art. 1871.º do CC). O prazo é o da investigação da maternidade: durante a menoridade ou nos dez anos posteriores à maioridade, com prazos especiais supervenientes (arts. 1817.º e 1873.º do CC).'],
+    ['Responsabilidades parentais', 'Os filhos estão sujeitos a elas até à maioridade (art. 1877.º do CC). Os pais devem, sempre no interesse dos filhos, cuidar da sua segurança e saúde, prover ao seu sustento, dirigir a educação, representá-los e administrar os seus bens (art. 1878.º do CC). Na constância do matrimónio, são exercidas por ambos (art. 1901.º do CC); após o divórcio, as questões de particular importância continuam, em regra, a ser decididas em comum (art. 1906.º do CC).'],
+    ['Filhos maiores em formação', 'Se o filho atingir a maioridade sem ter completado a formação profissional, mantém-se o dever de os pais suportarem as despesas, na medida do razoável e pelo tempo normalmente necessário (art. 1880.º do CC).'],
+    ['Alimentos', 'Tudo o que é indispensável ao sustento, habitação e vestuário, incluindo instrução e educação se o alimentado for menor (art. 2003.º do CC). Fixam-se em proporção dos meios de quem presta e das necessidades de quem recebe (art. 2004.º do CC), em regra em prestações mensais (art. 2005.º do CC), e são devidos desde a propositura da ação (art. 2006.º do CC).'],
+    ['Quem deve alimentos e características', 'Pela ordem: cônjuge ou ex-cônjuge, descendentes, ascendentes, irmãos, tios (durante a menoridade do alimentando) e padrasto ou madrasta, em certas condições (art. 2009.º do CC). O direito a alimentos não pode ser renunciado nem cedido e o crédito é impenhorável (art. 2008.º do CC). Os alimentos podem ser alterados se as circunstâncias mudarem (art. 2012.º) e cessam, por exemplo, por morte de uma das partes ou se o credor deixar de precisar deles (art. 2013.º do CC).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Relação', 'Linha', 'Grau'], linhas: [
+    ['Pai e filho', 'Reta', '1.º'],
+    ['Avó e neto', 'Reta', '2.º'],
+    ['Irmãos', 'Colateral', '2.º'],
+    ['Tio e sobrinho', 'Colateral', '3.º'],
+    ['Primos direitos', 'Colateral', '4.º'],
+    ['Sogra e genro (afinidade)', 'Reta', '1.º'],
+    ['Cunhados (afinidade)', 'Colateral', '2.º']
+  ] },
+  exemplo: ['Tomás nasceu em 2010, quando a mãe, Beatriz, estava casada com Nuno. Em 2026, já com 16 anos, Tomás descobre que o pai biológico é Gonçalo. Quem é o pai jurídico de Tomás e o que pode ele fazer?', 'Juridicamente, o pai é Nuno, por força da presunção de paternidade do marido da mãe (art. 1826.º, n.º 1, do CC). Tomás pode impugnar essa paternidade, provando que é manifestamente improvável (art. 1839.º do CC), até dez anos depois de atingir a maioridade ou três anos depois de conhecer as circunstâncias (art. 1842.º, n.º 1, al. c), do CC). Afastada a presunção, pode estabelecer a paternidade de Gonçalo por perfilhação ou por ação de investigação (arts. 1849.º e 1869.º do CC). O estabelecimento terá eficácia retroativa (art. 1797.º, n.º 2, do CC).'],
+  erros: ['Contar os graus da linha colateral incluindo o progenitor comum.', 'Pensar que a afinidade cria direitos sucessórios: não cria.', 'Esquecer que o dever de suportar despesas pode manter-se depois dos 18 anos, enquanto o filho estiver em formação (art. 1880.º do CC).', 'Admitir a renúncia ao direito a alimentos futuros (art. 2008.º do CC).'],
+  artigos: ['art. 1576.º do CC', 'art. 1578.º do CC', 'art. 1581.º do CC', 'art. 1584.º do CC', 'art. 1796.º do CC', 'art. 1797.º do CC', 'art. 1826.º do CC', 'art. 1839.º do CC', 'art. 1842.º do CC', 'art. 1849.º do CC', 'art. 1869.º do CC', 'art. 1871.º do CC', 'art. 1877.º do CC', 'art. 1878.º do CC', 'art. 1880.º do CC', 'art. 1906.º do CC', 'art. 2003.º do CC', 'art. 2004.º do CC', 'art. 2008.º do CC', 'art. 2009.º do CC']
 };
 
 /* Matéria explicada — Direito Fiscal (texto original do LEXDESK) */
@@ -18153,17 +19009,17 @@ function leiTextoHtml(t) {
 function leiDipInfo(dip) { return DIPLOMAS.filter(function (d) { return d.id === dip; })[0] || { id: dip, sigla: dip.toUpperCase(), nome: dip, url: '#' }; }
 function leiFonteNota(dip) { var m = LEI.meta && LEI.meta[dip]; if (m && m.fonte && m.fonte.indexOf('/dr/detalhe/') > 0) return 'Texto publicado no Diário da República (sem alterações posteriores)' + (m.extraido_em ? ', obtido a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme no texto oficial.'; if (m && m.fonte && m.fonte.indexOf('diariodarepublica.pt') < 0) return 'Versão consolidada não oficial (o Diário da República não publica versão consolidada deste código)' + (m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme sempre no texto oficial.'; return 'Versão consolidada do Diário da República' + (m && m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme alterações posteriores no texto oficial.'; }
 /* ligações automáticas nas explicações: «art. 569.º do CPC» abre o artigo */
-var LEI_SIG = { TUE: 'tue', TFUE: 'tfue', CDFUE: 'cdfue', Carta: 'cdfue', CRP: 'crp', CC: 'cc', CPC: 'cpc', CP: 'cp', CPP: 'cpp', CT: 'ct', CSC: 'csc', CPA: 'cpa', CPTA: 'cpta', ETAF: 'etaf', CCom: 'ccom', LGT: 'lgt', CPPT: 'cppt', CIRS: 'cirs', CIRC: 'circ', CIVA: 'civa', CPT: 'cpt', RGIT: 'rgit', CIS: 'cis', CIMI: 'cimi', CIMT: 'cimt', RGICSF: 'rgicsf', RJCS: 'rjcs', SORCA: 'sorca', RCP: 'rcp', LOSJ: 'losj' };
+var LEI_SIG = { 'Carta das Nações Unidas': 'onu', 'Carta da ONU': 'onu', 'Estatuto do TIJ': 'tij', 'Convenção de Viena de 1969': 'cvdt', CVDT: 'cvdt', CNUDM: 'cnudm', CVRD: 'cvrd', TUE: 'tue', TFUE: 'tfue', CDFUE: 'cdfue', Carta: 'cdfue', CRP: 'crp', CC: 'cc', CPC: 'cpc', CP: 'cp', CPP: 'cpp', CT: 'ct', CSC: 'csc', CPA: 'cpa', CPTA: 'cpta', ETAF: 'etaf', CCom: 'ccom', LGT: 'lgt', CPPT: 'cppt', CIRS: 'cirs', CIRC: 'circ', CIVA: 'civa', CPT: 'cpt', RGIT: 'rgit', CIS: 'cis', CIMI: 'cimi', CIMT: 'cimt', RGICSF: 'rgicsf', RJCS: 'rjcs', SORCA: 'sorca', RCP: 'rcp', LOSJ: 'losj' };
 /* diplomas avulsos citados pelo número («art. 17.º do DL n.º 133/2009») */
 var LEI_DL = { '298/92': 'rgicsf', '72/2008': 'rjcs', '291/2007': 'sorca', '149/95': 'locfin', '105/2004': 'garfin', '27-C/2000': 'smb', '454/91': 'cheque', '74-A/2017': 'rcci', '133/2009': 'rcc', '171/95': 'factoring', '183/88': 'segcred', '227/2012': 'persi', '34/2008': 'rcp', '91/2024': 'citel' };
 function leiSigDip(sig) { if (LEI_SIG[sig]) return LEI_SIG[sig]; var m = /(\d+(?:-[A-Z])?\/\d+)$/.exec(sig); return m ? LEI_DL[m[1]] : null; }
 function leiLinkify(txt) {
   var h = esc(txt || '');
-  h = h.replace(/\b([Aa]rts\.\s*)((?:\d+\.?º(?:-[A-Z])?\s*(?:,|\be\b|\ba\b)\s*)+\d+\.?º(?:-[A-Z])?)(\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a0, lista, mid, sig) {
+  h = h.replace(/\b([Aa]rts\.\s*)((?:\d+\.?º(?:-[A-Z])?\s*(?:,|\be\b|\ba\b)\s*)+\d+\.?º(?:-[A-Z])?)(\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a0, lista, mid, sig) {
     var dip = leiSigDip(sig); if (!dip || (LEI.meta && !LEI.meta[dip])) return m;
     return a0 + lista.replace(/(\d+)\.?º(-[A-Z])?/g, function (x, n, suf) { return '<a href="#" class="lei-lk" data-a="lei-ver" data-id="' + dip + '|' + n + (suf || '') + '" title="Ler o artigo">' + x + '</a>'; }) + mid + sig;
   });
-  return h.replace(/\b([Aa]rt(?:igo|s)?\.?\s*)(\d+)\.?º(-[A-Z])?((?:,\s*n\.?\s?(?:º|os)[^;]{0,40}?)?(?:,\s*al[^,;]*?)?,?\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a, n, suf, mid, sig) {
+  return h.replace(/\b([Aa]rt(?:igo|s)?\.?\s*)(\d+)\.?º(-[A-Z])?((?:,\s*n\.?\s?(?:º|os)[^;]{0,40}?)?(?:,\s*al[^,;]*?)?,?\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a, n, suf, mid, sig) {
     var dip = leiSigDip(sig); if (!dip || (LEI.meta && !LEI.meta[dip])) return m;
     return '<a href="#" class="lei-lk" data-a="lei-ver" data-id="' + dip + '|' + n + (suf || '') + '" title="Ler o artigo">' + m + '</a>';
   });
@@ -19244,7 +20100,7 @@ function exrTemaChaves(d, t) {
   var m = {}; exrPalavras(txt).forEach(function (w) { m[w.slice(0, 7)] = (m[w.slice(0, 7)] || 0) + 1; }); return m;
 }
 function exrCCDisc(n) { n = parseInt(n, 10); return n <= 396 ? 'tgdc' : n <= 1250 ? 'obr' : n <= 1575 ? 'reais' : n <= 2023 ? 'fam' : 'suc'; }
-var EXR_DIP_DISC = { tue: 'ue', tfue: 'ue', cdfue: 'ue', cpc: 'pc', cpp: 'pp', cp: 'pen', crp: 'con', ct: 'trab', cpt: 'trab', csc: 'com', ccom: 'com', cpa: 'adm', cpta: 'adm', lgt: 'fisc', cirs: 'fisc', circ: 'fisc', civa: 'fisc', cppt: 'fisc', rgicsf: 'banc', rjcs: 'banc', sorca: 'banc', rcc: 'banc', rcci: 'banc', persi: 'banc', smb: 'banc', cheque: 'banc', locfin: 'banc', factoring: 'banc', garfin: 'banc', segcred: 'banc', rcp: 'pc', losj: 'pc', citel: 'pc' };
+var EXR_DIP_DISC = { onu: 'dip', tij: 'dip', cvdt: 'dip', cnudm: 'dip', cvrd: 'dip', tue: 'ue', tfue: 'ue', cdfue: 'ue', cpc: 'pc', cpp: 'pp', cp: 'pen', crp: 'con', ct: 'trab', cpt: 'trab', csc: 'com', ccom: 'com', cpa: 'adm', cpta: 'adm', lgt: 'fisc', cirs: 'fisc', circ: 'fisc', civa: 'fisc', cppt: 'fisc', rgicsf: 'banc', rjcs: 'banc', sorca: 'banc', rcc: 'banc', rcci: 'banc', persi: 'banc', smb: 'banc', cheque: 'banc', locfin: 'banc', factoring: 'banc', garfin: 'banc', segcred: 'banc', rcp: 'pc', losj: 'pc', citel: 'pc' };
 function exrTipo(t) {
   var n = norm(t);
   if ((n.match(/(^|\n)\s*[a-d]\)\s/g) || []).length >= 3 && /assinale|escolha|selecione|indique a (opcao|resposta)|verdadeir|correta/.test(n)) return 'multipla';
@@ -19906,6 +20762,8 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-ano1', data: '2026-11-28', tit: 'Novas cadeiras do 1.º ano e reforço geral', txt: 'História do Direito, Direito Romano, Economia Política e Ciência Política com matéria explicada, casos e perguntas; novo guia de Família sobre filiação, parentesco e alimentos; mais casos e perguntas em Constitucional, Internacional Privado, Bancário e Prática Judiciária.', go: 'guias', bt: 'Ver a matéria' },
+  { id: 'n-conv', data: '2026-11-28', tit: 'Convenções internacionais na Biblioteca', txt: 'Carta das Nações Unidas, Estatuto do Tribunal Internacional de Justiça, Convenção de Viena sobre o Direito dos Tratados, Convenção sobre o Direito do Mar e Convenção de Viena sobre Relações Diplomáticas, em texto integral publicado no Diário da República.', go: 'biblioteca', bt: 'Abrir a Biblioteca' },
   { id: 'n-fdp', data: '2026-11-28', tit: 'Fiscal, Internacional Público e Processo Executivo reforçados', txt: 'Matéria explicada completa nas três disciplinas (17 novos temas), nove casos práticos com resolução-modelo, 44 novas perguntas e 33 termos no glossário.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-ied', data: '2026-11-28', tit: 'Nova disciplina: Introdução ao Estudo do Direito', txt: 'Oito temas (norma, fontes, vigência, interpretação, tutela dos direitos e outros), quatro casos práticos com resolução-modelo, 42 perguntas e 20 termos no glossário.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-ue', data: '2026-11-28', tit: 'Nova disciplina: Direito da União Europeia', txt: 'Oito temas de matéria explicada, quatro casos práticos com resolução-modelo, 44 perguntas e 19 termos no glossário. O TUE, o TFUE e a Carta dos Direitos Fundamentais já estão em texto integral na Biblioteca.', go: 'guias', bt: 'Ver a matéria' },
@@ -21695,7 +22553,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='d6f5a25dcde1';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='9de988822cb0';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
