@@ -2415,6 +2415,10 @@ body:has(#ov) #lx-fab{display:none!important}
 .card.emb-me,.card.emb-hero{flex-direction:row}.emb-prog{flex:1 1 260px}@media(max-width:600px){.card.emb-me,.card.emb-hero{flex-direction:column;align-items:stretch}}
 @media(max-width:600px){.emb-prog{flex:0 0 auto;max-width:none}}
 
+.jur-l{display:grid;gap:14px;margin-top:14px}.jur h2{font-family:var(--serif);font-size:20px;margin:6px 0 8px}.jur p{line-height:1.6;color:var(--ink)}.jur-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.jur-d{font-size:12.5px;color:var(--muted);font-weight:600}.jur-f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.jur-f .tag{font-size:11.5px;font-weight:700;background:var(--violet-soft);color:var(--violet);border-radius:99px;padding:3px 9px}.jur-f .btn{margin-left:auto}
+@media(max-width:600px){.jur-f .btn{margin-left:0}}
+.jur-cta{display:flex;gap:14px;align-items:center;text-align:left;width:100%;cursor:pointer;border:1px solid var(--line)}.jur-cta>span{color:var(--violet)}.jur-cta b{display:block;font-family:var(--serif);font-size:17px}.jur-cta div span{font-size:13px;color:var(--muted)}
+
 </style>
 </head>
 <body>
@@ -2865,6 +2869,15 @@ var CASOS = [
 
 var DRE = 'https://diariodarepublica.pt/dr/home';
 var DIPLOMAS = [
+  { id: 'tue', sigla: 'TUE', nome: 'Tratado da União Europeia (versão consolidada)', fonte: 'JO C 202 de 7.6.2016', area: 'Direito da União Europeia',
+    url: 'https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:12016M/TXT',
+    arts: [['2.º', 'Valores da União'], ['4.º', 'Repartição de competências e cooperação leal'], ['5.º', 'Atribuição, subsidiariedade e proporcionalidade'], ['6.º', 'Direitos fundamentais e Carta'], ['13.º', 'Quadro institucional'], ['19.º', 'Tribunal de Justiça da União Europeia'], ['50.º', 'Saída da União']] },
+  { id: 'tfue', sigla: 'TFUE', nome: 'Tratado sobre o Funcionamento da União Europeia (versão consolidada)', fonte: 'JO C 202 de 7.6.2016', area: 'Direito da União Europeia',
+    url: 'https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:12016E/TXT',
+    arts: [['2.º', 'Categorias de competências'], ['18.º', 'Proibição de discriminação em razão da nacionalidade'], ['34.º', 'Proibição de restrições quantitativas às importações'], ['45.º', 'Livre circulação de trabalhadores'], ['101.º', 'Acordos entre empresas'], ['258.º', 'Ação por incumprimento'], ['263.º', 'Recurso de anulação'], ['267.º', 'Reenvio prejudicial'], ['288.º', 'Atos jurídicos da União']] },
+  { id: 'cdfue', sigla: 'CDFUE', nome: 'Carta dos Direitos Fundamentais da União Europeia', fonte: 'JO C 202 de 7.6.2016', area: 'Direito da União Europeia',
+    url: 'https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:12016P/TXT',
+    arts: [['1.º', 'Dignidade do ser humano'], ['8.º', 'Proteção de dados pessoais'], ['21.º', 'Não discriminação'], ['47.º', 'Direito à ação e a um tribunal imparcial'], ['51.º', 'Âmbito de aplicação'], ['52.º', 'Âmbito e interpretação dos direitos e princípios']] },
   { id: 'crp', sigla: 'CRP', nome: 'Constituição da República Portuguesa', fonte: 'Decreto de Aprovação da Constituição, de 10 de abril de 1976 (VII revisão: Lei Constitucional n.º 1/2005)', area: 'Constitucional',
     url: 'https://diariodarepublica.pt/dr/geral/legislacao-relevante/constituicao-republica-portuguesa',
     arts: [['1.º', 'República Portuguesa'], ['2.º', 'Estado de direito democrático'], ['13.º', 'Princípio da igualdade'], ['18.º', 'Força jurídica dos direitos, liberdades e garantias'], ['20.º', 'Acesso ao direito e tutela jurisdicional efetiva'], ['24.º', 'Direito à vida'], ['27.º', 'Direito à liberdade e à segurança'], ['28.º', 'Prisão preventiva (apreciação judicial da detenção em 48 horas)'], ['29.º', 'Aplicação da lei criminal'], ['32.º', 'Garantias de processo criminal'], ['202.º', 'Função jurisdicional'], ['203.º', 'Independência dos tribunais'], ['277.º', 'Inconstitucionalidade por ação'], ['278.º', 'Fiscalização preventiva'], ['280.º', 'Fiscalização concreta'], ['281.º', 'Fiscalização abstrata sucessiva'], ['284.º', 'Competência e tempo de revisão'], ['288.º', 'Limites materiais da revisão']] },
@@ -3402,6 +3415,16 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
     for (var i = 3; i > 0; i--) { s = Math.imul(s ^ (s >>> 15), 2246822507) >>> 0; var j = s % (i + 1); var t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
     q.o = idx.map(function (k) { return q.o[k]; }); q.a = idx.indexOf(0);
   });
+})();
+
+/* ---------- LOTE 6: novas disciplinas (Direito da União Europeia e seguintes) ---------- */
+(function () {
+  var D = {}; Object.keys(DISC).forEach(function (k) {
+    D[k] = DISC[k];
+    if (k === 'dip') { D.ue = { nome: 'Direito da União Europeia', curto: 'União Europeia', chave: ['união europeia', 'direito comunitário', 'direito europeu', 'integração europeia', 'instituições europeias'] }; }
+  });
+  DISC = D;
+  TEMAS.ue = [['hist', 'Origem, natureza e valores da União'], ['comp', 'Competências da União'], ['inst', 'Instituições'], ['fontes', 'Fontes e atos jurídicos'], ['rel', 'Direito da União e direito nacional'], ['cont', 'Contencioso da União'], ['merc', 'Mercado interno e liberdades'], ['dirf', 'Cidadania e direitos fundamentais']];
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -4785,6 +4808,111 @@ var CASOS_MODELO = {
     ['Discricionariedade', 'adm', 'Margem de escolha que a lei confere à Administração quanto ao conteúdo ou ao momento da decisão, sempre limitada pelo fim legal e pelos princípios gerais.', 'art. 3.º do CPA', ['poder discricionário']],
     ['Tutela administrativa', 'adm', 'Poder de controlo de uma pessoa coletiva pública sobre a atuação de outra, em regra limitado à legalidade.', 'art. 242.º da CRP', ['tutela']],
     ['Superintendência', 'adm', 'Poder do Governo de definir orientações gerais às entidades da administração indireta.', 'art. 199.º da CRP', []]
+  ].forEach(function (g) { GLOSS.push(g); });
+})();
+
+/* ---------- DIREITO DA UNIÃO EUROPEIA: casos práticos com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'ue', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-ue1', 'A diretiva esquecida',
+    'Uma diretiva da União sobre a proteção dos trabalhadores em caso de insolvência do empregador obrigava os Estados a criar, até 30 de junho de 2025, um fundo que pagasse os salários em atraso. Portugal não a transpôs. Em 2026, a empresa Têxteis do Ave, S.A., entrou em insolvência devendo três meses de salário a Carla. Carla quer invocar a diretiva contra a empresa e, em alternativa, contra o Estado.',
+    ['Carla pode invocar a diretiva contra a empresa?', 'E contra o Estado? Com que fundamento?', 'Que pressupostos tem de demonstrar?'],
+    ['Efeito direto apenas vertical das diretivas (Marshall); interpretação conforme (Marleasing).', 'Responsabilidade do Estado por falta de transposição (Francovich); art. 288.º do TFUE e art. 4.º, n.º 3, do TUE.', 'Pressupostos: norma que confere direitos, violação suficientemente caracterizada, nexo causal (Brasserie du Pêcheur).'],
+    [['Não diretamente. A diretiva vincula o Estado quanto ao resultado (art. 288.º do TFUE) e não pode, por si só, criar obrigações para um particular: o seu efeito direto é apenas vertical (Marshall). A empresa é um particular.', 'O tribunal português deve, contudo, interpretar o direito interno tanto quanto possível à luz da diretiva (Marleasing). Se nenhuma norma interna permitir chegar ao resultado pretendido, essa via esgota-se.'],
+      ['Sim, por via da responsabilidade do Estado. Ao não transpor a diretiva no prazo, Portugal violou o art. 288.º do TFUE e o dever de cooperação leal (art. 4.º, n.º 3, do TUE). O Tribunal de Justiça afirmou, num caso semelhante (Francovich), que o Estado deve indemnizar os particulares pelos danos causados por violações do direito da União que lhe sejam imputáveis.'],
+      ['Carla deve demonstrar que a diretiva visa conferir direitos aos trabalhadores, com conteúdo identificável (o pagamento dos salários em atraso), que a violação é suficientemente caracterizada (a falta total de transposição dentro do prazo é-o, por natureza) e que existe nexo causal direto entre a falta de transposição e o dano (a perda dos salários que o fundo teria pago), segundo os critérios do caso Brasserie du Pêcheur. A ação é proposta contra o Estado nos tribunais portugueses.']]);
+
+  C('caso-ue2', 'A lei que contraria o regulamento',
+    'Um regulamento da União fixa em 600 euros a indemnização devida aos passageiros em voos cancelados com mais de 3500 km. Uma lei portuguesa de 2026, posterior ao regulamento, reduz esse valor para 300 euros para voos de companhias com sede em Portugal. Rui, passageiro de um voo cancelado de Lisboa para Nova Iorque, pede 600 euros num julgado de paz. A companhia invoca a lei portuguesa.',
+    ['Qual das normas deve o julgado de paz aplicar?', 'Precisa o juiz de esperar que a lei portuguesa seja revogada ou declarada inconstitucional?', 'Se tiver dúvidas sobre a interpretação do regulamento, que pode fazer?'],
+    ['Aplicabilidade direta dos regulamentos (art. 288.º do TFUE); primado (Costa c. ENEL); art. 8.º, n.º 4, da CRP.', 'Dever de o juiz nacional afastar a norma interna contrária (Simmenthal).', 'Reenvio prejudicial facultativo (art. 267.º do TFUE).'],
+    [['Deve aplicar o regulamento. Os regulamentos vinculam integralmente e aplicam-se diretamente em todos os Estados (art. 288.º do TFUE), e a CRP admite que as normas da União valham internamente nos moldes que o próprio direito da União fixa (art. 8.º, n.º 4, da CRP).', 'Em caso de conflito, o direito da União prevalece sobre a lei nacional, mesmo posterior (Costa c. ENEL). Rui tem direito a 600 euros.'],
+      ['Não. O juiz nacional deve deixar por aplicar, por sua própria autoridade, a norma interna contrária, sem esperar pela sua eliminação pelo legislador ou por um tribunal constitucional (Simmenthal).'],
+      ['Pode suscitar um reenvio prejudicial ao Tribunal de Justiça sobre a interpretação do regulamento (art. 267.º, 2.º parágrafo, do TFUE). Para um tribunal cujas decisões admitam recurso, o reenvio é facultativo.']]);
+
+  C('caso-ue3', 'O azeite com rótulo obrigatório',
+    'Para «proteger os consumidores», um Estado-Membro passou a exigir que todo o azeite vendido no seu território seja engarrafado no próprio país e tenha um selo de qualidade emitido apenas por um organismo nacional. Uma cooperativa portuguesa, que vende azeite certificado em Portugal, vê-se impedida de exportar para esse Estado.',
+    ['A medida restringe alguma liberdade do mercado interno?', 'Pode ser justificada pela defesa do consumidor?', 'Que pode a cooperativa fazer e que pode fazer a Comissão?'],
+    ['Medida de efeito equivalente (art. 34.º do TFUE; Dassonville).', 'Justificações (art. 36.º do TFUE; Cassis de Dijon) e proporcionalidade.', 'Invocação do art. 34.º nos tribunais nacionais (efeito direto) e ação por incumprimento (arts. 258.º e 260.º do TFUE).'],
+    [['Sim. A exigência de engarrafamento no território nacional e de um selo emitido só por um organismo nacional é uma regulamentação suscetível de entravar, direta ou indiretamente, o comércio entre Estados, sendo uma medida de efeito equivalente a uma restrição quantitativa, proibida pelo art. 34.º do TFUE (Dassonville). Não se trata de uma simples modalidade de venda, porque afeta o próprio produto e discrimina os produtos importados.'],
+      ['Dificilmente. A defesa do consumidor é uma exigência imperativa reconhecida (Cassis de Dijon), mas a medida tem de ser proporcionada. A informação dos consumidores pode ser garantida por rotulagem adequada e pelo reconhecimento das certificações de outros Estados, pelo que a obrigação de engarrafar no país é desnecessária e, além disso, discriminatória.'],
+      ['A cooperativa pode invocar o art. 34.º do TFUE, que tem efeito direto, perante os tribunais desse Estado, que devem afastar a medida nacional contrária. Pode também apresentar queixa à Comissão.', 'A Comissão pode iniciar uma ação por incumprimento: depois de dar ao Estado oportunidade de se pronunciar, formula um parecer fundamentado e, se o Estado não cumprir no prazo fixado, recorre ao Tribunal de Justiça (art. 258.º do TFUE). Se o Estado não executar o acórdão, pode ser condenado em sanções pecuniárias (art. 260.º do TFUE).']]);
+
+  C('caso-ue4', 'O regulamento que proíbe um pesticida',
+    'A Comissão adotou um regulamento de execução que retira a autorização de um pesticida em toda a União. A Agro-Lusa, Lda., única empresa portuguesa que o fabrica, considera o ato ilegal por falta de fundamentação científica. O regulamento foi publicado no Jornal Oficial há cinco semanas. Ao mesmo tempo, num processo nacional entre a Agro-Lusa e um cliente, o tribunal de primeira instância tem dúvidas sobre a validade do regulamento.',
+    ['A Agro-Lusa pode interpor recurso de anulação? Em que prazo?', 'Que fundamentos pode invocar?', 'O tribunal português pode declarar o regulamento inválido?'],
+    ['Legitimidade dos particulares e atos regulamentares sem medidas de execução (art. 263.º, 4.º parágrafo, do TFUE); prazo de dois meses.', 'Fundamentos de anulação (art. 263.º do TFUE); efeitos (art. 264.º do TFUE).', 'Reenvio de validade obrigatório (Foto-Frost; art. 267.º do TFUE).'],
+    [['Pode, desde que demonstre que o ato lhe diz diretamente respeito e, sendo um ato regulamentar, que não necessita de medidas de execução (art. 263.º, 4.º parágrafo, do TFUE). Um regulamento de execução que retira diretamente a autorização tende a preencher estes requisitos. Não precisa, nesse caso, de provar a afetação individual exigida pelo critério Plaumann.', 'O prazo é de dois meses a contar da publicação (art. 263.º, último parágrafo, do TFUE). Passaram cinco semanas, pelo que ainda está em tempo.'],
+      ['Pode invocar violação de formalidades essenciais (insuficiente fundamentação), violação dos Tratados ou de normas relativas à sua aplicação (por exemplo, o princípio da proporcionalidade) e, se for o caso, incompetência ou desvio de poder (art. 263.º do TFUE). Se o recurso proceder, o Tribunal anula o ato (art. 264.º do TFUE).'],
+      ['Não. Os tribunais nacionais podem concluir que um ato da União é válido, mas não podem declará-lo inválido (Foto-Frost). Se tiver dúvidas sérias sobre a validade, o tribunal deve submeter a questão ao Tribunal de Justiça por reenvio prejudicial (art. 267.º do TFUE).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'ue', t: t, q: q, o: o, a: 0, e: e }); }
+  N('hist', 'ueq1', 'O TUE e o TFUE têm, entre si:', ['O mesmo valor jurídico', 'Valor superior do TUE', 'Valor superior do TFUE', 'Valor meramente político'], 'Art. 1.º do TUE.');
+  N('hist', 'ueq2', 'Os valores em que a União se funda estão enunciados no:', ['Art. 2.º do TUE', 'Art. 288.º do TFUE', 'Art. 51.º da Carta', 'Art. 8.º da CRP'], 'Art. 2.º do TUE.');
+  N('hist', 'ueq3', 'Sem acordo de saída nem prorrogação, os Tratados deixam de se aplicar ao Estado que se retira:', ['Dois anos após a notificação', 'Imediatamente após a notificação', 'Cinco anos após a notificação', 'Apenas com o acordo de todos os Estados'], 'Art. 50.º, n.º 3, do TUE.');
+  N('hist', 'ueq4', 'A norma da CRP que prevê a aplicação na ordem interna do direito da União nos termos por este definidos é o:', ['Art. 8.º, n.º 4', 'Art. 7.º, n.º 1', 'Art. 18.º, n.º 1', 'Art. 277.º, n.º 1'], 'Art. 8.º, n.º 4, da CRP.');
+  N('hist', 'ueq5', 'A adesão de um novo Estado à União exige, no Conselho:', ['Unanimidade', 'Maioria qualificada', 'Maioria simples', 'Maioria de dois terços'], 'Art. 49.º do TUE.');
+  N('comp', 'ueq6', 'A delimitação das competências da União rege-se pelo princípio da:', ['Atribuição', 'Subsidiariedade', 'Proporcionalidade', 'Cooperação leal'], 'Art. 5.º, n.º 1, do TUE: atribuição delimita; subsidiariedade e proporcionalidade regem o exercício.');
+  N('comp', 'ueq7', 'A política comercial comum é uma competência:', ['Exclusiva da União', 'Partilhada', 'De apoio', 'Exclusiva dos Estados'], 'Art. 3.º, n.º 1, al. e), do TFUE.');
+  N('comp', 'ueq8', 'O ambiente e a defesa dos consumidores são domínios de competência:', ['Partilhada', 'Exclusiva da União', 'De apoio', 'Reservada aos Estados'], 'Art. 4.º, n.º 2, do TFUE.');
+  N('comp', 'ueq9', 'O princípio da subsidiariedade não se aplica:', ['Às competências exclusivas da União', 'Às competências partilhadas', 'Ao ambiente', 'Ao mercado interno'], 'Art. 5.º, n.º 3, do TUE.');
+  N('comp', 'ueq10', 'Nos domínios de apoio (por exemplo, cultura e saúde), a União:', ['Apoia e coordena, sem harmonizar legislações', 'Legisla em exclusivo', 'Pode harmonizar todas as leis nacionais', 'Não pode intervir'], 'Arts. 2.º, n.º 5, e 6.º do TFUE.');
+  N('comp', 'ueq11', 'O dever de os Estados se absterem de medidas que ponham em perigo os objetivos da União decorre do princípio da:', ['Cooperação leal', 'Atribuição', 'Igualdade', 'Reconhecimento mútuo'], 'Art. 4.º, n.º 3, do TUE.');
+  N('inst', 'ueq12', 'A instituição que não exerce função legislativa é:', ['O Conselho Europeu', 'O Parlamento Europeu', 'O Conselho', 'Nenhuma das anteriores'], 'Art. 15.º, n.º 1, do TUE.');
+  N('inst', 'ueq13', 'Em regra, a iniciativa legislativa na União cabe:', ['À Comissão', 'Ao Parlamento Europeu', 'Ao Conselho Europeu', 'Ao Tribunal de Justiça'], 'Art. 17.º, n.º 2, do TUE.');
+  N('inst', 'ueq14', 'A maioria qualificada no Conselho exige, pelo menos:', ['55% dos membros representando 65% da população', '50% dos membros representando 50% da população', 'Dois terços dos membros', 'Unanimidade menos um'], 'Art. 16.º, n.º 4, do TUE.');
+  N('inst', 'ueq15', 'O Parlamento Europeu pode obrigar a Comissão a demitir-se coletivamente através de:', ['Moção de censura', 'Recurso de anulação', 'Ação por omissão', 'Reenvio prejudicial'], 'Art. 17.º, n.º 8, do TUE.');
+  N('inst', 'ueq16', 'O Tribunal de Justiça da União Europeia inclui:', ['O Tribunal de Justiça, o Tribunal Geral e tribunais especializados', 'Apenas o Tribunal de Justiça', 'O Tribunal Europeu dos Direitos Humanos', 'Os tribunais constitucionais nacionais'], 'Art. 19.º, n.º 1, do TUE.');
+  N('inst', 'ueq17', 'O Conselho é composto por:', ['Um representante de cada Estado a nível ministerial', 'Os Chefes de Estado ou de Governo', 'Deputados eleitos', 'Comissários independentes'], 'Art. 16.º, n.º 2, do TUE.');
+  N('fontes', 'ueq18', 'O ato integralmente vinculativo e de aplicação direta em todos os Estados é:', ['O regulamento', 'A diretiva', 'A recomendação', 'O parecer'], 'Art. 288.º do TFUE.');
+  N('fontes', 'ueq19', 'A diretiva vincula o Estado destinatário:', ['Quanto ao resultado, deixando-lhe a forma e os meios', 'Em todos os seus elementos', 'Apenas politicamente', 'Só se o Estado concordar'], 'Art. 288.º do TFUE.');
+  N('fontes', 'ueq20', 'No processo legislativo ordinário, o ato é adotado:', ['Pelo Parlamento Europeu e pelo Conselho, sob proposta da Comissão', 'Só pelo Conselho', 'Só pela Comissão', 'Pelo Conselho Europeu'], 'Art. 289.º, n.º 1, do TFUE.');
+  N('fontes', 'ueq21', 'Os atos não legislativos da Comissão que completam ou alteram elementos não essenciais de um ato legislativo designam-se:', ['Atos delegados', 'Atos de execução', 'Recomendações', 'Decisões-quadro'], 'Art. 290.º do TFUE.');
+  N('fontes', 'ueq22', 'São atos não vinculativos:', ['Recomendações e pareceres', 'Regulamentos e diretivas', 'Decisões', 'Atos delegados'], 'Art. 288.º, último parágrafo, do TFUE.');
+  N('rel', 'ueq23', 'O princípio segundo o qual o direito da União prevalece sobre a lei nacional, mesmo posterior, foi afirmado no caso:', ['Costa c. ENEL', 'Van Gend en Loos', 'Francovich', 'Plaumann'], 'Costa c. ENEL (1964).');
+  N('rel', 'ueq24', 'O efeito direto foi reconhecido pela primeira vez no caso:', ['Van Gend en Loos', 'Cassis de Dijon', 'Keck', 'Köbler'], 'Van Gend en Loos (1963).');
+  N('rel', 'ueq25', 'Uma diretiva não transposta pode ser invocada:', ['Contra o Estado, mas não contra outro particular', 'Contra qualquer pessoa', 'Apenas pela Comissão', 'Nunca'], 'Efeito direto vertical (Ratti; Marshall).');
+  N('rel', 'ueq26', 'O dever do juiz nacional de afastar, por autoridade própria, a lei interna contrária ao direito da União resulta do caso:', ['Simmenthal', 'Dassonville', 'Bosman', 'Kadi'], 'Simmenthal (1978).');
+  N('rel', 'ueq27', 'O dever de interpretar o direito interno em conformidade com uma diretiva, mesmo entre particulares, foi afirmado no caso:', ['Marleasing', 'Foto-Frost', 'CILFIT', 'Zambrano'], 'Marleasing (1990).');
+  N('rel', 'ueq28', 'A responsabilidade do Estado por violação do direito da União resultante de decisão de um tribunal de última instância foi admitida no caso:', ['Köbler', 'Francovich', 'Costa c. ENEL', 'Van Duyn'], 'Köbler (2003).');
+  N('cont', 'ueq29', 'O tribunal nacional cujas decisões não admitem recurso, perante uma questão de interpretação do direito da União necessária à decisão, deve:', ['Submetê-la ao Tribunal de Justiça', 'Decidi-la livremente', 'Suspender a instância sem mais', 'Remetê-la à Comissão'], 'Art. 267.º, 3.º parágrafo, do TFUE, salvo as exceções CILFIT.');
+  N('cont', 'ueq30', 'O prazo do recurso de anulação é de:', ['Dois meses', 'Três meses', 'Seis meses', 'Um ano'], 'Art. 263.º, último parágrafo, do TFUE.');
+  N('cont', 'ueq31', 'Na ação por incumprimento, antes de recorrer ao Tribunal, a Comissão formula:', ['Um parecer fundamentado', 'Uma recomendação', 'Uma decisão de execução', 'Um regulamento'], 'Art. 258.º do TFUE.');
+  N('cont', 'ueq32', 'A sanção pecuniária a um Estado que não executa um acórdão de incumprimento está prevista no:', ['Art. 260.º do TFUE', 'Art. 263.º do TFUE', 'Art. 340.º do TFUE', 'Art. 7.º do TUE'], 'Art. 260.º, n.º 2, do TFUE.');
+  N('cont', 'ueq33', 'Os tribunais nacionais, quanto à validade de um ato da União:', ['Não o podem declarar inválido', 'Podem declará-lo inválido', 'Só o podem fazer em última instância', 'Podem anulá-lo com efeitos gerais'], 'Foto-Frost (1987).');
+  N('cont', 'ueq34', 'O critério da afetação individual dos particulares no recurso de anulação vem do caso:', ['Plaumann', 'Les Verts', 'Factortame', 'Marshall'], 'Plaumann (1963).');
+  N('cont', 'ueq35', 'A responsabilidade extracontratual da União rege-se pelo:', ['Art. 340.º do TFUE', 'Art. 267.º do TFUE', 'Art. 258.º do TFUE', 'Art. 17.º do TUE'], 'Art. 340.º, 2.º parágrafo, do TFUE.');
+  N('merc', 'ueq36', 'O conceito amplo de medida de efeito equivalente foi formulado no caso:', ['Dassonville', 'Keck', 'Cassis de Dijon', 'Bosman'], 'Dassonville (1974).');
+  N('merc', 'ueq37', 'O princípio do reconhecimento mútuo resulta do caso:', ['Cassis de Dijon', 'Dassonville', 'Defrenne', 'Mangold'], 'Cassis de Dijon (1979).');
+  N('merc', 'ueq38', 'As modalidades de venda não discriminatórias ficam fora do art. 34.º do TFUE, segundo o caso:', ['Keck e Mithouard', 'Van Duyn', 'Simmenthal', 'Kücükdeveci'], 'Keck e Mithouard (1993).');
+  N('merc', 'ueq39', 'A livre circulação dos trabalhadores está prevista no:', ['Art. 45.º do TFUE', 'Art. 34.º do TFUE', 'Art. 56.º do TFUE', 'Art. 63.º do TFUE'], 'Art. 45.º do TFUE.');
+  N('merc', 'ueq40', 'A proibição geral de discriminação em razão da nacionalidade consta do:', ['Art. 18.º do TFUE', 'Art. 2.º do TUE', 'Art. 21.º da Carta', 'Art. 45.º do TFUE'], 'Art. 18.º do TFUE.');
+  N('dirf', 'ueq41', 'A Carta dos Direitos Fundamentais aplica-se aos Estados-Membros:', ['Apenas quando apliquem o direito da União', 'Em todas as matérias', 'Nunca', 'Só em matéria penal'], 'Art. 51.º, n.º 1, da Carta; Åkerberg Fransson.');
+  N('dirf', 'ueq42', 'É cidadão da União:', ['Quem tenha a nacionalidade de um Estado-Membro', 'Quem resida na União há cinco anos', 'Quem trabalhe na União', 'Quem tenha autorização de residência'], 'Art. 20.º, n.º 1, do TFUE; art. 9.º do TUE.');
+  N('dirf', 'ueq43', 'O direito a uma ação perante um tribunal e a um tribunal imparcial está no:', ['Art. 47.º da Carta', 'Art. 8.º da Carta', 'Art. 52.º da Carta', 'Art. 1.º da Carta'], 'Art. 47.º da Carta.');
+  N('dirf', 'ueq44', 'Qualquer restrição aos direitos da Carta deve, entre outros requisitos:', ['Estar prevista por lei e respeitar o conteúdo essencial do direito', 'Ser aprovada por unanimidade', 'Ser decidida pelo Tribunal de Justiça', 'Ser temporária'], 'Art. 52.º, n.º 1, da Carta.');
+
+  [
+    ['Primado do direito da União', 'ue', 'Princípio segundo o qual, em caso de conflito, o direito da União prevalece sobre o direito nacional, ainda que posterior ou constitucional.', 'art. 8.º da CRP', ['primado']],
+    ['Efeito direto', 'ue', 'Possibilidade de um particular invocar uma norma da União clara, precisa e incondicional perante os tribunais nacionais.', 'art. 288.º do TFUE', []],
+    ['Aplicabilidade direta', 'ue', 'Característica dos regulamentos, que vigoram nos Estados sem necessidade de transposição.', 'art. 288.º do TFUE', []],
+    ['Transposição', 'ue', 'Adoção, pelo Estado, das medidas internas necessárias para atingir o resultado fixado por uma diretiva, dentro do prazo nela previsto.', 'art. 288.º do TFUE', []],
+    ['Regulamento da União', 'ue', 'Ato de caráter geral, integralmente vinculativo e de aplicação direta em todos os Estados-Membros.', 'art. 288.º do TFUE', []],
+    ['Diretiva', 'ue', 'Ato que vincula os Estados quanto ao resultado a alcançar, deixando-lhes a escolha da forma e dos meios.', 'art. 288.º do TFUE', []],
+    ['Reenvio prejudicial', 'ue', 'Pedido de um tribunal nacional ao Tribunal de Justiça para que interprete o direito da União ou aprecie a validade de um ato, necessário ao julgamento da causa.', 'art. 267.º do TFUE', ['questão prejudicial']],
+    ['Ação por incumprimento', 'ue', 'Processo pelo qual a Comissão ou um Estado leva ao Tribunal de Justiça um Estado-Membro que não cumpriu obrigações dos Tratados.', 'arts. 258.º a 260.º do TFUE', []],
+    ['Recurso de anulação', 'ue', 'Meio para obter do Tribunal a anulação de atos ilegais das instituições, no prazo de dois meses.', 'arts. 263.º e 264.º do TFUE', []],
+    ['Princípio da atribuição', 'ue', 'A União só atua dentro das competências que os Estados lhe atribuíram nos Tratados.', 'art. 5.º do TUE', []],
+    ['Subsidiariedade', 'ue', 'Fora das competências exclusivas, a União só atua se os objetivos não puderem ser suficientemente alcançados pelos Estados e o forem melhor ao nível europeu.', 'art. 5.º do TUE', []],
+    ['Cooperação leal', 'ue', 'Dever recíproco de assistência entre a União e os Estados, que devem cumprir as obrigações dos Tratados e não comprometer os seus objetivos.', 'art. 4.º do TUE', ['lealdade europeia']],
+    ['Interpretação conforme', 'ue', 'Dever do juiz nacional de interpretar o direito interno, tanto quanto possível, à luz da letra e da finalidade do direito da União.', 'art. 288.º do TFUE', []],
+    ['Responsabilidade do Estado (Francovich)', 'ue', 'Dever do Estado de indemnizar os particulares pelos danos causados por violação suficientemente caracterizada do direito da União.', 'art. 4.º do TUE', ['Francovich']],
+    ['Medida de efeito equivalente', 'ue', 'Regulamentação nacional suscetível de entravar, direta ou indiretamente, atual ou potencialmente, o comércio entre Estados-Membros.', 'art. 34.º do TFUE', []],
+    ['Reconhecimento mútuo', 'ue', 'Princípio segundo o qual um produto legalmente comercializado num Estado deve, em regra, ser admitido nos outros.', 'art. 34.º do TFUE', []],
+    ['Cidadania da União', 'ue', 'Estatuto de quem tem a nacionalidade de um Estado-Membro, que acresce à cidadania nacional e confere direitos como circular e residir livremente.', 'art. 20.º do TFUE', []],
+    ['Carta dos Direitos Fundamentais', 'ue', 'Catálogo de direitos da União com o mesmo valor jurídico dos Tratados, aplicável aos Estados quando aplicam o direito da União.', 'art. 6.º do TUE', ['CDFUE', 'Carta']],
+    ['Processo legislativo ordinário', 'ue', 'Adoção conjunta de regulamentos, diretivas ou decisões pelo Parlamento Europeu e pelo Conselho, sob proposta da Comissão.', 'arts. 289.º e 294.º do TFUE', ['codecisão']]
   ].forEach(function (g) { GLOSS.push(g); });
 })();
 
@@ -10100,6 +10228,215 @@ GUIAS.trab = {
   }
 };
 
+/* Matéria explicada — Direito da União Europeia (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.ue = {
+  hist: {
+    sub: 'Das Comunidades à União, os Tratados em vigor, os valores e objetivos, a adesão e a saída de um Estado-Membro.',
+    ideia: 'A União Europeia é uma organização criada pelos Estados, mas diferente de uma organização internacional clássica: exerce poderes que os Estados lhe transferiram, adota normas que se aplicam diretamente dentro de cada país e tem um tribunal próprio que garante a sua aplicação uniforme. Estudar a sua natureza é perceber porque é que o direito da União entra na ordem jurídica portuguesa com uma força especial.',
+    conceitos: [
+      ['Das Comunidades à União', 'O processo começou na década de 1950 com três Comunidades setoriais (carvão e aço, economia, energia atómica). Os sucessivos Tratados alargaram as competências e as instituições até ao Tratado de Lisboa, que deu à União personalidade jurídica única e fez com que esta substituísse a Comunidade Europeia (art. 1.º do TUE).'],
+      ['Os Tratados', 'A União assenta em dois Tratados com o mesmo valor jurídico: o Tratado da União Europeia (TUE), que define os princípios, as instituições e a política externa, e o Tratado sobre o Funcionamento da União (TFUE), que regula as competências, as políticas e os procedimentos (art. 1.º do TUE). A Carta dos Direitos Fundamentais tem o mesmo valor que os Tratados (art. 6.º, n.º 1, do TUE).'],
+      ['Valores', 'A União funda-se no respeito pela dignidade humana, na liberdade, na democracia, na igualdade, no Estado de direito e nos direitos humanos (art. 2.º do TUE). O respeito por estes valores é condição de adesão e a sua violação grave pode levar à suspensão de direitos de um Estado (art. 7.º do TUE).'],
+      ['Objetivos', 'Promover a paz, os seus valores e o bem-estar dos povos, através de um espaço de liberdade, segurança e justiça, de um mercado interno e de uma união económica e monetária cuja moeda é o euro (art. 3.º do TUE).'],
+      ['Natureza', 'A União não é um Estado federal nem uma simples organização internacional: é uma organização de integração, com uma ordem jurídica própria, integrada nos sistemas jurídicos dos Estados e cujos sujeitos são também os particulares, como o Tribunal de Justiça afirmou no caso Van Gend en Loos.']
+    ],
+    regime: [
+      ['Adesão', 'Qualquer Estado europeu que respeite os valores do art. 2.º do TUE pode pedir a adesão; o Conselho decide por unanimidade, após aprovação do Parlamento Europeu, e o acordo de adesão é ratificado por todos os Estados (art. 49.º do TUE).'],
+      ['Saída', 'Um Estado-Membro pode retirar-se da União de acordo com as suas normas constitucionais. Negoceia-se um acordo de saída e, na falta de acordo, os Tratados deixam de se aplicar dois anos após a notificação, salvo prorrogação (art. 50.º do TUE). Foi o mecanismo usado pelo Reino Unido.'],
+      ['Revisão dos Tratados', 'Os Tratados podem ser alterados por um processo ordinário, com convenção e conferência intergovernamental e ratificação por todos os Estados, ou por processos simplificados (art. 48.º do TUE).'],
+      ['Portugal e a União', 'A Constituição admite que Portugal convencione o exercício em comum, em cooperação ou pelas instituições da União, dos poderes necessários à construção europeia (art. 7.º, n.º 6, da CRP), e admite que o direito da União vigore internamente nos moldes que ele próprio fixa (art. 8.º, n.º 4, da CRP).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Tratado', 'O que regula', 'Exemplos de artigos'], linhas: [
+      ['TUE', 'Valores, objetivos, princípios democráticos, instituições, ação externa, adesão e saída', 'arts. 2.º, 5.º, 13.º, 19.º, 49.º e 50.º'],
+      ['TFUE', 'Competências, mercado interno, políticas, procedimentos e contencioso', 'arts. 2.º a 6.º, 34.º, 45.º, 258.º, 267.º e 288.º'],
+      ['Carta (CDFUE)', 'Direitos fundamentais, com o mesmo valor dos Tratados', 'arts. 1.º, 8.º, 47.º, 51.º e 52.º']
+    ] },
+    exemplo: ['Um Estado-Membro decide sair da União e notifica o Conselho Europeu. Passados dois anos, ainda não há acordo de saída nem prorrogação. O que acontece?', 'Os Tratados deixam de ser aplicáveis a esse Estado a partir do fim do prazo de dois anos contados da notificação (art. 50.º, n.º 3, do TUE). A prorrogação só é possível por decisão unânime do Conselho Europeu, com o acordo do Estado em causa.'],
+    erros: ['Dizer que a União é uma organização internacional clássica: tem ordem jurídica própria, com efeito direto e primado.', 'Pensar que o TFUE tem valor superior ao TUE: os dois têm o mesmo valor jurídico.', 'Esquecer que a Carta dos Direitos Fundamentais tem o mesmo valor dos Tratados desde o Tratado de Lisboa.'],
+    artigos: ['art. 1.º do TUE', 'art. 2.º do TUE', 'art. 3.º do TUE', 'art. 6.º do TUE', 'art. 7.º do TUE', 'art. 48.º do TUE', 'art. 49.º do TUE', 'art. 50.º do TUE', 'art. 7.º da CRP', 'art. 8.º da CRP']
+  },
+  comp: {
+    sub: 'Princípio da atribuição, subsidiariedade e proporcionalidade; competências exclusivas, partilhadas e de apoio; cooperação leal.',
+    ideia: 'A União só pode fazer aquilo que os Tratados lhe permitem. Tudo o resto continua nas mãos dos Estados. E mesmo quando tem competência, só deve agir se o objetivo for mais bem alcançado ao nível europeu e na medida do necessário.',
+    conceitos: [
+      ['Princípio da atribuição', 'A União atua unicamente dentro dos limites das competências que os Estados lhe atribuíram nos Tratados; as competências não atribuídas pertencem aos Estados (arts. 4.º, n.º 1, e 5.º, n.º 2, do TUE).'],
+      ['Subsidiariedade', 'Nos domínios que não sejam da sua competência exclusiva, a União só intervém se os objetivos da ação não puderem ser suficientemente alcançados pelos Estados e puderem ser mais bem alcançados ao nível da União (art. 5.º, n.º 3, do TUE). Os parlamentos nacionais controlam este princípio.'],
+      ['Proporcionalidade', 'O conteúdo e a forma da ação da União não devem exceder o necessário para alcançar os objetivos dos Tratados (art. 5.º, n.º 4, do TUE).'],
+      ['Competências exclusivas', 'Só a União pode legislar; os Estados só o podem fazer se habilitados pela União (art. 2.º, n.º 1, do TFUE). Abrangem a união aduaneira, as regras de concorrência do mercado interno, a política monetária da zona euro, a conservação dos recursos biológicos do mar e a política comercial comum (art. 3.º do TFUE).'],
+      ['Competências partilhadas', 'A União e os Estados podem legislar, mas os Estados só exercem a sua competência na medida em que a União não tenha exercido a sua (art. 2.º, n.º 2, do TFUE). Incluem o mercado interno, o ambiente, a defesa dos consumidores e o espaço de liberdade, segurança e justiça (art. 4.º do TFUE).'],
+      ['Competências de apoio', 'A União apenas apoia, coordena ou completa a ação dos Estados, sem harmonizar legislações, em domínios como a saúde, a cultura, a educação e o turismo (arts. 2.º, n.º 5, e 6.º do TFUE).']
+    ],
+    regime: [
+      ['Cooperação leal', 'A União e os Estados respeitam-se e assistem-se mutuamente. Os Estados tomam as medidas necessárias para cumprir as obrigações decorrentes dos Tratados e abstêm-se de medidas que ponham em perigo os objetivos da União (art. 4.º, n.º 3, do TUE).'],
+      ['Identidade nacional', 'A União respeita a igualdade dos Estados perante os Tratados e a sua identidade nacional, refletida nas estruturas políticas e constitucionais fundamentais (art. 4.º, n.º 2, do TUE).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Tipo', 'Quem legisla', 'Exemplos'], linhas: [
+      ['Exclusiva (art. 3.º do TFUE)', 'Só a União', 'União aduaneira, política comercial comum, política monetária do euro'],
+      ['Partilhada (art. 4.º do TFUE)', 'União e Estados; os Estados só onde a União não agiu', 'Mercado interno, ambiente, consumidores, transportes'],
+      ['Apoio (art. 6.º do TFUE)', 'Estados; a União apoia sem harmonizar', 'Saúde, cultura, educação, turismo']
+    ] },
+    exemplo: ['A Comissão propõe um regulamento que fixa, ao pormenor, os horários de funcionamento de todas as bibliotecas municipais da União, invocando a promoção da cultura. É admissível?', 'Não. A cultura é um domínio de competência de apoio (art. 6.º do TFUE), em que a União não pode harmonizar legislações. Além disso, a medida violaria a subsidiariedade, porque o objetivo é perfeitamente alcançável pelos Estados, e a proporcionalidade, por exceder o necessário (art. 5.º do TUE).'],
+    erros: ['Confundir subsidiariedade (se a União deve agir) com proporcionalidade (em que medida deve agir).', 'Aplicar o princípio da subsidiariedade às competências exclusivas: não se aplica.', 'Pensar que nas competências partilhadas os Estados nunca podem legislar: podem, enquanto a União não exercer a sua competência.'],
+    artigos: ['art. 4.º do TUE', 'art. 5.º do TUE', 'art. 2.º do TFUE', 'art. 3.º do TFUE', 'art. 4.º do TFUE', 'art. 6.º do TFUE']
+  },
+  inst: {
+    sub: 'Parlamento Europeu, Conselho Europeu, Conselho, Comissão, Tribunal de Justiça, Banco Central Europeu e Tribunal de Contas.',
+    ideia: 'O quadro institucional da União equilibra três legitimidades: a dos cidadãos (Parlamento Europeu), a dos Estados (Conselho Europeu e Conselho) e a do interesse geral europeu (Comissão). O Tribunal de Justiça garante que todos respeitam o direito.',
+    conceitos: [
+      ['Quadro institucional', 'As instituições são o Parlamento Europeu, o Conselho Europeu, o Conselho, a Comissão, o Tribunal de Justiça da União Europeia, o Banco Central Europeu e o Tribunal de Contas. Cada uma atua dentro das atribuições que os Tratados lhe conferem e mantêm entre si cooperação leal (art. 13.º do TUE).'],
+      ['Parlamento Europeu', 'Composto por representantes dos cidadãos da União, eleitos por sufrágio universal direto. Exerce, com o Conselho, a função legislativa e orçamental, e funções de controlo político, incluindo a eleição do Presidente da Comissão (art. 14.º do TUE).'],
+      ['Conselho Europeu', 'Reúne os Chefes de Estado ou de Governo, o seu Presidente e o Presidente da Comissão. Dá os impulsos políticos e define as orientações gerais, mas não exerce função legislativa (art. 15.º do TUE).'],
+      ['Conselho', 'Composto por um representante de cada Estado a nível ministerial. Exerce, com o Parlamento, a função legislativa e orçamental. Delibera, em regra, por maioria qualificada (art. 16.º do TUE).'],
+      ['Comissão', 'Promove o interesse geral da União, vela pela aplicação dos Tratados sob o controlo do Tribunal de Justiça, executa o orçamento e tem, em regra, o monopólio da iniciativa legislativa (art. 17.º do TUE). Os seus membros atuam com total independência.'],
+      ['Tribunal de Justiça da União Europeia', 'Inclui o Tribunal de Justiça, o Tribunal Geral e tribunais especializados. Garante o respeito do direito na interpretação e aplicação dos Tratados (art. 19.º do TUE). Os Estados devem garantir vias de recurso efetivas nos domínios abrangidos pelo direito da União (art. 19.º, n.º 1, do TUE).']
+    ],
+    regime: [
+      ['Maioria qualificada', 'Desde 2014, corresponde a pelo menos 55% dos membros do Conselho, representando Estados que reúnam pelo menos 65% da população da União (art. 16.º, n.º 4, do TUE).'],
+      ['Moção de censura', 'O Parlamento Europeu pode aprovar uma moção de censura à Comissão, obrigando os seus membros a demitirem-se coletivamente (art. 17.º, n.º 8, do TUE).'],
+      ['Órgãos consultivos', 'O Parlamento, o Conselho e a Comissão são assistidos pelo Comité Económico e Social e pelo Comité das Regiões (art. 13.º, n.º 4, do TUE).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Instituição', 'Quem representa', 'Função principal'], linhas: [
+      ['Parlamento Europeu', 'Cidadãos', 'Legislativa, orçamental e controlo político'],
+      ['Conselho Europeu', 'Chefes de Estado ou de Governo', 'Orientação política geral (não legisla)'],
+      ['Conselho', 'Governos dos Estados', 'Legislativa e orçamental, com o Parlamento'],
+      ['Comissão', 'Interesse geral da União', 'Iniciativa legislativa, execução e guardiã dos Tratados'],
+      ['Tribunal de Justiça', 'O Direito', 'Interpretação e aplicação uniforme do direito da União']
+    ] },
+    exemplo: ['Num exame pergunta-se: «O Conselho Europeu aprovou um regulamento sobre roaming». A afirmação está correta?', 'Não. O Conselho Europeu não exerce função legislativa (art. 15.º, n.º 1, do TUE). Os regulamentos legislativos são adotados, em regra, pelo Parlamento Europeu e pelo Conselho, sob proposta da Comissão, no processo legislativo ordinário (arts. 289.º e 294.º do TFUE). É frequente confundir o Conselho Europeu com o Conselho.'],
+    erros: ['Confundir o Conselho Europeu (líderes, orientação política) com o Conselho (ministros, legislador) e com o Conselho da Europa, que nem é uma instituição da União.', 'Atribuir a iniciativa legislativa ao Parlamento Europeu: em regra cabe à Comissão.', 'Esquecer que o Tribunal de Justiça da União Europeia abrange também o Tribunal Geral.'],
+    artigos: ['art. 13.º do TUE', 'art. 14.º do TUE', 'art. 15.º do TUE', 'art. 16.º do TUE', 'art. 17.º do TUE', 'art. 19.º do TUE']
+  },
+  fontes: {
+    sub: 'Direito originário e derivado, regulamentos, diretivas e decisões, processo legislativo ordinário, atos delegados e de execução, princípios gerais.',
+    ideia: 'O direito da União tem uma hierarquia própria: no topo estão os Tratados e a Carta (direito originário); abaixo, os atos que as instituições adotam com base neles (direito derivado). Saber distinguir um regulamento de uma diretiva é essencial, porque produzem efeitos muito diferentes nos Estados.',
+    conceitos: [
+      ['Direito originário', 'Os Tratados (TUE e TFUE), os seus protocolos e a Carta dos Direitos Fundamentais. Ao mesmo nível estão os princípios gerais de direito da União, como a proporcionalidade, a segurança jurídica ou a proteção da confiança.'],
+      ['Regulamento', 'Tem caráter geral, vincula integralmente e aplica-se diretamente em todos os Estados-Membros (art. 288.º do TFUE). Não precisa de ser transposto: aplica-se tal como é adotado.'],
+      ['Diretiva', 'Vincula o Estado destinatário quanto ao resultado a alcançar, deixando às instâncias nacionais a competência quanto à forma e aos meios (art. 288.º do TFUE). Tem de ser transposta para o direito interno dentro do prazo que fixa.'],
+      ['Decisão', 'É obrigatória em todos os seus elementos e, quando designa destinatários, só é obrigatória para estes (art. 288.º do TFUE).'],
+      ['Recomendações e pareceres', 'Não são vinculativos (art. 288.º do TFUE), embora possam ser tidos em conta pelos tribunais na interpretação.'],
+      ['Atos legislativos e não legislativos', 'São legislativos os atos adotados por processo legislativo (art. 289.º do TFUE). Um ato legislativo pode delegar na Comissão a adoção de atos que completem ou alterem elementos não essenciais (atos delegados, art. 290.º do TFUE); quando são necessárias condições uniformes de execução, a Comissão adota atos de execução.']
+    ],
+    regime: [
+      ['Processo legislativo ordinário', 'Adoção conjunta pelo Parlamento Europeu e pelo Conselho, sob proposta da Comissão (art. 289.º, n.º 1, do TFUE), com primeira leitura, segunda leitura e, se necessário, conciliação e terceira leitura (art. 294.º do TFUE).'],
+      ['Fundamentação e base jurídica', 'Os atos da União devem ser fundamentados e indicar a base jurídica nos Tratados. Um ato adotado com base jurídica errada pode ser anulado pelo Tribunal de Justiça.'],
+      ['Publicação', 'Os atos legislativos saem no Jornal Oficial da UE e começam a vigorar na data neles fixada ou, na falta desta, no vigésimo dia seguinte ao da publicação.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Ato', 'Alcance', 'Vinculação', 'Transposição'], linhas: [
+      ['Regulamento', 'Geral', 'Total', 'Não (diretamente aplicável)'],
+      ['Diretiva', 'Estados destinatários', 'Quanto ao resultado', 'Sim, no prazo fixado'],
+      ['Decisão', 'Destinatários indicados (ou geral)', 'Total', 'Não'],
+      ['Recomendação e parecer', '—', 'Não vinculativos', 'Não']
+    ] },
+    exemplo: ['A União quer harmonizar os direitos dos passageiros aéreos de forma idêntica em todos os Estados, sem margem nacional. Que ato deve escolher?', 'Um regulamento: vincula integralmente e aplica-se diretamente, garantindo regras iguais em toda a União sem necessidade de transposição (art. 288.º do TFUE). Uma diretiva deixaria aos Estados a escolha da forma e dos meios, o que pode gerar diferenças entre ordens jurídicas.'],
+    erros: ['Dizer que a diretiva é diretamente aplicável: precisa de transposição, embora possa ter efeito direto vertical se não for transposta corretamente.', 'Confundir aplicabilidade direta (característica do regulamento) com efeito direto (possibilidade de invocar a norma em tribunal).', 'Esquecer que recomendações e pareceres não são vinculativos.'],
+    artigos: ['art. 6.º do TUE', 'art. 288.º do TFUE', 'art. 289.º do TFUE', 'art. 290.º do TFUE', 'art. 294.º do TFUE']
+  },
+  rel: {
+    sub: 'Primado, efeito direto (vertical e horizontal), interpretação conforme e responsabilidade do Estado por violação do direito da União.',
+    ideia: 'O direito da União só funciona se for aplicado da mesma forma em todos os Estados. Para isso, o Tribunal de Justiça construiu quatro princípios: o direito da União prevalece sobre o nacional (primado), pode ser invocado pelos particulares (efeito direto), o direito interno deve ser lido à sua luz (interpretação conforme) e o Estado que o viola responde pelos danos (responsabilidade).',
+    conceitos: [
+      ['Primado', 'Em caso de conflito, o direito da União prevalece sobre qualquer norma nacional, anterior ou posterior, incluindo constitucional (Costa c. ENEL; Internationale Handelsgesellschaft). O juiz nacional deve deixar por aplicar, por sua própria autoridade, a norma interna contrária (Simmenthal).'],
+      ['Efeito direto', 'Uma norma da União clara, precisa e incondicional pode ser invocada pelos particulares perante os tribunais nacionais (Van Gend en Loos). As normas dos Tratados e dos regulamentos podem ter efeito direto vertical (contra o Estado) e horizontal (entre particulares).'],
+      ['Efeito direto das diretivas', 'Uma diretiva não transposta, ou mal transposta, dentro do prazo pode ser invocada contra o Estado (Ratti), em sentido amplo, mas não contra outro particular (Marshall): o efeito direto das diretivas é apenas vertical.'],
+      ['Interpretação conforme', 'O juiz nacional deve interpretar o direito interno, tanto quanto possível, à luz da letra e da finalidade do direito da União, incluindo diretivas, mesmo entre particulares (Marleasing). O limite é não interpretar a lei nacional contra legem.'],
+      ['Responsabilidade do Estado', 'O Estado responde pelos danos causados aos particulares por violação do direito da União que lhe seja imputável (Francovich), quando a norma vise conferir direitos, a violação seja suficientemente caracterizada e haja nexo causal direto (Brasserie du Pêcheur), mesmo que a violação resulte de decisão judicial de última instância (Köbler).']
+    ],
+    regime: [
+      ['Fundamento constitucional em Portugal', 'As disposições dos Tratados e as normas emanadas das instituições da União valem internamente nos moldes fixados pelo próprio direito da União, desde que respeitados os princípios essenciais do Estado de direito democrático (art. 8.º, n.º 4, da CRP).'],
+      ['Ordem de raciocínio numa hipótese', 'Perante um conflito, verifique primeiro se a norma da União tem efeito direto; se tiver, aplique o primado e afaste a norma interna. Se não tiver (por exemplo, diretiva num litígio entre particulares), tente a interpretação conforme. Se nada disso proteger o particular, resta a ação de responsabilidade contra o Estado.']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['A norma da União tem efeito direto?', 'Clara, precisa e incondicional; para diretivas, prazo de transposição esgotado.'],
+      ['O litígio é contra o Estado ou entre particulares?', 'Diretivas: só efeito vertical (Marshall).'],
+      ['Se houver efeito direto', 'Primado: o juiz afasta a norma interna contrária (Simmenthal).'],
+      ['Se não houver', 'Interpretação conforme do direito interno (Marleasing).'],
+      ['Se mesmo assim houver dano', 'Ação de responsabilidade contra o Estado (Francovich).']
+    ] },
+    exemplo: ['Uma diretiva sobre contratos de consumo devia ter sido transposta até 1 de janeiro. Portugal não a transpôs. Em março, Paulo quer invocá-la contra uma empresa privada que lhe vendeu um produto defeituoso. Pode?', 'Não diretamente: a diretiva não tem efeito direto horizontal, pelo que não pode ser invocada contra um particular (Marshall). Mas o tribunal deve interpretar o direito português, tanto quanto possível, em conformidade com a diretiva (Marleasing). Se isso não bastar, Paulo pode pedir uma indemnização ao Estado pela falta de transposição (Francovich).'],
+    erros: ['Invocar uma diretiva contra um particular com base no efeito direto.', 'Confundir primado (resolver conflitos) com efeito direto (invocabilidade).', 'Esquecer que o juiz nacional não precisa de esperar pela revogação da lei interna contrária para a afastar.'],
+    artigos: ['art. 8.º da CRP', 'art. 4.º do TUE', 'art. 288.º do TFUE']
+  },
+  cont: {
+    sub: 'Reenvio prejudicial, ação por incumprimento, recurso de anulação, ação por omissão e responsabilidade extracontratual da União.',
+    ideia: 'O sistema de garantia do direito da União assenta em dois pilares: o Tribunal de Justiça, que julga ações diretas, e os tribunais nacionais, que são os juízes comuns do direito da União e dialogam com o Tribunal de Justiça através do reenvio prejudicial.',
+    conceitos: [
+      ['Reenvio prejudicial', 'Os tribunais nacionais podem (e, se decidirem em última instância, devem) pedir ao Tribunal de Justiça que se pronuncie sobre a interpretação dos Tratados ou sobre a validade e a interpretação dos atos das instituições, quando isso seja necessário para julgar a causa (art. 267.º do TFUE).'],
+      ['Ação por incumprimento', 'A Comissão, ou outro Estado, pode demandar um Estado-Membro que não cumpriu obrigações decorrentes dos Tratados. Há uma fase pré-contenciosa, com parecer fundamentado da Comissão, e uma fase judicial (arts. 258.º e 259.º do TFUE). Se o Estado não executar o acórdão, pode ser condenado em quantia fixa ou sanção pecuniária compulsória (art. 260.º do TFUE).'],
+      ['Recurso de anulação', 'Permite ao Tribunal fiscalizar a legalidade dos atos das instituições com efeitos jurídicos, com fundamento em incompetência, violação de formalidades essenciais, violação dos Tratados ou desvio de poder (art. 263.º do TFUE). Se tiver fundamento, o ato é anulado (art. 264.º do TFUE).'],
+      ['Legitimidade dos particulares', 'Um particular pode impugnar atos de que seja destinatário, atos que lhe digam direta e individualmente respeito e atos regulamentares que lhe digam diretamente respeito e não necessitem de medidas de execução (art. 263.º, 4.º parágrafo, do TFUE). A afetação individual segue o critério restritivo do caso Plaumann.'],
+      ['Ação por omissão', 'Reage contra a abstenção ilegal de uma instituição em pronunciar-se, depois de convidada a agir (art. 265.º do TFUE).'],
+      ['Responsabilidade extracontratual da União', 'A União indemniza os danos causados pelas suas instituições ou agentes no exercício das suas funções, de acordo com os princípios gerais comuns aos direitos dos Estados-Membros (art. 340.º do TFUE).']
+    ],
+    regime: [
+      ['Prazo do recurso de anulação', 'Dois meses a contar da publicação do ato, da sua notificação ao recorrente ou, na falta desta, do dia em que o recorrente tomou conhecimento do ato (art. 263.º, último parágrafo, do TFUE).'],
+      ['Dispensa de reenvio em última instância', 'O tribunal de última instância só fica dispensado se a questão não for pertinente, se já tiver sido decidida pelo Tribunal de Justiça ou se a resposta for tão evidente que não deixe dúvida razoável (CILFIT). Quanto à validade de atos da União, o juiz nacional nunca pode declará-los inválidos por si (Foto-Frost).'],
+      ['Valor do acórdão prejudicial', 'Vincula o tribunal que suscitou o reenvio e, na prática, todos os tribunais que apliquem a mesma norma, por força do objetivo de interpretação uniforme.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Meio', 'Quem pode usar', 'Objetivo', 'Base'], linhas: [
+      ['Reenvio prejudicial', 'Tribunais nacionais', 'Interpretação ou validade do direito da União', 'art. 267.º do TFUE'],
+      ['Ação por incumprimento', 'Comissão ou Estados', 'Declarar que um Estado violou o direito da União', 'arts. 258.º a 260.º do TFUE'],
+      ['Recurso de anulação', 'Instituições, Estados e particulares (com limites)', 'Anular atos ilegais da União', 'arts. 263.º e 264.º do TFUE'],
+      ['Ação por omissão', 'Instituições, Estados e particulares', 'Condenar a abstenção ilegal', 'art. 265.º do TFUE'],
+      ['Ação de indemnização', 'Lesados', 'Reparar danos causados pela União', 'art. 340.º do TFUE']
+    ] },
+    exemplo: ['Num processo no Supremo Tribunal de Justiça surge uma dúvida séria sobre a interpretação de um regulamento europeu, ainda nunca analisada pelo Tribunal de Justiça. O STJ pode decidir sozinho?', 'Não. Sendo um tribunal cujas decisões não admitem recurso, está obrigado a submeter a questão ao Tribunal de Justiça (art. 267.º, 3.º parágrafo, do TFUE). Não se verificam as exceções da jurisprudência CILFIT, porque a questão é pertinente, nova e não evidente. Se não o fizer e daí resultar uma violação manifesta, o Estado pode responder pelos danos (Köbler).'],
+    erros: ['Pensar que os particulares podem recorrer diretamente ao Tribunal de Justiça através do reenvio: só os tribunais nacionais o podem suscitar.', 'Esquecer a fase pré-contenciosa (parecer fundamentado) na ação por incumprimento.', 'Aceitar que um juiz nacional declare inválido um regulamento da União: só o Tribunal de Justiça o pode fazer.'],
+    artigos: ['art. 19.º do TUE', 'art. 258.º do TFUE', 'art. 260.º do TFUE', 'art. 263.º do TFUE', 'art. 264.º do TFUE', 'art. 265.º do TFUE', 'art. 267.º do TFUE', 'art. 340.º do TFUE']
+  },
+  merc: {
+    sub: 'Mercado interno, união aduaneira, livre circulação de mercadorias, pessoas, serviços e capitais, e não discriminação em razão da nacionalidade.',
+    ideia: 'O mercado interno é um espaço sem fronteiras internas onde mercadorias, pessoas, serviços e capitais circulam livremente. As liberdades proíbem discriminações e outras restrições injustificadas; os Estados só podem limitá-las com base em razões de interesse geral previstas nos Tratados ou admitidas pelo Tribunal, sempre de forma proporcionada.',
+    conceitos: [
+      ['Mercado interno', 'Espaço sem fronteiras internas no qual a livre circulação das mercadorias, das pessoas, dos serviços e dos capitais é assegurada (art. 26.º, n.º 2, do TFUE).'],
+      ['União aduaneira', 'Proíbe entre os Estados direitos aduaneiros e encargos de efeito equivalente e cria uma pauta aduaneira comum face a países terceiros (arts. 28.º e 30.º do TFUE).'],
+      ['Restrições quantitativas e medidas de efeito equivalente', 'São proibidas entre os Estados as restrições quantitativas à importação e todas as medidas de efeito equivalente (art. 34.º do TFUE), entendidas de forma ampla (Dassonville), com o limite das modalidades de venda não discriminatórias (Keck).'],
+      ['Justificações', 'As restrições podem justificar-se por razões de moralidade pública, ordem pública, segurança pública, proteção da saúde, do património ou da propriedade industrial (art. 36.º do TFUE) ou por exigências imperativas de interesse geral, como a defesa do consumidor, desde que proporcionadas (Cassis de Dijon).'],
+      ['Pessoas, serviços e capitais', 'Garante-se a livre circulação dos trabalhadores, sem discriminação em razão da nacionalidade (art. 45.º do TFUE), a liberdade de estabelecimento (art. 49.º do TFUE), a livre prestação de serviços (art. 56.º do TFUE) e a livre circulação de capitais, também face a países terceiros (art. 63.º do TFUE).'],
+      ['Não discriminação em razão da nacionalidade', 'No âmbito de aplicação dos Tratados, é proibida qualquer discriminação em razão da nacionalidade (art. 18.º do TFUE).']
+    ],
+    regime: [
+      ['Teste das restrições', 'Primeiro, verifica-se se a medida nacional cai no âmbito de uma liberdade e se a restringe. Depois, se existe uma justificação admissível e, por fim, se a medida é adequada e necessária (proporcionalidade). Medidas diretamente discriminatórias só se justificam pelas razões previstas expressamente nos Tratados.'],
+      ['Reconhecimento mútuo', 'Um produto legalmente fabricado e comercializado num Estado deve, em princípio, poder ser vendido nos outros, sem ter de cumprir todas as regras técnicas do Estado de destino (Cassis de Dijon).']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['Que liberdade está em causa?', 'Mercadorias (art. 34.º), trabalhadores (art. 45.º), estabelecimento (art. 49.º), serviços (art. 56.º) ou capitais (art. 63.º do TFUE).'],
+      ['Há restrição?', 'Discriminação ou entrave ao acesso ao mercado (Dassonville; Keck para modalidades de venda).'],
+      ['Há justificação?', 'Razões dos Tratados (por exemplo, art. 36.º do TFUE) ou exigências imperativas (Cassis de Dijon).'],
+      ['É proporcionada?', 'Adequada e sem alternativa menos restritiva.']
+    ] },
+    exemplo: ['Um Estado-Membro proíbe a venda de cerveja que não seja fabricada segundo uma receita tradicional nacional, invocando a proteção dos consumidores. A medida é compatível com o direito da União?', 'É uma medida de efeito equivalente a uma restrição quantitativa, proibida pelo art. 34.º do TFUE, porque impede a venda de cervejas legalmente produzidas noutros Estados. A defesa do consumidor pode justificar restrições, mas a proibição total não é proporcionada: bastaria uma rotulagem adequada a informar sobre os ingredientes (Cassis de Dijon).'],
+    erros: ['Aplicar Dassonville sem considerar o limite das modalidades de venda (Keck).', 'Esquecer o teste da proporcionalidade depois de identificar uma justificação.', 'Pensar que as liberdades só protegem nacionais contra discriminações: abrangem também restrições indistintamente aplicáveis.'],
+    artigos: ['art. 18.º do TFUE', 'art. 26.º do TFUE', 'art. 28.º do TFUE', 'art. 30.º do TFUE', 'art. 34.º do TFUE', 'art. 36.º do TFUE', 'art. 45.º do TFUE', 'art. 49.º do TFUE', 'art. 56.º do TFUE', 'art. 63.º do TFUE']
+  },
+  dirf: {
+    sub: 'Cidadania da União, direitos dos cidadãos, Carta dos Direitos Fundamentais (âmbito, restrições e tutela jurisdicional) e Estado de direito.',
+    ideia: 'Além de um mercado, a União é uma comunidade de direito com cidadãos. A cidadania da União acrescenta direitos à cidadania nacional, e a Carta dos Direitos Fundamentais vincula as instituições da União e os Estados quando aplicam o direito da União.',
+    conceitos: [
+      ['Cidadania da União', 'É cidadão da União qualquer pessoa que tenha a nacionalidade de um Estado-Membro; a cidadania da União acresce à nacional e não a substitui (art. 9.º do TUE; art. 20.º do TFUE).'],
+      ['Direitos dos cidadãos', 'Circular e residir livremente no território dos Estados, votar e ser eleito nas eleições municipais e europeias no Estado de residência, beneficiar de proteção consular de qualquer Estado-Membro num país terceiro e dirigir petições às instituições (arts. 20.º e 21.º do TFUE). O Estado não pode privar o cidadão do gozo efetivo do essencial destes direitos (Ruiz Zambrano).'],
+      ['Valor da Carta', 'A Carta dos Direitos Fundamentais tem o mesmo valor jurídico que os Tratados, mas não alarga as competências da União (art. 6.º, n.º 1, do TUE).'],
+      ['Âmbito de aplicação', 'A Carta dirige-se às instituições, órgãos e organismos da União e aos Estados-Membros apenas quando apliquem o direito da União (art. 51.º da Carta), o que o Tribunal entende como atuar no âmbito do direito da União (Åkerberg Fransson).'],
+      ['Restrições aos direitos', 'Qualquer restrição deve estar prevista por lei, respeitar o conteúdo essencial do direito e observar o princípio da proporcionalidade (art. 52.º, n.º 1, da Carta).'],
+      ['Tutela jurisdicional efetiva', 'Toda a pessoa cujos direitos garantidos pelo direito da União tenham sido violados tem direito a uma ação perante um tribunal independente e imparcial (art. 47.º da Carta), o que também exige a independência dos tribunais nacionais (art. 19.º, n.º 1, do TUE).']
+    ],
+    regime: [
+      ['Adesão à CEDH', 'O TUE prevê a adesão da União à Convenção Europeia dos Direitos Humanos; os direitos nela garantidos e as tradições constitucionais comuns fazem parte do direito da União como princípios gerais (art. 6.º, n.ºs 2 e 3, do TUE).'],
+      ['Proteção do Estado de direito', 'Em caso de risco manifesto de violação grave dos valores do art. 2.º, o Conselho pode dirigir recomendações e, verificada a violação, suspender direitos do Estado em causa, incluindo direitos de voto (art. 7.º do TUE).']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['A situação está no âmbito do direito da União?', 'Só então a Carta se aplica aos Estados (art. 51.º da Carta).'],
+      ['Que direito da Carta está em causa?', 'Por exemplo, proteção de dados (art. 8.º) ou tutela jurisdicional (art. 47.º).'],
+      ['A restrição está prevista em lei?', 'Art. 52.º, n.º 1, da Carta.'],
+      ['Respeita o conteúdo essencial e é proporcionada?', 'Necessária e adequada a um objetivo de interesse geral.']
+    ] },
+    exemplo: ['A lei portuguesa sobre arrendamento urbano, sem qualquer ligação ao direito da União, é contestada com base no direito de propriedade previsto na Carta. A Carta aplica-se?', 'Não. A Carta só vincula os Estados quando aplicam o direito da União (art. 51.º, n.º 1, da Carta). Numa matéria puramente interna, a proteção do direito de propriedade resulta da Constituição portuguesa (art. 62.º da CRP) e da Convenção Europeia dos Direitos Humanos.'],
+    erros: ['Aplicar a Carta a situações puramente internas, sem ligação ao direito da União.', 'Confundir a Carta dos Direitos Fundamentais da União com a Convenção Europeia dos Direitos Humanos (Conselho da Europa).', 'Pensar que a cidadania da União substitui a nacionalidade portuguesa.'],
+    artigos: ['art. 6.º do TUE', 'art. 7.º do TUE', 'art. 9.º do TUE', 'art. 19.º do TUE', 'art. 20.º do TFUE', 'art. 21.º do TFUE', 'art. 47.º da Carta', 'art. 51.º da Carta', 'art. 52.º da Carta']
+  }
+};
+
 
 </script>
 <script>
@@ -11350,7 +11687,7 @@ Store.attach = function (session) {
 };
 
 /* ---------- estado da interface ---------- */
-var VIEWS = ['painel', 'reputacao', 'flashcards', 'aula', 'lei', 'guias', 'guia', 'glossario', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc', 'meet', 'instituicoes', 'atualidade', 'connect', 'chat', 'mensagens', 'salas', 'legal', 'bemvindo', 'prazos', 'agenda', 'dissertacao', 'ordem', 'docente', 'apontamentos', 'cadeiras', 'workspaces', 'biblioteca', 'exames', 'casos', 'minutas', 'embaixadores'];
+var VIEWS = ['painel', 'reputacao', 'flashcards', 'aula', 'lei', 'guias', 'guia', 'glossario', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc', 'meet', 'instituicoes', 'atualidade', 'connect', 'chat', 'mensagens', 'salas', 'legal', 'bemvindo', 'prazos', 'agenda', 'dissertacao', 'ordem', 'docente', 'apontamentos', 'cadeiras', 'workspaces', 'biblioteca', 'exames', 'casos', 'minutas', 'embaixadores', 'jurisprudencia'];
 var S = {
   view: 'painel', wsId: null, wsTab: '01', wsQ: '', q: '',
   libQ: '', libArea: 'Todas', libOpen: { cpc: true },
@@ -11495,6 +11832,7 @@ function render() {
   else if (v === 'casos') h = S.caseId ? vCaso() : vCasos();
   else if (v === 'minutas') h = S.minId ? vMinuta() : vMinutas();
   else if (v === 'embaixadores') h = vEmbaixadores();
+  else if (v === 'jurisprudencia') h = vJurisprudencia();
   var mHtml = vTopbar() + h + '<p class="foot">O LEXDESK é uma ferramenta de apoio ao estudo e à prática jurídica. Não substitui a consulta da legislação em vigor no Diário da República nem o aconselhamento por advogado. <button class="lnk" data-a="legal-abrir" data-id="privacidade">Política de Privacidade</button> · <button class="lnk" data-a="legal-abrir" data-id="termos">Termos e Condições</button></p>';
   // Atualizações em segundo plano (tempo real, carregamentos) não voltam a desenhar a página se nada mudou: evita o «piscar».
   var mEl = $('#main'); S._igual = !!(S._bg && mEl.__h === mHtml);
@@ -11659,6 +11997,7 @@ function vBiblioteca() {
     '<div class="row"><label class="search">' + I.search + '<span class="sr">Pesquisar na biblioteca</span><input type="search" placeholder="Pesquisar por diploma, artigo ou tema (ex.: 552, prescrição, CPP)…" value="' + esc(S.libQ) + '" data-in="libq"></label></div>' +
     '<div class="seg" role="group" aria-label="Filtrar por área">' + areas.map(function (a) { return '<button class="' + (S.libArea === a ? 'on' : '') + '" data-a="lib-area" data-id="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' +
     '<div id="liblist">' + libList() + '</div>' +
+    '<button class="card jur-cta" data-go="jurisprudencia"><span>' + I.scale + '</span><div><b>Jurisprudência essencial</b><span>' + JURIS.length + ' acórdãos de referência do Tribunal de Justiça da UE e do Tribunal Constitucional, resumidos e com ligação ao texto oficial.</span></div></button>' +
     '<div class="card"><h2>Outras fontes oficiais</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">' + FONTES_EXTRA.map(function (f) {
       return '<a class="li" href="' + f.url + '" target="_blank" rel="noopener" style="text-decoration:none;flex-direction:column;align-items:flex-start;gap:4px"><b style="font-size:14px;color:var(--navy)">' + f.nome + ' ' + I.ext + '</b><span style="font-size:12px;color:var(--muted)">' + f.desc + '</span></a>';
     }).join('') + '</div></div>' +
@@ -12862,6 +13201,7 @@ document.addEventListener('input', function (ev) {
   }
   if (k === 'gq') { S.q = t.value; renderBusca(); }
   else if (k === 'wsq') { S.wsQ = t.value; var w = Store.get(S.wsId); var q = norm(S.wsQ).trim(); var its = Store.all('item').filter(function (i) { return i.wsId === w.id && i.pasta === S.wsTab && (!q || norm(i.titulo + ' ' + (i.texto || '') + ' ' + (i.url || '')).indexOf(q) >= 0); }); $('#wslist').innerHTML = wsList(its, PASTAS.filter(function (p) { return p[0] === S.wsTab; })[0]); }
+  else if (k === 'jurq') { S.jurQ = t.value; $('#jurlist').innerHTML = jurLista(); }
   else if (k === 'libq') { S.libQ = t.value; $('#liblist').innerHTML = libList(); }
   else if (k === 'case') { S.caseDraft[S.caseId] = t.value; }
   else if (k === 'instq') { S.instQ = t.value; var qi = norm(S.instQ).trim(), ti = S.instTipo || 'todas'; $('#instlist').innerHTML = instCards(INSTITUICOES.filter(function (i) { return (ti === 'todas' || (ti === 'publico' ? i.tipo === 'Público' : i.tipo !== 'Público')) && (!qi || norm(i.nome + ' ' + i.uo + ' ' + i.local).indexOf(qi) >= 0); }), perfil()); }
@@ -14440,7 +14780,7 @@ var MOD_PERFIL = {
   doc: ['docente', 'atualidade'],
   outro: ['kpis', 'progresso', 'calendario', 'horario', 'atualidade', 'continuar', 'ferramentas']
 };
-var NAV = { painel: ['Início', 'grid'], guias: ['Matéria explicada', 'book'], glossario: ['Glossário jurídico', 'book'], calcheranca: ['Calculadora da herança', 'grid'], calculadoras: ['Calculadoras jurídicas', 'grid'], mapapp: ['Mapa do processo penal', 'book'], mapapc: ['Mapa do processo declarativo', 'book'], aula: ['Sala de aula', 'aula'], flashcards: ['Flashcards', 'layers'], atualidade: ['Atualidade jurídica', 'news'], biblioteca: ['Biblioteca jurídica', 'book'], instituicoes: ['Instituições', 'uni'], workspaces: ['Legal Workspaces', 'folder'], minutas: ['Gerador de minutas', 'file'], cadeiras: ['Cadeiras', 'layers'], apontamentos: ['Apontamentos', 'note'], exames: ['Estudar e praticar', 'check'], casos: ['Casos práticos', 'scale'], prazos: ['Contador de prazos', 'hour'], agenda: ['Agenda de diligências', 'cal'], dissertacao: ['Dissertação', 'cap'], ordem: ['Treino para a Ordem', 'badge'], docente: ['Ensino', 'pen'] };
+var NAV = { painel: ['Início', 'grid'], guias: ['Matéria explicada', 'book'], glossario: ['Glossário jurídico', 'book'], calcheranca: ['Calculadora da herança', 'grid'], calculadoras: ['Calculadoras jurídicas', 'grid'], mapapp: ['Mapa do processo penal', 'book'], mapapc: ['Mapa do processo declarativo', 'book'], aula: ['Sala de aula', 'aula'], flashcards: ['Flashcards', 'layers'], atualidade: ['Atualidade jurídica', 'news'], jurisprudencia: ['Jurisprudência essencial', 'scale'], biblioteca: ['Biblioteca jurídica', 'book'], instituicoes: ['Instituições', 'uni'], workspaces: ['Legal Workspaces', 'folder'], minutas: ['Gerador de minutas', 'file'], cadeiras: ['Cadeiras', 'layers'], apontamentos: ['Apontamentos', 'note'], exames: ['Estudar e praticar', 'check'], casos: ['Casos práticos', 'scale'], prazos: ['Contador de prazos', 'hour'], agenda: ['Agenda de diligências', 'cal'], dissertacao: ['Dissertação', 'cap'], ordem: ['Treino para a Ordem', 'badge'], docente: ['Ensino', 'pen'] };
 var COMUN = ['chat', 'mensagens', 'salas', 'connect'];
 var NAV_PERFIL = {
   lic: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc']], ['Trabalho', ['workspaces', 'minutas']]],
@@ -16349,7 +16689,7 @@ function auDur(s) { return (s.fim || Date.now()) - s.ini; }
 function auGrava() { return !!(AU.rec && AU.rec.state && AU.rec.state !== 'inactive'); }
 function auTmAttr(t) { return auGrava() ? ' data-tm="' + auT(t) + '"' : ''; }
 function auAgoraT(s) { return s.fim ? auDur(s) : Date.now() - s.ini; }
-var AU_ART = /\bart(?:igo)?s?\.?\s*(\d+)\s*\.?\s*º?(?:\s*-\s*([A-Z]))?(?:,?\s*n\.?\s?º\s*\d+)?(?:,?\s*al(?:ínea)?\.?\s*[a-z]\))?(?:,?\s*(?:do|da|dos|das)?\s*(CRP|CCom|CPPT|CPTA|CPC|CPP|CPT|CPA|CP|CC|CT|CSC|CIRE|CIRS|CIRC|CIVA|CIMI|CIMT|CIS|RGIT|ETAF|LGT|RGPD|EOA|LOSJ|RCP|LJP)(?![A-Za-z]))?/gi;
+var AU_ART = /\bart(?:igo)?s?\.?\s*(\d+)\s*\.?\s*º?(?:\s*-\s*([A-Z]))?(?:,?\s*n\.?\s?º\s*\d+)?(?:,?\s*al(?:ínea)?\.?\s*[a-z]\))?(?:,?\s*(?:do|da|dos|das)?\s*(TFUE|TUE|CDFUE|CRP|CCom|CPPT|CPTA|CPC|CPP|CPT|CPA|CP|CC|CT|CSC|CIRE|CIRS|CIRC|CIVA|CIMI|CIMT|CIS|RGIT|ETAF|LGT|RGPD|EOA|LOSJ|RCP|LJP)(?![A-Za-z]))?/gi;
 function auArtigos(txt, dipPadrao) {
   var out = [], m; AU_ART.lastIndex = 0;
   while ((m = AU_ART.exec(txt || ''))) { var sig = (m[3] || dipPadrao || '').toUpperCase(), a = { n: m[1] + (m[2] ? '-' + m[2].toUpperCase() : ''), sig: sig }; a.k = a.n + '|' + sig; if (!out.some(function (x) { return x.k === a.k; })) out.push(a); }
@@ -16868,17 +17208,17 @@ function leiTextoHtml(t) {
 function leiDipInfo(dip) { return DIPLOMAS.filter(function (d) { return d.id === dip; })[0] || { id: dip, sigla: dip.toUpperCase(), nome: dip, url: '#' }; }
 function leiFonteNota(dip) { var m = LEI.meta && LEI.meta[dip]; if (m && m.fonte && m.fonte.indexOf('/dr/detalhe/') > 0) return 'Texto publicado no Diário da República (sem alterações posteriores)' + (m.extraido_em ? ', obtido a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme no texto oficial.'; if (m && m.fonte && m.fonte.indexOf('diariodarepublica.pt') < 0) return 'Versão consolidada não oficial (o Diário da República não publica versão consolidada deste código)' + (m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme sempre no texto oficial.'; return 'Versão consolidada do Diário da República' + (m && m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme alterações posteriores no texto oficial.'; }
 /* ligações automáticas nas explicações: «art. 569.º do CPC» abre o artigo */
-var LEI_SIG = { CRP: 'crp', CC: 'cc', CPC: 'cpc', CP: 'cp', CPP: 'cpp', CT: 'ct', CSC: 'csc', CPA: 'cpa', CPTA: 'cpta', ETAF: 'etaf', CCom: 'ccom', LGT: 'lgt', CPPT: 'cppt', CIRS: 'cirs', CIRC: 'circ', CIVA: 'civa', CPT: 'cpt', RGIT: 'rgit', CIS: 'cis', CIMI: 'cimi', CIMT: 'cimt', RGICSF: 'rgicsf', RJCS: 'rjcs', SORCA: 'sorca', RCP: 'rcp', LOSJ: 'losj' };
+var LEI_SIG = { TUE: 'tue', TFUE: 'tfue', CDFUE: 'cdfue', Carta: 'cdfue', CRP: 'crp', CC: 'cc', CPC: 'cpc', CP: 'cp', CPP: 'cpp', CT: 'ct', CSC: 'csc', CPA: 'cpa', CPTA: 'cpta', ETAF: 'etaf', CCom: 'ccom', LGT: 'lgt', CPPT: 'cppt', CIRS: 'cirs', CIRC: 'circ', CIVA: 'civa', CPT: 'cpt', RGIT: 'rgit', CIS: 'cis', CIMI: 'cimi', CIMT: 'cimt', RGICSF: 'rgicsf', RJCS: 'rjcs', SORCA: 'sorca', RCP: 'rcp', LOSJ: 'losj' };
 /* diplomas avulsos citados pelo número («art. 17.º do DL n.º 133/2009») */
 var LEI_DL = { '298/92': 'rgicsf', '72/2008': 'rjcs', '291/2007': 'sorca', '149/95': 'locfin', '105/2004': 'garfin', '27-C/2000': 'smb', '454/91': 'cheque', '74-A/2017': 'rcci', '133/2009': 'rcc', '171/95': 'factoring', '183/88': 'segcred', '227/2012': 'persi', '34/2008': 'rcp', '91/2024': 'citel' };
 function leiSigDip(sig) { if (LEI_SIG[sig]) return LEI_SIG[sig]; var m = /(\d+(?:-[A-Z])?\/\d+)$/.exec(sig); return m ? LEI_DL[m[1]] : null; }
 function leiLinkify(txt) {
   var h = esc(txt || '');
-  h = h.replace(/\b([Aa]rts\.\s*)((?:\d+\.?º(?:-[A-Z])?\s*(?:,|\be\b|\ba\b)\s*)+\d+\.?º(?:-[A-Z])?)(\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a0, lista, mid, sig) {
+  h = h.replace(/\b([Aa]rts\.\s*)((?:\d+\.?º(?:-[A-Z])?\s*(?:,|\be\b|\ba\b)\s*)+\d+\.?º(?:-[A-Z])?)(\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a0, lista, mid, sig) {
     var dip = leiSigDip(sig); if (!dip || (LEI.meta && !LEI.meta[dip])) return m;
     return a0 + lista.replace(/(\d+)\.?º(-[A-Z])?/g, function (x, n, suf) { return '<a href="#" class="lei-lk" data-a="lei-ver" data-id="' + dip + '|' + n + (suf || '') + '" title="Ler o artigo">' + x + '</a>'; }) + mid + sig;
   });
-  return h.replace(/\b([Aa]rt(?:igo|s)?\.?\s*)(\d+)\.?º(-[A-Z])?((?:,\s*n\.?\s?(?:º|os)[^;]{0,40}?)?(?:,\s*al[^,;]*?)?,?\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a, n, suf, mid, sig) {
+  return h.replace(/\b([Aa]rt(?:igo|s)?\.?\s*)(\d+)\.?º(-[A-Z])?((?:,\s*n\.?\s?(?:º|os)[^;]{0,40}?)?(?:,\s*al[^,;]*?)?,?\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a, n, suf, mid, sig) {
     var dip = leiSigDip(sig); if (!dip || (LEI.meta && !LEI.meta[dip])) return m;
     return '<a href="#" class="lei-lk" data-a="lei-ver" data-id="' + dip + '|' + n + (suf || '') + '" title="Ler o artigo">' + m + '</a>';
   });
@@ -17959,7 +18299,7 @@ function exrTemaChaves(d, t) {
   var m = {}; exrPalavras(txt).forEach(function (w) { m[w.slice(0, 7)] = (m[w.slice(0, 7)] || 0) + 1; }); return m;
 }
 function exrCCDisc(n) { n = parseInt(n, 10); return n <= 396 ? 'tgdc' : n <= 1250 ? 'obr' : n <= 1575 ? 'reais' : n <= 2023 ? 'fam' : 'suc'; }
-var EXR_DIP_DISC = { cpc: 'pc', cpp: 'pp', cp: 'pen', crp: 'con', ct: 'trab', cpt: 'trab', csc: 'com', ccom: 'com', cpa: 'adm', cpta: 'adm', lgt: 'fisc', cirs: 'fisc', circ: 'fisc', civa: 'fisc', cppt: 'fisc', rgicsf: 'banc', rjcs: 'banc', sorca: 'banc', rcc: 'banc', rcci: 'banc', persi: 'banc', smb: 'banc', cheque: 'banc', locfin: 'banc', factoring: 'banc', garfin: 'banc', segcred: 'banc', rcp: 'pc', losj: 'pc', citel: 'pc' };
+var EXR_DIP_DISC = { tue: 'ue', tfue: 'ue', cdfue: 'ue', cpc: 'pc', cpp: 'pp', cp: 'pen', crp: 'con', ct: 'trab', cpt: 'trab', csc: 'com', ccom: 'com', cpa: 'adm', cpta: 'adm', lgt: 'fisc', cirs: 'fisc', circ: 'fisc', civa: 'fisc', cppt: 'fisc', rgicsf: 'banc', rjcs: 'banc', sorca: 'banc', rcc: 'banc', rcci: 'banc', persi: 'banc', smb: 'banc', cheque: 'banc', locfin: 'banc', factoring: 'banc', garfin: 'banc', segcred: 'banc', rcp: 'pc', losj: 'pc', citel: 'pc' };
 function exrTipo(t) {
   var n = norm(t);
   if ((n.match(/(^|\n)\s*[a-d]\)\s/g) || []).length >= 3 && /assinale|escolha|selecione|indique a (opcao|resposta)|verdadeir|correta/.test(n)) return 'multipla';
@@ -18621,6 +18961,8 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-ue', data: '2026-11-28', tit: 'Nova disciplina: Direito da União Europeia', txt: 'Oito temas de matéria explicada, quatro casos práticos com resolução-modelo, 44 perguntas e 19 termos no glossário. O TUE, o TFUE e a Carta dos Direitos Fundamentais já estão em texto integral na Biblioteca.', go: 'guias', bt: 'Ver a matéria' },
+  { id: 'n-jur', data: '2026-11-28', tit: 'Jurisprudência essencial', txt: '34 acórdãos de referência do Tribunal de Justiça da UE e do Tribunal Constitucional, resumidos em linguagem simples e com ligação ao texto oficial.', go: 'jurisprudencia', bt: 'Ver os acórdãos' },
   { id: 'n-adm', data: '2026-11-28', tit: 'Direito Administrativo completo', txt: 'Sete temas de matéria explicada (da organização ao contencioso no CPTA), cinco casos práticos com resolução-modelo, 40 novas perguntas e 18 termos no glossário.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-emb', data: '2026-11-28', tit: 'Programa de embaixadores', txt: 'Convide colegas com a sua ligação pessoal, suba de patamar (Bronze, Prata e Ouro) e ganhe distintivos no perfil. Há textos prontos para Instagram, TikTok e WhatsApp.', go: 'embaixadores', bt: 'Ver o programa' },
   { id: 'n-feedback', data: '2026-11-28', tit: 'Reportar erros e sugestões', txt: 'Encontrou um erro ou tem uma ideia? Use «Reportar erro ou sugestão» no menu da conta ou no botão da comunidade. Em todas as páginas há também uma seta para voltar à página anterior.', act: 'fb-abrir', bt: 'Enviar uma sugestão' },
@@ -19294,6 +19636,110 @@ A['rf-enviar'] = function (el) {
   return _rfEnviarEMB(el);
 };
 
+/* ===== LEXDESK — Jurisprudência essencial (sumários em texto original do LEXDESK, com ligação ao texto oficial) ===== */
+var JURIS = [];
+(function () {
+  function J(trib, proc, data, nome, disc, temas, sum, url) { JURIS.push({ id: (trib + '-' + proc).replace(/[^A-Za-z0-9]+/g, '-').toLowerCase(), trib: trib, proc: proc, data: data, nome: nome, disc: disc, temas: temas, sum: sum, url: url }); }
+  var EU = function (celex) { return 'https://eur-lex.europa.eu/legal-content/PT/TXT/?uri=CELEX:' + celex; };
+  var TC = function (n, a) { return 'https://www.tribunalconstitucional.pt/tc/acordaos/' + a + ('000' + n).slice(-4) + '.html'; };
+
+  /* Tribunal de Justiça da União Europeia */
+  J('TJUE', '26/62', '1963-02-05', 'Van Gend en Loos', 'ue', ['efeito direto', 'ordem jurídica própria'],
+    'Uma empresa neerlandesa invocou diretamente o Tratado contra um aumento de direitos aduaneiros. O Tribunal afirmou que o direito comunitário constitui uma nova ordem jurídica, cujos sujeitos são também os particulares, e que normas claras, precisas e incondicionais dos Tratados podem ser invocadas pelos particulares perante os tribunais nacionais (efeito direto).', EU('61962CJ0026'));
+  J('TJUE', '6/64', '1964-07-15', 'Costa c. ENEL', 'ue', ['primado'],
+    'A propósito da nacionalização da eletricidade em Itália, o Tribunal afirmou que uma lei nacional posterior não pode prevalecer sobre o direito comunitário: ao aderirem, os Estados limitaram os seus direitos soberanos, e o direito originado nos Tratados não pode ser afastado por normas internas, sob pena de perder o seu caráter comum.', EU('61964CJ0006'));
+  J('TJUE', '11/70', '1970-12-17', 'Internationale Handelsgesellschaft', 'ue', ['primado', 'direitos fundamentais'],
+    'O primado abrange também as normas constitucionais nacionais: a validade de um ato comunitário não pode ser apreciada à luz da Constituição de um Estado-Membro. Em contrapartida, o Tribunal assegura o respeito dos direitos fundamentais enquanto princípios gerais de direito, inspirados nas tradições constitucionais comuns.', EU('61970CJ0011'));
+  J('TJUE', '25/62', '1963-07-15', 'Plaumann', 'ue', ['recurso de anulação', 'legitimidade'],
+    'Fixou o critério da afetação individual: um particular só é individualmente afetado por um ato que não lhe é dirigido quando este o atinge em razão de qualidades que lhe são próprias ou de uma situação de facto que o distingue de todas as outras pessoas. Este teste restritivo condiciona até hoje o acesso dos particulares ao recurso de anulação (art. 263.º do TFUE).', EU('61962CJ0025'));
+  J('TJUE', '8/74', '1974-07-11', 'Dassonville', 'ue', ['livre circulação de mercadorias', 'medidas de efeito equivalente'],
+    'Definiu de forma ampla as medidas de efeito equivalente a restrições quantitativas: qualquer regulamentação comercial dos Estados suscetível de entravar, direta ou indiretamente, atual ou potencialmente, o comércio entre Estados-Membros (art. 34.º do TFUE).', EU('61974CJ0008'));
+  J('TJUE', '41/74', '1974-12-04', 'Van Duyn', 'ue', ['efeito direto', 'diretivas'],
+    'Reconheceu pela primeira vez que disposições de uma diretiva podem ter efeito direto, sob pena de se reduzir o efeito útil de um ato que vincula os Estados quanto ao resultado. Admitiu ainda que os Estados mantêm uma margem para invocar a ordem pública, a interpretar restritivamente.', EU('61974CJ0041'));
+  J('TJUE', '43/75', '1976-04-08', 'Defrenne II', 'ue', ['efeito direto horizontal', 'igualdade salarial'],
+    'Uma hospedeira de bordo invocou contra o empregador o princípio da igualdade de remuneração entre homens e mulheres. O Tribunal admitiu o efeito direto desta norma do Tratado também nas relações entre particulares (efeito horizontal), limitando no tempo os efeitos do acórdão por razões de segurança jurídica.', EU('61975CJ0043'));
+  J('TJUE', '106/77', '1978-03-09', 'Simmenthal', 'ue', ['primado', 'juiz nacional'],
+    'O juiz nacional deve aplicar integralmente o direito da União e deixar por aplicar, por sua própria autoridade, qualquer norma interna contrária, anterior ou posterior, sem ter de esperar pela sua eliminação pelo legislador ou pelo tribunal constitucional.', EU('61977CJ0106'));
+  J('TJUE', '148/78', '1979-04-05', 'Ratti', 'ue', ['diretivas', 'prazo de transposição'],
+    'Uma diretiva só pode ser invocada pelos particulares depois de esgotado o prazo de transposição. O Estado que não transpôs a diretiva a tempo não pode opor aos particulares o seu próprio incumprimento.', EU('61978CJ0148'));
+  J('TJUE', '120/78', '1979-02-20', 'Cassis de Dijon', 'ue', ['reconhecimento mútuo', 'exigências imperativas'],
+    'A Alemanha impedia a venda de um licor francês por não atingir o teor alcoólico mínimo nacional. O Tribunal consagrou o princípio do reconhecimento mútuo: um produto legalmente fabricado e comercializado num Estado-Membro deve, em princípio, ser admitido nos outros, salvo exigências imperativas de interesse geral, proporcionadas.', EU('61978CJ0120'));
+  J('TJUE', '283/81', '1982-10-06', 'CILFIT', 'ue', ['reenvio prejudicial', 'ato claro'],
+    'Definiu quando um tribunal nacional de última instância fica dispensado de suscitar o reenvio prejudicial: se a questão for irrelevante, se já tiver sido decidida pelo Tribunal de Justiça ou se a interpretação correta se impuser com tal evidência que não deixe lugar a dúvida razoável (doutrina do ato claro).', EU('61981CJ0283'));
+  J('TJUE', '294/83', '1986-04-23', 'Os Verdes c. Parlamento', 'ue', ['comunidade de direito', 'recurso de anulação'],
+    'Afirmou que a Comunidade é uma comunidade de direito, na qual nem os Estados nem as instituições escapam ao controlo da conformidade dos seus atos com a carta constitucional de base que é o Tratado, admitindo por isso o recurso de anulação contra atos do Parlamento Europeu.', EU('61983CJ0294'));
+  J('TJUE', '152/84', '1986-02-26', 'Marshall', 'ue', ['diretivas', 'efeito direto vertical'],
+    'Uma diretiva não pode, por si só, criar obrigações para um particular, pelo que não pode ser invocada contra ele: o efeito direto das diretivas é apenas vertical, contra o Estado, entendido em sentido amplo (incluindo entidades públicas que atuem como empregadoras).', EU('61984CJ0152'));
+  J('TJUE', '314/85', '1987-10-22', 'Foto-Frost', 'ue', ['reenvio prejudicial', 'invalidade'],
+    'Os tribunais nacionais podem concluir pela validade de um ato da União, mas não têm competência para o declarar inválido: se duvidarem da sua validade, devem submeter a questão ao Tribunal de Justiça.', EU('61985CJ0314'));
+  J('TJUE', 'C-106/89', '1990-11-13', 'Marleasing', 'ue', ['interpretação conforme'],
+    'O juiz nacional deve interpretar o direito interno, tanto quanto possível, à luz da letra e da finalidade da diretiva, mesmo em litígios entre particulares e mesmo que a norma interna seja anterior à diretiva (princípio da interpretação conforme).', EU('61989CJ0106'));
+  J('TJUE', 'C-213/89', '1990-06-19', 'Factortame', 'ue', ['tutela cautelar', 'primado'],
+    'Um tribunal nacional que só esteja impedido de decretar medidas provisórias por uma regra de direito interno deve afastar essa regra, para garantir a plena eficácia dos direitos conferidos pelo direito comunitário.', EU('61989CJ0213'));
+  J('TJUE', 'C-6/90 e C-9/90', '1991-11-19', 'Francovich', 'ue', ['responsabilidade do Estado'],
+    'Trabalhadores italianos ficaram sem os salários em atraso porque a Itália não transpôs uma diretiva de proteção em caso de insolvência do empregador. O Tribunal afirmou que o Estado é responsável pelos danos causados aos particulares por violações do direito da União que lhe sejam imputáveis.', EU('61990CJ0006'));
+  J('TJUE', 'C-267/91 e C-268/91', '1993-11-24', 'Keck e Mithouard', 'ue', ['livre circulação de mercadorias', 'modalidades de venda'],
+    'Restringiu a fórmula Dassonville: as disposições nacionais que limitam ou proíbem certas modalidades de venda (por exemplo, a revenda com prejuízo) não entravam o comércio entre Estados se se aplicarem a todos os operadores e afetarem da mesma forma, de direito e de facto, produtos nacionais e importados.', EU('61991CJ0267'));
+  J('TJUE', 'C-415/93', '1995-12-15', 'Bosman', 'ue', ['livre circulação de trabalhadores', 'desporto'],
+    'As regras das federações desportivas que exigiam uma indemnização de transferência no fim do contrato e as quotas de jogadores estrangeiros de outros Estados-Membros violavam a livre circulação de trabalhadores (art. 45.º do TFUE).', EU('61993CJ0415'));
+  J('TJUE', 'C-46/93 e C-48/93', '1996-03-05', 'Brasserie du Pêcheur e Factortame III', 'ue', ['responsabilidade do Estado'],
+    'Precisou os pressupostos da responsabilidade do Estado por violação do direito da União, aplicáveis também ao legislador: norma destinada a conferir direitos aos particulares, violação suficientemente caracterizada e nexo de causalidade direto entre a violação e o dano.', EU('61993CJ0046'));
+  J('TJUE', 'C-224/01', '2003-09-30', 'Köbler', 'ue', ['responsabilidade do Estado', 'decisões judiciais'],
+    'O princípio da responsabilidade do Estado aplica-se também quando a violação do direito da União resulta de uma decisão de um tribunal de última instância, desde que a violação seja manifesta.', EU('62001CJ0224'));
+  J('TJUE', 'C-144/04', '2005-11-22', 'Mangold', 'ue', ['não discriminação', 'princípios gerais'],
+    'Reconheceu o princípio da não discriminação em razão da idade como princípio geral do direito da União, que o juiz nacional deve garantir, afastando normas internas contrárias, ainda antes de terminado o prazo de transposição da diretiva que o concretiza.', EU('62004CJ0144'));
+  J('TJUE', 'C-402/05 P e C-415/05 P', '2008-09-03', 'Kadi', 'ue', ['direitos fundamentais', 'direito internacional'],
+    'Os atos da União que executam resoluções do Conselho de Segurança da ONU estão sujeitos à fiscalização do respeito dos direitos fundamentais, como o direito de defesa e a tutela jurisdicional efetiva: as obrigações internacionais não podem afastar os princípios constitucionais da União.', EU('62005CJ0402'));
+  J('TJUE', 'C-555/07', '2010-01-19', 'Kücükdeveci', 'ue', ['não discriminação', 'efeito horizontal'],
+    'O juiz nacional, num litígio entre particulares, deve afastar uma norma interna contrária ao princípio da não discriminação em razão da idade, tal como concretizado por uma diretiva, sem estar obrigado a reenviar previamente ao Tribunal de Justiça.', EU('62007CJ0555'));
+  J('TJUE', 'C-34/09', '2011-03-08', 'Ruiz Zambrano', 'ue', ['cidadania da União'],
+    'O Estado-Membro não pode recusar a autorização de residência e de trabalho a um nacional de país terceiro que tem a cargo filhos menores cidadãos da União, se isso os obrigar a abandonar o território da União e os privar do gozo efetivo do essencial dos direitos de cidadãos (art. 20.º do TFUE).', EU('62009CJ0034'));
+  J('TJUE', 'C-617/10', '2013-02-26', 'Åkerberg Fransson', 'ue', ['Carta dos Direitos Fundamentais', 'âmbito de aplicação'],
+    'A Carta aplica-se aos Estados-Membros sempre que estes atuem no âmbito do direito da União (art. 51.º da Carta), por exemplo ao sancionarem fraudes ao IVA, que afetam recursos próprios da União. Aplicou o princípio ne bis in idem a sanções fiscais e penais.', EU('62010CJ0617'));
+  J('TJUE', 'C-131/12', '2014-05-13', 'Google Spain', 'ue', ['proteção de dados', 'direito a ser esquecido'],
+    'O operador de um motor de pesquisa é responsável pelo tratamento de dados pessoais que efetua e pode ser obrigado a suprimir da lista de resultados ligações para informações sobre uma pessoa que se tenham tornado inadequadas ou excessivas, à luz dos arts. 7.º e 8.º da Carta.', EU('62012CJ0131'));
+  J('TJUE', 'C-64/16', '2018-02-27', 'Associação Sindical dos Juízes Portugueses', 'ue', ['Estado de direito', 'independência judicial'],
+    'Num reenvio do Supremo Tribunal Administrativo sobre cortes salariais aos juízes portugueses, o Tribunal concluiu que essas reduções gerais e temporárias não violavam a independência judicial, mas afirmou que o art. 19.º, n.º 1, do TUE obriga os Estados a garantir a independência dos tribunais que possam aplicar direito da União.', EU('62016CJ0064'));
+
+  /* Tribunal Constitucional (Portugal) */
+  J('TC', 'Acórdão n.º 353/2012', '2012-07-05', 'Suspensão dos subsídios de férias e de Natal', 'con', ['igualdade proporcional', 'efeitos da declaração'],
+    'Declarou inconstitucional a suspensão dos subsídios de férias e de Natal de trabalhadores do setor público e pensionistas, por violação do princípio da igualdade na repartição dos encargos públicos, mas restringiu os efeitos da declaração para não os aplicar ao ano de 2012 (art. 282.º, n.º 4, da CRP).', TC(353, 2012));
+  J('TC', 'Acórdão n.º 187/2013', '2013-04-05', 'Orçamento do Estado para 2013', 'con', ['igualdade', 'proporcionalidade', 'fiscalização sucessiva'],
+    'Apreciou várias normas do Orçamento de 2013 e declarou inconstitucionais, entre outras, a suspensão do subsídio de férias de trabalhadores públicos e pensionistas e a contribuição sobre subsídios de doença e desemprego, por violação da igualdade e da proporcionalidade.', TC(187, 2013));
+  J('TC', 'Acórdão n.º 474/2013', '2013-08-29', 'Requalificação de trabalhadores em funções públicas', 'con', ['segurança no emprego', 'tutela da confiança', 'fiscalização preventiva'],
+    'Em fiscalização preventiva pedida pelo Presidente da República, pronunciou-se pela inconstitucionalidade do regime que permitia fazer cessar o vínculo de trabalhadores públicos colocados em requalificação, por violação da garantia da segurança no emprego (art. 53.º da CRP), da proporcionalidade e da tutela da confiança.', TC(474, 2013));
+  J('TC', 'Acórdão n.º 413/2014', '2014-05-30', 'Orçamento do Estado para 2014', 'con', ['igualdade', 'proporcionalidade'],
+    'Declarou inconstitucionais, entre outras, as reduções remuneratórias aplicadas aos trabalhadores do setor público a partir de determinado valor, por violarem o princípio da igualdade proporcional, numa altura em que os sacrifícios exigidos a esse grupo se tinham agravado.', TC(413, 2014));
+  J('TC', 'Acórdão n.º 225/2018', '2018-04-24', 'Gestação de substituição', 'con', ['direitos fundamentais', 'identidade pessoal'],
+    'Em fiscalização sucessiva, declarou inconstitucionais várias normas da Lei da Procriação Medicamente Assistida sobre gestação de substituição (por exemplo, a falta de direito de arrependimento da gestante até à entrega da criança) e a regra do anonimato absoluto dos dadores, por violação do direito à identidade pessoal.', TC(225, 2018));
+  J('TC', 'Acórdão n.º 123/2021', '2021-03-15', 'Morte medicamente assistida', 'con', ['direito à vida', 'determinabilidade da lei'],
+    'Em fiscalização preventiva, o Tribunal entendeu que o direito à vida não impede, em absoluto, o legislador de regular a antecipação da morte a pedido, mas pronunciou-se pela inconstitucionalidade do decreto por insuficiente densidade normativa de conceitos como «lesão definitiva de gravidade extrema».', TC(123, 2021));
+})();
+
+var JUR_TRIB = { TJUE: 'Tribunal de Justiça da UE', TC: 'Tribunal Constitucional' };
+function jurData(d) { var p = d.split('-'); return p[2] + '.' + p[1] + '.' + p[0]; }
+function jurLista() {
+  var q = norm(S.jurQ || '').trim(), tf = S.jurT || 'Todos';
+  var lista = JURIS.filter(function (j) { return (tf === 'Todos' || j.trib === tf) && (!q || norm(j.nome + ' ' + j.proc + ' ' + j.temas.join(' ') + ' ' + j.sum).indexOf(q) >= 0); })
+    .sort(function (a, b) { return a.trib === b.trib ? (a.data < b.data ? -1 : 1) : (a.trib < b.trib ? 1 : -1); });
+  return lista.length ? lista.map(jurCard).join('') : '<div class="empty">Nenhum acórdão corresponde à pesquisa.</div>';
+}
+function jurCard(j) {
+  return '<article class="card jur" id="jur-' + j.id + '"><div class="jur-h"><span class="chip">' + esc(j.trib) + '</span><span class="jur-d">' + esc(j.proc) + ' · ' + jurData(j.data) + '</span></div>' +
+    '<h2>' + esc(j.nome) + '</h2><p>' + (typeof leiLinkify === 'function' ? leiLinkify(j.sum) : esc(j.sum)) + '</p>' +
+    '<div class="jur-f">' + j.temas.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '<a class="btn sm ghost" href="' + j.url + '" target="_blank" rel="noopener">Texto oficial ' + I.ext + '</a></div></article>';
+}
+function vJurisprudencia() {
+  var tf = S.jurT || 'Todos';
+  var h = '<div class="head"><div><span class="eyebrow">Aprender</span><h1>Jurisprudência essencial</h1><p class="sub">Os acórdãos que qualquer estudante deve conhecer, resumidos em linguagem simples, com ligação ao texto oficial.</p></div></div>' +
+    '<div class="row"><label class="search">' + I.search + '<span class="sr">Pesquisar acórdãos</span><input type="search" placeholder="Pesquisar por nome, processo ou tema (ex.: primado, Francovich)…" value="' + esc(S.jurQ || '') + '" data-in="jurq"></label></div>' +
+    '<div class="seg" role="group" aria-label="Filtrar por tribunal">' + ['Todos', 'TJUE', 'TC'].map(function (t) { return '<button class="' + (tf === t ? 'on' : '') + '" data-a="jur-t" data-id="' + t + '">' + (t === 'Todos' ? 'Todos' : JUR_TRIB[t]) + '</button>'; }).join('') + '</div>' +
+    '<div class="jur-l" id="jurlist">' + jurLista() + '</div>' +
+    '<div class="note">Os sumários são explicações de estudo escritas pelo LEXDESK; confirme sempre o texto integral na fonte oficial.</div>';
+  return h;
+}
+A['jur-t'] = function (el) { S.jurT = el.dataset.id; render(); };
+
 /* ---------- MAPA DO PROCESSO PENAL (fases, quem decide, prazos e reações) ---------- */
 var MPP = [
   { id: 'not', nome: 'Notícia do crime', curto: 'Notícia', quem: 'Ministério Público e órgãos de polícia criminal', tema: 'queixa',
@@ -19467,6 +19913,7 @@ var N2 = {
       ['glossario', 'Glossário jurídico', 'Os conceitos explicados em linguagem simples', 'glos'],
       ['mapapp', 'Mapa do processo penal', 'Fases, prazos e reações num só ecrã', 'layers'],
       ['mapapc', 'Mapa do processo declarativo', 'Da petição ao recurso, com prazos', 'layers'],
+      ['jurisprudencia', 'Jurisprudência essencial', 'Acórdãos de referência resumidos', 'scale'],
       ['atualidade', 'Atualidade jurídica', 'Novas leis, acórdãos e notícias', 'news']] },
     { id: 'praticar', nome: 'Praticar', ic: 'target', cor: 'c3', lema: 'Testar o que sabe', itens: [
       ['exames', 'Simulador de exames', 'Perguntas com correção e base legal', 'check'],
@@ -19507,7 +19954,7 @@ function n2Menu(g) {
 }
 /* ---------- grupos da barra superior por fase (mesmo desenho para todas) ---------- */
 var N2_DESC = {
-  guias: 'Guias por tema, com esquemas e exemplos resolvidos', glossario: 'Os conceitos explicados em linguagem simples', atualidade: 'Novas leis, acórdãos e notícias',
+  guias: 'Guias por tema, com esquemas e exemplos resolvidos', glossario: 'Os conceitos explicados em linguagem simples', atualidade: 'Novas leis, acórdãos e notícias', jurisprudencia: 'Acórdãos de referência resumidos',
   mapapp: 'Fases, prazos e reações num só ecrã', mapapc: 'Da petição ao recurso, com prazos', exames: 'Perguntas com correção e base legal', casos: 'Hipóteses com método e resolução-modelo',
   flashcards: 'Repetição espaçada para memorizar', calcheranca: 'Legítima e quota disponível, passo a passo', calculadoras: 'Custas, juros, prazos, crédito, penas, IMT',
   minutas: 'Peças processuais, cartas e contratos', prazos: 'Contagem com férias judiciais, feriados e multa', agenda: 'Julgamentos, audiências, reuniões e lembretes',
@@ -19519,15 +19966,15 @@ var N2_IC = { prazos: 'hour', agenda: 'cal', ordem: 'badge', dissertacao: 'cap',
 function n2It(k) { if (k === 'salas') return ['salas', 'Salas de estudo', N2_DESC.salas, 'door']; return [k, NAV[k] ? NAV[k][0] : k, N2_DESC[k] || '', N2_IC[k] || (NAV[k] ? NAV[k][1] : 'grid')]; }
 var N2_PERFIL = {
   licd: [{ id: 'passo', curto: 'Próximo', nome: 'Próximo passo', ic: 'target', cor: 'c1', lema: 'Estágio, mestrado ou concursos', v: ['ordem', 'prazos', 'calculadoras', 'minutas', 'workspaces'] },
-    { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Rever a matéria', v: ['guias', 'glossario', 'casos', 'exames', 'atualidade'] }],
+    { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Rever a matéria', v: ['guias', 'glossario', 'casos', 'exames', 'jurisprudencia', 'atualidade'] }],
   mest: [{ id: 'invest', curto: 'Investigação', nome: 'Investigação', ic: 'cap', cor: 'c1', lema: 'A sua dissertação', v: ['dissertacao', 'workspaces', 'apontamentos', 'atualidade'] },
-    { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Consultar a matéria', v: ['guias', 'glossario', 'casos'] }],
+    { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Consultar a matéria', v: ['guias', 'glossario', 'casos', 'jurisprudencia'] }],
   estag: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
-    { id: 'prep', curto: 'Ordem', nome: 'Preparação', ic: 'target', cor: 'c3', lema: 'Exame de acesso à Ordem', v: ['ordem', 'casos', 'exames', 'guias', 'atualidade'] }],
+    { id: 'prep', curto: 'Ordem', nome: 'Preparação', ic: 'target', cor: 'c3', lema: 'Exame de acesso à Ordem', v: ['ordem', 'casos', 'exames', 'guias', 'jurisprudencia', 'atualidade'] }],
   prof: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
-    { id: 'consulta', nome: 'Consulta', ic: 'book', cor: 'c2', lema: 'Estar a par', v: ['atualidade', 'guias', 'glossario', 'mapapp', 'mapapc'] }],
+    { id: 'consulta', nome: 'Consulta', ic: 'book', cor: 'c2', lema: 'Estar a par', v: ['atualidade', 'jurisprudencia', 'guias', 'glossario', 'mapapp', 'mapapc'] }],
   doc: [{ id: 'ensino', nome: 'Ensino', ic: 'pen', cor: 'c1', lema: 'Preparar e dar aulas', v: ['docente', 'casos', 'exames', 'salas'] },
-    { id: 'aprender', nome: 'Matéria', ic: 'book', cor: 'c2', lema: 'Guias e conceitos', v: ['guias', 'glossario', 'atualidade'] }]
+    { id: 'aprender', nome: 'Matéria', ic: 'book', cor: 'c2', lema: 'Guias e conceitos', v: ['guias', 'glossario', 'jurisprudencia', 'atualidade'] }]
 };
 function n2Grupos() {
   var t = tipoPerfil(), def = N2_PERFIL[t]; if (!def) return N2.grupos;
@@ -20052,7 +20499,7 @@ A['tema'] = function () { var n = temaEscuro() ? 'claro' : 'escuro'; lsSet('lexd
 try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (!lsGet('lexdesk_tema')) temaAplicar(temaPref()); }); } catch (e) { }
 
 /* ---------- INTERATIVIDADE: animações, gráficos, pesquisa rápida (Ctrl+K), arrastar e largar ---------- */
-var VIEW_LBL = { painel: ['Início', I.grid], guias: ['Matéria explicada', I.book], guia: ['Guia de estudo', I.book], glossario: ['Glossário jurídico', I.book], mapapp: ['Mapa do processo penal', I.book], mapapc: ['Mapa do processo declarativo', I.book], calculadoras: ['Calculadoras jurídicas', I.calc || I.grid], calcheranca: ['Calculadora da herança', I.grid], meet: ['LexDesk Meet', I.grid], reputacao: ['Reputação', I.badge], flashcards: ['Flashcards', I.layers], aula: ['Sala de aula', I.note], lei: ['Texto integral da lei', I.book], atualidade: ['Atualidade jurídica', I.news], biblioteca: ['Biblioteca jurídica', I.book], instituicoes: ['Instituições', I.uni], workspaces: ['Legal Workspaces', I.folder], minutas: ['Gerador de minutas', I.file], cadeiras: ['Cadeiras', I.layers], apontamentos: ['Apontamentos', I.note], exames: ['Estudar e praticar', I.check], casos: ['Casos práticos', I.scale], connect: ['Mentoria e explicações', I.users], chat: ['Chat da comunidade', I.chat], mensagens: ['Mensagens', I.mail], salas: ['Salas de estudo', I.door], prazos: ['Contador de prazos', I.hour], agenda: ['Agenda de diligências', I.cal], dissertacao: ['Dissertação', I.cap], ordem: ['Treino para a Ordem', I.badge], docente: ['Ensino', I.pen] };
+var VIEW_LBL = { painel: ['Início', I.grid], guias: ['Matéria explicada', I.book], guia: ['Guia de estudo', I.book], glossario: ['Glossário jurídico', I.book], mapapp: ['Mapa do processo penal', I.book], mapapc: ['Mapa do processo declarativo', I.book], calculadoras: ['Calculadoras jurídicas', I.calc || I.grid], calcheranca: ['Calculadora da herança', I.grid], meet: ['LexDesk Meet', I.grid], reputacao: ['Reputação', I.badge], flashcards: ['Flashcards', I.layers], aula: ['Sala de aula', I.note], lei: ['Texto integral da lei', I.book], atualidade: ['Atualidade jurídica', I.news], jurisprudencia: ['Jurisprudência essencial', I.scale], biblioteca: ['Biblioteca jurídica', I.book], instituicoes: ['Instituições', I.uni], workspaces: ['Legal Workspaces', I.folder], minutas: ['Gerador de minutas', I.file], cadeiras: ['Cadeiras', I.layers], apontamentos: ['Apontamentos', I.note], exames: ['Estudar e praticar', I.check], casos: ['Casos práticos', I.scale], connect: ['Mentoria e explicações', I.users], chat: ['Chat da comunidade', I.chat], mensagens: ['Mensagens', I.mail], salas: ['Salas de estudo', I.door], prazos: ['Contador de prazos', I.hour], agenda: ['Agenda de diligências', I.cal], dissertacao: ['Dissertação', I.cap], ordem: ['Treino para a Ordem', I.badge], docente: ['Ensino', I.pen] };
 var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
 
 /* ===== animação de entrada e contadores ===== */
@@ -20301,7 +20748,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='ff6ccc721d02';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='3560cf5d63e6';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
