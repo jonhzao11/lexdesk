@@ -2251,6 +2251,42 @@ body.bvp .main>.topbar{display:none!important}
 .ms-col{display:flex;flex-direction:column;gap:16px;min-width:0}
 .ms-col>.ms-c:nth-child(2){animation-delay:.12s}.ms-col>.ms-c:nth-child(3){animation-delay:.2s}
 
+/* ===== Novidades do LEXDESK ===== */
+.nv{border-left:4px solid #C8962F;animation:msIn .5s cubic-bezier(.2,.8,.2,1) both}
+.nv-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nv-k{display:inline-flex;align-items:center;gap:7px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#A0781F}.nv-k svg{width:15px;height:15px}
+.nv-b{display:flex;flex-direction:column;gap:6px}.nv-b h3{margin:2px 0 0;font-family:var(--serif);font-size:20px}.nv-b p{margin:0;color:var(--muted);font-size:14px;line-height:1.55;max-width:820px}
+.nv-t{display:flex;align-items:center;gap:8px}
+.nv-tag{background:#C8962F;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px}
+.nv-d{font-size:12px;color:var(--muted)}
+.nv-min{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;border:1px dashed var(--line);border-radius:14px;font-size:13.5px;color:var(--muted)}
+.nv-min .nv-ic{color:#A0781F;display:inline-flex}.nv-min .nv-ic svg{width:16px;height:16px}.nv-min b{color:var(--ink)}
+.nv-min .lk{margin-left:auto}
+.nv-lista{display:flex;flex-direction:column;gap:14px}.nv-li{display:flex;flex-direction:column;gap:4px;padding-bottom:14px;border-bottom:1px solid var(--line)}.nv-li:last-child{border:0}.nv-li p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}.nv-li .lk{align-self:flex-start}
+/* ===== As minhas cadeiras ===== */
+.cdm-sub{font-size:12.5px;color:var(--muted)}
+.cdm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.cdm-c{display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:16px;background:var(--card,#fff);transition:transform .18s,box-shadow .18s,border-color .18s;animation:msIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.05s)}
+.cdm-c:hover{transform:translateY(-2px);box-shadow:0 12px 26px -16px rgba(14,18,34,.4);border-color:rgba(123,30,43,.3)}
+.cdm-c.sem{background:transparent;border-style:dashed}
+.cdm-top{display:flex;align-items:center;gap:10px;min-width:0}
+.cdm-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+.cdm-ic{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#7B1E2B,#1E3A5F);color:#fff;font-weight:800;font-family:var(--serif)}
+.cdm-c.sem .cdm-ic{background:rgba(120,128,150,.18);color:var(--muted)}
+.cdm-m{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cdm-m>div{display:flex;flex-direction:column;gap:3px}.cdm-m span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.cdm-m b{font-size:15px}.cdm-m .bar{height:5px}
+.cdm-m .bar i{animation:msBar 1s cubic-bezier(.2,.8,.2,1) both .2s}
+.cdm-next{display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:0 8px;padding:9px 12px;border-radius:12px;border:0;background:rgba(200,150,47,.1);font:inherit;color:inherit;cursor:pointer;transition:background .2s}
+.cdm-next:hover{background:rgba(200,150,47,.2)}
+.cdm-next span{grid-column:1;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:#A0781F;font-weight:800}.cdm-next b{grid-column:1;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cdm-next i{grid-column:2;grid-row:1/3;font-style:normal;color:#A0781F;transition:transform .2s}.cdm-next:hover i{transform:translateX(3px)}
+.cdm-s{font-size:12.5px;color:var(--muted)}
+.cdm-bt{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.cdm-vazio{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px;border:1px dashed var(--line);border-radius:14px;font-size:13.5px;color:var(--muted)}
+.cdm-filtro{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:13.5px;color:var(--muted)}
+.gu-d.cdm-foco{box-shadow:0 0 0 2px #C8962F;transition:box-shadow .4s}
+@media(max-width:520px){.cdm-g{grid-template-columns:1fr}.nv-b h3{font-size:18px}}
+.cdm>.row:first-child>div>h2::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--grad);margin-right:10px;vertical-align:2px}.cdm-sub{margin-left:20px}
+
 </style>
 </head>
 <body>
@@ -18137,6 +18173,109 @@ document.addEventListener('change', function (e) {
   else if (t.dataset.msUc) msMod(function (d) { d.ucs.forEach(function (x) { if (x.id === t.dataset.msUc) x.feita = t.checked; }); });
 });
 
+/* ===== LEXDESK — Início: «As minhas cadeiras» e «Novidades do LEXDESK» ===== */
+MODS.novidades = 'Novidades do LEXDESK';
+MODS.cadeirasmod = 'As minhas cadeiras';
+['lic', 'outro'].forEach(function (t) { var l = MOD_PERFIL[t]; if (l.indexOf('cadeirasmod') < 0) l.splice(Math.max(0, l.indexOf('kpis') + 1), 0, 'cadeirasmod'); });
+Object.keys(MOD_PERFIL).forEach(function (t) { if (MOD_PERFIL[t].indexOf('novidades') < 0) MOD_PERFIL[t].unshift('novidades'); });
+/* quem já personalizou o Início também recebe os blocos novos (uma vez) */
+var _modsAtivosI2 = modsAtivos;
+modsAtivos = function () {
+  var m = _modsAtivosI2(), t = tipoPerfil();
+  if (m.ordem.indexOf('novidades') < 0) m.ordem.unshift('novidades');
+  if ((t === 'lic' || t === 'outro') && m.ordem.indexOf('cadeirasmod') < 0) m.ordem.splice(Math.max(0, m.ordem.indexOf('kpis') + 1), 0, 'cadeirasmod');
+  if (t !== 'lic' && t !== 'outro' && m.hidden.indexOf('cadeirasmod') < 0) m.hidden = m.hidden.concat('cadeirasmod');
+  return m;
+};
+
+/* ---------- Novidades ---------- */
+var NOVIDADES = [
+  { id: 'n-cadeiras', data: '2026-11-28', tit: 'As suas cadeiras no Início', txt: 'Cada cadeira do seu plano aparece no Início, com o progresso nos guias, nos casos e nas perguntas, e acesso direto à matéria, aos casos, ao exame e aos flashcards dessa cadeira.', go: 'painel', alvo: 'cadeirasmod', bt: 'Ver as minhas cadeiras' },
+  { id: 'n-mestrado', data: '2026-11-27', tit: 'Painel da dissertação para o mestrado', txt: 'Contagem para a entrega, capítulos, reuniões com o orientador, escrita diária e bibliografia formatada em NP 405, ISO 690, APA 7, Chicago ou nota de rodapé.', go: 'dissertacao', bt: 'Abrir a dissertação' },
+  { id: 'n-minutas2', data: '2026-11-26', tit: '17 novas minutas e prazo calculado', txt: 'Minutas de trabalho, família e sucessões, contratos e sociedades. Nas peças com prazo legal, indique a data de início e o termo é calculado na hora.', go: 'minutas', bt: 'Ver minutas' },
+  { id: 'n-nav', data: '2026-11-26', tit: 'Navegação nova em todas as fases', txt: 'Licenciatura, mestrado, estágio, profissionais e docentes têm agora menus próprios, com descrição de cada ferramenta e a pesquisa rápida no botão da lupa.' },
+  { id: 'n-calc', data: '2026-11', tit: '12 calculadoras jurídicas', txt: 'Custas, juros de mora, prescrição, cúmulo de penas, IMT, crédito ao consumo e outras, com a base legal de cada cálculo.', go: 'calculadoras', bt: 'Abrir calculadoras' },
+  { id: 'n-exame', data: '2026-11', tit: 'Simulador com dificuldade e exame real', txt: 'Escolha a dificuldade e o número de perguntas, veja o esquema de resolução de cada uma e carregue um exame verdadeiro para treinar com um modelo de escrita.', go: 'exames', bt: 'Simular um exame' },
+  { id: 'n-pj', data: '2026-11', tit: 'Prática Judiciária', txt: 'Guias, casos e questões de Prática Judiciária, com ligação direta às minutas de cada peça.', go: 'guias', bt: 'Abrir guias' }
+];
+function novVisto() { return lsGet('lexdesk_nov_visto') || ''; }
+function novData(n) { if (n.data.length === 7) return 'Novembro de 2026'; var d = parseYmd(n.data); return d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }).replace('.', ''); }
+function modNovidades() {
+  var vis = novVisto(), i = NOVIDADES.findIndex(function (n) { return n.id === vis; }), novas = i < 0 ? NOVIDADES.length : i, n = NOVIDADES[0];
+  if (!novas) return '<div class="nv-min"><span class="nv-ic">' + I.spark + '</span><span>Última novidade: <b>' + esc(n.tit) + '</b></span><button class="lk" data-a="nv-todas">Ver todas as novidades</button></div>';
+  return '<section class="card nv"><div class="nv-h"><span class="nv-k">' + I.spark + 'Novidades do LEXDESK</span>' + (novas > 1 ? '<span class="chip wine">' + novas + ' novas</span>' : '') + '</div>' +
+    '<div class="nv-b"><div class="nv-t"><span class="nv-tag">Novidade</span><span class="nv-d">' + esc(novData(n)) + '</span></div><h3>' + esc(n.tit) + '</h3><p>' + esc(n.txt) + '</p>' +
+    '<div class="row" style="gap:8px">' + (n.go ? '<button class="btn sm wine" data-a="nv-ir" data-id="' + n.id + '">' + esc(n.bt || 'Experimentar') + ' →</button>' : '') + (novas > 1 ? '<button class="btn sm" data-a="nv-todas">Ver as ' + novas + ' novidades</button>' : '') + '<button class="btn sm ghost" data-a="nv-visto">Marcar como visto</button></div></div></section>';
+}
+A['nv-visto'] = function () { lsSet('lexdesk_nov_visto', NOVIDADES[0].id); render(); };
+A['nv-ir'] = function (el) {
+  var n = NOVIDADES.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!n) return;
+  lsSet('lexdesk_nov_visto', NOVIDADES[0].id); closeModal();
+  if (n.alvo) { render(); setTimeout(function () { var e = document.querySelector('.cdm'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
+  go(n.go);
+};
+A['nv-todas'] = function () {
+  var vis = novVisto(), i = NOVIDADES.findIndex(function (n) { return n.id === vis; }), novas = i < 0 ? NOVIDADES.length : i;
+  openModal('Novidades do LEXDESK', '<div class="nv-lista">' + NOVIDADES.map(function (n, k) {
+    return '<div class="nv-li"><div class="nv-t">' + (k < novas ? '<span class="nv-tag">Nova</span>' : '') + '<span class="nv-d">' + esc(novData(n)) + '</span></div><b>' + esc(n.tit) + '</b><p>' + esc(n.txt) + '</p>' + (n.go ? '<button class="lk" data-a="nv-ir" data-id="' + n.id + '">' + esc(n.bt || 'Experimentar') + ' →</button>' : '') + '</div>';
+  }).join('') + '</div>', '<button class="btn wine" data-a="nv-visto-fechar">Fechar</button>');
+};
+A['nv-visto-fechar'] = function () { lsSet('lexdesk_nov_visto', NOVIDADES[0].id); closeModal(); render(); };
+
+/* ---------- As minhas cadeiras ---------- */
+function cdmInfo(k, s) {
+  var G = guiasDe(k), lid = guiaLidos(), ts = (TEMAS[k] || []).filter(function (t) { return G[t[0]]; });
+  var gl = ts.filter(function (t) { return lid[k + '|' + t[0]]; }).length;
+  var cs = CASOS.filter(function (c) { return c.d === k; }), cf = cs.filter(function (c) { var st = Store.get('cs_' + c.id); return st && st.done; }).length;
+  var nq = QUESTOES.filter(function (q) { return q.d === k; }).length, pd = s.porD[k], ac = pd ? Math.round(100 * pd.ok / pd.t) : null;
+  var fc = typeof fcResumo === 'function' && nq ? fcResumo(k, 'todos') : null;
+  return { g: ts.length, gl: gl, c: cs.length, cf: cf, q: nq, ac: ac, fc: fc ? fc.due : 0, prox: ts.filter(function (t) { return !lid[k + '|' + t[0]]; })[0] };
+}
+function cdmLista() {
+  var mc = mpCadeiras(); if (mc) return mc;
+  var pu = perfilUser(), ano = pu && pu.ano; if (!ano) return null;
+  var sem = semAtual(), l = cads().filter(function (c) { return c.ano === ano && (c.sem === sem || !c.sem); }).map(function (c) { return { n: c.nome, k: cadParaDisc(c.nome) }; });
+  return cads().some(function (c) { return c.ano === ano; }) ? { ano: ano, sem: sem, l: l } : null;
+}
+function modCadeiras() {
+  var mc = cdmLista();
+  if (!mc) return '<section class="card cdm"><div class="row" style="justify-content:space-between;gap:8px"><h2>As minhas cadeiras</h2></div><div class="cdm-vazio"><span>Indique o ano e a faculdade, ou acrescente as suas cadeiras, para ter aqui um acesso direto à matéria, aos casos e aos exames de cada uma.</span><button class="btn sm wine" data-go="cadeiras">Escolher cadeiras</button></div></section>';
+  var s = stats(), l = mc.l.slice(0, 8);
+  var cards = l.map(function (c, i) {
+    if (!c.k || !DISC[c.k]) return '<div class="cdm-c sem" style="--i:' + i + '"><div class="cdm-top"><span class="cdm-ic">' + esc(c.n.charAt(0)) + '</span><b>' + esc(c.n) + '</b></div><span class="cdm-s">Ainda não há conteúdos desta cadeira no LEXDESK.</span><div class="cdm-bt"><button class="btn sm" data-go="apontamentos">Apontamentos</button><button class="btn sm" data-go="aula">Notas de aula</button></div></div>';
+    var x = cdmInfo(c.k, s), pg = x.g ? Math.round(100 * x.gl / x.g) : 0, pc = x.c ? Math.round(100 * x.cf / x.c) : 0;
+    var met = [['Guias', x.gl + '/' + x.g, pg], ['Casos', x.cf + '/' + x.c, pc], ['Acerto', x.ac == null ? '—' : x.ac + '%', x.ac || 0]];
+    return '<div class="cdm-c" style="--i:' + i + '"><div class="cdm-top"><span class="cdm-ic">' + esc(c.n.charAt(0)) + '</span><b title="' + esc(c.n) + '">' + esc(c.n) + '</b>' + (x.fc ? '<span class="chip gold" title="Flashcards para rever hoje">' + x.fc + ' por rever</span>' : '') + '</div>' +
+      '<div class="cdm-m">' + met.map(function (m) { return '<div><span>' + m[0] + '</span><b>' + m[1] + '</b><div class="bar"><i style="width:' + m[2] + '%"></i></div></div>'; }).join('') + '</div>' +
+      (x.prox ? '<button class="cdm-next" data-a="guia-abrir" data-id="' + c.k + '|' + x.prox[0] + '"><span>Próximo tema</span><b>' + esc(x.prox[1]) + '</b><i>→</i></button>' : (x.g ? '<span class="cdm-s">✓ Leu todos os guias desta cadeira.</span>' : '')) +
+      '<div class="cdm-bt">' + (x.g ? '<button class="btn sm" data-a="cdm-guias" data-id="' + c.k + '">Matéria</button>' : '') + (x.c ? '<button class="btn sm" data-a="cdm-casos" data-id="' + c.k + '">Casos</button>' : '') + (x.q ? '<button class="btn sm" data-a="mp-cad" data-id="' + c.k + '">Exame</button><button class="btn sm" data-a="cdm-fc" data-id="' + c.k + '">Flashcards</button>' : '') + '</div></div>';
+  }).join('');
+  return '<section class="card cdm"><div class="row" style="justify-content:space-between;gap:8px"><div><h2>As minhas cadeiras</h2><span class="cdm-sub">' + mc.ano + '.º ano · ' + mc.sem + '.º semestre</span></div><button class="btn sm" data-go="cadeiras">Plano e horário</button></div>' +
+    (l.length ? '<div class="cdm-g">' + cards + '</div>' + (mc.l.length > 8 ? '<button class="lk" data-go="cadeiras">+ ' + (mc.l.length - 8) + ' cadeiras · ver todas</button>' : '') : '<div class="cdm-vazio"><span>Não há cadeiras do ' + mc.sem + '.º semestre no seu plano.</span><button class="btn sm wine" data-go="cadeiras">Abrir «Cadeiras»</button></div>') + '</section>';
+}
+A['cdm-guias'] = function (el) { S.guFoco = el.dataset.id; go('guias'); setTimeout(function () { var n = DISC[S.guFoco] && DISC[S.guFoco].nome; [].some.call(document.querySelectorAll('.gu-d'), function (e) { var h = e.querySelector('h2'); if (h && h.textContent === n) { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); e.classList.add('cdm-foco'); return true; } }); }, 120); };
+A['cdm-casos'] = function (el) { S.csFoco = el.dataset.id; S.caseId = null; go('casos'); };
+A['cdm-fc'] = function (el) { S.fcCfg = { disc: el.dataset.id, tema: 'todos' }; go('flashcards'); };
+A['cdm-casos-todos'] = function () { S.csFoco = null; render(); };
+var _vCasosCDM = vCasos;
+vCasos = function () {
+  var k = S.csFoco; if (!k || !DISC[k]) return _vCasosCDM();
+  var orig = CASOS, h;
+  try { CASOS = orig.filter(function (c) { return c.d === k; }); h = _vCasosCDM(); } finally { CASOS = orig; }
+  return h.replace('<div class="grid"', '<div class="cdm-filtro"><span class="chip wine">' + esc(DISC[k].nome) + '</span><span>' + plural(orig.filter(function (c) { return c.d === k; }).length, 'caso', 'casos') + ' desta cadeira</span><button class="lk" data-a="cdm-casos-todos">Ver todos os casos</button></div><div class="grid"');
+};
+
+/* ---------- ligar ao Início ---------- */
+var _painelComporI2 = painelCompor;
+painelCompor = function (P, pf) {
+  var Q = {}; for (var k in P) Q[k] = P[k];
+  Q.novidades = modNovidades();
+  var t = tipoPerfil(); Q.cadeirasmod = t === 'lic' || t === 'outro' ? modCadeiras() : '';
+  return _painelComporI2(Q, pf);
+};
+var _goI2 = go;
+go = function (v) { if (v !== 'casos' && v !== 'caso') S.csFoco = null; return _goI2.apply(this, arguments); };
+
 /* ---------- MAPA DO PROCESSO PENAL (fases, quem decide, prazos e reações) ---------- */
 var MPP = [
   { id: 'not', nome: 'Notícia do crime', curto: 'Notícia', quem: 'Ministério Público e órgãos de polícia criminal', tema: 'queixa',
@@ -19144,7 +19283,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='309d821aa448';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='869c5f28953c';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
