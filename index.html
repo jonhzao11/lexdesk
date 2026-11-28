@@ -2320,6 +2320,25 @@ body.bvp .main>.topbar{display:none!important}
 .ms-vm.on span{transform:rotate(180deg) translateY(-1px)}
 .ms-vm-l{animation:msIn .35s cubic-bezier(.2,.8,.2,1) both}
 
+/* ===== O meu perfil (único) ===== */
+.pu-modal{max-width:720px!important}
+.pu{display:flex;flex-direction:column;gap:16px}
+.pu-prev{padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,#1E2A44,#3A1420);color:#fff;box-shadow:0 14px 30px -20px rgba(14,18,34,.6)}
+.pu-pl{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#E2C275}
+.pu-pc{display:flex;gap:14px;align-items:center;margin-top:8px}
+.pu-pc .pf-av{width:56px;height:56px;font-size:22px;flex:0 0 auto}
+.pu-pt{display:flex;flex-direction:column;gap:3px;min-width:0}.pu-pt b{font-size:17px}.pu-pt span{font-size:12.5px;opacity:.85}
+.pu-pt .est{align-self:flex-start;background:rgba(226,194,117,.18);color:#F1D99A;border-radius:99px;padding:2px 9px;font-weight:700;opacity:1}
+.pu-s{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--line);border-radius:16px}
+.pu-sh{display:flex;gap:12px;align-items:center}.pu-sh>div{display:flex;flex-direction:column}.pu-sh b{font-size:15.5px}.pu-sh span{font-size:12.5px;color:var(--muted)}
+.pu-n{flex:0 0 28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--wine-soft);color:var(--wine);font-weight:800;font-size:13px}
+.pu-nota{font-size:12.5px;color:var(--muted)}
+.pu-ck{font-size:14px;min-height:36px}
+.pu-redes summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:4px 0}.pu-redes .redes-f{margin-top:10px}
+#pu-acad{display:flex;flex-direction:column;gap:12px}
+@media(max-width:520px){.pu-s{padding:12px}.pu-prev{position:static}}
+body:has(#ov) #lx-fab{display:none!important}
+
 </style>
 </head>
 <body>
@@ -18223,6 +18242,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-perfil', data: '2026-11-28', tit: 'Um só «O meu perfil»', txt: 'O perfil público, a fase e o percurso académico estão agora numa única página, com pré-visualização de como os outros o veem e a escolha do que fica público.', act: 'pu-abrir', bt: 'Abrir o meu perfil' },
   { id: 'n-fab', data: '2026-11-28', tit: 'Acesso rápido à comunidade', txt: 'Um botão no canto inferior direito, em todas as páginas, abre as mensagens privadas, o chat da comunidade e as salas de estudo, com o número de mensagens por ler.' },
   { id: 'n-mest-uni', data: '2026-11-28', p: ['mest'], tit: 'A sua universidade e as suas disciplinas', txt: 'Escolha a universidade e o mestrado que frequenta: a fotografia da universidade aparece no destaque do Início. As disciplinas e seminários são seus, sem listas pré-definidas.', act: 'perfil-edit', bt: 'Editar o perfil do mestrado' },
   { id: 'n-cadeiras', data: '2026-11-28', p: ['lic', 'outro'], tit: 'As suas cadeiras no Início', txt: 'Cada cadeira do seu plano aparece no Início, com o progresso nos guias, nos casos e nas perguntas, e acesso direto à matéria, aos casos, ao exame e aos flashcards dessa cadeira.', go: 'painel', alvo: 'cadeirasmod', bt: 'Ver as minhas cadeiras' },
@@ -18322,7 +18342,7 @@ function msPerfilForm(p) {
   var sel = p.discMest || [];
   return '<label class="f">Universidade onde faz o mestrado<select class="in" id="pf-inst"><option value="">Escolha a universidade…</option><optgroup label="Ensino público">' + grp(true) + '</optgroup><optgroup label="Ensino privado">' + grp(false) + '</optgroup></select></label>' +
     '<label class="f">Mestrado<input class="in" id="pf-curso" list="pf-mcursos" maxlength="140" value="' + esc(p.curso && !/^Licenciatura/.test(p.curso) ? p.curso : '') + '" placeholder="Ex.: Mestrado em Ciências Jurídico-Forenses"><datalist id="pf-mcursos">' + MS_CURSOS.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></label>' +
-    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"><label class="f">Fase<select class="in" id="pf-ano"><option value="1"' + ((p.ano || 1) === 1 ? ' selected' : '') + '>1.º ano · parte curricular</option><option value="2"' + (p.ano === 2 ? ' selected' : '') + '>2.º ano · dissertação ou estágio</option></select></label>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"><label class="f">Ano do mestrado<select class="in" id="pf-ano"><option value="1"' + ((p.ano || 1) === 1 ? ' selected' : '') + '>1.º ano · parte curricular</option><option value="2"' + (p.ano === 2 ? ' selected' : '') + '>2.º ano · dissertação ou estágio</option></select></label>' +
     '<label class="f">Ano letivo<input class="in" id="pf-letivo" value="' + esc(p.letivo || '') + '" placeholder="Ex.: 2026/2027" maxlength="20"></label></div>' +
     '<fieldset class="disc"><legend>As minhas disciplinas e seminários</legend><div id="pf-discs" class="discs">' + (sel.length ? sel.map(function (d) { return '<label class="check"><input type="checkbox" name="pf-d" value="' + esc(d) + '" checked>' + esc(d) + '</label>'; }).join('') : '<span class="ms-vazio" id="pf-vazio">Ainda sem disciplinas. Escreva o nome de cada seminário ou unidade curricular, tal como consta do seu plano.</span>') + '</div>' +
     '<div class="row" style="margin-top:8px"><input class="in" id="pf-nova" placeholder="Ex.: Seminário de Direito da Responsabilidade Civil" maxlength="120" style="flex:1;min-height:38px"><button class="btn sm" data-a="pf-add" type="button">' + I.plus + 'Adicionar</button></div>' +
@@ -18418,6 +18438,133 @@ msUCs = function (d) {
   return h.slice(0, i) + '<button class="ms-vm' + (ab ? ' on' : '') + '" data-a="ms-uc-mais" aria-expanded="' + ab + '">' + (ab ? 'Ver menos' : 'Ver mais · ' + plural(n, 'disciplina', 'disciplinas')) + '<span aria-hidden="true">⌄</span></button>' + (ab ? '<div class="ms-vm-l">' + lista + '</div>' : '') + h.slice(j);
 };
 A['ms-uc-mais'] = function () { S.msUcAb = !S.msUcAb; render(); };
+
+/* ===== LEXDESK — «O meu perfil»: perfil público, fase e percurso académico num só formulário ===== */
+var PU_FASES = [['lic', 'Estudante de licenciatura'], ['licd', 'Licenciado/a'], ['mest', 'Mestrado ou doutoramento'], ['estag', 'Advogado/a estagiário/a'], ['advogado', 'Advogado/a'], ['profissional', 'Profissional do Direito'], ['doc', 'Docente'], ['outro', 'Outro']];
+function puTipo(f) { return f === 'advogado' || f === 'profissional' ? 'prof' : f; }
+function puEstado(f, ano) { return f === 'lic' ? 'ano' + Math.min(4, Math.max(1, ano || 1)) : { licd: 'licenciado', mest: 'mestrado', estag: 'estagiario', advogado: 'advogado', profissional: 'profissional', doc: 'docente', outro: 'outro' }[f]; }
+function puFaseAtual() { var t = tipoPerfil(); if (t === 'prof') return S.meuPerfil && S.meuPerfil.estado === 'advogado' ? 'advogado' : 'profissional'; return t; }
+function puInstSel(p, lbl) {
+  var grp = function (pub) { return INSTITUICOES.filter(function (i) { return pub ? i.tipo === 'Público' : i.tipo !== 'Público'; }).map(function (i) { return '<option value="' + i.id + '"' + (p.instId === i.id ? ' selected' : '') + '>' + esc(i.nome + (i.uo ? ' — ' + i.uo : '')) + ' (' + esc(i.local) + ')</option>'; }).join(''); };
+  return '<label class="f">' + lbl + '<select class="in" id="pf-inst"><option value="">Não indicar</option><optgroup label="Ensino público">' + grp(true) + '</optgroup><optgroup label="Ensino privado">' + grp(false) + '</optgroup></select></label>';
+}
+function puAcad(f, p) {
+  if (f === 'lic' || f === 'outro') return _perfilFormMS2(p);
+  if (f === 'mest') return msPerfilForm(p);
+  return puInstSel(p, f === 'doc' ? 'Instituição onde leciona (opcional)' : 'Faculdade onde se formou (opcional)') + '<span class="pu-nota">Nesta fase não há cadeiras a acompanhar: o Início mostra prazos, agenda, minutas e atualidade.</span>';
+}
+function puSec(n, tit, sub, corpo, id) { return '<section class="pu-s"' + (id ? ' id="' + id + '"' : '') + '><div class="pu-sh"><span class="pu-n">' + n + '</span><div><b>' + tit + '</b><span>' + sub + '</span></div></div>' + corpo + '</section>'; }
+function puForm(pub, p, f) {
+  var redes = (pub && pub.redes) || {}, gen = (pub && pub.genero) || 'm', h = '';
+  if (pub) h += '<div class="pu-prev" aria-live="polite"><span class="pu-pl">Como os outros me veem</span><div class="pu-pc"><span id="pf-prev">' + avHtml(Store.uid, pub.nome, 'pf-av') + '</span><div class="pu-pt"><b id="pu-pv-n"></b><span id="pu-pv-e" class="est"></span><span id="pu-pv-i"></span><span id="pu-pv-b"></span></div></div></div>';
+  else h += '<div class="note" style="padding:12px 14px">Sem sessão iniciada, o perfil fica só neste navegador. <button class="lk" data-a="login-open">Inicie sessão</button> para ter fotografia, apresentação e um perfil visível na comunidade.</div>';
+  if (pub) h += puSec(1, 'Sobre mim', 'O que os outros membros veem', '<div class="pf-top"><div style="display:flex;flex-direction:column;gap:8px"><label class="btn sm" style="cursor:pointer">Escolher fotografia<input type="file" id="pf-foto" accept="image/png,image/jpeg,image/webp" style="display:none"></label>' + (pub.avatar_url ? '<button type="button" class="btn sm danger" data-a="pf-foto-rm">Remover fotografia</button>' : '') + '<span style="font-size:12px;color:var(--muted)">PNG, JPG ou WEBP, até 2 MB.</span></div></div>' +
+    '<div class="row" style="gap:12px;align-items:flex-start"><label class="f" style="flex:2 1 220px">Nome a mostrar<input class="in" id="pf-nome" maxlength="80" value="' + esc(pub.nome || '') + '"></label><label class="f" style="flex:1 1 170px">Forma de tratamento<select class="in" id="pf-gen"><option value="m"' + (gen === 'm' ? ' selected' : '') + '>Masculino (ex.: Caloiro)</option><option value="f"' + (gen === 'f' ? ' selected' : '') + '>Feminino (ex.: Caloira)</option><option value="n"' + (gen === 'n' ? ' selected' : '') + '>Neutra (ex.: Caloiro/a)</option></select></label></div>' +
+    '<label class="f">Biografia <span id="pf-bio-n" style="font-weight:400;color:var(--muted)">' + (pub.bio || '').length + '/500</span><textarea class="in" id="pf-bio" maxlength="500" placeholder="O que estuda, áreas preferidas, objetivos profissionais…">' + esc(pub.bio || '') + '</textarea></label>' +
+    '<details class="pu-redes"' + (Object.keys(redes).length ? ' open' : '') + '><summary>Redes sociais (opcional)</summary><div class="redes-f">' + REDES.map(function (x) { return '<label class="f">' + x[1] + '<input class="in" id="pf-r-' + x[0] + '" value="' + esc(redes[x[0]] || '') + '" placeholder="' + (x[0] === 'site' ? 'https://…' : '@utilizador ou ligação') + '" maxlength="200"></label>'; }).join('') + '</div></details>');
+  h += puSec(pub ? 2 : 1, 'Percurso', 'A fase adapta o Início e os menus do LEXDESK', '<label class="f">Fase<select class="in" id="pu-fase">' + PU_FASES.map(function (x) { return '<option value="' + x[0] + '"' + (f === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label><div id="pu-acad">' + puAcad(f, p) + '</div>', 'pu-percurso');
+  if (pub) h += puSec(3, 'Privacidade', 'Escolha o que fica visível no perfil público', '<label class="check pu-ck"><input type="checkbox" id="pu-mfase"' + (pub.estado ? ' checked' : '') + '>Mostrar a fase junto ao meu nome</label><label class="check pu-ck"><input type="checkbox" id="pu-minst"' + (pub.inst_nome ? ' checked' : '') + '>Mostrar a instituição</label><span class="pu-nota">As disciplinas, o ano letivo e as notas são sempre privados.</span>');
+  return h;
+}
+function puLerAcad() {
+  var p = S.editPerfil || {}, g = function (id) { var e = $('#' + id); return e ? e.value : undefined; };
+  if (g('pf-inst') !== undefined) p.instId = g('pf-inst');
+  if (g('pf-curso') !== undefined) p.curso = g('pf-curso');
+  if (g('pf-ano') !== undefined) p.ano = Number(g('pf-ano')) || 1;
+  if (g('pf-letivo') !== undefined) p.letivo = g('pf-letivo');
+  var ds = [].map.call(document.querySelectorAll('input[name="pf-d"]:checked'), function (x) { return x.value; });
+  if ($('#pf-discs')) { if (S.puFaseAc === 'mest') p.discMest = ds; else p.disciplinas = ds; }
+  S.editPerfil = p; return p;
+}
+function puRedesenhar() { var f = $('#pu-fase').value, p = puLerAcad(); S.puFaseAc = f; var box = $('#pu-acad'); if (box) box.innerHTML = puAcad(f, p); puPrev(); }
+var _refreshPerfilFormPU = refreshPerfilForm;
+refreshPerfilForm = function () { if (S.puAberto && $('#pu-acad')) return puRedesenhar(); return _refreshPerfilFormPU(); };
+function puPrev() {
+  var n = $('#pu-pv-n'); if (!n) return;
+  var f = $('#pu-fase').value, ano = f === 'lic' && $('#pf-ano') ? Number($('#pf-ano').value) : 1, gen = $('#pf-gen') ? $('#pf-gen').value : 'm';
+  n.textContent = ($('#pf-nome') && $('#pf-nome').value.trim()) || 'O seu nome';
+  var e = $('#pu-pv-e'), est = $('#pu-mfase') && $('#pu-mfase').checked ? estadoTxt(puEstado(f, ano), gen) : ''; e.textContent = est; e.style.display = est ? '' : 'none';
+  var ii = $('#pf-inst'), inst = ii && ii.value && $('#pu-minst') && $('#pu-minst').checked ? instById(ii.value) : null, ie = $('#pu-pv-i'); ie.textContent = inst ? '🏛 ' + inst.nome : ''; ie.style.display = inst ? '' : 'none';
+  var b = $('#pu-pv-b'), bio = $('#pf-bio') ? $('#pf-bio').value.trim() : ''; b.textContent = bio.length > 110 ? bio.slice(0, 110) + '…' : bio; b.style.display = bio ? '' : 'none';
+}
+function puAbrir(opt) {
+  opt = opt || {};
+  var abrir = function (pub) {
+    var p = clone(perfil() || { id: 'perfil', kind: 'perfil', ano: 1, disciplinas: [] });
+    if (opt.inst) { p.instId = opt.inst; var i = instById(opt.inst); if (i && puFaseAtual() !== 'mest') p.curso = i.cursos[0].nome; }
+    if (tipoPerfil() === 'lic' && perfilUser() && perfilUser().ano && !perfil()) p.ano = perfilUser().ano;
+    var f = puFaseAtual(); S.editPerfil = p; S.puFaseAc = f; S.pfFoto = null; S.pfFotoRm = false;
+    openModal('O meu perfil', '<div class="pu">' + puForm(pub, p, f) + '</div>', '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="pu-save">Guardar perfil</button>');
+    S.puAberto = true; var m = $('#ov .modal'); if (m) m.classList.add('pu-modal');
+    puPrev();
+    if (opt.foco === 'percurso') setTimeout(function () { var s = $('#pu-percurso'); if (s) s.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 60);
+  };
+  if (sessaoAtiva()) carregarMeuPerfil().then(function (pub) { abrir(pub || null); }).catch(function () { abrir(null); });
+  else abrir(null);
+}
+document.addEventListener('change', function (e) { if (!S.puAberto || !$('#pu-fase')) return; if (e.target.id === 'pu-fase') puRedesenhar(); else puPrev(); });
+document.addEventListener('input', function (e) { if (S.puAberto && $('#pu-fase') && /^(pf-nome|pf-bio)$/.test(e.target.id)) puPrev(); });
+var _closeModalPU = closeModal;
+closeModal = function () { S.puAberto = false; return _closeModalPU.apply(this, arguments); };
+
+A['pu-abrir'] = function () { puAbrir(); };
+A['pu-save'] = function (el) {
+  var f = $('#pu-fase').value, tipo = puTipo(f), sess = sessaoAtiva() && !!$('#pf-nome');
+  var anoLic = f === 'lic' && $('#pf-ano') ? Number($('#pf-ano').value) || 1 : null, est = puEstado(f, anoLic);
+  var instSel = $('#pf-inst') ? $('#pf-inst').value : '';
+  /* 1) recolher o perfil público antes de qualquer gravação */
+  var upd = null;
+  if (sess) {
+    var nomeV = $('#pf-nome').value.trim(); if (!nomeV) { toast('Indique o nome a mostrar.'); $('#pf-nome').focus(); return; }
+    var redes = {}, erro = '';
+    REDES.forEach(function (x) { var v = normRede(x[0], $('#pf-r-' + x[0]).value); if (v) { if (!/^https:\/\/[^\s<>"]+$/.test(v) || v.length > 200) erro = x[1]; redes[x[0]] = v; } });
+    if (erro) { toast('Verifique a ligação de ' + erro + '.'); return; }
+    var inst = instSel && $('#pu-minst').checked ? instById(instSel) : null;
+    upd = { nome: nomeV, genero: $('#pf-gen').value, bio: $('#pf-bio').value.trim() || null, redes: redes, inst_nome: inst ? inst.nome : null, estado: $('#pu-mfase').checked ? est : null };
+  }
+  if ((f === 'lic' || f === 'outro' || f === 'mest') && !instSel && $('#pf-discs') && document.querySelectorAll('input[name="pf-d"]:checked').length) { toast('Escolha a instituição para guardar as disciplinas.'); $('#pf-inst').focus(); return; }
+  var foto = S.pfFoto, fotoRm = S.pfFotoRm;
+  /* 2) fase (sem enviar a situação ao servidor aqui: segue com o perfil público) */
+  var antes = perfilUser(), mudou = !antes || antes.tipo !== tipo;
+  if (S.meuPerfil) S.meuPerfil.estado = est;
+  guardarPerfilUser({ tipo: tipo, ano: tipo === 'lic' ? anoLic : (antes && antes.ano) || 1, hidden: mudou ? null : antes.hidden, ordem: mudou ? null : antes.ordem });
+  lsSet('lexdesk_onb', 'feito');
+  /* 3) percurso académico */
+  if (instSel && (f === 'lic' || f === 'outro' || f === 'mest')) A['perfil-save']({});
+  else { var pa = clone(perfil() || { id: 'perfil', kind: 'perfil', ano: 1, disciplinas: [] }); pa.instId = instSel || pa.instId || ''; if (!instSel && f !== 'lic' && f !== 'mest' && f !== 'outro') pa.instId = ''; Store.put(pa); closeModal(); }
+  closeModal(); render();
+  if (!upd) { toast('Perfil guardado.'); return; }
+  /* 4) perfil público */
+  var p = S.meuPerfil || {}, antiga = p.avatar_url ? p.avatar_url.split('/avatares/')[1] : null, passo = Promise.resolve();
+  if (foto) {
+    var path = Store.uid + '/' + Date.now().toString(36) + '.' + (foto.type === 'image/png' ? 'png' : foto.type === 'image/webp' ? 'webp' : 'jpg');
+    passo = SB.storage.from('avatares').upload(path, foto, { contentType: foto.type }).then(function (r) { if (r.error) throw r.error; upd.avatar_url = SB.storage.from('avatares').getPublicUrl(path).data.publicUrl; });
+  } else if (fotoRm) upd.avatar_url = null;
+  passo.then(function () { return SB.from('profiles').update(upd).eq('id', Store.uid).select('id,nome,estado,genero,bio,avatar_url,redes,inst_nome,created_at').single(); }).then(function (r) {
+    if (r.error) throw r.error;
+    if (antiga && (foto || fotoRm)) SB.storage.from('avatares').remove([antiga]).catch(function () { });
+    S.meuPerfil = r.data; Social.prof[Store.uid] = r.data; Social.names[Store.uid] = r.data.nome; S.nomeFull = r.data.nome; S.nome = r.data.nome.split(' ')[0];
+    if (typeof Chat !== 'undefined' && Chat.pres) { try { Chat.presNome = r.data.nome; Chat.pres.track({ nome: r.data.nome }); } catch (x) { } }
+    render(); toast('Perfil guardado.');
+  }).catch(function (e) {
+    var m = String((e && e.message) || ''); toast(/ligacao_invalida/.test(m) ? 'Uma das ligações das redes sociais não é válida.' : /size|large/i.test(m) ? 'A fotografia é demasiado grande.' : 'A fase e o percurso foram guardados, mas não foi possível atualizar o perfil público.');
+  });
+};
+/* todas as entradas antigas abrem o perfil único */
+openPerfil = function (pre) { puAbrir({ inst: pre, foco: 'percurso' }); };
+A['perfil-edit'] = function () { puAbrir({ foco: 'percurso' }); };
+A['perfil-pub-edit'] = function () { puAbrir(); };
+
+/* menu «A minha conta» mais simples */
+var _contaMenuPU = A['conta-menu'];
+A['conta-menu'] = function () {
+  _contaMenuPU();
+  var m = $('#ov .modal'); if (!m) return;
+  var lin = function (a, ic, tit, sub, extra) { return '<button class="cm-i' + (extra || '') + '" data-a="' + a + '"' + (a === 'perfil-ver' ? ' data-id="' + Store.uid + '"' : '') + '><span class="cm-ic">' + ic + '</span><span class="cm-tx"><b>' + tit + '</b><span>' + sub + '</span></span><span class="cm-ch" aria-hidden="true">›</span></button>'; };
+  var gs = m.querySelectorAll('.cm-g'); if (gs.length < 2) return;
+  gs[0].querySelector('.cm-l').innerHTML = lin('pu-abrir', I.pen, 'O meu perfil', 'Fotografia, nome, fase, instituição e disciplinas') + lin('perfil-ver', I.users, 'Ver como os outros me veem', 'O meu perfil público na comunidade');
+  for (var i = 1; i < gs.length; i++) { var t = gs[i].querySelector('.cm-gt'); if (t && /Estudos/.test(t.textContent)) gs[i].remove(); }
+};
 
 /* ---------- MAPA DO PROCESSO PENAL (fases, quem decide, prazos e reações) ---------- */
 var MPP = [
@@ -19426,7 +19573,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='8cbb35101780';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='cd149bf11300';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
