@@ -3252,6 +3252,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
     if (k === 'pc') { D.pex = { nome: 'Processo Executivo', curto: 'Processo Executivo', chave: ['processo executivo', 'ação executiva', 'acção executiva'] }; }
   });
   DISC = D;
+  DISC.con.chave = ['constitucional', 'direitos fundamentais'];
+  DISC.reais.chave = ['reais', 'registo', 'direito das coisas'];
   DISC.pc.chave = ['processual civil', 'processo civil', 'teoria geral do processo', 'processo declarativo'];
   if (DISC.pp && DISC.pp.chave) DISC.pp.chave = DISC.pp.chave.filter(function (c) { return c !== 'prática judiciária'; });
   TEMAS.pj = [['pi', 'Petição inicial'], ['contest', 'Contestação e reconvenção'], ['resp', 'Resposta às exceções e réplica'], ['acmp', 'Acusação do Ministério Público'], ['acass', 'Acusação do assistente'], ['acpart', 'Acusação particular'], ['pic', 'Pedido de indemnização civil']];
@@ -4677,6 +4679,115 @@ var CASOS_MODELO = {
   ].forEach(function (g) { GLOSS.push(g); });
 })();
 
+/* ---------- DIREITO ADMINISTRATIVO: casos práticos com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'adm', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-adm1', 'A esplanada recusada',
+    'Marta explora um café no centro de uma cidade e pediu à Câmara Municipal licença para instalar uma esplanada. Passados quatro meses sem resposta, recebeu uma notificação de indeferimento com a frase «por razões de interesse público». Marta nunca foi ouvida antes da decisão. O vereador que assinou o despacho atuou ao abrigo de uma delegação de poderes do Presidente da Câmara, que nunca foi publicada.',
+    ['A Câmara cumpriu o prazo de decisão e que podia Marta ter feito perante o silêncio?', 'Que vícios apresenta o ato de indeferimento?', 'Como e em que prazo pode Marta reagir?'],
+    ['Dever de decisão e prazo geral de 60 dias (arts. 13.º e 128.º do CPA); silêncio e condenação à prática do ato devido (arts. 66.º e 67.º do CPTA).', 'Falta de fundamentação (arts. 152.º e 153.º do CPA); preterição da audiência prévia (art. 121.º do CPA); delegação não publicada (arts. 47.º e 159.º do CPA).', 'Garantias administrativas (arts. 184.º e 191.º do CPA); impugnação em três meses (arts. 50.º e 58.º do CPTA); cumulação com condenação à prática do ato.'],
+    [['Não. Os órgãos administrativos têm o dever de decidir os pedidos dos particulares (art. 13.º do CPA) e o procedimento de iniciativa particular deve ser decidido, em regra, no prazo de 60 dias, prorrogável excecionalmente até 90 (art. 128.º, n.º 1, do CPA). Quatro meses ultrapassam qualquer desses limites.', 'Como a lei não atribui ao silêncio, neste caso, o valor de deferimento tácito (art. 130.º do CPA), Marta podia ter proposto uma ação administrativa de condenação à prática do ato devido logo que esgotado o prazo legal de decisão (arts. 66.º e 67.º, n.º 1, al. a), do CPTA).'],
+      ['Falta de fundamentação: o indeferimento é um ato desfavorável e tinha de ser fundamentado (art. 152.º do CPA). A expressão «por razões de interesse público» é genérica e não esclarece os motivos concretos, o que equivale a falta de fundamentação (art. 153.º, n.º 2, do CPA).', 'Preterição da audiência prévia: antes de uma decisão desfavorável, o interessado deve ser ouvido sobre o sentido provável da decisão (art. 121.º do CPA). Nada indica uma causa de dispensa (art. 124.º do CPA).', 'Incompetência: a delegação de poderes tem de ser publicada (art. 159.º do CPA) e só com a publicação o delegado pode exercer validamente os poderes delegados. Sem publicação, o vereador atuou sem competência eficaz.', 'Todos estes vícios geram anulabilidade, que é a regra (art. 163.º do CPA), não se verificando nenhum caso de nulidade do art. 161.º do CPA.'],
+      ['Marta pode reclamar para o autor do ato em 15 dias (arts. 184.º e 191.º do CPA) ou recorrer hierarquicamente, se aplicável. Estas garantias são facultativas e suspendem o prazo de impugnação contenciosa (art. 59.º, n.º 4, do CPTA).', 'Pode ainda propor no tribunal administrativo de círculo uma ação administrativa de impugnação do ato (art. 50.º do CPTA), dentro de três meses após a notificação (art. 58.º, n.º 1, al. b), do CPTA). Como o seu interesse é obter a licença, deve cumular o pedido de condenação à prática do ato devido (arts. 4.º e 66.º do CPTA).']]);
+
+  C('caso-adm2', 'O subsídio retirado',
+    'Em março de 2025, a Junta de Freguesia atribuiu à Associação Cultural Estrela Nova um subsídio anual de 8000 euros, com base num regulamento de apoio ao associativismo. Em setembro de 2026, um novo executivo descobre que o regulamento exigia que a associação estivesse constituída há pelo menos dois anos, o que não acontecia na data da atribuição. Sem ouvir a associação, a Junta delibera «revogar» o subsídio e exige a devolução das quantias já pagas.',
+    ['O ato de atribuição do subsídio era válido? Que tipo de invalidade apresentava?', 'A Junta podia ainda destruir os efeitos do ato? Trata-se de revogação ou de anulação?', 'A nova deliberação tem algum vício próprio?'],
+    ['Violação de lei e anulabilidade (art. 163.º do CPA); não se trata de caso de nulidade (art. 161.º do CPA).', 'Distinção entre revogação e anulação administrativa (art. 165.º do CPA); prazo especial de um ano para atos constitutivos de direitos (art. 168.º, n.º 2, do CPA) e exceções do n.º 4.', 'Audiência prévia (art. 121.º do CPA); boa-fé e proteção da confiança (arts. 10.º e 168.º, n.º 6, do CPA).'],
+    [['Não. O ato violou um requisito do regulamento aplicável, o que configura violação de lei. Como não se enquadra em nenhum dos casos de nulidade do art. 161.º do CPA, a consequência é a anulabilidade (art. 163.º, n.º 1, do CPA). O ato produziu efeitos e a associação recebeu as quantias.'],
+      ['Embora a Junta lhe chame «revogação», o fundamento é a invalidade do ato, pelo que se trata de anulação administrativa (art. 165.º, n.º 2, do CPA). A revogação pressupõe razões de mérito ou conveniência.', 'A regra geral é a de seis meses a contar do conhecimento da invalidade, dentro de cinco anos desde a emissão (art. 168.º, n.º 1, do CPA). Porém, o subsídio é um ato constitutivo de direitos, que só pode ser anulado administrativamente dentro de um ano após a sua emissão (art. 168.º, n.º 2, do CPA). Emitido em março de 2025, esse prazo terminou em março de 2026: em setembro de 2026 a Junta já não pode anulá-lo.', 'A anulação só seria ainda possível nos casos do art. 168.º, n.º 4, do CPA, por exemplo se a associação tivesse usado artifício fraudulento para obter o subsídio, o que o enunciado não refere, ou se a legislação aplicável ao subsídio permitisse fiscalizar a sua legalidade para além de um ano, com dever de restituição (al. c)).'],
+      ['Sim. A deliberação é desfavorável à associação e foi tomada sem audiência prévia (art. 121.º do CPA), o que a torna anulável (art. 163.º do CPA).', 'Além disso, se estivesse em tempo, a anulação teria efeitos retroativos (art. 171.º, n.º 3, do CPA), mas a associação, que desconhecia sem culpa a invalidade e recebeu o subsídio por erro da própria Administração, teria direito a ser indemnizada pelos danos anormais sofridos (art. 168.º, n.º 6, do CPA), o que concretiza a proteção da confiança (art. 10.º do CPA). Fora de prazo, a deliberação é ela própria ilegal e a associação pode impugná-la (arts. 50.º e 58.º do CPTA).']]);
+
+  C('caso-adm3', 'O concurso e o júri',
+    'O Instituto Público de Formação Técnica abriu um procedimento para recrutar um técnico superior. Concorreram Inês e Rui. Um dos três membros do júri é tio de Rui, facto que não declarou. Rui ficou em primeiro lugar. Inês, que tinha melhor classificação académica, foi graduada em segundo lugar com a justificação de «menor adequação do perfil».',
+    ['O membro do júri podia intervir no procedimento?', 'Que consequência tem essa intervenção na validade da decisão?', 'Que meios tem Inês e que pedido deve formular?'],
+    ['Impedimentos até ao 2.º grau colateral (art. 69.º do CPA); escusa e suspeição até ao 3.º grau (arts. 73.º e 74.º do CPA).', 'Anulabilidade dos atos em que intervenha titular impedido (art. 76.º do CPA); imparcialidade (art. 9.º do CPA); fundamentação (art. 153.º do CPA).', 'Impugnação da homologação da lista (arts. 50.º, 51.º e 58.º do CPTA); suspensão de eficácia (arts. 112.º e 120.º do CPTA).'],
+    [['Não devia. O impedimento abrange interesses de parentes em linha reta ou até ao segundo grau da linha colateral (art. 69.º, n.º 1, al. b), do CPA). O tio é parente no terceiro grau da linha colateral, pelo que não há impedimento em sentido estrito, mas há fundamento de escusa e suspeição, que abrange precisamente o parente até ao terceiro grau da linha colateral (art. 73.º, n.º 1, al. a), do CPA).', 'O membro do júri devia ter pedido dispensa de intervir (escusa), dirigindo o pedido à entidade competente com indicação dos factos (arts. 73.º, n.º 1, al. a), e 74.º do CPA); qualquer interessado, como Inês, podia também deduzir suspeição (art. 73.º, n.º 2, do CPA).'],
+      ['A falta de pedido de escusa ou de dedução de suspeição não impede a invocação da anulabilidade quando as circunstâncias revelem dúvida séria e razoável sobre a imparcialidade do órgão na decisão (art. 76.º, n.º 4, do CPA). É o caso: o membro do júri participou na própria graduação do sobrinho, violando o princípio da imparcialidade (art. 9.º do CPA).', 'Acresce que a justificação «menor adequação do perfil» é vaga e não permite controlar o critério usado, configurando falta de fundamentação (art. 153.º, n.º 2, do CPA).'],
+      ['Inês pode impugnar o ato de homologação da lista de classificação final, que é o ato lesivo com eficácia externa (art. 51.º do CPTA), no prazo de três meses (art. 58.º do CPTA). Tem legitimidade por ser lesada pelo ato (art. 55.º do CPTA).', 'Para evitar que Rui seja provido no lugar antes da sentença, pode requerer a suspensão da eficácia do ato (art. 112.º do CPTA), demonstrando o receio de facto consumado e a probabilidade de procedência (art. 120.º do CPTA).']]);
+
+  C('caso-adm4', 'A ordem de encerramento',
+    'A inspeção municipal visitou a oficina de Bruno e verificou que o extintor estava fora de prazo. No mesmo dia, o Presidente da Câmara ordenou o encerramento imediato da oficina por 60 dias. A ordem foi notificada a Bruno, que tem sete trabalhadores e contratos de reparação em curso. Bruno pretende reabrir rapidamente.',
+    ['A ordem respeita o princípio da proporcionalidade?', 'Que meio processual permite a Bruno obter uma decisão rápida?', 'Que requisitos tem de demonstrar?'],
+    ['Proporcionalidade: adequação, necessidade e equilíbrio (art. 7.º do CPA; art. 266.º, n.º 2, da CRP).', 'Providência cautelar de suspensão de eficácia (art. 112.º do CPTA), dependente de ação principal.', 'Periculum in mora, fumus boni iuris e ponderação de interesses (art. 120.º do CPTA).'],
+    [['Dificilmente. A medida é adequada a garantir a segurança, mas não é necessária, porque bastaria exigir a substituição do extintor num prazo curto, e é desequilibrada, já que impõe prejuízos graves (encerramento por 60 dias) para uma falha leve e de correção imediata. Viola o princípio da proporcionalidade (art. 7.º do CPA) e é, por isso, anulável (art. 163.º do CPA).'],
+      ['Bruno deve propor a ação administrativa de impugnação do ato e, de imediato, requerer a providência cautelar de suspensão da eficácia da ordem (art. 112.º, n.º 2, al. a), do CPTA). A providência pode ser requerida antes, juntamente ou depois da ação principal.'],
+      ['Tem de demonstrar fundado receio da constituição de uma situação de facto consumado ou de prejuízos de difícil reparação (perda de clientes, salários, contratos) e que é provável que a pretensão formulada na ação principal venha a ser julgada procedente (art. 120.º, n.º 1, do CPTA).', 'O tribunal pondera ainda os interesses públicos e privados em presença, podendo recusar a providência se os danos para o interesse público forem superiores aos que resultariam da recusa (art. 120.º, n.º 2, do CPTA). Aqui, o risco é facilmente eliminável com a substituição do extintor, o que favorece Bruno.']]);
+
+  C('caso-adm5', 'O regulamento das trotinetas',
+    'A Assembleia Municipal aprovou um regulamento que proíbe a circulação de trotinetas elétricas partilhadas em todo o concelho e aplica coimas às empresas operadoras. O regulamento não indica a lei que habilita o município a aprovar estas normas, e não houve consulta pública. A empresa Rodas Ligeiras, Lda., operadora no concelho, quer reagir.',
+    ['O regulamento apresenta vícios formais?', 'E vícios materiais?', 'Que meio processual tem a empresa ao seu dispor?'],
+    ['Indicação da lei habilitante (art. 136.º do CPA; art. 112.º, n.º 7, da CRP); participação no procedimento regulamentar (arts. 98.º, 100.º e 101.º do CPA).', 'Proporcionalidade e invalidade do regulamento (arts. 7.º e 143.º do CPA).', 'Impugnação de normas (arts. 72.º e 73.º do CPTA).'],
+    [['Sim. Os regulamentos devem indicar expressamente as leis que visam regulamentar ou que definem a competência para a sua emissão (art. 136.º do CPA; art. 112.º, n.º 7, da CRP). A omissão é um vício de forma.', 'Além disso, o procedimento regulamentar deveria ter assegurado a participação dos interessados, através de audiência ou de consulta pública, salvo nos casos de dispensa (arts. 98.º, 100.º e 101.º do CPA). Não o tendo feito, existe também vício de procedimento.'],
+      ['Uma proibição absoluta em todo o concelho, quando seriam possíveis medidas menos restritivas (zonas, horários, limites de velocidade), pode ser desproporcionada (art. 7.º do CPA). São inválidos os regulamentos que violem a Constituição, a lei ou os princípios gerais (art. 143.º do CPA).'],
+      ['A empresa pode pedir ao tribunal administrativo a declaração de ilegalidade das normas (art. 72.º do CPTA). Como as normas são imediatamente operativas, isto é, produzem efeitos sem dependência de um ato de aplicação, e a empresa é diretamente prejudicada pela sua vigência, pode pedir que a ilegalidade seja declarada com força obrigatória geral (art. 73.º, n.º 1, al. a), do CPTA). Pode ainda requerer, como providência cautelar, a suspensão da eficácia das normas (art. 112.º, n.º 2, al. a), do CPTA).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'adm', t: t, q: q, o: o, a: 0, e: e }); }
+  N('org', 'admq1', 'A transferência de atribuições do Estado para outras pessoas coletivas públicas designa-se:', ['Descentralização', 'Desconcentração', 'Delegação de poderes', 'Avocação'], 'Descentralização envolve pessoas coletivas diferentes; desconcentração reparte competências dentro da mesma pessoa coletiva (art. 267.º, n.º 2, da CRP).');
+  N('org', 'admq2', 'A delegação de poderes exige:', ['Lei de habilitação e publicação do ato de delegação', 'Apenas acordo entre delegante e delegado', 'Autorização do tribunal', 'Despacho do Primeiro-Ministro'], 'Arts. 44.º, 47.º e 159.º do CPA.');
+  N('org', 'admq3', 'Sobre as autarquias locais, o Governo exerce:', ['Tutela de legalidade', 'Poder de direção', 'Superintendência', 'Poder disciplinar'], 'As autarquias integram a administração autónoma; a tutela é apenas de legalidade (art. 242.º da CRP).');
+  N('org', 'admq4', 'A competência dos órgãos administrativos é:', ['Irrenunciável e inalienável', 'Livremente transmissível', 'Renunciável por acordo', 'Definida por contrato'], 'Art. 36.º do CPA.');
+  N('org', 'admq5', 'O delegante pode, em relação aos atos do delegado:', ['Avocar e revogar', 'Apenas ratificar', 'Nada fazer até ao fim da delegação', 'Apenas confirmar'], 'Art. 49.º do CPA.');
+  N('princ', 'admq6', 'A exigência de que uma medida restritiva seja necessária e equilibrada decorre do princípio da:', ['Proporcionalidade', 'Legalidade', 'Imparcialidade', 'Boa administração'], 'Art. 7.º do CPA.');
+  N('princ', 'admq7', 'O dever de os órgãos se pronunciarem sobre os assuntos que lhes sejam apresentados pelos particulares consta do:', ['Art. 13.º do CPA', 'Art. 3.º do CPA', 'Art. 50.º do CPTA', 'Art. 268.º, n.º 4, da CRP'], 'Princípio da decisão (art. 13.º do CPA).');
+  N('princ', 'admq8', 'O direito de acesso a arquivos administrativos sem procedimento em curso decorre do princípio da:', ['Administração aberta', 'Gratuitidade', 'Colaboração', 'Desburocratização'], 'Art. 17.º do CPA e art. 268.º, n.º 2, da CRP.');
+  N('princ', 'admq9', 'A Administração muda subitamente de posição depois de ter dado uma informação escrita em que o particular confiou. Que princípio está em causa?', ['Boa-fé', 'Gratuitidade', 'Legalidade', 'Desconcentração'], 'Art. 10.º do CPA: ponderação da confiança suscitada.');
+  N('proc', 'admq10', 'Na falta de prazo especial, o prazo geral para os interessados praticarem atos no procedimento é de:', ['10 dias', '15 dias', '30 dias', '5 dias'], 'Art. 86.º, n.º 2, do CPA.');
+  N('proc', 'admq11', 'Os prazos do procedimento administrativo contam-se:', ['Suspendendo-se aos sábados, domingos e feriados', 'Em dias seguidos', 'Apenas em dias úteis judiciais', 'Em semanas'], 'Art. 87.º, al. c), do CPA.');
+  N('proc', 'admq12', 'Os procedimentos de iniciativa particular devem ser decididos, em regra, no prazo de:', ['60 dias', '90 dias', '30 dias', '120 dias'], 'Art. 128.º, n.º 1, do CPA: 60 dias, prorrogável excecionalmente até ao máximo de 90.');
+  N('proc', 'admq13', 'O silêncio da Administração vale como deferimento tácito:', ['Apenas quando a lei o determine', 'Sempre', 'Nunca', 'Só em matéria fiscal'], 'Art. 130.º do CPA.');
+  N('proc', 'admq14', 'A audiência prévia pode ser dispensada, entre outros casos, quando:', ['A decisão seja urgente', 'O interessado seja uma empresa', 'O ato seja desfavorável', 'Haja muitos documentos'], 'Art. 124.º, n.º 1, do CPA.');
+  N('ato', 'admq15', 'O ato administrativo caracteriza-se por produzir efeitos jurídicos:', ['Externos numa situação individual e concreta', 'Gerais e abstratos', 'Apenas internos', 'Apenas entre órgãos'], 'Art. 148.º do CPA.');
+  N('ato', 'admq16', 'Equivale à falta de fundamentação:', ['Fundamentação obscura, contraditória ou insuficiente', 'Fundamentação por remissão para parecer', 'Fundamentação sucinta mas clara', 'Fundamentação em anexo ao ato'], 'Art. 153.º, n.º 2, do CPA.');
+  N('ato', 'admq17', 'Os atos que imponham deveres ou encargos só são oponíveis aos destinatários depois de:', ['Notificados', 'Publicados no Diário da República', 'Homologados pelo tribunal', 'Executados'], 'Art. 160.º do CPA.');
+  N('ato', 'admq18', 'A fundamentação expressa dos atos que afetem direitos é uma garantia consagrada no:', ['Art. 268.º, n.º 3, da CRP', 'Art. 20.º da CRP', 'Art. 3.º do CPA', 'Art. 4.º do ETAF'], 'Art. 268.º, n.º 3, da CRP.');
+  N('inval', 'admq19', 'A forma-regra de invalidade do ato administrativo é a:', ['Anulabilidade', 'Nulidade', 'Inexistência', 'Irregularidade'], 'Art. 163.º, n.º 1, do CPA.');
+  N('inval', 'admq20', 'É nulo o ato administrativo que:', ['Ofenda o conteúdo essencial de um direito fundamental', 'Tenha fundamentação insuficiente', 'Tenha sido praticado sem audiência prévia', 'Tenha sido praticado fora do prazo de decisão'], 'Art. 161.º, n.º 2, al. d), do CPA.');
+  N('inval', 'admq21', 'A nulidade pode ser invocada:', ['A todo o tempo, por qualquer interessado', 'Apenas no prazo de três meses', 'Apenas pelo Ministério Público', 'Apenas até ao fim do procedimento'], 'Art. 162.º, n.º 2, do CPA.');
+  N('inval', 'admq22', 'A cessação de efeitos de um ato por razões de mérito, conveniência ou oportunidade designa-se:', ['Revogação', 'Anulação administrativa', 'Declaração de nulidade', 'Ratificação'], 'Art. 165.º, n.º 1, do CPA.');
+  N('inval', 'admq23', 'O prazo para apresentar reclamação de um ato administrativo é, em regra, de:', ['15 dias', '30 dias', '10 dias', '3 meses'], 'Art. 191.º, n.º 3, do CPA.');
+  N('inval', 'admq24', 'A utilização de garantias administrativas facultativas:', ['Suspende o prazo de impugnação contenciosa', 'Faz caducar o direito de impugnar', 'Não tem qualquer efeito no prazo', 'Torna o ato nulo'], 'Art. 59.º, n.º 4, do CPTA.');
+  N('regul', 'admq25', 'Os regulamentos administrativos são normas:', ['Gerais e abstratas com eficácia externa', 'Individuais e concretas', 'Apenas internas', 'De natureza contratual'], 'Art. 135.º do CPA.');
+  N('regul', 'admq26', 'Os regulamentos devem indicar expressamente:', ['A lei que visam regulamentar ou que define a competência', 'O nome de todos os destinatários', 'O parecer do tribunal', 'A data de caducidade'], 'Art. 136.º do CPA e art. 112.º, n.º 7, da CRP.');
+  N('regul', 'admq27', 'A declaração de ilegalidade de normas regulamentares é pedida:', ['Ao tribunal administrativo', 'Ao Tribunal Constitucional', 'Ao Provedor de Justiça', 'Ao tribunal judicial comum'], 'Arts. 72.º e 73.º do CPTA.');
+  N('regul', 'admq28', 'O contrato administrativo é o acordo pelo qual se constitui, modifica ou extingue uma relação jurídica:', ['Administrativa', 'Exclusivamente civil', 'Laboral', 'Comercial'], 'Art. 200.º do CPA.');
+  N('cont', 'admq29', 'A impugnação de atos anuláveis por um particular deve ser feita, em regra, no prazo de:', ['Três meses', 'Um ano', 'Trinta dias', 'A todo o tempo'], 'Art. 58.º, n.º 1, al. b), do CPTA.');
+  N('cont', 'admq30', 'O Ministério Público pode impugnar atos anuláveis no prazo de:', ['Um ano', 'Três meses', 'Seis meses', 'Cinco anos'], 'Art. 58.º, n.º 1, al. a), do CPTA.');
+  N('cont', 'admq31', 'Perante uma omissão ilegal de decisão, o particular deve pedir:', ['A condenação à prática do ato devido', 'A anulação do ato', 'A declaração de nulidade', 'Uma indemnização apenas'], 'Arts. 66.º e 67.º do CPTA.');
+  N('cont', 'admq32', 'O âmbito da jurisdição administrativa está concretizado no:', ['Art. 4.º do ETAF', 'Art. 4.º do CPA', 'Art. 20.º da CRP', 'Art. 96.º do CPC'], 'Art. 4.º do ETAF, que concretiza o art. 212.º, n.º 3, da CRP.');
+  N('cont', 'admq33', 'A suspensão da eficácia de um ato administrativo é:', ['Uma providência cautelar', 'Uma garantia administrativa', 'Uma forma de revogação', 'Um recurso de revista'], 'Art. 112.º, n.º 2, al. a), do CPTA.');
+  N('cont', 'admq34', 'Para decretar uma providência cautelar, o tribunal exige, entre outros requisitos:', ['Fundado receio de facto consumado ou de prejuízos de difícil reparação', 'Prova plena dos factos', 'Acordo da Administração', 'Parecer do Ministério Público favorável'], 'Art. 120.º, n.º 1, do CPTA.');
+  N('cont', 'admq35', 'O processo urgente destinado a assegurar o exercício em tempo útil de um direito, liberdade ou garantia é a:', ['Intimação para proteção de direitos, liberdades e garantias', 'Ação administrativa comum', 'Reclamação', 'Ação de responsabilidade civil'], 'Art. 109.º do CPTA.');
+  N('cont', 'admq36', 'Tem legitimidade para impugnar um ato quem alegue ser titular de um interesse:', ['Direto e pessoal', 'Meramente indireto', 'Apenas económico de terceiros', 'Político'], 'Art. 55.º, n.º 1, al. a), do CPTA.');
+
+  N('inval', 'admq37', 'Um ato constitutivo de direitos pode, em regra, ser anulado administrativamente no prazo de:', ['Um ano a contar da emissão', 'Cinco anos a contar do conhecimento', 'Três meses', 'A todo o tempo'], 'Art. 168.º, n.º 2, do CPA, salvo os casos do n.º 4.');
+  N('inval', 'admq38', 'O recurso hierárquico necessário deve ser interposto, na falta de prazo especial, em:', ['30 dias', '15 dias', '10 dias', 'Três meses'], 'Art. 193.º, n.º 2, do CPA; o facultativo segue o prazo de impugnação contenciosa.');
+  N('org', 'admq39', 'Um titular de órgão cujo sobrinho (3.º grau colateral) é candidato num procedimento deve:', ['Pedir escusa', 'Intervir normalmente', 'Considerar-se impedido nos termos do art. 69.º', 'Pedir autorização ao tribunal'], 'O impedimento só vai até ao 2.º grau colateral (art. 69.º); o 3.º grau é fundamento de escusa e suspeição (art. 73.º, n.º 1, al. a), do CPA).');
+  N('inval', 'admq40', 'A anulação administrativa produz, em regra, efeitos:', ['Retroativos', 'Apenas para o futuro', 'Só depois de homologada pelo tribunal', 'Suspensivos'], 'Art. 171.º, n.º 3, do CPA.');
+
+  [
+    ['Ato administrativo', 'adm', 'Decisão de um órgão da Administração que, ao abrigo de normas de direito público, produz efeitos jurídicos externos numa situação individual e concreta.', 'art. 148.º do CPA', []],
+    ['Regulamento administrativo', 'adm', 'Conjunto de normas gerais e abstratas emitidas pela Administração com eficácia externa, sempre subordinadas à lei.', 'art. 135.º do CPA', ['regulamento']],
+    ['Audiência prévia', 'adm', 'Direito dos interessados a pronunciar-se sobre o sentido provável da decisão antes de esta ser tomada.', 'art. 121.º do CPA', ['audiência dos interessados']],
+    ['Anulabilidade', 'adm', 'Forma-regra de invalidade do ato administrativo: o ato produz efeitos até ser anulado e consolida-se se não for impugnado no prazo legal.', 'art. 163.º do CPA', []],
+    ['Nulidade do ato administrativo', 'adm', 'Forma grave e excecional de invalidade, nos casos previstos na lei: o ato não produz efeitos e o vício é invocável a todo o tempo.', 'arts. 161.º e 162.º do CPA', []],
+    ['Delegação de poderes', 'adm', 'Ato pelo qual um órgão, habilitado por lei, permite que outro pratique atos da sua competência.', 'art. 44.º do CPA', []],
+    ['Deferimento tácito', 'adm', 'Valor positivo atribuído ao silêncio da Administração, apenas quando a lei expressamente o prevê.', 'art. 130.º do CPA', []],
+    ['Revogação', 'adm', 'Ato que faz cessar os efeitos de outro ato administrativo por razões de mérito, conveniência ou oportunidade.', 'art. 165.º do CPA', []],
+    ['Anulação administrativa', 'adm', 'Ato pelo qual a própria Administração destrói os efeitos de um ato anterior com fundamento na sua invalidade.', 'arts. 165.º e 168.º do CPA', []],
+    ['Reclamação', 'adm', 'Impugnação administrativa dirigida ao próprio autor do ato, em regra no prazo de 15 dias.', 'arts. 184.º e 191.º do CPA', []],
+    ['Recurso hierárquico', 'adm', 'Impugnação administrativa dirigida ao superior hierárquico do autor do ato.', 'arts. 184.º e 193.º do CPA', []],
+    ['Ação administrativa', 'adm', 'Forma de processo comum do contencioso administrativo, usada, por exemplo, para impugnar atos ou pedir a condenação à prática de atos devidos.', 'art. 37.º do CPTA', []],
+    ['Condenação à prática de ato devido', 'adm', 'Pedido dirigido ao tribunal para que a Administração seja condenada a praticar um ato ilegalmente omitido ou recusado.', 'arts. 66.º e 67.º do CPTA', []],
+    ['Suspensão de eficácia', 'adm', 'Providência cautelar que impede, provisoriamente, que um ato administrativo produza efeitos enquanto a ação principal não é decidida.', 'arts. 112.º e 120.º do CPTA', []],
+    ['Impedimento', 'adm', 'Situação em que o titular de um órgão não pode intervir num procedimento por ter nele interesse pessoal ou familiar.', 'art. 69.º do CPA', []],
+    ['Discricionariedade', 'adm', 'Margem de escolha que a lei confere à Administração quanto ao conteúdo ou ao momento da decisão, sempre limitada pelo fim legal e pelos princípios gerais.', 'art. 3.º do CPA', ['poder discricionário']],
+    ['Tutela administrativa', 'adm', 'Poder de controlo de uma pessoa coletiva pública sobre a atuação de outra, em regra limitado à legalidade.', 'art. 242.º da CRP', ['tutela']],
+    ['Superintendência', 'adm', 'Poder do Governo de definir orientações gerais às entidades da administração indireta.', 'art. 199.º da CRP', []]
+  ].forEach(function (g) { GLOSS.push(g); });
+})();
+
 /* ---------- DIREITOS REAIS: casos práticos com resolução-modelo e questões (texto original do LEXDESK) ---------- */
 (function () {
   function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'reais', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
@@ -5094,6 +5205,197 @@ var CASOS_MODELO = {
     GLOSS.push(['Depoimento de parte', 'pj', 'Meio de prova pelo qual uma parte é ouvida sobre factos que lhe são desfavoráveis, com vista à sua confissão.', 'art. 452.º do CPC', []]);
   }
 })();
+
+/* Matéria explicada — Direito Administrativo (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.adm = {
+  org: {
+    sub: 'Quem é a Administração Pública: Estado, institutos públicos, associações públicas e autarquias; administração direta, indireta e autónoma; órgãos, atribuições e competência.',
+    ideia: 'A Administração Pública não é uma só pessoa: é um conjunto de pessoas coletivas públicas, cada uma com fins próprios (atribuições), que atuam através de órgãos com poderes delimitados (competências). Perceber quem decide e com que poderes é o primeiro passo para saber se um ato é válido e contra quem se reage.',
+    conceitos: [
+      ['Atribuições e competência', 'As atribuições são os fins que a lei confia a cada pessoa coletiva pública; a competência é o conjunto de poderes de cada órgão para os prosseguir. A competência é definida por lei ou regulamento e é irrenunciável e inalienável (art. 36.º do CPA).'],
+      ['Administração direta do Estado', 'Serviços integrados na pessoa coletiva Estado e sujeitos ao poder de direção do Governo, como as direções-gerais dos ministérios (art. 199.º, al. d), da CRP).'],
+      ['Administração indireta', 'Entidades com personalidade jurídica própria que prosseguem fins do Estado, como os institutos públicos e as entidades públicas empresariais. O Governo exerce sobre elas superintendência e tutela.'],
+      ['Administração autónoma', 'Entidades que prosseguem interesses próprios das comunidades que representam: autarquias locais (arts. 235.º e seguintes da CRP) e associações públicas, como as ordens profissionais. Sobre elas o Governo só exerce tutela de legalidade.'],
+      ['Hierarquia, superintendência e tutela', 'Na hierarquia o superior dá ordens e instruções ao subalterno; na superintendência o Governo define orientações gerais a entidades da administração indireta; na tutela apenas controla a legalidade (e, por vezes, o mérito) dos atos de outra pessoa coletiva.'],
+      ['Desconcentração e descentralização', 'Desconcentração é a repartição de competências entre órgãos da mesma pessoa coletiva; descentralização é a transferência de atribuições para pessoas coletivas diferentes do Estado. A Constituição impõe ambas (art. 267.º, n.º 2, da CRP).']
+    ],
+    regime: [
+      ['Delegação de poderes', 'Um órgão pode permitir que outro pratique atos da sua competência, desde que uma lei o habilite (art. 44.º do CPA). O ato de delegação deve especificar os poderes delegados e ser publicado (arts. 47.º e 159.º do CPA). O delegante pode avocar e revogar os atos do delegado (art. 49.º do CPA); a delegação extingue-se por revogação ou caducidade (art. 50.º do CPA).'],
+      ['Garantias de imparcialidade', 'O titular de um órgão não pode intervir em procedimento em que tenha interesse pessoal ou familiar (impedimentos, art. 69.º do CPA); noutras situações que afetem a confiança na sua isenção pode pedir escusa ou ser alvo de suspeição (art. 73.º do CPA). A intervenção de titular impedido torna o ato anulável (art. 76.º do CPA).'],
+      ['Princípios constitucionais da organização', 'A Administração estrutura-se de modo a evitar a burocratização, aproximar os serviços das populações e assegurar a participação dos interessados (art. 267.º, n.º 1, da CRP).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Tipo', 'Exemplos', 'Poder do Governo'], linhas: [
+      ['Administração direta', 'Ministérios, direções-gerais', 'Direção (hierarquia)'],
+      ['Administração indireta', 'Institutos públicos, EPE', 'Superintendência e tutela'],
+      ['Administração autónoma', 'Municípios, freguesias, ordens profissionais', 'Tutela de legalidade'],
+      ['Entidades independentes', 'Entidades reguladoras', 'Sem direção nem superintendência']
+    ] },
+    exemplo: ['O Diretor-Geral de um serviço do Estado delegou num chefe de divisão o poder de aplicar coimas, sem que nenhuma lei o permitisse. O chefe de divisão aplica uma coima a uma empresa. O ato é válido?', 'Não. A delegação de poderes exige lei de habilitação (art. 44.º, n.º 1, do CPA). Sem ela, o chefe de divisão atuou sem competência: o ato padece de incompetência relativa e é anulável (art. 163.º do CPA). A empresa pode reclamar, recorrer hierarquicamente ou impugnar o ato no tribunal administrativo.'],
+    erros: ['Confundir atribuições (da pessoa coletiva) com competência (do órgão).', 'Esquecer que a delegação de poderes exige lei de habilitação e publicação.', 'Tratar as autarquias como serviços do Estado: são administração autónoma, sujeita apenas a tutela de legalidade.'],
+    artigos: ['art. 199.º da CRP', 'art. 235.º da CRP', 'art. 267.º da CRP', 'art. 36.º do CPA', 'art. 44.º do CPA', 'art. 47.º do CPA', 'art. 49.º do CPA', 'art. 69.º do CPA', 'art. 73.º do CPA']
+  },
+  princ: {
+    sub: 'Legalidade, prossecução do interesse público, igualdade, proporcionalidade, justiça e razoabilidade, imparcialidade, boa-fé, boa administração e participação.',
+    ideia: 'A Administração não é livre como um particular: só pode agir com base na lei e dentro dos seus limites, e mesmo quando tem margem de escolha (discricionariedade) está vinculada por princípios gerais. Os princípios são o critério para controlar a atuação administrativa e são invocáveis contra qualquer ato.',
+    conceitos: [
+      ['Legalidade', 'Os órgãos da Administração atuam em obediência à lei e ao direito, dentro dos limites dos poderes conferidos e para os fins para que foram conferidos (art. 3.º do CPA; art. 266.º, n.º 2, da CRP). Tem duas vertentes: preferência de lei (não contrariar a lei) e reserva de lei (só agir com base legal).'],
+      ['Prossecução do interesse público', 'A Administração prossegue o interesse público, no respeito dos direitos e interesses legalmente protegidos dos particulares (art. 4.º do CPA).'],
+      ['Igualdade', 'Proíbe privilegiar, beneficiar, prejudicar ou privar alguém de direitos por razões arbitrárias (art. 6.º do CPA).'],
+      ['Proporcionalidade', 'As decisões que colidam com direitos dos particulares só podem afetá-los na medida necessária e em termos proporcionais aos objetivos (art. 7.º do CPA). Desdobra-se em adequação, necessidade e proporcionalidade em sentido estrito.'],
+      ['Justiça e razoabilidade', 'A Administração deve tratar todos de forma justa e rejeitar soluções manifestamente desrazoáveis ou incompatíveis com a ideia de Direito (art. 8.º do CPA).'],
+      ['Imparcialidade', 'Obriga a considerar com objetividade todos os interesses relevantes e a afastar quem não ofereça garantias de isenção (art. 9.º do CPA).'],
+      ['Boa-fé', 'A Administração e os particulares devem agir segundo as regras da boa-fé, ponderando a confiança suscitada pela atuação em causa (art. 10.º do CPA).'],
+      ['Boa administração e participação', 'A Administração deve ser eficiente, económica e célere (art. 5.º do CPA) e assegurar a participação dos interessados nas decisões que lhes digam respeito (art. 12.º do CPA).']
+    ],
+    regime: [
+      ['Vinculação e discricionariedade', 'Quando a lei define todos os elementos do ato, a atuação é vinculada. Quando deixa margem de escolha, há discricionariedade, mas o fim, a competência e os princípios continuam a vincular. O tribunal não substitui o juízo de mérito da Administração, mas controla o erro manifesto, o desvio de poder e a violação de princípios.'],
+      ['Dever de decisão', 'Os órgãos têm o dever de se pronunciar sobre os assuntos da sua competência que lhes sejam apresentados pelos particulares (art. 13.º do CPA).'],
+      ['Administração aberta', 'Todos têm direito de acesso aos arquivos e registos administrativos, mesmo sem procedimento em curso (art. 17.º do CPA; art. 268.º, n.º 2, da CRP).']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['Há norma que habilite a Administração a agir?', 'Legalidade (art. 3.º do CPA).'],
+      ['O fim prosseguido é o da lei?', 'Se não, desvio de poder.'],
+      ['A medida é adequada, necessária e equilibrada?', 'Proporcionalidade (art. 7.º do CPA).'],
+      ['Houve tratamento desigual sem fundamento?', 'Igualdade (art. 6.º do CPA).'],
+      ['A Administração criou confiança e mudou de posição?', 'Boa-fé (art. 10.º do CPA).']
+    ] },
+    exemplo: ['Uma câmara municipal ordena a demolição integral de um muro com mais 20 cm do que o licenciado, quando bastaria cortar o excesso. A ordem é válida?', 'É questionável à luz da proporcionalidade (art. 7.º do CPA): a medida é adequada, mas não é necessária, porque existe uma alternativa menos lesiva (a demolição parcial). Uma ordem que vai além do necessário é inválida, gerando anulabilidade (art. 163.º do CPA).'],
+    erros: ['Dizer que a discricionariedade escapa a qualquer controlo: está sempre sujeita a princípios e ao fim legal.', 'Aplicar a proporcionalidade sem passar pelos três testes (adequação, necessidade, equilíbrio).', 'Esquecer a boa-fé quando a Administração contraria informações ou comportamentos anteriores.'],
+    artigos: ['art. 266.º da CRP', 'art. 3.º do CPA', 'art. 4.º do CPA', 'art. 5.º do CPA', 'art. 6.º do CPA', 'art. 7.º do CPA', 'art. 8.º do CPA', 'art. 9.º do CPA', 'art. 10.º do CPA', 'art. 12.º do CPA', 'art. 13.º do CPA', 'art. 17.º do CPA']
+  },
+  proc: {
+    sub: 'Início, instrução, audiência prévia dos interessados, prazos, decisão e silêncio da Administração.',
+    ideia: 'O procedimento administrativo é a sequência de atos que prepara uma decisão. Existe para que a Administração decida bem informada e para que os interessados possam defender-se antes da decisão. Muitos vícios de um ato nascem de falhas no procedimento.',
+    conceitos: [
+      ['Início do procedimento', 'Pode ser oficioso ou a pedido dos interessados (art. 53.º do CPA). O requerimento deve identificar o requerente, o pedido e os seus fundamentos (art. 102.º do CPA).'],
+      ['Interessados', 'Têm legitimidade para iniciar o procedimento e nele intervir os titulares de direitos ou interesses legalmente protegidos e as associações que defendam interesses coletivos ou difusos (art. 68.º do CPA).'],
+      ['Instrução', 'Fase de recolha de factos e provas. O responsável procura averiguar todos os factos relevantes, mesmo que não alegados (art. 115.º do CPA), podendo ouvir testemunhas, pedir pareceres e realizar diligências.'],
+      ['Audiência prévia', 'Antes da decisão final, os interessados têm direito a ser ouvidos sobre o sentido provável da decisão, por escrito ou oralmente (art. 121.º do CPA). Só pode ser dispensada nos casos do art. 124.º do CPA (por exemplo, urgência ou decisão favorável).'],
+      ['Prazos', 'Na falta de prazo especial, o prazo para os interessados é de 10 dias (art. 86.º do CPA). Na contagem não se inclui o dia do evento e suspende-se aos sábados, domingos e feriados (art. 87.º do CPA). Os procedimentos de iniciativa particular devem ser decididos em 60 dias, prorrogáveis excecionalmente até ao máximo de 90 (art. 128.º do CPA).'],
+      ['Silêncio da Administração', 'Se a lei o previr, o silêncio vale como deferimento tácito (art. 130.º do CPA). Nos outros casos, o particular pode reagir contra a omissão pedindo ao tribunal a condenação à prática do ato devido (art. 66.º do CPTA).']
+    ],
+    regime: [
+      ['Fases', 'Iniciativa, instrução, audiência dos interessados, preparação da decisão e decisão. Nos procedimentos de regulamentos e de atos com muitos destinatários pode haver consulta pública.'],
+      ['Falta de audiência prévia', 'Omitir a audiência quando era devida é um vício de forma que gera, em regra, anulabilidade (art. 163.º do CPA). O ato pode ainda assim ser mantido se o tribunal concluir que a decisão não podia ser outra (aproveitamento do ato, art. 163.º, n.º 5, do CPA).'],
+      ['Notificação', 'Os atos que decidam sobre pretensões ou imponham deveres devem ser notificados aos interessados (art. 114.º do CPA), com o texto integral, a autoria, a data e os meios de reação (art. 114.º, n.º 2, do CPA).']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['Início', 'Oficioso ou requerimento (arts. 53.º e 102.º do CPA).'],
+      ['Instrução', 'Factos e provas (art. 115.º do CPA).'],
+      ['Audiência prévia', 'Projeto de decisão e pronúncia em 10 dias (arts. 121.º e 122.º do CPA).'],
+      ['Decisão', 'Em regra 60 dias (art. 128.º do CPA), fundamentada.'],
+      ['Notificação', 'Com os meios de reação (art. 114.º do CPA).']
+    ] },
+    exemplo: ['Rita pediu à Câmara uma licença de ocupação da via pública para uma esplanada. Sem a ouvir, a Câmara indefere o pedido com base num parecer da polícia municipal que Rita nunca viu. Que vício existe?', 'Preterição da audiência prévia (art. 121.º do CPA): o indeferimento é desfavorável e não há fundamento de dispensa (art. 124.º do CPA). O ato é anulável (art. 163.º do CPA). Rita pode reclamar, recorrer hierarquicamente ou impugnar o ato em tribunal no prazo de três meses (art. 58.º do CPTA).'],
+    erros: ['Contar prazos procedimentais em dias seguidos: suspendem-se aos fins de semana e feriados (art. 87.º do CPA).', 'Pensar que o silêncio vale sempre deferimento: só quando a lei o prevê.', 'Esquecer que a falta de audiência prévia pode não levar à anulação se a decisão fosse a única possível.'],
+    artigos: ['art. 53.º do CPA', 'art. 68.º do CPA', 'art. 86.º do CPA', 'art. 87.º do CPA', 'art. 102.º do CPA', 'art. 114.º do CPA', 'art. 115.º do CPA', 'art. 121.º do CPA', 'art. 124.º do CPA', 'art. 128.º do CPA', 'art. 130.º do CPA']
+  },
+  ato: {
+    sub: 'Noção de ato administrativo, elementos, fundamentação, eficácia, notificação e execução.',
+    ideia: 'O ato administrativo é a principal forma de atuação da Administração: uma decisão unilateral que, ao abrigo de normas de direito público, produz efeitos jurídicos externos numa situação individual e concreta. Identificar um ato é essencial, porque é contra ele que se reclama, recorre ou impugna.',
+    conceitos: [
+      ['Noção', 'Decisões que, no exercício de poderes jurídico-administrativos, visam produzir efeitos jurídicos externos numa situação individual e concreta (art. 148.º do CPA).'],
+      ['Elementos', 'Sujeito (órgão competente), objeto, conteúdo, forma e fim. Cada elemento pode gerar um vício diferente: incompetência, vício de forma, violação de lei, desvio de poder.'],
+      ['Fundamentação', 'Os atos que neguem, restrinjam ou afetem direitos, imponham deveres ou decidam em sentido contrário a pareceres devem ser fundamentados (art. 152.º do CPA). A fundamentação deve ser expressa, clara, suficiente e congruente (art. 153.º do CPA).'],
+      ['Eficácia', 'O ato produz efeitos desde a data em que é praticado, salvo disposição em contrário (art. 155.º do CPA). Os atos desfavoráveis só são oponíveis aos interessados depois de notificados (art. 160.º do CPA).'],
+      ['Execução', 'Os atos administrativos exequíveis podem ser executados coercivamente pela Administração nos casos e segundo as formas previstos na lei (arts. 175.º e 176.º do CPA).']
+    ],
+    regime: [
+      ['Ato expresso e ato tácito', 'O ato expresso resulta de declaração do órgão; o deferimento tácito resulta do silêncio quando a lei o determina (art. 130.º do CPA).'],
+      ['Fundamentação por remissão', 'A fundamentação pode consistir em mera declaração de concordância com pareceres ou informações anteriores, que passam a fazer parte do ato (art. 153.º, n.º 1, do CPA). Fórmulas genéricas, obscuras ou contraditórias equivalem a falta de fundamentação (art. 153.º, n.º 2, do CPA).'],
+      ['Garantia constitucional', 'Os atos administrativos que afetem direitos ou interesses legalmente protegidos carecem de fundamentação expressa e acessível (art. 268.º, n.º 3, da CRP).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Elemento', 'Vício típico', 'Consequência habitual'], linhas: [
+      ['Sujeito', 'Incompetência', 'Anulabilidade (absoluta: nulidade)'],
+      ['Forma e procedimento', 'Vício de forma (falta de fundamentação, de audiência)', 'Anulabilidade'],
+      ['Conteúdo e objeto', 'Violação de lei', 'Anulabilidade (casos do art. 161.º: nulidade)'],
+      ['Fim', 'Desvio de poder', 'Anulabilidade']
+    ] },
+    exemplo: ['Uma universidade pública recusa a equivalência de uma cadeira com a frase «por não reunir os requisitos legais». O ato está fundamentado?', 'Não. É uma fórmula genérica que não permite perceber que requisitos faltam nem porquê; equivale a falta de fundamentação (art. 153.º, n.º 2, do CPA). O ato é desfavorável, logo tinha de ser fundamentado (art. 152.º do CPA). É anulável (art. 163.º do CPA).'],
+    erros: ['Tratar como ato administrativo uma informação, um parecer ou um ato interno sem efeitos externos.', 'Considerar fundamentação suficiente a simples citação de um artigo.', 'Esquecer que o ato desfavorável só é oponível depois da notificação.'],
+    artigos: ['art. 268.º da CRP', 'art. 130.º do CPA', 'art. 148.º do CPA', 'art. 152.º do CPA', 'art. 153.º do CPA', 'art. 155.º do CPA', 'art. 160.º do CPA', 'art. 175.º do CPA', 'art. 176.º do CPA']
+  },
+  inval: {
+    sub: 'Nulidade e anulabilidade, aproveitamento do ato, revogação e anulação administrativa, reclamação e recurso hierárquico.',
+    ideia: 'Um ato que viole a lei é inválido, mas a invalidade tem graus. A regra é a anulabilidade: o ato produz efeitos até ser anulado e consolida-se se ninguém reagir a tempo. A nulidade é excecional e só existe nos casos previstos na lei. A própria Administração pode desfazer os seus atos por revogação ou anulação administrativa.',
+    conceitos: [
+      ['Anulabilidade (regra)', 'São anuláveis os atos praticados com ofensa dos princípios ou de outras normas jurídicas aplicáveis para cuja violação não se preveja outra sanção (art. 163.º, n.º 1, do CPA). Produzem efeitos enquanto não forem anulados e podem ser impugnados dentro dos prazos legais.'],
+      ['Nulidade (exceção)', 'São nulos os atos previstos no art. 161.º do CPA: por exemplo, os viciados de usurpação de poder, os estranhos às atribuições da pessoa coletiva, os que ofendam o conteúdo essencial de um direito fundamental, os praticados sob coação e os que careçam em absoluto de forma legal.'],
+      ['Regime da nulidade', 'O ato nulo não produz efeitos, pode ser arguido por qualquer interessado sem limite temporal e pode ser declarado a todo o tempo pelos tribunais ou pela Administração (art. 162.º do CPA).'],
+      ['Aproveitamento do ato', 'Não se anula o ato anulável quando o seu conteúdo não pudesse ser outro, quando o fim visado pela exigência violada tenha sido alcançado ou quando se comprove que, sem o vício, o ato teria sido praticado com o mesmo conteúdo (art. 163.º, n.º 5, do CPA).'],
+      ['Revogação e anulação administrativa', 'A revogação faz cessar os efeitos de um ato por razões de mérito, conveniência ou oportunidade; a anulação administrativa destrói os efeitos de um ato inválido (art. 165.º do CPA).'],
+      ['Garantias administrativas', 'O interessado pode reclamar para o autor do ato ou recorrer para o superior hierárquico (art. 184.º do CPA). A reclamação deve ser apresentada em 15 dias (art. 191.º, n.º 3, do CPA); o recurso hierárquico necessário em 30 dias e o facultativo dentro do prazo de impugnação contenciosa (art. 193.º, n.º 2, do CPA).']
+    ],
+    regime: [
+      ['Prazo da anulação administrativa', 'Os atos podem ser anulados pela Administração no prazo de seis meses a contar do conhecimento da causa de invalidade, desde que não tenham decorrido cinco anos desde a sua emissão (art. 168.º, n.º 1, do CPA). Se o ato for constitutivo de direitos, o prazo é, em regra, de um ano a contar da emissão (art. 168.º, n.º 2, do CPA), salvo os casos do n.º 4 (por exemplo, fraude do beneficiário).'],
+      ['Limites à revogação', 'Os atos constitutivos de direitos só podem ser revogados nas situações do art. 167.º do CPA, por exemplo com o acordo do beneficiário ou com fundamento em alteração das circunstâncias, com eventual indemnização.'],
+      ['Relação com o contencioso', 'A utilização de garantias administrativas suspende o prazo de impugnação contenciosa (art. 59.º, n.º 4, do CPTA). Em regra, as impugnações administrativas são facultativas, salvo quando a lei as torne necessárias (art. 185.º do CPA).']
+    ],
+    esquema: { tipo: 'tabela', cab: ['', 'Anulabilidade', 'Nulidade'], linhas: [
+      ['Quando', 'Regra (art. 163.º do CPA)', 'Casos do art. 161.º do CPA'],
+      ['Efeitos', 'Produz efeitos até ser anulado', 'Não produz efeitos'],
+      ['Prazo para reagir', 'Prazos legais (art. 58.º do CPTA)', 'A todo o tempo (art. 162.º do CPA)'],
+      ['Sanação', 'Consolida-se se ninguém reagir', 'Não se sana pelo decurso do tempo']
+    ] },
+    exemplo: ['Em 2025, um município concedeu um subsídio a uma associação com base num regulamento que já tinha sido revogado. Em 2026 a Câmara descobre o erro. Pode retirar o subsídio?', 'O ato é anulável por violação de lei (art. 163.º do CPA). Mas é constitutivo de direitos, pelo que, em regra, só pode ser anulado administrativamente dentro de um ano após a sua emissão (art. 168.º, n.º 2, do CPA), salvo os casos do n.º 4 (por exemplo, artifício fraudulento da associação). Se a Câmara ainda estiver em tempo, tem de ouvir previamente a associação (art. 121.º do CPA) e, se esta desconhecia sem culpa a invalidade, deve indemnizá-la pelos danos anormais (art. 168.º, n.º 6, do CPA).'],
+    erros: ['Classificar como nulo qualquer ato ilegal: a nulidade só existe nos casos da lei.', 'Confundir revogação (mérito) com anulação administrativa (invalidade).', 'Deixar passar o prazo de impugnação de um ato anulável e julgar que ainda se pode invocar o vício a todo o tempo.'],
+    artigos: ['art. 161.º do CPA', 'art. 162.º do CPA', 'art. 163.º do CPA', 'art. 165.º do CPA', 'art. 167.º do CPA', 'art. 168.º do CPA', 'art. 184.º do CPA', 'art. 185.º do CPA', 'art. 191.º do CPA', 'art. 193.º do CPA', 'art. 59.º do CPTA']
+  },
+  regul: {
+    sub: 'Regulamentos administrativos (noção, tipos, procedimento, invalidade) e contratos administrativos.',
+    ideia: 'Além de atos individuais, a Administração cria normas gerais e abstratas, os regulamentos, e celebra contratos. Os regulamentos estão sempre abaixo da lei; os contratos administrativos dão à Administração poderes especiais que um contrato entre particulares não daria.',
+    conceitos: [
+      ['Regulamento administrativo', 'Normas jurídicas gerais e abstratas que, no exercício de poderes jurídico-administrativos, visam produzir efeitos jurídicos externos (art. 135.º do CPA).'],
+      ['Regulamentos de execução e independentes', 'Os regulamentos devem indicar expressamente as leis que visam regulamentar ou que definem a competência para a sua emissão (art. 136.º do CPA; art. 112.º, n.º 7, da CRP). Os regulamentos de execução concretizam uma lei; os independentes dinamizam a ordem jurídica em matérias de atribuições da entidade.'],
+      ['Procedimento regulamentar', 'O início do procedimento é publicitado para os interessados se constituírem e apresentarem contributos (art. 98.º do CPA); há audiência dos interessados ou consulta pública (arts. 100.º e 101.º do CPA).'],
+      ['Invalidade do regulamento', 'São inválidos os regulamentos que violem a Constituição, a lei ou os princípios gerais de direito administrativo (art. 143.º do CPA). A invalidade pode ser invocada a todo o tempo, com as limitações do art. 144.º do CPA.'],
+      ['Contrato administrativo', 'Acordo de vontades pelo qual é constituída, modificada ou extinta uma relação jurídica administrativa (art. 200.º do CPA). O regime substantivo e a formação dos contratos públicos constam do Código dos Contratos Públicos.']
+    ],
+    regime: [
+      ['Hierarquia normativa', 'O regulamento não pode contrariar a lei; os regulamentos do Governo prevalecem sobre os das autarquias em matérias comuns, nos termos da lei.'],
+      ['Impugnação de normas', 'A declaração de ilegalidade de normas regulamentares pode ser pedida ao tribunal administrativo, com ou sem força obrigatória geral, nos termos dos arts. 72.º e 73.º do CPTA.'],
+      ['Poderes do contraente público', 'Nos contratos administrativos a Administração dispõe de poderes de direção, fiscalização, modificação unilateral por razões de interesse público, aplicação de sanções e resolução, com respeito pelo equilíbrio financeiro do contrato.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['', 'Ato administrativo', 'Regulamento'], linhas: [
+      ['Destinatários', 'Individual e concreto', 'Geral e abstrato'],
+      ['Base legal', 'art. 148.º do CPA', 'art. 135.º do CPA'],
+      ['Reação típica', 'Impugnação do ato (art. 50.º do CPTA)', 'Impugnação de normas (art. 72.º do CPTA)'],
+      ['Invalidade', 'Anulabilidade ou nulidade', 'Invocável a todo o tempo (art. 144.º do CPA)']
+    ] },
+    exemplo: ['Um regulamento municipal proíbe a abertura de qualquer novo estabelecimento de restauração no centro histórico, sem indicar a lei habilitante. O regulamento é válido?', 'Há dois problemas: a falta de indicação da lei habilitante (art. 136.º do CPA; art. 112.º, n.º 7, da CRP) e uma restrição desproporcionada à liberdade de iniciativa económica (art. 7.º do CPA). O regulamento é inválido (art. 143.º do CPA) e a sua ilegalidade pode ser declarada pelo tribunal administrativo (art. 73.º do CPTA).'],
+    erros: ['Confundir regulamento (geral e abstrato) com ato administrativo de destinatários plurais mas determinados.', 'Esquecer a exigência de indicação da lei habilitante.', 'Tratar um contrato administrativo como contrato civil comum, ignorando os poderes do contraente público.'],
+    artigos: ['art. 112.º da CRP', 'art. 98.º do CPA', 'art. 100.º do CPA', 'art. 101.º do CPA', 'art. 135.º do CPA', 'art. 136.º do CPA', 'art. 143.º do CPA', 'art. 144.º do CPA', 'art. 200.º do CPA', 'art. 72.º do CPTA', 'art. 73.º do CPTA']
+  },
+  cont: {
+    sub: 'Jurisdição administrativa, ação administrativa (impugnação de atos e condenação à prática de ato devido), prazos, legitimidade e providências cautelares.',
+    ideia: 'Quando as garantias administrativas não chegam, o particular recorre aos tribunais administrativos. A Constituição garante uma tutela jurisdicional efetiva contra a Administração, incluindo a impugnação de atos lesivos, a condenação à prática de atos devidos e as medidas cautelares adequadas (art. 268.º, n.º 4, da CRP).',
+    conceitos: [
+      ['Jurisdição administrativa', 'Os tribunais administrativos julgam os litígios emergentes de relações jurídicas administrativas (art. 212.º, n.º 3, da CRP). O âmbito da jurisdição está concretizado no art. 4.º do ETAF.'],
+      ['Ação administrativa', 'Forma de processo comum do contencioso administrativo (art. 37.º do CPTA). Abrange, entre outros, a impugnação de atos, a condenação à prática de ato devido e a impugnação de normas.'],
+      ['Impugnação de atos', 'Visa a anulação de um ato ou a declaração da sua nulidade (art. 50.º do CPTA). São impugnáveis as decisões com eficácia externa, em especial as suscetíveis de lesar direitos ou interesses legalmente protegidos (art. 51.º do CPTA).'],
+      ['Legitimidade ativa', 'Tem legitimidade quem alegue ser titular de um interesse direto e pessoal, designadamente por ter sido lesado pelo ato, bem como o Ministério Público e outras entidades previstas (art. 55.º do CPTA).'],
+      ['Prazos de impugnação', 'A impugnação de atos nulos não está sujeita a prazo; a de atos anuláveis tem lugar no prazo de um ano, se promovida pelo Ministério Público, e de três meses nos restantes casos (art. 58.º, n.º 1, do CPTA).'],
+      ['Condenação à prática de ato devido', 'Pode pedir-se quando a Administração não decidiu no prazo legal, recusou a prática do ato ou recusou apreciar o pedido (arts. 66.º e 67.º do CPTA).'],
+      ['Providências cautelares', 'Destinam-se a assegurar a utilidade da sentença, como a suspensão da eficácia de um ato (art. 112.º do CPTA). São adotadas quando haja fundado receio de facto consumado ou de prejuízos de difícil reparação e seja provável a procedência da ação, ponderados os interesses em presença (art. 120.º do CPTA).']
+    ],
+    regime: [
+      ['Intimação para proteção de direitos, liberdades e garantias', 'Processo urgente para quando seja indispensável uma decisão de mérito rápida para assegurar o exercício de um direito, liberdade ou garantia (art. 109.º do CPTA).'],
+      ['Suspensão do prazo', 'A utilização de meios de impugnação administrativa suspende o prazo de impugnação contenciosa (art. 59.º, n.º 4, do CPTA).'],
+      ['Tribunais', 'Em primeira instância julgam, em regra, os tribunais administrativos de círculo; seguem-se os tribunais centrais administrativos e o Supremo Tribunal Administrativo (ETAF).']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['Identificar o ato ou a omissão', 'Ato com eficácia externa e lesivo (art. 51.º do CPTA) ou omissão ilegal.'],
+      ['Escolher o pedido', 'Anulação/nulidade (art. 50.º) ou condenação à prática do ato devido (art. 66.º do CPTA).'],
+      ['Verificar a legitimidade', 'Interesse direto e pessoal (art. 55.º do CPTA).'],
+      ['Contar o prazo', 'Três meses para atos anuláveis; nulidade sem prazo (art. 58.º do CPTA).'],
+      ['Pedir tutela cautelar se urgente', 'Suspensão de eficácia (arts. 112.º e 120.º do CPTA).']
+    ] },
+    exemplo: ['A Direção-Geral indeferiu, em 10 de março, o pedido de Tiago para exercer funções em regime de acumulação. A notificação chegou no dia 12. Tiago reclamou no dia 20 e não obteve resposta. Até quando pode impugnar o ato no tribunal administrativo?', 'O prazo de impugnação de ato anulável é de três meses (art. 58.º, n.º 1, al. b), do CPTA), contado da notificação. A reclamação suspendeu esse prazo (art. 59.º, n.º 4, do CPTA), que volta a correr com a decisão da reclamação ou com o fim do prazo para a decidir. Em alternativa à mera anulação, Tiago pode cumular o pedido de condenação à prática do ato devido (art. 66.º do CPTA).'],
+    erros: ['Propor no tribunal comum uma ação contra a Administração em matéria de relação jurídica administrativa.', 'Esquecer que a nulidade é invocável sem prazo, mas a anulabilidade tem prazo curto.', 'Pedir só a anulação quando o interesse do particular exige a condenação à prática do ato.'],
+    artigos: ['art. 212.º da CRP', 'art. 268.º da CRP', 'art. 4.º do ETAF', 'art. 37.º do CPTA', 'art. 50.º do CPTA', 'art. 51.º do CPTA', 'art. 55.º do CPTA', 'art. 58.º do CPTA', 'art. 59.º do CPTA', 'art. 66.º do CPTA', 'art. 67.º do CPTA', 'art. 109.º do CPTA', 'art. 112.º do CPTA', 'art. 120.º do CPTA']
+  }
+};
 
 /* Matéria explicada — Direito da Banca e dos Seguros (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
@@ -18319,6 +18621,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-adm', data: '2026-11-28', tit: 'Direito Administrativo completo', txt: 'Sete temas de matéria explicada (da organização ao contencioso no CPTA), cinco casos práticos com resolução-modelo, 40 novas perguntas e 18 termos no glossário.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-emb', data: '2026-11-28', tit: 'Programa de embaixadores', txt: 'Convide colegas com a sua ligação pessoal, suba de patamar (Bronze, Prata e Ouro) e ganhe distintivos no perfil. Há textos prontos para Instagram, TikTok e WhatsApp.', go: 'embaixadores', bt: 'Ver o programa' },
   { id: 'n-feedback', data: '2026-11-28', tit: 'Reportar erros e sugestões', txt: 'Encontrou um erro ou tem uma ideia? Use «Reportar erro ou sugestão» no menu da conta ou no botão da comunidade. Em todas as páginas há também uma seta para voltar à página anterior.', act: 'fb-abrir', bt: 'Enviar uma sugestão' },
   { id: 'n-perfil', data: '2026-11-28', tit: 'Um só «O meu perfil»', txt: 'O perfil público, a fase e o percurso académico estão agora numa única página, com pré-visualização de como os outros o veem e a escolha do que fica público.', act: 'pu-abrir', bt: 'Abrir o meu perfil' },
@@ -19998,7 +20301,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='c5afd9f27594';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='ff6ccc721d02';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
