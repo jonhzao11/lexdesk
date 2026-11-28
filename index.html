@@ -2287,6 +2287,34 @@ body.bvp .main>.topbar{display:none!important}
 @media(max-width:520px){.cdm-g{grid-template-columns:1fr}.nv-b h3{font-size:18px}}
 .cdm>.row:first-child>div>h2::before{content:'';display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--grad);margin-right:10px;vertical-align:2px}.cdm-sub{margin-left:20px}
 
+/* ===== Mestrado: universidade no destaque ===== */
+.ms-uni{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.22);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;position:relative;z-index:1}
+.ms-uni svg{width:14px;height:14px;flex:0 0 auto}
+.ms-uni-b{cursor:pointer;font:inherit;font-size:12px;font-weight:700}.ms-uni-b:hover{background:rgba(255,255,255,.24)}
+.ms-dest.com-foto>*{position:relative;z-index:1}.ms-dest.com-foto>.bt-bg{position:absolute;z-index:0}
+/* ===== Botão flutuante da comunidade ===== */
+#lx-fab{position:fixed;right:22px;bottom:22px;z-index:66;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+#lx-fab[hidden]{display:none}
+.fab-b{width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#7B1E2B,#1E3A5F);box-shadow:0 12px 28px -10px rgba(14,18,34,.55),0 0 0 3px rgba(255,255,255,.7);position:relative;transition:transform .2s,box-shadow .2s;animation:fabIn .5s cubic-bezier(.2,.8,.2,1) both .4s}
+.fab-b:hover{transform:translateY(-2px) scale(1.04)}
+.fab-b svg{width:22px;height:22px}
+#lx-fab.open .fab-b{transform:rotate(-8deg)}
+.fab-n{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#C8962F;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.fab-n[hidden]{display:none}
+.fab-m{display:none;flex-direction:column;gap:4px;min-width:250px;padding:10px;border-radius:18px;background:var(--card,#fff);border:1px solid var(--line);box-shadow:0 24px 50px -20px rgba(14,18,34,.45);transform-origin:bottom right}
+#lx-fab.open .fab-m{display:flex;animation:fabMenu .22s cubic-bezier(.2,.8,.2,1) both}
+.fab-t{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--muted);padding:4px 8px 6px}
+.fab-m button{display:flex;align-items:center;gap:10px;padding:9px 10px;border:0;border-radius:12px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.fab-m button:hover,.fab-m button:focus-visible{background:rgba(123,30,43,.07);outline:0}
+.fab-m button>span:nth-child(2){display:flex;flex-direction:column;flex:1;min-width:0}.fab-m b{font-size:14px}.fab-m small{font-size:12px;color:var(--muted)}
+.fab-i{flex:0 0 34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--wine-soft);color:var(--wine)}.fab-i svg{width:17px;height:17px}
+.fab-m em{font-style:normal;background:#C8962F;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 7px}
+@keyframes fabIn{from{opacity:0;transform:translateY(16px) scale(.8)}}
+@keyframes fabMenu{from{opacity:0;transform:translateY(8px) scale(.96)}}
+@media(max-width:900px){#lx-fab{right:14px;bottom:calc(86px + env(safe-area-inset-bottom))}.fab-b{width:46px;height:46px}}
+@media print{#lx-fab{display:none!important}}
+@media(prefers-reduced-motion:reduce){.fab-b,#lx-fab.open .fab-m{animation:none}}
+
 </style>
 </head>
 <body>
@@ -18190,37 +18218,41 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
-  { id: 'n-cadeiras', data: '2026-11-28', tit: 'As suas cadeiras no Início', txt: 'Cada cadeira do seu plano aparece no Início, com o progresso nos guias, nos casos e nas perguntas, e acesso direto à matéria, aos casos, ao exame e aos flashcards dessa cadeira.', go: 'painel', alvo: 'cadeirasmod', bt: 'Ver as minhas cadeiras' },
-  { id: 'n-mestrado', data: '2026-11-27', tit: 'Painel da dissertação para o mestrado', txt: 'Contagem para a entrega, capítulos, reuniões com o orientador, escrita diária e bibliografia formatada em NP 405, ISO 690, APA 7, Chicago ou nota de rodapé.', go: 'dissertacao', bt: 'Abrir a dissertação' },
+  { id: 'n-fab', data: '2026-11-28', tit: 'Acesso rápido à comunidade', txt: 'Um botão no canto inferior direito, em todas as páginas, abre as mensagens privadas, o chat da comunidade e as salas de estudo, com o número de mensagens por ler.' },
+  { id: 'n-mest-uni', data: '2026-11-28', p: ['mest'], tit: 'A sua universidade e as suas disciplinas', txt: 'Escolha a universidade e o mestrado que frequenta: a fotografia da universidade aparece no destaque do Início. As disciplinas e seminários são seus, sem listas pré-definidas.', act: 'perfil-edit', bt: 'Editar o perfil do mestrado' },
+  { id: 'n-cadeiras', data: '2026-11-28', p: ['lic', 'outro'], tit: 'As suas cadeiras no Início', txt: 'Cada cadeira do seu plano aparece no Início, com o progresso nos guias, nos casos e nas perguntas, e acesso direto à matéria, aos casos, ao exame e aos flashcards dessa cadeira.', go: 'painel', alvo: 'cadeirasmod', bt: 'Ver as minhas cadeiras' },
+  { id: 'n-mestrado', data: '2026-11-27', p: ['mest', 'lic', 'licd', 'outro'], tit: 'Painel da dissertação para o mestrado', txt: 'Contagem para a entrega, capítulos, reuniões com o orientador, escrita diária e bibliografia formatada em NP 405, ISO 690, APA 7, Chicago ou nota de rodapé.', go: 'dissertacao', bt: 'Abrir a dissertação' },
   { id: 'n-minutas2', data: '2026-11-26', tit: '17 novas minutas e prazo calculado', txt: 'Minutas de trabalho, família e sucessões, contratos e sociedades. Nas peças com prazo legal, indique a data de início e o termo é calculado na hora.', go: 'minutas', bt: 'Ver minutas' },
   { id: 'n-nav', data: '2026-11-26', tit: 'Navegação nova em todas as fases', txt: 'Licenciatura, mestrado, estágio, profissionais e docentes têm agora menus próprios, com descrição de cada ferramenta e a pesquisa rápida no botão da lupa.' },
   { id: 'n-calc', data: '2026-11', tit: '12 calculadoras jurídicas', txt: 'Custas, juros de mora, prescrição, cúmulo de penas, IMT, crédito ao consumo e outras, com a base legal de cada cálculo.', go: 'calculadoras', bt: 'Abrir calculadoras' },
   { id: 'n-exame', data: '2026-11', tit: 'Simulador com dificuldade e exame real', txt: 'Escolha a dificuldade e o número de perguntas, veja o esquema de resolução de cada uma e carregue um exame verdadeiro para treinar com um modelo de escrita.', go: 'exames', bt: 'Simular um exame' },
   { id: 'n-pj', data: '2026-11', tit: 'Prática Judiciária', txt: 'Guias, casos e questões de Prática Judiciária, com ligação direta às minutas de cada peça.', go: 'guias', bt: 'Abrir guias' }
 ];
+function novLista() { var t = tipoPerfil(); return NOVIDADES.filter(function (n) { return !n.p || n.p.indexOf(t) >= 0; }); }
 function novVisto() { return lsGet('lexdesk_nov_visto') || ''; }
 function novData(n) { if (n.data.length === 7) return 'Novembro de 2026'; var d = parseYmd(n.data); return d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }).replace('.', ''); }
 function modNovidades() {
-  var vis = novVisto(), i = NOVIDADES.findIndex(function (n) { return n.id === vis; }), novas = i < 0 ? NOVIDADES.length : i, n = NOVIDADES[0];
+  var L = novLista(), vis = novVisto(), i = L.findIndex(function (n) { return n.id === vis; }), novas = i < 0 ? L.length : i, n = L[0];
   if (!novas) return '<div class="nv-min"><span class="nv-ic">' + I.spark + '</span><span>Última novidade: <b>' + esc(n.tit) + '</b></span><button class="lk" data-a="nv-todas">Ver todas as novidades</button></div>';
   return '<section class="card nv"><div class="nv-h"><span class="nv-k">' + I.spark + 'Novidades do LEXDESK</span>' + (novas > 1 ? '<span class="chip wine">' + novas + ' novas</span>' : '') + '</div>' +
     '<div class="nv-b"><div class="nv-t"><span class="nv-tag">Novidade</span><span class="nv-d">' + esc(novData(n)) + '</span></div><h3>' + esc(n.tit) + '</h3><p>' + esc(n.txt) + '</p>' +
-    '<div class="row" style="gap:8px">' + (n.go ? '<button class="btn sm wine" data-a="nv-ir" data-id="' + n.id + '">' + esc(n.bt || 'Experimentar') + ' →</button>' : '') + (novas > 1 ? '<button class="btn sm" data-a="nv-todas">Ver as ' + novas + ' novidades</button>' : '') + '<button class="btn sm ghost" data-a="nv-visto">Marcar como visto</button></div></div></section>';
+    '<div class="row" style="gap:8px">' + ((n.go || n.act) ? '<button class="btn sm wine" data-a="nv-ir" data-id="' + n.id + '">' + esc(n.bt || 'Experimentar') + ' →</button>' : '') + (novas > 1 ? '<button class="btn sm" data-a="nv-todas">Ver as ' + novas + ' novidades</button>' : '') + '<button class="btn sm ghost" data-a="nv-visto">Marcar como visto</button></div></div></section>';
 }
-A['nv-visto'] = function () { lsSet('lexdesk_nov_visto', NOVIDADES[0].id); render(); };
+A['nv-visto'] = function () { lsSet('lexdesk_nov_visto', novLista()[0].id); render(); };
 A['nv-ir'] = function (el) {
   var n = NOVIDADES.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!n) return;
-  lsSet('lexdesk_nov_visto', NOVIDADES[0].id); closeModal();
+  lsSet('lexdesk_nov_visto', novLista()[0].id); closeModal();
+  if (n.act) { render(); A[n.act](); return; }
   if (n.alvo) { render(); setTimeout(function () { var e = document.querySelector('.cdm'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); return; }
   go(n.go);
 };
 A['nv-todas'] = function () {
-  var vis = novVisto(), i = NOVIDADES.findIndex(function (n) { return n.id === vis; }), novas = i < 0 ? NOVIDADES.length : i;
-  openModal('Novidades do LEXDESK', '<div class="nv-lista">' + NOVIDADES.map(function (n, k) {
-    return '<div class="nv-li"><div class="nv-t">' + (k < novas ? '<span class="nv-tag">Nova</span>' : '') + '<span class="nv-d">' + esc(novData(n)) + '</span></div><b>' + esc(n.tit) + '</b><p>' + esc(n.txt) + '</p>' + (n.go ? '<button class="lk" data-a="nv-ir" data-id="' + n.id + '">' + esc(n.bt || 'Experimentar') + ' →</button>' : '') + '</div>';
+  var L = novLista(), vis = novVisto(), i = L.findIndex(function (n) { return n.id === vis; }), novas = i < 0 ? L.length : i;
+  openModal('Novidades do LEXDESK', '<div class="nv-lista">' + L.map(function (n, k) {
+    return '<div class="nv-li"><div class="nv-t">' + (k < novas ? '<span class="nv-tag">Nova</span>' : '') + '<span class="nv-d">' + esc(novData(n)) + '</span></div><b>' + esc(n.tit) + '</b><p>' + esc(n.txt) + '</p>' + ((n.go || n.act) ? '<button class="lk" data-a="nv-ir" data-id="' + n.id + '">' + esc(n.bt || 'Experimentar') + ' →</button>' : '') + '</div>';
   }).join('') + '</div>', '<button class="btn wine" data-a="nv-visto-fechar">Fechar</button>');
 };
-A['nv-visto-fechar'] = function () { lsSet('lexdesk_nov_visto', NOVIDADES[0].id); closeModal(); render(); };
+A['nv-visto-fechar'] = function () { lsSet('lexdesk_nov_visto', novLista()[0].id); closeModal(); render(); };
 
 /* ---------- As minhas cadeiras ---------- */
 function cdmInfo(k, s) {
@@ -18275,6 +18307,92 @@ painelCompor = function (P, pf) {
 };
 var _goI2 = go;
 go = function (v) { if (v !== 'casos' && v !== 'caso') S.csFoco = null; return _goI2.apply(this, arguments); };
+
+/* ===== LEXDESK — perfil académico do mestrado, foto da universidade e acesso rápido às mensagens ===== */
+
+/* ---------- 1. Perfil académico do mestrado: universidade, mestrado e disciplinas livres ---------- */
+var MS_CURSOS = ['Mestrado em Direito', 'Mestrado em Ciências Jurídico-Forenses', 'Mestrado em Ciências Jurídico-Civilísticas', 'Mestrado em Ciências Jurídico-Criminais', 'Mestrado em Ciências Jurídico-Políticas', 'Mestrado em Ciências Jurídico-Empresariais', 'Mestrado em Direito e Prática Jurídica', 'Mestrado em Direito Administrativo', 'Mestrado em Direito Fiscal', 'Mestrado em Direito do Trabalho', 'Mestrado em Direito da União Europeia', 'Mestrado em Direito e Tecnologia', 'Mestrado em Solicitadoria', 'Doutoramento em Direito'];
+function msPerfilForm(p) {
+  var grp = function (pub) { return INSTITUICOES.filter(function (i) { return pub ? i.tipo === 'Público' : i.tipo !== 'Público'; }).map(function (i) { return '<option value="' + i.id + '"' + (p.instId === i.id ? ' selected' : '') + '>' + esc(i.nome + (i.uo ? ' — ' + i.uo : '')) + ' (' + esc(i.local) + ')</option>'; }).join(''); };
+  var sel = p.disciplinas || [];
+  return '<label class="f">Universidade onde faz o mestrado<select class="in" id="pf-inst"><option value="">Escolha a universidade…</option><optgroup label="Ensino público">' + grp(true) + '</optgroup><optgroup label="Ensino privado">' + grp(false) + '</optgroup></select></label>' +
+    '<label class="f">Mestrado<input class="in" id="pf-curso" list="pf-mcursos" maxlength="140" value="' + esc(p.curso && !/^Licenciatura/.test(p.curso) ? p.curso : '') + '" placeholder="Ex.: Mestrado em Ciências Jurídico-Forenses"><datalist id="pf-mcursos">' + MS_CURSOS.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></label>' +
+    '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"><label class="f">Fase<select class="in" id="pf-ano"><option value="1"' + ((p.ano || 1) === 1 ? ' selected' : '') + '>1.º ano · parte curricular</option><option value="2"' + (p.ano === 2 ? ' selected' : '') + '>2.º ano · dissertação ou estágio</option></select></label>' +
+    '<label class="f">Ano letivo<input class="in" id="pf-letivo" value="' + esc(p.letivo || '') + '" placeholder="Ex.: 2026/2027" maxlength="20"></label></div>' +
+    '<fieldset class="disc"><legend>As minhas disciplinas e seminários</legend><div id="pf-discs" class="discs">' + (sel.length ? sel.map(function (d) { return '<label class="check"><input type="checkbox" name="pf-d" value="' + esc(d) + '" checked>' + esc(d) + '</label>'; }).join('') : '<span class="ms-vazio" id="pf-vazio">Ainda sem disciplinas. Escreva o nome de cada seminário ou unidade curricular, tal como consta do seu plano.</span>') + '</div>' +
+    '<div class="row" style="margin-top:8px"><input class="in" id="pf-nova" placeholder="Ex.: Seminário de Direito da Responsabilidade Civil" maxlength="120" style="flex:1;min-height:38px"><button class="btn sm" data-a="pf-add" type="button">' + I.plus + 'Adicionar</button></div>' +
+    '<span style="font-size:12px;color:var(--muted)">Os planos de mestrado variam de universidade para universidade e de ano para ano, por isso a lista é sua: acrescente, desmarque para retirar e edite em «Seminários e ECTS». As disciplinas aparecem no Início, com ECTS e notas.</span></fieldset>';
+}
+var _perfilFormMS2 = perfilForm;
+perfilForm = function (p) { return tipoPerfil() === 'mest' ? msPerfilForm(p) : _perfilFormMS2(p); };
+var _pfAddMS2 = A['pf-add'];
+A['pf-add'] = function () { var v = $('#pf-vazio'); if (v) v.remove(); _pfAddMS2(); };
+var _perfilSaveMS2 = A['perfil-save'];
+A['perfil-save'] = function (el) {
+  if (tipoPerfil() !== 'mest') return _perfilSaveMS2(el);
+  var p = S.editPerfil; p.instId = $('#pf-inst').value; p.curso = $('#pf-curso').value.trim(); p.ano = Number($('#pf-ano').value) || 1; p.letivo = $('#pf-letivo').value.trim();
+  p.disciplinas = [].map.call(document.querySelectorAll('input[name="pf-d"]:checked'), function (x) { return x.value; });
+  if (!p.instId) { toast('Escolha a universidade.'); $('#pf-inst').focus(); return; }
+  p.id = 'perfil'; p.kind = 'perfil'; p.nivel = 'mest'; Store.put(p);
+  /* as disciplinas passam para «Seminários e ECTS»: acrescenta as novas e retira as desmarcadas que ainda não têm dados */
+  var d = msD(), nomes = p.disciplinas.map(norm);
+  p.disciplinas.forEach(function (n) { if (!d.ucs.some(function (u) { return norm(u.nome) === norm(n); })) d.ucs.push({ id: uid('uc'), nome: n, ects: 0, nota: '', aval: '', feita: false }); });
+  d.ucs = d.ucs.filter(function (u) { return nomes.indexOf(norm(u.nome)) >= 0 || u.nota || Number(u.ects) || u.feita || u.aval; });
+  msGuardar(d); closeModal(); render(); toast('Perfil do mestrado guardado.');
+};
+/* acrescentar uma unidade em «Seminários e ECTS» também a junta às disciplinas do perfil */
+var _ucOkMS2 = A['ms-uc-ok'];
+A['ms-uc-ok'] = function () {
+  var nome = ($('#ms-un') && $('#ms-un').value.trim()) || ''; _ucOkMS2();
+  var p = perfil(); if (!nome || !p) return; p.disciplinas = p.disciplinas || [];
+  if (!p.disciplinas.some(function (x) { return norm(x) === norm(nome); })) { p.disciplinas.push(nome); Store.put(p); }
+};
+
+/* ---------- 2. Foto da universidade no cartão «Em destaque» do mestrado ---------- */
+function msInst() { var p = perfil(); return p && p.instId ? instById(p.instId) : null; }
+var _msDestaque2 = msDestaque;
+msDestaque = function (d) {
+  var h = _msDestaque2(d), p = perfil(), i = msInst(), f = p && p.instId && INST_FOTO[p.instId];
+  var lbl = i ? '<span class="ms-uni">' + I.uni + esc(i.sigla || i.nome) + (p.curso ? ' · ' + esc(p.curso.replace(/^Mestrado em /, '')) : '') + '</span>' : '<button class="ms-uni ms-uni-b" data-a="perfil-edit">' + I.uni + 'Escolher a universidade do mestrado</button>';
+  h = h.replace('<span class="bt-l">Em destaque · Dissertação</span>', '<span class="bt-l">Em destaque · Dissertação</span>' + lbl);
+  if (f) h = h.replace('<div class="bt bt-dest ms-dest">', '<div class="bt bt-dest ms-dest com-foto"><span class="bt-bg" aria-hidden="true" style="background-image:url(\'' + instFotoUrl(f) + '\')"></span>');
+  return h;
+};
+/* «Seminários e ECTS»: atalho para o perfil */
+var _msUCs2 = msUCs;
+msUCs = function (d) { return _msUCs2(d).replace('<button class="btn sm" data-a="ms-ects">', '<button class="btn sm" data-a="perfil-edit">Perfil do mestrado</button><button class="btn sm" data-a="ms-ects">'); };
+
+/* ---------- 3. Botão flutuante: acesso rápido às mensagens da comunidade ---------- */
+function fabNao() { var n = 0; try { if (sessaoAtiva() && typeof dmNaoLidas === 'function') n += dmNaoLidas(); if (typeof MEET !== 'undefined') n += MEET.nao || 0; } catch (e) { } return n; }
+function fabPintar() {
+  var b = document.getElementById('lx-fab');
+  if (!b) {
+    b = document.createElement('div'); b.id = 'lx-fab';
+    b.innerHTML = '<div class="fab-m" role="menu" aria-label="Comunidade"></div><button class="fab-b" type="button" aria-haspopup="menu" aria-expanded="false" aria-label="Mensagens da comunidade" title="Mensagens da comunidade">' + I.chat + '<span class="fab-n" hidden></span></button>';
+    document.body.appendChild(b);
+    b.querySelector('.fab-b').addEventListener('click', function (e) { e.stopPropagation(); fabAbrir(!b.classList.contains('open')); });
+    b.querySelector('.fab-m').addEventListener('click', function (e) { var x = e.target.closest('[data-fab]'); if (!x) return; fabAbrir(false); go(x.getAttribute('data-fab')); });
+    document.addEventListener('click', function (e) { if (!e.target.closest('#lx-fab')) fabAbrir(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fabAbrir(false); });
+  }
+  var v = S.view, ocultar = v === 'bemvindo' || v === 'mensagens' || v === 'chat' || false;
+  b.hidden = ocultar; if (ocultar) fabAbrir(false);
+  var n = fabNao(), bd = b.querySelector('.fab-n'); bd.hidden = !n; bd.textContent = n > 9 ? '9+' : n;
+}
+function fabAbrir(on) {
+  var b = document.getElementById('lx-fab'); if (!b) return;
+  if (on) {
+    var dm = sessaoAtiva() && typeof dmNaoLidas === 'function' ? dmNaoLidas() : 0;
+    b.querySelector('.fab-m').innerHTML = '<span class="fab-t">Comunidade</span>' +
+      '<button role="menuitem" data-fab="mensagens"><span class="fab-i">' + I.mail + '</span><span><b>Mensagens</b><small>' + (sessaoAtiva() ? (dm ? plural(dm, 'mensagem por ler', 'mensagens por ler') : 'Conversas privadas') : 'Inicie sessão para conversar') + '</small></span>' + (dm ? '<em>' + dm + '</em>' : '') + '</button>' +
+      '<button role="menuitem" data-fab="chat"><span class="fab-i">' + I.chat + '</span><span><b>Chat da comunidade</b><small>Perguntas e conversa geral</small></span></button>' +
+      '<button role="menuitem" data-fab="salas"><span class="fab-i">' + I.door + '</span><span><b>Salas de estudo</b><small>Estudar em grupo</small></span></button>';
+  }
+  b.classList.toggle('open', !!on); b.querySelector('.fab-b').setAttribute('aria-expanded', on ? 'true' : 'false');
+}
+var _renderFAB = render;
+render = function () { var r = _renderFAB.apply(this, arguments); try { fabPintar(); } catch (e) { } return r; };
+setInterval(function () { try { var b = document.getElementById('lx-fab'); if (b) fabPintar(); } catch (e) { } }, 20000);
 
 /* ---------- MAPA DO PROCESSO PENAL (fases, quem decide, prazos e reações) ---------- */
 var MPP = [
@@ -19283,7 +19401,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='869c5f28953c';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='be6785fcdfa7';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
