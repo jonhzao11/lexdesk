@@ -2314,6 +2314,11 @@ body.bvp .main>.topbar{display:none!important}
 @media(max-width:900px){#lx-fab{right:14px;bottom:calc(86px + env(safe-area-inset-bottom))}.fab-b{width:46px;height:46px}}
 @media print{#lx-fab{display:none!important}}
 @media(prefers-reduced-motion:reduce){.fab-b,#lx-fab.open .fab-m{animation:none}}
+.ms-vm{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:9px 12px;border:1px dashed var(--line);border-radius:12px;background:transparent;font:inherit;font-size:13px;font-weight:700;color:var(--wine);cursor:pointer;transition:background .2s}
+.ms-vm:hover{background:rgba(123,30,43,.05)}
+.ms-vm span{font-size:16px;line-height:1;transition:transform .25s;transform:translateY(-3px)}
+.ms-vm.on span{transform:rotate(180deg) translateY(-1px)}
+.ms-vm-l{animation:msIn .35s cubic-bezier(.2,.8,.2,1) both}
 
 </style>
 </head>
@@ -18314,7 +18319,7 @@ go = function (v) { if (v !== 'casos' && v !== 'caso') S.csFoco = null; return _
 var MS_CURSOS = ['Mestrado em Direito', 'Mestrado em Ciências Jurídico-Forenses', 'Mestrado em Ciências Jurídico-Civilísticas', 'Mestrado em Ciências Jurídico-Criminais', 'Mestrado em Ciências Jurídico-Políticas', 'Mestrado em Ciências Jurídico-Empresariais', 'Mestrado em Direito e Prática Jurídica', 'Mestrado em Direito Administrativo', 'Mestrado em Direito Fiscal', 'Mestrado em Direito do Trabalho', 'Mestrado em Direito da União Europeia', 'Mestrado em Direito e Tecnologia', 'Mestrado em Solicitadoria', 'Doutoramento em Direito'];
 function msPerfilForm(p) {
   var grp = function (pub) { return INSTITUICOES.filter(function (i) { return pub ? i.tipo === 'Público' : i.tipo !== 'Público'; }).map(function (i) { return '<option value="' + i.id + '"' + (p.instId === i.id ? ' selected' : '') + '>' + esc(i.nome + (i.uo ? ' — ' + i.uo : '')) + ' (' + esc(i.local) + ')</option>'; }).join(''); };
-  var sel = p.disciplinas || [];
+  var sel = p.discMest || [];
   return '<label class="f">Universidade onde faz o mestrado<select class="in" id="pf-inst"><option value="">Escolha a universidade…</option><optgroup label="Ensino público">' + grp(true) + '</optgroup><optgroup label="Ensino privado">' + grp(false) + '</optgroup></select></label>' +
     '<label class="f">Mestrado<input class="in" id="pf-curso" list="pf-mcursos" maxlength="140" value="' + esc(p.curso && !/^Licenciatura/.test(p.curso) ? p.curso : '') + '" placeholder="Ex.: Mestrado em Ciências Jurídico-Forenses"><datalist id="pf-mcursos">' + MS_CURSOS.map(function (c) { return '<option value="' + esc(c) + '">'; }).join('') + '</datalist></label>' +
     '<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px"><label class="f">Fase<select class="in" id="pf-ano"><option value="1"' + ((p.ano || 1) === 1 ? ' selected' : '') + '>1.º ano · parte curricular</option><option value="2"' + (p.ano === 2 ? ' selected' : '') + '>2.º ano · dissertação ou estágio</option></select></label>' +
@@ -18331,12 +18336,12 @@ var _perfilSaveMS2 = A['perfil-save'];
 A['perfil-save'] = function (el) {
   if (tipoPerfil() !== 'mest') return _perfilSaveMS2(el);
   var p = S.editPerfil; p.instId = $('#pf-inst').value; p.curso = $('#pf-curso').value.trim(); p.ano = Number($('#pf-ano').value) || 1; p.letivo = $('#pf-letivo').value.trim();
-  p.disciplinas = [].map.call(document.querySelectorAll('input[name="pf-d"]:checked'), function (x) { return x.value; });
+  p.discMest = [].map.call(document.querySelectorAll('input[name="pf-d"]:checked'), function (x) { return x.value; });
   if (!p.instId) { toast('Escolha a universidade.'); $('#pf-inst').focus(); return; }
   p.id = 'perfil'; p.kind = 'perfil'; p.nivel = 'mest'; Store.put(p);
   /* as disciplinas passam para «Seminários e ECTS»: acrescenta as novas e retira as desmarcadas que ainda não têm dados */
-  var d = msD(), nomes = p.disciplinas.map(norm);
-  p.disciplinas.forEach(function (n) { if (!d.ucs.some(function (u) { return norm(u.nome) === norm(n); })) d.ucs.push({ id: uid('uc'), nome: n, ects: 0, nota: '', aval: '', feita: false }); });
+  var d = msD(), nomes = p.discMest.map(norm);
+  p.discMest.forEach(function (n) { if (!d.ucs.some(function (u) { return norm(u.nome) === norm(n); })) d.ucs.push({ id: uid('uc'), nome: n, ects: 0, nota: '', aval: '', feita: false }); });
   d.ucs = d.ucs.filter(function (u) { return nomes.indexOf(norm(u.nome)) >= 0 || u.nota || Number(u.ects) || u.feita || u.aval; });
   msGuardar(d); closeModal(); render(); toast('Perfil do mestrado guardado.');
 };
@@ -18344,8 +18349,8 @@ A['perfil-save'] = function (el) {
 var _ucOkMS2 = A['ms-uc-ok'];
 A['ms-uc-ok'] = function () {
   var nome = ($('#ms-un') && $('#ms-un').value.trim()) || ''; _ucOkMS2();
-  var p = perfil(); if (!nome || !p) return; p.disciplinas = p.disciplinas || [];
-  if (!p.disciplinas.some(function (x) { return norm(x) === norm(nome); })) { p.disciplinas.push(nome); Store.put(p); }
+  var p = perfil(); if (!nome || !p) return; p.discMest = p.discMest || [];
+  if (!p.discMest.some(function (x) { return norm(x) === norm(nome); })) { p.discMest.push(nome); Store.put(p); }
 };
 
 /* ---------- 2. Foto da universidade no cartão «Em destaque» do mestrado ---------- */
@@ -18393,6 +18398,26 @@ function fabAbrir(on) {
 var _renderFAB = render;
 render = function () { var r = _renderFAB.apply(this, arguments); try { fabPintar(); } catch (e) { } return r; };
 setInterval(function () { try { var b = document.getElementById('lx-fab'); if (b) fabPintar(); } catch (e) { } }, 20000);
+
+/* estante «As minhas disciplinas»: no mestrado só com as disciplinas que o utilizador acrescentou; nas fases sem cadeiras não aparece */
+var _vEstanteMS2 = vEstante;
+vEstante = function (pf) {
+  var t = tipoPerfil();
+  if (t === 'lic' || t === 'outro') return _vEstanteMS2(pf);
+  if (t !== 'mest' || !pf || !(pf.discMest || []).length) return '';
+  var q = clone(pf); q.disciplinas = pf.discMest;
+  var i = instById(pf.instId);
+  return _vEstanteMS2(q).replace(/<span class="es-sub">[\s\S]*?<\/span>/, '<span class="es-sub">' + esc(pf.curso || 'Mestrado') + (i ? ' · ' + esc(i.sigla || i.nome) : '') + ' · ' + plural(pf.discMest.length, 'disciplina', 'disciplinas') + '</span>');
+};
+/* «Seminários e ECTS»: a lista fica recolhida, com «Ver mais» */
+var _msUCs3 = msUCs;
+msUCs = function (d) {
+  var h = _msUCs3(d), n = d.ucs.length; if (!n || S.dsTab === 'ucs' && S.view === 'dissertacao') return h;
+  var i = h.indexOf('<div class="list">'); if (i < 0) return h;
+  var j = h.lastIndexOf('</section>'), lista = h.slice(i, j), ab = !!S.msUcAb;
+  return h.slice(0, i) + '<button class="ms-vm' + (ab ? ' on' : '') + '" data-a="ms-uc-mais" aria-expanded="' + ab + '">' + (ab ? 'Ver menos' : 'Ver mais · ' + plural(n, 'disciplina', 'disciplinas')) + '<span aria-hidden="true">⌄</span></button>' + (ab ? '<div class="ms-vm-l">' + lista + '</div>' : '') + h.slice(j);
+};
+A['ms-uc-mais'] = function () { S.msUcAb = !S.msUcAb; render(); };
 
 /* ---------- MAPA DO PROCESSO PENAL (fases, quem decide, prazos e reações) ---------- */
 var MPP = [
@@ -19401,7 +19426,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='be6785fcdfa7';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='393475cbae03';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
