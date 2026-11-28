@@ -2339,6 +2339,18 @@ body.bvp .main>.topbar{display:none!important}
 @media(max-width:520px){.pu-s{padding:12px}.pu-prev{position:static}}
 body:has(#ov) #lx-fab{display:none!important}
 
+/* ===== Seta para recuar ===== */
+.lx-back{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card,#fff);color:var(--ink);cursor:pointer;margin:0 0 10px;box-shadow:0 6px 16px -12px rgba(14,18,34,.5);transition:transform .18s,background .18s,border-color .18s;animation:msIn .35s cubic-bezier(.2,.8,.2,1) both}
+.lx-back:hover{transform:translateX(-3px);border-color:rgba(123,30,43,.35);color:var(--wine)}
+.lx-back:focus-visible{outline:2px solid #C8962F;outline-offset:2px}
+/* ===== Reportar erro ou sugestão ===== */
+.fb{display:flex;flex-direction:column;gap:14px}
+.fb-tipos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fb-t{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:border-color .2s,background .2s}
+.fb-t.on{border-color:#7B1E2B;background:rgba(123,30,43,.05)}
+.fb-e{font-size:20px}.fb-t b{font-size:14.5px}.fb-t small{font-size:12px;color:var(--muted)}
+.fab-sep{height:1px;background:var(--line);margin:4px 8px}
+
 </style>
 </head>
 <body>
@@ -18242,6 +18254,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-feedback', data: '2026-11-28', tit: 'Reportar erros e sugestões', txt: 'Encontrou um erro ou tem uma ideia? Use «Reportar erro ou sugestão» no menu da conta ou no botão da comunidade. Em todas as páginas há também uma seta para voltar à página anterior.', act: 'fb-abrir', bt: 'Enviar uma sugestão' },
   { id: 'n-perfil', data: '2026-11-28', tit: 'Um só «O meu perfil»', txt: 'O perfil público, a fase e o percurso académico estão agora numa única página, com pré-visualização de como os outros o veem e a escolha do que fica público.', act: 'pu-abrir', bt: 'Abrir o meu perfil' },
   { id: 'n-fab', data: '2026-11-28', tit: 'Acesso rápido à comunidade', txt: 'Um botão no canto inferior direito, em todas as páginas, abre as mensagens privadas, o chat da comunidade e as salas de estudo, com o número de mensagens por ler.' },
   { id: 'n-mest-uni', data: '2026-11-28', p: ['mest'], tit: 'A sua universidade e as suas disciplinas', txt: 'Escolha a universidade e o mestrado que frequenta: a fotografia da universidade aparece no destaque do Início. As disciplinas e seminários são seus, sem listas pré-definidas.', act: 'perfil-edit', bt: 'Editar o perfil do mestrado' },
@@ -18565,6 +18578,100 @@ A['conta-menu'] = function () {
   gs[0].querySelector('.cm-l').innerHTML = lin('pu-abrir', I.pen, 'O meu perfil', 'Fotografia, nome, fase, instituição e disciplinas') + lin('perfil-ver', I.users, 'Ver como os outros me veem', 'O meu perfil público na comunidade');
   for (var i = 1; i < gs.length; i++) { var t = gs[i].querySelector('.cm-gt'); if (t && /Estudos/.test(t.textContent)) gs[i].remove(); }
 };
+
+/* ===== LEXDESK — menu da conta reorganizado, reportar erros e sugestões, seta para recuar ===== */
+I.voltar = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>';
+I.reportar = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/></svg>';
+I.sair = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>';
+
+/* ---------- 1. «A minha conta»: Perfil · Notificações · Ajuda · Conta (terminar sessão e eliminar), sem «Fechar» ---------- */
+setTimeout(function () {
+var _contaMenuUI2 = A['conta-menu'];
+A['conta-menu'] = function () {
+  _contaMenuUI2.apply(this, arguments);
+  var m = $('#ov .modal'); if (!m) return;
+  var gs = [].slice.call(m.querySelectorAll('.cm-g')), porNome = {};
+  gs.forEach(function (g) { var t = g.querySelector('.cm-gt'); porNome[t ? t.textContent.trim() : ''] = g; });
+  var cont = gs.length ? gs[0].parentNode : null; if (!cont) return;
+  var ajuda = '<div class="cm-g"><span class="cm-gt">Ajuda</span><div class="cm-l"><button class="cm-i" data-a="fb-abrir"><span class="cm-ic">' + I.reportar + '</span><span class="cm-tx"><b>Reportar erro ou sugestão</b><span>Diga-nos o que não funciona ou o que gostava de ver no LEXDESK</span></span><span class="cm-ch" aria-hidden="true">›</span></button></div></div>';
+  var conta = porNome['Conta'];
+  if (porNome['Notificações'] && conta) cont.insertBefore(porNome['Notificações'], conta);
+  if (conta) {
+    conta.insertAdjacentHTML('beforebegin', ajuda);
+    conta.querySelector('.cm-l').insertAdjacentHTML('afterbegin', '<button class="cm-i" data-a="logout"><span class="cm-ic">' + I.sair + '</span><span class="cm-tx"><b>Terminar sessão</b><span>Os dados ficam guardados na sua conta</span></span><span class="cm-ch" aria-hidden="true">›</span></button>');
+  } else cont.insertAdjacentHTML('beforeend', ajuda);
+  var acts = m.lastElementChild; if (acts && acts.querySelector('[data-a="logout"], [data-a="close"]') && !acts.classList.contains('cm-g')) acts.remove();
+};
+}, 0);
+
+/* ---------- 2. Reportar erro ou sugestão ---------- */
+var VISTA_NOME = { painel: 'Início', guias: 'Guias', guia: 'Guia', casos: 'Casos práticos', exames: 'Simulador de exames', minutas: 'Minutas', calculadoras: 'Calculadoras', prazos: 'Prazos', agenda: 'Agenda', dissertacao: 'Dissertação', lei: 'Legislação', biblioteca: 'Legislação', flashcards: 'Flashcards', glossario: 'Glossário', atualidade: 'Atualidade', chat: 'Chat da comunidade', mensagens: 'Mensagens', salas: 'Salas de estudo', cadeiras: 'Cadeiras', aula: 'Notas de aula', apontamentos: 'Apontamentos', instituicoes: 'Instituições', reputacao: 'Reputação', ordem: 'Treino para a Ordem', docente: 'Ensino', workspaces: 'Workspaces', mapapp: 'Mapa do processo penal', mapapc: 'Mapa do processo civil', calcheranca: 'Calculadora de heranças', meet: 'Reuniões', legal: 'Termos e privacidade' };
+function fbForm() {
+  var t = S.fbTipo || 'erro', pag = VISTA_NOME[S.fbPag] || S.fbPag || 'Início';
+  return '<div class="fb">' +
+    '<div class="fb-tipos" role="radiogroup" aria-label="Tipo">' + [['erro', '🐞', 'Erro', 'Algo não funciona ou está incorreto'], ['sugestao', '💡', 'Sugestão', 'Uma ideia ou melhoria']].map(function (x) { return '<button type="button" role="radio" aria-checked="' + (t === x[0]) + '" class="fb-t' + (t === x[0] ? ' on' : '') + '" data-a="fb-tipo" data-id="' + x[0] + '"><span class="fb-e">' + x[1] + '</span><b>' + x[2] + '</b><small>' + x[3] + '</small></button>'; }).join('') + '</div>' +
+    '<label class="f">' + (t === 'erro' ? 'O que aconteceu?' : 'Qual é a sua sugestão?') + ' <span id="fb-n" style="font-weight:400;color:var(--muted)">0/2000</span><textarea class="in" id="fb-txt" maxlength="2000" style="min-height:130px" placeholder="' + (t === 'erro' ? 'Ex.: ao calcular o prazo da contestação com a data de 20/12, o termo aparece errado. Esperava…' : 'Ex.: gostava de ter casos práticos de Direito Fiscal…') + '"></textarea></label>' +
+    (sessaoAtiva() ? '' : '<label class="f">Email para resposta (opcional)<input class="in" id="fb-email" type="email" maxlength="160" placeholder="nome@exemplo.pt"></label>') +
+    '<label class="check" style="font-size:13.5px;min-height:34px"><input type="checkbox" id="fb-pag" checked>Indicar a página onde estava: <b style="margin-left:4px">' + esc(pag) + '</b></label>' +
+    '<span class="pu-nota">Lemos todas as mensagens. Não inclua dados pessoais de terceiros nem informação confidencial de processos.</span></div>';
+}
+A['fb-abrir'] = function () {
+  S.fbPag = S.view; S.fbTipo = S.fbTipo || 'erro';
+  openModal('Reportar erro ou sugestão', fbForm(), '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="fb-enviar">Enviar</button>');
+  setTimeout(function () { var t = $('#fb-txt'); if (t) t.focus(); }, 50);
+};
+A['fb-tipo'] = function (el) {
+  var txt = $('#fb-txt') ? $('#fb-txt').value : ''; S.fbTipo = el.dataset.id;
+  var b = $('#ov .fb'); if (!b) return; var tmp = document.createElement('div'); tmp.innerHTML = fbForm(); b.replaceWith(tmp.firstChild);
+  var t = $('#fb-txt'); t.value = txt; $('#fb-n').textContent = txt.length + '/2000'; t.focus();
+};
+A['fb-enviar'] = function (el) {
+  var txt = ($('#fb-txt').value || '').trim(), em = $('#fb-email') ? $('#fb-email').value.trim() : '';
+  if (txt.length < 5) { toast('Descreva um pouco melhor (pelo menos 5 caracteres).'); $('#fb-txt').focus(); return; }
+  if (em && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { toast('O email não parece válido.'); $('#fb-email').focus(); return; }
+  var reg = { tipo: S.fbTipo || 'erro', texto: txt.slice(0, 2000), email: em || null, pagina: $('#fb-pag').checked ? String(S.fbPag || '').slice(0, 80) : null, versao: String(window.__LXV || '').slice(0, 40), agente: String(navigator.userAgent || '').slice(0, 300) };
+  el.disabled = true; el.textContent = 'A enviar…';
+  var envio = typeof SB !== 'undefined' && SB && SB.from ? SB.from('feedback').insert(reg) : Promise.reject(new Error('sem ligação'));
+  Promise.resolve(envio).then(function (r) {
+    if (r && r.error) throw r.error;
+    closeModal(); toast(reg.tipo === 'erro' ? 'Obrigado! O erro foi reportado e vamos analisá-lo.' : 'Obrigado pela sugestão!');
+  }).catch(function () { el.disabled = false; el.textContent = 'Enviar'; toast('Não foi possível enviar agora. Verifique a ligação e tente de novo.'); });
+};
+document.addEventListener('input', function (e) { if (e.target.id === 'fb-txt') { var n = $('#fb-n'); if (n) n.textContent = e.target.value.length + '/2000'; } });
+
+/* atalho também no botão flutuante da comunidade */
+var _fabAbrirUI2 = fabAbrir;
+fabAbrir = function (on) {
+  _fabAbrirUI2(on);
+  var m = document.querySelector('#lx-fab .fab-m'); if (!on || !m || m.querySelector('[data-fb]')) return;
+  m.insertAdjacentHTML('beforeend', '<div class="fab-sep"></div><button role="menuitem" data-fb="1"><span class="fab-i">' + I.reportar + '</span><span><b>Reportar erro ou sugestão</b><small>Ajude a melhorar o LEXDESK</small></span></button>');
+  m.querySelector('[data-fb]').addEventListener('click', function (e) { e.stopPropagation(); fabAbrir(false); A['fb-abrir'](); });
+};
+
+/* ---------- 3. Seta para recuar à página anterior ---------- */
+S.pilha = [];
+var _goUI2 = go;
+go = function (view) {
+  var antes = S.view, r = _goUI2.apply(this, arguments);
+  if (!S.navRecuar && antes && S.view !== antes && antes !== 'bemvindo') { S.pilha.push(antes); if (S.pilha.length > 30) S.pilha.shift(); }
+  return r;
+};
+function voltarVisivel() {
+  var v = S.view; if (v === 'painel' || v === 'bemvindo') return false;
+  if (v === 'exames' && S.exam) return false; /* durante um exame não se sai por engano */
+  return true;
+}
+A['voltar'] = function () {
+  var v = S.view;
+  if (v === 'casos' && S.caseId) { S.caseId = null; render(); window.scrollTo(0, 0); return; }
+  if (v === 'minutas' && S.minId) { S.minId = null; render(); window.scrollTo(0, 0); return; }
+  if (v === 'workspaces' && S.wsId) { S.wsId = null; render(); window.scrollTo(0, 0); return; }
+  if (v === 'exames' && S.examResult) { S.examResult = null; render(); window.scrollTo(0, 0); return; }
+  var ant = S.pilha.pop();
+  S.navRecuar = true; try { go(ant && ant !== v ? ant : 'painel'); } finally { S.navRecuar = false; }
+};
+var _vTopbarUI2 = vTopbar;
+vTopbar = function () { var h = _vTopbarUI2.apply(this, arguments); return voltarVisivel() ? h + '<button class="lx-back" data-a="voltar" aria-label="Voltar à página anterior" title="Voltar">' + I.voltar + '</button>' : h; };
 
 /* ---------- MAPA DO PROCESSO PENAL (fases, quem decide, prazos e reações) ---------- */
 var MPP = [
@@ -19573,7 +19680,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='cd149bf11300';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='ce79d63ca36d';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
