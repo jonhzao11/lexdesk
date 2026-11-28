@@ -3449,7 +3449,7 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   TEMAS.rom = [['hist', 'História e fontes do direito romano'], ['pess', 'Pessoas e família'], ['proc', 'Processo civil romano'], ['reais', 'Coisas, posse e propriedade'], ['obr', 'Obrigações e contratos']];
   TEMAS.econ = [['conc', 'Conceitos fundamentais'], ['merc', 'Procura, oferta e mercado'], ['falh', 'Estruturas e falhas de mercado'], ['macro', 'Macroeconomia: PIB, inflação e desemprego'], ['pol', 'Políticas económicas e Constituição económica']];
   TEMAS.cp = [['conc', 'Poder, Estado e soberania'], ['reg', 'Regimes políticos'], ['sist', 'Sistemas de governo'], ['elei', 'Sistemas eleitorais'], ['part', 'Partidos e participação política']];
-  TEMAS.ied = [['noc', 'O Direito e as outras ordens normativas'], ['fins', 'Fins do Direito: justiça e segurança'], ['norma', 'A norma jurídica'], ['fontes', 'Fontes do Direito'], ['vig', 'Vigência e aplicação da lei no tempo'], ['interp', 'Interpretação e integração de lacunas'], ['ramos', 'Ramos do Direito'], ['tutela', 'Tutela dos direitos e autotutela']];
+  TEMAS.ied = [['noc', 'O Direito e as outras ordens normativas'], ['dsubj', 'Direito objetivo e direito subjetivo'], ['fins', 'Fins do Direito: justiça e segurança'], ['estado', 'O Estado e o Direito'], ['ramos', 'Ramos do Direito'], ['norma', 'A norma jurídica'], ['relj', 'Factos jurídicos, relação jurídica e pessoas'], ['tecn', 'Tipologia das normas e técnica legislativa'], ['tutela', 'Tutela dos direitos e autotutela'], ['heter', 'Heterotutela e meios de tutela'], ['fontes', 'Fontes do Direito'], ['vig', 'Vigência da lei'], ['aplt', 'Aplicação da lei no tempo'], ['interp', 'Interpretação e integração de lacunas']];
   TEMAS.ue = [['hist', 'Origem, natureza e valores da União'], ['comp', 'Competências da União'], ['inst', 'Instituições'], ['fontes', 'Fontes e atos jurídicos'], ['rel', 'Direito da União e direito nacional'], ['cont', 'Contencioso da União'], ['merc', 'Mercado interno e liberdades'], ['dirf', 'Cidadania e direitos fundamentais']];
 })();
 
@@ -4950,7 +4950,7 @@ var CASOS_MODELO = {
     'A Lei X, publicada no Diário da República a 2 de março, proíbe fumar em esplanadas cobertas e nada diz sobre a data de entrada em vigor. No dia 4 de março, Duarte é multado por fumar numa esplanada coberta. Alega que a lei ainda não estava em vigor e que, de qualquer forma, não a conhecia.',
     ['A lei já estava em vigor a 4 de março?', 'O desconhecimento da lei afasta a sanção?', 'Se a lei viesse a ser revogada em junho e essa lei revogatória fosse por sua vez revogada em setembro, a proibição voltaria a vigorar?'],
     ['Publicação e vacatio legis (art. 5.º do CC; prazo supletivo da lei formulário).', 'Ignorância da lei (art. 6.º do CC).', 'Revogação e repristinação (art. 7.º, n.º 4, do CC).'],
-    [['Não. A lei só se torna obrigatória depois de publicada e decorrido o prazo de vacatio legis; como a própria lei nada fixa, aplica-se o prazo supletivo previsto na legislação especial (art. 5.º, n.º 2, do CC), que é de cinco dias após a publicação. A 4 de março esse prazo ainda não tinha decorrido, pelo que a multa não tem base legal.'],
+    [['Não. A lei só obriga depois de publicada e decorrido o prazo de vacatio legis; como a própria lei nada fixa, aplica-se o prazo supletivo previsto na legislação especial (art. 5.º, n.º 2, do CC), que é de cinco dias após a publicação. A 4 de março esse prazo ainda não tinha decorrido, pelo que a multa não tem base legal.'],
       ['Não. A ignorância ou a má interpretação da lei não justifica o seu incumprimento nem isenta das sanções (art. 6.º do CC). Este argumento de Duarte improcede; só o primeiro o protege.'],
       ['Não. A revogação da lei revogatória não importa o renascimento da lei que esta revogara (art. 7.º, n.º 4, do CC). A proibição só voltaria a vigorar se a lei de setembro o determinasse expressamente.']]);
 
@@ -4965,9 +4965,9 @@ var CASOS_MODELO = {
   C('caso-ied3', 'A lei nova sobre o arrendamento',
     'Em 2020, Teresa arrendou um apartamento por cinco anos. Uma lei de 2026 altera os deveres do senhorio quanto a obras de conservação em todos os contratos de arrendamento, e uma outra lei, também de 2026, passa a exigir que os contratos de arrendamento sejam celebrados com assinatura reconhecida, sob pena de nulidade.',
     ['A lei sobre os deveres de conservação aplica-se ao contrato de Teresa?', 'O contrato de Teresa torna-se nulo por não ter assinatura reconhecida?', 'Se a primeira lei tivesse sido declarada interpretativa de uma lei de 2019, que efeito teria?'],
-    ['Leis sobre o conteúdo de relações jurídicas (art. 12.º, n.º 2, 2.ª parte, do CC).', 'Leis sobre a validade formal de factos (art. 12.º, n.º 2, 1.ª parte, do CC).', 'Leis interpretativas (art. 13.º do CC).'],
-    [['Sim, a partir da sua entrada em vigor. A lei regula diretamente o conteúdo da relação de arrendamento, abstraindo do facto que lhe deu origem, pelo que abrange as relações já constituídas que subsistam (art. 12.º, n.º 2, 2.ª parte, do CC). Os deveres do senhorio no contrato de Teresa passam a ser os da lei nova, mas apenas para o futuro.'],
-      ['Não. A segunda lei regula as condições de validade formal de um facto (a celebração do contrato) e, em caso de dúvida, só visa factos novos (art. 12.º, n.º 2, 1.ª parte, do CC). O contrato de Teresa, válido segundo a lei do tempo em que foi celebrado, mantém-se válido.'],
+    ['Leis sobre o conteúdo de relações jurídicas (art. 12.º, n.º 2, segunda parte, do CC).', 'Leis sobre a validade formal de factos (art. 12.º, n.º 2, primeira parte, do CC).', 'Leis interpretativas (art. 13.º do CC).'],
+    [['Sim, a partir da sua entrada em vigor. A lei regula diretamente o conteúdo da relação de arrendamento, abstraindo do facto que lhe deu origem, pelo que abrange as relações já constituídas que subsistam (art. 12.º, n.º 2, segunda parte, do CC). Os deveres do senhorio no contrato de Teresa passam a ser os da lei nova, mas apenas para o futuro.'],
+      ['Não. A segunda lei regula as condições de validade formal de um facto (a celebração do contrato) e, em caso de dúvida, só visa factos novos (art. 12.º, n.º 2, primeira parte, do CC). O contrato de Teresa, válido segundo a lei do tempo em que foi celebrado, mantém-se válido.'],
       ['A lei interpretativa integra-se na lei interpretada (art. 13.º, n.º 1, do CC), aplicando-se como se a de 2019 sempre tivesse tido aquele sentido. Ficam, porém, salvos os efeitos já produzidos pelo cumprimento, por sentença transitada em julgado ou por transação. Situações ainda em aberto seriam decididas segundo o sentido fixado pela lei interpretativa.']]);
 
   C('caso-ied4', 'A bicicleta e o vidro partido',
@@ -5004,7 +5004,7 @@ var CASOS_MODELO = {
   N('vig', 'iedq23', 'A revogação da lei revogatória:', ['Não faz renascer a lei que esta revogara', 'Faz sempre renascer a lei antiga', 'É proibida', 'Só é possível por lei constitucional'], 'Art. 7.º, n.º 4, do CC.');
   N('vig', 'iedq24', 'A lei geral posterior revoga a lei especial anterior:', ['Só se essa for a intenção inequívoca do legislador', 'Sempre', 'Nunca, em caso algum', 'Só no direito penal'], 'Art. 7.º, n.º 3, do CC.');
   N('vig', 'iedq25', 'A revogação que resulta de a nova lei regular toda a matéria da lei anterior chama-se:', ['Revogação de sistema (global)', 'Revogação expressa', 'Caducidade', 'Derrogação parcial'], 'Art. 7.º, n.º 2, do CC.');
-  N('vig', 'iedq26', 'Uma lei que dispõe diretamente sobre o conteúdo de relações jurídicas, abstraindo dos factos que lhes deram origem, aplica-se:', ['Também às relações já constituídas que subsistam', 'Apenas a relações futuras', 'Retroativamente a tudo', 'Só se as partes concordarem'], 'Art. 12.º, n.º 2, 2.ª parte, do CC.');
+  N('vig', 'iedq26', 'Uma lei que dispõe diretamente sobre o conteúdo de relações jurídicas, abstraindo dos factos que lhes deram origem, aplica-se:', ['Também às relações já constituídas que subsistam', 'Apenas a relações futuras', 'Retroativamente a tudo', 'Só se as partes concordarem'], 'Art. 12.º, n.º 2, segunda parte, do CC.');
   N('vig', 'iedq27', 'A lei interpretativa:', ['Integra-se na lei interpretada, ressalvados certos efeitos já produzidos', 'Só se aplica a factos futuros', 'Revoga a lei interpretada', 'É sempre inconstitucional'], 'Art. 13.º, n.º 1, do CC.');
   N('vig', 'iedq28', 'Uma declaração de inconstitucionalidade com eficácia geral:', ['Determina a repristinação das normas revogadas pela norma inconstitucional', 'Nunca produz repristinação', 'Só produz efeitos para o futuro em todos os casos', 'Depende de lei da Assembleia'], 'Art. 282.º, n.º 1, da CRP.');
   N('interp', 'iedq29', 'O elemento de interpretação que atende à finalidade da norma é o:', ['Teleológico', 'Literal', 'Histórico', 'Sistemático'], 'Também chamado racional.');
@@ -5044,6 +5044,91 @@ var CASOS_MODELO = {
     ['Ação direta', 'ied', 'Uso lícito da força para fazer valer o próprio direito quando não há tempo de recorrer às autoridades.', 'art. 336.º do CC', []],
     ['Direito potestativo', 'ied', 'Poder de produzir, por ato unilateral, efeitos jurídicos na esfera de outrem, que fica sujeito a eles.', '', []]
   ].forEach(function (g) { GLOSS.push(g); });
+})();
+
+/* ---------- INTRODUÇÃO AO DIREITO: casos e questões complementares (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'ied', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'ied', t: t, q: q, o: o, a: 0, e: e }); }
+
+  C('caso-ied5', 'O contrato do menor e a casa do vizinho',
+    'Rui, de 17 anos, vendeu por 400 euros a bicicleta que lhe foi oferecida, sem conhecimento dos pais. Dias depois, ao andar de mota sem cuidado, partiu o muro do vizinho, Henrique. Henrique exige-lhe que pague o muro e diz que, como é proprietário, pode impedir qualquer pessoa de entrar no seu quintal.',
+    ['Rui tem personalidade e capacidade para vender a bicicleta?', 'Pode ser responsabilizado pelos danos no muro?', 'Que tipo de direito invoca Henrique quando diz que pode impedir qualquer pessoa de entrar?'],
+    ['Personalidade, capacidade de gozo e de exercício (arts. 66.º, 67.º, 122.º e 123.º do CC).', 'Imputabilidade e capacidade delitual (art. 488.º do CC).', 'Direitos absolutos e relativos (art. 1305.º do CC).'],
+    [['Rui tem personalidade jurídica desde o nascimento (art. 66.º do CC) e capacidade de gozo para ser titular da bicicleta (art. 67.º do CC). Mas, sendo menor (art. 122.º do CC), carece, em regra, de capacidade de exercício (art. 123.º do CC). Salvo se o negócio couber nas exceções legais, a venda é anulável a pedido dos pais, como seus representantes.'],
+      ['Sim, em princípio. A capacidade para responder por factos ilícitos não depende da maioridade, mas da imputabilidade: quem, no momento do facto, tinha capacidade de entender e querer responde pelos danos causados (art. 488.º do CC). Um jovem de 17 anos é, em regra, imputável.'],
+      ['Invoca o direito de propriedade, um direito absoluto: impõe-se a todas as pessoas, que devem respeitar o gozo pleno e exclusivo do proprietário (art. 1305.º do CC). Já o crédito à indemnização pelo muro é um direito relativo, que só pode exigir de Rui (e, eventualmente, de quem tinha o dever de o vigiar).']]);
+
+  C('caso-ied6', 'A ordem do chefe e a manifestação',
+    'Durante uma manifestação pacífica, um agente da polícia recebe do seu superior a ordem de confiscar e destruir os telemóveis de jornalistas que filmavam a atuação policial. Uma jornalista, Marta, recusa entregar o telemóvel e afasta a mão do agente que tentava arrancá-lo.',
+    ['O agente devia cumprir a ordem?', 'A conduta de Marta é lícita?', 'Que meios de tutela pode Marta usar depois?'],
+    ['Cessação do dever de obediência (art. 271.º, n.º 3, da CRP).', 'Direito de resistência (art. 21.º da CRP).', 'Tutela judiciária, reconstitutiva e punitiva (arts. 20.º e 202.º da CRP).'],
+    [['Não. Destruir bens alheios e impedir o trabalho jornalístico implicaria a prática de crimes (dano, atentado à liberdade de imprensa). O dever de obediência dos funcionários cessa quando o cumprimento de uma ordem implique a prática de um crime (art. 271.º, n.º 3, da CRP).'],
+      ['Sim. Todos têm o direito de resistir a ordens que ofendam os seus direitos, liberdades e garantias e de afastar pela força uma agressão, se não houver tempo de chamar a autoridade (art. 21.º da CRP). Marta usou apenas a força necessária para impedir a apreensão ilegítima.'],
+      ['Pode recorrer aos tribunais (art. 20.º da CRP): exigir indemnização pelos danos (tutela reconstitutiva), apresentar queixa criminal (tutela punitiva) e, se houver risco de repetição, pedir medidas preventivas. O Estado responde também civilmente pelos atos ilícitos dos seus agentes.']]);
+
+  C('caso-ied7', 'A lei interpretativa e o prazo encurtado',
+    'Em 2024, Leonor pagou uma taxa municipal por entender que a lei a obrigava. Em 2026 surge uma lei que se diz «interpretativa» e esclarece que essa taxa nunca foi devida por pessoas na sua situação. Na mesma altura, outra lei reduz de 3 para 1 ano um prazo legal de caducidade que Leonor tinha para impugnar um ato administrativo e que começou a correr em 2025.',
+    ['Leonor pode recuperar a taxa paga em 2024?', 'Como saber se a lei é mesmo interpretativa?', 'Quando termina o prazo de caducidade?'],
+    ['Leis interpretativas e efeitos ressalvados (art. 13.º do CC).', 'Distinção entre lei interpretativa e lei inovatória (art. 12.º do CC).', 'Alteração de prazos (art. 297.º do CC).'],
+    [['A lei interpretativa integra-se na lei interpretada, mas ficam salvos os efeitos já produzidos pelo cumprimento da obrigação (art. 13.º, n.º 1, do CC). Como Leonor pagou voluntariamente em 2024, em princípio não pode exigir a restituição com base na lei interpretativa.'],
+      ['Só é verdadeiramente interpretativa a lei que escolhe um dos sentidos que a lei anterior já comportava e que a jurisprudência ou a doutrina podiam ter adotado. Se, a pretexto de interpretar, cria uma solução que a lei antiga não admitia, é uma lei inovatória, sujeita ao art. 12.º do CC, e não se aplica ao passado.'],
+      ['Aplica-se o art. 297.º, n.º 1, do CC: a lei que encurta o prazo aplica-se aos prazos em curso, mas o novo prazo de 1 ano conta-se desde a sua entrada em vigor, em 2026, salvo se, pela lei antiga, faltasse menos tempo. Pela lei antiga, terminaria em 2028; pela nova, em 2027. Termina, por isso, em 2027.']]);
+
+  N('dsubj', 'iedr1', 'O conjunto das normas jurídicas que regulam a vida em sociedade designa-se:', ['Direito objetivo', 'Direito subjetivo', 'Direito potestativo', 'Direito natural'], 'O direito subjetivo é o poder atribuído pelas normas.');
+  N('dsubj', 'iedr2', 'Um direito que se impõe a todas as pessoas, como a propriedade, é um direito:', ['Absoluto', 'Relativo', 'Potestativo', 'Obrigacional'], 'Eficácia erga omnes.');
+  N('dsubj', 'iedr3', 'O direito de crédito é, em regra, um direito:', ['Relativo', 'Absoluto', 'Real', 'De personalidade'], 'Só pode ser exigido do devedor.');
+  N('dsubj', 'iedr4', 'Ao direito potestativo corresponde, do lado da outra parte:', ['Uma sujeição', 'Um dever de prestar', 'Um ónus', 'Uma expectativa'], 'A sujeição não pode ser violada.');
+  N('dsubj', 'iedr5', 'O prazo ordinário de prescrição é de:', ['Vinte anos', 'Dez anos', 'Cinco anos', 'Trinta anos'], 'Art. 309.º do CC.');
+  N('dsubj', 'iedr6', 'Os negócios destinados a alterar os prazos legais de prescrição são:', ['Nulos', 'Válidos', 'Anuláveis', 'Ineficazes só entre as partes'], 'Art. 300.º do CC.');
+  N('dsubj', 'iedr7', 'O prazo de caducidade, em regra:', ['Não se suspende nem se interrompe', 'Interrompe-se com a citação', 'Suspende-se durante as férias judiciais', 'É sempre de 20 anos'], 'Art. 328.º do CC.');
+  N('fins', 'iedr8', 'A participação de todos nos encargos comuns, com valor proporcional à capacidade de cada um, corresponde à justiça:', ['Contributiva', 'Comutativa', 'Distributiva', 'Retributiva'], 'Também chamada geral ou legal.');
+  N('fins', 'iedr9', 'A igualdade nas trocas entre particulares, como na compra e venda, corresponde à justiça:', ['Comutativa', 'Distributiva', 'Contributiva', 'Social'], 'Equivalência entre prestações.');
+  N('estado', 'iedr10', 'Na CRP, a soberania, una e indivisível, reside:', ['No povo', 'No Estado', 'No Governo', 'No Presidente da República'], 'Art. 3.º, n.º 1, da CRP.');
+  N('estado', 'iedr11', 'A função de administrar a justiça em nome do povo cabe:', ['Aos tribunais', 'Ao Governo', 'À Assembleia da República', 'Ao Ministério Público'], 'Art. 202.º, n.º 1, da CRP.');
+  N('relj', 'iedr12', 'A personalidade jurídica adquire-se:', ['Quando a pessoa nasce completamente e com vida', 'Na conceção', 'Aos 18 anos', 'Com o registo civil'], 'Art. 66.º, n.º 1, do CC.');
+  N('relj', 'iedr13', 'É menor, segundo o CC, quem ainda não completou:', ['18 anos', '16 anos', '21 anos', '14 anos'], 'Art. 122.º do CC.');
+  N('relj', 'iedr14', 'A aptidão para ser titular de direitos e obrigações designa-se:', ['Capacidade jurídica (de gozo)', 'Capacidade de exercício', 'Legitimidade', 'Imputabilidade'], 'Art. 67.º do CC.');
+  N('relj', 'iedr15', 'A capacidade das pessoas coletivas rege-se pelo princípio da:', ['Especialidade', 'Universalidade', 'Igualdade absoluta', 'Territorialidade'], 'Art. 160.º do CC.');
+  N('relj', 'iedr16', 'Os elementos da relação jurídica são:', ['Sujeitos, objeto, facto jurídico e garantia', 'Previsão e estatuição', 'Lei, costume e equidade', 'Autor, réu e juiz'], 'Estrutura clássica da relação jurídica.');
+  N('tecn', 'iedr17', 'Uma norma cuja violação gera apenas a invalidade do ato é uma lex:', ['Perfecta', 'Plus quam perfecta', 'Minus quam perfecta', 'Imperfecta'], 'Por exemplo, a falta de forma legal (art. 220.º do CC).');
+  N('tecn', 'iedr18', 'A norma que confere uma faculdade, como a liberdade contratual, é:', ['Permissiva', 'Preceptiva', 'Proibitiva', 'Excecional'], 'Art. 405.º do CC.');
+  N('tecn', 'iedr19', 'Deduzir um facto desconhecido a partir de um facto conhecido, por força da lei ou do juiz, é o que se chama:', ['Presunções', 'Ficções', 'Remissões', 'Cláusulas gerais'], 'Art. 349.º do CC.');
+  N('tecn', 'iedr20', 'Quem beneficia de uma presunção legal:', ['Não tem de provar o facto a que ela conduz', 'Tem de provar sempre o facto presumido', 'Perde o direito à prova testemunhal', 'Só pode usá-la em processo penal'], 'Art. 350.º, n.º 1, do CC.');
+  N('tecn', 'iedr21', 'Os negócios celebrados contra normas imperativas são, em regra:', ['Nulos', 'Anuláveis', 'Válidos', 'Ineficazes'], 'Art. 294.º do CC.');
+  N('heter', 'iedr22', 'O direito de resistir a ordens que ofendam direitos, liberdades e garantias está consagrado no:', ['Art. 21.º da CRP', 'Art. 18.º da CRP', 'Art. 202.º da CRP', 'Art. 336.º do CC'], 'Direito de resistência.');
+  N('heter', 'iedr23', 'O dever de obediência dos funcionários cessa quando o cumprimento da ordem implique:', ['A prática de um crime', 'Qualquer incómodo pessoal', 'Trabalho fora de horas', 'Discordância política'], 'Art. 271.º, n.º 3, da CRP.');
+  N('heter', 'iedr24', 'A sanção pecuniária compulsória é um meio de tutela:', ['Compulsório', 'Punitivo', 'Preventivo impeditivo', 'Reconstitutivo'], 'Art. 829.º-A do CC.');
+  N('heter', 'iedr25', 'A regra da irresponsabilidade dos juízes pelas suas decisões, salvo exceções legais, consta do:', ['Art. 216.º, n.º 2, da CRP', 'Art. 20.º da CRP', 'Art. 8.º do CC', 'Art. 202.º da CRP'], 'Garantia da independência judicial.');
+  N('aplt', 'iedr26', 'A retroatividade que atinge até os casos julgados designa-se:', ['Máxima ou extrema', 'Mínima ou ordinária', 'Agravada', 'Aparente'], 'É a forma mais intensa de retroatividade.');
+  N('aplt', 'iedr27', 'A lei que encurta um prazo aplica-se aos prazos em curso, mas o novo prazo conta-se:', ['A partir da entrada em vigor da lei nova, salvo se pela lei antiga faltar menos tempo', 'Desde o início do prazo antigo', 'Desde a publicação da lei antiga', 'Só para prazos futuros'], 'Art. 297.º, n.º 1, do CC.');
+  N('aplt', 'iedr28', 'A lei que define a forma de processo é a que vigora:', ['No momento em que a ação dá entrada', 'À data dos factos', 'À data da sentença', 'À data do recurso'], 'Art. 136.º, n.º 2, do CPC.');
+  N('aplt', 'iedr29', 'A lei processual penal é:', ['Aplicável de imediato, mantendo válidos os atos já praticados', 'Sempre retroativa', 'Aplicável só a processos futuros', 'Inaplicável a arguidos presos'], 'Art. 5.º, n.º 1, do CPP.');
+  N('aplt', 'iedr30', 'Uma lei que se diz interpretativa mas cria regime novo deve ser tratada como:', ['Lei inovatória, sujeita ao art. 12.º do CC', 'Lei interpretativa, com eficácia retroativa', 'Lei inconstitucional', 'Norma regulamentar'], 'Só é interpretativa a que fixa um sentido já possível.');
+  N('interp', 'iedr31', 'A teoria que procura, na interpretação, a vontade do legislador histórico é a:', ['Subjetivista', 'Objetivista', 'Sistemática', 'Teleológica pura'], 'O art. 9.º do CC adota uma posição mista.');
+  N('interp', 'iedr32', 'Na falta de caso análogo, a lacuna resolve-se segundo:', ['A norma que o intérprete criaria se legislasse dentro do espírito do sistema', 'A equidade livre do juiz', 'O costume local', 'A doutrina maioritária'], 'Norma ad hoc (art. 10.º, n.º 3, do CC).');
+  N('fontes', 'iedr33', 'As normas que se limitam a indicar quais são as fontes do Direito designam-se normas de:', ['Segundo grau', 'Primeiro grau', 'Direito comum', 'Remissão'], 'Por exemplo, o art. 1.º do CC.');
+
+  [
+    ['Direito objetivo', 'ied', 'Conjunto das normas jurídicas que regulam a convivência social.', '', []],
+    ['Direito subjetivo', 'ied', 'Poder atribuído pela ordem jurídica a uma pessoa para satisfação de um interesse próprio.', '', []],
+    ['Direito absoluto', 'ied', 'Direito oponível a todas as pessoas, como a propriedade ou os direitos de personalidade.', 'art. 1305.º do CC', []],
+    ['Direito relativo', 'ied', 'Direito que só pode ser exercido perante pessoas determinadas, como o direito de crédito.', '', []],
+    ['Sujeição', 'ied', 'Posição de quem tem de suportar os efeitos do exercício de um direito potestativo alheio.', '', []],
+    ['Prescrição', 'ied', 'Extinção do poder de exigir um direito disponível pelo seu não exercício durante o prazo legal.', 'art. 298.º do CC', []],
+    ['Caducidade', 'ied', 'Extinção de um direito pelo seu não exercício dentro do prazo legal ou convencional fixado.', 'art. 328.º do CC', []],
+    ['Justiça contributiva', 'ied', 'Modalidade de justiça em que todos contribuem para os encargos comuns na proporção da sua capacidade.', '', ['justiça geral', 'justiça legal']],
+    ['Personalidade jurídica', 'ied', 'Aptidão para ser titular de direitos e obrigações, adquirida com o nascimento completo e com vida.', 'art. 66.º do CC', []],
+    ['Capacidade de exercício', 'ied', 'Aptidão para atuar pessoal e livremente na vida jurídica; falta, em regra, aos menores.', 'art. 123.º do CC', []],
+    ['Relação jurídica', 'ied', 'Vínculo regulado pelo Direito entre sujeitos, com direitos de um lado e deveres ou sujeições do outro.', '', []],
+    ['Presunção', 'ied', 'Dedução, feita pela lei ou pelo juiz, de um facto desconhecido a partir de outro já conhecido.', 'art. 349.º do CC', []],
+    ['Cláusula geral', 'ied', 'Fórmula legal aberta, como a boa-fé ou os bons costumes, concretizada pelo aplicador caso a caso.', '', ['conceito indeterminado']],
+    ['Direito de resistência', 'ied', 'Direito de resistir a ordens que ofendam direitos, liberdades e garantias e de repelir agressões quando não seja possível recorrer à autoridade.', 'art. 21.º da CRP', []],
+    ['Heterotutela', 'ied', 'Proteção dos direitos realizada por terceiros imparciais, sobretudo os tribunais.', 'art. 202.º da CRP', []],
+    ['Retroatividade', 'ied', 'Aplicação de uma lei a factos ou situações anteriores à sua entrada em vigor, com graus mínimo, agravado e máximo.', 'art. 12.º do CC', []],
+    ['Lei inovatória', 'ied', 'Lei que, ainda que se diga interpretativa, cria regime novo e fica sujeita às regras gerais de aplicação no tempo.', 'art. 12.º do CC', []],
+    ['Norma ad hoc', 'ied', 'Norma criada pelo intérprete, dentro do espírito do sistema, para resolver uma lacuna sem caso análogo.', 'art. 10.º do CC', []]
+  ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 })();
 
 /* ---------- DIREITO FISCAL: casos práticos com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
@@ -8830,7 +8915,7 @@ GUIAS.ied = {
     ],
     regime: [
       ['Normas imperativas e dispositivas', 'As imperativas aplicam-se independentemente da vontade das partes (por exemplo, a forma do contrato de compra e venda de imóveis); as dispositivas podem ser afastadas pelas partes. Dentro das dispositivas, as supletivas aplicam-se quando as partes nada dizem e as interpretativas fixam o sentido de declarações duvidosas.'],
-      ['Normas gerais, especiais e excecionais', 'A norma geral regula um tipo amplo de situações; a especial regula um subtipo, adaptando o regime geral sem o contrariar; a excecional regula um subtipo em sentido oposto ao regime geral. As normas excecionais não admitem analogia, mas admitem interpretação extensiva (art. 11.º do CC), e a lei geral não revoga a lei especial salvo intenção inequívoca (art. 7.º, n.º 3, do CC).'],
+      ['Normas gerais, especiais e excecionais', 'A norma geral regula um tipo amplo de situações; a especial regula um subtipo, adaptando o regime geral sem o contrariar; a excecional regula um subtipo em sentido oposto ao regime geral. As normas excecionais não admitem analogia, mas admitem interpretação extensiva (art. 11.º do CC), e a lei geral não revoga a lei especial salvo vontade clara do legislador (art. 7.º, n.º 3, do CC).'],
       ['Normas autónomas e não autónomas', 'As autónomas têm sentido completo por si; as não autónomas só ganham sentido em conjugação com outras (por exemplo, normas remissivas ou definições legais).']
     ],
     esquema: { tipo: 'tabela', cab: ['Classificação', 'Tipos', 'Interesse prático'], linhas: [
@@ -8839,7 +8924,7 @@ GUIAS.ied = {
       ['Quanto ao sentido', 'Autónomas, não autónomas (remissivas, ficções, presunções)', 'Necessidade de conjugação com outras normas'],
       ['Quanto ao território', 'Universais, regionais, locais', 'Âmbito espacial de aplicação']
     ] },
-    exemplo: ['Identifique a previsão e a estatuição da norma: «A lei só se torna obrigatória depois de publicada no jornal oficial» (art. 5.º, n.º 1, do CC).', 'Previsão: a publicação de uma lei no jornal oficial (o Diário da República). Estatuição: a lei torna-se obrigatória. Lida a contrario, a norma diz também que uma lei não publicada não vincula ninguém.'],
+    exemplo: ['Identifique a previsão e a estatuição da norma: a regra de que a lei só obriga depois de publicada no Diário da República (art. 5.º, n.º 1, do CC).', 'Previsão: a publicação de uma lei no jornal oficial (o Diário da República). Estatuição: a lei torna-se obrigatória. Lida a contrario, a norma diz também que uma lei não publicada não vincula ninguém.'],
     erros: ['Confundir a norma (comando geral e abstrato) com o artigo da lei (um artigo pode conter várias normas, ou uma norma pode resultar de vários artigos).', 'Aplicar analogia a normas excecionais.', 'Confundir norma especial (adapta o regime geral) com norma excecional (contraria-o).'],
     artigos: ['art. 5.º do CC', 'art. 7.º do CC', 'art. 11.º do CC']
   },
@@ -8875,11 +8960,11 @@ GUIAS.ied = {
     sub: 'Início da vigência e vacatio legis, cessação (caducidade e revogação), repristinação e aplicação da lei no tempo.',
     ideia: 'Uma lei nasce, vive e morre. Para aplicá-la corretamente é preciso saber quando começa a vigorar, quando deixa de vigorar e a que factos se aplica quando muda. As regras dos arts. 5.º a 13.º do Código Civil são das mais perguntadas em exame.',
     conceitos: [
-      ['Publicação e vacatio legis', 'A lei só se torna obrigatória depois de publicada no jornal oficial; entre a publicação e a vigência decorre o prazo que a própria lei fixar ou, na falta dele, o determinado em legislação especial (art. 5.º do CC). Essa legislação especial (a chamada lei formulário) prevê, supletivamente, cinco dias após a publicação.'],
+      ['Publicação e vacatio legis', 'A lei só obriga depois de publicada no Diário da República; entre a publicação e a vigência decorre o prazo que a própria lei fixar ou, na falta dele, o determinado em legislação especial (art. 5.º do CC). Essa legislação especial (a chamada lei formulário) prevê, supletivamente, cinco dias após a publicação.'],
       ['Caducidade', 'A lei deixa de vigorar sem intervenção de outra lei, por ter sido feita para vigorar temporariamente ou por desaparecer a realidade que regulava (art. 7.º, n.º 1, do CC).'],
       ['Revogação', 'Cessação da vigência por efeito de lei posterior. Pode ser expressa (declarada pela lei nova), tácita (por incompatibilidade entre as normas) ou de sistema (quando a lei nova regula toda a matéria da anterior) (art. 7.º, n.º 2, do CC). Pode ser total (ab-rogação) ou parcial (derrogação).'],
-      ['Lei geral e lei especial', 'A lei geral posterior não revoga a lei especial anterior, salvo se outra for a intenção inequívoca do legislador (art. 7.º, n.º 3, do CC).'],
-      ['Repristinação', 'A revogação da lei revogatória não faz renascer a lei que esta revogara (art. 7.º, n.º 4, do CC), salvo determinação expressa. Exceção relevante: uma declaração de inconstitucionalidade com eficácia geral determina a repristinação das normas revogadas pela norma inconstitucional (art. 282.º, n.º 1, da CRP).'],
+      ['Lei geral e lei especial', 'A lei geral posterior não revoga a lei especial anterior, a menos que o legislador mostre claramente querer revogá-la (art. 7.º, n.º 3, do CC).'],
+      ['Repristinação', 'Revogar a lei revogatória não ressuscita a lei antiga (art. 7.º, n.º 4, do CC), salvo determinação expressa. Exceção relevante: uma declaração de inconstitucionalidade com eficácia geral determina a repristinação das normas revogadas pela norma inconstitucional (art. 282.º, n.º 1, da CRP).'],
       ['Aplicação da lei no tempo', 'A lei só dispõe para o futuro; mesmo que lhe seja dada eficácia retroativa, presume-se que ficam ressalvados os efeitos já produzidos (art. 12.º, n.º 1, do CC).']
     ],
     regime: [
@@ -8902,9 +8987,9 @@ GUIAS.ied = {
     sub: 'Interpretação da lei (elementos, resultados) e integração de lacunas (analogia e norma criada pelo intérprete).',
     ideia: 'Nenhuma lei se aplica sozinha: é preciso descobrir o seu sentido (interpretação) e, quando não prevê um caso, encontrar a solução (integração). O Código Civil dá o método nos arts. 8.º a 11.º, e este é o tema mais transversal de toda a licenciatura.',
     conceitos: [
-      ['Objetivo da interpretação', 'A interpretação não se limita à letra da lei: deve reconstituir o pensamento legislativo, atendendo à coerência do ordenamento jurídico, as circunstâncias em que a lei foi elaborada e as condições do tempo em que é aplicada (art. 9.º, n.º 1, do CC).'],
+      ['Objetivo da interpretação', 'A interpretação não se limita à letra da lei: deve reconstituir o pensamento legislativo, atendendo à coerência do ordenamento jurídico, o contexto em que a lei nasceu e as condições do tempo em que é aplicada (art. 9.º, n.º 1, do CC).'],
       ['Elementos da interpretação', 'Literal ou gramatical (o texto), sistemático (o lugar da norma no sistema e a sua relação com outras), histórico (os trabalhos preparatórios, os antecedentes e as circunstâncias da elaboração) e teleológico ou racional (a finalidade da norma).'],
-      ['Limite da letra', 'Não pode ser considerado o pensamento legislativo que não tenha na letra da lei um mínimo de correspondência verbal, ainda que imperfeitamente expresso (art. 9.º, n.º 2, do CC). O intérprete deve partir do princípio de que o legislador escolheu as melhores soluções e as formulou corretamente (art. 9.º, n.º 3, do CC).'],
+      ['Limite da letra', 'O sentido encontrado tem de ter algum apoio, ainda que imperfeito, nas palavras da lei (art. 9.º, n.º 2, do CC). O intérprete deve partir do princípio de que o legislador escolheu as melhores soluções e as formulou corretamente (art. 9.º, n.º 3, do CC).'],
       ['Resultados da interpretação', 'Declarativa (a letra corresponde ao sentido), extensiva (o legislador disse menos do que queria), restritiva (disse mais do que queria), ab-rogante (a norma não tem sentido útil) e, segundo alguns, corretiva ou enunciativa.'],
       ['Lacuna', 'Situação que deveria ser regulada pelo Direito e não está prevista em nenhuma norma. O juiz está sempre obrigado a decidir, ainda que a lei seja omissa ou pouco clara (art. 8.º, n.º 1, do CC).'],
       ['Integração', 'Os casos omissos são regulados pela norma aplicável aos casos análogos; há analogia quando no caso omisso procedam as razões justificativas da regulamentação do caso previsto. Na falta de caso análogo, o intérprete resolve segundo a norma que criaria se tivesse de legislar dentro do espírito do sistema (art. 10.º do CC).']
@@ -8955,10 +9040,10 @@ GUIAS.ied = {
     sub: 'Tutela pública e proibição da autodefesa; ação direta, legítima defesa, estado de necessidade, consentimento do lesado; abuso do direito.',
     ideia: 'Quem tem um direito violado não pode, em regra, fazer justiça pelas próprias mãos: deve recorrer aos tribunais. Só em casos excecionais, quando o Estado não pode intervir a tempo, a lei admite a autotutela. Esta regra está no centro do Estado de direito.',
     conceitos: [
-      ['Tutela pública', 'A defesa dos direitos cabe ao Estado, através dos tribunais, que administram a justiça em nome do povo e protegem os direitos e interesses dos cidadãos (art. 202.º da CRP). A todos é assegurado o acesso ao direito e aos tribunais (art. 20.º da CRP).'],
+      ['Tutela pública', 'A defesa dos direitos cabe ao Estado, através dos tribunais, que administram a justiça em nome do povo e protegem os direitos e interesses dos cidadãos (art. 202.º da CRP). A Constituição garante a todos o recurso aos tribunais (art. 20.º da CRP).'],
       ['Proibição da autodefesa', 'Ninguém pode usar a força para fazer valer o seu próprio direito, a não ser nos casos e dentro dos limites que a lei admite (art. 1.º do CPC).'],
       ['Ação direta', 'Pode usar-se a força para fazer valer o próprio direito quando isso for indispensável, por não haver tempo de recorrer às autoridades, de modo a impedir que o direito se perca na prática, sem ir além do necessário (art. 336.º do CC).'],
-      ['Legítima defesa', 'É justificado o ato destinado a afastar uma agressão atual e ilícita contra a pessoa ou o património do agente ou de terceiro, se não houver outra forma de a travar e o dano provocado não for claramente maior do que o que resultaria da agressão (art. 337.º do CC).'],
+      ['Legítima defesa', 'É justificado o ato destinado a afastar uma agressão atual e ilícita contra a pessoa ou os bens de quem se defende ou de outrem, se não houver outra forma de a travar e o dano provocado não for claramente maior do que o que resultaria da agressão (art. 337.º do CC).'],
       ['Estado de necessidade', 'É lícito destruir ou danificar coisa alheia para remover o perigo atual de um dano manifestamente superior, do agente ou de terceiro, podendo haver lugar a indemnização (art. 339.º do CC).'],
       ['Consentimento do lesado', 'O ato lesivo é lícito se o titular consentir na lesão, exceto se a lei proibir o ato ou este ofender os bons costumes (art. 340.º do CC).']
     ],
@@ -8977,6 +9062,195 @@ GUIAS.ied = {
     artigos: ['art. 20.º da CRP', 'art. 202.º da CRP', 'art. 1.º do CPC', 'art. 334.º do CC', 'art. 336.º do CC', 'art. 337.º do CC', 'art. 338.º do CC', 'art. 339.º do CC', 'art. 340.º do CC']
   }
 };
+
+/* Matéria explicada — Introdução ao Direito, temas complementares (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.ied = GUIAS.ied || {};
+
+GUIAS.ied.dsubj = {
+  sub: 'Direito objetivo e direito subjetivo; direitos absolutos e relativos; direitos potestativos; abuso do direito; prescrição e caducidade.',
+  ideia: 'A palavra «direito» tem dois sentidos. Em sentido objetivo, é o conjunto das normas que regulam a vida em sociedade. Em sentido subjetivo, é o poder que essas normas atribuem a uma pessoa para satisfazer um interesse próprio. O primeiro é a regra; o segundo é a posição de vantagem que a regra concede a alguém.',
+  conceitos: [
+    ['Direito objetivo', 'Conjunto das normas jurídicas que ordenam a convivência, legitimado pela finalidade de assegurar a paz social segundo critérios de justiça.'],
+    ['Direito subjetivo', 'Poder conferido pela ordem jurídica a uma pessoa para exigir de outrem um comportamento (ação ou omissão) ou para produzir, por ato seu, certos efeitos jurídicos, em vista da realização de um interesse próprio.'],
+    ['Direitos absolutos', 'Impõem-se a todas as pessoas (eficácia erga omnes), que ficam obrigadas a não perturbar o titular. São exemplos os direitos reais, como a propriedade (art. 1305.º do CC), e os direitos de personalidade.'],
+    ['Direitos relativos', 'Existem apenas perante pessoas determinadas, que ficam vinculadas a uma prestação. O exemplo típico é o direito de crédito: o credor só o pode exigir do devedor.'],
+    ['Direitos potestativos', 'Poderes de produzir, por simples declaração de vontade, efeitos na esfera de outra pessoa, que não os pode evitar e fica numa posição de sujeição. Por exemplo, o direito de resolver um contrato, de denunciar um arrendamento ou de anular um negócio viciado.'],
+    ['Deveres e sujeições', 'Ao direito subjetivo propriamente dito corresponde um dever jurídico de outrem (que pode ser violado); ao direito potestativo corresponde uma sujeição (que não pode ser violada, apenas suportada).']
+  ],
+  regime: [
+    ['Abuso do direito', 'O exercício de um direito torna-se ilegítimo quando o titular vai claramente além do que a boa-fé, os bons costumes ou a função social e económica desse direito permitem (art. 334.º do CC).'],
+    ['Prescrição', 'Os direitos disponíveis extinguem-se, como poder de exigir judicialmente, quando não são exercidos durante o prazo legal (art. 298.º do CC). O prazo ordinário é de vinte anos (art. 309.º do CC) e as partes não o podem alterar por acordo (art. 300.º do CC).'],
+    ['Caducidade', 'Quando a lei ou a vontade das partes fixam um prazo para exercer um direito, este extingue-se se não for exercido a tempo. O prazo de caducidade, em regra, não se suspende nem se interrompe (art. 328.º do CC) e só a prática do ato devido o impede (art. 331.º do CC). É típica dos direitos potestativos.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Figura', 'Contraparte', 'Exemplo'], linhas: [
+    ['Direito absoluto', 'Todos (dever geral de respeito)', 'Propriedade, direito à imagem'],
+    ['Direito relativo', 'Pessoa determinada (dever de prestar)', 'Direito de crédito'],
+    ['Direito potestativo', 'Pessoa em estado de sujeição', 'Resolução, denúncia, anulação'],
+    ['Prescrição', 'Direitos disponíveis em geral', 'Prazo ordinário de 20 anos'],
+    ['Caducidade', 'Sobretudo direitos potestativos', 'Prazo para anular um negócio']
+  ] },
+  exemplo: ['Sara é proprietária de um terreno e emprestou 3000 euros ao vizinho, Paulo. Paulo atravessa o terreno sem autorização. Que direitos de Sara estão em causa e de que tipo são?', 'O direito de propriedade é absoluto: todos, incluindo Paulo, estão obrigados a respeitá-lo, e a passagem sem autorização viola-o (art. 1305.º do CC). O direito à restituição dos 3000 euros é um direito de crédito, relativo, que Sara só pode exigir de Paulo. Se Paulo não pagar, Sara deve exercer esse direito dentro do prazo de prescrição aplicável.'],
+  erros: ['Confundir direito objetivo (normas) com direito subjetivo (poder).', 'Dizer que um direito potestativo pode ser «violado»: a outra parte apenas lhe fica sujeita.', 'Confundir prescrição com caducidade e esquecer que a caducidade, em regra, não se interrompe.'],
+  artigos: ['art. 298.º do CC', 'art. 300.º do CC', 'art. 309.º do CC', 'art. 328.º do CC', 'art. 331.º do CC', 'art. 334.º do CC', 'art. 1305.º do CC']
+};
+
+GUIAS.ied.estado = {
+  sub: 'O Estado moderno: noção, elementos, evolução (absolutismo, Estado liberal, Estado social, Estado de direito democrático), funções e direitos subjetivos públicos.',
+  ideia: 'O Direito moderno é, sobretudo, Direito produzido e garantido pelo Estado. Para perceber as normas, é preciso perceber o Estado: quem o compõe, como evoluiu e que funções exerce, legislando, governando, administrando e julgando.',
+  conceitos: [
+    ['Noção e elementos', 'O Estado é uma comunidade de pessoas (povo), fixada num território, com um poder político próprio e soberano. Na Constituição portuguesa, a soberania é una e indivisível e reside no povo (art. 3.º, n.º 1, da CRP).'],
+    ['Do absolutismo ao Estado liberal', 'No Estado absoluto, o monarca concentrava os poderes. A revolução liberal trouxe a separação de poderes, as Constituições escritas e a garantia das liberdades individuais perante o Estado.'],
+    ['Estado social', 'No século XX, o Estado passou a assumir tarefas de prestação: saúde, educação, segurança social, habitação, com o fim de corrigir desigualdades.'],
+    ['Estado de direito democrático', 'Estado que se subordina à Constituição e à lei, garante direitos fundamentais, separa e equilibra os poderes e assenta na soberania popular (arts. 2.º e 3.º da CRP).'],
+    ['Funções do Estado', 'Função política e legislativa (Assembleia da República e Governo), função administrativa (Governo e Administração Pública) e função jurisdicional (tribunais, art. 202.º da CRP).'],
+    ['Direitos subjetivos públicos', 'Posições jurídicas dos particulares perante o Estado e outras entidades públicas, como o direito de acesso aos tribunais (art. 20.º da CRP) ou os direitos e garantias dos administrados (art. 268.º da CRP).']
+  ],
+  regime: [
+    ['Separação e interdependência', 'Os órgãos de soberania devem respeitar a separação e a interdependência fixadas na Constituição (art. 111.º da CRP).'],
+    ['Vinculação aos direitos fundamentais', 'Os preceitos sobre direitos, liberdades e garantias aplicam-se diretamente e vinculam entidades públicas e privadas (CRP, art. 18.º, n.º 1).']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Estado absoluto', 'Concentração do poder no monarca.'],
+    ['Estado liberal', 'Separação de poderes, Constituição escrita, liberdades individuais.'],
+    ['Estado social', 'Prestações públicas e correção de desigualdades.'],
+    ['Estado de direito democrático', 'Constituição, direitos fundamentais e soberania popular (arts. 2.º e 3.º da CRP).']
+  ] },
+  exemplo: ['Um cidadão vê recusado, sem fundamentação, um pedido dirigido a um serviço público. Que tipo de direito tem perante o Estado?', 'Tem um direito subjetivo público: os atos administrativos que afetem direitos ou interesses legalmente protegidos têm de ser fundamentados e o cidadão pode impugná-los judicialmente (art. 268.º, n.ºs 3 e 4, da CRP). Num Estado de direito, a Administração está sujeita à lei e ao controlo dos tribunais.'],
+  erros: ['Pensar que o Estado está acima do Direito: no Estado de direito subordina-se à Constituição.', 'Confundir as funções do Estado com os órgãos que as exercem.', 'Esquecer que os direitos fundamentais vinculam também os particulares.'],
+  artigos: ['art. 2.º da CRP', 'art. 3.º da CRP', 'art. 18.º da CRP', 'art. 20.º da CRP', 'art. 111.º da CRP', 'art. 202.º da CRP', 'art. 268.º da CRP']
+};
+
+GUIAS.ied.relj = {
+  sub: 'Factos jurídicos (naturais e humanos, atos e negócios jurídicos), relação jurídica e os seus elementos, personalidade e capacidade das pessoas singulares e coletivas.',
+  ideia: 'As normas só produzem efeitos quando acontece aquilo que preveem: um facto jurídico. Desses factos nascem relações jurídicas entre pessoas, que são os sujeitos de direitos e deveres. Por isso é essencial saber quem pode ser sujeito (personalidade) e em que medida pode agir sozinho (capacidade).',
+  conceitos: [
+    ['Facto jurídico', 'Todo o acontecimento a que a ordem jurídica liga efeitos: pode ser natural (nascimento, morte, decurso do tempo) ou humano (uma conduta voluntária).'],
+    ['Ato jurídico e negócio jurídico', 'Nos atos jurídicos simples, os efeitos resultam diretamente da lei, independentemente da vontade (por exemplo, a ocupação de uma coisa sem dono). No negócio jurídico, os efeitos são queridos pelas partes e reconhecidos pela lei, dentro dos limites da autonomia privada (art. 405.º do CC).'],
+    ['Relação jurídica', 'Vínculo, regulado pelo Direito, entre duas ou mais pessoas, em que a uma é atribuído um direito e a outra fica sujeita a um dever ou sujeição. Os seus elementos são os sujeitos, o objeto, o facto jurídico que a origina e a garantia (a possibilidade de recurso à tutela pública).'],
+    ['Personalidade jurídica', 'Aptidão para ser titular de direitos e obrigações. Adquire-se com o nascimento completo e com vida e cessa com a morte (arts. 66.º e 68.º do CC); os direitos do nascituro dependem do seu nascimento.'],
+    ['Capacidade de gozo e de exercício', 'A capacidade de gozo (capacidade jurídica) é a medida dos direitos de que se pode ser titular (art. 67.º do CC). A capacidade de exercício é a aptidão para atuar pessoalmente: os menores de 18 anos não a têm, salvo exceções (arts. 122.º e 123.º do CC), e a maioridade dá-a plenamente (art. 130.º do CC).'],
+    ['Pessoas coletivas', 'Organizações de pessoas ou bens a que a lei reconhece personalidade jurídica, como associações, fundações e sociedades. A sua capacidade limita-se ao que for necessário ou útil para atingir os seus fins (princípio da especialidade, art. 160.º do CC).']
+  ],
+  regime: [
+    ['Capacidade delitual', 'Para responder por um facto danoso, é preciso ser imputável, isto é, ter capacidade de entender e de querer no momento do facto (art. 488.º do CC), o que pode existir antes da maioridade.'],
+    ['Estado da pessoa', 'A posição jurídica de cada pessoa depende de qualidades como a idade, o estado civil ou a nacionalidade, que influenciam os direitos e deveres de que é titular.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Elemento da relação', 'O que é', 'Exemplo (compra e venda)'], linhas: [
+    ['Sujeitos', 'Titulares do direito e do dever', 'Comprador e vendedor'],
+    ['Objeto', 'Aquilo sobre que incidem os poderes', 'A coisa vendida e o preço'],
+    ['Facto jurídico', 'O que dá origem à relação', 'O contrato de compra e venda'],
+    ['Garantia', 'Proteção coativa do direito', 'Ação judicial de cumprimento']
+  ] },
+  exemplo: ['Tiago, de 16 anos, comprou sozinho uma consola por 600 euros, com dinheiro de uma herança. Tem personalidade e capacidade para o fazer?', 'Tiago tem personalidade jurídica desde o nascimento (art. 66.º do CC) e capacidade de gozo para ser proprietário (art. 67.º do CC). Porém, sendo menor, carece, em regra, de capacidade de exercício (arts. 122.º e 123.º do CC). Salvo se o negócio couber nas exceções legais (por exemplo, negócios próprios da vida corrente, de pequena importância), o contrato é anulável a pedido dos representantes legais.'],
+  erros: ['Confundir personalidade (ser sujeito) com capacidade de exercício (poder agir sozinho).', 'Atribuir às pessoas coletivas capacidade ilimitada: vale o princípio da especialidade.', 'Pensar que todos os efeitos de um facto voluntário são queridos pelo agente: nos atos jurídicos simples decorrem da lei.'],
+  artigos: ['art. 66.º do CC', 'art. 67.º do CC', 'art. 68.º do CC', 'art. 122.º do CC', 'art. 123.º do CC', 'art. 130.º do CC', 'art. 160.º do CC', 'art. 405.º do CC', 'art. 488.º do CC']
+};
+
+GUIAS.ied.tecn = {
+  sub: 'Normas preceptivas, proibitivas e permissivas; classificação das normas segundo a sanção (leges perfectae e outras); conceitos indeterminados, cláusulas gerais, normas remissivas, ficções e presunções.',
+  ideia: 'O legislador dispõe de várias técnicas para construir as normas. Umas mandam, outras proíbem, outras permitem; umas têm sanções fortes, outras não têm sanção. E, para que a lei acompanhe a vida, recorre a conceitos abertos, remissões, ficções e presunções. Conhecer estas técnicas ajuda a ler qualquer código.',
+  conceitos: [
+    ['Preceptivas, proibitivas e permissivas', 'As normas preceptivas impõem uma conduta; as proibitivas vedam uma conduta; as permissivas conferem uma faculdade (por exemplo, a liberdade contratual, art. 405.º do CC).'],
+    ['Leges plus quam perfectae', 'Normas cuja violação gera a invalidade do ato e ainda uma sanção penal ou contraordenacional (por exemplo, o negócio usurário que constitui crime, arts. 282.º e 284.º do CC).'],
+    ['Leges perfectae', 'Normas cuja violação gera apenas a invalidade do ato, normalmente a nulidade, como a inobservância da forma legal (art. 220.º do CC) ou o objeto contrário à lei (art. 280.º do CC).'],
+    ['Leges minus quam perfectae e imperfectae', 'As primeiras preveem só uma sanção punitiva, mantendo-se o ato válido; as segundas não preveem qualquer sanção.'],
+    ['Conceitos indeterminados e cláusulas gerais', 'Expressões abertas, como «boa-fé», «bons costumes» ou «justa causa», que o aplicador concretiza caso a caso. Garantem flexibilidade, à custa de alguma certeza.'],
+    ['Remissões, ficções e presunções', 'As normas remissivas mandam aplicar o regime de outras normas, por vezes «com as necessárias adaptações». As ficções tratam uma realidade como se fosse outra. As presunções são ilações que a lei ou o juiz tiram de um facto conhecido para firmar um desconhecido (art. 349.º do CC): as legais dispensam a prova do facto presumido e, em regra, admitem prova em contrário (art. 350.º do CC).']
+  ],
+  regime: [
+    ['Negócios contra a lei', 'Os negócios celebrados contra normas imperativas são nulos, salvo se outra solução resultar da lei (art. 294.º do CC). Qualquer interessado pode arguir a nulidade sem limite de tempo, e o tribunal pode conhecê-la por iniciativa própria (art. 286.º do CC).'],
+    ['Códigos e disposições gerais', 'Os códigos organizam-se de modo a que as disposições gerais (como sucede com a Parte Geral do CC) valham para todas as matérias, salvo regulamentação especial, evitando repetições.'],
+    ['Presunções judiciais', 'Só são admitidas nos casos e termos em que é admitida a prova testemunhal (art. 351.º do CC).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Tipo', 'Sanção civil (invalidade)', 'Sanção punitiva', 'Exemplo'], linhas: [
+    ['Plus quam perfecta', 'Sim', 'Sim', 'Usura criminosa (arts. 282.º e 284.º do CC)'],
+    ['Perfecta', 'Sim', 'Não', 'Falta de forma (art. 220.º do CC)'],
+    ['Minus quam perfecta', 'Não', 'Sim', 'Infração que só gera coima'],
+    ['Imperfecta', 'Não', 'Não', 'Normas sem sanção (deveres morais juridificados)']
+  ] },
+  exemplo: ['Ana e Bruno celebraram verbalmente a compra e venda de um apartamento. Que tipo de norma foi violada e qual a consequência?', 'Foi violada a norma que exige forma especial (escritura pública ou documento particular autenticado) para a venda de imóveis. Trata-se de uma lex perfecta: a declaração sem a forma legal é nula (art. 220.º do CC), e qualquer interessado a pode arguir sem limite de tempo (art. 286.º do CC).'],
+  erros: ['Confundir presunção (ilação a partir de um facto conhecido) com ficção (equiparação consciente de realidades diferentes).', 'Pensar que todas as presunções legais podem ser afastadas: há presunções inilidíveis, quando a lei o determine.', 'Tratar uma cláusula geral como se tivesse um sentido fixo e independente do caso.'],
+  artigos: ['art. 220.º do CC', 'art. 280.º do CC', 'art. 282.º do CC', 'art. 284.º do CC', 'art. 286.º do CC', 'art. 294.º do CC', 'art. 349.º do CC', 'art. 350.º do CC', 'art. 351.º do CC', 'art. 405.º do CC']
+};
+
+GUIAS.ied.heter = {
+  sub: 'Heterotutela (tutela judiciária e administrativa), direito de resistência, cessação do dever de obediência e meios de tutela preventivos, compulsórios, reconstitutivos, punitivos e de negação de efeitos.',
+  ideia: 'Um direito sem proteção vale pouco. Em regra, a proteção é dada por terceiros imparciais, sobretudo os tribunais (heterotutela). Ao lado das figuras de autotutela, a ordem jurídica dispõe de vários tipos de meios: uns previnem a violação, outros pressionam o cumprimento, outros reparam o dano, outros punem e outros negam efeitos ao ato ilícito.',
+  conceitos: [
+    ['Tutela judiciária', 'Os tribunais são o órgão de soberania que julga em nome do povo (art. 202.º da CRP), são independentes e só estão sujeitos à lei (art. 203.º da CRP). A Constituição garante a todos o recurso aos tribunais para defesa dos seus direitos (art. 20.º da CRP).'],
+    ['Garantias dos juízes', 'Os juízes são inamovíveis e não podem ser responsabilizados pelas suas decisões, salvo nas exceções previstas na lei (art. 216.º, n.ºs 1 e 2, da CRP), o que protege a sua independência.'],
+    ['Tutela administrativa', 'A Administração também protege direitos, por exemplo através de autoridades de polícia, entidades reguladoras e procedimentos de reclamação e recurso.'],
+    ['Direito de resistência', 'Qualquer pessoa pode opor-se a ordens que violem os seus direitos, liberdades e garantias e afastar pela força uma agressão, se não houver tempo de chamar a autoridade (art. 21.º da CRP).'],
+    ['Cessação do dever de obediência', 'O dever de obediência dos funcionários aos superiores cessa quando o cumprimento das ordens implique a prática de um crime (art. 271.º, n.º 3, da CRP).']
+  ],
+  regime: [
+    ['Tutela preventiva', 'Visa evitar a violação antes de ela ocorrer, como as providências cautelares ou as ações de abstenção.'],
+    ['Tutela compulsória', 'Pressiona o devedor a cumprir, como a sanção pecuniária compulsória fixada pelo tribunal por cada dia de atraso nas prestações de facto infungível (art. 829.º-A do CC).'],
+    ['Tutela reconstitutiva', 'Repõe a situação que existiria sem a violação (reconstituição natural) ou compensa o dano por indemnização em dinheiro.'],
+    ['Tutela punitiva', 'Aplica penas criminais ou coimas a quem viola normas especialmente relevantes.'],
+    ['Negação de efeitos', 'A própria invalidade (nulidade ou anulabilidade) é uma sanção: o ato contrário à lei não produz, ou pode deixar de produzir, os efeitos pretendidos (arts. 286.º e 287.º do CC).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Meio de tutela', 'Finalidade', 'Exemplo'], linhas: [
+    ['Preventivo', 'Evitar a violação', 'Providência cautelar'],
+    ['Compulsório', 'Forçar o cumprimento', 'Sanção pecuniária compulsória (art. 829.º-A do CC)'],
+    ['Reconstitutivo', 'Repor ou indemnizar', 'Indemnização por danos'],
+    ['Punitivo', 'Castigar a infração', 'Pena de prisão ou multa, coima'],
+    ['Negação de efeitos', 'Retirar eficácia ao ato', 'Nulidade do negócio contra a lei']
+  ] },
+  exemplo: ['Um polícia recebe do seu superior a ordem de agredir um detido para obter uma confissão. Deve cumprir?', 'Não. Cumprir a ordem implicaria a prática de crimes (ofensa à integridade física e, possivelmente, tortura), pelo que cessa o dever de obediência (art. 271.º, n.º 3, da CRP). O detido, por sua vez, beneficia do direito de resistência contra ordens que ofendam os seus direitos, liberdades e garantias (art. 21.º da CRP).'],
+  erros: ['Pensar que a tutela dos direitos se reduz à indemnização.', 'Confundir o direito de resistência com uma permissão geral de fazer justiça pelas próprias mãos.', 'Esquecer que a invalidade é, ela própria, uma forma de sanção.'],
+  artigos: ['art. 20.º da CRP', 'art. 21.º da CRP', 'art. 202.º da CRP', 'art. 203.º da CRP', 'art. 216.º da CRP', 'art. 271.º da CRP', 'art. 286.º do CC', 'art. 287.º do CC', 'art. 829.º-A do CC']
+};
+
+GUIAS.ied.aplt = {
+  sub: 'Graus de retroatividade, as três situações do art. 12.º, n.º 2, do CC, alteração de prazos (art. 297.º do CC), leis processuais, leis interpretativas, inovatórias e confirmativas, e dever de obediência à lei.',
+  ideia: 'Quando uma lei nova substitui outra, é preciso saber a que situações se aplica. A regra é a de que a lei nova regula o futuro, mas há graus de retroatividade, regras próprias para prazos e para o processo, e leis que, chamando-se interpretativas, podem na verdade ser leis novas.',
+  conceitos: [
+    ['Graus de retroatividade', 'Retroatividade mínima ou ordinária: a lei nova aplica-se aos efeitos que se produzem já na sua vigência, embora resultem de factos anteriores. Retroatividade agravada: aplica-se também ao passado, ressalvando apenas as situações decididas por sentença transitada ou título equivalente. Retroatividade máxima ou extrema: atinge até os casos julgados.'],
+    ['Presunção do art. 12.º, n.º 1', 'Mesmo que a lei seja retroativa, presume-se que ressalva os efeitos já produzidos pelos factos que pretende regular (art. 12.º, n.º 1, do CC).'],
+    ['As situações do art. 12.º, n.º 2', 'Se a lei regula a validade de factos ou os seus efeitos, só abrange, em caso de dúvida, factos novos; se regula o conteúdo de relações jurídicas, abstraindo dos factos que lhes deram origem, aplica-se às relações já constituídas que subsistam (art. 12.º, n.º 2, do CC).'],
+    ['Alteração de prazos', 'Se a lei nova encurta um prazo, aplica-se aos prazos em curso, mas contando-se o novo prazo a partir da sua entrada em vigor, salvo se, segundo a lei antiga, faltar menos tempo; se o alonga, aplica-se aos prazos em curso, computando-se o tempo já decorrido (art. 297.º do CC). Só vale para prazos legais com efeito constitutivo ou extintivo, não para prazos fixados pelas partes.'],
+    ['Leis processuais', 'A forma dos atos processuais rege-se pela lei em vigor no momento em que são praticados e a forma do processo pela lei vigente quando a ação é proposta (art. 136.º do CPC). No processo penal, a lei nova aplica-se logo aos processos pendentes, mas os atos já praticados mantêm-se válidos e há limites para proteger a defesa (art. 5.º do CPP).'],
+    ['Leis interpretativas, inovatórias e confirmativas', 'A lei verdadeiramente interpretativa fixa um dos sentidos possíveis da lei anterior e integra-se nela, com ressalvas (art. 13.º do CC). Se, a pretexto de interpretar, cria regime novo, é lei inovatória e segue o art. 12.º. As leis confirmativas, que tornam menos severo um regime de invalidade, também estão sujeitas, em princípio, ao art. 12.º.']
+  ],
+  regime: [
+    ['Direito transitório', 'O legislador pode fixar normas de transição próprias, que prevalecem sobre as regras gerais dos arts. 12.º e 13.º do CC.'],
+    ['Dever de obediência à lei', 'Ninguém pode deixar de cumprir a lei alegando que é injusta ou imoral (art. 8.º, n.º 2, do CC), mas os tribunais não aplicam normas inconstitucionais (art. 204.º da CRP).']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há norma transitória própria?', 'Se sim, prevalece.'],
+    ['A lei é penal, fiscal ou restritiva de direitos?', 'Limites constitucionais à retroatividade (arts. 18.º, 29.º e 103.º da CRP).'],
+    ['Regula factos ou o conteúdo de relações?', 'Art. 12.º, n.º 2, do CC.'],
+    ['Altera um prazo legal em curso?', 'Art. 297.º do CC.'],
+    ['É processual?', 'Art. 136.º do CPC; art. 5.º do CPP.'],
+    ['É interpretativa?', 'Art. 13.º do CC, se for realmente interpretativa.']
+  ] },
+  exemplo: ['Um prazo legal de caducidade de 5 anos começou a correr em janeiro de 2025. Em março de 2026 entra em vigor uma lei que o reduz para 2 anos. Quando termina o prazo?', 'Aplica-se o art. 297.º, n.º 1, do CC: a lei que encurta um prazo aplica-se aos prazos em curso, mas o novo prazo só se conta a partir da sua entrada em vigor, terminando em março de 2028, salvo se, pela lei antiga, faltasse menos tempo. Pela lei antiga, o prazo terminaria em janeiro de 2030. Prevalece, por isso, março de 2028. Se a lei nova tivesse alargado o prazo, contar-se-ia todo o tempo já decorrido desde janeiro de 2025 (art. 297.º, n.º 2, do CC).'],
+  erros: ['Aplicar o art. 297.º a prazos fixados pelas partes.', 'Tratar como interpretativa uma lei que cria regime novo.', 'Esquecer que a lei processual penal salvaguarda a validade dos atos já praticados.'],
+  artigos: ['art. 8.º do CC', 'art. 12.º do CC', 'art. 13.º do CC', 'art. 297.º do CC', 'art. 136.º do CPC', 'art. 5.º do CPP', 'art. 204.º da CRP']
+};
+
+/* Complementos aos temas já existentes */
+(function () {
+  var G = GUIAS.ied;
+  if (G.fins) {
+    G.fins.conceitos.push(['Justiça contributiva', 'Também chamada geral ou legal: todos participam nos encargos comuns, com igualdade na obrigação de contribuir mas proporcionalidade no valor da contribuição, em função da capacidade de cada um, como sucede com o IRS progressivo.']);
+    G.fins.conceitos.push(['Ius strictum e ius aequum', 'O direito estrito privilegia regras rígidas e previsíveis (segurança); o direito equitativo admite soluções ajustadas ao caso concreto (justiça). A lei combina ambos, por exemplo através de cláusulas gerais.']);
+  }
+  if (G.fontes) {
+    G.fontes.conceitos.push(['Normas de primeiro e de segundo grau', 'As normas de segundo grau não regulam condutas: indicam quais são as fontes do Direito (como o art. 1.º do CC). As normas de primeiro grau são as próprias regras de conduta contidas nessas fontes.']);
+    G.fontes.conceitos.push(['Fontes voluntárias e não voluntárias', 'As leis resultam de um ato de vontade de órgãos competentes (fontes voluntárias); os usos e a equidade relevam por remissão legal, sem um ato normativo próprio (arts. 3.º e 4.º do CC).']);
+  }
+  if (G.norma) {
+    G.norma.regime.push(['Subsunção e silogismo judiciário', 'Aplicar uma norma é verificar se os factos concretos cabem na previsão (subsunção). O raciocínio tem a forma de um silogismo: a norma é a premissa maior, os factos provados a premissa menor e a decisão a conclusão.']);
+    G.norma.regime.push(['Igualdade na aplicação', 'Por serem gerais e abstratas, as normas devem aplicar-se igualmente a todos os casos que preencham a previsão, sem privilégios nem discriminações.']);
+  }
+  if (G.interp) {
+    G.interp.conceitos.push(['Teorias sobre o fim da interpretação', 'A teoria subjetivista procura a vontade do legislador histórico; a objetivista procura o sentido atual da lei no sistema; a solução do art. 9.º do CC combina ambas, atendendo às circunstâncias da elaboração e às condições do tempo de aplicação.']);
+    G.interp.conceitos.push(['Interpretação conforme', 'Entre vários sentidos possíveis da lei, deve escolher-se o que for compatível com a Constituição e, nas leis que transpõem diretivas, o que melhor realize o resultado pretendido pelo direito da União.']);
+  }
+})();
 
 /* Matéria explicada — Direito das Obrigações */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
@@ -20767,6 +21041,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-ied2', data: '2026-11-28', tit: 'Introdução ao Direito alargada', txt: 'Seis temas novos (direito objetivo e subjetivo, Estado, relação jurídica e pessoas, técnica legislativa, meios de tutela e aplicação da lei no tempo), três casos práticos e 33 perguntas, seguindo o programa da cadeira.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-ano1', data: '2026-11-28', tit: 'Novas cadeiras do 1.º ano e reforço geral', txt: 'História do Direito, Direito Romano, Economia Política e Ciência Política com matéria explicada, casos e perguntas; novo guia de Família sobre filiação, parentesco e alimentos; mais casos e perguntas em Constitucional, Internacional Privado, Bancário e Prática Judiciária.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-conv', data: '2026-11-28', tit: 'Convenções internacionais na Biblioteca', txt: 'Carta das Nações Unidas, Estatuto do Tribunal Internacional de Justiça, Convenção de Viena sobre o Direito dos Tratados, Convenção sobre o Direito do Mar e Convenção de Viena sobre Relações Diplomáticas, em texto integral publicado no Diário da República.', go: 'biblioteca', bt: 'Abrir a Biblioteca' },
   { id: 'n-fdp', data: '2026-11-28', tit: 'Fiscal, Internacional Público e Processo Executivo reforçados', txt: 'Matéria explicada completa nas três disciplinas (17 novos temas), nove casos práticos com resolução-modelo, 44 novas perguntas e 33 termos no glossário.', go: 'guias', bt: 'Ver a matéria' },
@@ -22558,7 +22833,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='58c707e4ea49';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='dd0e96502c2c';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
