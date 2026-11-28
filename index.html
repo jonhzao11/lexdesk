@@ -12481,7 +12481,7 @@ var EST_LBL = {
   mestrado: ['Mestrando', 'Mestranda', 'Mestrando/a'], licenciado: ['Licenciado', 'Licenciada', 'Licenciado/a'],
   estagiario: ['Advogado estagiário', 'Advogada estagiária', 'Advogado/a estagiário/a'], advogado: ['Advogado', 'Advogada', 'Advogado/a'], profissional: ['Profissional do Direito', 'Profissional do Direito', 'Profissional do Direito'], docente: ['Docente', 'Docente', 'Docente'], outro: ['', '', '']
 };
-var REDES = [['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/'], ['instagram', 'Instagram', 'https://www.instagram.com/'], ['x', 'X (Twitter)', 'https://x.com/'], ['tiktok', 'TikTok', 'https://www.tiktok.com/@'], ['github', 'GitHub', 'https://github.com/'], ['site', 'Site pessoal', '']];
+var REDES = [['linkedin', 'LinkedIn', 'https://www.linkedin.com/in/'], ['instagram', 'Instagram', 'https://www.instagram.com/'], ['x', 'X (Twitter)', 'https://x.com/'], ['tiktok', 'TikTok', 'https://www.tiktok.com/@'], ['site', 'Site pessoal', '']];
 Social.prof = Social.prof || {};
 function estadoTxt(e, g) { var l = EST_LBL[e]; if (!l) return ''; return l[g === 'f' ? 1 : g === 'n' ? 2 : 0]; }
 function estadoChip(id) { var p = id === Store.uid && S.meuPerfil ? S.meuPerfil : Social.prof[id]; var t = p ? estadoTxt(p.estado, p.genero) : ''; return t ? '<span class="est">' + esc(t) + '</span>' : ''; }
@@ -19426,7 +19426,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='393475cbae03';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='8cbb35101780';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
