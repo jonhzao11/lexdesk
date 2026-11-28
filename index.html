@@ -2418,6 +2418,8 @@ body:has(#ov) #lx-fab{display:none!important}
 .jur-l{display:grid;gap:14px;margin-top:14px}.jur h2{font-family:var(--serif);font-size:20px;margin:6px 0 8px}.jur p{line-height:1.6;color:var(--ink)}.jur-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.jur-d{font-size:12.5px;color:var(--muted);font-weight:600}.jur-f{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.jur-f .tag{font-size:11.5px;font-weight:700;background:var(--violet-soft);color:var(--violet);border-radius:99px;padding:3px 9px}.jur-f .btn{margin-left:auto}
 @media(max-width:600px){.jur-f .btn{margin-left:0}}
 .jur-cta{display:flex;gap:14px;align-items:center;text-align:left;width:100%;cursor:pointer;border:1px solid var(--line)}.jur-cta>span{color:var(--violet)}.jur-cta b{display:block;font-family:var(--serif);font-size:17px}.jur-cta div span{font-size:13px;color:var(--muted)}
+.gu-seg{flex-wrap:wrap;margin:4px 0 14px}.gu-seg button{flex:0 0 auto}
+@media(max-width:700px){.gu-seg{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.gu-seg::-webkit-scrollbar{display:none}.gu-seg button{white-space:nowrap}}
 
 </style>
 </head>
@@ -13793,27 +13795,27 @@ function touchWs(id) { var w = Store.get(id); if (w) Store.put(w); }
 
 /* ---------- BIBLIOTECA ---------- */
 function vBiblioteca() {
-  var areas = ['Todas'].concat(DIPLOMAS.map(function (d) { return d.area; }).filter(function (a, i, arr) { return arr.indexOf(a) === i; }));
-  var h = '<div class="head"><div><h1>Biblioteca jurídica</h1><p class="sub">Diplomas essenciais do ordenamento português, artigos-chave para estudo e ligação ao texto oficial.</p></div></div>' +
-    '<div class="row"><label class="search">' + I.search + '<span class="sr">Pesquisar na biblioteca</span><input type="search" placeholder="Pesquisar por diploma, artigo ou tema (ex.: 552, prescrição, CPP)…" value="' + esc(S.libQ) + '" data-in="libq"></label></div>' +
+  var areas = ['Todas'].concat(DIPLOMAS.map(function (d) { return d.area; }).filter(function (a, i, arr) { return arr.indexOf(a) === i; }), ['Jurisprudência']);
+  var h = '<div class="head"><div><h1>Biblioteca jurídica</h1><p class="sub">Diplomas essenciais do ordenamento português em texto integral, jurisprudência de referência e ligação às fontes oficiais.</p></div></div>' +
+    '<div class="row"><label class="search">' + I.search + '<span class="sr">Pesquisar na biblioteca</span><input type="search" placeholder="Pesquisar por diploma, sigla ou acórdão (ex.: CPP, Tratados, Francovich)…" value="' + esc(S.libQ) + '" data-in="libq"></label></div>' +
     '<div class="seg" role="group" aria-label="Filtrar por área">' + areas.map(function (a) { return '<button class="' + (S.libArea === a ? 'on' : '') + '" data-a="lib-area" data-id="' + esc(a) + '">' + esc(a) + '</button>'; }).join('') + '</div>' +
     '<div id="liblist">' + libList() + '</div>' +
-    '<button class="card jur-cta" data-go="jurisprudencia"><span>' + I.scale + '</span><div><b>Jurisprudência essencial</b><span>' + JURIS.length + ' acórdãos de referência do Tribunal de Justiça da UE e do Tribunal Constitucional, resumidos e com ligação ao texto oficial.</span></div></button>' +
     '<div class="card"><h2>Outras fontes oficiais</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">' + FONTES_EXTRA.map(function (f) {
       return '<a class="li" href="' + f.url + '" target="_blank" rel="noopener" style="text-decoration:none;flex-direction:column;align-items:flex-start;gap:4px"><b style="font-size:14px;color:var(--navy)">' + f.nome + ' ' + I.ext + '</b><span style="font-size:12px;color:var(--muted)">' + f.desc + '</span></a>';
     }).join('') + '</div></div>' +
-    '<div class="note">Os artigos-chave são uma seleção para estudo, identificados pela matéria que regulam. Confirme sempre a redação em vigor na versão consolidada do Diário da República.</div>';
+    '<div class="note">Confirme sempre a redação em vigor na versão consolidada do Diário da República ou na fonte oficial indicada.</div>';
   return h;
 }
 function libList() {
   var q = norm(S.libQ).trim();
+  if (S.libArea === 'Jurisprudência') { var js = JURIS.filter(function (j) { return !q || norm(j.nome + ' ' + j.proc + ' ' + j.trib + ' ' + j.temas.join(' ') + ' ' + j.sum).indexOf(q) >= 0; }); return js.length ? '<div class="jur-l">' + js.map(jurCard).join('') + '</div><div class="note">Os sumários são explicações de estudo escritas pelo LEXDESK; confirme sempre o texto integral na fonte oficial.</div>' : '<div class="empty">Nenhum acórdão corresponde à pesquisa.</div>'; }
   var ds = DIPLOMAS.filter(function (d) { return S.libArea === 'Todas' || d.area === S.libArea; });
   var out = ds.map(function (d) {
     var arts = d.arts, matchD = !q || norm(d.sigla + ' ' + d.nome + ' ' + d.fonte + ' ' + d.area).indexOf(q) >= 0;
-    if (q && !matchD) { arts = d.arts.filter(function (a) { return norm(a[0] + ' ' + a[1]).indexOf(q) >= 0; }); if (!arts.length) return ''; }
-    var open = S.libOpen[d.id] || (q && arts.length && !matchD);
+    if (q && !matchD) return '';
+    var open = false;
     return '<div class="card" id="dip-' + d.id + '" style="gap:12px"><div class="row" style="justify-content:space-between;align-items:flex-start"><div style="display:flex;gap:14px;align-items:flex-start;min-width:0"><span class="mark" style="width:auto;min-width:52px;padding:0 8px;font-size:15px;background:var(--navy);color:var(--gold)">' + d.sigla + '</span><div style="min-width:0"><h2 style="font-size:18px">' + d.nome + '</h2><span style="font-size:13px;color:var(--muted)">' + d.fonte + '</span></div></div>' +
-      '<div class="row"><span class="chip gray">' + d.area + '</span><a class="btn sm" href="' + d.url + '" target="_blank" rel="noopener">' + (d.url === DRE ? 'Pesquisar no DR' : 'Texto oficial') + ' ' + I.ext + '</a>' + (d.arts.length ? '<button class="btn sm" data-a="lib-toggle" data-id="' + d.id + '" aria-expanded="' + !!open + '">' + (open ? 'Ocultar artigos' : 'Artigos-chave (' + d.arts.length + ')') + '</button>' : '') + '</div></div>' +
+      '<div class="row"><span class="chip gray">' + d.area + '</span><a class="btn sm" href="' + d.url + '" target="_blank" rel="noopener">' + (d.url === DRE ? 'Pesquisar no DR' : 'Texto oficial') + ' ' + I.ext + '</a>' + '</div></div>' +
       (open && arts.length ? '<div class="arts">' + arts.map(function (a) {
         return '<div class="art">' + (LEI.meta && LEI.meta[d.id] ? '<button class="num lei-lk" data-a="lei-ver" data-id="' + d.id + '|' + a[0].replace('.º', '') + '" title="Ler o artigo">Art. ' + a[0] + '</button>' : '<span class="num">Art. ' + a[0] + '</span>') + '<span class="ds">' + a[1] + '</span><button class="btn sm" data-a="lib-add" data-id="' + d.id + '|' + a[0] + '" aria-label="Adicionar art. ' + a[0] + ' ' + d.sigla + ' a um workspace">' + I.plus + 'Workspace</button></div>';
       }).join('') + '</div>' : '') + '</div>';
@@ -19093,9 +19095,11 @@ function guiaN(d) { return Object.keys(guiasDe(d)).length; }
 function guiaLidos() { return (Store.get('guias_lidos') || {}).l || {}; }
 function guiaMarcarLido(d, t) { var m = Store.get('guias_lidos') || { id: 'guias_lidos', kind: 'meta', l: {} }; if (m.l && m.l[d + '|' + t]) return; m = clone(m); m.l = m.l || {}; m.l[d + '|' + t] = Date.now(); Store.put(m); }
 function vGuias() {
-  var lid = guiaLidos(), ds = Object.keys(typeof GUIAS !== 'undefined' ? GUIAS : {}).sort(function (a, b) { var ia = GUIA_ORD.indexOf(a), ib = GUIA_ORD.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+  var lid = guiaLidos(), todas = Object.keys(typeof GUIAS !== 'undefined' ? GUIAS : {}).filter(function (d) { return DISC[d] && (TEMAS[d] || []).some(function (t) { return guiasDe(d)[t[0]]; }); }).sort(function (a, b) { return DISC[a].nome.localeCompare(DISC[b].nome, 'pt'); });
+  var sel = S.guDisc && todas.indexOf(S.guDisc) >= 0 ? S.guDisc : 'todas', ds = sel === 'todas' ? todas : [sel];
   var h = '<div class="head"><div><h1>Matéria explicada</h1><p class="sub">Guias de estudo por tema: a ideia central, o regime com os artigos, um esquema, um exemplo resolvido e os erros que mais tiram valores nos exames.</p></div></div>';
   if (!ds.length) return h + '<div class="card"><div class="empty">Os guias estão a ser preparados.</div></div>';
+  h += '<div class="seg gu-seg" role="group" aria-label="Escolher disciplina">' + [['todas', 'Todas']].concat(todas.map(function (d) { return [d, DISC[d].nome]; })).map(function (x) { return '<button class="' + (sel === x[0] ? 'on' : '') + '" data-a="gu-disc" data-id="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
   h += ds.map(function (d) {
     var G = guiasDe(d), ts = (TEMAS[d] || []).filter(function (t) { return G[t[0]]; }), lidos = ts.filter(function (t) { return lid[d + '|' + t[0]]; }).length;
     return '<section class="card gu-d"><div class="gu-dh"><h2>' + esc(DISC[d].nome) + '</h2><span class="chip ' + (lidos === ts.length ? 'ok' : 'gray') + '">' + lidos + '/' + ts.length + ' lidos</span></div><div class="gu-ts">' +
@@ -19104,6 +19108,7 @@ function vGuias() {
   return h;
 }
 function guiaMin(g) { var txt = JSON.stringify(g); return Math.max(3, Math.round(txt.split(/\s+/).length / 180)); }
+A['gu-disc'] = function (el) { S.guDisc = el.dataset.id; render(); };
 A['guia-abrir'] = function (el) { var p = el.dataset.id.split('|'); S.guia = { d: p[0], t: p[1] }; go('guia'); window.scrollTo(0, 0); };
 function vGuia() {
   var gd = S.guia || {}, d = gd.d, t = gd.t, g = guiasDe(d)[t];
@@ -21532,7 +21537,7 @@ function jurLista() {
 function jurCard(j) {
   return '<article class="card jur" id="jur-' + j.id + '"><div class="jur-h"><span class="chip">' + esc(j.trib) + '</span><span class="jur-d">' + esc(j.proc) + ' · ' + jurData(j.data) + '</span></div>' +
     '<h2>' + esc(j.nome) + '</h2><p>' + (typeof leiLinkify === 'function' ? leiLinkify(j.sum) : esc(j.sum)) + '</p>' +
-    '<div class="jur-f">' + j.temas.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '<a class="btn sm ghost" href="' + j.url + '" target="_blank" rel="noopener">Texto oficial ' + I.ext + '</a></div></article>';
+    '<div class="jur-f">' + j.temas.map(function (t) { return '<span class="tag">' + esc(t) + '</span>'; }).join('') + '<a class="btn sm" href="' + j.url + '" target="_blank" rel="noopener">Texto oficial ' + I.ext + '</a></div></article>';
 }
 function vJurisprudencia() {
   var tf = S.jurT || 'Todos';
@@ -22553,7 +22558,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='9de988822cb0';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='58c707e4ea49';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
