@@ -2980,6 +2980,12 @@ var DIPLOMAS = [
     url: 'https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2008-34454975', arts: [['5.º', 'Unidade de conta'], ['6.º', 'Regras gerais de fixação da taxa de justiça'], ['7.º', 'Regras especiais'], ['13.º', 'Responsáveis passivos'], ['14.º', 'Oportunidade do pagamento'], ['14.º-A', 'Não pagamento da segunda prestação']] },
   { id: 'citel', sigla: 'CitEl', nome: 'Citações e Notificações Eletrónicas', fonte: 'Decreto-Lei n.º 91/2024, de 22 de novembro', area: 'Processo Civil',
     url: 'https://diariodarepublica.pt/dr/detalhe/decreto-lei/91-2024-897548402', arts: [['2.º', 'Área de Serviços Digitais dos Tribunais'], ['3.º', 'Registo do endereço de correio eletrónico'], ['4.º', 'Serviço público de notificações eletrónicas'], ['5.º', 'Plataforma PERTO']] },
+  { id: 'crpred', sigla: 'CRPredial', nome: 'Código do Registo Predial', fonte: 'Decreto-Lei n.º 224/84, de 6 de julho', area: 'Registos e Notariado',
+    url: 'https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/1984-34544675', arts: [['1.º', 'Fins do registo'], ['5.º', 'Oponibilidade a terceiros'], ['7.º', 'Presunções derivadas do registo'], ['9.º', 'Legitimação de direitos sobre imóveis'], ['34.º', 'Princípio do trato sucessivo'], ['116.º', 'Justificação relativa ao trato sucessivo']] },
+  { id: 'cnot', sigla: 'CNot', nome: 'Código do Notariado', fonte: 'Decreto-Lei n.º 207/95, de 14 de agosto', area: 'Registos e Notariado',
+    url: 'https://data.dre.pt/eli/dec-lei/207/1995/p/cons/20241231/pt/html', arts: [['46.º', 'Formalidades comuns'], ['70.º', 'Nulidades por vícios de forma'], ['83.º', 'Habilitação notarial'], ['89.º', 'Justificação'], ['116.º', 'Procurações'], ['173.º', 'Casos de recusa']] },
+  { id: 'crcivil', sigla: 'CRCivil', nome: 'Código do Registo Civil', fonte: 'Decreto-Lei n.º 131/95, de 6 de junho', area: 'Registos e Notariado',
+    url: 'https://data.dre.pt/eli/dec-lei/131/1995/p/cons/20250401/pt/html', arts: [['1.º', 'Factos sujeitos a registo'], ['2.º', 'Atendibilidade dos factos'], ['3.º', 'Valor probatório'], ['210.º-A', 'Sucessão hereditária: procedimentos simplificados']] },
   { id: 'eoa', sigla: 'EOA', nome: 'Estatuto da Ordem dos Advogados', fonte: 'Lei n.º 145/2015, de 9 de setembro', area: 'Deontologia',
     url: 'https://diariodarepublica.pt/dr/detalhe/lei/145-2015-70236273', arts: [['92.º', 'Segredo profissional']] },
   { id: 'rgpd', sigla: 'RGPD', nome: 'Regulamento Geral sobre a Proteção de Dados', fonte: 'Regulamento (UE) 2016/679, de 27 de abril de 2016', area: 'Proteção de dados',
@@ -3472,6 +3478,7 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   TEMAS.fisc = [['princ', 'Princípios e fontes'], ['rel', 'Relação jurídica tributária'], ['proc', 'Procedimento e garantias'], ['garnimp', 'Garantias não impugnatórias'], ['aval', 'Avaliação indireta e revisão da matéria coletável'], ['recl', 'Reclamação graciosa e recurso hierárquico'], ['rev', 'Revisão do ato tributário e correção de erros'], ['cont', 'Contencioso e execução fiscal'], ['impug', 'Impugnação judicial'], ['arb', 'Arbitragem tributária'], ['exec', 'Execução fiscal e oposição'], ['imp', 'Impostos em especial']];
   DISC.rn = { nome: 'Registos e Notariado', curto: 'Registos e Notariado', chave: ['registos e notariado', 'direito notarial', 'notariado', 'direito registal'] };
   TEMAS.rn = [['func', 'Função notarial e princípios'], ['org', 'Órgãos, livros e espécies de documentos'], ['exec', 'Execução e requisitos dos instrumentos'], ['esp', 'Requisitos especiais: registo, matriz e cadastro'], ['interv', 'Intervenientes acidentais'], ['nul', 'Nulidades e revalidação'], ['regp', 'Registo predial: princípios e atos'], ['habil', 'Habilitação de herdeiros'], ['just', 'Justificação notarial e registal'], ['avul', 'Instrumentos avulsos e testamentos'], ['repr', 'Representação e procurações'], ['instr', 'Verificações e documentos instrutórios'], ['doac', 'Doação'], ['part', 'Partilha']];
+  TEMAS.com = [['atos', 'Atos de comércio e comerciantes'], ['tit', 'Títulos de crédito'], ['nocao', 'Noção de sociedade, figuras afins e tipos'], ['socg', 'Sociedades: parte geral'], ['const', 'Constituição da sociedade'], ['pers', 'Personalidade, capacidade e vinculação'], ['tipos', 'Tipos de sociedades'], ['partic', 'Participação social, entradas e prestações'], ['delib', 'Deliberações dos sócios e seus vícios'], ['saida', 'Cessão de quotas, amortização, exoneração e exclusão'], ['capital', 'Capital social, lucros e reservas'], ['orgs', 'Órgãos, quotas e deliberações'], ['admin', 'Gerência e responsabilidade dos gerentes'], ['insolv', 'Insolvência e recuperação']];
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -5979,6 +5986,91 @@ var CASOS_MODELO = {
   N('insolv', 'cq16', 'Com a declaração de insolvência, os poderes de administração e disposição dos bens da massa passam:', ['Para o administrador da insolvência', 'Para os credores', 'Para o juiz', 'Para o Ministério Público'], 'Art. 81.º, n.º 1, do CIRE.');
 })();
 
+/* ---------- DIREITO DAS SOCIEDADES COMERCIAIS: casos práticos e questões adicionais (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'com', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-com4', 'O sócio que emprestou e o sócio que não pagou',
+    'A «Moinhos do Norte, Lda.» tem capital de 30.000 € e três sócios: Bruno (quota de 15.000 €, totalmente paga), Catarina (10.000 €, totalmente paga) e Duarte (5.000 €, dos quais só pagou 1.000 €, estando o resto diferido e já vencido). Para comprar uma nova máquina, Bruno emprestou à sociedade 20.000 €, a reembolsar em três anos. O contrato permite prestações suplementares até 40.000 €, e Catarina propõe que se exijam 10.000 € a cada sócio. Duarte, interpelado para pagar o resto da entrada, nada pagou.',
+    ['Como qualificar o empréstimo de Bruno e que consequências tem essa qualificação?', 'Pode a sociedade exigir prestações suplementares e como?', 'Que pode a sociedade fazer quanto a Duarte, e que risco correm Bruno e Catarina?'],
+    ['Suprimento: empréstimo com carácter de permanência, prazo superior a um ano (art. 243.º do CSC); reembolso subordinado em insolvência.', 'Prestações suplementares: previsão contratual, deliberação, sempre em dinheiro (arts. 210.º e 213.º do CSC).', 'Sócio remisso: aviso, exclusão e perda da quota (art. 204.º); responsabilidade solidária dos outros sócios pelas entradas (art. 197.º, n.º 1).'],
+    [['O empréstimo em dinheiro de um sócio à sociedade, com prazo de reembolso de três anos, superior a um ano, tem o carácter de permanência que caracteriza o contrato de suprimento (art. 243.º, n.os 1 e 2, do CSC). Bruno é credor da sociedade, mas o seu crédito tem um regime próprio: o reembolso segue o prazo acordado, e, em caso de insolvência, só é pago depois dos credores comuns. A celebração do suprimento não dependia, em regra, de deliberação prévia (art. 244.º, n.º 3).'],
+      ['Sim, porque o contrato as permite e fixa um montante global (art. 210.º, n.os 1 e 3, do CSC). A exigência depende de deliberação dos sócios (art. 246.º, n.º 1, alínea a)) e o objeto é obrigatoriamente dinheiro (art. 210.º, n.º 2). A proposta de 10.000 € a cada um cabe no limite global de 40.000 €, mas tem de respeitar o critério de repartição fixado no contrato; se este for proporcional às quotas, não podem exigir-se valores iguais a todos. As prestações não vencem juros e a sua restituição só é possível nos termos do art. 213.º.'],
+      ['Duarte é sócio remisso. A sociedade deve avisá-lo por carta registada de que, a partir do 30.º dia seguinte à receção, fica sujeito a exclusão e a perda da quota; se continuar sem pagar, os sócios podem deliberar excluí-lo, com perda total da quota e do que pagou, ou apenas da parte correspondente à prestação em falta (art. 204.º, n.os 1 e 2, do CSC). Entretanto, Bruno e Catarina respondem solidariamente pela realização da entrada em falta (art. 197.º, n.º 1), com direito de regresso contra Duarte.']]);
+
+  C('caso-com5', 'A assembleia que aprovou tudo',
+    'Na «Rota do Sal, Lda.» há quatro sócios: Elsa (40%), Fábio (30%), Graça (20%) e Hugo (10%). O contrato atribui a Graça um direito especial à gerência. Fábio convocou a assembleia por carta assinada por si, mas não é gerente. Na assembleia, a que Hugo não compareceu, deliberou-se por maioria: (1) retirar a Graça o direito especial à gerência, com o voto contra desta; (2) aprovar as contas, sem que os documentos tivessem estado disponíveis para consulta antes da reunião; (3) perdoar a Elsa, que é também gerente, uma dívida de 8.000 € à sociedade, tendo Elsa votado a favor.',
+    ['A assembleia foi regularmente convocada? Que consequências tem isso?', 'Analise separadamente as três deliberações.', 'Quem pode reagir, e em que prazo?'],
+    ['Aviso assinado por quem não tem competência: assembleia tida por não convocada (art. 56.º, n.º 2, do CSC); nulidade salvo presença de todos (art. 56.º, n.º 1, alínea a)).', 'Supressão de direito especial sem consentimento: ineficácia (arts. 24.º, n.º 5, e 55.º); falta de informação mínima: anulabilidade (art. 58.º, n.º 1, alínea c)); voto em conflito de interesses (art. 251.º).', 'Nulidade invocável a todo o tempo; anulação em 30 dias (art. 59.º); assentimento posterior dos ausentes (art. 56.º, n.º 3).'],
+    [['A convocação compete, nas sociedades por quotas, à gerência. Um aviso convocatório assinado por quem não tem essa competência faz com que a assembleia se considere não convocada (art. 56.º, n.º 2, do CSC). Como Hugo não esteve presente nem representado, as deliberações tomadas são nulas (art. 56.º, n.º 1, alínea a)). A nulidade só não poderá ser invocada se Hugo der depois, por escrito, o seu assentimento (n.º 3).'],
+      ['Para efeitos de estudo, e supondo que o vício de convocação era sanado: (1) A supressão do direito especial à gerência exige o consentimento de Graça (art. 24.º, n.º 5, e art. 257.º, n.º 3, do CSC); sem ele, a deliberação é ineficaz (art. 55.º). (2) A aprovação das contas sem que os documentos tenham estado disponíveis para exame é anulável por falta de elementos mínimos de informação (art. 58.º, n.os 1, alínea c), e 4, alínea b)). (3) O perdão da dívida de Elsa é a liberação de uma obrigação própria da sócia: Elsa estava impedida de votar (art. 251.º, n.º 1, alínea a)). Os seus 40% não contam; se, sem eles, não houver maioria, a deliberação é anulável por violação da lei (art. 58.º, n.º 1, alínea a)), podendo ainda ser abusiva (alínea b)).'],
+      ['Qualquer interessado, sem limite de tempo, pode invocar a nulidade, incluindo Hugo e Graça. Quanto às deliberações anuláveis, têm legitimidade os sócios que não votaram no sentido vencedor nem as aprovaram depois, e o órgão de fiscalização, se existir (art. 59.º, n.º 1, do CSC); a ação tem de ser proposta em 30 dias desde o encerramento da assembleia, ou, se o assunto deliberado não figurava na convocatória, da data em que o sócio dela teve conhecimento (art. 59.º, n.º 2). Graça pode, além disso, limitar-se a recusar o consentimento, mantendo a ineficácia da deliberação (1).']]);
+
+  C('caso-com6', 'A perda de metade do capital e a garantia ao amigo',
+    'A «Ferro & Forma, Lda.» tem capital de 80.000 € e é gerida por Inês e Jaime. As contas do último exercício revelam um capital próprio de 35.000 €. Sem convocar os sócios, os gerentes decidem: (1) prestar, em nome da sociedade, uma fiança a um empréstimo pessoal de Leonor, amiga de Inês, sem qualquer relação com a atividade social; (2) distribuir aos sócios 10.000 € «por conta de lucros futuros». Meses depois, a sociedade não consegue pagar aos fornecedores.',
+    ['Que deveres impunha aos gerentes a situação revelada pelas contas?', 'A fiança e a distribuição de 10.000 € são válidas?', 'Que responsabilidades podem ser exigidas a Inês e Jaime, e aos sócios?'],
+    ['Perda de metade do capital: capital próprio ≤ metade do capital social; convocação imediata e conteúdo do aviso (art. 35.º do CSC).', 'Garantias a dívidas de terceiros contrárias ao fim (art. 6.º, n.º 3); distribuição de bens sem deliberação e acima do limite (arts. 31.º, 32.º, 33.º).', 'Responsabilidade dos gerentes perante a sociedade e os credores (arts. 64.º, 72.º, 78.º); restituição pelos sócios (art. 34.º).'],
+    [['O capital próprio (35.000 €) fica abaixo de metade do capital social (40.000 €): verifica-se a perda de metade do capital (art. 35.º, n.º 2, do CSC). Os gerentes deviam convocar de imediato a assembleia geral para informar os sócios, incluindo no aviso, pelo menos, a dissolução, a redução do capital para montante não inferior ao capital próprio e a realização de entradas de reforço (art. 35.º, n.os 1 e 3). Não o fizeram.'],
+      ['A fiança a uma dívida de terceiro, sem interesse próprio da sociedade e fora de qualquer relação de grupo, é contrária ao fim social (art. 6.º, n.º 3, do CSC); cai, por isso, fora da capacidade da sociedade, o que, segundo a orientação dominante, conduz à sua nulidade. A distribuição de 10.000 € é inválida por duas razões: não houve deliberação dos sócios (art. 31.º, n.º 1) e, com um capital próprio abaixo do capital social, nenhum bem podia ser distribuído (art. 32.º, n.º 1).'],
+      ['Inês e Jaime violaram deveres legais de cuidado e de lealdade (art. 64.º, n.º 1, do CSC) e respondem perante a sociedade pelos danos, com culpa presumida (art. 72.º, n.º 1); a regra da decisão empresarial não os protege, porque não atuaram segundo critérios de racionalidade empresarial nem, no caso de Inês, livres de interesse pessoal. Se o património social se tornou insuficiente por violação de normas de proteção dos credores, como a do art. 32.º, respondem também perante os fornecedores (art. 78.º, n.º 1). Os sócios devem restituir os 10.000 € se conheciam a irregularidade ou, dadas as circunstâncias, não a deviam ignorar (art. 34.º, n.º 1).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'com', t: t, q: q, o: o, a: 0, e: e }); }
+  N('nocao', 'csb1', 'Qual destes elementos NÃO faz parte da noção de contrato de sociedade do art. 980.º do CC?', ['Registo do contrato', 'Obrigação de contribuir com bens ou serviços', 'Exercício em comum de uma atividade económica', 'Fim de repartir lucros'], 'O registo é relevante para a personalidade das sociedades comerciais (art. 5.º do CSC), mas não integra a noção do art. 980.º do CC.');
+  N('nocao', 'csb2', 'Para ser comercial, uma sociedade tem de:', ['Ter por objeto atos de comércio e adotar um dos tipos legais', 'Ter capital superior a 50.000 €', 'Ter pelo menos três sócios', 'Ter sede em Portugal'], 'Art. 1.º, n.º 2, do CSC: os dois requisitos são cumulativos.');
+  N('nocao', 'csb3', 'Dois irmãos que herdaram um prédio e se limitam a arrendá-lo, repartindo as rendas, estão em:', ['Compropriedade, porque há mera fruição', 'Sociedade civil', 'Sociedade em nome coletivo', 'Consórcio'], 'O art. 980.º do CC exclui a atividade de mera fruição.');
+  N('nocao', 'csb4', 'Numa sociedade por quotas, as contribuições de indústria:', ['Não são admitidas', 'São admitidas até 20% do capital', 'São admitidas com relatório de revisor', 'São obrigatórias para o gerente'], 'Art. 202.º, n.º 1, do CSC.');
+  N('nocao', 'csb5', 'A sociedade por quotas costuma ser classificada pela doutrina como:', ['Tipo misto entre sociedade de pessoas e de capitais', 'Sociedade de pessoas pura', 'Sociedade de capitais pura', 'Sociedade civil'], 'Tem responsabilidade limitada, mas a cessão de quotas a estranhos depende, em regra, de consentimento (art. 228.º, n.º 2).');
+  N('const', 'csb6', 'Os direitos especiais de um sócio podem ser criados:', ['Apenas por estipulação no contrato de sociedade', 'Por deliberação maioritária', 'Pela gerência', 'Por acordo parassocial'], 'Art. 24.º, n.º 1, do CSC.');
+  N('const', 'csb7', 'As publicações obrigatórias das sociedades fazem-se:', ['Num sítio na Internet de acesso público', 'Apenas no Diário da República em papel', 'Num jornal diário nacional', 'Por edital na sede'], 'Art. 167.º, n.º 1, do CSC.');
+  N('const', 'csb8', 'Entre a celebração do contrato e o registo, a cessão de participações sociais exige:', ['Consentimento unânime dos sócios', 'Maioria simples', 'Autorização do conservador', 'Apenas forma escrita'], 'Art. 37.º, n.º 2, do CSC.');
+  N('const', 'csb9', 'Os acordos parassociais:', ['Só produzem efeitos entre os intervenientes', 'Vinculam a sociedade perante terceiros', 'Permitem impugnar deliberações sociais', 'Podem regular a conduta dos administradores no exercício de funções'], 'Art. 17.º, n.os 1 e 2, do CSC.');
+  N('const', 'csb10', 'É nulo o acordo parassocial pelo qual um sócio se obriga a:', ['Votar sempre segundo as instruções da sociedade', 'Votar num certo candidato a gerente', 'Não vender a quota durante dois anos', 'Votar em conjunto com outro sócio'], 'Art. 17.º, n.º 3, alínea a), do CSC.');
+  N('const', 'csb11', 'Depois do registo, o contrato de uma sociedade por quotas só pode ser declarado nulo:', ['Pelos vícios enumerados no art. 42.º do CSC', 'Por qualquer vício do negócio jurídico', 'Por erro de um sócio', 'Nunca'], 'Art. 42.º, n.º 1, do CSC.');
+  N('const', 'csb12', 'A declaração de nulidade do contrato de sociedade determina:', ['A entrada da sociedade em liquidação', 'A destruição retroativa de todos os negócios celebrados', 'A transformação em sociedade civil', 'A responsabilidade criminal dos sócios'], 'Art. 52.º, n.os 1 e 2, do CSC.');
+  N('const', 'csb13', 'Quem criar a falsa aparência de uma sociedade, sem contrato, responde:', ['Solidária e ilimitadamente pelas obrigações assim contraídas', 'Apenas até ao valor da entrada prometida', 'Subsidiariamente', 'Não responde'], 'Art. 36.º, n.º 1, do CSC.');
+  N('pers', 'csb14', 'A capacidade das sociedades é delimitada pelo:', ['Fim (lucrativo)', 'Objeto social', 'Capital social', 'Número de sócios'], 'Art. 6.º, n.os 1 e 4, do CSC: o objeto não limita a capacidade, apenas os poderes dos órgãos.');
+  N('pers', 'csb15', 'A prestação de garantia por uma sociedade a dívida de terceiro é, em regra:', ['Contrária ao fim, salvo justificado interesse próprio ou relação de domínio ou de grupo', 'Sempre válida', 'Sempre nula, sem exceções', 'Válida se aprovada pelo gerente'], 'Art. 6.º, n.º 3, do CSC.');
+  N('pers', 'csb16', 'As limitações aos poderes dos gerentes constantes do contrato de sociedade:', ['Não são, em regra, oponíveis a terceiros', 'São sempre oponíveis, por estarem registadas', 'Tornam nulos os atos praticados', 'Só valem se constarem de ata'], 'Art. 260.º, n.º 1, do CSC.');
+  N('pers', 'csb17', 'O conhecimento pelo terceiro de que o ato excedia o objeto social:', ['Não pode ser provado apenas pela publicidade do contrato', 'Presume-se sempre', 'É irrelevante', 'Prova-se pela simples inscrição no registo'], 'Art. 260.º, n.º 3, do CSC.');
+  N('pers', 'csb18', 'Havendo três gerentes e nada dispondo o contrato, a sociedade fica vinculada por negócios concluídos:', ['Pela maioria dos gerentes', 'Por qualquer gerente', 'Por todos os gerentes', 'Pelo gerente mais antigo'], 'Art. 261.º, n.º 1, do CSC.');
+  N('pers', 'csb19', 'A desconsideração da personalidade jurídica é:', ['Um mecanismo excecional contra o abuso da personalidade coletiva', 'A regra nas sociedades unipessoais', 'Sinónimo de dissolução', 'Uma sanção penal'], 'Construção doutrinal e jurisprudencial, com manifestações legais pontuais (por exemplo, art. 84.º do CSC).');
+  N('partic', 'csb20', 'É nula a cláusula que:', ['Exclui um sócio da comunhão nos lucros', 'Fixa a repartição dos lucros proporcional às quotas', 'Prevê prestações acessórias', 'Atribui voto duplo como direito especial'], 'Art. 22.º, n.º 3, do CSC (pacto leonino).');
+  N('partic', 'csb21', 'As prestações suplementares:', ['Têm sempre dinheiro por objeto', 'Podem consistir em bens em espécie', 'Vencem juros à taxa legal', 'Podem ser exigidas pela gerência sem deliberação'], 'Art. 210.º, n.º 2, do CSC; dependem de deliberação (art. 246.º, n.º 1, alínea a)).');
+  N('partic', 'csb22', 'As prestações suplementares não podem ser restituídas:', ['Depois de declarada a insolvência da sociedade', 'Depois de um ano', 'Sem autorização judicial', 'A sócios gerentes'], 'Art. 213.º, n.º 3, do CSC.');
+  N('partic', 'csb23', 'É índice do carácter de permanência de um suprimento:', ['Prazo de reembolso superior a um ano', 'Pagamento de juros', 'Forma escrita', 'Valor superior ao capital'], 'Art. 243.º, n.º 2, do CSC.');
+  N('partic', 'csb24', 'O sócio remisso que não paga após o aviso por carta registada fica sujeito a:', ['Exclusão e perda total ou parcial da quota', 'Prisão por dívidas', 'Perda automática do direito aos lucros, sem exclusão', 'Multa fixada pelo conservador'], 'Art. 204.º, n.os 1 e 2, do CSC.');
+  N('partic', 'csb25', 'O direito à informação do sócio de uma sociedade por quotas:', ['Pode ser regulamentado no contrato, mas não impedido ou injustificadamente limitado', 'Pode ser excluído no contrato', 'Só existe para sócios com mais de 10%', 'Só pode ser exercido em assembleia'], 'Art. 214.º, n.os 1 e 2, do CSC.');
+  N('delib', 'csb26', 'A deliberação que suprime um direito especial sem o consentimento do titular é:', ['Ineficaz', 'Nula', 'Anulável', 'Inexistente'], 'Arts. 24.º, n.º 5, e 55.º do CSC.');
+  N('delib', 'csb27', 'Considera-se não convocada a assembleia cujo aviso:', ['Foi assinado por quem não tinha competência', 'Foi enviado por correio eletrónico com recibo', 'Indica dia, hora e local', 'Inclui a ordem do dia'], 'Art. 56.º, n.º 2, do CSC.');
+  N('delib', 'csb28', 'A deliberação tomada sem que os documentos tenham estado disponíveis para exame dos sócios é:', ['Anulável', 'Nula', 'Ineficaz', 'Válida'], 'Art. 58.º, n.os 1, alínea c), e 4, alínea b), do CSC.');
+  N('delib', 'csb29', 'Numa sociedade por quotas, quantos votos tem, em regra, uma quota de 5.000 €?', ['500.000', '5.000', '1', '50'], 'Um voto por cada cêntimo do valor nominal (art. 250.º, n.º 1, do CSC).');
+  N('delib', 'csb30', 'O sócio está impedido de votar quando a deliberação recai sobre:', ['A liberação de uma obrigação ou responsabilidade própria', 'A aprovação das contas, sendo ele sócio', 'A eleição de um gerente que não é ele', 'O aumento do capital'], 'Art. 251.º, n.º 1, alínea a), do CSC.');
+  N('delib', 'csb31', 'Nas sociedades por quotas, a representação voluntária em deliberações por voto escrito:', ['Não é permitida', 'É livre', 'Exige procuração notarial', 'Só é admitida para o cônjuge'], 'Art. 249.º, n.º 1, do CSC.');
+  N('delib', 'csb32', 'As deliberações dos sócios provam-se:', ['Pela ata ou pelos documentos de onde constem, nas deliberações por escrito', 'Por testemunhas', 'Por declaração do gerente', 'Pelo registo comercial'], 'Art. 63.º, n.º 1, do CSC.');
+  N('saida', 'csb33', 'A cessão de quota entre sócios:', ['Não depende do consentimento da sociedade', 'Depende sempre do consentimento da sociedade', 'É proibida', 'Depende de autorização judicial'], 'Art. 228.º, n.º 2, do CSC.');
+  N('saida', 'csb34', 'Se o contrato proibir a cessão de quotas, o sócio:', ['Tem direito à exoneração decorridos dez anos sobre o ingresso', 'Nunca pode sair', 'Pode ceder ao fim de cinco anos', 'Pode pedir a dissolução imediata'], 'Art. 229.º, n.º 1, do CSC.');
+  N('saida', 'csb35', 'O sócio que se queira exonerar deve declará-lo por escrito à sociedade no prazo de:', ['90 dias após conhecer o facto', '30 dias após a deliberação', '15 dias', '1 ano'], 'Art. 240.º, n.º 3, do CSC.');
+  N('saida', 'csb36', 'A sociedade só pode amortizar uma quota se:', ['A situação líquida, paga a contrapartida, não ficar inferior ao capital mais a reserva legal (salvo redução de capital)', 'O sócio concordar sempre', 'Houver lucros no exercício', 'A quota tiver mais de cinco anos'], 'Art. 236.º, n.º 1, do CSC.');
+  N('saida', 'csb37', 'A exclusão judicial de um sócio pressupõe:', ['Comportamento desleal ou gravemente perturbador que cause ou possa causar prejuízos relevantes', 'Simples divergência de opinião', 'Falta a uma assembleia', 'Vontade do gerente'], 'Art. 242.º, n.º 1, do CSC; a ação depende de deliberação dos sócios (n.º 2).');
+  N('capital', 'csb38', 'Considera-se perdida metade do capital quando:', ['O capital próprio não ultrapassa metade do capital social', 'A sociedade tem prejuízo num exercício', 'Metade dos sócios sai', 'O passivo excede o capital social'], 'Art. 35.º, n.º 2, do CSC.');
+  N('capital', 'csb39', 'A reserva legal constitui-se com, pelo menos:', ['A vigésima parte dos lucros, até atingir a quinta parte do capital', 'Metade dos lucros', 'A décima parte do capital por ano', 'Todo o lucro do primeiro exercício'], 'Art. 295.º, n.º 1, do CSC.');
+  N('capital', 'csb40', 'Nas sociedades por quotas, a reserva legal nunca pode ter limite mínimo inferior a:', ['2.500 €', '5.000 €', '1.000 €', '50.000 €'], 'Art. 218.º, n.º 2, do CSC.');
+  N('capital', 'csb41', 'Salvo cláusula ou deliberação por maioria de três quartos, nas quotas deve distribuir-se:', ['Metade do lucro distribuível do exercício', 'Todo o lucro', 'Um quarto do lucro', 'Nenhum lucro'], 'Art. 217.º, n.º 1, do CSC.');
+  N('admin', 'csb42', 'Os gerentes de uma sociedade por quotas devem ser:', ['Pessoas singulares com capacidade jurídica plena, sócios ou não', 'Obrigatoriamente sócios', 'Pessoas coletivas', 'Revisores oficiais de contas'], 'Art. 252.º, n.º 1, do CSC.');
+  N('admin', 'csb43', 'O gerente destituído sem justa causa:', ['Tem direito a indemnização, com os limites do art. 257.º, n.º 7', 'Deve ser reintegrado', 'Não tem direito a nada', 'Mantém-se em funções até ao fim do ano'], 'Art. 257.º, n.º 7, do CSC.');
+  N('admin', 'csb44', 'Numa sociedade com apenas dois sócios, a destituição de um gerente com justa causa:', ['Fica reservada ao tribunal, em ação proposta pelo outro sócio', 'Faz-se por deliberação maioritária', 'É impossível', 'Depende do conservador'], 'Art. 257.º, n.º 5, do CSC.');
+  N('admin', 'csb45', 'Faltando definitivamente todos os gerentes:', ['Todos os sócios assumem por lei os poderes de gerência até nova designação', 'A sociedade dissolve-se', 'O tribunal nomeia um administrador', 'O sócio maioritário torna-se gerente'], 'Art. 253.º, n.º 1, do CSC.');
+})();
+
+[
+  ['Prestações suplementares', 'com', 'Contribuições em dinheiro, além das entradas, que os sócios podem ser chamados a fazer por deliberação, quando o contrato o permite (art. 210.º do CSC).'],
+  ['Suprimento', 'com', 'Empréstimo do sócio à sociedade, ou diferimento de créditos seus, com carácter de permanência (art. 243.º do CSC).'],
+  ['Exoneração', 'com', 'Saída do sócio por sua iniciativa, nos casos previstos na lei ou no contrato (art. 240.º do CSC).'],
+  ['Amortização de quota', 'com', 'Extinção da quota por deliberação da sociedade, nos casos da lei ou do contrato (art. 232.º do CSC).'],
+  ['Acordo parassocial', 'com', 'Acordo entre sócios sobre a sua conduta enquanto tais, com efeitos apenas entre as partes (art. 17.º do CSC).'],
+  ['Reserva legal', 'com', 'Reserva obrigatória formada com parte dos lucros até atingir a quinta parte do capital (art. 295.º do CSC).']
+].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
+
 /* ---------- TEORIA GERAL DO DIREITO CIVIL: casos práticos com resolução-modelo e questões (texto original do LEXDESK) ---------- */
 (function () {
   function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'tgdc', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
@@ -7679,6 +7771,295 @@ GUIAS.com = {
     ],
     artigos: ['art. 3.º do CIRE', 'art. 18.º do CIRE', 'art. 81.º do CIRE', 'art. 120.º do CIRE', 'art. 121.º do CIRE', 'art. 186.º do CIRE', 'art. 235.º do CIRE']
   }
+};
+
+/* Matéria explicada — Direito das Sociedades Comerciais, temas desenvolvidos (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.com = GUIAS.com || {};
+
+GUIAS.com.nocao = {
+  sub: 'Os elementos do contrato de sociedade, o que torna uma sociedade comercial, as figuras próximas que não são sociedades e a distinção entre sociedades de pessoas e de capitais.',
+  ideia: 'Para saber se estamos perante uma sociedade comercial fazem-se duas perguntas. Primeiro: há uma sociedade? A resposta vem do art. 980.º do CC, que exige vários sócios, contribuições, uma atividade económica exercida em comum e o propósito de dividir lucros. Segundo: é comercial? O art. 1.º, n.º 2, do CSC junta dois requisitos cumulativos: o objeto tem de consistir na prática de atos de comércio e a sociedade tem de adotar um dos cinco tipos legais. Quem falha o primeiro teste pode estar perante uma associação, uma cooperativa, um consórcio ou um agrupamento; quem falha o segundo tem uma sociedade civil.',
+  conceitos: [
+    ['Pluralidade de sócios', 'O contrato pressupõe, em regra, duas ou mais pessoas (art. 980.º do CC e art. 7.º, n.º 2, do CSC). A lei admite exceções: a sociedade unipessoal por quotas (art. 270.º-A do CSC) e a sociedade anónima constituída por uma sociedade, em certas condições.'],
+    ['Obrigação de entrada', 'Cada sócio obriga-se a contribuir com bens ou serviços. É o modo de formar o fundo comum com que a sociedade vai trabalhar (art. 20.º, alínea a), do CSC). Só são admitidas contribuições de indústria (trabalho) nos tipos em que a lei o permite; nas sociedades por quotas estão excluídas (art. 202.º, n.º 1, do CSC).'],
+    ['Exercício em comum de uma atividade económica', 'A atividade tem de ser económica e não de mera fruição: quem apenas usa ou recolhe os rendimentos de um bem comum (por exemplo, dois irmãos que arrendam a casa herdada) está em compropriedade, não em sociedade.'],
+    ['Fim lucrativo', 'Os sócios querem repartir os lucros que a atividade gerar. É o traço que afasta a sociedade da associação, que não visa o lucro económico dos associados (art. 157.º do CC).'],
+    ['Sociedade comercial', 'A que tem por objeto a prática de atos de comércio e adota o tipo em nome coletivo, por quotas, anónima, em comandita simples ou em comandita por ações (art. 1.º, n.º 2, do CSC). Quem tem objeto comercial é obrigado a escolher um destes tipos (art. 1.º, n.º 3).'],
+    ['Sociedade civil sob forma comercial', 'A sociedade cujo objeto é exclusivamente civil (por exemplo, agricultura) pode adotar um tipo comercial; fica então sujeita ao CSC (art. 1.º, n.º 4, do CSC).']
+  ],
+  regime: [
+    ['Figuras afins', 'A associação não tem fim lucrativo; a cooperativa serve sobretudo as necessidades dos membros; o consórcio é um contrato de cooperação entre empresas, sem fundo comum nem lucro a dividir como sociedade; o agrupamento complementar de empresas e o agrupamento europeu de interesse económico existem para melhorar as condições de atividade dos membros, e não para lucrar por si mesmos.', 'A associação em participação, em que alguém se associa à atividade de outro, ficando a participar nos lucros (ou nos lucros e perdas), também não cria uma pessoa coletiva nova.'],
+    ['Sociedades de pessoas e de capitais', 'Distinção doutrinal. Nas sociedades de pessoas conta sobretudo quem é o sócio: a entrada de novos sócios depende do acordo dos outros e a responsabilidade é pessoal (modelo: sociedade em nome coletivo). Nas sociedades de capitais conta sobretudo o que se investiu: a posição circula livremente e o risco é limitado (modelo: sociedade anónima).', 'A sociedade por quotas é um tipo misto: tem responsabilidade limitada, mas a cessão de quotas depende, em regra, do consentimento da sociedade (art. 228.º, n.º 2, do CSC).'],
+    ['Tipicidade', 'Os tipos legais são um número fechado. Não se pode criar uma sociedade comercial «à medida», com uma mistura de traços de vários tipos que a lei não prevê (art. 1.º, n.º 3, do CSC).', 'Dentro de cada tipo há, porém, ampla margem para cláusulas próprias, desde que não contrariem normas imperativas.']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há duas ou mais pessoas?', 'Ou um caso de unipessoalidade admitido por lei.'],
+    ['Há entradas?', 'Bens ou serviços, nos tipos em que a indústria é admitida.'],
+    ['Há atividade económica em comum, que não seja mera fruição?', 'Se apenas usam um bem comum, é compropriedade.'],
+    ['Querem repartir lucros?', 'Sem fim lucrativo, é associação ou outra figura.'],
+    ['O objeto é comercial e foi adotado um tipo legal?', 'Então é sociedade comercial (art. 1.º, n.º 2, do CSC).']
+  ] },
+  exemplo: ['Cinco empresas de construção celebram um contrato para, em conjunto, responderem a um concurso público de uma ponte, cada uma ficando com uma parte da obra e recebendo diretamente o seu preço. Constituíram uma sociedade?',
+    'Falta um fundo comum gerido em conjunto e a intenção de dividir um lucro comum: cada empresa executa a sua parte e fatura por si. A colaboração serve a atividade de cada uma, e não uma atividade nova da qual nasça um lucro a repartir.',
+    'Trata-se, em princípio, de um consórcio, contrato de cooperação sem personalidade jurídica própria. Se quisessem uma estrutura com património e lucro comuns, teriam de criar uma sociedade, adotando um dos tipos legais.'],
+  erros: [
+    'Considerar sociedade comercial a que tem objeto comercial mas não adotou um tipo legal.',
+    'Confundir compropriedade de um bem com sociedade.',
+    'Esquecer que a sociedade por quotas não admite entradas de indústria.',
+    'Tratar o consórcio como se fosse uma sociedade com personalidade jurídica.'
+  ],
+  artigos: ['art. 157.º do CC', 'art. 980.º do CC', 'art. 1.º do CSC', 'art. 7.º do CSC', 'art. 20.º do CSC', 'art. 202.º do CSC', 'art. 228.º do CSC', 'art. 270.º-A do CSC']
+};
+
+GUIAS.com.const = {
+  sub: 'Do acordo dos sócios ao registo: menções obrigatórias do contrato, direitos especiais, forma, registo e publicação, Empresa na Hora, o período antes do registo, invalidades e acordos parassociais.',
+  ideia: 'A constituição de uma sociedade faz-se por etapas. Os sócios acordam e redigem o contrato com as menções que a lei exige; o contrato é celebrado por escrito, com assinaturas reconhecidas presencialmente (ou por forma mais solene, se as entradas o exigirem); depois é registado e publicado. O registo é o momento decisivo: só com ele a sociedade ganha personalidade jurídica (art. 5.º do CSC). Até lá, a lei regula separadamente as relações entre os sócios (art. 37.º) e as relações com terceiros (arts. 38.º a 40.º), e trata de forma própria a invalidade do contrato antes e depois do registo.',
+  conceitos: [
+    ['Menções obrigatórias', 'Todo o contrato deve indicar, entre outros elementos, os sócios fundadores, o tipo, a firma, o objeto, a sede, o capital, a quota e a natureza da entrada de cada sócio (art. 9.º, n.º 1, do CSC).'],
+    ['Direitos especiais', 'Vantagens atribuídas a certos sócios (por exemplo, o direito a ser gerente ou um voto duplo). Só podem nascer de cláusula do contrato e não podem ser suprimidos sem o consentimento do titular, salvo regra legal ou cláusula expressa em contrário (art. 24.º, n.os 1 e 5, do CSC).'],
+    ['Registo constitutivo', 'O registo definitivo do contrato faz nascer a pessoa coletiva (art. 5.º do CSC). Antes dele há contrato, mas não há ainda sociedade personalizada.'],
+    ['Publicação', 'As publicações obrigatórias fazem-se, a expensas da sociedade, num sítio na Internet de acesso público (art. 167.º do CSC).'],
+    ['Empresa na Hora e Empresa online', 'Regimes especiais de constituição imediata, num único balcão (DL n.º 111/2005) ou à distância, pela Internet (DL n.º 125/2006), com pacto social de modelo aprovado ou próprio, conforme o regime.'],
+    ['Acordo parassocial', 'Acordo entre todos ou alguns sócios, nessa qualidade, sobre a sua conduta (por exemplo, como votar). Só produz efeitos entre os intervenientes: não serve para impugnar atos da sociedade (art. 17.º, n.º 1, do CSC).']
+  ],
+  regime: [
+    ['Antes de celebrado o contrato', 'Se duas ou mais pessoas criarem a falsa aparência de uma sociedade, respondem solidária e ilimitadamente pelas obrigações assim contraídas (art. 36.º, n.º 1, do CSC). Se acordaram constituir a sociedade e começaram a atividade antes de celebrarem o contrato, aplicam-se as regras da sociedade civil (art. 36.º, n.º 2, do CSC, com remissão para os arts. 980.º e segs. do CC).', 'Na sociedade civil, pelas dívidas respondem a sociedade e, pessoal e solidariamente, os sócios, podendo o sócio exigir a prévia excussão do património social (art. 997.º do CC).'],
+    ['Entre o contrato e o registo: relações internas', 'Aplicam-se entre os sócios as regras do contrato e do CSC que não pressuponham o registo; a transmissão de participações e as alterações ao contrato exigem sempre unanimidade (art. 37.º do CSC).', ''],
+    ['Entre o contrato e o registo: relações externas', 'Nas sociedades por quotas, anónimas e em comandita por ações, respondem ilimitada e solidariamente os que agiram em nome da sociedade e os sócios que autorizaram o negócio; os restantes respondem até ao valor das entradas a que se obrigaram (art. 40.º, n.º 1, do CSC).', 'Com o registo, a sociedade assume os direitos e obrigações previstos no art. 19.º do CSC; outros negócios podem ser assumidos por decisão da administração.'],
+    ['Invalidade antes e depois do registo', 'Antes do registo, a invalidade do contrato rege-se pelas regras gerais dos negócios nulos e anuláveis, com as adaptações do art. 52.º (art. 41.º do CSC). Depois do registo de uma sociedade de capitais, o contrato só pode ser declarado nulo pelos vícios taxativamente indicados no art. 42.º (por exemplo, contrato omisso quanto à firma, à sede, ao objeto ou ao capital, ou objeto ilícito).', 'Invalidado o contrato, o passado não se apaga: a sociedade entra em liquidação e os negócios já celebrados em seu nome mantêm-se (art. 52.º, n.os 1 e 2, do CSC).'],
+    ['Limites aos acordos parassociais', 'Podem regular o exercício do voto, mas não a conduta de quem exerce funções de administração ou de fiscalização (art. 17.º, n.º 2). São nulos os acordos pelos quais um sócio se obriga a votar sempre segundo as instruções da sociedade, a aprovar sempre as suas propostas, ou a votar (ou abster-se) a troco de vantagens especiais (art. 17.º, n.º 3).', 'Violado o acordo, o sócio prejudicado tem uma pretensão contra o outro contraente, mas a deliberação tomada contra o acordo não é, por isso, inválida.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Momento', 'Regime aplicável', 'Artigo'], linhas: [
+    ['Atividade sem contrato, com aparência de sociedade', 'Responsabilidade solidária e ilimitada', 'art. 36.º, n.º 1'],
+    ['Acordo de constituir, atividade iniciada antes do contrato', 'Regras da sociedade civil', 'art. 36.º, n.º 2'],
+    ['Contrato celebrado, sem registo (entre sócios)', 'Contrato e CSC; unanimidade para cessões e alterações', 'art. 37.º'],
+    ['Contrato celebrado, sem registo (com terceiros)', 'Responsabilidade de quem agiu e de quem autorizou', 'arts. 38.º a 40.º'],
+    ['Após o registo definitivo', 'Personalidade jurídica; assunção de negócios', 'arts. 5.º e 19.º']
+  ] },
+  exemplo: ['Rui, Sara e Tomás assinam o contrato de uma sociedade por quotas. Antes do registo, Rui, com autorização de Sara, compra mercadoria em nome da sociedade. Tomás nada soube. O vendedor não é pago. Quem responde, e em que medida?',
+    'O negócio foi celebrado entre o contrato e o registo, em nome de uma sociedade por quotas: aplica-se o art. 40.º, n.º 1, do CSC.',
+    'Rui, que agiu, e Sara, que autorizou, respondem ilimitada e solidariamente pelo preço. Tomás responde apenas até ao valor da entrada a que se obrigou (acrescido do que lhe tenha sido pago como lucro ou reserva). Se o registo vier a ser feito e a sociedade assumir o negócio, a responsabilidade passa para ela.'],
+  erros: [
+    'Dizer que a sociedade existe como pessoa jurídica a partir da assinatura do contrato.',
+    'Esquecer que, após o registo, a nulidade do contrato de uma sociedade de capitais só se funda nos vícios do art. 42.º.',
+    'Pensar que a violação de um acordo parassocial torna inválida a deliberação.',
+    'Considerar que um direito especial pode ser criado por simples deliberação maioritária.'
+  ],
+  artigos: ['art. 997.º do CC', 'art. 5.º do CSC', 'art. 9.º do CSC', 'art. 17.º do CSC', 'art. 19.º do CSC', 'art. 24.º do CSC', 'art. 36.º do CSC', 'art. 37.º do CSC', 'art. 40.º do CSC', 'art. 41.º do CSC', 'art. 42.º do CSC', 'art. 52.º do CSC', 'art. 167.º do CSC']
+};
+
+GUIAS.com.pers = {
+  sub: 'A personalidade jurídica e os seus limites, a capacidade da sociedade (liberalidades e garantias), a vinculação perante terceiros e a desconsideração da personalidade.',
+  ideia: 'Registada, a sociedade é uma pessoa distinta dos sócios. Isso tem três consequências práticas: tem património próprio, que responde pelas suas dívidas; tem capacidade para os atos úteis ao seu fim lucrativo; e atua através dos seus órgãos, cujos atos a vinculam perante terceiros. A lei protege quem negoceia com a sociedade: as limitações internas aos poderes dos gerentes ou administradores não se opõem, em regra, a terceiros. Em casos excecionais de abuso, a doutrina e os tribunais admitem «levantar o véu» da personalidade.',
+  conceitos: [
+    ['Capacidade e fim', 'A capacidade cobre os direitos e deveres úteis ou necessários para alcançar o fim, excetuando os vedados por lei ou inseparáveis da pessoa singular (art. 6.º, n.º 1, do CSC). O fim aqui é o lucro, e não o objeto.'],
+    ['Liberalidades', 'As liberalidades usuais, tendo em conta a época e a situação da sociedade (um donativo moderado a uma instituição local, por exemplo), não são contrárias ao fim (art. 6.º, n.º 2, do CSC).'],
+    ['Garantias a dívidas alheias', 'Prestar garantias a dívidas de outras entidades considera-se, em regra, contrário ao fim, salvo se houver justificado interesse próprio da sociedade garante ou se a garante e a garantida estiverem ligadas por domínio ou grupo (art. 6.º, n.º 3, do CSC).'],
+    ['Objeto e capacidade', 'As cláusulas que fixam o objeto não limitam a capacidade da sociedade; obrigam, sim, os órgãos a não o exceder (art. 6.º, n.º 4, do CSC).'],
+    ['Desconsideração por imputação', 'Atribui-se à pessoa do sócio um conhecimento, uma qualidade ou um comportamento da sociedade, ou o inverso. Exemplo: quem se obrigou a não concorrer com o comprador do seu negócio não pode escapar à proibição criando uma sociedade que concorre por ele.'],
+    ['Desconsideração por responsabilidade', 'O sócio responde pelas dívidas da sociedade, apesar da limitação de responsabilidade. Os grupos de casos mais citados são a confusão de patrimónios, a subcapitalização manifesta e o uso da sociedade para prejudicar credores.']
+  ],
+  regime: [
+    ['Vinculação na sociedade por quotas', 'Os atos dos gerentes em nome da sociedade, dentro dos poderes legais, vinculam-na perante terceiros, apesar das limitações do contrato ou das deliberações dos sócios (art. 260.º, n.º 1, do CSC).', 'Só as limitações resultantes do objeto podem ser opostas, se a sociedade provar que o terceiro sabia, ou não podia ignorar, que o ato o excedia, e se não o tiver assumido; a simples publicidade do contrato não basta como prova (art. 260.º, n.os 2 e 3).'],
+    ['Vinculação na sociedade anónima', 'Regime paralelo para os administradores, mesmo que as limitações estejam publicadas (art. 409.º, n.os 1 a 3, do CSC).', ''],
+    ['Gerência plural', 'Havendo vários gerentes, e salvo cláusula diferente, a sociedade fica vinculada pelos negócios concluídos pela maioria deles ou por ela ratificados (art. 261.º, n.º 1, do CSC).', 'Os gerentes vinculam a sociedade em atos escritos assinando com a indicação dessa qualidade (art. 260.º, n.º 4).'],
+    ['Sócio único', 'Se uma sociedade reduzida a um sócio for declarada insolvente, esse sócio responde ilimitadamente pelas obrigações contraídas depois da concentração, se se provar que não respeitou as regras que mandam afetar o património social ao cumprimento das obrigações (art. 84.º do CSC).', 'É uma consagração legal parcial da ideia de desconsideração.']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['O ato cabe na capacidade?', 'Útil ao fim lucrativo; liberalidades usuais; garantias só com interesse próprio ou em grupo (art. 6.º).'],
+    ['Quem agiu tinha poderes legais de representação?', 'Gerentes ou administradores, com a maioria exigida (arts. 260.º, 261.º, 409.º).'],
+    ['Havia limitações internas?', 'Em regra, não se opõem a terceiros.'],
+    ['O ato excedia o objeto?', 'Só oponível se o terceiro sabia ou não podia ignorar, e sem assunção pela sociedade.'],
+    ['Há abuso da personalidade?', 'Imputação ou responsabilidade, a título excecional.']
+  ] },
+  exemplo: ['O contrato da «Vidros Alfa, Lda.» exige a assinatura dos dois gerentes para compras acima de 10.000 €. Um só gerente, Ulisses, compra uma máquina de 18.000 € a um fornecedor que desconhecia a cláusula. A sociedade fica vinculada?',
+    'A exigência de duas assinaturas para compras acima de certo valor é uma limitação contratual dos poderes, não uma regra legal de representação. Mas, havendo dois gerentes, a regra legal supletiva é a da maioria, e a maioria de dois é dois (art. 261.º, n.º 1, do CSC).',
+    'Um gerente sozinho não forma a maioria legal, pelo que, em princípio, a sociedade não fica vinculada, salvo ratificação. Se fossem três gerentes e dois tivessem assinado, a cláusula contratual mais exigente já não seria oponível ao fornecedor (art. 260.º, n.º 1), e Ulisses e o outro responderiam internamente pela violação.'],
+  erros: [
+    'Confundir fim (lucro) com objeto (atividade) na determinação da capacidade.',
+    'Opor ao terceiro limitações contratuais aos poderes dos gerentes.',
+    'Dar como provado o conhecimento do terceiro só porque o contrato estava publicado.',
+    'Aplicar a desconsideração como se fosse a regra.'
+  ],
+  artigos: ['art. 6.º do CSC', 'art. 84.º do CSC', 'art. 260.º do CSC', 'art. 261.º do CSC', 'art. 409.º do CSC']
+};
+
+GUIAS.com.partic = {
+  sub: 'A participação social como conjunto de direitos e deveres: direitos gerais e especiais, informação, obrigação de entrada, sócio remisso, prestações acessórias, prestações suplementares e suprimentos.',
+  ideia: 'Ser sócio é ter uma posição jurídica complexa: a participação social. Dela decorrem direitos (aos lucros, a deliberar, à informação, a ser designado para os órgãos) e deveres (entrar com o prometido e suportar as perdas). Para além da entrada, o contrato pode pedir mais aos sócios, por três vias muito diferentes: prestações acessórias (qualquer prestação fixada no contrato), prestações suplementares (dinheiro, a pedido dos sócios, sem juros) e suprimentos (empréstimos do sócio com carácter de permanência). Saber qual é qual decide quando o sócio pode reaver o que deu.',
+  conceitos: [
+    ['Direitos gerais', 'Quinhoar nos lucros, participar nas deliberações, informar-se sobre a vida social e poder ser escolhido para administrar ou fiscalizar (art. 21.º, n.º 1, do CSC). É proibido garantir a um sócio juros ou importância certa em troca do capital (art. 21.º, n.º 2).'],
+    ['Lucros e perdas', 'Na falta de regra especial, reparte-se segundo a proporção das participações no capital; é nula a cláusula que exclua um sócio dos lucros ou o isente das perdas (pacto leonino), salvo quanto a sócios de indústria (art. 22.º, n.os 1 e 3, do CSC).'],
+    ['Direito à informação nas quotas', 'Os gerentes devem dar a qualquer sócio que o peça informação verdadeira, completa e elucidativa sobre a gestão e facultar a consulta dos livros e documentos (art. 214.º, n.º 1, do CSC). A recusa só se justifica em casos estreitos, como o receio fundado de uso para fins estranhos e com prejuízo da sociedade (art. 215.º).'],
+    ['Entrada', 'A entrada pode ser em dinheiro ou em espécie; o valor da quota não pode exceder o valor da entrada (art. 25.º do CSC). Os atos que liberem sócios da obrigação de entrada são nulos (art. 27.º, n.º 1).'],
+    ['Prestações acessórias', 'Prestações para além das entradas, impostas pelo contrato a todos ou alguns sócios, que deve fixar os seus elementos essenciais e dizer se são onerosas ou gratuitas (art. 209.º, n.º 1, do CSC). Podem ser de qualquer natureza (fornecer matéria-prima, prestar assistência técnica).'],
+    ['Prestações suplementares', 'Só existem se o contrato as permitir e fixar o montante global, os sócios obrigados e o critério de repartição; a exigência depende de deliberação dos sócios e o objeto é sempre dinheiro (art. 210.º do CSC). Não vencem juros.'],
+    ['Suprimentos', 'Empréstimo de dinheiro ou coisa fungível do sócio à sociedade, ou diferimento de créditos do sócio, com carácter de permanência; um prazo de devolução acima de um ano indica essa permanência (art. 243.º, n.os 1 e 2, do CSC).']
+  ],
+  regime: [
+    ['Sócio remisso', 'Se o sócio não pagar a entrada no prazo da interpelação, a sociedade avisa-o por carta registada de que, a partir do 30.º dia seguinte à receção, fica sujeito a exclusão e a perda da quota; não pagando, pode ser excluído, com perda total ou parcial da quota e do que já pagou (art. 204.º do CSC).', 'Os outros sócios respondem solidariamente pela entrada em falta (art. 197.º, n.º 1, e art. 207.º do CSC).'],
+    ['Restituição das prestações suplementares', 'Só podem ser restituídas se a situação líquida não ficar inferior ao capital mais a reserva legal e se o sócio já tiver liberado a quota; depende de deliberação e não pode ocorrer depois de declarada a insolvência (art. 213.º, n.os 1 a 3, do CSC).', 'Funcionam, na prática, como capital próprio de reforço, mais flexível do que um aumento de capital.'],
+    ['Reembolso dos suprimentos', 'Sem prazo estipulado, aplica-se o art. 777.º, n.º 2, do CC, mas o tribunal pondera as consequências para a sociedade (art. 245.º, n.º 1, do CSC). Em caso de insolvência, os créditos por suprimentos só são pagos depois dos credores comuns.', 'A celebração de suprimentos não depende de prévia deliberação dos sócios, salvo nos casos previstos na lei (art. 244.º, n.º 3).'],
+    ['Direitos especiais e participação', 'Nas quotas, os direitos especiais patrimoniais transmitem-se com a quota e os restantes não, salvo cláusula diferente (art. 24.º, n.º 3, do CSC).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Figura', 'Fonte', 'Objeto', 'Devolução'], linhas: [
+    ['Entrada', 'Contrato (obrigatória)', 'Dinheiro ou espécie (indústria só onde admitida)', 'Só na liquidação ou redução de capital'],
+    ['Prestações acessórias', 'Contrato', 'Qualquer prestação', 'Conforme o contrato e o tipo contratual aplicável'],
+    ['Prestações suplementares', 'Contrato + deliberação', 'Sempre dinheiro, sem juros', 'Por deliberação, com ressalva do capital e da reserva legal'],
+    ['Suprimentos', 'Contrato de suprimento', 'Dinheiro ou coisa fungível, com permanência', 'Prazo acordado ou fixado; subordinado na insolvência']
+  ] },
+  exemplo: ['A «Têxteis Beta, Lda.» precisa de 40.000 €. O contrato permite prestações suplementares até 60.000 €. Os sócios deliberam exigir 40.000 €. Um ano depois, a sociedade tem lucros e o sócio Vasco quer reaver a sua parte. E se a sociedade tivesse antes sido declarada insolvente?',
+    'As prestações suplementares estavam previstas no contrato e foram exigidas por deliberação, em dinheiro: o regime é o dos arts. 210.º e seguintes do CSC.',
+    'Vasco só pode reaver a sua parte se os sócios o deliberarem, se a situação líquida não ficar abaixo do capital mais a reserva legal e se a sua quota estiver liberada (art. 213.º, n.os 1 e 2). Declarada a insolvência, a restituição deixa de ser possível (art. 213.º, n.º 3). Se o dinheiro tivesse sido emprestado como suprimento, Vasco seria credor, mas pago só depois dos credores comuns.'],
+  erros: [
+    'Chamar prestações suplementares a qualquer contribuição além da entrada.',
+    'Pensar que as prestações suplementares vencem juros ou podem ser em espécie.',
+    'Tratar o sócio que fez suprimentos como credor comum na insolvência.',
+    'Admitir cláusulas que excluam um sócio dos lucros (pacto leonino).'
+  ],
+  artigos: ['art. 777.º do CC', 'art. 20.º do CSC', 'art. 21.º do CSC', 'art. 22.º do CSC', 'art. 25.º do CSC', 'art. 27.º do CSC', 'art. 204.º do CSC', 'art. 209.º do CSC', 'art. 210.º do CSC', 'art. 213.º do CSC', 'art. 214.º do CSC', 'art. 215.º do CSC', 'art. 243.º do CSC', 'art. 244.º do CSC', 'art. 245.º do CSC']
+};
+
+GUIAS.com.delib = {
+  sub: 'Como os sócios deliberam: formas de deliberação, voto, impedimentos por conflito de interesses, representação, atas, e os três graus de vício (ineficácia, nulidade e anulabilidade).',
+  ideia: 'A deliberação é o ato pelo qual os sócios formam a vontade da sociedade. Pode surgir em assembleia convocada, em assembleia universal, por escrito unânime ou por voto escrito, conforme o tipo (arts. 53.º e 54.º do CSC). Para a avaliar, olha-se para o procedimento e para o conteúdo. A lei gradua as consequências do vício: ineficaz é a deliberação que precisa do consentimento de um sócio e não o teve; nula, a que tem vícios graves de procedimento ou um conteúdo que nem por unanimidade se podia aprovar; anulável, a que viola a lei (sem ser caso de nulidade) ou o contrato, a abusiva e a tomada sem informação mínima.',
+  conceitos: [
+    ['Deliberação unânime por escrito e assembleia universal', 'Os sócios podem deliberar por escrito, por unanimidade, ou reunir-se sem formalidades prévias se todos estiverem presentes e todos quiserem deliberar sobre certo assunto (art. 54.º, n.º 1, do CSC).'],
+    ['Votos nas quotas', 'Conta-se um voto por cada cêntimo do valor nominal da quota; o contrato pode dar, como direito especial, voto duplo a quotas que não ultrapassem, no total, 20% do capital (art. 250.º, n.os 1 e 2, do CSC).'],
+    ['Impedimento de voto', 'O sócio não pode votar, nem por si nem por representante, quando estiver em conflito de interesses com a sociedade sobre a matéria, por exemplo na liberação de uma obrigação ou responsabilidade própria ou num litígio entre ele e a sociedade (art. 251.º, n.º 1, do CSC).'],
+    ['Representação nas quotas', 'Não é permitida a representação voluntária em deliberações por voto escrito; e os instrumentos de representação que não indiquem as formas abrangidas só valem para assembleias regularmente convocadas (art. 249.º, n.os 1 e 2, do CSC).'],
+    ['Atas', 'As deliberações só se provam pela ata da assembleia ou, nas deliberações por escrito, pelos documentos de onde constem (art. 63.º, n.º 1, do CSC).'],
+    ['Ineficácia', 'Quando a lei faz depender um assunto do acordo de determinado sócio, a deliberação é ineficaz para todos enquanto esse sócio não der o seu acordo (art. 55.º do CSC). Exemplo: suprimir um direito especial (art. 24.º, n.º 5).']
+  ],
+  regime: [
+    ['Nulidade por procedimento', 'Assembleia não convocada, salvo se todos estiverem presentes ou representados; voto escrito sem que todos os sócios com direito de voto tenham sido convidados (art. 56.º, n.º 1, alíneas a) e b), do CSC). Não se considera convocada a assembleia cujo aviso foi assinado por quem não tinha competência, que omite dia, hora e local, ou que reúne noutro dia, hora ou local (art. 56.º, n.º 2).', 'A nulidade por falta de convocação não pode ser invocada se os ausentes deram depois, por escrito, o seu assentimento (art. 56.º, n.º 3).'],
+    ['Nulidade por conteúdo', 'Deliberações cujo conteúdo não está, por natureza, sujeito a deliberação dos sócios, ou que ofendem os bons costumes ou normas que nem a unanimidade pode afastar (alíneas c) e d) do art. 56.º, n.º 1, do CSC).', ''],
+    ['Anulabilidade', 'Violação da lei (sem ser caso de nulidade) ou do contrato; deliberação abusiva, apropriada a dar vantagens especiais a um sócio ou a terceiros em prejuízo da sociedade ou dos outros sócios, salvo prova de que seria tomada sem os votos abusivos; falta de elementos mínimos de informação (art. 58.º, n.º 1, do CSC).', 'Os sócios que formaram a maioria abusiva respondem solidariamente pelos prejuízos (art. 58.º, n.º 3).'],
+    ['Ação de anulação', 'Tem legitimidade o órgão de fiscalização ou o sócio que não votou no sentido vencedor nem aprovou depois a deliberação; a ação tem de entrar em 30 dias, que se contam, em regra, desde o encerramento da assembleia (art. 59.º, n.os 1 e 2, do CSC).', 'A sentença vale para todos os sócios e órgãos, ressalvando os terceiros de boa-fé que adquiriram direitos com base em atos de execução (art. 61.º).'],
+    ['Votos de sócio impedido', 'Os votos emitidos por quem estava impedido não contam. Se tiverem sido decisivos, a deliberação é anulável por violação da lei.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Vício', 'Exemplos', 'Regime'], linhas: [
+    ['Ineficácia (art. 55.º)', 'Falta de consentimento do sócio titular de direito especial', 'Não produz efeitos até ao consentimento'],
+    ['Nulidade (art. 56.º)', 'Assembleia não convocada; conteúdo contrário a norma inderrogável', 'Qualquer interessado a pode invocar, sem prazo'],
+    ['Anulabilidade (art. 58.º)', 'Violação do contrato; voto abusivo; falta de informação mínima', 'Ação em 30 dias (art. 59.º)']
+  ] },
+  exemplo: ['Na «Grão Dourado, Lda.», o sócio Xavier (55%) é também gerente e causou à sociedade um prejuízo de 20.000 €. Em assembleia regularmente convocada, os sócios votam a proposta de o dispensar de qualquer responsabilidade. Xavier vota a favor e a proposta passa. Zélia (45%) votou contra. Que pode fazer?',
+    'A deliberação recai sobre a liberação de uma responsabilidade própria de Xavier como gerente: há conflito de interesses e ele estava impedido de votar (art. 251.º, n.º 1, alínea a), do CSC).',
+    'Retirados os votos de Xavier, a proposta não teria passado. A deliberação viola a lei, sem ser caso de nulidade, pelo que é anulável (art. 58.º, n.º 1, alínea a)). Zélia, que votou contra, pode pedir a anulação em tribunal, dentro de 30 dias após o fecho da assembleia (art. 59.º).'],
+  erros: [
+    'Tratar como anulável a deliberação que precisava do consentimento de um sócio: é ineficaz.',
+    'Contar os votos de um sócio em conflito de interesses.',
+    'Esquecer que o sócio que votou a favor não tem legitimidade para anular.',
+    'Confundir a nulidade por falta de convocação com a anulabilidade por irregularidade do aviso.'
+  ],
+  artigos: ['art. 24.º do CSC', 'art. 53.º do CSC', 'art. 54.º do CSC', 'art. 55.º do CSC', 'art. 56.º do CSC', 'art. 58.º do CSC', 'art. 59.º do CSC', 'art. 61.º do CSC', 'art. 63.º do CSC', 'art. 249.º do CSC', 'art. 250.º do CSC', 'art. 251.º do CSC']
+};
+
+GUIAS.com.saida = {
+  sub: 'Como se entra e se sai de uma sociedade por quotas: cessão de quotas e consentimento, transmissão por morte, amortização, exoneração e exclusão de sócios.',
+  ideia: 'A quota circula com mais restrições do que a ação. A cessão a estranhos precisa do consentimento da sociedade; e o sócio que quer sair, ou que os outros querem afastar, tem caminhos próprios: a exoneração (sai por vontade própria, nos casos da lei ou do contrato), a exclusão (é afastado por facto que lhe respeita) e a amortização (a quota extingue-se). Em todos os casos há uma preocupação constante: a sociedade só pode pagar ao sócio que sai se o capital e a reserva legal ficarem intactos.',
+  conceitos: [
+    ['Cessão de quotas', 'A transmissão entre vivos deve ser reduzida a escrito (art. 228.º, n.º 1, do CSC). A cessão não produz efeitos para com a sociedade sem o seu consentimento, exceto se o adquirente for o cônjuge, um ascendente ou descendente, ou outro sócio (art. 228.º, n.º 2).'],
+    ['Cláusulas sobre a cessão', 'O contrato pode proibir a cessão, mas o sócio ganha então direito à exoneração ao fim de dez anos; pode também dispensar o consentimento (art. 229.º, n.os 1 e 2, do CSC).'],
+    ['Recusa do consentimento', 'A comunicação da recusa tem de vir acompanhada de uma proposta para amortizar ou comprar a quota; se o sócio não a aceitar em quinze dias, a recusa mantém-se (art. 231.º, n.º 1, do CSC).'],
+    ['Transmissão por morte', 'Em regra, a quota transmite-se aos sucessores; o contrato pode afastar ou condicionar essa transmissão, com as regras dos arts. 225.º e 226.º do CSC.'],
+    ['Amortização', 'Extinção da quota, permitida pela lei ou pelo contrato, sem prejuízo dos direitos já adquiridos e das obrigações já vencidas; salvo redução de capital, a quota tem de estar integralmente liberada (art. 232.º, n.os 1 a 3, do CSC).'],
+    ['Exoneração', 'Saída por iniciativa do sócio, nos casos da lei e do contrato, nomeadamente quando, contra o seu voto expresso, se deliberar um aumento de capital subscrito por terceiros, a mudança do objeto, a prorrogação, a transferência da sede para o estrangeiro ou o regresso à atividade (art. 240.º, n.º 1, do CSC).'],
+    ['Exclusão', 'Afastamento do sócio nos casos da lei (por exemplo, o sócio remisso, art. 204.º) ou do contrato, por factos relativos à sua pessoa ou comportamento (art. 241.º, n.º 1), ou por decisão judicial, quando o seu comportamento desleal ou gravemente perturbador causou ou pode causar prejuízos relevantes (art. 242.º, n.º 1).']
+  ],
+  regime: [
+    ['Ressalva do capital', 'A sociedade só pode amortizar se, depois de paga a contrapartida, a situação líquida não ficar inferior ao capital mais a reserva legal, a menos que reduza simultaneamente o capital; a deliberação deve mencionar que o requisito se verifica (art. 236.º, n.os 1 e 2, do CSC).', ''],
+    ['Contrapartida', 'Na falta de cláusula ou acordo, a contrapartida é o valor de liquidação da quota, calculado com referência ao momento da deliberação, e é paga em duas prestações (art. 235.º, n.º 1, do CSC).', 'Para a exclusão contratual, o contrato pode fixar um valor ou critério diferente (art. 241.º, n.º 3).'],
+    ['Procedimento da exoneração', 'Exige quotas inteiramente liberadas (art. 240.º, n.º 2). O sócio declara por escrito a intenção de sair nos 90 dias seguintes ao conhecimento do facto; a sociedade tem 30 dias para amortizar a quota, comprá-la ou arranjar sócio ou terceiro que a compre, sob pena de o sócio poder requerer a dissolução por via administrativa (art. 240.º, n.os 3 e 4).', 'O contrato não pode fixar, para a exoneração legal, contrapartida inferior à legal, nem admitir a exoneração pela vontade arbitrária do sócio (art. 240.º, n.º 8).'],
+    ['Exclusão judicial', 'A proposição da ação tem de ser deliberada pelos sócios (art. 242.º, n.º 2, do CSC).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Figura', 'Quem toma a iniciativa', 'Fundamento'], linhas: [
+    ['Cessão de quota', 'O sócio, com um adquirente', 'Vontade das partes; consentimento da sociedade se for a estranhos'],
+    ['Exoneração', 'O sócio', 'Casos da lei (art. 240.º) ou do contrato'],
+    ['Exclusão', 'A sociedade (ou o tribunal)', 'Lei, contrato ou comportamento desleal/perturbador (arts. 241.º e 242.º)'],
+    ['Amortização', 'A sociedade', 'Lei ou contrato; é o instrumento técnico da saída']
+  ] },
+  exemplo: ['Na «Horta Viva, Lda.», a maioria delibera alterar o objeto de comércio de produtos biológicos para construção civil. Yara votou expressamente contra e quer sair. A sua quota está totalmente paga. Como deve proceder?',
+    'A mudança do objeto social contra o seu voto expresso é um dos casos legais de exoneração (art. 240.º, n.º 1, alínea a), do CSC), e a quota está liberada (n.º 2).',
+    'Yara deve declarar por escrito à sociedade, nos 90 dias seguintes ao conhecimento da deliberação, que quer exonerar-se. A sociedade dispõe então de 30 dias para amortizar a quota, comprá-la ou encontrar quem a compre; se nada fizer, Yara pode requerer a dissolução por via administrativa (art. 240.º, n.os 3 e 4). A contrapartida calcula-se pelo valor de liquidação à data da declaração (n.º 5).'],
+  erros: [
+    'Exigir consentimento da sociedade para a cessão entre sócios ou a um filho.',
+    'Pensar que a exoneração é livre, a qualquer momento.',
+    'Amortizar uma quota sem verificar a ressalva do capital.',
+    'Confundir exclusão (iniciativa da sociedade) com exoneração (iniciativa do sócio).'
+  ],
+  artigos: ['art. 204.º do CSC', 'art. 225.º do CSC', 'art. 226.º do CSC', 'art. 228.º do CSC', 'art. 229.º do CSC', 'art. 231.º do CSC', 'art. 232.º do CSC', 'art. 235.º do CSC', 'art. 236.º do CSC', 'art. 240.º do CSC', 'art. 241.º do CSC', 'art. 242.º do CSC']
+};
+
+GUIAS.com.capital = {
+  sub: 'Capital social e património, funções do capital, a perda de metade do capital, distribuição de lucros e os três tipos de reservas.',
+  ideia: 'O capital social é uma cifra, inscrita no contrato, que corresponde à soma dos valores nominais das participações. O património é o conjunto real de bens e dívidas da sociedade, que oscila todos os dias. A cifra do capital funciona como uma linha de segurança: os bens que a cobrem, juntamente com as reservas indisponíveis, não podem ser distribuídos aos sócios. Por isso a lei controla os lucros que saem, obriga a formar reserva legal e reage quando metade do capital se perdeu.',
+  conceitos: [
+    ['Capital social e capital próprio', 'Capital social é o valor fixo do contrato; capital próprio (ou situação líquida) é a diferença entre o ativo e o passivo. Pode haver capital próprio muito superior ao social numa sociedade próspera, ou inferior numa sociedade em crise.'],
+    ['Funções do capital', 'Função de produção (os meios iniciais para a atividade), de garantia (proteção dos credores, pela proibição de distribuir os bens que o cobrem) e de organização (medida dos direitos dos sócios, como o voto e o lucro).'],
+    ['Limite à distribuição', 'Não podem distribuir-se bens aos sócios quando o capital próprio for, ou passar a ser com a distribuição, inferior ao capital social somado às reservas indisponíveis por lei ou pelo contrato (art. 32.º, n.º 1, do CSC). Qualquer distribuição exige deliberação dos sócios (art. 31.º, n.º 1).'],
+    ['Lucros não distribuíveis', 'Fica retido o lucro do exercício que seja preciso para absorver prejuízos de anos anteriores ou para criar ou repor reservas obrigatórias (art. 33.º, n.º 1, do CSC).'],
+    ['Reserva legal', 'Obrigatória: pelo menos a vigésima parte dos lucros é destinada à sua constituição até atingir a quinta parte do capital (art. 295.º, n.º 1, do CSC). Nas sociedades por quotas, o limite mínimo nunca é inferior a 2.500 € (art. 218.º, n.º 2).'],
+    ['Reservas estatutárias e livres', 'As estatutárias resultam de cláusula do contrato e têm o destino aí fixado; as livres são criadas por deliberação dos sócios, que pode depois distribuí-las, respeitado o art. 32.º.']
+  ],
+  regime: [
+    ['Perda de metade do capital', 'Considera-se perdida metade do capital quando o capital próprio não ultrapassar metade do capital social (art. 35.º, n.º 2, do CSC). Os gerentes devem convocar de imediato a assembleia (os administradores, requerer a convocação), para informar os sócios e estes tomarem medidas (n.º 1).', 'O aviso convocatório deve incluir, pelo menos: a dissolução, a redução do capital para montante não inferior ao capital próprio e a realização de entradas pelos sócios para reforço da cobertura do capital (art. 35.º, n.º 3).'],
+    ['Direito aos lucros nas quotas', 'Salvo cláusula diferente ou deliberação por maioria de três quartos dos votos correspondentes ao capital, em assembleia convocada para o efeito, não pode deixar de distribuir-se metade do lucro distribuível do exercício (art. 217.º, n.º 1, do CSC).', 'Protege a minoria contra a acumulação sistemática de lucros pela maioria.'],
+    ['Bens indevidamente recebidos', 'Os sócios devem restituir o que receberam com violação da lei; mas quem recebeu como lucros ou reservas importâncias não distribuíveis só restitui se conhecia a irregularidade ou não a devia ignorar (art. 34.º, n.º 1, do CSC).', ''],
+    ['Uso da reserva legal', 'Só pode ser usada para cobrir prejuízos ou para incorporar no capital, nos termos do art. 296.º do CSC.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há lucro do exercício?', 'Resulta das contas aprovadas.'],
+    ['Há prejuízos transitados a cobrir?', 'Primeiro cobrem-se (art. 33.º).'],
+    ['Reserva legal completa?', 'Se não, pelo menos 1/20 do lucro vai para ela (art. 295.º).'],
+    ['O capital próprio fica acima do capital mais reservas indisponíveis?', 'Se não, nada se distribui (art. 32.º).'],
+    ['Deliberação dos sócios', 'Exigida para qualquer distribuição (art. 31.º); metade do distribuível, salvo maioria qualificada ou cláusula (art. 217.º).']
+  ] },
+  exemplo: ['A «Lápis Azul, Lda.» tem capital social de 50.000 €. As contas do exercício mostram ativo de 140.000 € e passivo de 118.000 €. Os gerentes nada fazem. O que deviam fazer?',
+    'O capital próprio é de 22.000 € (140.000 € - 118.000 €), menos de metade do capital social (25.000 €). Verifica-se a perda de metade do capital (art. 35.º, n.º 2, do CSC).',
+    'Os gerentes deviam convocar de imediato a assembleia geral para informar os sócios, incluindo no aviso a dissolução, a redução do capital para montante não inferior a 22.000 € e o reforço por novas entradas (art. 35.º, n.os 1 e 3). A omissão pode gerar responsabilidade dos gerentes perante a sociedade e os credores (arts. 72.º e 78.º).'],
+  erros: [
+    'Confundir capital social com património.',
+    'Distribuir lucros sem cobrir prejuízos transitados ou sem dotar a reserva legal.',
+    'Pensar que o art. 35.º impõe a dissolução: impõe convocar e propor medidas, cabendo aos sócios escolher.',
+    'Esquecer o mínimo de 2.500 € da reserva legal nas sociedades por quotas.'
+  ],
+  artigos: ['art. 31.º do CSC', 'art. 32.º do CSC', 'art. 33.º do CSC', 'art. 34.º do CSC', 'art. 35.º do CSC', 'art. 72.º do CSC', 'art. 78.º do CSC', 'art. 217.º do CSC', 'art. 218.º do CSC', 'art. 295.º do CSC', 'art. 296.º do CSC']
+};
+
+GUIAS.com.admin = {
+  sub: 'A gerência das sociedades por quotas: composição, designação, remuneração, proibição de concorrência, destituição, vinculação, e a responsabilidade dos gerentes e administradores.',
+  ideia: 'Os gerentes administram e representam a sociedade por quotas. São escolhidos no contrato ou por deliberação, podem ser sócios ou não, e têm de ser pessoas singulares com plena capacidade (art. 252.º, n.º 1, do CSC). A relação de gerência é de confiança: os sócios podem destituí-los a todo o tempo, mas, sem justa causa, pagam uma indemnização. Do lado dos deveres, os gerentes devem cuidado e lealdade (art. 64.º) e respondem perante a sociedade, os credores, os sócios e terceiros, cada um com o seu regime.',
+  conceitos: [
+    ['Designação', 'No contrato ou por deliberação posterior; a gerência pode ser singular ou plural (art. 252.º, n.os 1 e 2, do CSC). Na sociedade anónima, a administração cabe a um conselho de administração ou a um administrador único, eleitos pela assembleia.'],
+    ['Falta de gerentes', 'Faltando definitivamente todos os gerentes, todos os sócios assumem por lei os poderes de gerência, até nova designação (art. 253.º, n.º 1, do CSC).'],
+    ['Remuneração', 'Salvo cláusula em contrário, o gerente tem direito a remuneração fixada pelos sócios, que não pode consistir em participação nos lucros sem cláusula expressa; a remuneração de sócios gerentes gravemente desproporcionada pode ser reduzida pelo tribunal (art. 255.º do CSC).'],
+    ['Proibição de concorrência', 'Sem consentimento dos sócios, o gerente não pode exercer, por conta própria ou alheia, atividade concorrente com a da sociedade (art. 254.º, n.º 1, do CSC).'],
+    ['Duração', 'As funções mantêm-se até à destituição ou renúncia, salvo se o contrato ou a designação fixarem prazo (art. 256.º do CSC).'],
+    ['Deveres fundamentais', 'Cuidado, com a diligência de um gestor criterioso e ordenado, e lealdade, no interesse da sociedade (art. 64.º, n.º 1, do CSC).']
+  ],
+  regime: [
+    ['Destituição', 'Os sócios podem destituir a todo o tempo; o contrato pode exigir maioria qualificada, mas com justa causa basta sempre a maioria simples (art. 257.º, n.os 1 e 2, do CSC). Constituem justa causa, nomeadamente, a violação grave dos deveres e a incapacidade para o exercício normal das funções (n.º 6).', 'Sem justa causa e sem indemnização contratual, o gerente tem direito a ser indemnizado, calculada como se não fosse permanecer além de quatro anos, ou além do tempo restante do mandato (n.º 7).'],
+    ['Gerente com direito especial', 'A cláusula que atribui a um sócio direito especial à gerência não pode ser alterada sem o seu consentimento; havendo justa causa, os sócios podem decidir que a sociedade peça ao tribunal a suspensão e a destituição (art. 257.º, n.º 3).', 'Qualquer sócio pode, havendo justa causa, pedir a destituição em ação contra a sociedade (n.º 4); se a sociedade tiver só dois sócios, a destituição com justa causa fica reservada ao tribunal (n.º 5).'],
+    ['Responsabilidade perante a sociedade', 'Respondem pelos danos causados por desrespeito dos deveres impostos pela lei ou pelo contrato, a menos que demonstrem ausência de culpa (art. 72.º, n.º 1, do CSC). A responsabilidade é excluída se provarem que atuaram informados, sem interesse pessoal e segundo critérios de racionalidade empresarial (n.º 2).', ''],
+    ['Responsabilidade perante credores, sócios e terceiros', 'Perante os credores, quando, por violação culposa de normas de proteção destes, o património social se torna insuficiente (art. 78.º, n.º 1). Perante sócios e terceiros, pelos danos que lhes causem diretamente no exercício das funções (art. 79.º, n.º 1).', 'O dano reflexo (a desvalorização da quota por prejuízo causado à sociedade) não é dano direto do sócio.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Lesado', 'Pressuposto', 'Artigo'], linhas: [
+    ['Sociedade', 'Violação de deveres; culpa presumida; regra da decisão empresarial', 'art. 72.º'],
+    ['Credores sociais', 'Violação de normas de proteção; insuficiência do património', 'art. 78.º'],
+    ['Sócios e terceiros', 'Dano direto, nos termos gerais', 'art. 79.º']
+  ] },
+  exemplo: ['Abel é gerente da «Pão Quente, Lda.» há dois anos, sem prazo fixado. Os sócios destituem-no por maioria simples, sem invocar qualquer motivo, porque querem um gestor mais jovem. Abel ganhava 2.000 € por mês. Tem direito a algo?',
+    'A destituição é possível a todo o tempo, por deliberação dos sócios (art. 257.º, n.º 1, do CSC); não havendo cláusula de maioria qualificada, basta a maioria simples.',
+    'Como não houve justa causa, Abel tem direito a ser indemnizado dos prejuízos sofridos, com o limite de se presumir que não ficaria no cargo mais de quatro anos, por não ter sido designado por prazo (art. 257.º, n.º 7). A destituição produz efeito; o que Abel pode exigir é a indemnização, não a reintegração.'],
+  erros: [
+    'Considerar que a destituição sem justa causa é inválida: é válida, mas obriga a indemnizar.',
+    'Admitir pessoas coletivas como gerentes de sociedade por quotas.',
+    'Esquecer que, com dois sócios, a destituição por justa causa é judicial.',
+    'Confundir o dano direto do sócio (art. 79.º) com o dano da sociedade (art. 72.º).'
+  ],
+  artigos: ['art. 64.º do CSC', 'art. 72.º do CSC', 'art. 78.º do CSC', 'art. 79.º do CSC', 'art. 252.º do CSC', 'art. 253.º do CSC', 'art. 254.º do CSC', 'art. 255.º do CSC', 'art. 256.º do CSC', 'art. 257.º do CSC', 'art. 260.º do CSC', 'art. 261.º do CSC']
 };
 
 /* Matéria explicada — Direito Constitucional */
@@ -21060,19 +21441,20 @@ function leiTextoHtml(t) {
   return esc(t || '').split(/\n+/).map(function (l) { l = l.trim(); if (!l) return ''; var m = l.match(/^(\d+\s*[-.]|[a-z]\)|[ivx]+\))\s*/i); return '<p' + (m ? ' class="' + (/^\d/.test(m[1]) ? 'n' : 'al') + '"' : '') + '>' + l + '</p>'; }).join('');
 }
 function leiDipInfo(dip) { return DIPLOMAS.filter(function (d) { return d.id === dip; })[0] || { id: dip, sigla: dip.toUpperCase(), nome: dip, url: '#' }; }
-function leiFonteNota(dip) { var m = LEI.meta && LEI.meta[dip]; if (m && m.fonte && m.fonte.indexOf('/dr/detalhe/') > 0) return 'Texto publicado no Diário da República (sem alterações posteriores)' + (m.extraido_em ? ', obtido a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme no texto oficial.'; if (m && m.fonte && m.fonte.indexOf('diariodarepublica.pt') < 0) return 'Versão consolidada não oficial (o Diário da República não publica versão consolidada deste código)' + (m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme sempre no texto oficial.'; return 'Versão consolidada do Diário da República' + (m && m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme alterações posteriores no texto oficial.'; }
+var LEI_VERSAO = { crpred: 'outubro de 2023 (após o DL n.º 90/2023)', cnot: 'julho de 2021', crcivil: 'agosto de 2021' };
+function leiFonteNota(dip) { var m = LEI.meta && LEI.meta[dip]; if (LEI_VERSAO[dip]) return 'Texto legal na versão de ' + LEI_VERSAO[dip] + ', sem anotações. Pode haver alterações posteriores: confirme sempre no Diário da República.'; if (m && m.fonte && m.fonte.indexOf('/dr/detalhe/') > 0) return 'Texto publicado no Diário da República (sem alterações posteriores)' + (m.extraido_em ? ', obtido a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme no texto oficial.'; if (m && m.fonte && m.fonte.indexOf('diariodarepublica.pt') < 0) return 'Versão consolidada não oficial (o Diário da República não publica versão consolidada deste código)' + (m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme sempre no texto oficial.'; return 'Versão consolidada do Diário da República' + (m && m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme alterações posteriores no texto oficial.'; }
 /* ligações automáticas nas explicações: «art. 569.º do CPC» abre o artigo */
-var LEI_SIG = { 'Carta das Nações Unidas': 'onu', 'Carta da ONU': 'onu', 'Estatuto do TIJ': 'tij', 'Convenção de Viena de 1969': 'cvdt', CVDT: 'cvdt', CNUDM: 'cnudm', CVRD: 'cvrd', TUE: 'tue', TFUE: 'tfue', CDFUE: 'cdfue', Carta: 'cdfue', CRP: 'crp', CC: 'cc', CPC: 'cpc', CP: 'cp', CPP: 'cpp', CT: 'ct', CSC: 'csc', CPA: 'cpa', CPTA: 'cpta', ETAF: 'etaf', CCom: 'ccom', LGT: 'lgt', CPPT: 'cppt', CIRS: 'cirs', CIRC: 'circ', CIVA: 'civa', CPT: 'cpt', RGIT: 'rgit', CIS: 'cis', CIMI: 'cimi', CIMT: 'cimt', RGICSF: 'rgicsf', RJCS: 'rjcs', SORCA: 'sorca', RCP: 'rcp', LOSJ: 'losj' };
+var LEI_SIG = { 'Carta das Nações Unidas': 'onu', 'Carta da ONU': 'onu', 'Estatuto do TIJ': 'tij', 'Convenção de Viena de 1969': 'cvdt', CVDT: 'cvdt', CNUDM: 'cnudm', CVRD: 'cvrd', TUE: 'tue', TFUE: 'tfue', CDFUE: 'cdfue', Carta: 'cdfue', CRP: 'crp', CC: 'cc', CPC: 'cpc', CP: 'cp', CPP: 'cpp', CT: 'ct', CSC: 'csc', CPA: 'cpa', CPTA: 'cpta', ETAF: 'etaf', CCom: 'ccom', LGT: 'lgt', CPPT: 'cppt', CIRS: 'cirs', CIRC: 'circ', CIVA: 'civa', CPT: 'cpt', RGIT: 'rgit', CIS: 'cis', CIMI: 'cimi', CIMT: 'cimt', RGICSF: 'rgicsf', RJCS: 'rjcs', SORCA: 'sorca', RCP: 'rcp', LOSJ: 'losj', 'Código do Registo Predial': 'crpred', CRPredial: 'crpred', 'Código do Notariado': 'cnot', CN: 'cnot', 'Código do Registo Civil': 'crcivil', CRCivil: 'crcivil' };
 /* diplomas avulsos citados pelo número («art. 17.º do DL n.º 133/2009») */
 var LEI_DL = { '298/92': 'rgicsf', '72/2008': 'rjcs', '291/2007': 'sorca', '149/95': 'locfin', '105/2004': 'garfin', '27-C/2000': 'smb', '454/91': 'cheque', '74-A/2017': 'rcci', '133/2009': 'rcc', '171/95': 'factoring', '183/88': 'segcred', '227/2012': 'persi', '34/2008': 'rcp', '91/2024': 'citel' };
 function leiSigDip(sig) { if (LEI_SIG[sig]) return LEI_SIG[sig]; var m = /(\d+(?:-[A-Z])?\/\d+)$/.exec(sig); return m ? LEI_DL[m[1]] : null; }
 function leiLinkify(txt) {
   var h = esc(txt || '');
-  h = h.replace(/\b([Aa]rts\.\s*)((?:\d+\.?º(?:-[A-Z])?\s*(?:,|\be\b|\ba\b)\s*)+\d+\.?º(?:-[A-Z])?)(\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a0, lista, mid, sig) {
+  h = h.replace(/\b([Aa]rts\.\s*)((?:\d+\.?º(?:-[A-Z])?\s*(?:,|\be\b|\ba\b)\s*)+\d+\.?º(?:-[A-Z])?)(\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|Código do Registo Predial|Código do Registo Civil|Código do Notariado|CRPredial|CRCivil|CN|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a0, lista, mid, sig) {
     var dip = leiSigDip(sig); if (!dip || (LEI.meta && !LEI.meta[dip])) return m;
     return a0 + lista.replace(/(\d+)\.?º(-[A-Z])?/g, function (x, n, suf) { return '<a href="#" class="lei-lk" data-a="lei-ver" data-id="' + dip + '|' + n + (suf || '') + '" title="Ler o artigo">' + x + '</a>'; }) + mid + sig;
   });
-  return h.replace(/\b([Aa]rt(?:igo|s)?\.?\s*)(\d+)\.?º(-[A-Z])?((?:,\s*n\.?\s?(?:º|os)[^;]{0,40}?)?(?:,\s*al[^,;]*?)?,?\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a, n, suf, mid, sig) {
+  return h.replace(/\b([Aa]rt(?:igo|s)?\.?\s*)(\d+)\.?º(-[A-Z])?((?:,\s*n\.?\s?(?:º|os)[^;]{0,40}?)?(?:,\s*al[^,;]*?)?,?\s*(?:do|da)\s+)(RGICSF|RJCS|SORCA|RCP|LOSJ|Código do Registo Predial|Código do Registo Civil|Código do Notariado|CRPredial|CRCivil|CN|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a, n, suf, mid, sig) {
     var dip = leiSigDip(sig); if (!dip || (LEI.meta && !LEI.meta[dip])) return m;
     return '<a href="#" class="lei-lk" data-a="lei-ver" data-id="' + dip + '|' + n + (suf || '') + '" title="Ler o artigo">' + m + '</a>';
   });
@@ -22156,7 +22538,7 @@ function exrTemaChaves(d, t) {
   var m = {}; exrPalavras(txt).forEach(function (w) { m[w.slice(0, 7)] = (m[w.slice(0, 7)] || 0) + 1; }); return m;
 }
 function exrCCDisc(n) { n = parseInt(n, 10); return n <= 396 ? 'tgdc' : n <= 1250 ? 'obr' : n <= 1575 ? 'reais' : n <= 2023 ? 'fam' : 'suc'; }
-var EXR_DIP_DISC = { onu: 'dip', tij: 'dip', cvdt: 'dip', cnudm: 'dip', cvrd: 'dip', tue: 'ue', tfue: 'ue', cdfue: 'ue', cpc: 'pc', cpp: 'pp', cp: 'pen', crp: 'con', ct: 'trab', cpt: 'trab', csc: 'com', ccom: 'com', cpa: 'adm', cpta: 'adm', lgt: 'fisc', cirs: 'fisc', circ: 'fisc', civa: 'fisc', cppt: 'fisc', rgicsf: 'banc', rjcs: 'banc', sorca: 'banc', rcc: 'banc', rcci: 'banc', persi: 'banc', smb: 'banc', cheque: 'banc', locfin: 'banc', factoring: 'banc', garfin: 'banc', segcred: 'banc', rcp: 'pc', losj: 'pc', citel: 'pc' };
+var EXR_DIP_DISC = { onu: 'dip', tij: 'dip', cvdt: 'dip', cnudm: 'dip', cvrd: 'dip', tue: 'ue', tfue: 'ue', cdfue: 'ue', cpc: 'pc', cpp: 'pp', cp: 'pen', crp: 'con', ct: 'trab', cpt: 'trab', csc: 'com', ccom: 'com', cpa: 'adm', cpta: 'adm', lgt: 'fisc', cirs: 'fisc', circ: 'fisc', civa: 'fisc', cppt: 'fisc', rgicsf: 'banc', rjcs: 'banc', sorca: 'banc', rcc: 'banc', rcci: 'banc', persi: 'banc', smb: 'banc', cheque: 'banc', locfin: 'banc', factoring: 'banc', garfin: 'banc', segcred: 'banc', rcp: 'pc', losj: 'pc', citel: 'pc', crpred: 'rn', cnot: 'rn', crcivil: 'rn' };
 function exrTipo(t) {
   var n = norm(t);
   if ((n.match(/(^|\n)\s*[a-d]\)\s/g) || []).length >= 3 && /assinale|escolha|selecione|indique a (opcao|resposta)|verdadeir|correta/.test(n)) return 'multipla';
@@ -22818,6 +23200,8 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-soc', data: '2026-11-29', tit: 'Direito das Sociedades alargado', txt: 'Oito temas novos (noção e figuras afins, constituição, personalidade e vinculação, participação social e prestações, deliberações e vícios, saída de sócios, capital e reservas, gerência e responsabilidade), três casos práticos e 45 perguntas.', go: 'guias', bt: 'Ver a matéria' },
+  { id: 'n-leg-rn', data: '2026-11-29', tit: 'Legislação: Registo Predial, Notariado e Registo Civil', txt: 'Os Códigos do Registo Predial, do Notariado e do Registo Civil estão agora na base de legislação, com pesquisa e ligação direta a partir da matéria.', go: 'lei', bt: 'Abrir a legislação' },
   { id: 'n-rn', data: '2026-11-29', tit: 'Nova cadeira: Registos e Notariado', txt: 'Catorze temas (função notarial, documentos, requisitos dos instrumentos, intervenientes acidentais, nulidades, registo predial, habilitação, justificação, testamentos, procurações, verificações, doação e partilha), quatro casos práticos e 52 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-fisc2', data: '2026-11-29', tit: 'Direito Fiscal: garantias dos contribuintes', txt: 'Sete temas novos (garantias não impugnatórias, avaliação indireta e revisão da matéria coletável, reclamação graciosa e recurso hierárquico, revisão do ato tributário, impugnação judicial, arbitragem tributária e execução fiscal), três casos práticos e 30 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-tgdc2', data: '2026-11-29', tit: 'Teoria Geral do Direito Civil alargada', txt: 'Nove temas novos (direitos de personalidade, maior acompanhado, património, factos e classificação dos negócios, aquisição de direitos, formação do contrato, outras perturbações da declaração, objeto negocial e usura, cláusulas acessórias), redução teleológica e conversão, três casos práticos e 36 perguntas.', go: 'guias', bt: 'Ver a matéria' },
@@ -24614,7 +24998,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='2dc16cc4ebd3';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='ef436f763c06';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
