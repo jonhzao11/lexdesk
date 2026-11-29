@@ -2421,6 +2421,21 @@ body:has(#ov) #lx-fab{display:none!important}
 .gu-seg{flex-wrap:wrap;margin:4px 0 14px}.gu-seg button{flex:0 0 auto}
 @media(max-width:700px){.gu-seg{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.gu-seg::-webkit-scrollbar{display:none}.gu-seg button{white-space:nowrap}}
 
+/* painel: calendário compacto + horário ao lado */
+section.oa.oa-dash{display:grid;grid-template-columns:minmax(250px,300px) minmax(0,1fr);gap:16px;align-items:stretch;flex-direction:initial}
+.oa-dash .oa-c{padding:16px 18px}
+.oa-dash .ch-mh b{font-size:14.5px}
+.oa-dash .ch-g{gap:1px}
+.oa-dash .ch-w{font-size:10.5px;padding:0}
+.oa-dash .ch-d{height:28px;font-size:12px;border-radius:7px}
+.oa-dash .oa-pxb{padding:6px 10px;gap:10px}
+.oa-dash .oa-pxd{min-width:40px;height:38px;font-size:16px}
+.oa-dash .oa-pxb b{font-size:12.5px}.oa-dash .oa-pxb small{font-size:11px}
+.oa-dash .ws-g{gap:6px}
+.oa-dash .ws-col{padding:5px}
+.oa-dash .ws-a{padding:5px 7px}
+@media (max-width:1000px){section.oa.oa-dash{grid-template-columns:1fr}.oa-dash .oa-c:first-child{max-width:420px;width:100%;justify-self:center}}
+
 </style>
 </head>
 <body>
@@ -18156,7 +18171,7 @@ function vOpA() {
   }
   var dir = '<div class="card oa-c oa-hz" aria-labelledby="hor-h"><div class="oa-hd"><h2 id="hor-h">Horário' + (D.demoA ? ' <span class="chip gray" style="vertical-align:middle;font-family:var(--sans)">Exemplos</span>' : '') + '</h2><button class="btn sm" data-a="aula-new">' + I.plus + 'Aula</button></div>' +
     '<div class="ws-g" style="grid-template-columns:repeat(' + nDias + ',minmax(0,1fr))">' + cols + '</div></div>';
-  return '<section class="oa">' + esq + dir + '</section>';
+  return '<section class="oa oa-dash">' + esq + dir + '</section>';
 }
 A['cal-ir'] = function (el) { var d = parseYmd(el.dataset.id); S.cal = { y: d.getFullYear(), m: d.getMonth() }; render(); };
 A['oa-dia'] = function (el) { S.oaDia = ((S.oaDia || 0) + Number(el.dataset.id) + 6) % 6; render(); };
@@ -22833,7 +22848,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='dd0e96502c2c';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='e34d422f04ba';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
