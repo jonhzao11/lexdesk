@@ -3479,6 +3479,7 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   DISC.rn = { nome: 'Registos e Notariado', curto: 'Registos e Notariado', chave: ['registos e notariado', 'direito notarial', 'notariado', 'direito registal'] };
   TEMAS.rn = [['func', 'Função notarial e princípios'], ['org', 'Órgãos, livros e espécies de documentos'], ['exec', 'Execução e requisitos dos instrumentos'], ['esp', 'Requisitos especiais: registo, matriz e cadastro'], ['interv', 'Intervenientes acidentais'], ['nul', 'Nulidades e revalidação'], ['regp', 'Registo predial: princípios e atos'], ['habil', 'Habilitação de herdeiros'], ['just', 'Justificação notarial e registal'], ['avul', 'Instrumentos avulsos e testamentos'], ['repr', 'Representação e procurações'], ['instr', 'Verificações e documentos instrutórios'], ['doac', 'Doação'], ['part', 'Partilha']];
   TEMAS.com = [['atos', 'Atos de comércio e comerciantes'], ['tit', 'Títulos de crédito'], ['nocao', 'Noção de sociedade, figuras afins e tipos'], ['socg', 'Sociedades: parte geral'], ['const', 'Constituição da sociedade'], ['pers', 'Personalidade, capacidade e vinculação'], ['tipos', 'Tipos de sociedades'], ['partic', 'Participação social, entradas e prestações'], ['delib', 'Deliberações dos sócios e seus vícios'], ['saida', 'Cessão de quotas, amortização, exoneração e exclusão'], ['capital', 'Capital social, lucros e reservas'], ['orgs', 'Órgãos, quotas e deliberações'], ['admin', 'Gerência e responsabilidade dos gerentes'], ['insolv', 'Insolvência e recuperação']];
+  TEMAS.trab = [['fontes', 'Fontes e princípios'], ['qualif', 'Qualificação do contrato de trabalho'], ['contr', 'Contrato de trabalho e modalidades'], ['perexp', 'Formação do contrato e período experimental'], ['termo', 'Contrato a termo'], ['espec', 'Modalidades especiais de contrato'], ['pers', 'Personalidade, igualdade e parentalidade'], ['poderes', 'Poderes do empregador, mobilidade e transferência'], ['temp', 'Tempo de trabalho, férias e retribuição'], ['horario', 'Horário, isenção e trabalho suplementar'], ['faltas', 'Faltas e abandono do trabalho'], ['disc', 'Poder disciplinar'], ['procdisc', 'Procedimento disciplinar'], ['justa', 'Justa causa e despedimento ilícito'], ['cess', 'Cessação do contrato'], ['saida', 'Revogação, resolução e denúncia'], ['colet', 'Direito coletivo']];
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -4755,6 +4756,96 @@ var CASOS_MODELO = {
     ['Instrumento de regulamentação coletiva de trabalho', 'trab', 'Fonte específica do Direito do Trabalho que regula as condições de trabalho de forma coletiva: pode ser negocial (como a convenção coletiva) ou não negocial (como a portaria de extensão).', 'art. 2.º do CT', ['IRCT']]
   ].forEach(function (g) { GLOSS.push(g); });
 })();
+
+/* ---------- DIREITO DO TRABALHO: casos práticos e questões adicionais (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'trab', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-trab4', 'O tradutor dos recibos verdes',
+    'Desde 2017, Gaspar faz traduções técnicas para a «Letras Globais, Lda.», com um contrato escrito chamado «prestação de serviços», renovado todos os anos. Trabalha num posto na sede da empresa, das 9 às 17 horas, num computador da empresa, com o software licenciado por ela. Recebe 1.300 € por mês, contra recibo verde. O contrato proíbe-o de trabalhar para outras empresas de tradução. Tira férias quando a empresa fecha em agosto. Em março, a gerência entrega-lhe uma carta: «a prestação de serviços cessa no fim do mês».',
+    ['Qual é a natureza do contrato?', 'Que valor tem a carta da gerência?', 'Que pode Gaspar pedir e em que prazos?'],
+    ['Qualificação: irrelevância do nome; subordinação; presunção do art. 12.º do CT; ilisão (art. 350.º do CC, n.º 2).', 'Cessação unilateral = despedimento sem procedimento: ilícito (art. 381.º, alínea c)).', 'Suspensão (art. 386.º) e oposição (art. 387.º); efeitos (arts. 389.º a 391.º).'],
+    [['O nome dado pelas partes não decide a qualificação. Verificam-se várias características do art. 12.º do CT, n.º 1: local da empresa (alínea a)), equipamento da empresa (alínea b)), horário de início e termo fixado por ela (alínea c)) e quantia certa paga mensalmente (alínea d)). Presume-se o contrato de trabalho. A exclusividade e as férias coincidentes com o encerramento da empresa reforçam a conclusão; o recibo verde, só por si, não ilide a presunção (art. 350.º do CC, n.º 2). Gaspar é trabalhador subordinado desde 2017.'],
+      ['Sendo contrato de trabalho, a carta é uma declaração de despedimento por iniciativa do empregador. Não houve qualquer procedimento, pelo que o despedimento é ilícito (art. 381.º, alínea c), do CT). A violação dá ainda lugar a contraordenação muito grave pelo falso trabalho autónomo (art. 12.º, n.º 2).'],
+      ['Gaspar pode requerer a suspensão do despedimento em cinco dias úteis (art. 386.º) e opor-se ao despedimento, em formulário próprio, no prazo de 60 dias (art. 387.º, n.º 2). Declarada a ilicitude, tem direito a indemnização por todos os danos, à reintegração ou, se optar, a indemnização de 15 a 45 dias de retribuição base por ano de casa, nunca inferior a três meses (arts. 389.º e 391.º), e às retribuições que deixar de receber até ao trânsito em julgado (art. 390.º). Tem ainda direito às férias e subsídios que nunca recebeu.']]);
+
+  C('caso-trab5', 'O contrato a termo da ótica',
+    'Em setembro, Helena é contratada pela «Ótica Clara, Lda.» como optometrista, a termo certo de seis meses, com a cláusula «motivo: acréscimo de atividade». Ficou acordado por escrito que trabalharia das 9 às 17 horas, para poder ir buscar o filho à escola. Em março, o contrato é prorrogado por doze meses e o gerente comunica-lhe que, a partir da semana seguinte, passará a trabalhar das 11 às 20 horas. Em junho, a ótica é assaltada; ao ver as gravações do sistema de videovigilância, devidamente sinalizado, o gerente vê Helena a guardar na mala dois pares de óculos de sol. Quer despedi-la.',
+    ['O termo aposto ao contrato é válido? E a prorrogação?', 'Helena tem de aceitar o novo horário?', 'Como deve o gerente proceder para despedir Helena, e pode usar as gravações?'],
+    ['Motivo genérico: contrato sem termo (arts. 141.º, n.º 3, e 147.º, n.º 1, alínea c)); renovação acima do período inicial (arts. 149.º, n.º 4, e 147.º, n.º 2).', 'Horário combinado individualmente: não se altera unilateralmente (art. 217.º, n.º 4).', 'Vigilância à distância (art. 20.º do CT e Lei n.º 58/2019, art. 28.º); justa causa (art. 351.º); procedimento (arts. 352.º a 357.º); prazos (art. 329.º).'],
+    [['O motivo «acréscimo de atividade» é uma fórmula genérica, sem os factos que o integram nem a ligação ao termo fixado, exigidos pelo art. 141.º do CT, n.º 3. A referência ao motivo é insuficiente, pelo que o vínculo vale como contrato sem termo desde o início (art. 147.º, n.º 1, alínea c)). Mesmo que o motivo fosse válido, a prorrogação por doze meses excederia o período inicial de seis meses (art. 149.º, n.º 4), o que também conduziria à conversão (art. 147.º, n.º 2, alínea a)).'],
+      ['Não. Tendo sido combinado individualmente e por escrito, o horário não pode ser mudado só por vontade do empregador (art. 217.º do CT, n.º 4). Fora desse caso, a alteração exigiria consulta prévia e afixação com sete dias de antecedência (n.º 2). Helena pode recusar o novo horário, e uma sanção por essa recusa seria abusiva (art. 331.º, n.º 1, alínea b)).'],
+      ['O sistema tem finalidade de proteção de pessoas e bens e está sinalizado (art. 20.º do CT, n.os 2 e 3); as imagens podem ser usadas no processo penal e, na medida em que aí o sejam, para efeitos disciplinares (Lei n.º 58/2019, art. 28.º, n.os 4 e 5). A apropriação de bens da empresa viola o dever de lealdade e probidade (art. 128.º, n.º 1, alíneas a) e f)) e pode constituir justa causa (art. 351.º, n.os 1 e 2, alínea e)), ponderadas as circunstâncias do n.º 3. O gerente tem de iniciar o procedimento nos 60 dias seguintes ao conhecimento (art. 329.º, n.º 2), enviar nota de culpa com os factos circunstanciados e a intenção de despedir (art. 353.º), podendo suspender Helena com retribuição (art. 354.º), dar-lhe 10 dias úteis para responder (art. 355.º), realizar as diligências pedidas (art. 356.º) e decidir por escrito e fundamentadamente em 30 dias (art. 357.º), ou nos prazos do art. 358.º, se for microempresa.']]);
+
+  C('caso-trab6', 'A chefe de mesa e o festival',
+    'Inês é chefe de mesa num restaurante desde fevereiro, com contrato sem termo e horário das 10 às 19 horas. Tem uma filha de oito meses, que ainda amamenta. Durante um festival de música, o restaurante comunica-lhe que, em dois dias seguidos, não terá limite de horas e que, num deles, terá de servir às mesas até à uma da manhã. Inês recusa ambas as ordens. Uma semana depois, ao 120.º dia do contrato, o restaurante comunica-lhe que o contrato termina «por não ter superado o período experimental», com efeitos imediatos.',
+    ['A ordem de trabalhar sem limite de horas é válida?', 'Inês podia recusar servir às mesas e trabalhar até à uma da manhã?', 'A cessação do contrato é lícita?'],
+    ['Isenção de horário: acordo escrito (art. 218.º); trabalho suplementar e seus limites (arts. 226.º a 228.º); dispensa (art. 59.º).', 'Funções afins (art. 118.º); trabalho noturno e dispensa da lactante (arts. 223.º e 60.º).', 'Período experimental: duração (art. 112.º), aviso prévio (art. 114.º, n.os 2 e 4); comunicação à entidade da igualdade (art. 114.º, n.º 5); abuso e sanção abusiva (art. 331.º).'],
+    [['Não. A «ausência de limites» corresponde a uma isenção de horário, que exige acordo escrito e uma das situações do art. 218.º do CT, n.º 1. Não havendo acordo, o trabalho para além do horário é trabalho suplementar, limitado a duas horas por dia normal (art. 228.º, n.º 1, alínea d)). Além disso, quem tem filho com menos de 12 meses não está obrigado a prestar trabalho suplementar (art. 59.º, n.º 1).'],
+      ['Servir às mesas é função afim da de chefe de mesa: se for pontual, sem perda de retribuição nem desvalorização, a ordem caberia no art. 118.º e seria legítima. Mas trabalhar até à uma da manhã é trabalho noturno (art. 223.º, n.º 2) e suplementar: sendo lactante, Inês pode ser dispensada de trabalho noturno se for necessário para a sua saúde ou da filha (art. 60.º, n.º 1, alínea c)), e não está obrigada a trabalho suplementar (art. 59.º). A recusa desta parte da ordem é legítima.'],
+      ['Para a generalidade dos trabalhadores sem termo, o período experimental é de 90 dias (art. 112.º do CT, n.º 1, alínea a)); ao 120.º dia já tinha terminado, pelo que a denúncia «no período experimental» não é possível. A cessação é, na verdade, um despedimento sem procedimento, ilícito (art. 381.º, alínea c)). Como Inês é lactante, o despedimento exigia ainda parecer prévio da entidade competente na área da igualdade (art. 63.º, n.º 1, e art. 381.º, alínea d)). Por ter ocorrido logo após a recusa legítima, presume-se também abusivo (art. 331.º, n.os 1, alínea b), e 2).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'trab', t: t, q: q, o: o, a: 0, e: e }); }
+  N('qualif', 'tbq1', 'O critério decisivo para distinguir o contrato de trabalho da prestação de serviços é:', ['A subordinação jurídica', 'O nome dado ao contrato', 'O tipo de recibo emitido', 'A duração da relação'], 'Art. 11.º do CT e art. 1154.º do CC.');
+  N('qualif', 'tbq2', 'A presunção de contrato de trabalho do art. 12.º do CT verifica-se quando:', ['Se verifiquem algumas das características enumeradas no n.º 1', 'Se verifiquem todas as características', 'O trabalhador tenha mais de dois anos de antiguidade', 'Existam recibos verdes'], 'Art. 12.º do CT, n.º 1; entende-se que bastam duas.');
+  N('qualif', 'tbq3', 'Na prestação de serviços (art. 1154.º do CC), uma das partes obriga-se a proporcionar à outra:', ['Certo resultado do seu trabalho', 'A sua atividade sob autoridade alheia', 'Apenas trabalho gratuito', 'Uma quantia fixa'], 'Promete-se um resultado, ao passo que no contrato de trabalho se promete a atividade.');
+  N('qualif', 'tbq4', 'A prestação de atividade de forma aparentemente autónoma em condições de contrato de trabalho constitui:', ['Contraordenação muito grave', 'Crime de fraude', 'Mera irregularidade', 'Causa de nulidade do contrato'], 'Art. 12.º do CT, n.º 2.');
+  N('perexp', 'tbq5', 'Num contrato sem termo, para a generalidade dos trabalhadores, o período experimental dura:', ['90 dias', '30 dias', '180 dias', '240 dias'], 'Art. 112.º do CT, n.º 1, alínea a).');
+  N('perexp', 'tbq6', 'Num contrato a termo de oito meses, o período experimental é de:', ['30 dias', '15 dias', '90 dias', '60 dias'], 'Art. 112.º do CT, n.º 2, alínea a).');
+  N('perexp', 'tbq7', 'Passados mais de 60 dias de período experimental, o empregador que denuncie o contrato tem de dar um aviso prévio de:', ['7 dias', '30 dias', '15 dias', 'Nenhum'], 'Art. 114.º do CT, n.º 2; mais de 120 dias exige 30 dias (n.º 3).');
+  N('perexp', 'tbq8', 'Na contagem do período experimental:', ['Não contam os dias de falta, mesmo justificada', 'Contam todos os dias de calendário', 'Contam as faltas justificadas', 'Conta a formação sem limite'], 'Art. 113.º do CT.');
+  N('perexp', 'tbq9', 'O período experimental pode ser excluído:', ['Por acordo escrito', 'Apenas por IRCT', 'Nunca', 'Por decisão unilateral do trabalhador'], 'Art. 111.º do CT, n.º 3.');
+  N('termo', 'tbq10', 'No contrato a termo, o motivo tem de ser indicado:', ['Com os factos concretos e a sua ligação ao termo fixado', 'Limitar-se a citar a alínea legal', 'Ser feita oralmente', 'Constar apenas do recibo'], 'Art. 141.º do CT, n.º 3.');
+  N('termo', 'tbq11', 'A duração máxima do contrato a termo certo é de:', ['Dois anos', 'Três anos', 'Quatro anos', 'Seis anos'], 'Art. 148.º do CT, n.º 1.');
+  N('termo', 'tbq12', 'A duração máxima do contrato a termo incerto é de:', ['Quatro anos', 'Dois anos', 'Seis anos', 'Não tem limite'], 'Art. 148.º do CT, n.º 5.');
+  N('termo', 'tbq13', 'Um contrato a termo certo inicial de seis meses pode ser renovado, no total, por:', ['Até seis meses', 'Até dezoito meses', 'Até dois anos', 'Sem limite, até três vezes'], 'As renovações somadas não podem ultrapassar a duração inicial (art. 149.º, n.º 4).');
+  N('termo', 'tbq14', 'O contrato a termo a que falte a forma escrita:', ['Considera-se sem termo', 'É nulo', 'Vale como contrato de prestação de serviços', 'Converte-se em comissão de serviço'], 'Art. 147.º do CT, n.º 1, alínea c).');
+  N('termo', 'tbq15', 'A contratação de desempregado de muito longa duração a termo certo:', ['É admitida, mesmo para funções permanentes', 'Só é admitida para funções sazonais', 'É proibida', 'Exige autorização da inspeção do trabalho'], 'Art. 140.º do CT, n.º 4, alínea b): razão de política de emprego.');
+  N('termo', 'tbq16', 'Na caducidade do contrato a termo certo por iniciativa do empregador, a compensação é de:', ['24 dias de retribuição base, mais diuturnidades, por ano', '12 dias por ano', '30 dias por ano', 'Nenhuma'], 'Art. 344.º do CT, n.º 2.');
+  N('espec', 'tbq17', 'A implementação do teletrabalho depende:', ['Sempre de acordo escrito', 'De ordem do empregador', 'De autorização da inspeção do trabalho', 'De IRCT'], 'Art. 166.º do CT, n.º 2.');
+  N('espec', 'tbq18', 'A comissão de serviço que durou mais de dois anos cessa com aviso prévio de:', ['60 dias', '30 dias', '15 dias', '90 dias'], 'Art. 163.º do CT, n.º 1.');
+  N('espec', 'tbq19', 'Faltando a forma escrita, o contrato a tempo parcial:', ['Considera-se celebrado a tempo completo', 'É nulo', 'Converte-se em intermitente', 'Mantém-se a tempo parcial'], 'Art. 153.º do CT, n.º 3.');
+  N('espec', 'tbq20', 'No trabalho temporário, o trabalhador está vinculado contratualmente:', ['À empresa de trabalho temporário', 'Ao utilizador', 'A ambos, solidariamente', 'Ao Estado'], 'Art. 172.º, alínea a), do CT.');
+  N('pers', 'tbq21', 'Os meios de vigilância à distância não podem ser usados para:', ['Controlar o desempenho profissional do trabalhador', 'Proteger pessoas e bens', 'Responder a exigências da natureza da atividade', 'Segurança das instalações'], 'Art. 20.º do CT, n.º 1.');
+  N('pers', 'tbq22', 'O despedimento de trabalhadora lactante exige:', ['Parecer prévio da entidade competente na área da igualdade', 'Autorização judicial prévia em todos os casos', 'Acordo do sindicato', 'Nada de especial'], 'Art. 63.º do CT, n.º 1; sem o pedido, é ilícito (art. 381.º, alínea d)).');
+  N('pers', 'tbq23', 'Na alegação de discriminação, cabe ao empregador:', ['Demonstrar que a diferença de tratamento tem outra razão que não um fator discriminatório', 'Apenas negar os factos', 'Indicar os trabalhadores comparáveis', 'Nada, cabendo toda a prova ao trabalhador'], 'Art. 25.º do CT, n.º 5.');
+  N('pers', 'tbq24', 'O assédio praticado pelo empregador constitui, para o trabalhador:', ['Justa causa de resolução do contrato', 'Fundamento de denúncia com aviso prévio', 'Motivo de caducidade', 'Apenas infração penal'], 'Art. 394.º do CT, n.º 2, alíneas b) e f).');
+  N('poderes', 'tbq25', 'A mobilidade funcional (art. 120.º do CT) permite ao empregador:', ['Encarregar temporariamente o trabalhador de funções não compreendidas na atividade contratada', 'Baixar a categoria do trabalhador', 'Diminuir a retribuição', 'Transferir o trabalhador de local'], 'Art. 120.º do CT, n.º 1, sem modificação substancial da posição do trabalhador.');
+  N('poderes', 'tbq26', 'A ordem de mobilidade funcional deve indicar uma duração previsível que, em regra, não ultrapasse:', ['Dois anos', 'Seis meses', 'Um ano', 'Cinco anos'], 'Art. 120.º do CT, n.º 3.');
+  N('poderes', 'tbq27', 'A transferência temporária de local de trabalho não pode exceder, salvo exigências imperiosas:', ['Seis meses', 'Três meses', 'Um ano', 'Dois anos'], 'Art. 194.º do CT, n.º 3.');
+  N('poderes', 'tbq28', 'Na transferência definitiva com prejuízo sério, o trabalhador pode:', ['Resolver o contrato com direito à compensação do art. 366.º', 'Apenas reclamar', 'Exigir o dobro da retribuição', 'Recusar sem consequências e manter-se no local antigo'], 'Art. 194.º do CT, n.º 5.');
+  N('horario', 'tbq29', 'Em regra, o limite do período normal de trabalho é de:', ['8 horas por dia e 40 por semana', '10 horas por dia e 50 por semana', '7 horas por dia e 35 por semana', '9 horas por dia e 45 por semana'], 'Art. 203.º do CT, n.º 1.');
+  N('horario', 'tbq30', 'O horário individualmente acordado:', ['Não pode ser alterado unilateralmente', 'Pode ser alterado com 7 dias de aviso', 'Pode ser alterado sem aviso', 'Só pode ser alterado pela inspeção do trabalho'], 'Art. 217.º do CT, n.º 4.');
+  N('horario', 'tbq31', 'A isenção de horário de trabalho exige:', ['Acordo escrito e uma das situações legais', 'Apenas ordem do empregador', 'Autorização da inspeção do trabalho', 'Que o trabalhador tenha mais de 5 anos de casa'], 'Art. 218.º do CT, n.º 1.');
+  N('horario', 'tbq32', 'Em dia normal de trabalho, o trabalho suplementar está limitado a:', ['Duas horas', 'Quatro horas', 'Uma hora', 'Oito horas'], 'Art. 228.º do CT, n.º 1, alínea d).');
+  N('horario', 'tbq33', 'O trabalhador com filho com menos de 12 meses:', ['Não está obrigado a prestar trabalho suplementar', 'Está obrigado a prestar trabalho suplementar até 2 horas', 'Só pode trabalhar a tempo parcial', 'Não pode trabalhar de manhã'], 'Art. 59.º do CT, n.º 1.');
+  N('faltas', 'tbq34', 'Por falecimento de cônjuge ou filho, o trabalhador pode faltar justificadamente:', ['Até 20 dias consecutivos', 'Até 5 dias úteis', 'Até 2 dias', 'Até 30 dias úteis'], 'Art. 251.º do CT, n.º 1, alínea a).');
+  N('faltas', 'tbq35', 'Presume-se o abandono do trabalho após ausência, sem informação ao empregador, de pelo menos:', ['10 dias úteis seguidos', '5 dias seguidos', '30 dias', '3 dias úteis'], 'Art. 403.º do CT, n.º 2.');
+  N('faltas', 'tbq36', 'Constituem justa causa, independentemente de prejuízo, as faltas injustificadas que atinjam em cada ano civil:', ['Cinco seguidas ou dez interpoladas', 'Três seguidas ou seis interpoladas', 'Dez seguidas ou vinte interpoladas', 'Duas seguidas'], 'Art. 351.º do CT, n.º 2, alínea g).');
+  N('procdisc', 'tbq37', 'O procedimento disciplinar deve iniciar-se nos dias subsequentes ao conhecimento da infração pelo empregador:', ['60', '30', '90', '10'], 'Art. 329.º do CT, n.º 2.');
+  N('procdisc', 'tbq38', 'O trabalhador tem, para responder à nota de culpa:', ['10 dias úteis', '5 dias úteis', '15 dias seguidos', '30 dias'], 'Art. 355.º do CT, n.º 1.');
+  N('procdisc', 'tbq39', 'Durante a suspensão preventiva, o trabalhador:', ['Mantém o direito à retribuição', 'Perde a retribuição', 'Perde a antiguidade', 'Fica em licença sem vencimento'], 'Art. 354.º do CT, n.º 1.');
+  N('procdisc', 'tbq40', 'Na decisão de despedimento, o empregador não pode invocar:', ['Factos não constantes da nota de culpa ou da resposta, salvo se atenuarem a responsabilidade', 'Os pareceres dos representantes', 'As circunstâncias do art. 351.º do CT, n.º 3', 'A culpabilidade do trabalhador'], 'Art. 357.º, n.º 4.');
+  N('procdisc', 'tbq41', 'Após os pareceres (ou a última diligência), o empregador tem para decidir, sob pena de caducidade:', ['30 dias', '60 dias', '10 dias úteis', '1 ano'], 'Art. 357.º do CT, n.os 1 e 2.');
+  N('justa', 'tbq42', 'A justa causa de despedimento exige, além do comportamento culposo:', ['Que, pela gravidade e consequências, impeça na prática a continuação imediata do vínculo', 'Que cause sempre prejuízo patrimonial', 'Que seja crime', 'Que ocorra três vezes'], 'Art. 351.º do CT, n.º 1.');
+  N('justa', 'tbq43', 'O trabalhador pode opor-se ao despedimento, em formulário próprio, no prazo de:', ['60 dias', '30 dias', '5 dias úteis', '1 ano'], 'Art. 387.º do CT, n.º 2; a suspensão do despedimento pede-se em 5 dias úteis (art. 386.º).');
+  N('justa', 'tbq44', 'A indemnização em substituição da reintegração, a pedido do trabalhador, fixa-se entre:', ['De 15 a 45 dias de retribuição base, mais diuturnidades, por ano, com mínimo de três meses', '30 e 60 dias por ano', '12 e 24 dias por ano', 'Um e dois meses por ano'], 'Art. 391.º do CT, n.os 1 e 3.');
+  N('justa', 'tbq45', 'Presume-se abusiva a sanção aplicada, após o trabalhador ter reclamado legitimamente, até:', ['Seis meses depois', 'Um mês depois', 'Três anos depois', 'Nunca se presume'], 'Art. 331.º do CT, n.º 2, alínea a).');
+  N('saida', 'tbq46', 'O trabalhador pode fazer cessar o acordo de revogação até:', ['Ao sétimo dia seguinte à celebração', 'Ao trigésimo dia', 'À data de produção de efeitos, sem limite', 'Nunca'], 'Art. 350.º do CT, n.º 1, salvo reconhecimento notarial presencial (n.º 4).');
+  N('saida', 'tbq47', 'A resolução com justa causa deve ser comunicada nos dias seguintes ao conhecimento dos factos:', ['30', '60', '10', '90'], 'Art. 395.º do CT, n.º 1.');
+  N('saida', 'tbq48', 'Com cinco anos de antiguidade, a denúncia pelo trabalhador exige aviso prévio de:', ['60 dias', '30 dias', '15 dias', '90 dias'], 'Art. 400.º do CT, n.º 1.');
+})();
+
+[
+  ['Presunção de laboralidade', 'trab', 'Presunção de contrato de trabalho quando se verificam algumas das características do art. 12.º do CT.'],
+  ['Período experimental', 'trab', 'Tempo inicial do contrato em que as partes avaliam o interesse em mantê-lo e o podem denunciar com regras próprias (arts. 111.º a 114.º do CT).'],
+  ['Mobilidade funcional', 'trab', 'Atribuição temporária de funções fora da atividade contratada, por interesse da empresa (art. 120.º do CT).'],
+  ['Nota de culpa', 'trab', 'Acusação escrita com a descrição circunstanciada dos factos imputados ao trabalhador, que abre a fase de defesa (art. 353.º do CT).'],
+  ['Suspensão preventiva', 'trab', 'Afastamento do trabalhador durante o procedimento disciplinar, com manutenção da retribuição (art. 354.º do CT).'],
+  ['Isenção de horário', 'trab', 'Regime, por acordo escrito, que afasta ou flexibiliza os limites do horário em certas funções (arts. 218.º e 219.º do CT).'],
+  ['Abandono do trabalho', 'trab', 'Ausência que revela a intenção de não regressar; presume-se após 10 dias úteis sem notícia e vale como denúncia (art. 403.º do CT).'],
+  ['Sanção abusiva', 'trab', 'Sanção motivada pelo exercício legítimo de direitos pelo trabalhador (art. 331.º do CT).']
+].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 
 /* ---------- DIREITO ADMINISTRATIVO: casos práticos com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
 (function () {
@@ -14463,6 +14554,397 @@ GUIAS.trab = {
   }
 };
 
+/* Matéria explicada — Direito do Trabalho, temas desenvolvidos (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.trab = GUIAS.trab || {};
+
+GUIAS.trab.qualif = {
+  sub: 'Como distinguir o contrato de trabalho da prestação de serviços: subordinação jurídica, método indiciário, presunção do art. 12.º do CT e ónus da prova.',
+  ideia: 'Muitas relações são apresentadas como «prestação de serviços» (com recibos verdes), mas funcionam, na prática, como trabalho subordinado. A designação escolhida pelas partes é irrelevante: conta o modo como a atividade é realmente executada. O critério central é a subordinação jurídica, isto é, a sujeição do prestador à autoridade e direção de outrem. Como raramente há prova direta disso, os tribunais trabalham com indícios, e a lei ajuda o trabalhador com uma presunção: verificados alguns dos sinais do art. 12.º do CT, presume-se o contrato de trabalho, cabendo ao beneficiário provar o contrário.',
+  conceitos: [
+    ['Contrato de trabalho', 'Contrato em que uma pessoa singular, a troco de retribuição, põe a sua atividade ao serviço de outrem, integrada na organização deste e sujeita à sua autoridade (art. 11.º do CT; v. também art. 1152.º do CC).'],
+    ['Prestação de serviços', 'Uma das partes obriga-se a proporcionar à outra certo resultado do seu trabalho, com ou sem retribuição (art. 1154.º do CC). Promete-se um resultado; no contrato de trabalho promete-se a própria atividade (obrigação de meios).'],
+    ['Subordinação jurídica', 'Possibilidade de o beneficiário dar ordens sobre o modo, o tempo e o lugar da prestação e de exercer poder disciplinar. Não precisa de ser exercida a toda a hora: basta que exista a possibilidade (subordinação potencial).'],
+    ['Método indiciário', 'Avaliação global de sinais: local de trabalho, horário, instrumentos, forma de pagamento (por tempo ou por resultado), exclusividade, possibilidade de se fazer substituir, integração na organização, gozo de férias, regime fiscal e de segurança social. Nenhum sinal decide sozinho.'],
+    ['Presunção do art. 12.º', 'Presume-se contrato de trabalho quando se verifiquem algumas das características indicadas: atividade em local do beneficiário ou por ele determinado; equipamentos do beneficiário; horas de início e termo fixadas por ele; quantia certa paga periodicamente; funções de direção ou chefia (art. 12.º do CT, n.º 1). Entende-se que bastam duas.'],
+    ['Plataformas digitais', 'Existe presunção própria para a atividade prestada através de plataforma digital (art. 12.º-A do CT).']
+  ],
+  regime: [
+    ['Ónus da prova', 'Em princípio, quem invoca o contrato de trabalho prova os factos constitutivos (art. 342.º do CC). Beneficiando da presunção, o trabalhador só tem de provar os factos-base; o beneficiário pode ilidi-la provando que, no conjunto, a relação é autónoma (art. 350.º do CC, n.º 2).', 'A presunção aplica-se também às relações iniciadas antes do CT de 2009 que se mantenham em execução, segundo a orientação jurisprudencial dominante.'],
+    ['Falso trabalho autónomo', 'Prestar atividade de forma aparentemente autónoma, em condições características de contrato de trabalho, é contraordenação muito grave (art. 12.º do CT, n.º 2).', 'A Autoridade para as Condições do Trabalho pode desencadear a ação de reconhecimento da existência de contrato de trabalho.'],
+    ['Consequências da requalificação', 'Reconhecido o contrato de trabalho, aplicam-se todas as suas regras desde o início: férias e subsídios, antiguidade e, sobretudo, a proibição de despedimento sem justa causa. A «cessação da prestação de serviços» comunicada por carta passa a ser um despedimento ilícito, por falta de procedimento (art. 381.º, alínea c), do CT).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Ignorar o nome do contrato', 'Analisar as cláusulas e a execução real.'],
+    ['Verificar os indícios do art. 12.º', 'Local, equipamento, horário, pagamento periódico, chefia: bastam dois.'],
+    ['Somar outros indícios', 'Exclusividade, ordens, carácter pessoal, formação dada pelo beneficiário, integração na organização.'],
+    ['Pesar os indícios contrários', 'Pagamento por resultado, recibos verdes, possibilidade de substituição, risco próprio.'],
+    ['Concluir e tirar consequências', 'Se é contrato de trabalho, a cessação unilateral é um despedimento.']
+  ] },
+  exemplo: ['Rodrigo faz inspeções de mercadorias para uma empresa há oito anos, com «contrato de prestação de serviços» renovado todos os anos. A empresa marca-lhe o dia e a hora de cada inspeção, dá-lhe a máquina fotográfica e um gabinete com computador, proíbe-o de trabalhar para outros e paga-lhe por inspeção, contra recibo verde. A empresa comunica-lhe por carta que o contrato termina. Que pode Rodrigo invocar?',
+    'Verificam-se pelo menos três características do art. 12.º do CT, n.º 1: local determinado pela empresa (alínea a)), equipamento da empresa (alínea b)) e horas fixadas por ela (alínea c)). Presume-se o contrato de trabalho. A exclusividade, o carácter pessoal da prestação e a integração na organização reforçam a conclusão; o pagamento por inspeção e o recibo verde não chegam para ilidir a presunção.',
+    'Sendo contrato de trabalho, a carta da empresa é um despedimento sem procedimento disciplinar e, portanto, ilícito (art. 381.º, alínea c), do CT). Rodrigo pode impugná-lo e pedir a reintegração ou a indemnização substitutiva, além das retribuições intercalares (arts. 389.º a 391.º).'],
+  erros: [
+    'Decidir pela qualificação dada pelas partes («prestação de serviços»).',
+    'Exigir que todos os indícios do art. 12.º estejam presentes.',
+    'Tratar o recibo verde como prova decisiva de autonomia.',
+    'Esquecer que, requalificado o contrato, a cessação é um despedimento.'
+  ],
+  artigos: ['art. 342.º do CC', 'art. 350.º do CC', 'art. 1152.º do CC', 'art. 1154.º do CC', 'art. 11.º do CT', 'art. 12.º do CT', 'art. 12.º-A do CT', 'art. 381.º do CT']
+};
+
+GUIAS.trab.perexp = {
+  sub: 'Formação do contrato de trabalho: forma, dever de informação e período experimental (duração, contagem, exclusão e denúncia).',
+  ideia: 'O contrato de trabalho é, em regra, consensual: não exige forma escrita, salvo quando a lei o determina (art. 110.º do CT), como no contrato a termo, na comissão de serviço ou no teletrabalho. Nos primeiros tempos, as partes testam-se mutuamente: é o período experimental. Durante ele, qualquer das partes pode, em princípio, terminar o contrato sem aviso prévio, sem justa causa e sem indemnização. A lei fixa durações máximas diferentes conforme o tipo de contrato e de funções, e exige aviso prévio do empregador se o período já durou bastante.',
+  conceitos: [
+    ['Noção', 'O período experimental corresponde ao tempo inicial de execução do contrato, durante o qual as partes apreciam o interesse em mantê-lo (art. 111.º do CT, n.º 1).'],
+    ['Exclusão', 'Pode ser excluído por acordo escrito (art. 111.º, n.º 3). Se o empregador não comunicar a duração e as condições do período experimental no prazo legal, presume-se que as partes o excluíram (art. 111.º, n.º 4).'],
+    ['Duração nos contratos sem termo', '90 dias para a generalidade; 180 dias para cargos de complexidade técnica, elevada responsabilidade ou especial qualificação, funções de confiança, trabalhadores à procura de primeiro emprego e desempregados de longa duração; 240 dias para cargos de direção ou quadros superiores (art. 112.º do CT, n.º 1).'],
+    ['Duração nos contratos a termo', '30 dias se o contrato durar seis meses ou mais; 15 dias se for a termo certo inferior a seis meses ou a termo incerto com duração previsível que não ultrapasse esse limite (art. 112.º, n.º 2).'],
+    ['Comissão de serviço', 'Só há período experimental se o acordo o previr expressamente, até 180 dias (art. 112.º, n.º 3).'],
+    ['Contagem', 'Conta a partir do início da execução, incluindo formação dada pelo empregador até metade do período; não contam faltas (mesmo justificadas), licenças, dispensas ou suspensão (art. 113.º do CT).']
+  ],
+  regime: [
+    ['Denúncia livre', 'Salvo acordo escrito em contrário, qualquer das partes pode denunciar sem aviso prévio, sem justa causa e sem indemnização (art. 114.º do CT, n.º 1).', ''],
+    ['Aviso prévio do empregador', 'Passados 60 dias de período experimental, o empregador só denuncia com 7 dias de aviso prévio; passados 120 dias, com 30 dias (art. 114.º, n.os 2 e 3). Faltando o aviso, paga a retribuição correspondente ao tempo em falta (n.º 4).', 'Se a denúncia respeitar a trabalhadora grávida, puérpera ou lactante, a trabalhador em licença parental ou a trabalhador cuidador, o empregador deve comunicá-la à entidade competente em matéria de igualdade no prazo de cinco dias úteis (art. 114.º, n.º 5).'],
+    ['Limites à liberdade de denúncia', 'A denúncia não pode ser usada para fins discriminatórios nem em abuso do direito: o período existe para avaliar a aptidão e o interesse, não para contornar outras proibições.', ''],
+    ['Dever de informação', 'O empregador deve informar o trabalhador sobre os aspetos relevantes do contrato, como o local, a categoria, a retribuição, o horário e, quando exista, a duração do período experimental (art. 106.º do CT).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Situação', 'Duração máxima', 'Artigo'], linhas: [
+    ['Sem termo, generalidade', '90 dias', 'art. 112.º, n.º 1, a)'],
+    ['Sem termo, funções qualificadas, confiança, 1.º emprego, desempregado de longa duração', '180 dias', 'art. 112.º, n.º 1, b)'],
+    ['Sem termo, direção ou quadro superior', '240 dias', 'art. 112.º, n.º 1, c)'],
+    ['A termo ≥ 6 meses', '30 dias', 'art. 112.º, n.º 2, a)'],
+    ['A termo certo < 6 meses', '15 dias', 'art. 112.º, n.º 2, b)'],
+    ['Comissão de serviço', 'Só se acordado; até 180 dias', 'art. 112.º, n.º 3']
+  ] },
+  exemplo: ['Sílvia foi contratada sem termo como empregada de mesa num restaurante. Ao 75.º dia de trabalho efetivo, o empregador comunica-lhe, nesse mesmo dia, que o contrato acaba por não estar satisfeito. Pode fazê-lo?',
+    'Para a generalidade dos trabalhadores sem termo, o período experimental dura 90 dias (art. 112.º do CT, n.º 1, alínea a)). Ao 75.º dia ainda decorria.',
+    'A denúncia é possível sem justa causa, mas, tendo o período durado mais de 60 dias, o empregador devia dar 7 dias de aviso prévio (art. 114.º, n.º 2). Não o tendo feito, a denúncia é eficaz, mas o empregador tem de pagar a retribuição correspondente a esses 7 dias (art. 114.º, n.º 4).'],
+  erros: [
+    'Aplicar 90 dias a um contrato a termo.',
+    'Contar no período experimental os dias de falta justificada.',
+    'Pensar que, dentro do período experimental, nunca é preciso aviso prévio.',
+    'Considerar que a falta de aviso prévio torna a denúncia ilícita: apenas gera o pagamento do aviso em falta.'
+  ],
+  artigos: ['art. 106.º do CT', 'art. 110.º do CT', 'art. 111.º do CT', 'art. 112.º do CT', 'art. 113.º do CT', 'art. 114.º do CT']
+};
+
+GUIAS.trab.termo = {
+  sub: 'Contratos a termo (certo e incerto): admissibilidade, forma e motivo justificativo, duração, renovação, sucessão de contratos, conversão em contrato sem termo e caducidade.',
+  ideia: 'A Constituição protege a estabilidade do emprego (art. 53.º da CRP); daí que o vínculo a termo é excecional. Só pode ser celebrado para necessidades temporárias da empresa e pelo tempo estritamente necessário (art. 140.º do CT, n.º 1), ou nos casos de política de emprego do n.º 4. A lei controla a exceção com exigências formais rigorosas (contrato escrito e motivo concreto), com limites de duração e de renovações, e com uma sanção forte: violadas essas regras, o contrato considera-se ou converte-se em contrato sem termo (art. 147.º).',
+  conceitos: [
+    ['Necessidades temporárias', 'Por exemplo, substituição de trabalhador ausente, atividade sazonal, acréscimo excecional de atividade, tarefa ocasional ou obra determinada (art. 140.º do CT, n.º 2).'],
+    ['Termo incerto', 'Só é admitido nas situações das alíneas a) a c) e e) a h) do art. 140.º, n.º 2 (art. 140.º, n.º 3): o contrato dura enquanto durar a causa (por exemplo, a ausência do trabalhador substituído).'],
+    ['Casos de política de emprego', 'Admite-se ainda o termo certo quando a empresa lança uma atividade nova de duração incerta ou abre empresa ou estabelecimento (se tiver menos de 250 trabalhadores, durante os primeiros dois anos), e quando contrata alguém em desemprego de muito longa duração (art. 140.º, n.º 4).'],
+    ['Forma e motivo', 'O contrato tem de ser escrito e indicar o termo (ou a duração previsível) e o motivo justificativo (art. 141.º, n.º 1). O motivo deve mencionar expressamente os factos que o integram e a relação entre esses factos e o termo fixado (n.º 3): fórmulas genéricas («acréscimo de atividade») não bastam.'],
+    ['Ónus da prova', 'Cabe ao empregador provar os factos que justificam o termo (art. 140.º do CT, n.º 5).']
+  ],
+  regime: [
+    ['Duração', 'Termo certo: máximo de dois anos (art. 148.º, n.º 1); termo incerto: máximo de quatro anos (n.º 5). Contrato inferior a seis meses só nas situações das alíneas a) a g) do art. 140.º, n.º 2 (art. 148.º, n.º 2).', 'No cômputo dos dois anos entram contratos a termo, temporários ou de prestação de serviços para o mesmo posto ou objeto, com o mesmo empregador ou empresas do grupo (art. 148.º, n.º 6).'],
+    ['Renovação', 'Salvo estipulação em contrário ou declaração de cessação, o termo certo renova-se por si, por um período idêntico ao inicial (n.º 2 do art. 149.º). Admite no máximo três renovações, e a soma destas não pode ultrapassar a duração inicial (n.º 4). A renovação exige que o motivo ainda se verifique (n.º 3).', 'Assim, um contrato inicial de seis meses só pode ser renovado, no total, por mais seis meses.'],
+    ['Sucessão de contratos', 'Terminado um contrato a termo por motivo não imputável ao trabalhador, não pode ser feita nova contratação a termo, temporária ou de prestação de serviços para o mesmo posto ou atividade antes de decorrido um terço da duração do contrato anterior, incluindo renovações (art. 143.º, n.º 1), salvo as exceções do n.º 2.', ''],
+    ['Sanção: vínculo sem termo', 'Considera-se sem termo o contrato que visa iludir as regras do contrato sem termo, o celebrado fora dos casos admitidos, o que não seja escrito ou omita (ou refira de modo insuficiente) o termo e o motivo, e o que viole a regra da sucessão (art. 147.º, n.º 1). Converte-se em sem termo o renovado ilicitamente, o que exceda a duração ou o número de renovações, e o termo incerto em que o trabalhador continua a trabalhar 15 dias depois de verificado o termo (n.º 2).', 'A antiguidade conta desde o início da prestação (art. 147.º, n.º 3).'],
+    ['Caducidade e compensação', 'O termo certo caduca se o empregador comunicar a cessação por escrito com 15 dias de antecedência (o trabalhador, com 8) (art. 344.º, n.º 1). O termo incerto caduca com comunicação do empregador com 7, 30 ou 60 dias, conforme a duração (art. 345.º, n.º 1). Caducando por iniciativa do empregador, o trabalhador recebe compensação equivalente a 24 dias de retribuição base, mais diuturnidades, por ano completo de antiguidade (art. 344.º, n.º 2).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há motivo admitido?', 'Necessidade temporária (art. 140.º, n.os 1 e 2) ou política de emprego (n.º 4).'],
+    ['O contrato é escrito e o motivo está concretizado?', 'Factos e relação com o termo (art. 141.º, n.os 1 e 3).'],
+    ['Duração e renovações respeitam os limites?', 'Dois anos; até três renovações; renovações ≤ período inicial (arts. 148.º e 149.º).'],
+    ['Houve sucessão proibida?', 'Um terço da duração anterior (art. 143.º).'],
+    ['Se algo falhou', 'O contrato passa a valer como sem termo (art. 147.º), com antiguidade desde o início.']
+  ] },
+  exemplo: ['Teresa é contratada por uma farmácia a termo certo de seis meses, com o motivo «contratação de desempregada de muito longa duração», que corresponde à verdade. No fim, as partes prorrogam o contrato por mais doze meses. Quid iuris?',
+    'O motivo é admitido pelo art. 140.º do CT, n.º 4, alínea b), e não exige que as funções sejam temporárias: é uma razão de política de emprego. A celebração inicial é válida.',
+    'Porém, as renovações somadas não podem ir além da duração inicial (n.º 4 do art. 149.º): com seis meses iniciais, a renovação só podia chegar a mais seis. A renovação por doze meses viola o art. 149.º, pelo que o vínculo passa a ser por tempo indeterminado (art. 147.º, n.º 2, alínea a)), contando-se a antiguidade desde o início.'],
+  erros: [
+    'Aceitar motivos genéricos, sem factos concretos.',
+    'Esquecer que as renovações, somadas, não podem exceder o período inicial.',
+    'Admitir termo incerto para acréscimo excecional de atividade sem confirmar a alínea do art. 140.º, n.º 2, que o permite.',
+    'Esquecer a compensação de 24 dias por ano na caducidade por iniciativa do empregador.'
+  ],
+  artigos: ['art. 53.º da CRP', 'art. 140.º do CT', 'art. 141.º do CT', 'art. 143.º do CT', 'art. 147.º do CT', 'art. 148.º do CT', 'art. 149.º do CT', 'art. 344.º do CT', 'art. 345.º do CT']
+};
+
+GUIAS.trab.espec = {
+  sub: 'Modalidades especiais: tempo parcial, trabalho intermitente, comissão de serviço, teletrabalho e trabalho temporário.',
+  ideia: 'Ao lado do contrato típico (a tempo completo, sem termo, nas instalações do empregador) a lei regula modalidades que respondem a necessidades específicas. Todas têm um traço comum: por se afastarem do modelo, exigem, em regra, acordo escrito e conferem garantias próprias ao trabalhador. Nos exames, o que se pergunta é quase sempre o mesmo: o regime era admissível? Respeitou a forma? E como termina?',
+  conceitos: [
+    ['Tempo parcial', 'Trabalho com período normal semanal inferior ao praticado a tempo completo em situação comparável (art. 150.º do CT). O trabalhador a tempo parcial não pode ter tratamento menos favorável do que o de tempo completo, na proporção do tempo prestado.'],
+    ['Trabalho intermitente', 'Admitido em empresa com atividade descontínua ou de intensidade variável: as partes acordam que a prestação é intercalada por períodos de inatividade (art. 157.º do CT).'],
+    ['Comissão de serviço', 'Regime para cargos de administração, direção ou chefia diretamente dependentes da administração, secretariado pessoal desses cargos e, se o IRCT o previr, outras funções de especial confiança (art. 161.º do CT). Exige acordo escrito com menção expressa do regime (art. 162.º, n.º 3).'],
+    ['Teletrabalho', 'Prestação de trabalho subordinado em local não determinado pelo empregador, com recurso a tecnologias de informação e comunicação (art. 165.º do CT, n.º 1). Depende sempre de acordo escrito, que define o local, o horário e o regime de permanência ou alternância (art. 166.º).'],
+    ['Trabalho temporário', 'Relação triangular: a empresa de trabalho temporário contrata o trabalhador e cede-o a um utilizador, que dirige a prestação (art. 172.º do CT). O contrato de utilização só é admitido nos casos do art. 175.º; o contrato de trabalho temporário é celebrado a termo, nessas mesmas situações (art. 180.º), e exige forma escrita com motivo concreto (art. 181.º).']
+  ],
+  regime: [
+    ['Fim da comissão de serviço', 'Qualquer das partes pode pôr-lhe termo, com aviso prévio escrito de 30 ou 60 dias, consoante tenha durado até dois anos ou mais (art. 163.º, n.º 1); a falta de aviso não impede a cessação, mas obriga a indemnizar (n.º 2).', 'Cessando a comissão, o trabalhador da empresa regressa à atividade anterior (ou à categoria para que foi promovido), podendo resolver o contrato nos 30 dias seguintes com direito a compensação; o admitido para a comissão tem direito a compensação se esta terminar por iniciativa do empregador sem ser por despedimento disciplinar (art. 164.º, n.º 1).'],
+    ['Teletrabalho: despesas e controlo', 'O empregador assegura os equipamentos e sistemas necessários e compensa as despesas adicionais (art. 168.º do CT). O empregador deve respeitar a privacidade e os tempos de descanso do trabalhador; a visita ao domicílio exige aviso prévio de 24 horas e concordância do trabalhador (art. 170.º). As reuniões à distância devem ocorrer dentro do horário (art. 169.º-A).', 'A Comissão Nacional de Proteção de Dados tem orientações próprias sobre o controlo à distância em teletrabalho.'],
+    ['Comissão de serviço sem forma', 'Faltando a forma escrita ou a menção do regime, o contrato não se considera em comissão de serviço (art. 162.º, n.º 4), aplicando-se o regime comum, com as garantias de estabilidade correspondentes.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Modalidade', 'Forma', 'Nota-chave'], linhas: [
+    ['Tempo parcial', 'Escrita (sem ela, presume-se tempo completo)', 'Igualdade proporcional'],
+    ['Intermitente', 'Escrita (sem ela, não há períodos de inatividade)', 'Só em atividade descontínua ou de intensidade variável'],
+    ['Comissão de serviço', 'Escrita, com menção expressa', 'Cessação livre com aviso; regresso ou compensação'],
+    ['Teletrabalho', 'Acordo escrito', 'Despesas e equipamentos a cargo do empregador; privacidade'],
+    ['Temporário', 'Escrita, com motivo', 'Relação triangular; só nos casos do art. 175.º']
+  ] },
+  exemplo: ['Ulisses, técnico de uma empresa há dez anos, aceita, por acordo escrito que refere a comissão de serviço, ser diretor comercial. Três anos depois, a administração põe termo à comissão com 15 dias de aviso. Quais os direitos de Ulisses?',
+    'A comissão podia cessar por iniciativa do empregador, mas, tendo durado mais de dois anos, o aviso prévio devia ser de 60 dias (art. 163.º do CT, n.º 1). A falta de aviso não impede a cessação, mas obriga a empresa a indemnizar pelo período em falta (n.º 2).',
+    'Ulisses pode regressar às funções de técnico (ou à categoria para que tenha sido promovido), nos termos do art. 164.º, n.º 1, alínea a). Em alternativa, pode resolver o contrato nos 30 dias seguintes à decisão, com direito a compensação calculada pelo art. 366.º (art. 164.º, n.º 1, alínea b)).'],
+  erros: [
+    'Admitir teletrabalho por ordem unilateral, sem acordo escrito.',
+    'Pensar que o fim da comissão de serviço equivale a despedimento.',
+    'Esquecer que, sem menção expressa do regime, não há comissão de serviço.',
+    'Confundir o empregador (empresa de trabalho temporário) com o utilizador.'
+  ],
+  artigos: ['art. 150.º do CT', 'art. 153.º do CT', 'art. 157.º do CT', 'art. 158.º do CT', 'art. 161.º do CT', 'art. 162.º do CT', 'art. 163.º do CT', 'art. 164.º do CT', 'art. 165.º do CT', 'art. 166.º do CT', 'art. 168.º do CT', 'art. 169.º-A do CT', 'art. 170.º do CT', 'art. 172.º do CT', 'art. 175.º do CT', 'art. 180.º do CT', 'art. 181.º do CT', 'art. 366.º do CT']
+};
+
+GUIAS.trab.pers = {
+  sub: 'Direitos de personalidade do trabalhador, vigilância à distância e uso de imagens, igualdade e não discriminação, assédio e proteção na parentalidade.',
+  ideia: 'O trabalhador não deixa os seus direitos fundamentais à porta da empresa. O CT protege a reserva da vida privada, a integridade, os dados pessoais e a igualdade, e regula com cuidado a videovigilância: a câmara pode servir para proteger pessoas e bens, mas não para controlar o desempenho. Nos casos práticos, a pergunta típica é se as imagens gravadas podem ser usadas para despedir. Ao lado disso, a lei dá proteção reforçada contra o assédio e a quem está grávida, em licença parental ou é cuidador.',
+  conceitos: [
+    ['Vigilância à distância', 'Proibida para controlar o desempenho profissional (art. 20.º do CT, n.º 1); admitida para proteger pessoas e bens, ou quando a natureza da atividade o exija (n.º 2), com informação ao trabalhador e afixação de aviso (n.º 3).'],
+    ['Utilização dos dados', 'As imagens recolhidas por esses meios só podem, em regra, ser usadas no processo penal e, na medida em que aí o sejam, para apurar responsabilidade disciplinar (art. 28.º, n.os 4 e 5, da Lei n.º 58/2019, que executa o RGPD).'],
+    ['Assédio', 'Comportamento indesejado, nomeadamente baseado em fator de discriminação, que vise ou provoque perturbação, constrangimento, ofensa à dignidade ou um ambiente de trabalho hostil ou humilhante (art. 29.º do CT, n.º 2). É contraordenação muito grave e dá direito a indemnização (n.os 4 e 5).'],
+    ['Igualdade e não discriminação', 'Ninguém pode ser privilegiado ou prejudicado em razão de fatores como sexo, idade, origem, orientação sexual, deficiência, religião ou filiação sindical; quem alega discriminação indica o trabalhador ou trabalhadores em relação aos quais se considera discriminado, cabendo ao empregador provar que a diferença não assenta em fator discriminatório (art. 25.º do CT, n.º 5).'],
+    ['Parentalidade', 'A trabalhadora grávida e quem tenha filho com menos de 12 meses não é obrigada a trabalho suplementar (art. 59.º do CT, n.º 1); quem amamenta pode ficar dispensada de trabalhar à noite, se a sua saúde ou a da criança o exigir (art. 60.º, n.º 1, alínea c)).']
+  ],
+  regime: [
+    ['Despedimento protegido', 'Para despedir quem esteja grávida, tenha dado à luz recentemente, amamente, ou goze licença parental, é preciso pedir parecer prévio da entidade competente na área da igualdade (art. 63.º do CT, n.º 1); o despedimento disciplinar presume-se feito sem justa causa (n.º 2). Sem pedir o parecer, o despedimento é ilícito (art. 381.º, alínea d)).', 'Se o parecer for desfavorável, o despedimento só pode ser feito depois de decisão judicial que reconheça motivo justificativo. Regime idêntico de proteção abrange o trabalhador cuidador.'],
+    ['Sanção abusiva', 'Presume-se abusiva a sanção aplicada até um ano após a denúncia de assédio ou discriminação (art. 331.º do CT, n.º 2, alínea b)).', ''],
+    ['Resolução por assédio', 'O assédio praticado pelo empregador ou por outros trabalhadores é justa causa de resolução pelo trabalhador (art. 394.º do CT, n.º 2, alíneas b) e f)).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Qual é a finalidade da câmara?', 'Segurança de pessoas e bens, sim; controlar desempenho, não (art. 20.º).'],
+    ['Foram cumpridos os requisitos?', 'Informação e aviso afixado (art. 20.º, n.º 3).'],
+    ['As imagens podem ser usadas no disciplinar?', 'Na medida em que o sejam no processo penal (Lei n.º 58/2019, art. 28.º).'],
+    ['O trabalhador tem proteção especial?', 'Grávida, puérpera, lactante, licença parental, cuidador: parecer prévio (art. 63.º).']
+  ] },
+  exemplo: ['Numa loja com videovigilância devidamente sinalizada, instalada por razões de segurança, o empregador, ao rever as gravações depois de um assalto, vê uma trabalhadora a guardar produtos na sua mala. Pode usar as imagens no processo disciplinar?',
+    'A câmara tem uma finalidade lícita (proteção de pessoas e bens) e o trabalhador foi informado pelo aviso afixado (art. 20.º do CT, n.os 2 e 3). As imagens não foram recolhidas para controlar o desempenho, mas revelam factos que podem constituir crime de furto.',
+    'Nos termos do art. 28.º, n.os 4 e 5, da Lei n.º 58/2019, as imagens podem ser usadas no processo penal e, na medida em que aí o sejam, para apurar responsabilidade disciplinar. A jurisprudência tem admitido esse uso quando o sistema é lícito, publicitado e destinado à proteção dos bens. Se a trabalhadora estiver numa situação protegida (por exemplo, cuidadora), o empregador terá ainda de pedir o parecer prévio da entidade competente.'],
+  erros: [
+    'Admitir câmaras para controlar a produtividade.',
+    'Usar imagens no disciplinar sem verificar a finalidade e a sinalização do sistema.',
+    'Despedir uma trabalhadora grávida sem pedir o parecer prévio.',
+    'Esquecer a presunção de sanção abusiva após denúncia de assédio.'
+  ],
+  artigos: ['art. 20.º do CT', 'art. 21.º do CT', 'art. 25.º do CT', 'art. 29.º do CT', 'art. 59.º do CT', 'art. 60.º do CT', 'art. 63.º do CT', 'art. 331.º do CT', 'art. 381.º do CT', 'art. 394.º do CT']
+};
+
+GUIAS.trab.poderes = {
+  sub: 'Poderes do empregador (determinativo da função, de direção e disciplinar), deveres do trabalhador, polivalência, mobilidade funcional, mudança de categoria e transferência de local de trabalho.',
+  ideia: 'O empregador organiza a prestação: define as funções, dá ordens e pune infrações. O trabalhador deve obediência, zelo, assiduidade e lealdade (art. 128.º do CT). Mas o poder de direção tem limites: o trabalhador foi contratado para certa atividade e num certo local. O CT permite alguma flexibilidade (funções afins, mobilidade funcional temporária, transferência por interesse da empresa) com requisitos precisos; fora deles, a ordem é ilegítima e o trabalhador não lhe deve obediência.',
+  conceitos: [
+    ['Poder determinativo da função', 'As partes fixam, no contrato, as funções que o trabalhador vai exercer (art. 115.º do CT).'],
+    ['Funções afins (polivalência)', 'A atividade contratada abrange também tarefas próximas ou ligadas à função principal, desde que o trabalhador esteja qualificado para elas e não seja profissionalmente desvalorizado (art. 118.º do CT).'],
+    ['Mobilidade funcional', 'Quando o interesse da empresa o exija, o empregador pode encarregar temporariamente o trabalhador de funções não compreendidas na atividade contratada, desde que isso não implique modificação substancial da sua posição (art. 120.º do CT, n.º 1).'],
+    ['Mudança para categoria inferior', 'Exige acordo das partes, uma necessidade urgente de uma delas e, se baixar a retribuição, autorização da inspeção do trabalho se implicar diminuição da retribuição (art. 119.º do CT).'],
+    ['Garantias do trabalhador', 'É proibido ao empregador, nomeadamente, diminuir a retribuição, baixar a categoria ou transferir o trabalhador fora dos casos legais (art. 129.º do CT, n.º 1).'],
+    ['Dever de obediência', 'O trabalhador cumpre as ordens relativas à execução e disciplina do trabalho que não sejam contrárias aos seus direitos e garantias (art. 128.º, n.º 1, alínea e)).']
+  ],
+  regime: [
+    ['Requisitos da mobilidade funcional', 'A ordem deve ser justificada e indicar a duração previsível, que não deve ultrapassar dois anos (art. 120.º, n.º 3); não pode diminuir a retribuição e o trabalhador tem direito às condições mais favoráveis das novas funções (n.º 4); em regra, não adquire a categoria correspondente (n.º 5).', 'As partes podem alargar ou restringir esta faculdade por acordo, que caduca ao fim de dois anos se não for aplicado (n.º 2).'],
+    ['Transferência de local de trabalho', 'O empregador pode transferir o trabalhador, temporária ou definitivamente, em caso de mudança ou extinção do estabelecimento, ou por outro motivo empresarial, desde que a mudança não cause prejuízo sério ao trabalhador (art. 194.º do CT, n.º 1). A transferência temporária não pode exceder seis meses, salvo exigências imperiosas (n.º 3).', 'O empregador suporta os acréscimos de despesas (n.º 4). Na transferência definitiva com prejuízo sério, o trabalhador pode resolver o contrato com direito à compensação do art. 366.º (n.º 5).'],
+    ['Ordem ilegítima', 'A recusa de cumprir ordem a que não se deve obediência não é infração; punir essa recusa é sanção abusiva (art. 331.º do CT, n.º 1, alínea b)).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['A tarefa cabe na atividade contratada?', 'Inclui funções afins com qualificação e sem desvalorização (art. 118.º).'],
+    ['Se não cabe, é mobilidade funcional lícita?', 'Interesse da empresa, temporária, sem modificação substancial, justificada, retribuição mantida (art. 120.º).'],
+    ['Implica categoria inferior?', 'Só por acordo e com os requisitos do art. 119.º.'],
+    ['Muda o local?', 'Art. 194.º: motivo e ausência de prejuízo sério (salvo mudança do estabelecimento).'],
+    ['A ordem é ilegítima?', 'Não há dever de obediência; punir é abusivo.']
+  ] },
+  exemplo: ['Vera é chefe de mesa num restaurante. Num dia de grande afluência, o gerente manda-a servir às mesas como empregada de mesa, mantendo a retribuição. Vera recusa, dizendo que é uma função inferior. Tem razão?',
+    'Servir às mesas é uma função afim ou funcionalmente ligada à de chefe de mesa, para a qual Vera tem qualificação, e, sendo pontual, não implica desvalorização profissional nem baixa de retribuição (art. 118.º do CT).',
+    'Preenchidos esses requisitos, a ordem é legítima e Vera devia obedecer (art. 128.º, n.º 1, alínea e)). A recusa poderia constituir infração disciplinar. Situação diferente seria uma colocação duradoura em funções de categoria inferior, que exigiria acordo e o regime do art. 119.º.'],
+  erros: [
+    'Confundir funções afins (art. 118.º) com mobilidade funcional (art. 120.º).',
+    'Admitir mobilidade funcional com diminuição da retribuição.',
+    'Exigir prejuízo sério também na mudança ou extinção do estabelecimento.',
+    'Esquecer que o trabalhador transferido definitivamente com prejuízo sério pode resolver com compensação.'
+  ],
+  artigos: ['art. 115.º do CT', 'art. 118.º do CT', 'art. 119.º do CT', 'art. 120.º do CT', 'art. 128.º do CT', 'art. 129.º do CT', 'art. 194.º do CT', 'art. 331.º do CT', 'art. 366.º do CT']
+};
+
+GUIAS.trab.horario = {
+  sub: 'Período normal de trabalho e horário: limites, intervalo de descanso, alteração do horário, isenção de horário, trabalho suplementar e trabalho noturno.',
+  ideia: 'O tempo de trabalho é uma das matérias mais testadas, porque os casos põem números em confronto com a lei. Primeiro, o período normal, limitado a 8 horas diárias e 40 semanais (art. 203.º do CT), com intervalo de descanso. Depois, o horário: fixado pelo empregador, mas que não pode ser alterado unilateralmente se foi acordado individualmente. Por fim, o que excede o horário: trabalho suplementar, com fundamentos, limites e acréscimos próprios, ou isenção de horário, que exige acordo escrito.',
+  conceitos: [
+    ['Limites máximos', 'O limite do período normal é de 8 horas diárias e 40 semanais (art. 203.º do CT, n.º 1).'],
+    ['Intervalo de descanso', 'Entre uma e duas horas, de modo a que não se trabalhem mais de cinco horas seguidas (ou seis, se o período diário for superior a dez horas) (art. 213.º, n.º 1).'],
+    ['Alteração do horário', 'Deve ser precedida de consulta aos trabalhadores e às estruturas representativas e afixada com sete dias de antecedência (três em microempresa) (art. 217.º, n.º 2). O horário individualmente acordado não pode ser alterado unilateralmente (n.º 4).'],
+    ['Isenção de horário', 'Exige acordo escrito e uma das situações do art. 218.º, n.º 1 (cargos de direção ou confiança, trabalhos preparatórios ou complementares, teletrabalho e atividade fora do estabelecimento sem controlo imediato). As modalidades constam do art. 219.º; o trabalhador isento tem direito a retribuição específica (art. 265.º).'],
+    ['Trabalho suplementar', 'O prestado fora do horário (art. 226.º, n.º 1). Só pode ser prestado para acréscimo eventual e transitório de trabalho que não justifique admissão, e ainda perante força maior ou para evitar prejuízo grave (n.os 1 e 2 do art. 227.º). O trabalhador é obrigado a prestá-lo, salvo motivos atendíveis (n.º 3).'],
+    ['Trabalho noturno', 'Na falta de IRCT, o prestado entre as 22 horas e as 7 horas do dia seguinte (art. 223.º, n.º 2); paga-se com acréscimo de 25% (art. 266.º, n.º 1).']
+  ],
+  regime: [
+    ['Limites ao trabalho suplementar', 'Por trabalhador: 175 horas por ano em micro e pequena empresa, 150 em média e grande, e duas horas em dia normal de trabalho (art. 228.º, n.º 1).', ''],
+    ['Pagamento do trabalho suplementar', 'Até 100 horas anuais: 25% na primeira hora e 37,5% nas seguintes em dia útil; 50% em dia de descanso ou feriado. Acima de 100 horas: 50% e 75% em dia útil; 100% em descanso ou feriado (art. 268.º, n.os 1 e 2).', ''],
+    ['Isenção sem acordo escrito', 'Sem acordo escrito não há isenção válida: o trabalho prestado para além do horário é trabalho suplementar, com os seus limites e acréscimos.', ''],
+    ['Dispensas na parentalidade', 'A grávida e quem tenha filho com menos de 12 meses não está obrigado a trabalho suplementar; a lactante, durante a amamentação, se necessário para a sua saúde ou da criança (art. 59.º). A lactante pode ainda ser dispensada de trabalhar à noite (art. 60.º, n.º 1, alínea c)).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Regime', 'Requisito', 'Retribuição'], linhas: [
+    ['Período normal', '8 h/dia, 40 h/semana (art. 203.º)', 'Retribuição base'],
+    ['Isenção de horário', 'Acordo escrito + situação do art. 218.º', 'Específica (art. 265.º)'],
+    ['Trabalho suplementar', 'Motivo do art. 227.º; limites do art. 228.º', 'Acréscimos do art. 268.º'],
+    ['Trabalho noturno', 'Entre as 22 h e as 7 h, salvo IRCT', '+25% (art. 266.º)']
+  ] },
+  exemplo: ['Uma empresa de restauração comunica a Xénia, que trabalha das 9 às 18 horas por horário acordado, que durante um festival não terá limite de horas e trabalhará até à meia-noite. Xénia tem uma filha de 4 meses que amamenta. Quid iuris?',
+    'Não há acordo escrito de isenção de horário, pelo que a «ausência de limites» não é válida (art. 218.º, n.º 1). O trabalho para além do horário é trabalho suplementar, sujeito ao limite de duas horas num dia normal (art. 228.º, n.º 1, alínea d)), largamente excedido.',
+    'Além disso, Xénia, com filha de menos de 12 meses, não está obrigada a prestar trabalho suplementar (art. 59.º, n.º 1), e, enquanto amamenta, pode ser dispensada de trabalhar à noite (art. 60.º, n.º 1, alínea c)). A recusa é legítima, e punir Xénia por ela seria sanção abusiva (art. 331.º).'],
+  erros: [
+    'Admitir isenção de horário sem acordo escrito.',
+    'Esquecer o limite diário de duas horas de trabalho suplementar.',
+    'Permitir a alteração unilateral de um horário acordado individualmente.',
+    'Ignorar as dispensas ligadas à parentalidade.'
+  ],
+  artigos: ['art. 59.º do CT', 'art. 60.º do CT', 'art. 203.º do CT', 'art. 212.º do CT', 'art. 213.º do CT', 'art. 217.º do CT', 'art. 218.º do CT', 'art. 219.º do CT', 'art. 223.º do CT', 'art. 226.º do CT', 'art. 227.º do CT', 'art. 228.º do CT', 'art. 265.º do CT', 'art. 266.º do CT', 'art. 268.º do CT']
+};
+
+GUIAS.trab.faltas = {
+  sub: 'Faltas justificadas e injustificadas, faltas por falecimento, comunicação da ausência, efeitos das faltas injustificadas e o abandono do trabalho.',
+  ideia: 'Há falta quando o trabalhador não está onde devia trabalhar, no tempo em que devia fazê-lo (art. 248.º do CT). Distingue-se a falta justificada (por um dos motivos previstos na lei) da injustificada. A diferença tem efeitos práticos importantes: a falta justificada não faz perder a antiguidade e, em regra, não faz perder a retribuição; a injustificada viola o dever de assiduidade, faz perder a retribuição e, acumulada, pode ser justa causa de despedimento.',
+  conceitos: [
+    ['Falta', 'Não comparência no local de trabalho dentro do período normal diário; as ausências mais curtas acumulam-se até perfazerem um dia (art. 248.º do CT).'],
+    ['Tipos de falta', 'O art. 249.º do CT enumera as faltas justificadas (casamento, falecimento, provas escolares, doença, assistência a filho ou familiar, entre outras); as restantes são injustificadas.'],
+    ['Falecimento de familiar', 'Até 20 dias consecutivos por falecimento de cônjuge ou equiparado, filho ou enteado; até cinco dias por parente ou afim no 1.º grau da linha reta; até dois dias pelos restantes parentes ou afins em linha reta e pelos do 2.º grau colateral (irmãos e cunhados) (art. 251.º do CT, n.º 1).'],
+    ['Comunicação', 'A ausência previsível comunica-se com cinco dias de antecedência; a imprevisível, logo que possível (art. 253.º do CT). O empregador pode exigir prova do motivo.'],
+    ['Abandono do trabalho', 'Ausência acompanhada de factos que, com toda a probabilidade, revelam a intenção de não regressar; presume-se após pelo menos 10 dias úteis seguidos de ausência sem informar o empregador (art. 403.º do CT, n.os 1 e 2).']
+  ],
+  regime: [
+    ['Efeitos da falta injustificada', 'Viola o dever de assiduidade, faz perder a retribuição do período e não conta para a antiguidade (art. 256.º, n.º 1). Se for imediatamente anterior ou posterior a descanso ou feriado, é infração grave e a perda abrange também esses dias (n.os 2 e 3).', ''],
+    ['Justa causa por faltas', 'Constituem justa causa as faltas injustificadas que causem diretamente prejuízos ou riscos graves, ou que atinjam, em cada ano civil, cinco seguidas ou dez interpoladas, independentemente de prejuízo (art. 351.º do CT, n.º 2, alínea g)).', ''],
+    ['Regime do abandono', 'O abandono vale como denúncia do contrato pelo trabalhador, mas o empregador só o pode invocar depois de lhe comunicar, por carta registada com aviso de receção para a última morada conhecida, os factos que o constituem (art. 403.º, n.º 3). A presunção é ilidível por prova de força maior que impediu a comunicação (n.º 4).', 'O trabalhador que abandona deve indemnizar o empregador pela falta de aviso prévio (art. 403.º, n.º 5).']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Houve ausência no período de trabalho?', 'Art. 248.º.'],
+    ['O motivo está no art. 249.º?', 'Se sim, é justificada (por exemplo, falecimento, art. 251.º).'],
+    ['Foi comunicada e provada?', 'Art. 253.º; sem isso, pode tornar-se injustificada.'],
+    ['Efeitos', 'Injustificada: perda de retribuição e antiguidade; possível justa causa (art. 351.º, n.º 2, g)).'],
+    ['Ausência prolongada sem notícia?', 'Abandono presumido ao fim de 10 dias úteis; comunicação por carta registada (art. 403.º).']
+  ] },
+  exemplo: ['Depois de uma suspensão preventiva, Zara não regressa ao trabalho na data devida e não dá qualquer justificação durante 12 dias úteis. Que pode fazer o empregador?',
+    'As ausências sem justificação são faltas injustificadas (art. 256.º do CT); cinco seguidas no ano civil são, por si, fundamento de justa causa (art. 351.º, n.º 2, alínea g)), mediante procedimento disciplinar.',
+    'Em alternativa, decorridos 10 dias úteis seguidos sem informação, presume-se o abandono (art. 403.º, n.º 2). O empregador pode invocá-lo como denúncia do contrato, mas só depois de comunicar a Zara, por carta registada com aviso de receção, os factos que o constituem (n.º 3). Zara pode ilidir a presunção provando força maior que a impediu de comunicar (n.º 4).'],
+  erros: [
+    'Invocar o abandono sem enviar a carta registada com aviso de receção.',
+    'Contar os dias de luto em dias úteis: são dias consecutivos.',
+    'Exigir prejuízo para as cinco faltas injustificadas seguidas serem justa causa.',
+    'Esquecer que a falta junto a dia de descanso alarga a perda de retribuição.'
+  ],
+  artigos: ['art. 248.º do CT', 'art. 249.º do CT', 'art. 251.º do CT', 'art. 253.º do CT', 'art. 256.º do CT', 'art. 351.º do CT', 'art. 403.º do CT']
+};
+
+GUIAS.trab.procdisc = {
+  sub: 'O procedimento disciplinar para despedimento por facto imputável ao trabalhador: prazos, inquérito prévio, nota de culpa, suspensão preventiva, defesa, instrução, decisão e microempresas.',
+  ideia: 'Ninguém pode ser despedido por facto que lhe seja imputável sem um procedimento escrito que lhe permita conhecer a acusação e defender-se. O procedimento tem fases (iniciativa, defesa, instrução e decisão) e prazos de caducidade apertados. Muitos despedimentos são declarados ilícitos não pelo mérito, mas pelo procedimento: nota de culpa vaga, prazos ultrapassados ou decisão com factos novos.',
+  conceitos: [
+    ['Prazos de caducidade e prescrição', 'O poder disciplinar prescreve um ano após a infração (ou no prazo penal, se também for crime); o procedimento tem de começar nos 60 dias seguintes ao conhecimento da infração pelo empregador ou superior com competência disciplinar; e o próprio procedimento prescreve se, um ano depois de instaurado, o trabalhador ainda não tiver sido notificado da decisão final (art. 329.º do CT, n.os 1 a 3).'],
+    ['Inquérito prévio', 'Quando seja necessário para fundamentar a nota de culpa, pode realizar-se um inquérito prévio, cujo início interrompe os prazos do art. 329.º se ocorrer nos 30 dias seguintes à suspeita, decorrer com diligência e for seguido da nota de culpa no mês posterior ao seu fim (art. 352.º do CT).'],
+    ['Nota de culpa', 'Comunicação escrita da intenção de despedir, acompanhada da descrição circunstanciada dos factos (art. 353.º, n.º 1). A sua notificação interrompe os prazos do art. 329.º (n.º 3).'],
+    ['Suspensão preventiva', 'Com a notificação da nota de culpa, o empregador pode suspender o trabalhador cuja presença seja inconveniente, mantendo a retribuição; pode fazê-lo até 30 dias antes da notificação se justificar por escrito por que razão ainda não elaborou a nota de culpa (art. 354.º).'],
+    ['Defesa', 'O trabalhador tem 10 dias úteis para consultar o processo e responder por escrito, juntar documentos e pedir diligências de prova (art. 355.º, n.º 1).'],
+    ['Instrução', 'O empregador realiza as diligências pedidas, salvo se forem patentemente dilatórias ou impertinentes, o que tem de fundamentar por escrito; não está obrigado a ouvir mais de três testemunhas por facto nem mais de dez no total (art. 356.º, n.os 1 e 3).']
+  ],
+  regime: [
+    ['Decisão', 'O empregador tem 30 dias, após os pareceres das estruturas representativas (ou a última diligência, se não houver comissão de trabalhadores), para decidir, sob pena de caducidade (art. 357.º, n.os 1 e 2). A decisão é escrita e fundamentada e não pode invocar factos que não constem da nota de culpa ou da resposta, salvo se atenuarem a responsabilidade (n.os 4 e 5).', ''],
+    ['Microempresa', 'Dispensa a remessa às estruturas representativas e simplifica a decisão, a proferir em 30 dias, contados do fim do prazo de resposta (se não houver resposta) ou da última diligência (art. 358.º).', ''],
+    ['Princípios', 'Contraditório (art. 329.º, n.º 6), proporcionalidade da sanção à gravidade e à culpa (art. 330.º, n.º 1), proibição de dupla sanção pelo mesmo facto e aplicação da sanção nos três meses seguintes à decisão (art. 330.º, n.º 2).', ''],
+    ['Invalidade do procedimento', 'O procedimento é inválido se faltar a nota de culpa ou a descrição circunstanciada, se faltar a comunicação da intenção de despedir, se não for respeitado o direito de consulta e resposta, ou se a decisão não for escrita e fundamentada (art. 382.º do CT, n.º 2).', 'Mera omissão de diligências probatórias, com motivo procedente, dá apenas direito a metade da indemnização do art. 391.º (art. 389.º, n.º 2).']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Conhecimento da infração', 'Iniciar em 60 dias; prescrição de 1 ano (art. 329.º).'],
+    ['Inquérito prévio (facultativo)', 'Art. 352.º.'],
+    ['Nota de culpa + intenção de despedir', 'Factos circunstanciados (art. 353.º); suspensão preventiva possível (art. 354.º).'],
+    ['Resposta do trabalhador', '10 dias úteis (art. 355.º).'],
+    ['Instrução', 'Diligências requeridas; limites de testemunhas (art. 356.º).'],
+    ['Decisão', '30 dias; escrita e fundamentada; sem factos novos (art. 357.º).']
+  ] },
+  exemplo: ['Um empregador descobre a 2 de março uma infração grave de um trabalhador. Só envia a nota de culpa a 20 de maio, sem ter feito inquérito prévio. Na decisão de despedimento, invoca ainda um facto novo, não referido na nota de culpa. O despedimento é lícito?',
+    'O procedimento disciplinar devia iniciar-se nos 60 dias seguintes ao conhecimento da infração (art. 329.º do CT, n.º 2). A 20 de maio, esse prazo já tinha passado, e não houve inquérito prévio que o interrompesse (art. 352.º).',
+    'O direito de exercer a ação disciplinar caducou, pelo que o despedimento é ilícito (art. 382.º, n.º 1). Além disso, a decisão não podia invocar factos ausentes da nota de culpa e da resposta (art. 357.º, n.º 4). O trabalhador pode impugnar o despedimento no prazo de 60 dias (art. 387.º, n.º 2).'],
+  erros: [
+    'Contar os 60 dias a partir da infração, e não do conhecimento pelo empregador.',
+    'Fazer uma nota de culpa genérica, sem factos concretos.',
+    'Suspender preventivamente sem retribuição.',
+    'Fundamentar a decisão em factos que não constavam da nota de culpa.'
+  ],
+  artigos: ['art. 329.º do CT', 'art. 330.º do CT', 'art. 352.º do CT', 'art. 353.º do CT', 'art. 354.º do CT', 'art. 355.º do CT', 'art. 356.º do CT', 'art. 357.º do CT', 'art. 358.º do CT', 'art. 382.º do CT', 'art. 387.º do CT', 'art. 389.º do CT']
+};
+
+GUIAS.trab.justa = {
+  sub: 'Justa causa de despedimento (elementos subjetivo e objetivo), sanções disciplinares e sanções abusivas, e as consequências do despedimento ilícito.',
+  ideia: 'Há justa causa quando a conduta culposa do trabalhador é de tal modo grave, em si e nas suas consequências, que deixa de ser exigível manter o contrato, de imediato e na prática (art. 351.º do CT, n.º 1). Não basta uma infração: é preciso que, olhando para o caso concreto, não seja exigível ao empregador manter o contrato. O despedimento é a sanção máxima e só se justifica quando sanções menores não chegam. Se o despedimento for ilícito, o trabalhador tem direito a indemnização por todos os danos, à reintegração (ou indemnização em sua substituição) e às retribuições intercalares.',
+  conceitos: [
+    ['Elemento subjetivo', 'Comportamento ilícito (violação de deveres, como lealdade, obediência ou assiduidade), culposo (apreciado pela diligência de um trabalhador médio, art. 487.º do CC, n.º 2) e grave.'],
+    ['Elemento objetivo', 'Impossibilidade prática e imediata de manter a relação, entendida como inexigibilidade: um juízo de prognose sobre a viabilidade do vínculo.'],
+    ['Nexo de causalidade', 'A impossibilidade tem de resultar do comportamento culposo. Na apreciação atende-se ao grau de lesão dos interesses do empregador, ao carácter das relações entre as partes e com os colegas e às demais circunstâncias (art. 351.º, n.º 3).'],
+    ['Exemplos legais', 'Desobediência ilegítima, provocação repetida de conflitos, desinteresse repetido, lesão de interesses patrimoniais sérios da empresa, falsas declarações sobre faltas, faltas injustificadas em certo número, entre outros (art. 351.º, n.º 2). A lista é exemplificativa.'],
+    ['Sanções disciplinares', 'Repreensão, repreensão registada, sanção pecuniária, perda de dias de férias, suspensão com perda de retribuição e antiguidade, e despedimento sem indemnização ou compensação (art. 328.º do CT, n.º 1).'],
+    ['Sanção abusiva', 'A motivada pelo exercício de direitos, pela recusa de ordem ilegítima, por reclamação legítima ou por denúncia de assédio; presume-se abusiva se aplicada até seis meses após esses factos (art. 331.º, n.os 1 e 2).']
+  ],
+  regime: [
+    ['Fundamentos de ilicitude', 'O despedimento é ilícito se for por motivos políticos, ideológicos, étnicos ou religiosos, se o motivo for declarado improcedente, se não for precedido do procedimento, ou, quanto a trabalhadora grávida, puérpera ou lactante ou trabalhador em licença parental, se não for pedido o parecer prévio (art. 381.º do CT). No despedimento disciplinar, também se tiverem decorrido os prazos do art. 329.º ou o procedimento for inválido (art. 382.º).', ''],
+    ['Reação do trabalhador', 'Pode pedir a suspensão do despedimento em cinco dias úteis (art. 386.º) e opor-se a ele por requerimento em formulário próprio no prazo de 60 dias (art. 387.º, n.º 2). Em tribunal, o empregador só pode invocar os factos da decisão de despedimento (art. 387.º, n.º 3).', ''],
+    ['Efeitos da ilicitude', 'Indemnização por todos os danos, patrimoniais e não patrimoniais, e reintegração sem prejuízo da categoria e antiguidade (art. 389.º, n.º 1). Somam-se os salários perdidos entre o despedimento e a decisão definitiva, com os descontos do n.º 2 do art. 390.º.', ''],
+    ['Indemnização em vez da reintegração', 'Até ao fim da audiência final, o trabalhador pode trocar a reintegração por uma indemnização de 15 a 45 dias de retribuição base, mais diuturnidades, por cada ano de casa, com o mínimo de três meses (art. 391.º). Em microempresa ou cargo de direção, o empregador pode pedir ao tribunal que exclua a reintegração; excluída, a indemnização sobe para 30 a 60 dias por ano (art. 392.º).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Elemento', 'Pergunta', 'Base'], linhas: [
+    ['Ilicitude', 'Que dever foi violado?', 'art. 128.º'],
+    ['Culpa', 'Era exigível outro comportamento?', 'art. 487.º do CC, n.º 2'],
+    ['Gravidade', 'Em si ou pelas consequências?', 'art. 351.º, n.º 1'],
+    ['Impossibilidade', 'É inexigível manter o vínculo?', 'art. 351.º, n.os 1 e 3'],
+    ['Proporcionalidade', 'Uma sanção menor bastaria?', 'art. 330.º, n.º 1']
+  ] },
+  exemplo: ['Adriano, caixa de supermercado há 15 anos, sem antecedentes, foi apanhado a ficar com 4 € do troco de um cliente. O empregador despede-o após procedimento regular. O despedimento é lícito?',
+    'Há violação do dever de lealdade e probidade (art. 128.º do CT, n.º 1, alíneas a) e f)), culposa e dolosa. Para um caixa, a confiança na gestão de dinheiro é essencial: a jurisprudência tende a considerar que a quebra dessa confiança, mesmo com valores baixos, pode tornar inexigível a manutenção do vínculo.',
+    'A resposta depende da ponderação do art. 351.º, n.º 3: o valor reduzido e a antiguidade sem mácula pesam a favor de Adriano; a natureza das funções, que assenta na confiança, pesa contra ele. Numa resposta de exame, deve concluir-se de forma fundamentada, explicando por que razão uma sanção conservatória bastaria ou não (art. 330.º, n.º 1).'],
+  erros: [
+    'Tratar a enumeração do art. 351.º, n.º 2, como suficiente sem avaliar a impossibilidade de manter o vínculo.',
+    'Esquecer a proporcionalidade e as sanções conservatórias.',
+    'Confundir o prazo de suspensão do despedimento (5 dias úteis) com o de oposição (60 dias).',
+    'Esquecer que a indemnização substitutiva nunca é inferior a três meses.'
+  ],
+  artigos: ['art. 487.º do CC', 'art. 128.º do CT', 'art. 328.º do CT', 'art. 330.º do CT', 'art. 331.º do CT', 'art. 351.º do CT', 'art. 381.º do CT', 'art. 382.º do CT', 'art. 386.º do CT', 'art. 387.º do CT', 'art. 389.º do CT', 'art. 390.º do CT', 'art. 391.º do CT', 'art. 392.º do CT']
+};
+
+GUIAS.trab.saida = {
+  sub: 'Outras formas de cessação: caducidade, revogação por acordo (e o direito de arrependimento), resolução pelo trabalhador com justa causa, denúncia com aviso prévio e abandono.',
+  ideia: 'O contrato de trabalho não acaba só por despedimento. Pode caducar (termo, impossibilidade, reforma), ser revogado por acordo, ou terminar por iniciativa do trabalhador, com justa causa (resolução) ou sem ela (denúncia com aviso prévio). Cada via tem requisitos de forma e prazos próprios, e efeitos diferentes quanto a indemnizações. As modalidades de cessação constam do art. 340.º do CT.',
+  conceitos: [
+    ['Revogação', 'Acordo escrito, assinado por ambas as partes, com a data de celebração, a data de início dos efeitos e o prazo legal para o trabalhador se arrepender (art. 349.º do CT, n.os 2 e 3). Se fixarem uma compensação global, presume-se que inclui os créditos vencidos (n.º 5).'],
+    ['Direito de arrependimento', 'O trabalhador pode fazer cessar o acordo de revogação até ao sétimo dia seguinte à celebração, por comunicação escrita, devolvendo ou pondo à disposição as compensações recebidas; não há este direito se as assinaturas forem reconhecidas presencialmente por notário (art. 350.º).'],
+    ['Resolução pelo trabalhador', 'Ocorrendo justa causa, o trabalhador pode fazer cessar imediatamente o contrato (art. 394.º, n.º 1). Exemplos: salários pagos com atraso por culpa do empregador, violação culposa de garantias (incluindo assédio), sanção abusiva, falta de condições de segurança, lesão de interesses patrimoniais sérios (n.º 2).'],
+    ['Procedimento da resolução', 'Comunicação escrita, com indicação sucinta dos factos, nos 30 dias seguintes ao conhecimento destes (art. 395.º, n.º 1).'],
+    ['Denúncia', 'Cessação sem justa causa pelo trabalhador, com aviso prévio escrito de 30 ou 60 dias, conforme tenha até dois anos ou mais de antiguidade (art. 400.º, n.º 1); nos contratos a termo, 30 ou 15 dias (n.º 3).']
+  ],
+  regime: [
+    ['Indemnização na resolução lícita', 'De 15 a 45 dias de retribuição base, mais diuturnidades, por ano de casa, com o mínimo de três meses; pode ir além disso se os danos forem maiores; no contrato a termo, não inferior às retribuições vincendas (art. 396.º, n.os 1, 3 e 4).', ''],
+    ['Resolução ilícita', 'Se a justa causa não se provar, o trabalhador responde pelos prejuízos, pelo menos no valor correspondente ao aviso prévio em falta (art. 399.º do CT).', ''],
+    ['Denúncia sem aviso', 'Quem não cumpre o aviso prévio paga ao empregador o valor da retribuição correspondente ao período em falta, sem prejuízo de outros danos (art. 401.º do CT).', ''],
+    ['Caducidade', 'Causas de caducidade: chegada do termo, impossibilidade definitiva (do trabalhador trabalhar ou do empregador receber o trabalho) e reforma por velhice ou invalidez (art. 343.º do CT).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Via', 'Iniciativa', 'Requisito-chave', 'Efeito patrimonial'], linhas: [
+    ['Caducidade', 'Facto objetivo', 'Termo, impossibilidade, reforma', 'Compensação no termo (art. 344.º)'],
+    ['Revogação', 'Ambas', 'Acordo escrito; 7 dias de arrependimento', 'O acordado'],
+    ['Resolução', 'Trabalhador, com justa causa', '30 dias, por escrito', '15 a 45 dias/ano (art. 396.º)'],
+    ['Denúncia', 'Trabalhador, sem justa causa', 'Aviso prévio 30/60 dias', 'Nenhum; paga se faltar o aviso'],
+    ['Abandono', 'Trabalhador (presumido)', 'Carta registada do empregador', 'Vale como denúncia (art. 403.º)']
+  ] },
+  exemplo: ['Bruna, com seis anos de antiguidade, não recebe o salário há dois meses. Escreve à empresa a dizer que se despede «com justa causa por falta de pagamento». A empresa responde que ela tinha de dar 60 dias de aviso prévio. Quem tem razão?',
+    'O atraso culposo no pagamento do salário é justa causa de resolução (art. 394.º do CT, n.º 2, alínea a)). Bruna comunicou por escrito, indicando o facto, e deve tê-lo feito nos 30 dias seguintes ao conhecimento (art. 395.º, n.º 1).',
+    'A resolução com justa causa faz cessar o contrato de imediato, sem aviso prévio: o aviso de 60 dias só se aplica à denúncia sem justa causa (art. 400.º). Bruna tem direito aos salários em atraso e a uma indemnização de 15 a 45 dias de retribuição base, mais diuturnidades, por ano de antiguidade, no mínimo três meses (art. 396.º, n.º 1).'],
+  erros: [
+    'Exigir aviso prévio na resolução com justa causa.',
+    'Esquecer o prazo de 30 dias para resolver.',
+    'Negar o direito de arrependimento quando não houve reconhecimento notarial presencial.',
+    'Confundir resolução (com justa causa) com denúncia (sem ela).'
+  ],
+  artigos: ['art. 340.º do CT', 'art. 343.º do CT', 'art. 344.º do CT', 'art. 349.º do CT', 'art. 350.º do CT', 'art. 394.º do CT', 'art. 395.º do CT', 'art. 396.º do CT', 'art. 399.º do CT', 'art. 400.º do CT', 'art. 401.º do CT', 'art. 403.º do CT']
+};
+
 /* Matéria explicada — Direito da União Europeia (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
 GUIAS.ue = {
@@ -23200,6 +23682,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-trab2', data: '2026-11-29', tit: 'Direito do Trabalho alargado', txt: 'Onze temas novos (qualificação do contrato, período experimental, contrato a termo, modalidades especiais, personalidade e parentalidade, poderes do empregador, horário e trabalho suplementar, faltas, procedimento disciplinar, justa causa e despedimento ilícito, revogação, resolução e denúncia), três casos práticos e 48 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-soc', data: '2026-11-29', tit: 'Direito das Sociedades alargado', txt: 'Oito temas novos (noção e figuras afins, constituição, personalidade e vinculação, participação social e prestações, deliberações e vícios, saída de sócios, capital e reservas, gerência e responsabilidade), três casos práticos e 45 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-leg-rn', data: '2026-11-29', tit: 'Legislação: Registo Predial, Notariado e Registo Civil', txt: 'Os Códigos do Registo Predial, do Notariado e do Registo Civil estão agora na base de legislação, com pesquisa e ligação direta a partir da matéria.', go: 'lei', bt: 'Abrir a legislação' },
   { id: 'n-rn', data: '2026-11-29', tit: 'Nova cadeira: Registos e Notariado', txt: 'Catorze temas (função notarial, documentos, requisitos dos instrumentos, intervenientes acidentais, nulidades, registo predial, habilitação, justificação, testamentos, procurações, verificações, doação e partilha), quatro casos práticos e 52 perguntas.', go: 'guias', bt: 'Ver a matéria' },
@@ -24998,7 +25481,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='ef436f763c06';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='9b0c3d1fe44b';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
