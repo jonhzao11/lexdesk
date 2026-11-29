@@ -3480,6 +3480,7 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   TEMAS.rn = [['func', 'Função notarial e princípios'], ['org', 'Órgãos, livros e espécies de documentos'], ['exec', 'Execução e requisitos dos instrumentos'], ['esp', 'Requisitos especiais: registo, matriz e cadastro'], ['interv', 'Intervenientes acidentais'], ['nul', 'Nulidades e revalidação'], ['regp', 'Registo predial: princípios e atos'], ['habil', 'Habilitação de herdeiros'], ['just', 'Justificação notarial e registal'], ['avul', 'Instrumentos avulsos e testamentos'], ['repr', 'Representação e procurações'], ['instr', 'Verificações e documentos instrutórios'], ['doac', 'Doação'], ['part', 'Partilha']];
   TEMAS.com = [['atos', 'Atos de comércio e comerciantes'], ['tit', 'Títulos de crédito'], ['nocao', 'Noção de sociedade, figuras afins e tipos'], ['socg', 'Sociedades: parte geral'], ['const', 'Constituição da sociedade'], ['pers', 'Personalidade, capacidade e vinculação'], ['tipos', 'Tipos de sociedades'], ['partic', 'Participação social, entradas e prestações'], ['delib', 'Deliberações dos sócios e seus vícios'], ['saida', 'Cessão de quotas, amortização, exoneração e exclusão'], ['capital', 'Capital social, lucros e reservas'], ['orgs', 'Órgãos, quotas e deliberações'], ['admin', 'Gerência e responsabilidade dos gerentes'], ['insolv', 'Insolvência e recuperação']];
   TEMAS.trab = [['fontes', 'Fontes e princípios'], ['qualif', 'Qualificação do contrato de trabalho'], ['contr', 'Contrato de trabalho e modalidades'], ['perexp', 'Formação do contrato e período experimental'], ['termo', 'Contrato a termo'], ['espec', 'Modalidades especiais de contrato'], ['pers', 'Personalidade, igualdade e parentalidade'], ['poderes', 'Poderes do empregador, mobilidade e transferência'], ['temp', 'Tempo de trabalho, férias e retribuição'], ['horario', 'Horário, isenção e trabalho suplementar'], ['faltas', 'Faltas e abandono do trabalho'], ['disc', 'Poder disciplinar'], ['procdisc', 'Procedimento disciplinar'], ['justa', 'Justa causa e despedimento ilícito'], ['cess', 'Cessação do contrato'], ['saida', 'Revogação, resolução e denúncia'], ['colet', 'Direito coletivo']];
+  TEMAS.pex = [['geral', 'Título e pressupostos'], ['titulo', 'Espécies de título executivo'], ['obrig', 'Obrigação certa, exigível e líquida'], ['comp', 'Competência para a execução'], ['legit', 'Legitimidade e patrocínio'], ['formas', 'Formas do processo e tramitação'], ['conj', 'Execução e cônjuges'], ['penh', 'Penhora'], ['impenh', 'Impenhorabilidades e proporcionalidade'], ['opos', 'Oposição e embargos'], ['defesa', 'Embargos, oposição à penhora e embargos de terceiro'], ['venda', 'Concurso de credores e venda'], ['concurso', 'Reclamação e graduação de créditos'], ['outras', 'Outras execuções e injunção']];
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -5502,6 +5503,86 @@ var CASOS_MODELO = {
     ['Sanção pecuniária compulsória', 'pex', 'Quantia fixada por cada período de atraso no cumprimento de uma prestação, destinada a pressionar o devedor a cumprir.', 'art. 868.º do CPC', []]
   ].forEach(function (g) { GLOSS.push(g); });
 })();
+
+/* ---------- PROCESSO EXECUTIVO: casos práticos e questões adicionais (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'pex', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-pex4', 'A sentença, o casal e o salário',
+    'Por sentença do Juízo Local Cível de Braga, transitada há um mês, Olga, casada com Paulo em comunhão de adquiridos, foi condenada (só ela) a pagar 18.000 € a Quirino, pelo preço de obras na casa de família. Quirino instaura a execução no Juízo Central Cível de Braga, contra Olga e Paulo, com requerimento assinado por um advogado estagiário, alegando que a dívida é comum. A comarca tem juízo de execução. Já na execução, é penhorado o salário de Olga (5.500 € líquidos) no valor de 4.000 € por mês, e um terreno de que Olga é comproprietária com a irmã.',
+    ['Aprecie a competência, a legitimidade e o patrocínio.', 'Pode Paulo ser responsabilizado nesta execução?', 'As penhoras são lícitas? Como podem reagir Olga e a irmã?'],
+    ['Juízo de execução competente em razão da matéria; execução de sentença (art. 85.º do CPC); incompetência absoluta e art. 855.º, n.º 2, b).', 'Legitimidade pelo título (art. 53.º); art. 741.º só para títulos diversos de sentença; patrocínio (art. 58.º, n.º 3).', 'Salário: 2/3 impenhoráveis, teto de 3 SMN (art. 738.º); quota em compropriedade (arts. 743.º e 781.º); oposição à penhora (arts. 784.º e 785.º); embargos de terceiro (arts. 342.º e 344.º).'],
+    [['Havendo juízo de execução na comarca, é ele o materialmente competente; o Juízo Central Cível é absolutamente incompetente. Tratando-se de sentença portuguesa, o requerimento devia ser apresentado no processo onde foi proferida, com remessa da cópia ao juízo de execução (art. 85.º do CPC, n.os 1 e 2). Seguindo a execução a forma sumária, o agente de execução deve suscitar a intervenção do juiz (art. 855.º, n.º 2, alínea b)). Paulo não figura no título e é parte ilegítima (art. 53.º, n.º 1). Quanto ao patrocínio, o valor (18.000 €) excede a alçada da 1.ª instância mas não a da Relação: basta advogado, advogado estagiário ou solicitador (art. 58.º, n.º 3), pelo que está assegurado, salvo se surgir procedimento declarativo (n.º 1).'],
+      ['Não. O incidente de comunicabilidade da dívida (art. 741.º do CPC) só se aplica a títulos diversos de sentença. Sendo o título uma sentença que condenou apenas Olga, Quirino devia ter chamado Paulo à ação declarativa (por exemplo, por intervenção principal) para que a condenação o abrangesse. Nesta execução, Paulo não pode ser responsabilizado.'],
+      ['Do salário líquido, dois terços são impenhoráveis, mas com o teto de três salários mínimos (art. 738.º, n.os 1 e 3). Pode penhorar-se, portanto, a parte que exceda três salários mínimos; a retenção de 4.000 € só é lícita se não ultrapassar esse excedente, devendo calcular-se com o salário mínimo em vigor. Quanto ao terreno, sendo a execução movida só contra Olga, não pode penhorar-se o próprio bem, mas apenas o seu direito na compropriedade (art. 743.º, n.º 1), salvo se as contitulares quiserem que a venda abranja todo o bem (art. 781.º). Olga pode deduzir oposição à penhora em 10 dias (arts. 784.º, n.º 1, alíneas a) e c), e 785.º); a irmã, terceira cujo direito é ofendido, pode deduzir embargos de terceiro em 30 dias, antes da venda (arts. 342.º e 344.º, n.º 2).']]);
+
+  C('caso-pex5', 'O cheque, a injunção e a fiadora',
+    'A «Casa Viva, Lda.», com sede em Matosinhos, vendeu a Rúben, residente em Gondomar, móveis por 9.000 €, pagos com dois cheques que vieram devolvidos por falta de provisão. Mais tarde, Rúben obteve da sociedade um empréstimo de 12.000 €, por documento particular autenticado, em que a sua mulher, Sofia, se constituiu fiadora, renunciando ao benefício da excussão. Rúben não pagou nada. A «Casa Viva» quer executar tudo num só processo, contra Rúben e Sofia, e pede que a penhora se faça sem citação prévia, por recear que Rúben esconda bens.',
+    ['Que títulos tem a «Casa Viva» e pode cumular as execuções?', 'Sofia é parte legítima? E a cumulação contra os dois?', 'Haverá citação prévia e despacho liminar?'],
+    ['Cheques (art. 703.º, n.º 1, c)) e documento autenticado (alínea b)); cumulação e coligação (arts. 56.º e 709.º).', 'Fiadora no título (art. 53.º); renúncia à excussão (art. 640.º do CC).', 'Forma do processo (art. 550.º); dispensa da citação prévia (art. 727.º).'],
+    [['Os cheques são títulos de crédito e, se a ação cambiária já tiver prescrito, valem como quirógrafos, desde que a relação subjacente (a compra dos móveis) seja alegada no requerimento executivo (art. 703.º do CPC, n.º 1, alínea c)). O documento particular autenticado que constitui o mútuo e a fiança é título nos termos da alínea b). A cumulação de execuções fundadas em títulos diferentes contra o mesmo devedor é admitida, salvo os impedimentos do art. 709.º.'],
+      ['Sofia assinou o documento como fiadora: figura no título como devedora e é parte legítima quanto à dívida do mútuo (art. 53.º, n.º 1). Tendo renunciado ao benefício da excussão, pode ser executada sem que primeiro se esgotem os bens de Rúben (art. 640.º, alínea a), do CC). Quanto aos cheques, Sofia não é devedora; a coligação passiva só é admitida se os devedores estiverem obrigados no mesmo título (art. 56.º, n.º 1, alínea b)), pelo que a execução dos cheques só pode correr contra Rúben, eventualmente com o incidente de comunicabilidade se a dívida for comum (art. 741.º).'],
+      ['Os títulos são extrajudiciais, as obrigações não têm garantia real e o valor cumulado (21.000 €) excede o dobro da alçada da 1.ª instância (10.000 €): a execução segue a forma ordinária, com despacho liminar e citação prévia (arts. 550.º, n.º 2, alínea d), e 726.º). O exequente pode pedir a dispensa da citação prévia, alegando factos que tornem fundado o risco de Rúben dissipar o património e oferecendo logo a prova (art. 727.º, n.º 1); o receio presume-se justificado se o registo informático de execuções mostrar execuções anteriores frustradas contra Rúben (n.º 2).']]);
+
+  C('caso-pex6', 'O prédio vendido e não registado',
+    'Em ação executiva fundada em escritura de mútuo, movida pelo Banco Kapa contra Teodoro, foi penhorado e registado um prédio urbano em nome de Teodoro. Úrsula prova que comprou esse prédio a Teodoro, por escritura, três meses antes da penhora, mas não registou a aquisição. Sobre o prédio existe ainda uma hipoteca registada a favor da Caixa Lambda, que entretanto perdeu o documento que titula o empréstimo. A Fazenda reclama um crédito de IMI relativo ao prédio.',
+    ['Como pode Úrsula reagir e com que probabilidade de êxito?', 'A Caixa Lambda pode reclamar o seu crédito?', 'Como seriam graduados os créditos, se a penhora se mantivesse?'],
+    ['Embargos de terceiro (arts. 342.º e 344.º); conceito restrito de terceiros para registo (jurisprudência uniformizada do STJ; art. 408.º do CC) e posição contrária (art. 5.º do CRPredial).', 'Reclamação (art. 788.º); credor sem título (art. 792.º).', 'Privilégio imobiliário do IMI (arts. 744.º e 751.º do CC); hipoteca; crédito do exequente.'],
+    [['Úrsula não é parte e a penhora ofende o seu direito de propriedade: pode deduzir embargos de terceiro em 30 dias a contar da penhora ou do conhecimento, antes da venda (arts. 342.º, n.º 1, e 344.º, n.º 2, do CPC). Segundo o conceito restrito de terceiros para efeitos de registo, adotado em jurisprudência uniformizada do STJ, o exequente que penhora não é terceiro em relação a quem adquiriu antes do mesmo transmitente, porque a propriedade se transmitiu pelo contrato (art. 408.º do CC, n.º 1). Os embargos procederiam e a penhora seria levantada. Uma resposta completa deve referir a posição contrária, centrada na oponibilidade conferida pelo registo (art. 5.º do Código do Registo Predial).'],
+      ['A reclamação exige garantia real sobre o bem penhorado e título exequível (art. 788.º do CPC, n.os 1 e 2). A Caixa Lambda tem hipoteca registada, mas não tem título. Pode pedir, no prazo da reclamação, que a graduação aguarde a obtenção do título; Teodoro é notificado para, em 10 dias, se pronunciar sobre o crédito; se o reconhecer, forma-se o título; se o negar, a Caixa terá de propor ação declarativa (art. 792.º).'],
+      ['O crédito de IMI goza de privilégio imobiliário especial sobre o prédio e prevalece sobre a hipoteca (arts. 744.º, n.º 1, e 751.º do CC). Segue-se a hipoteca da Caixa Lambda, se esta obtiver o título, e só depois o crédito do Banco Kapa, que apenas beneficia da penhora, posterior à hipoteca (art. 822.º do CC).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'pex', t: t, q: q, o: o, a: 0, e: e }); }
+  N('titulo', 'pxb1', 'A sentença pode ser executada antes do trânsito em julgado quando:', ['O recurso interposto tiver efeito meramente devolutivo', 'O réu não contestou', 'O valor for inferior à alçada', 'Nunca'], 'Art. 704.º do CPC, n.º 1.');
+  N('titulo', 'pxb2', 'Na pendência de recurso, o exequente só pode ser pago:', ['Prestando caução', 'Com autorização do executado', 'Depois de um ano', 'Sem qualquer condição'], 'Art. 704.º do CPC, n.º 3.');
+  N('titulo', 'pxb3', 'Um cheque cuja ação cambiária prescreveu pode servir de título executivo:', ['Como quirógrafo, alegando-se a relação subjacente', 'Nunca', 'Só se for visado', 'Só com reconhecimento notarial'], 'Art. 703.º do CPC, n.º 1, alínea c).');
+  N('titulo', 'pxb4', 'Um mútuo em escritura pública com entrega futura do dinheiro serve de título se:', ['Se provar documentalmente que a prestação foi realizada', 'O devedor confessar oralmente', 'Houver testemunhas', 'For registado'], 'Art. 707.º do CPC.');
+  N('titulo', 'pxb5', 'A ata da assembleia de condóminos que fixa as contribuições devidas:', ['É título executivo por lei especial', 'Não é título executivo', 'Só é título se for homologada', 'Só vale com escritura'], 'Art. 703.º do CPC, n.º 1, alínea d) e DL n.º 268/94, art. 6.º.');
+  N('titulo', 'pxb6', 'Uma sentença de um tribunal de outro Estado-Membro da UE, abrangida pelo Regulamento n.º 1215/2012, executa-se em Portugal:', ['Sem exequatur, com a certidão do tribunal de origem', 'Após revisão (arts. 978.º e ss. do CPC)', 'Nunca', 'Só com autorização do Ministério da Justiça'], 'Regulamento (UE) n.º 1215/2012 e art. 706.º do CPC.');
+  N('titulo', 'pxb7', 'Com condenação genérica cuja liquidação não depende de simples cálculo, a sentença:', ['Só é título após liquidação no processo declarativo', 'É título imediatamente', 'Nunca é título', 'É título após 30 dias'], 'Art. 704.º do CPC, n.º 6.');
+  N('obrig', 'pxb8', 'Numa dívida sem prazo constante de escritura, a falta de interpelação prévia:', ['Não impede a execução: a citação vale como interpelação', 'Impede a execução', 'Torna o título nulo', 'Obriga a uma ação declarativa'], 'Art. 777.º do CC, n.º 1 e regime da exigibilidade.');
+  N('obrig', 'pxb9', 'Se a obrigação depender de condição suspensiva, o exequente deve:', ['Alegar e provar no requerimento executivo que a condição se verificou', 'Esperar pela oposição do executado', 'Pedir ao agente de execução que verifique', 'Propor ação declarativa'], 'Art. 715.º do CPC, n.º 1.');
+  N('obrig', 'pxb10', 'Os juros que continuam a vencer-se na execução são liquidados:', ['A final, pelo agente de execução', 'Pelo juiz no despacho liminar', 'Pelo executado', 'Nunca'], 'Art. 716.º do CPC, n.º 2.');
+  N('comp', 'pxb11', 'Na execução por dívida com garantia real que se quer fazer valer, é competente o tribunal:', ['Da situação dos bens onerados', 'Do domicílio do exequente', 'Do lugar do contrato', 'De Lisboa'], 'Art. 89.º do CPC, n.º 2.');
+  N('comp', 'pxb12', 'Na execução de sentença de tribunal português, o requerimento executivo é apresentado:', ['No processo em que a decisão foi proferida', 'Sempre no tribunal do domicílio do executado', 'No Balcão Nacional de Injunções', 'No tribunal da Relação'], 'Art. 85.º do CPC, n.º 1.');
+  N('comp', 'pxb13', 'Sendo o executado pessoa coletiva, o exequente pode optar pelo tribunal:', ['Do lugar onde a obrigação devia ser cumprida', 'Do seu próprio domicílio', 'Da sede do Banco de Portugal', 'De qualquer comarca'], 'Art. 89.º do CPC, n.º 1.');
+  N('comp', 'pxb14', 'Os tribunais portugueses têm competência exclusiva para execuções sobre:', ['Imóveis situados em Portugal', 'Créditos de portugueses no estrangeiro', 'Quaisquer móveis', 'Sentenças estrangeiras'], 'Art. 63.º, alínea d), do CPC.');
+  N('legit', 'pxb15', 'Em regra, a execução é instaurada contra:', ['Quem no título figura como devedor', 'Qualquer pessoa que beneficiou da dívida', 'O cônjuge do devedor', 'O fiador, sempre'], 'Art. 53.º do CPC, n.º 1.');
+  N('legit', 'pxb16', 'Na dívida garantida por hipoteca sobre bem de terceiro, se o exequente quiser fazer valer a garantia, a execução segue:', ['Diretamente contra o terceiro, podendo também ser demandado o devedor', 'Só contra o devedor', 'Só depois de executado o devedor', 'Contra o conservador'], 'Art. 54.º do CPC, n.º 2.');
+  N('legit', 'pxb17', 'Numa execução de 40.000 €, o patrocínio:', ['É obrigatório por advogado', 'Pode ser feito por solicitador', 'É dispensado', 'Pode ser feito pela própria parte'], 'Valor superior à alçada da Relação: art. 58.º do CPC, n.º 1.');
+  N('legit', 'pxb18', 'Numa execução de 20.000 € sem procedimento declarativo, pode subscrever o requerimento executivo:', ['Advogado, advogado estagiário ou solicitador', 'Apenas advogado', 'Apenas a parte', 'Apenas o agente de execução'], 'Art. 58.º do CPC, n.º 3.');
+  N('conj', 'pxb19', 'Penhorados bens comuns numa execução contra um só cônjuge, o outro cônjuge é citado para, em 20 dias:', ['Requerer a separação de bens', 'Pagar a dívida', 'Deduzir embargos de terceiro', 'Contestar a ação declarativa'], 'Art. 740.º do CPC, n.º 1.');
+  N('conj', 'pxb20', 'O incidente de comunicabilidade da dívida a pedido do exequente (art. 741.º) exige que o título seja:', ['Diverso de sentença', 'Uma sentença', 'Uma injunção', 'Um título ao portador'], 'Art. 741.º do CPC, n.º 1.');
+  N('conj', 'pxb21', 'Citado para o incidente do art. 741.º, se o cônjuge nada disser:', ['A dívida é considerada comum', 'A dívida é considerada própria', 'A execução extingue-se', 'O processo suspende-se'], 'Art. 741.º do CPC, n.º 2.');
+  N('conj', 'pxb22', 'Requerida a separação de bens pelo cônjuge, a execução:', ['Fica suspensa até à partilha', 'Prossegue normalmente', 'Extingue-se', 'Passa a correr contra o cônjuge'], 'Art. 740.º do CPC, n.º 2.');
+  N('impenh', 'pxb23', 'Do salário líquido, é impenhorável em regra:', ['Dois terços, com o teto de três salários mínimos', 'Metade', 'Um terço', 'A totalidade'], 'Art. 738.º do CPC, n.os 1 e 3.');
+  N('impenh', 'pxb24', 'Num saldo bancário penhorado, é impenhorável o valor de:', ['Um salário mínimo nacional', 'Três salários mínimos', 'Metade do saldo', 'Nada'], 'Art. 738.º do CPC, n.º 5.');
+  N('impenh', 'pxb25', 'Os animais de companhia são:', ['Absolutamente impenhoráveis', 'Relativamente impenhoráveis', 'Penhoráveis', 'Penhoráveis só por dívidas de alimentos'], 'Art. 736.º, alínea g), do CPC.');
+  N('impenh', 'pxb26', 'Numa execução de valor superior ao dobro da alçada da 1.ª instância, a habitação própria permanente só pode ser penhorada se os outros bens não satisfizerem o credor em:', ['12 meses', '30 meses', '6 meses', '5 anos'], 'Art. 751.º do CPC, n.º 4, alínea b).');
+  N('impenh', 'pxb27', 'Executado só um comproprietário, pode penhorar-se:', ['O seu direito na compropriedade', 'O bem inteiro', 'Uma parte física especificada do bem', 'Nada'], 'Art. 743.º do CPC, n.º 1.');
+  N('impenh', 'pxb28', 'Notificado da penhora de um crédito, se o devedor do executado nada disser:', ['Entende-se que reconhece a existência da obrigação', 'A penhora caduca', 'Considera-se que o crédito não existe', 'O processo suspende-se'], 'Art. 773.º do CPC, n.º 4.');
+  N('impenh', 'pxb29', 'O pedido de redução da parte penhorável do salário pelo juiz (art. 738.º, n.º 6):', ['Não está sujeito a prazo fixo e pode fundar-se em alteração das circunstâncias', 'Só pode ser feito em 10 dias após a penhora', 'É proibido', 'Só o exequente o pode pedir'], 'Art. 738.º do CPC, n.º 6.');
+  N('defesa', 'pxb30', 'Os embargos de executado são deduzidos no prazo de:', ['20 dias a contar da citação', '10 dias a contar da penhora', '30 dias a contar da venda', '15 dias a contar do requerimento'], 'Art. 728.º do CPC, n.º 1.');
+  N('defesa', 'pxb31', 'A oposição à penhora é deduzida no prazo de:', ['10 dias a contar da notificação da penhora', '20 dias a contar da citação', '30 dias', '5 dias úteis'], 'Art. 785.º do CPC, n.º 1.');
+  N('defesa', 'pxb32', 'Os embargos de terceiro devem ser deduzidos:', ['Em 30 dias após a diligência ou o conhecimento, nunca depois da venda', 'Em 10 dias', 'A todo o tempo', 'Só depois da venda'], 'Art. 344.º do CPC, n.º 2.');
+  N('defesa', 'pxb33', 'Contra sentença, um facto extintivo só é fundamento de embargos se:', ['For posterior ao encerramento da discussão e provado por documento', 'For anterior à ação declarativa', 'For provado por testemunhas', 'For alegado pelo exequente'], 'Art. 729.º, alínea g), do CPC; a prescrição pode provar-se por qualquer meio.');
+  N('defesa', 'pxb34', 'Com execução fundada em documento particular, os embargos suspendem a execução sem caução se:', ['For impugnada a assinatura com princípio de prova e o juiz o justificar', 'O executado o pedir', 'O valor for baixo', 'Houver testemunhas'], 'Art. 733.º do CPC, n.º 1, alínea b).');
+  N('defesa', 'pxb35', 'Julgados procedentes os embargos depois da venda, a venda:', ['Fica sem efeito, salvo procedência parcial compatível', 'Mantém-se sempre', 'É convertida em adjudicação', 'Só fica sem efeito se o comprador concordar'], 'Art. 839.º do CPC, n.º 1, alínea a).');
+  N('concurso', 'pxb36', 'Só pode reclamar créditos na execução o credor que tenha:', ['Garantia real sobre os bens penhorados e título exequível', 'Qualquer crédito sobre o executado', 'Crédito vencido há mais de um ano', 'Sentença transitada'], 'Art. 788.º do CPC, n.os 1 e 2.');
+  N('concurso', 'pxb37', 'O prazo para a reclamação de créditos é de:', ['15 dias a contar da citação do reclamante', '30 dias', '10 dias', '20 dias'], 'Art. 788.º do CPC, n.º 2.');
+  N('concurso', 'pxb38', 'O credor com garantia real mas sem título pode:', ['Pedir que a graduação aguarde a obtenção do título', 'Reclamar como credor comum', 'Nada fazer', 'Penhorar outros bens'], 'Art. 792.º do CPC, n.º 1.');
+  N('concurso', 'pxb39', 'O mecânico que reparou o veículo penhorado e o retém goza de:', ['Direito de retenção, garantia real que lhe permite reclamar', 'Nenhum direito na execução', 'Direito de propriedade', 'Penhor convencional'], 'Art. 754.º do CC.');
+  N('concurso', 'pxb40', 'Extinta a execução, o credor reclamante com crédito vencido pode requerer a renovação no prazo de:', ['10 dias a contar da notificação da extinção', '30 dias', '1 ano', 'Não pode'], 'Art. 850.º do CPC, n.º 2.');
+})();
+
+[
+  ['Quirógrafo', 'pex', 'Título de crédito que perdeu a força cambiária (por exemplo, por prescrição) e vale como título executivo se a relação subjacente for alegada (art. 703.º, n.º 1, c), do CPC).'],
+  ['Comunicabilidade da dívida', 'pex', 'Incidente em que se discute, na execução contra um só cônjuge, se a dívida é comum; só para títulos diversos de sentença (arts. 741.º e 742.º do CPC).'],
+  ['Embargos de terceiro', 'pex', 'Meio de defesa de quem não é parte e vê a penhora ofender a sua posse ou direito (arts. 342.º a 350.º do CPC).'],
+  ['Oposição à penhora', 'pex', 'Incidente em que o executado ataca a penhora de certos bens ou a sua extensão (arts. 784.º e 785.º do CPC).'],
+  ['Reclamação de créditos', 'pex', 'Intervenção, na execução, dos credores com garantia real sobre os bens penhorados (art. 788.º do CPC).'],
+  ['Execução provisória', 'pex', 'Execução de sentença ainda não transitada, quando o recurso tem efeito meramente devolutivo (art. 704.º do CPC).']
+].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 
 /* ---------- CADEIRAS DO 1.º ANO: casos e exercícios com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
 (function () {
@@ -12007,6 +12088,271 @@ GUIAS.pex.outras = {
   exemplo: ['Por sentença, Fábio foi condenado a demolir um muro que construiu no terreno do vizinho, em violação de uma servidão, e a pagar 50 euros por cada dia de atraso. Passados três meses, nada fez. O que pode o vizinho requerer?', 'Trata-se da violação de uma obrigação de não fazer (não construir sobre a servidão). O vizinho pode requerer que a violação seja verificada por perícia e que o juiz ordene a demolição do muro, a indemnização pelos prejuízos e o pagamento da sanção pecuniária compulsória já fixada (art. 876.º, n.º 1, do CPC). A demolição pode ser feita por terceiro, à custa de Fábio.'],
   erros: ['Aplicar à entrega de coisa certa as regras do concurso de credores.', 'Pedir a prestação por terceiro de um facto infungível.', 'Esquecer que a injunção com fórmula executória segue o processo sumário.'],
   artigos: ['art. 550.º do CPC', 'art. 857.º do CPC', 'art. 859.º do CPC', 'art. 860.º do CPC', 'art. 861.º do CPC', 'art. 868.º do CPC', 'art. 876.º do CPC']
+};
+
+/* Matéria explicada — Processo Executivo, temas desenvolvidos (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.pex = GUIAS.pex || {};
+
+GUIAS.pex.titulo = {
+  sub: 'As espécies de título executivo: sentenças (incluindo a execução na pendência de recurso), documentos autênticos e autenticados, títulos de crédito e quirógrafos, injunção com fórmula executória, atas de condomínio e sentenças estrangeiras.',
+  ideia: 'Sem título executivo não há execução: é o documento que dá ao credor a certeza bastante para avançar diretamente para a agressão do património do devedor, sem nova discussão sobre a existência do direito. A lista do art. 703.º do CPC é fechada. A primeira tarefa em qualquer caso prático é, por isso, identificar o título, verificar se é exequível naquele momento e perceber o que ele abrange. Do tipo de título dependem a forma do processo, os fundamentos dos embargos e até quem pode ser executado.',
+  conceitos: [
+    ['Espécies de título', 'Sentenças de condenação; documentos lavrados ou autenticados por notário (ou outra entidade habilitada) que constituam ou reconheçam obrigações, ou seja, que importem constituição ou reconhecimento de obrigação; títulos de crédito, mesmo meros quirógrafos; e documentos a que lei especial atribua força executiva (art. 703.º do CPC, n.º 1). O título abrange os juros de mora à taxa legal (n.º 2).'],
+    ['Sentença e recurso', 'A sentença só é título depois do trânsito em julgado, salvo se o recurso tiver efeito meramente devolutivo (art. 704.º, n.º 1). Na pendência do recurso, nem o exequente nem outro credor pode ser pago sem prestar caução (n.º 3); se a penhora atingir a casa onde o executado efetivamente vive, o juiz pode mandar aguardar a decisão definitiva antes da venda (n.º 4).'],
+    ['Condenação genérica', 'Se a liquidação não depender de simples cálculo aritmético, a sentença só é título depois de liquidada no processo declarativo (art. 704.º, n.º 6, e arts. 358.º a 360.º do CPC).'],
+    ['Prestações futuras', 'Documentos autênticos ou autenticados em que se convencionem prestações futuras (como o mútuo bancário) só servem de título se se provar, por documento, que alguma prestação foi realizada em execução do negócio (art. 707.º).'],
+    ['Quirógrafos', 'Título de crédito prescrito (por exemplo, um cheque cuja ação cambiária prescreveu) continua a valer como título se os factos da relação subjacente constarem do documento ou forem alegados no requerimento executivo (art. 703.º, n.º 1, alínea c)).'],
+    ['Títulos especiais', 'Requerimento de injunção com fórmula executória (DL n.º 269/98); ata da assembleia de condóminos que fixe as contribuições devidas (DL n.º 268/94, art. 6.º); certidões de dívida previstas em lei especial.']
+  ],
+  regime: [
+    ['Sentença estrangeira', 'Pode ser executada em Portugal se a sua exequibilidade cumprir o CPC, tratados ou regulamentos europeus (art. 706.º, n.º 1). As decisões de outro Estado-Membro da União Europeia abrangidas pelo Regulamento (UE) n.º 1215/2012 executam-se sem exequatur, bastando a certidão do tribunal de origem; o processo de revisão dos arts. 978.º e seguintes do CPC fica para as restantes.', ''],
+    ['Execução provisória revertida', 'Se a sentença executada for revogada, a execução extingue-se ou modifica-se (art. 704.º, n.º 2) e a venda fica sem efeito (art. 839.º, n.º 1, alínea a)).', 'O executado pode ainda pedir a suspensão da execução prestando caução, nas condições do art. 704.º, n.º 5.'],
+    ['Forma do processo', 'O processo sumário aplica-se, entre outros, à execução de sentença que não deva correr no próprio processo, à injunção com fórmula executória, a títulos extrajudiciais de obrigação vencida garantida por hipoteca ou penhor e a títulos extrajudiciais vencidos de valor até ao dobro da alçada da 1.ª instância (art. 550.º, n.º 2). Nos restantes casos, o processo é ordinário.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Qual é o documento?', 'Enquadrar numa alínea do art. 703.º, n.º 1.'],
+    ['É exequível agora?', 'Sentença: trânsito ou recurso com efeito devolutivo (art. 704.º).'],
+    ['Há requisitos adicionais?', 'Prestações futuras (art. 707.º); quirógrafo com causa alegada (art. 703.º, n.º 1, c)); liquidação prévia (art. 704.º, n.º 6).'],
+    ['Que forma segue?', 'Sumário ou ordinário (art. 550.º).']
+  ] },
+  exemplo: ['Henrique tem um cheque de 6.000 € de Isaura, devolvido por falta de provisão. Passaram mais de seis meses depois do fim do prazo de apresentação, e a ação cambiária prescreveu. Pode executar?',
+    'O cheque deixou de valer como título de crédito cambiário, mas o art. 703.º do CPC, n.º 1, alínea c) admite os meros quirógrafos como título executivo.',
+    'Henrique pode executar se alegar no requerimento executivo os factos da relação subjacente (por exemplo, a venda que o cheque pagava). Isaura poderá então defender-se com tudo o que poderia invocar numa ação declarativa sobre essa relação (art. 731.º).'],
+  erros: [
+    'Executar uma sentença cujo recurso tem efeito suspensivo.',
+    'Aceitar um mútuo com prestações futuras sem prova documental da entrega do dinheiro (art. 707.º).',
+    'Esquecer que o quirógrafo exige a alegação da relação subjacente.',
+    'Exigir exequatur para uma sentença de outro Estado-Membro abrangida pelo Regulamento n.º 1215/2012.'
+  ],
+  artigos: ['art. 358.º do CPC', 'art. 550.º do CPC', 'art. 703.º do CPC', 'art. 704.º do CPC', 'art. 706.º do CPC', 'art. 707.º do CPC', 'art. 731.º do CPC', 'art. 839.º do CPC']
+};
+
+GUIAS.pex.obrig = {
+  sub: 'Obrigação certa, exigível e líquida: obrigações sem prazo e interpelação, condição suspensiva e contraprestação, liquidação por simples cálculo e liquidação em incidente.',
+  ideia: 'Não basta ter título: a obrigação tem de ser certa (saber-se qual é a prestação), exigível (vencida e não dependente de condição) e líquida (quantia determinada). Se o título não mostrar estas qualidades, a execução começa pelas diligências destinadas a obtê-las (art. 713.º do CPC). Nos casos práticos isto aparece em três situações típicas: dívida sem prazo, obrigação condicionada e quantia ainda por apurar.',
+  conceitos: [
+    ['Exigibilidade', 'A obrigação é exigível quando está vencida ou o seu vencimento depende apenas de interpelação. Nas obrigações sem prazo, o vencimento depende da interpelação (art. 777.º, n.º 1, e art. 805.º do CC, n.º 1), e a citação para a execução vale como interpelação.'],
+    ['Condição e prestação do credor', 'Se a obrigação depender de condição suspensiva ou de prestação do credor ou de terceiro, o exequente deve alegar e provar, no requerimento executivo, que a condição se verificou ou que cumpriu (ou ofereceu) a sua prestação (art. 715.º do CPC, n.º 1).'],
+    ['Liquidez', 'Se a quantia for ilíquida, o exequente especifica os valores que considera devidos e conclui com pedido líquido (art. 716.º, n.º 1). Os juros vincendos são liquidados a final pelo agente de execução (n.º 2).'],
+    ['Liquidação que não é aritmética', 'Nos títulos judiciais, faz-se em regra na ação declarativa, pelo incidente de liquidação (arts. 358.º a 360.º e art. 704.º, n.º 6); nos títulos extrajudiciais, faz-se na própria execução, com citação do executado para contestar (art. 716.º).']
+  ],
+  regime: [
+    ['Forma do processo', 'Quando é preciso provar a condição ou a contraprestação (arts. 714.º e 715.º), ou liquidar obrigação que não depende de simples cálculo, fica excluído o processo sumário (art. 550.º do CPC, n.º 3).', ''],
+    ['Defesa do executado', 'A incerteza, inexigibilidade ou iliquidez não supridas na fase introdutória são fundamento de embargos (art. 729.º, alínea e)).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Qualidade', 'Problema típico', 'Solução'], linhas: [
+    ['Certeza', 'Prestação alternativa por escolher', 'Escolha na fase introdutória (art. 714.º)'],
+    ['Exigibilidade', 'Dívida sem prazo', 'A citação vale como interpelação'],
+    ['Exigibilidade', 'Condição suspensiva ou contraprestação', 'Prova no requerimento executivo (art. 715.º)'],
+    ['Liquidez', 'Simples cálculo', 'Pedido líquido no requerimento (art. 716.º, n.º 1)'],
+    ['Liquidez', 'Apuramento complexo', 'Incidente de liquidação (arts. 358.º a 360.º; art. 716.º)']
+  ] },
+  exemplo: ['Por escritura pública, Jacinto declarou-se devedor de Lívia de 20.000 €, sem fixar data de pagamento. Lívia nunca o interpelou. Pode executar já?',
+    'A escritura é título executivo (art. 703.º do CPC, n.º 1, alínea b)). A obrigação, sem prazo, vence-se com a interpelação (art. 777.º do CC, n.º 1).',
+    'Lívia pode instaurar a execução: a citação de Jacinto funciona como interpelação, ficando a obrigação vencida a partir desse momento, o que releva sobretudo para a contagem dos juros de mora. Jacinto não pode alegar, com êxito, a inexigibilidade por falta de interpelação extrajudicial.'],
+  erros: [
+    'Recusar a execução de dívida sem prazo só por falta de interpelação prévia.',
+    'Usar a forma sumária quando é preciso provar a condição.',
+    'Confundir liquidação por simples cálculo com incidente de liquidação.'
+  ],
+  artigos: ['art. 777.º do CC', 'art. 805.º do CC', 'art. 358.º do CPC', 'art. 550.º do CPC', 'art. 713.º do CPC', 'art. 714.º do CPC', 'art. 715.º do CPC', 'art. 716.º do CPC', 'art. 729.º do CPC']
+};
+
+GUIAS.pex.comp = {
+  sub: 'Competência para a execução: internacional, material (juízos de execução), territorial (domicílio do executado, lugar do cumprimento, situação dos bens), execução de decisões nos próprios autos e consequências da incompetência.',
+  ideia: 'A competência é o pressuposto mais testado nos exames de Processo Executivo, porque combina várias regras. A ordem de análise é sempre a mesma: primeiro, os tribunais portugueses podem executar? Depois, que juízo é materialmente competente (havendo juízo de execução na comarca, é esse)? Por fim, que comarca é territorialmente competente, consoante o título seja uma sentença portuguesa, uma dívida com garantia real ou outro título.',
+  conceitos: [
+    ['Competência material', 'Onde existam juízos de execução, são eles os competentes para as execuções cíveis, qualquer que seja o valor (Lei de Organização do Sistema Judiciário). Só na sua falta é competente o juízo local ou central cível, consoante o valor.'],
+    ['Execução de sentença portuguesa', 'O requerimento executivo é apresentado no processo em que a decisão foi proferida, correndo a execução nos próprios autos (art. 85.º do CPC, n.º 1). Se for competente um juízo de execução, é-lhe remetida cópia da sentença, do requerimento e dos documentos (n.º 2).'],
+    ['Regra territorial geral', 'Em princípio, executa-se onde o executado tem domicílio; o exequente pode escolher o lugar do cumprimento se o executado for pessoa coletiva, ou se exequente e executado tiverem domicílio na mesma área metropolitana de Lisboa ou do Porto (art. 89.º, n.º 1).'],
+    ['Garantia real e entrega de coisa', 'Na execução por dívida com garantia real é competente o tribunal da situação dos bens onerados; na entrega de coisa certa, o do lugar onde a coisa se encontra (art. 89.º, n.º 2).'],
+    ['Executado sem domicílio em Portugal', 'É competente o tribunal da situação dos bens (art. 89.º, n.º 3). Os tribunais portugueses são exclusivamente competentes para execuções sobre imóveis situados em Portugal (art. 63.º, alínea d), do CPC).']
+  ],
+  regime: [
+    ['Incompetência absoluta', 'A incompetência material é absoluta. No processo sumário, o agente de execução deve suscitar a intervenção do juiz (art. 855.º, n.º 2, alínea b)); o juiz indefere liminarmente ou, a pedido do exequente, remete o processo ao tribunal competente. O executado pode invocá-la em embargos (art. 729.º, alínea c)).', ''],
+    ['Incompetência relativa', 'A violação das regras territoriais gera incompetência relativa, também invocável em embargos, com remessa do processo ao tribunal competente.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Competência internacional', 'Bens ou executado em Portugal? Imóvel cá situado: competência exclusiva (art. 63.º, d)).'],
+    ['Competência material', 'Há juízo de execução na comarca? Então é esse.'],
+    ['Título é sentença portuguesa?', 'Requerimento no processo da sentença; remessa ao juízo de execução (art. 85.º).'],
+    ['Há garantia real?', 'Tribunal da situação dos bens (art. 89.º, n.º 2).'],
+    ['Nos restantes casos', 'Domicílio do executado, com as opções do art. 89.º, n.º 1.']
+  ] },
+  exemplo: ['O Banco Ómega, com sede em Lisboa, emprestou a Mário e Nádia 150.000 € para comprarem casa em Guimarães, com hipoteca sobre essa casa. Os devedores moram em Guimarães e deixaram de pagar. O banco executa no juízo de execução de Lisboa. Quid iuris?',
+    'Sendo dívida com garantia real que o exequente quer fazer valer, é competente o tribunal da situação do bem onerado (art. 89.º do CPC, n.º 2): a comarca de Braga, onde fica Guimarães, através do juízo de execução competente.',
+    'O juízo de execução de Lisboa é territorialmente incompetente. Trata-se de incompetência relativa: pode ser invocada pelo executado em embargos e conduz à remessa do processo ao tribunal competente.'],
+  erros: [
+    'Aplicar a regra do domicílio do executado quando há garantia real.',
+    'Esquecer que, havendo juízo de execução, os juízos cíveis são materialmente incompetentes.',
+    'Usar a opção pelo lugar do cumprimento fora das duas situações do art. 89.º, n.º 1.'
+  ],
+  artigos: ['art. 63.º do CPC', 'art. 85.º do CPC', 'art. 89.º do CPC', 'art. 729.º do CPC', 'art. 855.º do CPC']
+};
+
+GUIAS.pex.legit = {
+  sub: 'Legitimidade na execução (credor e devedor no título, sucessores, terceiro dono de bem onerado), coligação de executados e patrocínio judiciário obrigatório.',
+  ideia: 'Na execução, a legitimidade afere-se pelo título: é parte legítima quem nele figura como credor ou devedor (art. 53.º do CPC). Há desvios importantes: os sucessores das partes, e o terceiro cujo bem garante a dívida. O patrocínio judiciário tem regras próprias, que dependem do valor da execução e da existência de algum procedimento declarativo.',
+  conceitos: [
+    ['Regra geral', 'A execução é promovida por quem figura no título como credor e instaurada contra quem nele figura como devedor (art. 53.º do CPC, n.º 1). Se o título for ao portador, o exequente é o portador (n.º 2).'],
+    ['Sucessão', 'Havendo sucessão no direito ou na obrigação, a execução corre entre os sucessores, alegando o exequente os factos da sucessão no requerimento executivo (art. 54.º, n.º 1).'],
+    ['Terceiro com bem onerado', 'Se a dívida estiver garantida por bem de terceiro e o exequente quiser fazer valer a garantia, a execução segue diretamente contra o terceiro, podendo ser também demandado o devedor (art. 54.º, n.º 2). Se os bens onerados forem insuficientes, pode prosseguir contra o devedor (n.º 3).'],
+    ['Fiador', 'O fiador só pode ser executado se figurar no título como devedor, isto é, se tiver assinado o documento que serve de título; tem, em regra, o benefício da excussão prévia (art. 638.º do CC), salvo se a ele tiver renunciado ou se se tiver obrigado como principal pagador.'],
+    ['Coligação', 'Vários credores podem demandar o mesmo devedor, e um credor pode demandar vários devedores coligados se estiverem obrigados no mesmo título, nas condições do art. 56.º do CPC.']
+  ],
+  regime: [
+    ['Patrocínio judiciário', 'É obrigatório advogado quando a execução vale mais do que a alçada da Relação, e também acima da alçada da 1.ª instância se surgir algum incidente ou apenso de natureza declarativa (art. 58.º, n.º 1). Nas restantes execuções acima da alçada da 1.ª instância, basta advogado, advogado estagiário ou solicitador (n.º 3).', 'Até à alçada da 1.ª instância, o patrocínio não é obrigatório.'],
+    ['Consequências', 'A ilegitimidade é exceção dilatória: no despacho liminar, conduz ao indeferimento (art. 726.º, n.º 2, alínea b)); depois, é fundamento de embargos (art. 729.º, alínea c)). A falta de patrocínio obrigatório é sanável, devendo o juiz convidar a parte a constituir mandatário.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Quem está no título?', 'Credor e devedor (art. 53.º).'],
+    ['Houve sucessão?', 'Sucessores, com alegação no requerimento (art. 54.º, n.º 1).'],
+    ['Há bem de terceiro onerado?', 'Execução contra o terceiro, se se quer usar a garantia (art. 54.º, n.º 2).'],
+    ['Valor da execução', 'Determina o patrocínio (art. 58.º).']
+  ] },
+  exemplo: ['Pedro deve 45.000 € ao Banco Sigma por mútuo em escritura pública. Os pais de Pedro hipotecaram, na mesma escritura, um apartamento seu em garantia. O banco executa Pedro, a mulher deste (que não interveio no contrato) e os pais, com requerimento assinado por solicitador. Avalie a legitimidade e o patrocínio.',
+    'Pedro, como devedor no título, é parte legítima (art. 53.º do CPC, n.º 1). Os pais, como terceiros donos do bem hipotecado, também o são, porque o banco quer executar a garantia (art. 54.º, n.º 2). A mulher de Pedro não figura no título: é parte ilegítima, podendo a comunicabilidade da dívida ser discutida apenas pelo incidente do art. 741.º, que pressupõe a execução movida só contra Pedro.',
+    'Sendo o valor superior à alçada da Relação (30.000 €), o patrocínio de advogado é obrigatório (art. 58.º, n.º 1). O requerimento subscrito por solicitador não cumpre esta exigência; o vício é sanável, devendo o exequente ser convidado a constituir advogado.'],
+  erros: [
+    'Demandar o cônjuge que não figura no título, em vez de usar o art. 741.º.',
+    'Esquecer que o terceiro dono do bem hipotecado pode ser executado diretamente.',
+    'Aplicar as regras do patrocínio do processo declarativo sem atender ao art. 58.º.'
+  ],
+  artigos: ['art. 638.º do CC', 'art. 53.º do CPC', 'art. 54.º do CPC', 'art. 56.º do CPC', 'art. 58.º do CPC', 'art. 726.º do CPC', 'art. 729.º do CPC', 'art. 741.º do CPC']
+};
+
+GUIAS.pex.conj = {
+  sub: 'Execução e cônjuges: penhora de bens comuns e separação de bens, comunicabilidade da dívida invocada pelo exequente ou pelo executado, e o caso das sentenças.',
+  ideia: 'Quando só um dos cônjuges é executado, a pergunta é: que bens podem ser penhorados? Primeiro, os bens próprios do executado e a sua meação nos bens comuns. Se se penhorarem bens comuns, o cônjuge é citado para pedir a separação de bens. E se a dívida for, na realidade, comum? O CPC permite discuti-lo na própria execução, mas só se o título não for uma sentença: aí, quem quisesse vincular o outro cônjuge devia tê-lo trazido à ação declarativa.',
+  conceitos: [
+    ['Penhora de bens comuns', 'Em execução contra um só cônjuge, se forem penhorados bens comuns por falta de bens próprios suficientes, o outro cônjuge é citado para, em 20 dias, requerer a separação de bens ou provar que ela já foi pedida; caso contrário, a execução prossegue sobre os bens comuns (art. 740.º do CPC, n.º 1). Requerida a separação, a execução suspende-se até à partilha (n.º 2).'],
+    ['Comunicabilidade alegada pelo exequente', 'Se o título não for uma sentença, o exequente pode sustentar, com fundamentos, que a dívida é comum, no requerimento executivo ou até ao início das diligências de venda (art. 741.º, n.º 1). O cônjuge é citado para, em 20 dias, declarar se aceita a comunicabilidade; se nada disser, a dívida considera-se comum (n.º 2).'],
+    ['Comunicabilidade alegada pelo executado', 'Penhorados bens próprios do executado, pode este, na oposição à penhora, alegar que a dívida (de título diverso de sentença) é comum e indicar os bens comuns penhoráveis (art. 742.º, n.º 1).'],
+    ['Dívidas comuns', 'São da responsabilidade de ambos as dívidas previstas no art. 1691.º do CC, como as contraídas por um dos cônjuges para ocorrer aos encargos normais da vida familiar ou em proveito comum do casal, nos limites dos seus poderes de administração.'],
+    ['Citação do cônjuge após a penhora', 'O cônjuge é citado se a penhora recair sobre imóveis ou estabelecimento que o executado não possa alienar livremente, ou no caso do art. 740.º (art. 786.º, n.º 1, alínea a)).']
+  ],
+  regime: [
+    ['Título judicial', 'Se o título for uma sentença condenatória só contra um dos cônjuges, não é possível usar os arts. 741.º e 742.º: a comunicabilidade devia ter sido discutida na ação declarativa, chamando o outro cônjuge, por exemplo por intervenção principal, para ficar abrangido pelo caso julgado.', ''],
+    ['Produto do trabalho', 'O salário do executado responde pelas suas dívidas próprias imediatamente, e não só subsidiariamente (art. 1696.º do CC, n.º 2, alínea c)); discute-se se, penhorado, há lugar à citação do cônjuge pelo art. 740.º.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['A execução é só contra um cônjuge?', 'Se o título abranger ambos, executam-se ambos.'],
+    ['Foram penhorados bens comuns?', 'Citação do cônjuge para separação (art. 740.º).'],
+    ['O exequente quer que a dívida seja comum?', 'Só com título extrajudicial (art. 741.º).'],
+    ['O executado quer que respondam bens comuns?', 'Na oposição à penhora, com título extrajudicial (art. 742.º).']
+  ] },
+  exemplo: ['Raquel, casada com Saul em comunhão de adquiridos, emitiu um cheque de 4.000 € para pagar eletrodomésticos para a casa de família. O cheque não teve provisão. A loja quer, desde o início da execução, que respondam os bens comuns e, se preciso, os de Saul. Como deve proceder?',
+    'O título é extrajudicial (o cheque), e a dívida foi contraída para os encargos normais da vida familiar, o que a torna comum (art. 1691.º do CC, n.º 1, alínea b)).',
+    'A loja pode executar só Raquel, alegando fundamentadamente no requerimento executivo que a dívida é comum (art. 741.º do CPC, n.º 1). Saul é citado para, em 20 dias, aceitar ou não a comunicabilidade; se nada disser, a dívida é considerada comum (n.º 2) e a execução pode prosseguir sobre os bens comuns e, subsidiariamente, sobre os bens próprios de Saul (art. 1695.º do CC, n.º 1).'],
+  erros: [
+    'Usar o art. 741.º quando o título é uma sentença.',
+    'Pensar que a falta de resposta do cônjuge torna a dívida própria do executado.',
+    'Esquecer a suspensão da execução até à partilha quando a separação é requerida.'
+  ],
+  artigos: ['art. 1691.º do CC', 'art. 1695.º do CC', 'art. 1696.º do CC', 'art. 740.º do CPC', 'art. 741.º do CPC', 'art. 742.º do CPC', 'art. 786.º do CPC']
+};
+
+GUIAS.pex.impenh = {
+  sub: 'Impenhorabilidade absoluta, relativa e parcial, penhora de salários e saldos bancários, proporcionalidade e habitação própria permanente, penhora de créditos e de quotas em bens indivisos.',
+  ideia: 'Respondem pela dívida todos os bens penhoráveis do devedor (art. 735.º do CPC, n.º 1), mas nem todos os bens são penhoráveis. A lei protege, por razões de dignidade e de subsistência, certos bens em absoluto, outros em certas circunstâncias e outros apenas em parte, como os salários. Além disso, a penhora deve ser proporcional e começar pelos bens de mais fácil realização; a casa onde o executado vive tem uma proteção reforçada.',
+  conceitos: [
+    ['Impenhorabilidade absoluta', 'Por exemplo, coisas inalienáveis, bens do domínio público, objetos de diminuto valor venal, objetos de culto público, túmulos, objetos indispensáveis a pessoas com deficiência ou ao tratamento de doentes, e animais de companhia (art. 736.º do CPC).'],
+    ['Impenhorabilidade relativa', 'Por exemplo, instrumentos de trabalho indispensáveis à profissão do executado, salvo se ele os indicar à penhora, se a dívida for do seu preço ou reparação, ou se forem penhorados como elementos de um estabelecimento (art. 737.º, n.º 2).'],
+    ['Salários', 'São impenhoráveis dois terços da parte líquida (art. 738.º, n.º 1), mas a parte protegida nunca ultrapassa três salários mínimos nem fica abaixo de um, se o executado não tiver outro rendimento (n.º 3). No dinheiro ou saldo bancário, é impenhorável o valor de um salário mínimo (n.º 5).'],
+    ['Redução ou isenção pelo juiz', 'Ponderadas as necessidades do executado e do agregado e o crédito, o juiz pode, a requerimento do executado e excecionalmente, reduzir a parte penhorável dos rendimentos por período razoável ou isentá-los até um ano (art. 738.º, n.º 6). Não há prazo fixo para este pedido, que pode resultar de alteração das circunstâncias.'],
+    ['Ordem e proporcionalidade', 'A penhora começa pelos bens de mais fácil realização e adequados ao crédito (art. 751.º, n.º 1). Pode penhorar-se um imóvel que não seja habitação própria permanente se os outros bens não satisfizerem o credor em seis meses (n.º 3).'],
+    ['Habitação própria permanente', 'Só pode ser penhorada se outros bens não pagarem a dívida em 30 meses (execuções até ao dobro da alçada da 1.ª instância) ou em 12 meses (execuções de valor superior) (art. 751.º, n.º 4).']
+  ],
+  regime: [
+    ['Bens indivisos e compropriedade', 'Na execução contra um só contitular, não se pode penhorar o próprio bem comum nem uma parte especificada dele, mas apenas o direito do executado (art. 743.º, n.º 1), salvo se os contitulares quiserem que a venda abranja todo o bem (art. 781.º).', ''],
+    ['Penhora de créditos', 'Faz-se por notificação ao devedor do executado de que o crédito passa a estar à disposição do agente de execução; o devedor deve declarar se o crédito existe e em que termos, e, se nada disser, entende-se que o reconhece (art. 773.º, n.os 1, 2 e 4). Vencida a dívida, deve depositar a importância à ordem do agente de execução, podendo ser executado nos próprios autos se não cumprir (art. 777.º).', ''],
+    ['Reação', 'A penhora ilegal, ou excessiva, combate-se pela oposição à penhora, em 10 dias (arts. 784.º e 785.º).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Bem', 'Regra', 'Artigo'], linhas: [
+    ['Animais de companhia, túmulos, objetos de culto', 'Absolutamente impenhoráveis', 'art. 736.º'],
+    ['Instrumentos de trabalho', 'Relativamente impenhoráveis', 'art. 737.º, n.º 2'],
+    ['Salário líquido', '2/3 impenhoráveis; máx. 3 SMN; mín. 1 SMN', 'art. 738.º, n.os 1 e 3'],
+    ['Saldo bancário', 'Impenhorável 1 SMN', 'art. 738.º, n.º 5'],
+    ['Habitação própria permanente', 'Só subsidiariamente (30 ou 12 meses)', 'art. 751.º, n.º 4'],
+    ['Quota em bem indiviso', 'Penhora-se o direito, não o bem', 'art. 743.º']
+  ] },
+  exemplo: ['Telma ganha 6.000 € líquidos por mês e é executada por 11.000 €. O agente de execução manda reter 4.800 € mensais. É lícito?',
+    'Em regra, só um terço do salário líquido é penhorável (art. 738.º do CPC, n.º 1), isto é, 2.000 €. Mas a impenhorabilidade tem como limite máximo três salários mínimos (n.º 3): tudo o que exceda esse valor é penhorável.',
+    'Assim, pode penhorar-se a diferença entre 6.000 € e o valor de três salários mínimos, montante que é superior a 2.000 € mas inferior a 4.800 €. A retenção de 4.800 € é excessiva, e Telma pode reagir por oposição à penhora, com fundamento na extensão com que foi realizada, no prazo de 10 dias (arts. 784.º, n.º 1, alínea a), e 785.º, n.º 1).'],
+  erros: [
+    'Aplicar sempre o limite de um terço, esquecendo o teto de três salários mínimos.',
+    'Penhorar a casa de morada do executado sem verificar os prazos do art. 751.º, n.º 4.',
+    'Penhorar o próprio bem em compropriedade quando o executado é só um dos comproprietários.',
+    'Pensar que o pedido de redução do art. 738.º, n.º 6, tem de ser feito logo após a penhora.'
+  ],
+  artigos: ['art. 735.º do CPC', 'art. 736.º do CPC', 'art. 737.º do CPC', 'art. 738.º do CPC', 'art. 743.º do CPC', 'art. 751.º do CPC', 'art. 773.º do CPC', 'art. 777.º do CPC', 'art. 781.º do CPC', 'art. 784.º do CPC', 'art. 785.º do CPC']
+};
+
+GUIAS.pex.defesa = {
+  sub: 'Meios de defesa: embargos de executado (prazo, fundamentos consoante o título, preclusão, efeito suspensivo), oposição à penhora e embargos de terceiro (incluindo o conflito entre penhora registada e compra não registada).',
+  ideia: 'O executado e os terceiros dispõem de três meios distintos. Os embargos de executado atacam a própria execução (o título, a obrigação ou os pressupostos processuais). A oposição à penhora ataca apenas a penhora de certos bens. Os embargos de terceiro servem a quem não é parte e vê atingido um direito seu. Nos casos práticos, é essencial escolher o meio certo e respeitar o prazo.',
+  conceitos: [
+    ['Embargos de executado', 'Deduzidos em 20 dias a contar da citação (art. 728.º do CPC, n.º 1); se a matéria for superveniente, o prazo conta-se do facto ou do seu conhecimento (n.º 2).'],
+    ['Fundamentos contra sentença', 'Só os do art. 729.º: inexistência ou inexequibilidade do título, falta de pressuposto processual, incerteza, inexigibilidade ou iliquidez não supridas, caso julgado anterior, facto extintivo ou modificativo posterior ao encerramento da discussão no processo declarativo e provado por documento (a prescrição pode provar-se por qualquer meio), contracrédito para compensação, entre outros.'],
+    ['Fundamentos contra outros títulos', 'Além dos do art. 729.º, aplicáveis, todos os que poderiam ser invocados como defesa numa ação declarativa (art. 731.º). Na injunção com fórmula executória, valem as limitações do art. 857.º.'],
+    ['Efeito suspensivo', 'O recebimento dos embargos só suspende a execução se o embargante prestar caução, se impugnar a assinatura de documento particular com princípio de prova, ou se impugnar a exigibilidade ou liquidação e o juiz o considerar justificado (art. 733.º, n.º 1).'],
+    ['Oposição à penhora', 'Em 10 dias após a notificação da penhora (art. 785.º, n.º 1), com fundamento na inadmissibilidade ou extensão da penhora, na penhora imediata de bens que só respondem subsidiariamente, ou na penhora de bens que não respondem pela dívida (art. 784.º, n.º 1). Só suspende a execução com caução (art. 785.º, n.º 3).'],
+    ['Embargos de terceiro', 'Quem não é parte e vê a penhora ofender a sua posse ou um direito incompatível pode embargar (art. 342.º, n.º 1), em 30 dias a contar da diligência ou do conhecimento, mas nunca depois da venda ou adjudicação dos bens (art. 344.º, n.º 2).']
+  ],
+  regime: [
+    ['Preclusão', 'Contra sentença, não podem invocar-se em embargos factos que já existiam e podiam ter sido alegados na ação declarativa: o caso julgado preclude-os. Só os factos posteriores ao encerramento da discussão são admitidos (art. 729.º, alínea g)).', ''],
+    ['Procedência dos embargos e venda', 'Se os embargos ou a oposição à penhora forem julgados procedentes depois da venda, esta fica sem efeito, salvo se a procedência for parcial e compatível com a subsistência da venda (art. 839.º, n.º 1, alínea a)).', ''],
+    ['Compra não registada contra penhora registada', 'Quem comprou o bem ao executado antes da penhora, sem registar, pode embargar de terceiro. Segundo o conceito restrito de terceiros para efeitos de registo, fixado em jurisprudência uniformizada do STJ, o exequente que penhora não é terceiro em relação ao comprador, porque a transmissão já se dera por mero efeito do contrato (art. 408.º do CC, n.º 1); os embargos procedem.', 'A posição contrária, que tem em vista a oponibilidade decorrente do registo (art. 5.º do Código do Registo Predial), deve ser referida e discutida.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Meio', 'Quem', 'Prazo', 'Ataca'], linhas: [
+    ['Embargos de executado', 'Executado', '20 dias após a citação (art. 728.º)', 'A execução (título, obrigação, pressupostos)'],
+    ['Oposição à penhora', 'Executado', '10 dias após a notificação (art. 785.º)', 'A penhora de certos bens'],
+    ['Embargos de terceiro', 'Terceiro', '30 dias, antes da venda (art. 344.º)', 'A diligência que ofende o seu direito']
+  ] },
+  exemplo: ['Vasco foi condenado por sentença a pagar 15.000 € pelo preço de móveis. Executado, quer invocar em embargos que os móveis tinham defeitos graves conhecidos logo após a compra, antes da ação declarativa. Pode fazê-lo?',
+    'Contra sentença, os fundamentos de embargos são só os do art. 729.º do CPC. A exceção de não cumprimento assenta em factos anteriores à ação declarativa e que podiam ter sido alegados na contestação.',
+    'Esses factos estão precludidos pelo caso julgado: Vasco devia tê-los alegado na ação declarativa. Só um facto extintivo ou modificativo posterior ao encerramento da discussão, provado por documento, seria admissível (art. 729.º, alínea g)). Os embargos com este fundamento improcedem.'],
+  erros: [
+    'Usar os amplos fundamentos do art. 731.º contra uma sentença.',
+    'Confundir a oposição à penhora (10 dias) com os embargos de executado (20 dias).',
+    'Pensar que os embargos suspendem sempre a execução.',
+    'Deduzir embargos de terceiro depois da venda judicial.'
+  ],
+  artigos: ['art. 408.º do CC', 'art. 342.º do CPC', 'art. 344.º do CPC', 'art. 728.º do CPC', 'art. 729.º do CPC', 'art. 731.º do CPC', 'art. 733.º do CPC', 'art. 784.º do CPC', 'art. 785.º do CPC', 'art. 839.º do CPC', 'art. 857.º do CPC']
+};
+
+GUIAS.pex.concurso = {
+  sub: 'Citações após a penhora, reclamação de créditos (garantia real e título), credor sem título, graduação (incluindo créditos do Estado e direito de retenção), extinção e renovação da execução.',
+  ideia: 'A execução portuguesa é um concurso limitado: não entram todos os credores do executado, mas apenas os que têm garantia real sobre os bens penhorados e título executivo. Concluída a penhora, são citados o cônjuge (quando necessário), os credores com garantia real e as entidades públicas, que podem reclamar os seus créditos. Os créditos são depois verificados e graduados segundo as regras do direito substantivo.',
+  conceitos: [
+    ['Citações', 'Concluída a penhora, são citados o cônjuge do executado (nos casos do art. 786.º, n.º 1, alínea a)), os credores com direito real de garantia registado ou conhecido sobre os bens penhorados (alínea b)), e ainda a Fazenda Nacional e a Segurança Social (n.º 2).'],
+    ['Requisitos da reclamação', 'Só pode reclamar o credor com garantia real sobre os bens penhorados (art. 788.º, n.º 1), munido de título exequível, em 15 dias a contar da citação (n.º 2). O crédito não precisa de estar vencido.'],
+    ['Credor sem título', 'Pode pedir que a graduação aguarde a obtenção do título; o executado é notificado para, em 10 dias, se pronunciar sobre o crédito; se o reconhecer (ou nada disser, nos termos legais), forma-se o título; se o negar, o credor tem de propor ação declarativa (art. 792.º).'],
+    ['Direito de retenção', 'Quem detém a coisa e tem um crédito resultante de despesas com ela (por exemplo, o mecânico que a reparou) goza de direito de retenção (art. 754.º do CC), que é uma garantia real: a penhora pode fazer-se, mas o retentor é citado e reclama com preferência.'],
+    ['Créditos do Estado', 'Os créditos de IMI gozam de privilégio imobiliário especial sobre o prédio a que respeitam, prevalecendo sobre a hipoteca (arts. 744.º, n.º 1, e 751.º do CC).']
+  ],
+  regime: [
+    ['Extinção e renovação', 'Paga a dívida exequenda, a execução extingue-se. O credor reclamante com crédito vencido pode, em 10 dias após a notificação da extinção, requerer a renovação da execução para ser pago pelos bens penhorados ainda não vendidos, assumindo a posição de exequente (art. 850.º do CPC, n.os 2 e 3).', ''],
+    ['Acordo de pagamento', 'O acordo de pagamento em prestações entre exequente e executado não pode prejudicar os credores reclamantes com créditos já vencidos, que podem requerer o prosseguimento da execução para satisfação dos seus créditos.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Penhora concluída', 'Apurada a situação registal dos bens.'],
+    ['Citações (art. 786.º)', 'Cônjuge, credores com garantia real, Fazenda e Segurança Social.'],
+    ['Reclamação (art. 788.º)', 'Garantia real + título; 15 dias.'],
+    ['Sem título? (art. 792.º)', 'Notificação do executado; eventual ação declarativa.'],
+    ['Graduação', 'Pela ordem das garantias no direito substantivo.']
+  ] },
+  exemplo: ['Numa execução contra Ulrico, é penhorado um prédio hipotecado a favor do Banco Delta, que perdeu a escritura do empréstimo. A Fazenda tem um crédito de IMI sobre esse prédio. Quem é citado e como se graduam os créditos?',
+    'São citados o Banco Delta, como credor hipotecário, e a Fazenda Nacional (art. 786.º do CPC); o cônjuge de Ulrico também, se o prédio não puder ser alienado livremente por ele. O Banco Delta tem garantia real mas não tem título: pode pedir que a graduação aguarde a obtenção do título, notificando-se Ulrico para reconhecer ou não o crédito (art. 792.º).',
+    'Na graduação, o crédito de IMI, com privilégio imobiliário especial, prefere à hipoteca (arts. 744.º e 751.º do CC); segue-se o crédito hipotecário do banco (se obtiver título) e, por fim, o crédito do exequente, se não tiver garantia anterior.'],
+  erros: [
+    'Admitir reclamação de credor comum, sem garantia real.',
+    'Exigir que o crédito reclamado esteja vencido.',
+    'Esquecer que o credor sem título pode usar o art. 792.º.',
+    'Graduar a hipoteca antes do privilégio imobiliário especial do IMI.'
+  ],
+  artigos: ['art. 744.º do CC', 'art. 751.º do CC', 'art. 754.º do CC', 'art. 786.º do CPC', 'art. 788.º do CPC', 'art. 792.º do CPC', 'art. 850.º do CPC']
 };
 
 /* Matéria explicada — Prática Judiciária: peças processuais cíveis e penais (texto original do LEXDESK) */
@@ -23682,6 +24028,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-pex2', data: '2026-11-29', tit: 'Processo Executivo alargado', txt: 'Oito temas novos (espécies de título, obrigação certa, exigível e líquida, competência, legitimidade e patrocínio, execução e cônjuges, impenhorabilidades, meios de defesa, reclamação e graduação de créditos), três casos práticos e 40 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-trab2', data: '2026-11-29', tit: 'Direito do Trabalho alargado', txt: 'Onze temas novos (qualificação do contrato, período experimental, contrato a termo, modalidades especiais, personalidade e parentalidade, poderes do empregador, horário e trabalho suplementar, faltas, procedimento disciplinar, justa causa e despedimento ilícito, revogação, resolução e denúncia), três casos práticos e 48 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-soc', data: '2026-11-29', tit: 'Direito das Sociedades alargado', txt: 'Oito temas novos (noção e figuras afins, constituição, personalidade e vinculação, participação social e prestações, deliberações e vícios, saída de sócios, capital e reservas, gerência e responsabilidade), três casos práticos e 45 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-leg-rn', data: '2026-11-29', tit: 'Legislação: Registo Predial, Notariado e Registo Civil', txt: 'Os Códigos do Registo Predial, do Notariado e do Registo Civil estão agora na base de legislação, com pesquisa e ligação direta a partir da matéria.', go: 'lei', bt: 'Abrir a legislação' },
@@ -25481,7 +25828,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='9b0c3d1fe44b';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='fa9a7d156172';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
