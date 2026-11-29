@@ -3469,6 +3469,7 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   TEMAS.reais = [['geral', 'Princípios e noções gerais'], ['princ', 'Princípios estruturantes e conflitos de direitos'], ['coisas', 'Coisas e animais: o objeto dos direitos reais'], ['reg', 'Registo predial'], ['terc', 'Os três terceiros protegidos'], ['posse', 'Posse'], ['posse2', 'Aquisição, perda e efeitos da posse'], ['aquis', 'Usucapião e outras formas de aquisição'], ['transm', 'Sistemas de transmissão da propriedade'], ['prop', 'Conteúdo, limites e defesa da propriedade'], ['viz', 'Relações de vizinhança'], ['compr', 'Compropriedade e propriedade horizontal'], ['menores', 'Usufruto, superfície e servidões'], ['fiduc', 'Propriedade fiduciária, resolúvel e garantias']];
   (function () { var i = TEMAS.pc.map(function (x) { return x[0]; }).indexOf('sent'); if (!TEMAS.pc.some(function (x) { return x[0] === 'custas'; })) TEMAS.pc.splice(i + 1, 0, ['custas', 'Custas processuais']); })();
   TEMAS.tgdc = [['pess', 'Pessoas e personalidade'], ['perso', 'Direitos de personalidade'], ['acomp', 'Regime do maior acompanhado'], ['patr', 'Objeto da relação jurídica e património'], ['coisas', 'Coisas'], ['facto', 'Factos jurídicos e classificação dos negócios'], ['aquis', 'Aquisição, modificação e extinção de direitos'], ['neg', 'Declaração negocial e forma'], ['contr', 'Formação do contrato e cláusulas contratuais gerais'], ['vic', 'Vícios da vontade'], ['vic2', 'Outras perturbações da declaração'], ['obj', 'Objeto negocial e negócios usurários'], ['inval', 'Invalidade do negócio'], ['repr', 'Representação, condição e termo'], ['clau', 'Cláusula modal, cláusula penal e alteração das circunstâncias'], ['tempo', 'Prescrição e caducidade'], ['exerc', 'Exercício e prova dos direitos']];
+  TEMAS.fisc = [['princ', 'Princípios e fontes'], ['rel', 'Relação jurídica tributária'], ['proc', 'Procedimento e garantias'], ['garnimp', 'Garantias não impugnatórias'], ['aval', 'Avaliação indireta e revisão da matéria coletável'], ['recl', 'Reclamação graciosa e recurso hierárquico'], ['rev', 'Revisão do ato tributário e correção de erros'], ['cont', 'Contencioso e execução fiscal'], ['impug', 'Impugnação judicial'], ['arb', 'Arbitragem tributária'], ['exec', 'Execução fiscal e oposição'], ['imp', 'Impostos em especial']];
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -5208,6 +5209,80 @@ var CASOS_MODELO = {
     ['Cláusula geral antiabuso', 'fisc', 'Norma que permite à Administração desconsiderar construções artificiais feitas para obter vantagens fiscais contrárias ao fim da lei.', 'art. 38.º da LGT', []],
     ['Informação vinculativa', 'fisc', 'Resposta da Administração tributária a um pedido do contribuinte sobre a qualificação fiscal de factos concretos, que a vincula.', 'art. 68.º da LGT', []]
   ].forEach(function (g) { GLOSS.push(g); });
+})();
+
+/* ---------- DIREITO FISCAL: casos e questões sobre garantias dos contribuintes (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'fisc', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'fisc', t: t, q: q, o: o, a: 0, e: e }); }
+
+  C('caso-fisc4', 'O iate e o rendimento declarado',
+    'Xavier declarou em IRS, em 2024, um rendimento de 18 000 euros. No mesmo ano, comprou um barco de recreio de 90 000 euros e um automóvel de 70 000 euros. A AT fixou-lhe o rendimento por métodos indiretos com base no rendimento padrão. Xavier afirma que os bens foram comprados com o dinheiro de uma herança da avó e quer reagir.',
+    ['Estavam reunidos os pressupostos da avaliação indireta?', 'Como pode Xavier afastar a presunção?', 'Que meio de reação deve usar, e com que efeito?'],
+    ['Manifestações de fortuna e desproporção superior a 30 % (art. 89.º-A da LGT).', 'Prova de que a fortuna tem outra fonte (art. 89.º-A, n.os 3 e 4).', 'Recurso direto para o tribunal tributário (art. 146.º-B do CPPT), e não pedido de revisão.'],
+    [['O barco e o automóvel são manifestações de fortuna da tabela legal, e o rendimento declarado fica muito aquém do rendimento padrão que esses bens fazem presumir: a desproporção é superior a 30 %. Verificam-se os pressupostos do art. 89.º-A, n.º 1, e do art. 87.º, n.º 1, al. d), da LGT. A AT tinha de fundamentar especificamente a decisão (art. 77.º, n.º 4, da LGT).'],
+      ['Xavier afasta a tributação se provar que a fortuna tem outra fonte, por exemplo a herança, com a escritura de habilitação, a relação de bens e o rasto bancário dos valores recebidos. Feita essa prova, não lhe é imputado como rendimento da categoria G o valor do rendimento padrão (art. 89.º-A, n.º 4, da LGT).'],
+      ['Nas manifestações de fortuna não há pedido de revisão da matéria coletável. Xavier recorre diretamente para o tribunal tributário, em processo urgente e com efeito suspensivo (art. 146.º-B do CPPT). Se usasse o pedido de revisão do art. 91.º da LGT, escolheria o meio errado.']]);
+
+  C('caso-fisc5', 'A autoliquidação errada e a arbitragem',
+    'A Zéfiro, S.A., apresentou em maio de 2024 a declaração de IRC de 2023, autoliquidando imposto sobre um ganho que, entende agora, estava isento. Em outubro de 2025 decide reagir. Apresenta reclamação graciosa, que é expressamente indeferida em fevereiro de 2026. A empresa hesita entre recorrer hierarquicamente, impugnar judicialmente ou recorrer à arbitragem.',
+    ['A reclamação foi apresentada a tempo? Era obrigatória?', 'Quais os prazos para cada um dos meios seguintes?', 'Que consequências tem optar pela arbitragem?'],
+    ['Reclamação necessária em caso de autoliquidação (art. 131.º do CPPT).', 'Recurso hierárquico (art. 66.º do CPPT), impugnação (art. 102.º do CPPT) e arbitragem (DL n.º 10/2011).', 'Efeitos do pedido arbitral e preclusão dos outros meios.'],
+    [['Em caso de erro na autoliquidação, a impugnação depende de reclamação graciosa prévia, a apresentar em 2 anos após a declaração (art. 131.º, n.º 1, do CPPT). A declaração foi apresentada em maio de 2024; a reclamação, em outubro de 2025, está dentro do prazo. Era obrigatória, salvo se a questão fosse só de direito e a empresa tivesse seguido orientações genéricas da AT (n.º 3).'],
+      ['Do indeferimento expresso cabe: recurso hierárquico em 30 dias (art. 66.º, n.º 2, do CPPT); impugnação judicial em três meses (art. 102.º, n.º 1, al. e), do CPPT); ou pedido de constituição de tribunal arbitral em 90 dias (art. 10.º do DL n.º 10/2011). Se recorrer hierarquicamente e o recurso não for decidido em 60 dias, pode depois impugnar ou recorrer à arbitragem a contar do indeferimento tácito.'],
+      ['A arbitragem é rápida (decisão, em princípio, em seis meses) e especializada. Mas a decisão é praticamente irrecorrível. Ao apresentar o pedido, a empresa deixa de poder usar outros meios contra o mesmo ato (DL n.º 10/2011, art. 13.º, n.º 4). Para suspender uma eventual execução, terá de prestar garantia, tal como na impugnação.']]);
+
+  C('caso-fisc6', 'A penhora da casa e a reversão',
+    'Bruno, ex-gerente da Cerâmica Delta, Lda., foi citado em 2026, por reversão, para pagar dívidas de IRC de 2019 da sociedade. A empresa tinha bens que nunca foram excutidos. Dois dias depois da citação, o serviço de finanças penhorou-lhe a casa de morada de família. Bruno quer reagir a tudo.',
+    ['Pode Bruno opor-se à execução? Com que fundamentos e em que prazo?', 'Como reage à penhora da casa?', 'Pode ainda discutir a legalidade da liquidação de IRC?'],
+    ['Responsabilidade subsidiária e benefício da excussão prévia (art. 23.º da LGT).', 'Oposição à execução (arts. 203.º e 204.º do CPPT).', 'Reclamação dos atos do órgão de execução fiscal (arts. 276.º a 278.º do CPPT) e impugnação pelo responsável (art. 102.º, n.º 1, al. c)).'],
+    [['Bruno pode deduzir oposição no prazo de 30 dias após a citação (art. 203.º, n.º 1, al. a), do CPPT). Pode invocar a ilegitimidade (art. 204.º, n.º 1, al. b)), se não exerceu a gerência de facto ou se não estão reunidos os pressupostos da reversão. É o caso aqui, porque a responsabilidade subsidiária exige a fundada insuficiência dos bens do devedor originário, e a sociedade tinha bens não excutidos (art. 23.º, n.os 2 e 3, da LGT). Pode ainda invocar a prescrição de dívidas de 2019, se estiver verificada (al. d)).'],
+      ['A penhora é um ato do órgão de execução fiscal que afeta os seus direitos. Bruno pode reclamar para o juiz em 10 dias (arts. 276.º e 277.º do CPPT). Como a penhora incidiu sobre bens de um responsável subsidiário antes de esgotados os do devedor originário, e sobre a habitação própria, há fundamento para invocar prejuízo irreparável, e a reclamação deve subir de imediato ao tribunal (art. 278.º, n.º 3, do CPPT).'],
+      ['Sim. O responsável subsidiário pode impugnar a liquidação nos três meses seguintes à citação (art. 102.º, n.º 1, al. c), do CPPT), ou reclamar graciosamente. A legalidade da liquidação não deve ser discutida na oposição, que tem fundamentos taxativos.']]);
+
+  N('garnimp', 'fsb1', 'O procedimento tributário deve, em regra, ser concluído em:', ['Quatro meses', 'Oito dias', 'Seis meses', 'Um ano'], 'Art. 57.º, n.º 1, da LGT; findo o prazo, presume-se o indeferimento.');
+  N('garnimp', 'fsb2', 'Se a notificação de uma liquidação omitir a fundamentação, o contribuinte pode:', ['Requerer, em 30 dias ou no prazo do meio de reação se inferior, a notificação dos requisitos omitidos', 'Considerar a liquidação inexistente', 'Pedir indemnização ao funcionário', 'Nada fazer, pois o vício é irrelevante'], 'Art. 37.º do CPPT; o prazo de reação conta-se da nova notificação.');
+  N('garnimp', 'fsb3', 'São devidos juros indemnizatórios quando:', ['Se apurar erro imputável aos serviços de que resultou pagamento superior ao devido', 'O contribuinte paga fora de prazo', 'O contribuinte pede prestações', 'Há qualquer reclamação, ainda que improcedente'], 'Art. 43.º, n.º 1, da LGT.');
+  N('garnimp', 'fsb4', 'O direito de audição é dispensado quando:', ['A liquidação se baseia na declaração do contribuinte', 'A dívida é elevada', 'O contribuinte é uma sociedade', 'A AT tem pressa'], 'Art. 60.º, n.º 2, al. a), da LGT.');
+  N('aval', 'fsb5', 'Em regra, a matéria tributável é avaliada:', ['Diretamente, segundo os critérios de cada imposto', 'Indiretamente, por presunções', 'Por acordo com a AT', 'Pelo tribunal'], 'Art. 81.º, n.º 1, da LGT.');
+  N('aval', 'fsb6', 'O pedido de revisão da matéria coletável fixada por métodos indiretos deve ser apresentado em:', ['30 dias, com indicação do perito do contribuinte', '120 dias', '3 meses', '10 dias'], 'Art. 91.º, n.º 1, da LGT.');
+  N('aval', 'fsb7', 'Havendo acordo entre peritos no procedimento de revisão:', ['Não pode ser invocada na impugnação a ilegalidade da avaliação indireta', 'A liquidação fica anulada', 'O contribuinte não paga imposto', 'Abre-se um prazo para arbitragem obrigatória'], 'Art. 86.º, n.º 4, da LGT.');
+  N('aval', 'fsb8', 'Nas manifestações de fortuna, a decisão de avaliação indireta é contestada por:', ['Recurso direto para o tribunal tributário, com efeito suspensivo', 'Pedido de revisão da matéria coletável', 'Reclamação graciosa obrigatória', 'Recurso para o Ministro das Finanças'], 'Art. 146.º-B do CPPT.');
+  N('aval', 'fsb9', 'Quem tem o ónus de provar os pressupostos da avaliação indireta?', ['A Autoridade Tributária', 'O contribuinte', 'O perito independente', 'O tribunal'], 'Art. 74.º, n.º 3, da LGT.');
+  N('recl', 'fsb10', 'O prazo geral da reclamação graciosa é de:', ['120 dias', '30 dias', '3 meses', '2 anos'], 'Art. 70.º, n.º 1, do CPPT.');
+  N('recl', 'fsb11', 'Em caso de erro na autoliquidação, a reclamação graciosa prévia deve ser apresentada:', ['Em 2 anos após a apresentação da declaração', 'Em 30 dias', 'Em 120 dias após o pagamento', 'Não é necessária'], 'Art. 131.º, n.º 1, do CPPT.');
+  N('recl', 'fsb12', 'A reclamação de um pagamento por conta não decidida em 90 dias:', ['Considera-se tacitamente deferida', 'Considera-se tacitamente indeferida', 'Caduca', 'É remetida a tribunal'], 'Art. 133.º, n.º 4, do CPPT.');
+  N('recl', 'fsb13', 'O recurso hierárquico é interposto:', ['Em 30 dias, perante o autor do ato, e dirigido ao mais elevado superior hierárquico', 'Em 120 dias, diretamente no ministério', 'Em 3 meses, no tribunal', 'Em 10 dias, no serviço de finanças'], 'Art. 66.º, n.º 2, do CPPT.');
+  N('recl', 'fsb14', 'Os recursos hierárquicos em matéria tributária têm, em regra:', ['Natureza facultativa e efeito devolutivo', 'Natureza necessária e efeito suspensivo', 'Natureza facultativa e efeito suspensivo', 'Natureza necessária e efeito devolutivo'], 'Art. 67.º, n.º 1, do CPPT.');
+  N('rev', 'fsb15', 'A revisão oficiosa com fundamento em erro imputável aos serviços pode ser feita:', ['Durante quatro anos após a liquidação, ou sem limite enquanto o imposto não for pago', 'Só no prazo da reclamação', 'Em dez anos', 'Apenas por decisão judicial'], 'Art. 78.º, n.º 1, da LGT.');
+  N('rev', 'fsb16', 'Para efeitos de revisão, a injustiça é notória quando:', ['For ostensiva e inequívoca', 'For comunicada à imprensa', 'Ultrapassar 10 000 euros', 'Resultar de negligência do contribuinte'], 'Art. 78.º, n.º 5, da LGT.');
+  N('rev', 'fsb17', 'O pedido do contribuinte para que a AT faça a revisão oficiosa:', ['Interrompe o prazo da revisão', 'Suspende sempre a execução', 'É irrelevante', 'Só vale se feito por advogado'], 'Art. 78.º, n.º 7, da LGT.');
+  N('rev', 'fsb18', 'O pedido de correção de erros materiais da AT deve ser feito em:', ['10 dias após o conhecimento do ato', '120 dias', '4 anos', '30 dias após o pagamento'], 'Art. 95.º-B, n.º 2, do CPPT; não suspende os prazos dos outros meios.');
+  N('impug', 'fsb19', 'O prazo da impugnação judicial é de:', ['Três meses', '120 dias', '90 dias', '30 dias'], 'Art. 102.º, n.º 1, do CPPT.');
+  N('impug', 'fsb20', 'A impugnação judicial suspende a execução fiscal:', ['Se for prestada garantia adequada', 'Sempre, automaticamente', 'Nunca', 'Só se o valor for baixo'], 'Art. 103.º, n.º 4, do CPPT.');
+  N('impug', 'fsb21', 'Na impugnação, a falta de contestação da Fazenda Pública:', ['Não equivale a confissão dos factos', 'Equivale a confissão dos factos', 'Determina a procedência automática', 'Determina a extinção do processo'], 'O crédito tributário é indisponível.');
+  N('impug', 'fsb22', 'Na sentença de impugnação, o juiz aprecia em primeiro lugar:', ['Os vícios que geram inexistência ou nulidade do ato', 'Os vícios de forma', 'As questões de custas', 'O valor da causa'], 'Só depois aprecia os vícios de anulação.');
+  N('arb', 'fsb23', 'O pedido de constituição de tribunal arbitral tributário é apresentado, em regra, em:', ['90 dias', '3 meses', '120 dias', '30 dias'], 'Art. 10.º do DL n.º 10/2011.');
+  N('arb', 'fsb24', 'Os árbitros tributários decidem:', ['Aplicando o direito vigente, nunca a equidade', 'Segundo a equidade', 'Segundo o costume', 'Segundo as orientações da AT'], 'Princípio da arbitragem tributária.');
+  N('arb', 'fsb25', 'A decisão arbitral tributária deve, em princípio, ser proferida em:', ['Seis meses', 'Um mês', 'Dois anos', 'Quatro meses'], 'Art. 21.º do DL n.º 10/2011, com prorrogações limitadas.');
+  N('exec', 'fsb26', 'A oposição à execução fiscal deve ser deduzida em:', ['30 dias a contar da citação pessoal ou da primeira penhora', '10 dias', '3 meses', '120 dias'], 'Art. 203.º, n.º 1, do CPPT.');
+  N('exec', 'fsb27', 'É fundamento de oposição à execução:', ['A prescrição da dívida exequenda', 'A ilegalidade da liquidação, havendo meio de impugnação', 'O desacordo com a política fiscal', 'A falta de liquidez momentânea'], 'Art. 204.º, n.º 1, al. d), do CPPT.');
+  N('exec', 'fsb28', 'A reclamação das decisões do órgão de execução fiscal é apresentada em:', ['10 dias após a notificação', '30 dias', '3 meses', '120 dias'], 'Art. 277.º, n.º 1, do CPPT.');
+  N('exec', 'fsb29', 'A reclamação do art. 276.º do CPPT sobe imediatamente ao tribunal quando:', ['Se funda em prejuízo irreparável, por exemplo penhora ilegal', 'O valor é elevado', 'O executado o pede', 'Sempre'], 'Art. 278.º, n.º 3, do CPPT.');
+  N('exec', 'fsb30', 'O processo de execução fiscal tem natureza:', ['Judicial, com participação da AT nos atos não jurisdicionais', 'Puramente administrativa', 'Arbitral', 'Privada'], 'Art. 103.º, n.º 1, da LGT.');
+
+  [
+    ['Indeferimento tácito', 'fisc', 'Presunção de indeferimento quando a AT não decide no prazo legal, que permite ao contribuinte reagir.', 'art. 57.º da LGT', []],
+    ['Avaliação indireta', 'fisc', 'Determinação da matéria tributável por indícios e presunções, admitida só nos casos previstos na lei.', 'art. 87.º da LGT', ['métodos indiretos']],
+    ['Manifestações de fortuna', 'fisc', 'Bens de valor elevado que fazem presumir um rendimento padrão superior ao declarado.', 'art. 89.º-A da LGT', []],
+    ['Pedido de revisão da matéria coletável', 'fisc', 'Debate entre peritos para obter acordo sobre a matéria fixada por métodos indiretos; condição da impugnação da quantificação.', 'art. 91.º da LGT', []],
+    ['Reclamação graciosa', 'fisc', 'Pedido à própria AT de anulação de um ato tributário, sem custas e em 120 dias.', 'art. 70.º do CPPT', []],
+    ['Revisão oficiosa', 'fisc', 'Poder-dever da AT de corrigir atos com erro imputável aos serviços, durante quatro anos, ou sem limite enquanto o imposto estiver por pagar.', 'art. 78.º da LGT', []],
+    ['Erro imputável aos serviços', 'fisc', 'Erro de facto ou de direito da AT que não resulta de informação ou declaração do contribuinte.', 'art. 43.º da LGT', []],
+    ['Arbitragem tributária', 'fisc', 'Meio alternativo à impugnação, perante árbitros do CAAD, com decisão em seis meses e recursos muito limitados.', 'DL n.º 10/2011', ['CAAD']],
+    ['Oposição à execução fiscal', 'fisc', 'Meio de defesa do executado, com fundamentos taxativos, a deduzir em 30 dias.', 'art. 204.º do CPPT', []],
+    ['Execução prévia', 'fisc', 'Privilégio da AT de cobrar coercivamente com base em título por si emitido, sem sentença prévia.', 'art. 148.º do CPPT', []]
+  ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 })();
 
 /* ---------- DIREITO INTERNACIONAL PÚBLICO: casos práticos com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
@@ -9042,6 +9117,261 @@ GUIAS.fisc = {
     erros: ['Dizer que o IVA é suportado pela empresa: é suportado pelo consumidor final, sendo a empresa quem o entrega ao Estado.', 'Esquecer que os rendimentos de atos ilícitos também são tributados (art. 1.º do CIRS e do CIRC).', 'Confundir IMI (anual, sobre a propriedade) com IMT (sobre a transmissão).'],
     artigos: ['art. 104.º da CRP', 'art. 1.º do CIRS', 'art. 69.º do CIRS', 'art. 1.º do CIRC', 'art. 87.º do CIRC', 'art. 1.º do CIVA', 'art. 2.º do CIVA', 'art. 18.º do CIVA']
   }
+};
+
+/* Matéria explicada — Direito Fiscal, garantias dos contribuintes (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.fisc = GUIAS.fisc || {};
+
+GUIAS.fisc.garnimp = {
+  sub: 'Garantias não impugnatórias: os princípios que vinculam a Autoridade Tributária e os direitos do contribuinte à informação, à fundamentação, à notificação, a juros indemnizatórios e ao pagamento em prestações.',
+  ideia: 'Antes de impugnar, o contribuinte já está protegido. A Autoridade Tributária (AT) tem de agir segundo princípios que limitam o seu poder, e o contribuinte tem direitos que pode exercer em qualquer procedimento. Estas garantias chamam-se «não impugnatórias» porque não servem para atacar um ato concreto: servem para que a relação com o Fisco seja leal, transparente e controlável. A sua violação, porém, é muitas vezes o fundamento de uma impugnação posterior.',
+  conceitos: [
+    ['Princípios do procedimento', 'A AT prossegue o interesse público segundo os princípios da legalidade, igualdade, proporcionalidade, justiça, imparcialidade e celeridade, respeitando as garantias dos contribuintes (art. 55.º da LGT; art. 266.º da CRP).'],
+    ['Princípio da decisão', 'A AT não pode ignorar os pedidos, reclamações ou queixas que lhe cheguem sobre matérias da sua competência: tem de responder (art. 56.º, n.º 1, da LGT). Não há dever de decidir quando já se pronunciou há menos de dois anos sobre pedido igual do mesmo autor, ou quando passou o prazo de revisão do ato (n.º 2).'],
+    ['Prazos e indeferimento tácito', 'O procedimento deve terminar em quatro meses, e os atos em oito dias. Os prazos são contínuos e contam-se pelo art. 279.º do CC (art. 57.º, n.os 1 a 3, da LGT). Passados os quatro meses sem decisão, presume-se o indeferimento, o que abre a via do recurso hierárquico, da impugnação ou da arbitragem (n.º 5).'],
+    ['Inquisitório', 'A AT deve fazer todas as diligências necessárias para descobrir a verdade material, sem ficar limitada pelo que o contribuinte pediu (art. 58.º da LGT).'],
+    ['Colaboração e boa-fé', 'AT e contribuintes devem colaborar reciprocamente, e presume-se a boa-fé de ambos (art. 59.º, n.os 1 e 2, da LGT). A AT tem de informar, publicar orientações genéricas, prestar informações vinculativas e esclarecer dúvidas (n.º 3).'],
+    ['Participação (audição prévia)', 'O contribuinte tem direito a ser ouvido antes da liquidação, antes do indeferimento de pedidos e reclamações, antes da revogação de benefícios e antes da conclusão do relatório de inspeção (art. 60.º, n.º 1, da LGT). Os elementos novos que trouxer têm de ser considerados na fundamentação da decisão.']
+  ],
+  regime: [
+    ['Direito à informação', 'O contribuinte pode saber o andamento dos procedimentos que lhe digam respeito, conhecer as decisões e aceder aos arquivos administrativos (art. 268.º, n.os 1 e 2, da CRP; art. 67.º da LGT).', ''],
+    ['Direito à fundamentação', 'As decisões são fundamentadas com uma exposição sucinta das razões de facto e de direito, podendo remeter para pareceres ou relatórios anteriores (art. 77.º, n.º 1, da LGT). Os atos tributários podem ser fundamentados sumariamente, mas têm de indicar as normas aplicadas, a qualificação e quantificação dos factos e as operações de cálculo (n.º 2).', ''],
+    ['Direito à notificação', 'Os atos que afetem os direitos do contribuinte só produzem efeitos depois de validamente notificados. A notificação tem de dar a conhecer a decisão, as suas razões e as vias e prazos de reação ao dispor do contribuinte.', 'Se a notificação omitir a fundamentação ou os meios de reação, o contribuinte pode, em 30 dias (ou no prazo do meio de reação, se for inferior), pedir que lhe sejam notificados os elementos em falta ou que lhe seja passada certidão. O prazo de reação conta-se então dessa nova notificação (art. 37.º, n.os 1 e 2, do CPPT).'],
+    ['Juros indemnizatórios', 'São devidos quando, em reclamação graciosa ou impugnação, se apura um erro imputável aos serviços de que resultou um pagamento superior ao devido. Também há erro imputável aos serviços quando o contribuinte seguiu as orientações genéricas publicadas pela AT (art. 43.º, n.os 1 e 2, da LGT).', ''],
+    ['Pagamento em prestações', 'Quem não consiga pagar de uma vez pode requerer o pagamento em prestações, salvo quanto a quantias retidas na fonte ou repercutidas a terceiros (art. 42.º da LGT). O regime concreto consta do CPPT.', ''],
+    ['Reconstituição da legalidade', 'Se o contribuinte ganhar, total ou parcialmente, a AT tem de reconstituir a situação que existiria sem a ilegalidade, incluindo os juros indemnizatórios, no prazo de 60 dias (art. 100.º da LGT).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Garantia', 'Conteúdo', 'Base'], linhas: [
+    ['Decisão', 'Dever de responder; indeferimento tácito aos 4 meses', 'arts. 56.º e 57.º LGT'],
+    ['Inquisitório', 'Procurar a verdade material', 'art. 58.º LGT'],
+    ['Colaboração', 'Informação, orientações, informações vinculativas', 'art. 59.º LGT'],
+    ['Audição prévia', 'Pronúncia sobre o projeto de decisão', 'art. 60.º LGT'],
+    ['Fundamentação', 'Razões de facto e de direito', 'art. 77.º LGT'],
+    ['Juros indemnizatórios', 'Erro imputável aos serviços', 'art. 43.º LGT']
+  ] },
+  exemplo: ['Patrício recebe uma liquidação adicional de IRS sem qualquer explicação sobre as correções feitas. Não foi ouvido antes. Tem 25 dias de prazo restante para reclamar.',
+    'A falta de audição prévia antes da liquidação viola o art. 60.º, n.º 1, al. a), da LGT. A falta de fundamentação viola o art. 77.º, n.º 2, da LGT. Ambos são vícios de forma que podem fundamentar a reclamação graciosa ou a impugnação.',
+    'Antes disso, Patrício pode usar o art. 37.º do CPPT: requerer, dentro dos 25 dias que lhe restam para reclamar (por ser inferior aos 30 dias), a notificação dos fundamentos em falta. O prazo para reclamar só começa a contar quando receber essa nova notificação, e ele poderá então reagir conhecendo as razões da liquidação.'],
+  erros: [
+    'Esquecer que o silêncio da AT por quatro meses vale como indeferimento tácito para efeitos de reação.',
+    'Não usar o art. 37.º do CPPT quando a notificação está incompleta, deixando correr o prazo.',
+    'Confundir juros indemnizatórios (pagos pela AT) com juros compensatórios ou de mora (pagos pelo contribuinte).',
+    'Ignorar a dispensa de audição quando a liquidação se baseia na declaração do próprio contribuinte (art. 60.º, n.º 2, da LGT).'
+  ],
+  artigos: ['art. 268.º da CRP', 'art. 42.º da LGT', 'art. 43.º da LGT', 'art. 55.º da LGT', 'art. 56.º da LGT', 'art. 57.º da LGT', 'art. 58.º da LGT', 'art. 59.º da LGT', 'art. 60.º da LGT', 'art. 77.º da LGT', 'art. 100.º da LGT', 'art. 37.º do CPPT']
+};
+
+GUIAS.fisc.aval = {
+  sub: 'Avaliação direta e indireta da matéria tributável, situações que permitem métodos indiretos, manifestações de fortuna, acréscimos patrimoniais injustificados e o pedido de revisão da matéria coletável.',
+  ideia: 'Em regra, o imposto incide sobre o rendimento real, apurado com base na contabilidade e nas declarações. Só em casos taxativos a AT pode estimar a matéria tributável por indícios e presunções: é a avaliação indireta. Porque se afasta do rendimento real, exige fundamentação reforçada e tem um meio de defesa próprio, o pedido de revisão da matéria coletável. Este pedido é condição necessária para depois impugnar a quantificação em tribunal.',
+  conceitos: [
+    ['Avaliação direta como regra', 'A matéria tributável avalia-se diretamente segundo as regras de cada imposto. A avaliação indireta só é possível nos casos e condições expressamente previstos na lei (art. 81.º, n.º 1, da LGT).'],
+    ['Casos de avaliação indireta', 'Regime simplificado; impossibilidade de quantificar direta e exatamente a matéria tributável; afastamento injustificado dos indicadores objetivos; manifestações de fortuna desproporcionadas face ao rendimento declarado; acréscimos de património superiores a 100 000 euros sem declaração ou com divergência injustificada (art. 87.º, n.º 1, da LGT).'],
+    ['Impossibilidade de quantificação direta', 'Resulta de anomalias graves que inviabilizem o apuramento: falta ou insuficiência de contabilidade, recusa de a exibir, destruição ou falsificação de documentos, existência de contabilidades paralelas (art. 88.º da LGT).'],
+    ['Manifestações de fortuna', 'Há avaliação indireta quando falte a declaração e o contribuinte evidencie bens de luxo, ou quando o rendimento declarado fique mais de 30 % abaixo do rendimento padrão que esses bens fazem presumir (art. 89.º-A, n.º 1, da LGT). A tabela legal inclui, por exemplo, imóveis, automóveis, barcos e aeronaves acima de certos valores, e suprimentos ou empréstimos elevados.'],
+    ['Prova em contrário', 'O contribuinte afasta a presunção demonstrando que declarou o que realmente ganhou, ou que os bens foram pagos com dinheiro de outra origem (herança, doação, venda de bens). Não o fazendo, a diferença é tributada em IRS como rendimento da categoria G (art. 89.º-A, n.º 4, da LGT).']
+  ],
+  regime: [
+    ['Fundamentação reforçada', 'A decisão de aplicar métodos indiretos tem de indicar especificamente os motivos que impediram a avaliação direta e os critérios usados para a estimativa (art. 77.º, n.º 4, da LGT). Cabe à AT provar os pressupostos da avaliação indireta (art. 74.º, n.º 3, da LGT).', ''],
+    ['Pedido de revisão da matéria coletável', 'Requerimento fundamentado, apresentado em 30 dias a contar da notificação da decisão, com indicação do perito do contribuinte (art. 91.º, n.º 1, da LGT). Suspende a liquidação (n.º 2). Consiste num debate entre o perito do contribuinte e o da AT, eventualmente com um perito independente, para chegar a acordo sobre o valor (art. 92.º, n.º 1).', 'O procedimento deve ficar concluído em 30 dias a contar do seu início (art. 92.º, n.º 2).'],
+    ['Com acordo e sem acordo', 'Havendo acordo, liquida-se o imposto com base no valor acordado, e já não se pode invocar na impugnação a ilegalidade da avaliação (art. 86.º, n.º 4, da LGT). Sem acordo, decide o órgão competente, e a liquidação pode ser impugnada com fundamento em qualquer ilegalidade da avaliação.', ''],
+    ['Reclamação necessária', 'Se o contribuinte quiser discutir a quantificação ou os pressupostos da avaliação indireta, tem de passar primeiro pelo pedido de revisão: sem ele, a impugnação judicial com esse fundamento não é admitida (art. 86.º, n.º 5, da LGT).', 'A avaliação indireta não é impugnável diretamente, salvo se não der origem a liquidação (art. 86.º, n.º 3).'],
+    ['Manifestações de fortuna: via própria', 'Nas situações do art. 89.º-A da LGT não há pedido de revisão. A decisão é recorrível diretamente para o tribunal tributário, com efeito suspensivo, em processo urgente (art. 146.º-B do CPPT).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Pressuposto', 'Há um dos casos do art. 87.º da LGT? A AT provou-o (art. 74.º, n.º 3)?'],
+    ['Fundamentação', 'Estão indicados os motivos e os critérios (art. 77.º, n.º 4, da LGT)?'],
+    ['Via de reação', 'Regra: pedido de revisão em 30 dias (art. 91.º). Manifestações de fortuna: recurso direto (art. 146.º-B do CPPT)'],
+    ['Debate de peritos', 'Acordo ou falta de acordo (art. 92.º da LGT)'],
+    ['Impugnação', 'Só depois do pedido de revisão, se o fundamento for a quantificação (art. 86.º, n.º 5)']
+  ] },
+  exemplo: ['A AT inspeciona a empresa de Quitéria, verifica que não existe contabilidade organizada nem faturas de compras e fixa o lucro tributável por métodos indiretos. Quitéria acha o valor exagerado e quer ir diretamente para tribunal.',
+    'A falta de elementos de contabilidade que inviabiliza o apuramento direto permite a avaliação indireta (arts. 87.º, n.º 1, al. b), e 88.º, al. a), da LGT), desde que a AT fundamente a decisão e os critérios usados (art. 77.º, n.º 4).',
+    'Como Quitéria contesta a quantificação, tem de apresentar primeiro o pedido de revisão da matéria coletável, em 30 dias, indicando o seu perito (art. 91.º da LGT). Sem esse passo, a impugnação com esse fundamento seria rejeitada (art. 86.º, n.º 5). Se houver acordo entre peritos, não poderá depois discutir a avaliação em tribunal. Se não houver, poderá impugnar a liquidação.'],
+  erros: [
+    'Impugnar diretamente a quantificação feita por métodos indiretos sem passar pelo pedido de revisão.',
+    'Esquecer de indicar o perito no pedido de revisão.',
+    'Aplicar o pedido de revisão às manifestações de fortuna, que têm recurso direto.',
+    'Pensar que, havendo acordo de peritos, se pode depois discutir a avaliação em tribunal.'
+  ],
+  artigos: ['art. 74.º da LGT', 'art. 77.º da LGT', 'art. 81.º da LGT', 'art. 86.º da LGT', 'art. 87.º da LGT', 'art. 88.º da LGT', 'art. 89.º-A da LGT', 'art. 91.º da LGT', 'art. 92.º da LGT', 'art. 146.º-B do CPPT']
+};
+
+GUIAS.fisc.recl = {
+  sub: 'Reclamação graciosa e recurso hierárquico em pormenor: fundamentos, prazos (incluindo autoliquidação, retenção na fonte e pagamentos por conta), efeitos, decisão e meios de reação seguintes.',
+  ideia: 'A reclamação graciosa é a forma de pedir à própria AT que anule um ato tributário ilegal, sem custas e sem formalismos. O recurso hierárquico leva a questão ao superior hierárquico de quem decidiu. São meios administrativos, em regra facultativos, mas em certos casos (autoliquidação, retenção na fonte, pagamentos por conta) a reclamação é obrigatória antes de ir a tribunal. Dominar os prazos é essencial.',
+  conceitos: [
+    ['Reclamação graciosa', 'Meio para obter a anulação total ou parcial de atos tributários. Pode ter os mesmos fundamentos da impugnação judicial: errónea qualificação e quantificação dos factos tributários, incompetência, falta de fundamentação legal e preterição de formalidades (art. 70.º, n.º 1, do CPPT, que remete para o art. 99.º).'],
+    ['Prazo geral', '120 dias, contados do termo do prazo de pagamento voluntário, da notificação de outros atos, da citação do responsável subsidiário ou dos restantes factos do art. 102.º, n.º 1, do CPPT (art. 70.º, n.º 1, do CPPT). Se houver documento ou facto superveniente, conta-se do momento em que foi possível obtê-lo ou conhecê-lo (n.º 4).'],
+    ['Características', 'Simplicidade de termos, isenção de custas, prova essencialmente documental. Não suspende a execução fiscal, salvo se for prestada garantia adequada (art. 169.º do CPPT).'],
+    ['Recurso hierárquico', 'Endereçado ao topo da hierarquia de quem praticou o ato, mas entregue a este último, no prazo de 30 dias após a notificação (art. 66.º, n.º 2, do CPPT). Deve ser decidido em 60 dias (n.º 5). É, em regra, facultativo e tem efeito meramente devolutivo (art. 67.º, n.º 1, do CPPT).']
+  ],
+  regime: [
+    ['Reclamação necessária: autoliquidação', 'Se o erro estiver na autoliquidação feita pelo próprio contribuinte, a impugnação tem de ser precedida de reclamação graciosa, no prazo de 2 anos após a apresentação da declaração (art. 131.º, n.º 1, do CPPT). Não é necessária se estiver só em causa matéria de direito e o contribuinte tiver seguido as orientações genéricas da AT (n.º 3).', ''],
+    ['Reclamação necessária: retenção na fonte', 'O substituto que entregou imposto a mais do que reteve desconta-o nas entregas seguintes do mesmo ano. Se isso não for possível, tem de reclamar em 2 anos a contar do termo desse ano, antes de impugnar (art. 132.º, n.os 2 e 3, do CPPT). O mesmo vale para o substituído (n.º 4).', ''],
+    ['Reclamação necessária: pagamentos por conta', 'A impugnação de um pagamento por conta depende de reclamação prévia em 30 dias após o pagamento indevido (art. 133.º, n.º 2, do CPPT). Se a reclamação for expressamente indeferida, impugna-se em 30 dias (n.º 3). Passados 90 dias sem decisão, considera-se tacitamente deferida (n.º 4).', 'É um raro caso de deferimento tácito no contencioso tributário.'],
+    ['Decisão e audição', 'Antes de indeferir, total ou parcialmente, a AT notifica o projeto de decisão para o contribuinte exercer o direito de audição (art. 60.º, n.º 1, al. b), da LGT). A reclamação deve ser decidida em quatro meses, sob pena de indeferimento tácito (art. 57.º, n.os 1 e 5, da LGT).', ''],
+    ['Depois do indeferimento', 'Do indeferimento da reclamação cabe: recurso hierárquico em 30 dias; impugnação judicial em três meses (art. 102.º, n.º 1, do CPPT); ou pedido de constituição de tribunal arbitral em 90 dias. Do indeferimento do recurso hierárquico cabe impugnação judicial ou ação administrativa, consoante o conteúdo da decisão, ou arbitragem.', 'Se a reclamação for deferida, há direito à reconstituição da legalidade e a juros indemnizatórios (art. 100.º da LGT).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Situação', 'Meio', 'Prazo'], linhas: [
+    ['Liquidação pela AT', 'Reclamação graciosa (facultativa)', '120 dias (art. 70.º CPPT)'],
+    ['Autoliquidação', 'Reclamação necessária', '2 anos após a declaração (art. 131.º CPPT)'],
+    ['Retenção na fonte', 'Reclamação necessária', '2 anos (art. 132.º CPPT)'],
+    ['Pagamento por conta', 'Reclamação necessária', '30 dias após o pagamento (art. 133.º CPPT)'],
+    ['Decisão da reclamação', 'Recurso hierárquico', '30 dias (art. 66.º CPPT)'],
+    ['Decisão da reclamação', 'Impugnação judicial', '3 meses (art. 102.º CPPT)']
+  ] },
+  exemplo: ['Rúben, empresário, apresentou a declaração de IRC de 2024 em maio de 2025 e só agora percebeu que se esqueceu de deduzir prejuízos fiscais de anos anteriores, pagando imposto a mais. Quer recuperar o dinheiro.',
+    'Trata-se de um erro na autoliquidação feita pelo próprio contribuinte. Antes de ir a tribunal, Rúben tem de apresentar reclamação graciosa, no prazo de 2 anos após a apresentação da declaração, isto é, até maio de 2027 (art. 131.º, n.º 1, do CPPT).',
+    'Se a reclamação for indeferida, pode recorrer hierarquicamente em 30 dias, impugnar judicialmente em três meses ou pedir a constituição de tribunal arbitral em 90 dias. Se lhe for dada razão, terá direito à restituição do imposto e, verificados os pressupostos, a juros indemnizatórios (arts. 43.º e 100.º da LGT).'],
+  erros: [
+    'Impugnar diretamente uma autoliquidação sem reclamação prévia, fora da exceção do art. 131.º, n.º 3, do CPPT.',
+    'Confundir o prazo da reclamação graciosa (120 dias) com o da impugnação (três meses).',
+    'Pensar que a reclamação graciosa suspende a execução fiscal sem garantia.',
+    'Dirigir o recurso hierárquico ao superior, quando deve ser apresentado perante o autor do ato.'
+  ],
+  artigos: ['art. 57.º da LGT', 'art. 60.º da LGT', 'art. 100.º da LGT', 'art. 66.º do CPPT', 'art. 67.º do CPPT', 'art. 70.º do CPPT', 'art. 99.º do CPPT', 'art. 102.º do CPPT', 'art. 131.º do CPPT', 'art. 132.º do CPPT', 'art. 133.º do CPPT', 'art. 169.º do CPPT']
+};
+
+GUIAS.fisc.rev = {
+  sub: 'Revisão dos atos tributários (art. 78.º da LGT): revisão por iniciativa do contribuinte e oficiosa, erro imputável aos serviços, injustiça grave ou notória, duplicação de coleta; e o procedimento de correção de erros materiais.',
+  ideia: 'Se a AT errou, tem o dever de corrigir o erro, mesmo que ninguém lho peça. A revisão do ato tributário é esse poder-dever, com prazos mais longos do que a reclamação graciosa. Permite ao contribuinte reagir quando já perdeu o prazo dos meios normais, desde que o erro seja imputável aos serviços. Para lapsos evidentes, como erros de cálculo ou falhas informáticas, existe ainda um procedimento rápido de correção.',
+  conceitos: [
+    ['Revisão a pedido, no prazo da reclamação', 'O contribuinte pode pedir a revisão no prazo da reclamação administrativa, com fundamento em qualquer ilegalidade (art. 78.º, n.º 1, 1.ª parte, da LGT). Funciona, na prática, como uma reclamação.'],
+    ['Revisão oficiosa', 'A AT pode rever o ato com fundamento em erro imputável aos serviços, durante quatro anos após a liquidação, ou sem limite se o imposto continuar por pagar (art. 78.º, n.º 1, 2.ª parte, da LGT). O contribuinte pode pedir que a AT a realize, e esse pedido interrompe o prazo (n.º 7).'],
+    ['Erro imputável aos serviços', 'É o erro, de facto ou de direito, que não resulta de informação ou declaração do contribuinte. Como a AT está obrigada a aplicar corretamente a lei, uma liquidação ilegal feita por ela presume-se erro seu.'],
+    ['Injustiça grave ou notória', 'O dirigente máximo pode autorizar, nos três anos seguintes ao ato, a revisão da matéria tributável quando houver injustiça grave ou notória não causada por negligência do contribuinte (art. 78.º, n.º 4, da LGT). Notória é a injustiça ostensiva e inequívoca; grave é a tributação manifestamente exagerada e desproporcionada (n.º 5).'],
+    ['Duplicação de coleta', 'Quando o mesmo facto tributário foi tributado duas vezes, a revisão é possível no prazo de quatro anos, seja qual for o fundamento (art. 78.º, n.º 6, da LGT).']
+  ],
+  regime: [
+    ['Reação ao indeferimento', 'A recusa de rever o ato é lesiva e tem sido considerado impugnável judicialmente, quando envolve a apreciação da legalidade da liquidação. Por analogia com a reclamação, entende-se que se forma indeferimento tácito ao fim de quatro meses.', ''],
+    ['Suspende a execução?', 'A questão é discutida. Há quem entenda que o pedido de revisão oficiosa nunca suspende a execução, porque não consta da lista do art. 52.º, n.º 1, da LGT; quem só admita a suspensão quando o pedido é feito no prazo da reclamação; e quem trate qualquer pedido do contribuinte como «reclamação» em sentido amplo, que suspende a execução com garantia.', 'Num exame, apresente as posições e justifique a escolha.'],
+    ['Procedimento de correção de erros', 'Serve para reparar, de forma simplificada, erros materiais ou manifestos da AT no procedimento ou na execução fiscal, como falhas informáticas ou erros evidentes de cálculo, de escrita ou de lapso (art. 95.º-A, n.os 1 e 2, do CPPT). O pedido é feito em 10 dias após o conhecimento do ato, verbalmente ou por escrito (art. 95.º-B, n.º 2), e decidido em 15 dias (art. 95.º-C, n.º 3).', 'Atenção: este pedido não suspende nem substitui os prazos dos outros meios de defesa (art. 95.º-A, n.º 4, do CPPT).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Modalidade', 'Fundamento', 'Prazo'], linhas: [
+    ['A pedido (art. 78.º, n.º 1, 1.ª parte)', 'Qualquer ilegalidade', 'Prazo da reclamação'],
+    ['Oficiosa (art. 78.º, n.º 1, 2.ª parte)', 'Erro imputável aos serviços', '4 anos, ou a todo o tempo se não pago'],
+    ['Extraordinária (art. 78.º, n.º 4)', 'Injustiça grave ou notória', '3 anos'],
+    ['Duplicação de coleta (art. 78.º, n.º 6)', 'Qualquer', '4 anos'],
+    ['Correção de erros (art. 95.º-A CPPT)', 'Erro material ou manifesto', '10 dias']
+  ] },
+  exemplo: ['Em 2023, a AT liquidou a Sónia o IMI de um prédio aplicando uma taxa que a lei não permitia para aquele município. Sónia pagou e só em 2025 percebeu o erro. Já passaram os prazos da reclamação graciosa e da impugnação.',
+    'A liquidação aplicou mal a lei, sem que o erro resultasse de qualquer informação de Sónia: é um erro imputável aos serviços. A AT pode, e deve, rever oficiosamente o ato no prazo de quatro anos após a liquidação (art. 78.º, n.º 1, da LGT).',
+    'Sónia deve pedir a revisão oficiosa, o que interrompe o prazo (art. 78.º, n.º 7). Se a AT deferir, há lugar à restituição e a juros indemnizatórios nas condições do art. 43.º, n.º 3, da LGT. Se indeferir, ou nada decidir em quatro meses, Sónia pode impugnar judicialmente esse indeferimento.'],
+  erros: [
+    'Dizer que, passados os prazos de reclamação e impugnação, o contribuinte já nada pode fazer.',
+    'Exigir «qualquer ilegalidade» na revisão oficiosa, que só abrange o erro imputável aos serviços.',
+    'Confundir o procedimento de correção de erros com a revisão, ou deixar de reclamar por ter usado aquele.'
+  ],
+  artigos: ['art. 43.º da LGT', 'art. 52.º da LGT', 'art. 78.º da LGT', 'art. 95.º-A do CPPT', 'art. 95.º-B do CPPT', 'art. 95.º-C do CPPT']
+};
+
+GUIAS.fisc.impug = {
+  sub: 'Impugnação judicial em pormenor: meios do processo tributário, fundamentos, prazos, apresentação e efeito suspensivo, cumulação de pedidos, tramitação, prova e sentença.',
+  ideia: 'A impugnação judicial é o meio principal para levar a um tribunal tributário a legalidade de um ato de liquidação ou de outro ato tributário lesivo. O contribuinte pede a anulação total ou parcial do ato e a reconstituição da situação. É um processo com regras próprias, mais simples do que o processo civil, mas com prazos rigorosos e uma particularidade: a falta de contestação da Fazenda Pública não equivale a confissão.',
+  conceitos: [
+    ['Meios do processo tributário', 'Impugnação judicial; ação administrativa (para atos em matéria tributária que não apreciem a legalidade de uma liquidação); intimação para um comportamento; ação para reconhecimento de direitos; oposição à execução; reclamação de atos do órgão de execução fiscal; e o recurso das decisões sobre manifestações de fortuna.'],
+    ['Fundamentos', 'Qualquer ilegalidade, designadamente: errónea qualificação e quantificação dos factos tributários, incompetência, falta ou vício da fundamentação exigida e preterição de outras formalidades, como o direito de audição (art. 99.º do CPPT).'],
+    ['Prazo', 'Três meses, contados do termo do prazo de pagamento voluntário, da notificação de outros atos, da citação do responsável subsidiário, da formação do indeferimento tácito ou do conhecimento do ato lesivo (art. 102.º, n.º 1, do CPPT). Conta-se pelo art. 279.º do CC (art. 20.º do CPPT).'],
+    ['Apresentação', 'A petição pode dar entrada no tribunal tributário competente ou no serviço de finanças da área do domicílio, da situação dos bens ou da liquidação (art. 103.º, n.os 1 e 2, do CPPT).'],
+    ['Efeito suspensivo', 'A impugnação só suspende a execução fiscal se for prestada garantia adequada (art. 103.º, n.º 4, e art. 169.º do CPPT).']
+  ],
+  regime: [
+    ['Cumulação e coligação', 'São admitidas quando corresponda a mesma forma de processo e os pedidos assentem nos mesmos factos, no mesmo relatório de inspeção ou na aplicação das mesmas normas a situações do mesmo tipo, ainda que respeitem a tributos diferentes da mesma natureza.', ''],
+    ['Petição e contestação', 'A petição identifica o ato impugnado e a entidade que o praticou, expõe os factos e o direito, indica o valor e junta a prova. Recebida a petição, a Fazenda Pública é notificada para contestar em três meses e remete o processo administrativo (art. 110.º, n.os 1 e 4, do CPPT).', 'Se a Fazenda Pública não contestar, os factos não se têm por confessados, porque o crédito tributário é indisponível; o juiz valora livremente essa omissão.'],
+    ['Prova', 'Pode usar-se qualquer meio de prova geral. As informações dos serviços só valem como prova quando assentem em critérios objetivos e estejam fundamentadas. A prova testemunhal tem limites: até 3 testemunhas por facto e 10 por ato impugnado.', ''],
+    ['Alegações, Ministério Público e sentença', 'Se houver prova nova, as partes alegam por escrito em prazo simultâneo. O Ministério Público tem vista do processo antes da sentença e pode suscitar questões de legalidade. Na sentença, o juiz aprecia primeiro os vícios que levam à inexistência ou nulidade do ato e só depois os de anulação, começando pelos que asseguram uma tutela mais estável.', ''],
+    ['Impugnações especiais', 'A autoliquidação, a retenção na fonte e os pagamentos por conta exigem reclamação graciosa prévia (arts. 131.º a 133.º do CPPT). A avaliação indireta exige o pedido de revisão (art. 86.º, n.º 5, da LGT). Os atos de fixação de valores patrimoniais têm regime próprio (art. 134.º do CPPT).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Ato impugnável?', 'Liquidação, indeferimento de reclamação ou outro ato lesivo'],
+    ['Pressupostos prévios', 'Reclamação necessária ou pedido de revisão?'],
+    ['Prazo', 'Três meses (art. 102.º do CPPT)'],
+    ['Petição e garantia', 'Onde apresentar; prestar garantia para suspender a execução (art. 103.º)'],
+    ['Tramitação', 'Contestação em três meses, prova, alegações, vista ao Ministério Público, sentença']
+  ] },
+  exemplo: ['Tiago recebeu uma liquidação adicional de IVA com prazo de pagamento voluntário até 30 de abril. Não pagou e, a 10 de maio, foi instaurada execução fiscal. Quer discutir a legalidade da liquidação em tribunal e evitar a penhora.',
+    'O meio próprio é a impugnação judicial, com fundamento, por exemplo, em errónea quantificação ou falta de fundamentação (art. 99.º do CPPT). O prazo de três meses conta-se a partir do termo do prazo de pagamento voluntário, isto é, de 30 de abril (art. 102.º, n.º 1, al. a), do CPPT), e termina a 30 de julho.',
+    'A impugnação, por si só, não trava a execução: Tiago tem de prestar garantia adequada ou pedir a sua dispensa (arts. 103.º, n.º 4, e 169.º do CPPT; art. 52.º da LGT). Só então a execução fica suspensa até à decisão.'],
+  erros: [
+    'Contar o prazo de impugnação a partir da citação na execução, em vez do termo do pagamento voluntário.',
+    'Presumir que a impugnação suspende automaticamente a execução.',
+    'Tratar a falta de contestação da Fazenda Pública como confissão.',
+    'Usar a ação administrativa para discutir a legalidade de uma liquidação.'
+  ],
+  artigos: ['art. 52.º da LGT', 'art. 86.º da LGT', 'art. 20.º do CPPT', 'art. 99.º do CPPT', 'art. 102.º do CPPT', 'art. 103.º do CPPT', 'art. 110.º do CPPT', 'art. 131.º do CPPT', 'art. 169.º do CPPT']
+};
+
+GUIAS.fisc.arb = {
+  sub: 'Arbitragem tributária (DL n.º 10/2011): objetivos, competência, constituição do tribunal, prazos, efeitos do pedido, princípios, decisão e recursos.',
+  ideia: 'Desde 2011, o contribuinte pode escolher levar certos litígios fiscais a um tribunal arbitral, funcionando junto do Centro de Arbitragem Administrativa (CAAD), em vez dos tribunais tributários. A arbitragem é uma alternativa à impugnação judicial, mais rápida, com decisão em princípio em seis meses. Os árbitros decidem segundo o direito constituído e nunca segundo a equidade. A AT fica vinculada a esta jurisdição nos termos fixados por portaria.',
+  conceitos: [
+    ['Objetivos', 'Reforçar a tutela eficaz dos contribuintes, tornar a justiça tributária mais célere e reduzir as pendências nos tribunais tributários.'],
+    ['Competência', 'Os tribunais arbitrais apreciam a legalidade de atos de liquidação, autoliquidação, retenção na fonte e pagamento por conta, e de atos de fixação da matéria tributável e coletável e de valores patrimoniais (art. 2.º do DL n.º 10/2011).'],
+    ['Composição', 'Funcionam com árbitro singular quando o valor do pedido não exceda o dobro da alçada do Tribunal Central Administrativo e o contribuinte não designe árbitro. Nos restantes casos, ou se o contribuinte designar árbitro, funcionam em coletivo de três. Os árbitros são juristas com pelo menos dez anos de experiência em direito tributário.'],
+    ['Prazo do pedido', '90 dias a contar dos factos do art. 102.º, n.os 1 e 2, do CPPT, incluindo a notificação da decisão ou o termo do prazo de decisão do recurso hierárquico (art. 10.º do DL n.º 10/2011). O prazo conta-se pelo art. 279.º do CC.'],
+    ['Princípios', 'Contraditório, igualdade das partes, autonomia do tribunal na condução do processo, oralidade e imediação, cooperação, boa-fé processual e publicidade das decisões (art. 16.º do DL n.º 10/2011).']
+  ],
+  regime: [
+    ['Efeitos para a AT', 'Apresentado o pedido, o dirigente máximo da AT pode revogar, ratificar, reformar ou converter o ato impugnado. Se não o fizer até à constituição do tribunal, fica impedido de praticar novo ato sobre o mesmo sujeito, imposto e período, salvo com novos fundamentos (art. 13.º do DL n.º 10/2011).', ''],
+    ['Efeitos para o contribuinte', 'O pedido arbitral impede-o de reclamar, impugnar ou pedir a revisão do mesmo ato. A exceção é o processo arbitral terminar antes da constituição do tribunal ou sem pronúncia sobre o mérito (art. 13.º, n.º 4).', 'Pode deduzir impugnação judicial e pedido arbitral quanto ao mesmo ato apenas se os fundamentos forem diferentes.'],
+    ['Efeitos comuns', 'O pedido tem os mesmos efeitos da impugnação judicial: suspende a execução fiscal se houver garantia (ou dispensa), suspende o prazo de caducidade da liquidação e suspende e interrompe a prescrição (art. 13.º, n.º 5).', ''],
+    ['Decisão', 'Deve ser proferida em seis meses, prorrogáveis por períodos de dois meses até ao máximo de mais seis (art. 21.º). É tomada por maioria, discrimina a matéria provada e não provada e fixa as custas (art. 22.º).', ''],
+    ['Recursos', 'Em regra, a decisão arbitral é irrecorrível. Admite-se recurso para o Tribunal Constitucional (questões de constitucionalidade) e para o Supremo Tribunal Administrativo (oposição de julgados), e impugnação para o Tribunal Central Administrativo por vícios formais graves: falta de fundamentação, contradição, omissão ou excesso de pronúncia, violação do contraditório ou da igualdade (arts. 25.º a 27.º).', 'Sendo a última instância, o tribunal arbitral pode e, por vezes, deve fazer reenvio prejudicial ao Tribunal de Justiça da UE.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Impugnação judicial', 'Arbitragem tributária'], linhas: [
+    ['Prazo', '3 meses', '90 dias'],
+    ['Quem decide', 'Juiz do tribunal tributário', 'Árbitro singular ou coletivo (CAAD)'],
+    ['Duração', 'Variável, muitas vezes longa', '6 meses, prorrogáveis'],
+    ['Recurso', 'Regime geral de recursos', 'Muito limitado'],
+    ['Equidade', 'Não', 'Não: só direito constituído']
+  ] },
+  exemplo: ['A empresa Ulmo, Lda., recebe uma liquidação adicional de IRC de 200 000 euros. Quer uma decisão rápida e pondera entre impugnar judicialmente e recorrer à arbitragem.',
+    'A liquidação de IRC cabe na competência dos tribunais arbitrais (art. 2.º do DL n.º 10/2011). O pedido deve ser apresentado em 90 dias contados do termo do prazo de pagamento voluntário (art. 10.º). Pelo valor, o tribunal funcionará em coletivo, e a empresa pode designar um árbitro.',
+    'A vantagem é a rapidez: decisão, em princípio, em seis meses (art. 21.º). O custo é a quase irrecorribilidade: se perder, a Ulmo só pode recorrer em casos muito limitados. Para suspender a execução, terá de prestar garantia, como na impugnação (art. 13.º, n.º 5). Ao escolher a arbitragem, deixa de poder impugnar ou reclamar do mesmo ato com os mesmos fundamentos.'],
+  erros: [
+    'Confundir o prazo da arbitragem (90 dias) com o da impugnação (três meses).',
+    'Pensar que os árbitros podem decidir segundo a equidade.',
+    'Esquecer a preclusão dos outros meios de reação depois de apresentado o pedido arbitral.',
+    'Admitir recurso ordinário da decisão arbitral para o tribunal central.'
+  ],
+  artigos: ['art. 102.º do CPPT', 'DL n.º 10/2011 (arts. 2.º, 10.º, 13.º, 16.º, 21.º, 22.º, 25.º a 27.º)']
+};
+
+GUIAS.fisc.exec = {
+  sub: 'Execução fiscal em pormenor: natureza, privilégio da execução prévia, sujeitos, títulos executivos, fases, oposição à execução (prazo e fundamentos) e reclamação dos atos do órgão de execução fiscal.',
+  ideia: 'Ao contrário do credor comum, o Estado não precisa de uma sentença para cobrar coercivamente um imposto: extrai ele próprio o título executivo e instaura a execução no serviço de finanças. É o privilégio da execução prévia. O processo tem natureza judicial, mas grande parte dos atos é praticada pela AT. O contribuinte defende-se sobretudo por dois meios: a oposição à execução, com fundamentos taxativos, e a reclamação dos atos do órgão de execução para o juiz.',
+  conceitos: [
+    ['Natureza', 'O processo de execução fiscal tem natureza judicial (art. 103.º, n.º 1, da LGT), mas é conduzido pelo órgão de execução fiscal, o serviço de finanças. O juiz só intervém nos incidentes, na oposição, na reclamação e na graduação de créditos, quando a lei lho reserve.'],
+    ['Objeto', 'Serve para a cobrança coerciva de tributos, de coimas tributárias e de outras dívidas ao Estado e a pessoas coletivas públicas, quando a lei o determine (art. 148.º do CPPT).'],
+    ['Sujeitos', 'Executado é o devedor originário, mas também podem sê-lo os responsáveis solidários, os sucessores, os substitutos e os responsáveis subsidiários (por reversão). Quem conduz a execução, o órgão de execução fiscal, é o verdadeiro exequente do ponto de vista processual.'],
+    ['Título executivo', 'Certidões de dívida, certidões de títulos de cobrança, certidões de decisões de contraordenação, certidões de atos administrativos e outros títulos com força executiva (art. 162.º do CPPT). Têm de conter os requisitos essenciais do art. 163.º do CPPT, como a identificação do devedor e a natureza da dívida.'],
+    ['Fases', 'Instauração com base no título, citação, penhora, venda, graduação de créditos e extinção. Depois de citado, o executado pode pagar, requerer o pagamento em prestações (art. 196.º do CPPT), pedir a dação em pagamento (art. 201.º) ou deduzir oposição (art. 203.º).']
+  ],
+  regime: [
+    ['Prazo da oposição', '30 dias a contar da citação pessoal ou, não a tendo havido, da primeira penhora; ou da data do facto superveniente ou do seu conhecimento (art. 203.º, n.º 1, do CPPT). Havendo vários executados, os prazos correm independentemente (n.º 2).', ''],
+    ['Fundamentos taxativos', 'Inexistência do tributo na lei; ilegitimidade da pessoa citada; falsidade do título; prescrição; falta de notificação da liquidação no prazo de caducidade; pagamento ou anulação da dívida; duplicação de coleta; ilegalidade da liquidação quando a lei não assegure meio de a impugnar; outros fundamentos provados por documento que não envolvam a legalidade da liquidação (art. 204.º, n.º 1, do CPPT).', 'A regra é que a legalidade da liquidação se discute na impugnação, e não na oposição.'],
+    ['Suspensão da execução', 'A execução suspende-se em caso de reclamação, impugnação ou recurso sobre a legalidade da dívida, ou de oposição, desde que haja garantia prestada ou penhora suficiente (art. 169.º do CPPT; art. 52.º da LGT). A AT pode dispensar a garantia em casos de prejuízo irreparável ou insuficiência de bens não imputável ao executado.', ''],
+    ['Reclamação para o juiz', 'As decisões do órgão de execução fiscal que afetem direitos do executado ou de terceiro podem ser reclamadas para o tribunal tributário (art. 276.º do CPPT), em 10 dias após a notificação (art. 277.º, n.º 1). A reclamação é apresentada no próprio órgão, que a pode revogar em 10 dias (n.º 2).', 'Por regra, o tribunal só a aprecia no final, depois da penhora e da venda. Mas sobe de imediato se se fundar em prejuízo irreparável, por exemplo por penhora de bens impenhoráveis ou excessiva, ou por incidência sobre bens que só respondem subsidiariamente (art. 278.º, n.os 1 e 3).'],
+    ['Exemplos de atos reclamáveis', 'O indeferimento de um pedido de dispensa de garantia, a fixação do valor da garantia, uma penhora excessiva, a recusa de pagamento em prestações ou a decisão de reversão quanto a aspetos do próprio processo.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Meio', 'Objeto', 'Prazo'], linhas: [
+    ['Oposição à execução', 'Fundamentos do art. 204.º do CPPT', '30 dias (art. 203.º)'],
+    ['Reclamação do art. 276.º', 'Atos do órgão de execução fiscal', '10 dias (art. 277.º)'],
+    ['Impugnação judicial', 'Legalidade da liquidação', '3 meses (art. 102.º)'],
+    ['Pagamento em prestações', 'Regularização da dívida', 'Após a citação (art. 196.º)']
+  ] },
+  exemplo: ['Vânia, ex-gerente de uma sociedade, foi citada como responsável subsidiária numa execução por dívidas de IVA da empresa de 2017. Alega que a dívida prescreveu e que nunca exerceu de facto a gerência. O serviço de finanças recusou dispensá-la de prestar garantia.',
+    'A prescrição e a ilegitimidade da pessoa citada (por não ter exercido a gerência de facto) são fundamentos de oposição à execução (art. 204.º, n.º 1, als. b) e d), do CPPT), a deduzir em 30 dias após a citação (art. 203.º). Como responsável subsidiária, Vânia pode ainda impugnar a liquidação em três meses a contar da citação (art. 102.º, n.º 1, al. c)).',
+    'A recusa de dispensa de garantia é uma decisão do órgão de execução que afeta os seus direitos: pode reclamar para o juiz em 10 dias (arts. 276.º e 277.º do CPPT). Invocando prejuízo irreparável, a reclamação sobe de imediato ao tribunal (art. 278.º, n.º 3).'],
+  erros: [
+    'Usar a oposição para discutir a legalidade da liquidação, quando existe impugnação.',
+    'Confundir os 30 dias da oposição com os 10 dias da reclamação do art. 276.º do CPPT.',
+    'Esquecer que a execução só se suspende com garantia prestada, penhora suficiente ou dispensa.',
+    'Ignorar que o responsável subsidiário pode impugnar a liquidação a partir da citação.'
+  ],
+  artigos: ['art. 52.º da LGT', 'art. 103.º da LGT', 'art. 102.º do CPPT', 'art. 148.º do CPPT', 'art. 162.º do CPPT', 'art. 163.º do CPPT', 'art. 169.º do CPPT', 'art. 196.º do CPPT', 'art. 201.º do CPPT', 'art. 203.º do CPPT', 'art. 204.º do CPPT', 'art. 276.º do CPPT', 'art. 277.º do CPPT', 'art. 278.º do CPPT']
 };
 
 /* Matéria explicada — Introdução ao Estudo do Direito (texto original do LEXDESK) */
@@ -21890,6 +22220,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-fisc2', data: '2026-11-29', tit: 'Direito Fiscal: garantias dos contribuintes', txt: 'Sete temas novos (garantias não impugnatórias, avaliação indireta e revisão da matéria coletável, reclamação graciosa e recurso hierárquico, revisão do ato tributário, impugnação judicial, arbitragem tributária e execução fiscal), três casos práticos e 30 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-tgdc2', data: '2026-11-29', tit: 'Teoria Geral do Direito Civil alargada', txt: 'Nove temas novos (direitos de personalidade, maior acompanhado, património, factos e classificação dos negócios, aquisição de direitos, formação do contrato, outras perturbações da declaração, objeto negocial e usura, cláusulas acessórias), redução teleológica e conversão, três casos práticos e 36 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-reais2', data: '2026-11-29', tit: 'Direitos Reais alargados e custas processuais', txt: 'Sete temas novos em Direitos Reais (coisas e animais, princípios estruturantes, os três terceiros protegidos, efeitos da posse, sistemas de transmissão, defesa da propriedade e propriedade fiduciária), três casos práticos e 27 perguntas. Em Processo Civil, um tema novo sobre custas processuais e a citação eletrónica.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-ied2', data: '2026-11-28', tit: 'Introdução ao Direito alargada', txt: 'Seis temas novos (direito objetivo e subjetivo, Estado, relação jurídica e pessoas, técnica legislativa, meios de tutela e aplicação da lei no tempo), três casos práticos e 33 perguntas, seguindo o programa da cadeira.', go: 'guias', bt: 'Ver a matéria' },
@@ -23684,7 +24015,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='525e8f6e4408';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='e3333d3e4734';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
