@@ -3466,6 +3466,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   TEMAS.cp = [['conc', 'Poder, Estado e soberania'], ['reg', 'Regimes políticos'], ['sist', 'Sistemas de governo'], ['elei', 'Sistemas eleitorais'], ['part', 'Partidos e participação política']];
   TEMAS.ied = [['noc', 'O Direito e as outras ordens normativas'], ['dsubj', 'Direito objetivo e direito subjetivo'], ['fins', 'Fins do Direito: justiça e segurança'], ['estado', 'O Estado e o Direito'], ['ramos', 'Ramos do Direito'], ['norma', 'A norma jurídica'], ['relj', 'Factos jurídicos, relação jurídica e pessoas'], ['tecn', 'Tipologia das normas e técnica legislativa'], ['tutela', 'Tutela dos direitos e autotutela'], ['heter', 'Heterotutela e meios de tutela'], ['fontes', 'Fontes do Direito'], ['vig', 'Vigência da lei'], ['aplt', 'Aplicação da lei no tempo'], ['interp', 'Interpretação e integração de lacunas']];
   TEMAS.ue = [['hist', 'Origem, natureza e valores da União'], ['comp', 'Competências da União'], ['inst', 'Instituições'], ['fontes', 'Fontes e atos jurídicos'], ['rel', 'Direito da União e direito nacional'], ['cont', 'Contencioso da União'], ['merc', 'Mercado interno e liberdades'], ['dirf', 'Cidadania e direitos fundamentais']];
+  TEMAS.reais = [['geral', 'Princípios e noções gerais'], ['princ', 'Princípios estruturantes e conflitos de direitos'], ['coisas', 'Coisas e animais: o objeto dos direitos reais'], ['reg', 'Registo predial'], ['terc', 'Os três terceiros protegidos'], ['posse', 'Posse'], ['posse2', 'Aquisição, perda e efeitos da posse'], ['aquis', 'Usucapião e outras formas de aquisição'], ['transm', 'Sistemas de transmissão da propriedade'], ['prop', 'Conteúdo, limites e defesa da propriedade'], ['viz', 'Relações de vizinhança'], ['compr', 'Compropriedade e propriedade horizontal'], ['menores', 'Usufruto, superfície e servidões'], ['fiduc', 'Propriedade fiduciária, resolúvel e garantias']];
+  (function () { var i = TEMAS.pc.map(function (x) { return x[0]; }).indexOf('sent'); if (!TEMAS.pc.some(function (x) { return x[0] === 'custas'; })) TEMAS.pc.splice(i + 1, 0, ['custas', 'Custas processuais']); })();
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -5757,6 +5759,99 @@ var CASOS_MODELO = {
   N('viz', 'rq17', 'As emissões provenientes de prédio vizinho podem ser impedidas quando:', ['Causem prejuízo substancial ou excedam o que é próprio do uso normal do prédio', 'Sejam percetíveis', 'O vizinho o deseje', 'Ocorram durante o dia'], 'Art. 1346.º do CC.');
   N('reg', 'rq18', 'Para efeitos de registo, são terceiros:', ['Os que adquiriram do mesmo transmitente direitos que não podem coexistir', 'Todos os que não foram partes no contrato', 'Os credores do vendedor', 'Os vizinhos do prédio'], 'Art. 5.º, n.º 4, do Código do Registo Predial.');
   N('reg', 'rq19', 'Os factos sujeitos a registo produzem efeitos contra terceiros:', ['Depois da data do respetivo registo', 'Desde a celebração do contrato', 'Depois de um ano', 'Nunca'], 'Art. 5.º, n.º 1, do Código do Registo Predial.');
+})();
+
+/* ---------- DIREITOS REAIS e PROCESSO CIVIL: casos e questões complementares (texto original do LEXDESK) ---------- */
+(function () {
+  function C(d, id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+
+  C('reais', 'caso-reais4', 'O prédio, a hipoteca e a doação',
+    'Em janeiro, Amadeu, inscrito no registo como dono de um prédio, vendeu-o a Beatriz por escritura. Beatriz não registou. Em março, Amadeu constituiu, por escritura, uma hipoteca sobre o mesmo prédio a favor do banco Crédito Norte, que a registou de imediato. Em maio, Amadeu doou o prédio ao sobrinho, Caio, que desconhecia a venda e registou a doação. Beatriz só registou a compra em junho.',
+    ['Beatriz e o banco são terceiros entre si para efeitos de registo? Quem prevalece?', 'Caio adquire o prédio, apesar de o ter recebido por doação?', 'Que direitos tem Beatriz contra Amadeu?'],
+    ['Noção de terceiro para efeitos de registo (Código do Registo Predial, art. 5.º, n.º 4) e prioridade do registo (art. 6.º).', 'Doação de bens alheios (art. 956.º do CC) e proteção do adquirente a título gratuito.', 'Responsabilidade de quem dispõe duas vezes do mesmo bem.'],
+    [['A venda a Beatriz transmitiu-lhe a propriedade em janeiro (art. 408.º, n.º 1, do CC). Mas Beatriz e o banco adquiriram do mesmo autor, Amadeu, por negócio, direitos incompatíveis: são terceiros entre si (Código do Registo Predial, art. 5.º, n.º 4). A hipoteca foi registada primeiro e prevalece (art. 6.º, n.º 1, do mesmo Código). Propriedade e hipoteca têm conteúdos diferentes e podem coexistir: o banco não destrói a propriedade, que fica apenas onerada pela hipoteca. Quem fica com o prédio depende, porém, da pergunta seguinte, porque Caio registou antes de Beatriz.'],
+      ['Caio e Beatriz também adquiriram do mesmo autor direitos incompatíveis, e Caio registou primeiro. A doação de coisa alheia é nula, mas o doador não pode opor a nulidade ao donatário de boa-fé (art. 956.º, n.º 1, do CC). Com o registo, Caio prevalece, e o direito de Beatriz extingue-se: Caio adquire a non domino o prédio, que continua onerado pela hipoteca do banco, registada antes. A letra do Código do Registo Predial não distingue entre aquisições onerosas e gratuitas. A solução é, porém, contestada por quem defende proteger apenas adquirentes onerosos. Na resposta, convém assinalar essa divergência.'],
+      ['Amadeu alienou duas vezes o que já não era seu e onerou-o com uma hipoteca. Beatriz pode exigir-lhe a restituição do preço e a indemnização de todos os danos, incluindo o valor que perdeu com a hipoteca, segundo as regras da responsabilidade civil. A conduta de Amadeu pode ainda ter relevância criminal.']]);
+
+  C('reais', 'caso-reais5', 'A cadeia de vendas e o automóvel',
+    'Diogo, sob ameaça grave de Ernesto, vendeu-lhe o seu automóvel em fevereiro de 2021. Ernesto registou a compra e, em junho de 2021, vendeu o carro a Fátima, que pagou o preço justo, desconhecia a ameaça e registou. Em setembro de 2024, Diogo intenta e regista uma ação de anulação do primeiro negócio. Fátima recusa entregar o carro.',
+    ['O negócio entre Diogo e Ernesto é válido?', 'Fátima está protegida pelo art. 291.º do CC?', 'Se a ação tivesse sido proposta e registada em 2022, a solução seria a mesma?'],
+    ['Coação moral e anulabilidade (arts. 255.º e 256.º do CC).', 'Requisitos do art. 291.º do CC: móvel sujeito a registo, título oneroso, boa-fé, prioridade do registo e prazo de três anos.', 'Efeito retroativo da anulação (art. 289.º do CC).'],
+    [['A venda foi obtida por coação moral: Diogo declarou sob ameaça grave e ilícita. O negócio é anulável (arts. 255.º e 256.º do CC). Até ser anulado, produz efeitos, e Ernesto adquiriu um direito, ainda que precário.'],
+      ['O automóvel é um móvel sujeito a registo, e o art. 291.º do CC aplica-se. Fátima adquiriu a título oneroso, estava de boa-fé (desconhecia, sem culpa, o vício do negócio anterior: n.º 3) e registou antes do registo da ação. A ação só foi proposta e registada mais de três anos depois da conclusão do primeiro negócio, ocorrida em fevereiro de 2021 (n.º 2). A anulação não prejudica Fátima, que fica com o automóvel. Diogo só pode exigir a Ernesto o valor correspondente e a indemnização pelos danos.'],
+      ['Não. Proposta e registada a ação dentro dos três anos, os direitos de Fátima não seriam reconhecidos (art. 291.º, n.º 2, do CC). A anulação teria efeito retroativo (art. 289.º do CC), e Fátima teria de restituir o carro, podendo agir contra Ernesto. Também não a salvaria a usucapião: para móveis sujeitos a registo, com título registado e boa-fé, são precisos dois anos de posse (art. 1298.º, al. a), do CC). Em 2022 esse prazo, contado desde junho de 2021, ainda não estava completo, e a citação na ação interrompê-lo-ia. No cenário real, com a ação só em 2024, Fátima teria já, além do art. 291.º, completado esse prazo em 2023.']]);
+
+  C('reais', 'caso-reais6', 'O olival devolvido',
+    'Gaspar ocupou, há cinco anos, um olival abandonado, convencido de que pertencera ao avô e que, por herança, era seu. Não tinha qualquer título. Limpou o terreno, reconstruiu o muro de suporte que ameaçava ruir, instalou um sistema de rega e montou um caramanchão para as festas da família. Hilário, proprietário inscrito no registo, reivindica agora o olival, quando a azeitona está quase pronta a colher.',
+    ['Gaspar é possuidor? De boa ou de má-fé?', 'A quem pertence a azeitona pendente e a dos anos anteriores?', 'Que direitos tem Gaspar quanto às obras realizadas?'],
+    ['Posse, título e presunção de má-fé da posse não titulada (arts. 1251.º, 1259.º e 1260.º do CC).', 'Frutos na posse de boa e de má-fé (arts. 1270.º e 1271.º do CC).', 'Benfeitorias necessárias, úteis e voluptuárias (arts. 1273.º a 1275.º do CC).'],
+    [['Gaspar exerce poderes de facto sobre o olival como se fosse o dono: é possuidor (art. 1251.º do CC). A posse não é titulada, porque não assenta em qualquer modo legítimo de adquirir (art. 1259.º do CC), e por isso presume-se de má-fé (art. 1260.º, n.º 2). Gaspar pode ilidir a presunção, provando que ignorava, ao adquirir a posse, que lesava o direito de outrem. Cinco anos não chegam para usucapir um imóvel sem registo (art. 1296.º do CC).'],
+      ['Se a presunção de má-fé se mantiver, Gaspar tem de restituir todos os frutos que colheu e responde ainda pelos que um proprietário diligente teria obtido (art. 1271.º do CC). Neste caso, os encargos que suportou devem ser-lhe compensados (art. 1272.º do CC). Se provar a boa-fé, faz seus os frutos percebidos até à citação (art. 1270.º, n.º 1). Em qualquer caso, a azeitona pendente pertence a Hilário. Se Gaspar estiver de boa-fé, Hilário reembolsa-lhe as despesas de produção até ao valor da colheita (art. 1270.º, n.º 2).'],
+      ['A reconstrução do muro é uma benfeitoria necessária e deve ser indemnizada, mesmo que Gaspar esteja de má-fé (art. 1273.º, n.º 1, do CC). A rega é útil: Gaspar pode levantá-la se isso não danificar o olival; caso contrário, recebe o valor apurado segundo o enriquecimento sem causa (art. 1273.º, n.º 2). O caramanchão é voluptuário: de má-fé, Gaspar perde-o; de boa-fé, pode retirá-lo se não causar dano (art. 1275.º do CC). Hilário pode compensar estas quantias com a indemnização por deteriorações que Gaspar lhe deva (art. 1274.º do CC).']]);
+
+  C('pc', 'caso-pc9', 'As custas da ação ganha em parte',
+    'Irene intentou uma ação contra a sociedade Jasmim, Lda., pedindo 60 000 euros. A sociedade foi citada por via eletrónica, e Irene requereu uma perícia, cujo custo adiantou. A sentença condenou a ré a pagar 45 000 euros e transitou em julgado em 2 de março. Irene só enviou a nota de custas de parte a 20 de março. A ré quer reclamar da nota, mas não quer depositar nada.',
+    ['Como se repartem as custas?', 'A citação eletrónica da ré foi regular? Quando se considera feita?', 'Que consequências têm o atraso da nota e a recusa do depósito?'],
+    ['Regra da causalidade e proporção do decaimento (art. 527.º do CPC).', 'Citação eletrónica de pessoas coletivas (arts. 246.º e 230.º-B do CPC).', 'Prazo da nota justificativa (art. 25.º do RCP) e requisitos da reclamação (art. 26.º-A do RCP).'],
+    [['A ré decaiu em três quartos do pedido (45 000 de 60 000 euros) e Irene em um quarto. As custas repartem-se nessa proporção (art. 527.º, n.os 1 e 2, do CPC). Irene recupera da ré, como custas de parte, três quartos do que gastou: taxa de justiça, perícia e honorários, dentro dos limites legais (art. 533.º do CPC).'],
+      ['Sim. Salvo nos casos do n.º 5, a citação de pessoas coletivas faz-se por via eletrónica (art. 246.º, n.º 6, do CPC). Considera-se feita na data da consulta na área digital reservada, certificada pelo sistema, e na pessoa da citanda (art. 230.º-B, n.º 1, do CPC).'],
+      ['A nota devia ter sido enviada nos 10 dias seguintes ao trânsito em julgado (art. 25.º, n.º 1, do RCP), isto é, até 12 de março. Enviada a 20 de março, é extemporânea, e a ré pode invocar o atraso. A jurisprudência tem discutido se o atraso faz perder o direito às custas de parte ou se é uma mera irregularidade, e a resposta deve dar conta dessa discussão. Quanto à reclamação, exige o depósito da totalidade do valor da nota (art. 26.º-A, n.º 2, do RCP). Sem esse depósito, a reclamação não pode ser apreciada.']]);
+
+  /* ---- questões: Direitos Reais ---- */
+  N('reais', 'coisas', 'rqb1', 'Segundo o Código Civil, os animais são:', ['Seres vivos dotados de sensibilidade, que podem ser objeto de propriedade', 'Pessoas jurídicas com direitos próprios', 'Coisas móveis sem qualquer regime especial', 'Coisas fora do comércio'], 'Arts. 201.º-B e 1302.º, n.º 2, do CC.');
+  N('reais', 'coisas', 'rqb2', 'Um elevador instalado num edifício é, em regra:', ['Parte integrante do prédio', 'Coisa acessória', 'Coisa futura', 'Coisa composta'], 'Ligação material e permanente (art. 204.º, n.º 3, do CC).');
+  N('reais', 'coisas', 'rqb3', 'A hipoteca de um prédio abrange:', ['As partes integrantes, mas não as coisas acessórias', 'Todas as coisas que se encontrem no prédio', 'Só o solo', 'As coisas acessórias, mas não as partes integrantes'], 'Art. 691.º do CC; as acessórias têm autonomia (art. 210.º).');
+  N('reais', 'coisas', 'rqb4', 'Podem constituir-se direitos reais sobre coisas futuras?', ['Não: a transmissão só ocorre quando a coisa existir', 'Sim, sem qualquer limite', 'Só sobre imóveis futuros', 'Só por testamento'], 'Princípio da especialidade (art. 408.º, n.º 2, do CC).');
+  N('reais', 'princ', 'rqb5', 'Quando o dono vende duas vezes a mesma coisa, sem que intervenha o registo, a segunda venda é:', ['Nula, por ser venda de coisa alheia', 'Válida e prevalecente', 'Anulável pelo primeiro comprador', 'Ineficaz apenas perante o vendedor'], 'Princípio da compatibilidade (art. 892.º do CC).');
+  N('reais', 'princ', 'rqb6', 'O art. 407.º do CC resolve conflitos entre:', ['Direitos pessoais de gozo incompatíveis', 'Direitos reais de gozo', 'Hipotecas registadas', 'Direitos de autor'], 'Prevalece o mais antigo, sem prejuízo das regras do registo.');
+  N('reais', 'princ', 'rqb7', 'Extinto o usufruto, o proprietário recupera a plenitude do seu direito por força do princípio da:', ['Elasticidade', 'Tipicidade', 'Publicidade', 'Especialidade'], 'A propriedade «expande-se» quando cessam os ónus que a comprimiam.');
+  N('reais', 'terc', 'rqb8', 'Terceiros para efeitos de registo são os que:', ['Adquiriram do mesmo autor comum direitos incompatíveis entre si', 'Não intervieram no negócio', 'Estão de boa-fé', 'Adquiriram em hasta pública'], 'Código do Registo Predial, art. 5.º, n.º 4.');
+  N('reais', 'terc', 'rqb9', 'O art. 291.º do CC protege o terceiro adquirente:', ['A título oneroso e de boa-fé, cumpridos os demais requisitos', 'A título gratuito e de boa-fé', 'Mesmo de má-fé, se registar primeiro', 'De bens móveis não sujeitos a registo'], 'Art. 291.º, n.os 1 e 3, do CC.');
+  N('reais', 'terc', 'rqb10', 'Os direitos do terceiro não são reconhecidos, nos termos do art. 291.º do CC, se a ação de nulidade ou anulação for proposta e registada:', ['Nos três anos posteriores à conclusão do negócio', 'No ano seguinte ao registo do terceiro', 'Nos cinco anos posteriores à conclusão do negócio', 'A qualquer momento'], 'Art. 291.º, n.º 2, do CC.');
+  N('reais', 'terc', 'rqb11', 'O registo definitivo faz presumir que:', ['O direito existe e é de quem figura como titular inscrito', 'O direito foi validamente constituído e é inatacável', 'O titular inscrito é possuidor', 'Não há outros direitos sobre o prédio'], 'Presunção ilidível (art. 7.º do Código do Registo Predial).');
+  N('reais', 'terc', 'rqb12', 'Os factos sujeitos a registo, mesmo não registados:', ['Podem ser invocados entre as próprias partes e seus herdeiros', 'Não produzem quaisquer efeitos', 'Só valem perante terceiros', 'São nulos'], 'Código do Registo Predial, art. 4.º, n.º 1.');
+  N('reais', 'posse2', 'rqb13', 'No constituto possessório:', ['O possuidor aliena o direito e passa a deter a coisa em nome do adquirente', 'O detentor passa a possuidor sem entrega', 'A posse é adquirida por violência', 'A posse transmite-se por morte'], 'Art. 1264.º do CC.');
+  N('reais', 'posse2', 'rqb14', 'A usucapião de móveis não sujeitos a registo, com boa-fé e justo título, exige posse durante:', ['Três anos', 'Seis anos', 'Dez anos', 'Quinze anos'], 'Art. 1299.º do CC; sem boa-fé nem título, seis anos.');
+  N('reais', 'posse2', 'rqb15', 'O possuidor de má-fé, quanto aos frutos:', ['Restitui-os e responde pelos que um proprietário diligente teria obtido', 'Faz seus os frutos percebidos', 'Fica com metade dos frutos', 'Não responde por frutos'], 'Art. 1271.º do CC.');
+  N('reais', 'posse2', 'rqb16', 'As benfeitorias necessárias feitas por um possuidor de má-fé:', ['São-lhe indemnizadas', 'Perdem-se sem indemnização', 'Só podem ser levantadas', 'Pertencem a quem as fez'], 'Art. 1273.º, n.º 1, do CC.');
+  N('reais', 'posse2', 'rqb17', 'A presunção de titularidade resultante da posse cede perante:', ['Uma presunção registal mais antiga do que a posse', 'Qualquer registo, mesmo posterior', 'Uma declaração do vizinho', 'A posse de má-fé'], 'Art. 1268.º, n.º 1, do CC.');
+  N('reais', 'transm', 'rqb18', 'O sistema português de transmissão da propriedade é o sistema:', ['Do título', 'Do modo', 'Do título e modo', 'Do registo constitutivo'], 'Basta o contrato válido (art. 408.º, n.º 1, do CC).');
+  N('reais', 'transm', 'rqb19', 'O princípio da abstração significa que:', ['A invalidade do negócio causal não afeta o acordo de transmissão', 'O registo é sempre declarativo', 'Os direitos reais são típicos', 'A posse vale título'], 'Característico do sistema do modo, não do português.');
+  N('reais', 'prop', 'rqb20', 'A ação de reivindicação:', ['Não prescreve, ressalvada a usucapião de outrem', 'Prescreve em vinte anos', 'Prescreve em três anos', 'Só pode ser proposta contra possuidores de má-fé'], 'Art. 1313.º do CC.');
+  N('reais', 'prop', 'rqb21', 'Na ação de reivindicação, o autor pede:', ['O reconhecimento do direito e a restituição da coisa', 'Apenas uma indemnização', 'A anulação do registo', 'A divisão da coisa'], 'Art. 1311.º, n.º 1, do CC.');
+  N('reais', 'prop', 'rqb22', 'Quem reivindica coisa comprada de boa-fé a comerciante do mesmo ramo:', ['Tem de restituir ao comprador o preço que este pagou', 'Recebe-a sem qualquer contrapartida', 'Perde o direito de reivindicar', 'Só pode pedir indemnização'], 'Art. 1301.º do CC.');
+  N('reais', 'prop', 'rqb23', 'O proprietário de um imóvel pode proibir:', ['Atos no espaço aéreo ou no subsolo que tenha interesse em impedir', 'Todo e qualquer sobrevoo, incluindo aviões comerciais', 'Obras públicas no subsolo a grande profundidade', 'Nada no espaço aéreo'], 'Art. 1344.º, n.º 2, do CC.');
+  N('reais', 'fiduc', 'rqb24', 'Na alienação em garantia, o credor:', ['Adquire a propriedade, mas obriga-se a usá-la só como garantia', 'Adquire um penhor com entrega', 'Fica com um direito real atípico', 'Não adquire qualquer direito'], 'Negócio fiduciário atípico (art. 405.º do CC).');
+  N('reais', 'fiduc', 'rqb25', 'O direito de retenção sobre imóvel, por despesas de conservação, prevalece sobre:', ['Hipoteca, ainda que registada anteriormente', 'Nenhuma garantia', 'Apenas créditos comuns', 'Apenas a penhora'], 'Art. 759.º, n.º 2, do CC.');
+  N('reais', 'compr', 'rqb26', 'Faltando a uma fração os requisitos legais, o título constitutivo da propriedade horizontal:', ['É nulo, e o prédio fica em compropriedade', 'É válido, mas a fração fica sem dono', 'É anulável pelos condóminos em um ano', 'Converte-se em usufruto'], 'Art. 1416.º, n.º 1, do CC.');
+  N('reais', 'compr', 'rqb27', 'A propriedade horizontal pode constituir-se por:', ['Negócio, usucapião, ato administrativo ou sentença', 'Apenas por escritura pública', 'Apenas por decisão judicial', 'Apenas por deliberação da assembleia'], 'Art. 1417.º, n.º 1, do CC.');
+
+  /* ---- questões: Processo Civil ---- */
+  N('pc', 'custas', 'pcq-c1', 'As custas processuais abrangem:', ['Taxa de justiça, encargos e custas de parte', 'Apenas a taxa de justiça', 'A taxa de justiça e as multas', 'Os honorários do juiz'], 'Art. 529.º, n.º 1, do CPC; art. 3.º, n.º 1, do RCP.');
+  N('pc', 'custas', 'pcq-c2', 'Em regra, quem é condenado nas custas?', ['Quem perde, na medida da sua derrota', 'Sempre o autor', 'Sempre o réu', 'Ambas as partes em partes iguais'], 'Art. 527.º, n.os 1 e 2, do CPC.');
+  N('pc', 'custas', 'pcq-c3', 'A nota justificativa das custas de parte deve ser enviada:', ['Nos 10 dias seguintes ao trânsito em julgado', 'Com a petição inicial', 'Até 30 dias após a sentença', 'A qualquer momento'], 'Art. 25.º, n.º 1, do RCP.');
+  N('pc', 'custas', 'pcq-c4', 'A reclamação da nota justificativa exige:', ['O depósito da totalidade do valor da nota', 'Apenas a indicação das parcelas contestadas', 'Patrocínio por solicitador', 'O pagamento prévio de uma multa'], 'Art. 26.º-A, n.º 2, do RCP.');
+  N('pc', 'custas', 'pcq-c5', 'A multa por litigância de má-fé é fixada entre:', ['2 e 100 UC', '0,5 e 5 UC', '1 e 10 UC', '5 e 50 UC'], 'Art. 27.º, n.º 3, do RCP.');
+  N('pc', 'custas', 'pcq-c6', 'Que tabela se aplica à taxa de justiça dos recursos?', ['A tabela I-B', 'A tabela I-A', 'A tabela II', 'O critério livre do juiz'], 'Art. 6.º, n.º 2, do RCP.');
+  N('pc', 'artic', 'pcq-c7', 'A citação de pessoas coletivas faz-se, em regra:', ['Por via eletrónica', 'Por carta registada com aviso de receção', 'Por contacto pessoal do agente de execução', 'Por editais'], 'Art. 246.º, n.º 6, do CPC.');
+  N('pc', 'artic', 'pcq-c8', 'A citação por via eletrónica considera-se feita:', ['Na data da consulta na área digital reservada', 'Na data do envio pelo tribunal', 'No terceiro dia útil após o envio', 'Quando o citando responde'], 'Art. 230.º-B, n.º 1, do CPC.');
+
+  [
+    ['Parte integrante', 'reais', 'Coisa móvel ligada materialmente a um prédio com caráter de permanência, que segue o destino jurídico do prédio.', 'art. 204.º, n.º 3, do CC', []],
+    ['Coisa acessória', 'reais', 'Coisa afetada ao serviço de outra sem dela fazer parte; em regra, não é abrangida pelos negócios sobre a coisa principal.', 'art. 210.º do CC', ['pertença']],
+    ['Princípio da compatibilidade', 'reais', 'Sobre a mesma coisa podem coexistir direitos reais de conteúdo diferente, mas não dois com o mesmo conteúdo.', 'art. 892.º do CC', ['princípio da exclusão']],
+    ['Princípio da elasticidade', 'reais', 'A propriedade, comprimida por direitos reais limitados, recupera a plenitude quando estes se extinguem.', 'art. 1305.º do CC', []],
+    ['Terceiro para efeitos de registo', 'reais', 'Quem adquiriu do mesmo autor comum um direito incompatível com o de outro adquirente.', 'Código do Registo Predial, art. 5.º, n.º 4', []],
+    ['Aquisição a non domino', 'reais', 'Aquisição de um direito a quem não é o seu titular, admitida apenas nos casos previstos na lei.', 'art. 291.º do CC', []],
+    ['Constituto possessório', 'reais', 'Transmissão da posse sem entrega: o alienante continua com a coisa, mas passa a deter em nome do adquirente.', 'art. 1264.º do CC', []],
+    ['Traditio brevi manu', 'reais', 'O detentor passa a possuidor em nome próprio por acordo com aquele em cujo nome detinha, sem entrega material.', '', ['tradição de mão curta']],
+    ['Alienação em garantia', 'reais', 'Transmissão da propriedade de uma coisa ao credor para garantir um crédito, com o dever de só a usar para esse fim.', 'art. 405.º do CC', ['propriedade fiduciária']],
+    ['Sistema do título', 'reais', 'Sistema em que a propriedade se transmite por mero efeito do contrato válido, sendo o registo declarativo.', 'art. 408.º do CC', []],
+    ['Custas de parte', 'pc', 'Despesas que a parte vencedora tem direito a recuperar da vencida: taxas, encargos, agente de execução e honorários.', 'art. 533.º do CPC', []],
+    ['Unidade de conta', 'pc', 'Medida em que se exprimem a taxa de justiça, as multas e outras quantias processuais.', 'art. 5.º do RCP', ['UC']],
+    ['Citação eletrónica', 'pc', 'Citação disponibilizada na área digital reservada do citando, que se considera feita na data da consulta.', 'art. 230.º-B do CPC', []]
+  ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 })();
 
 /* ---------- DIREITO COMERCIAL E DAS SOCIEDADES: casos práticos com resolução-modelo e questões (texto original do LEXDESK) ---------- */
@@ -10233,6 +10328,60 @@ GUIAS.pc.valor = {
   artigos: ['art. 296.º do CPC', 'art. 297.º do CPC', 'art. 299.º do CPC', 'art. 305.º do CPC', 'art. 306.º do CPC', 'art. 546.º do CPC', 'art. 548.º do CPC', 'art. 629.º do CPC', 'art. 633.º do CPC']
 };
 
+/* Matéria explicada — Processo Civil: custas processuais e citação eletrónica (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.pc = GUIAS.pc || {};
+
+GUIAS.pc.custas = {
+  sub: 'O que são custas, quem as paga e quando: taxa de justiça, encargos, custas de parte, unidade de conta, isenções, multas e conta final.',
+  ideia: 'Litigar tem um custo, e a regra é que esse custo recai, a final, sobre quem perde. Pelo caminho, cada parte vai adiantando a taxa de justiça e os encargos das diligências que pede. No fim, quem ganhou recupera o que gastou através das custas de parte. A matéria está repartida entre o Código de Processo Civil, que fixa os princípios, e o Regulamento das Custas Processuais, que fixa valores, prazos e procedimentos.',
+  conceitos: [
+    ['Custas processuais', 'Têm três componentes: taxa de justiça, encargos e custas de parte (art. 529.º, n.º 1, do CPC; art. 3.º, n.º 1, do RCP). As multas e outras penalidades são fixadas à parte (art. 3.º, n.º 2, do RCP).'],
+    ['Taxa de justiça', 'Quantia que cada interveniente paga por fazer andar o processo, calculada em função do valor e da complexidade da causa (art. 529.º, n.º 2, do CPC; art. 6.º, n.º 1, do RCP). É paga por quem demanda ou é demandado: autor e réu, exequente e executado, recorrente e recorrido (art. 530.º, n.º 1, do CPC).'],
+    ['Encargos', 'Despesas resultantes da condução do processo, requeridas pelas partes ou ordenadas pelo juiz (art. 529.º, n.º 3, do CPC): perícias, traduções, deslocações, diligências de autoridades (art. 16.º do RCP).'],
+    ['Custas de parte', 'O que cada parte gastou com o processo e tem direito a recuperar da parte contrária vencida: taxas pagas, encargos suportados, remuneração do agente de execução e honorários do mandatário (art. 533.º do CPC).'],
+    ['Unidade de conta (UC)', 'Medida em que se exprimem a taxa de justiça, as multas e outras quantias (art. 5.º do RCP). O valor da UC aplicável à taxa de justiça é o do momento em que o processo se inicia (art. 5.º, n.º 3, do RCP).'],
+    ['Processo autónomo', 'Para efeitos de custas, cada ação, execução, incidente, procedimento cautelar ou recurso suscetível de tributação própria conta como processo autónomo (art. 1.º, n.º 2, do RCP).']
+  ],
+  regime: [
+    ['Quem é condenado em custas', 'Paga quem deu causa à ação, e entende-se que a causa é imputável a quem perde, na medida da sua derrota. Se não houver vencimento, paga quem tirou proveito do processo (art. 527.º do CPC).', 'Quem ganha parcialmente suporta as custas na proporção do que perdeu.'],
+    ['Tabelas e valores', 'Na falta de regra especial, a taxa de justiça segue a tabela I-A; nos recursos, a tabela I-B (art. 6.º, n.os 1 e 2, do RCP). A base tributável é o valor da causa (art. 11.º do RCP).', 'Daí a importância prática de fixar corretamente o valor da causa na petição.'],
+    ['Pagamento em duas prestações', 'A primeira (ou única) prestação paga-se até ao momento da prática do ato a que está sujeita, comprovando-se o pagamento com a entrega da peça (art. 14.º, n.º 1, do RCP). Não há segunda prestação, por exemplo, quando a ação termina antes da oposição ou antes de marcada a audiência final (art. 14.º-A do RCP).', ''],
+    ['Isenções e dispensas', 'Há entidades e processos isentos de custas, como o Ministério Público quando age em nome próprio ou quem exerce o direito de ação popular (art. 4.º do RCP). Outros estão apenas dispensados de pagar previamente (art. 15.º do RCP). O apoio judiciário é regulado em lei própria.', ''],
+    ['Encargos: pagamento e falta dele', 'Os encargos pagam-se de imediato ou no prazo de 10 dias após a notificação do despacho que ordena a diligência (art. 20.º, n.º 1, do RCP). Se não forem pagos, a diligência não se realiza. Pode ainda pagar-se nos cinco dias seguintes, com uma sanção de igual montante (art. 23.º do RCP).', ''],
+    ['Custas de parte: nota justificativa', 'A parte vencedora envia ao tribunal e à parte vencida uma nota discriminativa e justificativa, no prazo de 10 dias contados do trânsito em julgado (art. 25.º, n.º 1, do RCP). A reclamação da nota faz-se em 10 dias e exige o depósito da totalidade do seu valor (art. 26.º-A do RCP).', 'O pagamento das custas de parte faz-se de uma parte à outra, sem passar pelo tribunal (art. 26.º, n.º 2, do RCP).'],
+    ['Multas e taxa sancionatória', 'Sem montante fixado na lei, a multa varia entre 0,5 e 5 UC, podendo chegar a 10 UC em casos excecionalmente graves. Por litigância de má-fé, vai de 2 a 100 UC (art. 27.º do RCP). A taxa sancionatória excecional varia entre 2 e 15 UC (art. 10.º do RCP).', ''],
+    ['Conta, pagamento e prescrição', 'A conta é elaborada pela secretaria da 1.ª instância, em regra 10 dias após o trânsito em julgado (art. 29.º do RCP), e pode ser reclamada ou reformada em 10 dias (art. 31.º do RCP). Valores de 3 UC ou mais podem ser pagos em prestações, com agravamento de 5 % (art. 33.º do RCP). O crédito por custas prescreve em cinco anos (art. 37.º do RCP).', 'A cobrança coerciva cabe à administração tributária, em execução fiscal (art. 35.º do RCP).']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Início', 'Autor paga a 1.ª prestação da taxa de justiça com a petição; réu, com a contestação'],
+    ['Durante o processo', 'Quem requer diligências adianta os encargos (art. 20.º do RCP)'],
+    ['Sentença', 'Condenação em custas segundo a regra da causalidade (art. 527.º do CPC)'],
+    ['Após o trânsito', 'Nota de custas de parte em 10 dias (art. 25.º do RCP) e conta final (art. 29.º do RCP)'],
+    ['Cobrança', 'Pagamento voluntário, em prestações ou execução fiscal']
+  ] },
+  exemplo: ['Rosa intenta uma ação contra Sílvio pedindo 40 000 euros e obtém ganho de causa em 30 000 euros. Durante o processo, Rosa pagou a taxa de justiça e adiantou o custo de uma perícia. Sílvio pagou também a sua taxa de justiça.',
+    'Ambas as partes decaíram: Sílvio em três quartos (30 000 de 40 000 euros) e Rosa em um quarto. As custas são repartidas nessa proporção (art. 527.º, n.os 1 e 2, do CPC).',
+    'Após o trânsito em julgado, Rosa deve enviar, em 10 dias, a nota justificativa das custas de parte (art. 25.º do RCP), na qual inclui a taxa paga, a perícia e os honorários do seu advogado, dentro dos limites legais (art. 533.º do CPC). Sílvio só lhe paga na proporção do seu decaimento. Se discordar da nota, pode reclamar em 10 dias, depositando o valor total (art. 26.º-A do RCP).'],
+  erros: [
+    'Confundir custas de parte com honorários: os honorários são apenas uma das parcelas.',
+    'Esquecer que a taxa de justiça é devida em cada recurso e em cada incidente tributável.',
+    'Deixar passar os 10 dias da nota justificativa após o trânsito em julgado.',
+    'Reclamar da nota de custas de parte sem fazer o depósito exigido.'
+  ],
+  artigos: ['art. 527.º do CPC', 'art. 529.º do CPC', 'art. 530.º do CPC', 'art. 533.º do CPC', 'art. 3.º do RCP', 'art. 4.º do RCP', 'art. 5.º do RCP', 'art. 6.º do RCP', 'art. 14.º do RCP', 'art. 20.º do RCP', 'art. 25.º do RCP', 'art. 26.º-A do RCP', 'art. 27.º do RCP', 'art. 29.º do RCP']
+};
+
+/* complemento ao tema da petição e citação: citação eletrónica (DL n.º 91/2024) */
+if (GUIAS.pc.artic && GUIAS.pc.artic.regime) {
+  GUIAS.pc.artic.regime.push(
+    ['Citação eletrónica de pessoas coletivas', 'A citação de pessoas coletivas faz-se, em regra, por via eletrónica (art. 246.º, n.º 6, do CPC). A exceção são as entidades que não têm de se inscrever no ficheiro central de pessoas coletivas, que seguem as regras das pessoas singulares (n.º 5).', 'O DL n.º 91/2024 regulamentou a parte tecnológica deste regime.'],
+    ['Citação eletrónica de pessoas singulares', 'Para as pessoas singulares, a via eletrónica é uma opção: quem registar o seu endereço de correio eletrónico passa a ser citado por essa via (arts. 225.º, n.º 2, al. a), e 230.º-A, n.º 1, do CPC). A citação fica disponível numa área digital reservada, e é enviado um aviso para o correio eletrónico (art. 230.º-A, n.os 2 e 4).', 'Se a citação não for consultada até ao oitavo dia após a disponibilização, é enviado aviso postal para a residência ou local de trabalho (art. 230.º-A, n.º 6, do CPC).'],
+    ['Quando se considera feita', 'A citação eletrónica considera-se feita na data da consulta na área reservada, certificada pelo sistema, e na própria pessoa do citando (art. 230.º-B, n.º 1, do CPC). Considera-se ainda feita no lugar do domicílio ou da sede (n.º 2).', 'A área reservada situa-se na Área de Serviços Digitais dos Tribunais, gerida pelo IGFEJ (art. 2.º do DL n.º 91/2024). O endereço registado funciona como morada única digital (art. 3.º).']
+  );
+  if (GUIAS.pc.artic.artigos) ['art. 230.º-A do CPC', 'art. 230.º-B do CPC', 'art. 246.º do CPC'].forEach(function (a) { if (GUIAS.pc.artic.artigos.indexOf(a) < 0) GUIAS.pc.artic.artigos.push(a); });
+}
+
 /* Matéria explicada — Direito Penal */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
 GUIAS.pen = {
@@ -11818,6 +11967,272 @@ GUIAS.reais = {
     artigos: ['art. 291.º do CC', 'art. 408.º do CC', 'art. 1268.º do CC']
   }
 };
+
+/* Matéria explicada — Direitos Reais, temas complementares (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.reais = GUIAS.reais || {};
+
+GUIAS.reais.coisas = {
+  sub: 'O que pode ser objeto de direitos reais: coisas corpóreas no comércio, imóveis e móveis, partes integrantes e acessórias, frutos, benfeitorias e o estatuto dos animais.',
+  ideia: 'Os direitos reais só se compreendem a partir do seu objeto. A disciplina ocupa-se, no essencial, de coisas corpóreas que estejam no comércio jurídico privado. As criações intelectuais têm leis próprias, e os bens do domínio público não podem ser apropriados por particulares. Saber classificar a coisa (imóvel ou móvel, sujeita ou não a registo, integrante ou acessória) é o primeiro passo para escolher o regime aplicável.',
+  conceitos: [
+    ['Coisa em sentido amplo e restrito', 'Em sentido jurídico amplo, coisa é qualquer bem suscetível de ser objeto de uma relação jurídica (art. 202.º, n.º 1, do CC). O direito de propriedade regulado no Código incide, porém, sobre coisas corpóreas, móveis ou imóveis (art. 1302.º, n.º 1, do CC). A propriedade intelectual fica para legislação especial, aplicando-se o Código só a título subsidiário (art. 1303.º do CC).'],
+    ['Coisas fora do comércio', 'Ficam de fora da apropriação privada as insuscetíveis, por natureza, de apropriação individual (o ar, as nuvens) e as que integram o domínio público (art. 202.º, n.º 2, do CC). Um bem pode sair do domínio público por desafetação e regressar ao comércio privado; pode também ser concessionado a um particular sem deixar de ser público.'],
+    ['Imóveis e móveis', 'A enumeração das coisas imóveis é fechada: prédios rústicos e urbanos, águas, árvores e frutos não separados do solo, direitos inerentes aos imóveis e partes integrantes (art. 204.º do CC). Tudo o resto é móvel (art. 205.º, n.º 1, do CC). Os móveis sujeitos a registo, como os automóveis, seguem o regime dos móveis, salvo regra especial.'],
+    ['Partes integrantes', 'Coisas móveis ligadas materialmente ao prédio com caráter de permanência (art. 204.º, n.º 3, do CC), como um elevador ou um sistema de aquecimento embutido. Acompanham o destino jurídico do prédio: a hipoteca abrange-as (art. 691.º do CC).'],
+    ['Coisas acessórias', 'Coisas afetadas, por ligação económica, ao serviço de outra, sem dela fazerem parte (art. 210.º do CC), como o mobiliário de um hotel. Em regra, os negócios sobre a coisa principal não as abrangem, e por isso a hipoteca do prédio também não as atinge.'],
+    ['Coisas futuras', 'As que não existem ou não estão ainda em poder do disponente (art. 211.º do CC). Podem ser objeto de um contrato, mas não de um direito real, por força da especialidade: a transmissão só se dá quando a coisa existir (art. 408.º, n.º 2, do CC).'],
+    ['Frutos e benfeitorias', 'Frutos são os rendimentos, naturais ou civis, que a coisa gera com regularidade sem se consumir (art. 212.º do CC). Benfeitorias são despesas para conservar ou melhorar a coisa, classificadas em necessárias, úteis e voluptuárias (art. 216.º do CC).'],
+    ['Animais', 'Desde 2017, a lei qualifica-os como seres vivos dotados de sensibilidade (art. 201.º-B do CC), aplicando-lhes as regras das coisas apenas a título subsidiário (art. 201.º-D do CC). Continuam, porém, a poder ser objeto de propriedade (art. 1302.º, n.º 2, do CC), com o dever de o dono assegurar o seu bem-estar (art. 1305.º-A do CC).']
+  ],
+  regime: [
+    ['Porque importa distinguir imóveis e móveis', 'A distinção decide a forma dos negócios, o registo, os prazos de usucapião e as garantias possíveis: a hipoteca recai sobre imóveis e móveis registáveis; o penhor, sobre móveis não registáveis. A ocupação, como modo de adquirir, só vale para móveis e animais.', 'Na dúvida sobre se algo é imóvel, o critério decisivo é a ligação material e permanente ao solo.'],
+    ['Coisas simples, compostas e outras classificações', 'Uma pluralidade de coisas móveis pertencentes à mesma pessoa e com destino unitário forma uma coisa composta ou universalidade de facto, como um rebanho ou uma biblioteca (art. 206.º do CC). A lei distingue ainda coisas fungíveis e infungíveis, consumíveis e não consumíveis, divisíveis e indivisíveis (arts. 207.º a 209.º do CC).', 'O património, enquanto universalidade de direito, não é objeto de um direito real: falta-lhe a individualização exigida pela especialidade.'],
+    ['Partes do corpo e implantes', 'Os implantes clínicos integrados no corpo (uma prótese, um pacemaker) deixam de ser coisas enquanto fizerem parte dele. Inversamente, as partes separadas (cabelo, sangue doado) passam a ser coisas, embora muitas vezes fora do comércio.', ''],
+    ['Animais: consequências práticas', 'Quem lesar um animal indemniza as despesas de tratamento, mesmo que superem o valor económico do animal (art. 493.º-A, n.os 1 e 2, do CC). Se se tratar de um animal de companhia e da lesão resultar a morte ou uma afetação grave, o dono pode ainda ser indemnizado pelo desgosto (art. 493.º-A, n.º 3, do CC).', 'Discute-se se o animal é um terceiro género entre pessoa e coisa. Como a lei continua a admitir a sua propriedade, a leitura mais segura é a de um objeto de direitos com regime próprio de proteção.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Parte integrante', 'Coisa acessória'], linhas: [
+    ['Ligação', 'Material e permanente', 'Económica (afetação ao serviço)'],
+    ['Natureza', 'Torna-se imóvel', 'Mantém autonomia'],
+    ['Negócios sobre a coisa principal', 'Abrangem-na', 'Em regra, não a abrangem'],
+    ['Hipoteca do prédio', 'Estende-se a ela', 'Não a atinge'],
+    ['Exemplo', 'Caldeira embutida, elevador', 'Mobiliário de um restaurante']
+  ] },
+  exemplo: ['Leonor hipoteca ao banco um edifício onde funciona o seu restaurante. Mais tarde, deixa de pagar. O banco pretende penhorar o edifício juntamente com o elevador, as mesas, as cadeiras e o forno industrial, que está fixo às paredes.',
+    'A hipoteca abrange o prédio e as suas partes integrantes (art. 691.º do CC). O elevador e o forno fixo às paredes estão ligados materialmente ao edifício com caráter de permanência e são partes integrantes (art. 204.º, n.º 3, do CC).',
+    'As mesas e as cadeiras estão ao serviço do restaurante, mas não fazem parte do edifício: são coisas acessórias (art. 210.º do CC) e ficam fora da hipoteca. O banco só as poderá atingir como qualquer outro credor, sem preferência.'],
+  erros: [
+    'Tratar os animais como simples coisas, sem atender aos arts. 201.º-B e 1305.º-A do CC.',
+    'Dizer que os animais deixaram de poder ser objeto de propriedade.',
+    'Confundir partes integrantes com coisas acessórias e estender-lhes o mesmo regime.',
+    'Admitir direitos reais sobre coisas futuras ou sobre um património em bloco.'
+  ],
+  artigos: ['art. 201.º-B do CC', 'art. 201.º-D do CC', 'art. 202.º do CC', 'art. 204.º do CC', 'art. 205.º do CC', 'art. 206.º do CC', 'art. 210.º do CC', 'art. 211.º do CC', 'art. 212.º do CC', 'art. 216.º do CC', 'art. 493.º-A do CC', 'art. 1302.º do CC', 'art. 1303.º do CC', 'art. 1305.º-A do CC']
+};
+
+GUIAS.reais.princ = {
+  sub: 'Os princípios estruturantes em profundidade: tipicidade e conteúdo fixo, elasticidade, especialidade, compatibilidade, prevalência e consensualidade.',
+  ideia: 'Os princípios dos direitos reais existem por uma razão comum: a segurança do tráfego. Um direito que se impõe a todos tem de ter contornos previsíveis, recair sobre uma coisa concreta e não poder ser atribuído em duplicado. Perceber esta lógica permite resolver os conflitos mais difíceis da disciplina, em especial as vendas sucessivas do mesmo bem.',
+  conceitos: [
+    ['Tipicidade e conteúdo fixo', 'Além de só existirem os direitos reais previstos na lei (art. 1306.º, n.º 1, do CC), cada tipo tem um conteúdo definido pela própria lei: a propriedade no art. 1305.º, o usufruto no art. 1439.º do CC, e assim por diante. As partes escolhem o tipo, mas não o redesenham.'],
+    ['Elasticidade', 'A propriedade pode ser comprimida pelos direitos reais limitados que a oneram (um usufruto, uma servidão). Quando estes se extinguem, retoma automaticamente a plenitude, sem necessidade de qualquer ato.'],
+    ['Especialidade', 'O direito real recai sobre uma coisa concreta, presente e individualizada. Daí que não haja direitos reais sobre coisas futuras nem sobre o património como um todo.'],
+    ['Compatibilidade (ou exclusão)', 'Sobre a mesma coisa podem coexistir direitos reais de conteúdo diferente (propriedade e usufruto, propriedade e hipoteca), mas nunca dois direitos com o mesmo conteúdo. Por isso, quem dispõe uma segunda vez do que já alienou dispõe de coisa alheia, e o negócio é nulo (arts. 892.º e 956.º do CC).'],
+    ['Prevalência', 'Regra do «primeiro no tempo, mais forte no direito». A lei consagra-a expressamente para direitos pessoais de gozo incompatíveis (art. 407.º do CC), ressalvando as regras do registo. Nos direitos reais de garantia, traduz-se na graduação pela data da constituição ou do registo.'],
+    ['Consensualidade', 'A propriedade transmite-se por mero efeito do contrato (art. 408.º, n.º 1, do CC). As exceções são numerosas (coisas futuras, coisas genéricas, reserva de propriedade), mas não afastam a regra, que é a base de todo o sistema português.']
+  ],
+  regime: [
+    ['Prevalência entre obrigações', 'Várias obrigações com o mesmo objeto podem coexistir validamente, embora só uma possa ser cumprida. Entre arrendamentos sucessivos da mesma casa prevalece o mais antigo (art. 407.º do CC). Entre promessas sucessivas de venda prevalece a que o devedor cumprir, ou a que um dos promitentes conseguir executar especificamente (art. 830.º do CC); perante os outros, há incumprimento.', 'O credor preterido não perde o crédito: fica com direito a indemnização por incumprimento imputável ao devedor (art. 798.º do CC).'],
+    ['Porque não há regra de prevalência no Livro III', 'Entre direitos reais com o mesmo conteúdo não chega a haver conflito: a primeira disposição transmite o direito, e as seguintes são nulas por recaírem sobre coisa alheia. Do ponto de vista substantivo, o segundo adquirente nada recebe.', 'A exceção vem do registo: um segundo adquirente que registe primeiro pode, em certas condições, ficar com o direito (art. 5.º do Código do Registo Predial). É o tema «Os três terceiros».'],
+    ['Venda de bens alheios e boa-fé', 'Se o comprador estava de boa-fé, o vendedor não lhe pode opor a nulidade (art. 892.º do CC; para a doação, art. 956.º, n.º 1). Entre eles produzem-se os efeitos obrigacionais da venda: o vendedor deve entregar e o comprador deve pagar.', 'Não há efeito real, porque o vendedor já não tinha o direito.'],
+    ['Direitos de natureza diferente', 'Um direito de crédito e um direito real sobre a mesma coisa situam-se em planos distintos e não se excluem. O arrendatário mantém o seu contrato mesmo quando o senhorio vende o prédio (art. 1057.º do CC).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Natureza', 'Os direitos em conflito são reais, pessoais de gozo ou de crédito?'],
+    ['Validade', 'Ambos foram validamente constituídos? Um direito nulo não entra em conflito.'],
+    ['Conteúdo', 'Têm o mesmo conteúdo (incompatíveis) ou conteúdos diferentes (coexistem)?'],
+    ['Regra', 'Direitos pessoais de gozo: art. 407.º do CC. Direitos reais: compatibilidade, salvo as regras do registo.'],
+    ['Preterido', 'Quem perde fica com direito a indemnização contra quem dispôs duas vezes.']
+  ] },
+  exemplo: ['Abílio arrenda o seu armazém a Benedita em março e, em abril, por lapso, arrenda-o também a Caetano. Em maio, vende o armazém a Dália.',
+    'Os dois arrendamentos são válidos, mas incompatíveis. Prevalece o de Benedita, por ser o mais antigo (art. 407.º do CC). Caetano fica com um crédito de indemnização contra Abílio.',
+    'A venda a Dália não colide com o arrendamento: um é direito real, o outro é direito pessoal de gozo. Dália adquire a propriedade, mas fica na posição de senhoria de Benedita (art. 1057.º do CC).'],
+  erros: [
+    'Aplicar o art. 407.º do CC a direitos reais.',
+    'Dizer que o segundo comprador do mesmo bem adquire um direito «mais fraco»: sem registo, não adquire direito real nenhum.',
+    'Esquecer que a regra da consensualidade tem exceções (art. 408.º, n.º 2, e art. 409.º do CC).',
+    'Confundir a elasticidade da propriedade com uma nova aquisição.'
+  ],
+  artigos: ['art. 407.º do CC', 'art. 408.º do CC', 'art. 409.º do CC', 'art. 830.º do CC', 'art. 892.º do CC', 'art. 956.º do CC', 'art. 1057.º do CC', 'art. 1305.º do CC', 'art. 1306.º do CC', 'art. 1439.º do CC']
+};
+
+GUIAS.reais.terc = {
+  sub: 'Quem é protegido quando o registo não corresponde à realidade: o terceiro para efeitos de registo, o terceiro do art. 291.º do CC e o terceiro registal.',
+  ideia: 'Em Portugal, o registo não cria direitos: limita-se a publicitar os que nasceram fora dele. Mesmo assim, em três situações a lei deixa que um adquirente fique com um direito que o transmitente já não tinha. Cada situação tem a sua figura de «terceiro», com pressupostos próprios. Confundi-las é um dos erros mais frequentes nos exames.',
+  conceitos: [
+    ['Registo declarativo', 'O registo dá publicidade a factos já constituídos segundo o direito substantivo. Cria uma presunção: o direito inscrito existe e cabe a quem nele figura como titular, com o conteúdo que o registo lhe dá (art. 7.º do Código do Registo Predial). É uma presunção ilidível.'],
+    ['Eficácia entre as partes', 'Os factos sujeitos a registo valem entre as partes e os seus herdeiros mesmo sem registo (Código do Registo Predial, art. 4.º, n.º 1). O direito real não registado continua a ser absoluto: o seu titular pode ser indemnizado por quem o violar (art. 483.º do CC).'],
+    ['Terceiro para efeitos de registo', 'É quem adquiriu do mesmo autor comum um direito incompatível com o de outro adquirente (Código do Registo Predial, art. 5.º, n.º 4). Perante ele, o facto não registado é inoponível (art. 5.º, n.º 1, do mesmo Código), e prevalece quem registar primeiro (art. 6.º, n.º 1).'],
+    ['Terceiro do art. 291.º do CC', 'É o subadquirente, no fim de uma cadeia de negócios, cuja aquisição seria destruída pela nulidade ou anulação de um negócio anterior. Fica protegido se cumprir todos os requisitos do art. 291.º do CC.'],
+    ['Terceiro registal', 'É quem adquire confiando num registo que é nulo enquanto ato de registo, por exemplo por ter sido lavrado com base num título falso ou de forma defeituosa. O Código do Registo Predial protege-o se adquiriu a título oneroso e de boa-fé e registou antes da ação de nulidade (art. 17.º, n.º 2).'],
+    ['Aquisição a non domino', 'Aquisição de um direito a quem não é o seu titular. É uma exceção ao princípio de que ninguém transmite mais direitos do que tem, e só ocorre nos casos previstos na lei.']
+  ],
+  regime: [
+    ['Terceiro para efeitos de registo: como funciona', 'Sérgio vende a Rita, que não regista; depois vende o mesmo prédio a Ulisses, que regista. A segunda venda é nula, mas, estando Ulisses de boa-fé, a nulidade não lhe é oponível (art. 892.º do CC), e ele adquire um crédito contra Sérgio. Com o registo, prevalece sobre Rita (arts. 5.º e 6.º do Código do Registo Predial), cujo direito se extingue. Ulisses adquire a non domino.', 'A proteção pretende sobretudo sancionar quem não registou e incentivar o registo. Abrange também adquirentes a título gratuito. O ponto é discutido.'],
+    ['Só aquisições negociais do mesmo autor', 'O conceito pressupõe que os dois adquirentes receberam o direito de um transmitente comum, por negócio. Por isso se entende, nas aulas, que um credor que obtém e regista uma hipoteca judicial não é terceiro face ao comprador que não registou: o direito do credor não vem de um ato do devedor, mas de uma decisão do tribunal.', 'O entendimento é controverso, e a jurisprudência oscilou ao longo dos anos. Na resposta, apresente o critério do autor comum e assinale a divergência.'],
+    ['Art. 291.º do CC: requisitos cumulativos', 'O negócio respeita a imóveis ou a móveis sujeitos a registo. O terceiro adquiriu a título oneroso e estava de boa-fé, isto é, desconhecia sem culpa o vício do negócio anterior (n.º 3). Registou antes de ser registada a ação de nulidade ou anulação (n.º 1). A ação não foi proposta e registada nos três anos posteriores à conclusão do negócio inválido (n.º 2).', 'Preenchidos os requisitos, a invalidação do primeiro negócio deixa intacto o direito do terceiro: a retroatividade do art. 289.º do CC não o atinge.'],
+    ['Diferenças essenciais', 'No art. 5.º do Código do Registo Predial há disposições sucessivas do mesmo autor; no art. 291.º do CC há uma cadeia de negócios em que o primeiro é inválido. O primeiro protege de imediato e também adquirentes a título gratuito; o segundo só protege adquirentes a título oneroso e só depois dos três anos.', 'O art. 17.º, n.º 2, do Código do Registo Predial cobre os vícios do próprio ato de registo, e não os do negócio.'],
+    ['Dupla descrição do mesmo prédio', 'Se o mesmo prédio tiver duas descrições no registo, com inscrições a favor de pessoas diferentes, nenhuma delas pode beneficiar da presunção do art. 7.º do Código do Registo Predial. O conflito resolve-se pelas regras do direito substantivo.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Art. 5.º CRPred.', 'Art. 291.º do CC', 'Art. 17.º, n.º 2, CRPred.'], linhas: [
+    ['Situação', 'Duas disposições do mesmo autor', 'Cadeia de negócios, o primeiro inválido', 'Ato de registo nulo'],
+    ['Boa-fé', 'Exigida', 'Desconhecimento sem culpa do vício', 'Exigida'],
+    ['Título', 'Oneroso ou gratuito', 'Só oneroso', 'Só oneroso'],
+    ['Registo', 'Registar primeiro', 'Antes do registo da ação', 'Antes do registo da ação de nulidade'],
+    ['Prazo', 'Proteção imediata', 'Ação não proposta nos três anos', 'Proteção imediata']
+  ] },
+  exemplo: ['Teodoro vende um terreno a Vasco, mas o negócio é nulo por simulação absoluta. Vasco regista e, um ano depois, vende o terreno a Xavier, que paga o preço, desconhece sem culpa a simulação e regista. Quatro anos após o primeiro negócio, Teodoro propõe e regista uma ação de declaração de nulidade.',
+    'Xavier não adquiriu de um autor comum em concorrência com outro adquirente: está no fim de uma cadeia cujo primeiro negócio é nulo. O regime aplicável é o do art. 291.º do CC, e não o art. 5.º do Código do Registo Predial.',
+    'Estão reunidos todos os requisitos: imóvel, aquisição onerosa, boa-fé, registo anterior ao da ação, e a ação foi proposta mais de três anos depois do negócio nulo. A nulidade não prejudica Xavier, que fica com o terreno. Teodoro só pode exigir a Vasco o valor correspondente. Se a ação tivesse entrado dentro dos três anos, Xavier perdia o terreno.'],
+  erros: [
+    'Chamar «terceiro para efeitos de registo» ao subadquirente de uma cadeia de negócios inválidos.',
+    'Esquecer o prazo de três anos do art. 291.º, n.º 2, do CC.',
+    'Aplicar o art. 291.º do CC a móveis não sujeitos a registo: aí só a usucapião protege o adquirente.',
+    'Pensar que o registo, por si só, cria o direito.'
+  ],
+  artigos: ['art. 289.º do CC', 'art. 291.º do CC', 'art. 483.º do CC', 'art. 892.º do CC', 'art. 956.º do CC', 'arts. 4.º a 7.º do Código do Registo Predial', 'art. 17.º do Código do Registo Predial']
+};
+
+GUIAS.reais.posse2 = {
+  sub: 'Como se adquire e perde a posse, usucapião de móveis e efeitos da posse: presunção de titularidade, frutos, encargos e benfeitorias.',
+  ideia: 'A posse não é apenas um facto protegido por ações próprias: produz efeitos muito concretos. Faz presumir que o possuidor é titular do direito, conduz à usucapião e determina o que acontece aos frutos, às despesas e às benfeitorias quando a coisa tem de ser devolvida. A chave de quase todos estes efeitos é saber se o possuidor estava de boa ou de má-fé.',
+  conceitos: [
+    ['Formas de aquisição da posse', 'A posse adquire-se pela prática reiterada e pública de atos materiais, pela tradição da coisa, pelo constituto possessório e pela inversão do título (art. 1263.º do CC). A tradição pode ser material ou simbólica, por exemplo com a entrega das chaves.'],
+    ['Constituto possessório', 'O possuidor transmite o direito, mas continua com a coisa a outro título, por exemplo como arrendatário: passa a mero detentor, e o adquirente torna-se possuidor sem necessidade de entrega (art. 1264.º do CC).'],
+    ['Tradição «de mão curta»', 'Caso inverso: quem já detinha a coisa (um arrendatário) compra-a e passa a possuí-la em nome próprio, sem qualquer entrega. Não está regulada expressamente, mas é admitida ao abrigo da liberdade contratual.'],
+    ['Sucessão e acessão na posse', 'Por morte, a posse continua nos sucessores desde o momento da morte (art. 1255.º do CC). Quem sucede noutra posse por título diverso da sucessão pode juntar à sua a posse do antecessor (art. 1256.º do CC).'],
+    ['Perda da posse', 'Perde-se a posse por abandono, por perda ou destruição da coisa, por cedência e pela posse de outrem durante mais de um ano (art. 1267.º do CC).'],
+    ['Presunção de titularidade', 'O possuidor presume-se titular do direito, a menos que outra pessoa beneficie de uma presunção registal mais antiga do que essa posse (art. 1268.º, n.º 1, do CC). Esta presunção não cria uma aparência em que terceiros possam confiar: a posse, por si, não «vale título».']
+  ],
+  regime: [
+    ['Usucapião de móveis sujeitos a registo', 'Com título de aquisição registado, bastam dois anos de posse de boa-fé ou quatro de má-fé. Sem registo, são precisos dez anos, independentemente da boa-fé e do título (art. 1298.º do CC).', 'Para os imóveis, os prazos são outros e mais longos (arts. 1294.º a 1296.º do CC).'],
+    ['Usucapião de móveis não sujeitos a registo', 'Três anos de posse de boa-fé fundada em justo título, ou seis anos independentemente da boa-fé e do título (art. 1299.º do CC). É esta via, e não o art. 291.º do CC, que acaba por proteger o subadquirente de um móvel comum.', 'A lei aceita que até a posse de má-fé conduza à usucapião: privilegia a estabilidade das situações de facto prolongadas.'],
+    ['Perda ou deterioração da coisa', 'O possuidor de boa-fé só responde se tiver agido com culpa. O de má-fé responde sempre, salvo se provar que o dano se teria verificado também nas mãos do titular (art. 1269.º do CC).', ''],
+    ['Frutos', 'Quem possui de boa-fé fica com os frutos colhidos até ao momento em que sabe que lesa o direito de outrem. Os frutos pendentes nesse momento pertencem ao titular, que reembolsa as despesas de produção até ao valor dos frutos (art. 1270.º do CC). O possuidor de má-fé restitui todos os frutos e responde pelos que um proprietário diligente teria obtido (art. 1271.º do CC).', 'Se o possuidor de boa-fé vendeu os frutos antes da colheita, a venda mantém-se, mas a colheita vai para o titular, descontadas as despesas (art. 1270.º, n.º 3, do CC).'],
+    ['Encargos', 'Os encargos com a coisa repartem-se na proporção do direito de cada um aos frutos (art. 1272.º do CC). Assim, o titular não fica com os frutos sem suportar o custo de os produzir.', ''],
+    ['Benfeitorias', 'As necessárias são sempre indemnizadas, esteja o possuidor de boa ou de má-fé. As úteis podem ser levantadas se isso não danificar a coisa; caso contrário, o titular paga-lhe o respetivo valor, calculado pelo enriquecimento sem causa (art. 1273.º do CC). As voluptuárias: o possuidor de boa-fé leva-as se não houver detrimento; o de má-fé perde-as (art. 1275.º do CC).', 'A indemnização por benfeitorias pode ser compensada com a responsabilidade do possuidor por deteriorações (art. 1274.º do CC).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Possuidor de boa-fé', 'Possuidor de má-fé'], linhas: [
+    ['Perda ou deterioração', 'Responde só com culpa', 'Responde sempre (salvo prova em contrário)'],
+    ['Frutos percebidos', 'Faz seus até cessar a boa-fé', 'Restitui todos e responde pelos não colhidos'],
+    ['Benfeitorias necessárias', 'Indemnizadas', 'Indemnizadas'],
+    ['Benfeitorias úteis', 'Levanta ou recebe o valor', 'Levanta ou recebe o valor'],
+    ['Benfeitorias voluptuárias', 'Levanta, sem detrimento', 'Perde-as']
+  ] },
+  exemplo: ['Zélia comprou um olival a quem não era o dono, convencida de que o negócio era regular, e explorou-o durante dois anos. Colheu e vendeu azeitona, reparou o telhado do armazém, instalou rega gota-a-gota e construiu uma pérgula decorativa. Em setembro, é citada para uma ação do verdadeiro proprietário, quando a azeitona ainda está nas árvores.',
+    'Zélia é possuidora titulada e de boa-fé até à citação. Faz sua a azeitona colhida nos anos anteriores (art. 1270.º, n.º 1, do CC). A azeitona pendente pertence ao proprietário, que lhe reembolsa as despesas de produção até ao valor da colheita (art. 1270.º, n.º 2).',
+    'A reparação do telhado é uma benfeitoria necessária e deve ser indemnizada. A rega pode ser levantada se isso não danificar o olival; se danificar, Zélia recebe o seu valor segundo o enriquecimento sem causa (art. 1273.º do CC). A pérgula é voluptuária: Zélia pode retirá-la, se não danificar o terreno (art. 1275.º, n.º 1, do CC).'],
+  erros: [
+    'Aplicar aos imóveis os prazos de usucapião do art. 1298.º do CC, que são para móveis sujeitos a registo.',
+    'Dizer que a posse de má-fé nunca leva à usucapião.',
+    'Atribuir ao possuidor de boa-fé os frutos ainda pendentes quando cessa a boa-fé.',
+    'Esquecer que as benfeitorias necessárias também são pagas ao possuidor de má-fé.'
+  ],
+  artigos: ['art. 1255.º do CC', 'art. 1256.º do CC', 'art. 1263.º do CC', 'art. 1264.º do CC', 'art. 1267.º do CC', 'art. 1268.º do CC', 'arts. 1269.º a 1275.º do CC', 'art. 1298.º do CC', 'art. 1299.º do CC']
+};
+
+GUIAS.reais.transm = {
+  sub: 'Como passa a propriedade de uma pessoa para outra: sistema do título, sistema do título e modo, sistema do modo, e as consequências da opção portuguesa.',
+  ideia: 'Os sistemas jurídicos respondem de forma diferente à mesma pergunta: o que é preciso para o comprador se tornar dono? Em Portugal basta um contrato válido. Noutros sistemas exige-se ainda a entrega ou o registo, e há ordens jurídicas que separam o contrato que obriga a transmitir do acordo que efetivamente transmite. Esta escolha explica o papel, mais forte ou mais fraco, que o registo tem em cada país.',
+  conceitos: [
+    ['Sistema do título', 'O efeito real resulta do próprio contrato válido, que é a causa da aquisição. É o sistema seguido em Portugal (art. 408.º, n.º 1, e art. 879.º, al. a), do CC), na linha do Código Civil francês e do Código de 1867.'],
+    ['Sistema do título e modo', 'Além do contrato válido (título), exige-se um ato subsequente que o concretize (modo): a entrega, para os móveis, ou o registo, para os imóveis. Aqui o registo é constitutivo.'],
+    ['Sistema do modo', 'A transmissão resulta de um acordo real autónomo, distinto do contrato causal, completado pela entrega ou pelo registo. É o sistema do Código Civil alemão.'],
+    ['Princípio da separação', 'No sistema do modo, o negócio obrigacional (a venda) e o negócio real (o acordo de transmissão) são dois negócios distintos, cada um com a sua própria validade.'],
+    ['Princípio da abstração', 'Ainda no sistema do modo, a invalidade da venda não afeta o acordo de transmissão: o comprador torna-se dono mesmo assim e pode alienar validamente. O vendedor fica apenas com uma pretensão de enriquecimento sem causa.']
+  ],
+  regime: [
+    ['Consequências do sistema português', 'Como a propriedade passa com o contrato, o registo limita-se a dar publicidade a um efeito que já se produziu. Pode haver desconformidade entre o registo e a realidade, e é por isso que existe a figura do terceiro para efeitos de registo.', 'Num sistema com registo constitutivo, essa desconformidade não surge, porque sem registo não há aquisição.'],
+    ['Exceções à eficácia real imediata', 'Nas coisas futuras ou indeterminadas, o efeito real só se dá quando a coisa existe ou é determinada (art. 408.º, n.º 2, do CC). Quando o vendedor reserva a propriedade, o efeito real fica suspenso até ao pagamento ou a outro evento (art. 409.º do CC). Os outros modos de aquisição (usucapião, ocupação, acessão) seguem regras próprias (art. 1316.º do CC).', ''],
+    ['Proteção da confiança', 'No sistema do modo, o registo gera uma aparência em que o adquirente de boa-fé pode confiar de imediato, e a posse de móveis vale, em regra, como título. Em Portugal, a confiança é protegida de forma mais limitada: pelo art. 5.º do Código do Registo Predial, pelo art. 291.º do CC e pela usucapião.', 'O art. 291.º do CC aproxima-se desta lógica, mas impõe a espera de três anos.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Título', 'Título e modo', 'Modo'], linhas: [
+    ['O que transmite', 'Contrato válido', 'Contrato válido + entrega ou registo', 'Acordo real + entrega ou registo'],
+    ['Registo', 'Declarativo', 'Constitutivo', 'Constitutivo'],
+    ['Invalidade da venda', 'Impede a transmissão', 'Impede a transmissão', 'Não afeta o acordo real'],
+    ['Exemplo', 'Portugal, França', 'Espanha (para muitos)', 'Alemanha']
+  ] },
+  exemplo: ['Henrique vende um quadro a Inês por um contrato que, mais tarde, é anulado por erro. Antes da anulação, Inês já o tinha vendido a João, que desconhecia o vício. Como se resolve o caso em Portugal e num sistema de modo abstrato?',
+    'Em Portugal, a anulação tem efeito retroativo (art. 289.º do CC): Inês nunca chegou a ser dona, e a venda a João foi venda de coisa alheia. Tratando-se de um móvel não sujeito a registo, o art. 291.º do CC não se aplica. João só fica protegido se vier a adquirir por usucapião: três anos de posse de boa-fé com justo título (art. 1299.º do CC).',
+    'Num sistema de modo com abstração, a invalidade da venda não atingiria o acordo de transmissão: Inês teria sido dona e João teria adquirido de quem o era. Henrique ficaria apenas com uma pretensão de enriquecimento contra Inês.'],
+  erros: [
+    'Dizer que, em Portugal, a propriedade dos imóveis se transmite com o registo.',
+    'Aplicar ao direito português os princípios da separação e da abstração.',
+    'Esquecer as exceções dos arts. 408.º, n.º 2, e 409.º do CC.'
+  ],
+  artigos: ['art. 289.º do CC', 'art. 408.º do CC', 'art. 409.º do CC', 'art. 879.º do CC', 'art. 954.º do CC', 'art. 1299.º do CC', 'art. 1316.º do CC']
+};
+
+GUIAS.reais.prop = {
+  sub: 'Conteúdo do direito de propriedade, extensão da propriedade imóvel, limites de interesse público e meios de defesa, com destaque para a reivindicação.',
+  ideia: 'A propriedade é o direito real máximo e o modelo de todos os outros. Dá ao dono o uso, a fruição e a disposição da coisa, e o poder de excluir os outros. Mas está sempre limitada: pela lei, pela função social e pelo abuso do direito. A sua defesa por excelência é a ação de reivindicação, que nunca prescreve.',
+  conceitos: [
+    ['Conteúdo', 'O dono pode usar, fruir e dispor da coisa de forma plena e exclusiva, sempre dentro do que a lei permite (art. 1305.º do CC). Há um lado positivo (aproveitar a coisa) e um lado negativo (excluir terceiros).'],
+    ['Garantia constitucional', 'A Constituição garante a propriedade privada e a liberdade de a transmitir (art. 62.º da CRP). A requisição e a expropriação só são possíveis com base na lei e mediante justa indemnização.'],
+    ['Extensão da propriedade imóvel', 'A propriedade abrange o espaço aéreo e o subsolo, com tudo o que neles se contém e não esteja separado do domínio por lei ou negócio (art. 1344.º, n.º 1, do CC). O dono não pode, porém, proibir atos que ocorram a uma altura ou profundidade que não tenha interesse em impedir (n.º 2): um avião, sim; um drone que fotografa o quintal, não.'],
+    ['Direito de construir', 'A faculdade de edificar faz parte do conteúdo da propriedade, mas o seu exercício depende de licenciamento e das regras de ordenamento do território. A questão de saber se a licença cria ou apenas condiciona este direito é discutida.'],
+    ['Limites de interesse público', 'Expropriação por utilidade pública (art. 1308.º do CC), requisição temporária (art. 1309.º do CC), limites ao fracionamento de terrenos aptos para cultura (art. 1376.º do CC) e atravessadouros reconhecidos (art. 1384.º do CC).'],
+    ['Abuso do direito', 'Torna-se ilegítimo o exercício da propriedade que ultrapasse de forma clara o que a boa-fé, os bons costumes ou o fim social e económico do direito consentem (art. 334.º do CC).']
+  ],
+  regime: [
+    ['Ação de reivindicação', 'O dono pode pedir em tribunal, contra quem possua ou detenha a coisa, o reconhecimento do seu direito e a restituição da coisa (art. 1311.º, n.º 1, do CC). São dois pedidos cumulados.', 'Se o detentor tiver recebido a coisa de um possuidor que não é o dono, convém demandar ambos.'],
+    ['Prova da propriedade', 'Na aquisição originária, prova-se o facto aquisitivo, como a posse conducente à usucapião. Na derivada, o título não basta, porque o transmitente podia não ser dono. O reivindicante socorre-se, então, da presunção do registo (art. 7.º do Código do Registo Predial) ou da presunção resultante da posse (art. 1268.º do CC).', 'Na prática, sobretudo nos prédios rústicos, invoca-se em primeiro lugar a usucapião.'],
+    ['Defesa do réu', 'O réu pode negar a propriedade do autor, invocar um direito que lhe permita ter a coisa (arrendamento, usufruto), ou opor um direito de retenção. Uma vez reconhecida a propriedade, só em hipóteses legalmente previstas pode o réu negar a entrega (art. 1311.º, n.º 2, do CC).', 'A ação, se respeitar a imóveis ou a móveis sujeitos a registo, deve ser registada.'],
+    ['Coisa comprada a comerciante', 'Quem reivindica uma coisa comprada de boa-fé a um comerciante do ramo tem de restituir ao comprador o preço que ele pagou, com direito de regresso contra quem culposamente causou o prejuízo (art. 1301.º do CC).', 'Discute-se se a regra deve valer também para coisas furtadas ao dono.'],
+    ['Imprescritibilidade e extensão', 'A reivindicação não prescreve, sem prejuízo da usucapião entretanto completada por outrem (art. 1313.º do CC). As regras de defesa da propriedade aplicam-se aos outros direitos reais (art. 1315.º do CC).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Legitimidade', 'O autor é proprietário? O réu possui ou detém a coisa?'],
+    ['Prova', 'Aquisição originária (usucapião) ou presunções do registo e da posse'],
+    ['Pedidos', 'Reconhecimento do direito + restituição (art. 1311.º do CC)'],
+    ['Defesa', 'Título do réu, retenção, art. 1301.º do CC, usucapião do réu'],
+    ['Efeitos acessórios', 'Frutos, benfeitorias e deteriorações (arts. 1269.º a 1275.º do CC)']
+  ] },
+  exemplo: ['A bicicleta de Leandro foi-lhe furtada. Meses depois, ele encontra-a na loja de Mauro, que comercia bicicletas usadas e já a vendeu a Nádia, que a comprou de boa-fé por 600 euros. Leandro quer recuperá-la.',
+    'Leandro pode propor contra Nádia uma ação de reivindicação, pedindo o reconhecimento da sua propriedade e a restituição (art. 1311.º do CC). Nádia não adquiriu a propriedade, porque comprou coisa alheia. Também não passou ainda o prazo de usucapião.',
+    'Como Nádia comprou de boa-fé a um comerciante do ramo, Leandro terá de lhe restituir os 600 euros para reaver a bicicleta (art. 1301.º do CC). Fica com direito de regresso contra quem culposamente causou o prejuízo, nomeadamente o autor do furto e Mauro, se Mauro tiver tido culpa.'],
+  erros: [
+    'Pensar que a ação de reivindicação prescreve.',
+    'Considerar que a escritura de compra prova, por si, a propriedade do reivindicante.',
+    'Esquecer o art. 1301.º do CC quando a coisa foi comprada a um comerciante.',
+    'Tratar o direito de construir como um direito independente de licenciamento.'
+  ],
+  artigos: ['art. 62.º da CRP', 'art. 334.º do CC', 'art. 1268.º do CC', 'art. 1301.º do CC', 'art. 1305.º do CC', 'art. 1308.º do CC', 'art. 1309.º do CC', 'art. 1311.º do CC', 'art. 1313.º do CC', 'art. 1315.º do CC', 'art. 1344.º do CC', 'art. 1376.º do CC', 'art. 1384.º do CC']
+};
+
+GUIAS.reais.fiduc = {
+  sub: 'Figuras de propriedade limitada ou vinculada: negócios fiduciários, alienação em garantia, propriedade resolúvel, reserva de propriedade e garantias como os privilégios e a retenção.',
+  ideia: 'Nem sempre quem é dono tem a liberdade plena que o art. 1305.º do CC descreve. Às vezes recebe a propriedade apenas para garantir um crédito, ou com a obrigação de a transferir mais tarde, ou sob a ameaça de a perder se ocorrer um facto. Estas figuras não criam novos direitos reais, o que violaria o numerus clausus. O que fazem é combinar a propriedade normal com vínculos obrigacionais ou com condições.',
+  conceitos: [
+    ['Negócio fiduciário', 'O adquirente (fiduciário) recebe um poder jurídico maior do que o fim económico do negócio exige, e obriga-se perante o transmitente (fiduciante) a não o usar plenamente. Esse acordo chama-se pacto fiduciário. Perante terceiros, o fiduciário é dono pleno; perante o fiduciante, está vinculado.'],
+    ['Alienação em garantia', 'O devedor transmite ao credor a propriedade de uma coisa móvel para garantir a dívida, mas continua a usá-la. Economicamente funciona como um penhor sem entrega; juridicamente, o credor tem a propriedade plena. É um contrato atípico, admitido pela liberdade contratual (art. 405.º do CC).'],
+    ['Figuras legais próximas', 'No fideicomisso, o herdeiro fiduciário tem de conservar a herança para que ela passe ao fideicomissário (art. 2286.º do CC). No mandato sem representação, o mandatário adquire em nome próprio e fica obrigado a transferir para o mandante (arts. 1180.º e 1181.º do CC).'],
+    ['Propriedade resolúvel', 'Propriedade que pode extinguir-se com eficácia retroativa: a adquirida sob condição resolutiva (art. 270.º do CC) ou na venda a retro, em que o vendedor se reserva a faculdade de resolver o contrato (art. 927.º do CC).'],
+    ['Reserva de propriedade', 'O vendedor pode reservar para si a propriedade até ao pagamento total ou a outro evento (art. 409.º do CC). Até lá, a venda produz só efeitos obrigacionais. O comprador fica com uma expectativa jurídica de vir a ser dono.']
+  ],
+  regime: [
+    ['Respeito pelo numerus clausus', 'A alienação em garantia não toca no conteúdo legal da propriedade, que continua a ser a do art. 1305.º do CC. Limita apenas, por via obrigacional, o modo como o credor a pode exercer. Por isso não viola o art. 1306.º do CC.', ''],
+    ['Revenda pelo comprador com reserva', 'Se quem comprou com reserva de propriedade for comerciante do ramo e a revender a quem esteja de boa-fé, esse comprador não adquire a propriedade: trata-se de venda de coisa alheia. O vendedor originário só pode reaver a coisa restituindo-lhe o preço (art. 1301.º do CC).', 'O resultado justifica-se porque foi o vendedor quem criou o risco ao entregar a coisa a um revendedor.'],
+    ['Privilégios creditórios', 'São preferências que a lei concede a certos credores em atenção à causa do crédito, independentemente de registo (art. 733.º do CC). Não se constituem por negócio e não são registáveis, o que pode surpreender os outros credores.', 'Há muitos privilégios em leis avulsas, por exemplo na legislação laboral.'],
+    ['Direito de retenção', 'Quem está obrigado a entregar uma coisa pode retê-la se tiver contra o credor um crédito nascido de gastos com essa coisa ou de prejuízos que ela lhe causou (art. 754.º do CC). Sobre imóveis, pode executá-la como um credor hipotecário. Quando o crédito respeita a despesas de conservação ou valorização, prevalece mesmo sobre uma hipoteca registada antes (art. 759.º do CC).', 'Discute-se se é um verdadeiro direito real de garantia.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Figura', 'Quem é dono', 'Limite'], linhas: [
+    ['Alienação em garantia', 'O credor', 'Pacto: usar só para garantia'],
+    ['Mandato sem representação', 'O mandatário', 'Dever de transferir ao mandante'],
+    ['Venda a retro', 'O comprador', 'O vendedor pode resolver'],
+    ['Reserva de propriedade', 'O vendedor', 'Transmite-se com o pagamento'],
+    ['Fideicomisso', 'O fiduciário', 'Conservar para o fideicomissário']
+  ] },
+  exemplo: ['Olga, empresária, deve 20 000 euros a Paulo e transmite-lhe a propriedade da sua máquina industrial para garantir a dívida, continuando a usá-la na fábrica. Antes de Olga pagar, Paulo vende a máquina a Quitéria.',
+    'O negócio entre Olga e Paulo é uma alienação em garantia: contrato atípico e válido, que transmitiu a Paulo a propriedade plena, limitada apenas pelo pacto fiduciário.',
+    'Perante Quitéria, Paulo era dono: a venda é válida, e Quitéria adquire a máquina. Ao vender antes do incumprimento, Paulo violou o pacto, e Olga pode exigir-lhe indemnização. Não pode, porém, reivindicar a máquina a Quitéria. Este é o risco típico das garantias fiduciárias.'],
+  erros: [
+    'Tratar a alienação em garantia como um penhor, exigindo a entrega da coisa.',
+    'Dizer que o fiduciário tem um direito real novo e diferente da propriedade.',
+    'Esquecer que os privilégios creditórios não dependem de registo.',
+    'Ignorar que a retenção, em certos casos, prevalece sobre hipoteca anterior.'
+  ],
+  artigos: ['art. 270.º do CC', 'art. 405.º do CC', 'art. 409.º do CC', 'art. 733.º do CC', 'art. 754.º do CC', 'art. 759.º do CC', 'art. 927.º do CC', 'art. 1180.º do CC', 'art. 1181.º do CC', 'art. 1301.º do CC', 'art. 1306.º do CC', 'art. 2286.º do CC']
+};
+
+/* complemento ao tema da propriedade horizontal */
+if (GUIAS.reais.compr && GUIAS.reais.compr.regime) {
+  GUIAS.reais.compr.regime.push(
+    ['Modos de constituir a propriedade horizontal', 'A propriedade horizontal pode constituir-se por negócio jurídico, por usucapião, por decisão administrativa ou por decisão judicial em ação de divisão de coisa comum ou em inventário (art. 1417.º do CC). A usucapião serve, por exemplo, quando um andar foi vendido sem a forma legal e o comprador o possuiu durante o prazo necessário.', 'O título pode ser feito com o edifício ainda em construção, o que é o caso mais frequente na prática.'],
+    ['Falta de requisitos e conversão', 'As frações têm de ser unidades independentes, distintas e isoladas entre si, com saída própria para uma parte comum ou para a via pública (art. 1415.º do CC). Faltando algum requisito, o título é nulo, e o prédio fica em compropriedade, com quotas iguais às fixadas para as frações (art. 1416.º do CC).', 'Casas geminadas ou em banda, sem estruturas comuns, não cabem neste regime.'],
+    ['Alteração do título', 'Exige a unanimidade dos condóminos, formalizada por escritura ou por documento particular autenticado (art. 1419.º, n.º 1, do CC). A falta de acordo quanto a partes comuns pode ser suprida judicialmente se os que se opõem representarem menos de um décimo do capital investido e a alteração não mexer no uso, no valor relativo ou no fim das frações (n.º 2).', '']
+  );
+}
 
 /* Matéria explicada — Teoria Geral do Direito Civil (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
@@ -21056,6 +21471,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-reais2', data: '2026-11-29', tit: 'Direitos Reais alargados e custas processuais', txt: 'Sete temas novos em Direitos Reais (coisas e animais, princípios estruturantes, os três terceiros protegidos, efeitos da posse, sistemas de transmissão, defesa da propriedade e propriedade fiduciária), três casos práticos e 27 perguntas. Em Processo Civil, um tema novo sobre custas processuais e a citação eletrónica.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-ied2', data: '2026-11-28', tit: 'Introdução ao Direito alargada', txt: 'Seis temas novos (direito objetivo e subjetivo, Estado, relação jurídica e pessoas, técnica legislativa, meios de tutela e aplicação da lei no tempo), três casos práticos e 33 perguntas, seguindo o programa da cadeira.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-ano1', data: '2026-11-28', tit: 'Novas cadeiras do 1.º ano e reforço geral', txt: 'História do Direito, Direito Romano, Economia Política e Ciência Política com matéria explicada, casos e perguntas; novo guia de Família sobre filiação, parentesco e alimentos; mais casos e perguntas em Constitucional, Internacional Privado, Bancário e Prática Judiciária.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-conv', data: '2026-11-28', tit: 'Convenções internacionais na Biblioteca', txt: 'Carta das Nações Unidas, Estatuto do Tribunal Internacional de Justiça, Convenção de Viena sobre o Direito dos Tratados, Convenção sobre o Direito do Mar e Convenção de Viena sobre Relações Diplomáticas, em texto integral publicado no Diário da República.', go: 'biblioteca', bt: 'Abrir a Biblioteca' },
@@ -22848,7 +23264,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='e34d422f04ba';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='525f2e59e2cb';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
