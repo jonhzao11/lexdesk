@@ -3470,6 +3470,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   (function () { var i = TEMAS.pc.map(function (x) { return x[0]; }).indexOf('sent'); if (!TEMAS.pc.some(function (x) { return x[0] === 'custas'; })) TEMAS.pc.splice(i + 1, 0, ['custas', 'Custas processuais']); })();
   TEMAS.tgdc = [['pess', 'Pessoas e personalidade'], ['perso', 'Direitos de personalidade'], ['acomp', 'Regime do maior acompanhado'], ['patr', 'Objeto da relação jurídica e património'], ['coisas', 'Coisas'], ['facto', 'Factos jurídicos e classificação dos negócios'], ['aquis', 'Aquisição, modificação e extinção de direitos'], ['neg', 'Declaração negocial e forma'], ['contr', 'Formação do contrato e cláusulas contratuais gerais'], ['vic', 'Vícios da vontade'], ['vic2', 'Outras perturbações da declaração'], ['obj', 'Objeto negocial e negócios usurários'], ['inval', 'Invalidade do negócio'], ['repr', 'Representação, condição e termo'], ['clau', 'Cláusula modal, cláusula penal e alteração das circunstâncias'], ['tempo', 'Prescrição e caducidade'], ['exerc', 'Exercício e prova dos direitos']];
   TEMAS.fisc = [['princ', 'Princípios e fontes'], ['rel', 'Relação jurídica tributária'], ['proc', 'Procedimento e garantias'], ['garnimp', 'Garantias não impugnatórias'], ['aval', 'Avaliação indireta e revisão da matéria coletável'], ['recl', 'Reclamação graciosa e recurso hierárquico'], ['rev', 'Revisão do ato tributário e correção de erros'], ['cont', 'Contencioso e execução fiscal'], ['impug', 'Impugnação judicial'], ['arb', 'Arbitragem tributária'], ['exec', 'Execução fiscal e oposição'], ['imp', 'Impostos em especial']];
+  DISC.rn = { nome: 'Registos e Notariado', curto: 'Registos e Notariado', chave: ['registos e notariado', 'direito notarial', 'notariado', 'direito registal'] };
+  TEMAS.rn = [['func', 'Função notarial e princípios'], ['org', 'Órgãos, livros e espécies de documentos'], ['exec', 'Execução e requisitos dos instrumentos'], ['esp', 'Requisitos especiais: registo, matriz e cadastro'], ['interv', 'Intervenientes acidentais'], ['nul', 'Nulidades e revalidação'], ['regp', 'Registo predial: princípios e atos'], ['habil', 'Habilitação de herdeiros'], ['just', 'Justificação notarial e registal'], ['avul', 'Instrumentos avulsos e testamentos'], ['repr', 'Representação e procurações'], ['instr', 'Verificações e documentos instrutórios'], ['doac', 'Doação'], ['part', 'Partilha']];
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -5882,7 +5884,7 @@ var CASOS_MODELO = {
   N('reais', 'princ', 'rqb5', 'Quando o dono vende duas vezes a mesma coisa, sem que intervenha o registo, a segunda venda é:', ['Nula, por ser venda de coisa alheia', 'Válida e prevalecente', 'Anulável pelo primeiro comprador', 'Ineficaz apenas perante o vendedor'], 'Princípio da compatibilidade (art. 892.º do CC).');
   N('reais', 'princ', 'rqb6', 'O art. 407.º do CC resolve conflitos entre:', ['Direitos pessoais de gozo incompatíveis', 'Direitos reais de gozo', 'Hipotecas registadas', 'Direitos de autor'], 'Prevalece o mais antigo, sem prejuízo das regras do registo.');
   N('reais', 'princ', 'rqb7', 'Extinto o usufruto, o proprietário recupera a plenitude do seu direito por força do princípio da:', ['Elasticidade', 'Tipicidade', 'Publicidade', 'Especialidade'], 'A propriedade «expande-se» quando cessam os ónus que a comprimiam.');
-  N('reais', 'terc', 'rqb8', 'Terceiros para efeitos de registo são os que:', ['Adquiriram do mesmo autor comum direitos incompatíveis entre si', 'Não intervieram no negócio', 'Estão de boa-fé', 'Adquiriram em hasta pública'], 'Código do Registo Predial, art. 5.º, n.º 4.');
+  N('reais', 'terc', 'rqb8', 'Quem são, para o registo, os «terceiros»?', ['Adquiriram do mesmo autor comum direitos incompatíveis entre si', 'Não intervieram no negócio', 'Estão de boa-fé', 'Adquiriram em hasta pública'], 'Código do Registo Predial, art. 5.º, n.º 4.');
   N('reais', 'terc', 'rqb9', 'O art. 291.º do CC protege o terceiro adquirente:', ['A título oneroso e de boa-fé, cumpridos os demais requisitos', 'A título gratuito e de boa-fé', 'Mesmo de má-fé, se registar primeiro', 'De bens móveis não sujeitos a registo'], 'Art. 291.º, n.os 1 e 3, do CC.');
   N('reais', 'terc', 'rqb10', 'Os direitos do terceiro não são reconhecidos, nos termos do art. 291.º do CC, se a ação de nulidade ou anulação for proposta e registada:', ['Dentro de três anos após o negócio inválido', 'No ano seguinte ao registo do terceiro', 'Nos cinco anos posteriores à conclusão do negócio', 'A qualquer momento'], 'Art. 291.º, n.º 2, do CC.');
   N('reais', 'terc', 'rqb11', 'O registo definitivo faz presumir que:', ['O direito existe e é de quem figura como titular inscrito', 'O direito foi validamente constituído e é inatacável', 'O titular inscrito é possuidor', 'Não há outros direitos sobre o prédio'], 'Presunção ilidível (art. 7.º do Código do Registo Predial).');
@@ -6109,6 +6111,114 @@ var CASOS_MODELO = {
     ['Negócio usurário', 'tgdc', 'Negócio em que alguém explora a fraqueza ou necessidade de outrem para obter benefícios excessivos ou injustificados.', 'art. 282.º do CC', ['usura']],
     ['Cláusula modal', 'tgdc', 'Encargo imposto ao beneficiário de uma liberalidade, que o obriga sem suspender os efeitos do negócio.', 'art. 963.º do CC', ['modo', 'encargo']],
     ['Redução teleológica', 'tgdc', 'Manutenção do negócio parcialmente inválido imposta pelo fim da norma violada, independentemente da vontade hipotética das partes.', 'art. 292.º do CC', []]
+  ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
+})();
+
+/* ---------- REGISTOS E NOTARIADO: casos práticos e questões (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'rn', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'rn', t: t, q: q, o: o, a: 0, e: e }); }
+
+  C('caso-rn1', 'A venda da quinta herdada',
+    'Joaquim morreu em 2020, viúvo e sem testamento, deixando dois filhos, Luísa e Mário. A quinta da família continua registada em nome de Joaquim e inscrita na matriz em nome dele. Luísa e Mário querem vendê-la a Nélson e marcaram a escritura com a notária Olga, que é prima direita de Nélson. A área da descrição é de 5 000 m² e a da matriz é de 5 800 m²; o concelho não tem cadastro geométrico.',
+    ['A notária Olga pode lavrar a escritura?', 'Que atos prévios são necessários para que a venda possa ser titulada?', 'A divergência de áreas impede a escritura?'],
+    ['Impedimentos do notário (art. 5.º do CN; art. 13.º do Estatuto do Notariado).', 'Habilitação de herdeiros e princípio da legitimação (arts. 83.º do CN e 9.º do Código do Registo Predial).', 'Harmonização e tolerâncias de área (art. 28.º-A do Código do Registo Predial).'],
+    [['Os impedimentos do notário abrangem os parentes em linha reta e, na colateral, só até aos irmãos (2.º grau). Uma prima direita é parente no 4.º grau da linha colateral, pelo que Olga não está impedida (art. 5.º do CN). Pode lavrar a escritura, mantendo o dever de imparcialidade: não pode assessorar apenas o comprador.'],
+      ['Os vendedores têm de provar que são os únicos herdeiros, através de habilitação notarial (art. 83.º do CN) ou do procedimento simplificado na conservatória. Depois, pelo princípio da legitimação, a quinta tem de estar inscrita a favor de quem vende (Código do Registo Predial, art. 9.º, n.º 1; art. 54.º, n.º 2, do CN). É necessário registar primeiro a aquisição por sucessão em nome dos herdeiros.'],
+      ['A diferença é de 800 m² sobre a área maior (5 800 m²), cerca de 13,8 %. Num prédio rústico sem cadastro geométrico, a tolerância é de 20 %, pelo que a harmonização é dispensada (art. 28.º-A, al. a), do Código do Registo Predial). Se excedesse esse limite, seria preciso retificar a descrição ou a matriz, ou demonstrar erro de medição.']]);
+
+  C('caso-rn2', 'O terreno sem papéis',
+    'Paulina cultiva há 30 anos um terreno que comprou «de palavra» a Quirino, já falecido, pagando o preço à vista de todos. O terreno está descrito no registo e inscrito em nome de Rogério, que o vendeu a Quirino por escritura em 1975, mas Quirino nunca registou. A escritura de 1975 desapareceu num incêndio no cartório. Paulina quer registar o terreno em seu nome.',
+    ['Que modalidade de justificação deve usar?', 'Que formalidades especiais deve observar?', 'Pode optar pela justificação registal? Com que diferenças?'],
+    ['Reatamento e estabelecimento de novo trato sucessivo (arts. 90.º e 91.º do CN).', 'Usucapião, notificação prévia, declarantes e publicidade (arts. 89.º, 96.º, 99.º e 100.º do CN).', 'Processo de justificação na conservatória (arts. 117.º-B e seguintes do Código do Registo Predial).'],
+    [['Há uma sequência de transmissões desde o titular inscrito (Rogério → Quirino → Paulina), mas a venda de Quirino a Paulina foi verbal, logo nula por falta de forma, e não transmitiu o direito. Paulina não pode reconstituir uma cadeia de aquisições derivadas válidas até si. Deve invocar uma aquisição originária, a usucapião, através da justificação destinada a criar um novo trato sucessivo (art. 91.º do CN). Trinta anos de posse pública e pacífica excedem os prazos legais (art. 1296.º do CC).'],
+      ['Como a posse não é titulada, tem de descrever o início da posse e os factos que a caracterizam (art. 89.º, n.º 2, do CN, aplicável também ao art. 91.º). Faltando um título em que interveio o titular inscrito (a escritura de 1975 destruída), Rogério, ou os seus herdeiros, tem de ser previamente notificado (art. 99.º do CN). As declarações são confirmadas por três declarantes não parentes sucessíveis de Paulina (art. 96.º), e a escritura é publicada por extrato num jornal do concelho (art. 100.º). O terreno tem de estar inscrito na matriz (art. 92.º).'],
+      ['Sim. Pode pedir a justificação em qualquer conservatória (art. 117.º-B do Código do Registo Predial), com três testemunhas em vez de declarantes. Os interessados são notificados, se necessário por editais. Se alguém deduzir oposição em 10 dias, o processo termina e Paulina terá de recorrer aos tribunais (art. 117.º-H). Sem oposição, o conservador decide, e a decisão é recorrível para o tribunal de 1.ª instância (art. 117.º-I).']]);
+
+  C('caso-rn3', 'A escritura com falhas',
+    'Numa escritura de compra e venda, o notário Sebastião não indicou o lugar onde a lavrou. O comprador, que fala apenas inglês, foi assistido por um intérprete, que é seu irmão. Uma das testemunhas pedidas pelas partes é casada com a outra. No fim, o vendedor saiu sem assinar, embora tivesse assistido à leitura e à explicação.',
+    ['Que vícios de forma existem?', 'Quais podem ser sanados e como?', 'O negócio é válido entretanto?'],
+    ['Casos taxativos de nulidade formal (arts. 70.º e 71.º do CN).', 'Inabilidades dos intervenientes acidentais (art. 68.º do CN).', 'Sanação e revalidação (arts. 70.º, n.º 2, 71.º, n.º 3, e 73.º do CN).'],
+    [['A falta da menção do lugar torna o ato nulo (art. 70.º, n.º 1, al. a), do CN). A falta da assinatura de um outorgante que sabia e podia assinar também (al. e)). O irmão do comprador é inábil para intérprete, por ser parente do outorgante em 2.º grau da linha colateral (art. 68.º do CN), o que gera nulidade (art. 71.º, n.º 2). Marido e mulher não podem intervir conjuntamente como testemunhas (art. 68.º), o que afeta também essa intervenção.'],
+      ['A falta da assinatura do vendedor sana-se se ele declarar, por forma autêntica, que esteve presente na leitura e explicação, que o ato exprime a sua vontade e que não recusou assinar (art. 70.º, n.º 2, do CN). A falta da menção do lugar é também sanável nos termos da lei. Quanto às testemunhas, a nulidade sana-se se o vício respeitar só a uma delas e puder considerar-se suprido pela idoneidade da outra (art. 71.º, n.º 3, al. c)). A inabilidade do intérprete é mais grave: não está prevista entre os casos de sanação nem entre os de revalidação do art. 73.º do CN, pelo que a solução é repetir o ato com um intérprete idóneo.'],
+      ['Enquanto os vícios formais não forem sanados ou revalidados, o instrumento é nulo e não pode servir de base ao registo. Como a compra e venda de imóveis é um negócio formal, a nulidade do instrumento arrasta a do negócio (art. 220.º do CC). A solução mais segura, na prática, é celebrar nova escritura.']]);
+
+  C('caso-rn4', 'A doação com usufruto e a procuração',
+    'Teodora, de 80 anos, quer doar à neta Úrsula um apartamento, reservando o usufruto para si, e quer que, se Úrsula morrer antes dela, o apartamento lhe regresse. Como está acamada, passou ao filho Vítor uma procuração com «poderes gerais de administração e disposição». Úrsula vive no estrangeiro e não pode estar presente na escritura.',
+    ['A procuração de Vítor é suficiente para a doação?', 'Como pode Úrsula aceitar a doação?', 'Que cláusulas deve conter a escritura e que efeitos têm?'],
+    ['Caráter pessoal da doação e procuração especial (art. 949.º do CC).', 'Aceitação da doação (art. 945.º do CC).', 'Reserva de usufruto e cláusula de reversão (arts. 958.º e 960.º do CC).'],
+    [['Não. Na doação, a escolha do donatário e do objeto não pode ser deixada a outrem (art. 949.º do CC). Uma procuração genérica de disposição não serve. É necessária procuração especial que designe Úrsula como donatária e o apartamento como objeto, com a forma exigida (art. 116.º do CN). Como Teodora está acamada, o notário pode deslocar-se a casa dela, se for o caso, ou ser lavrada nova procuração especial.'],
+      ['A doação tem de ser aceite em vida da doadora, sob pena de caducar (art. 945.º do CC). Úrsula pode aceitar através de procurador com poderes especiais. Pode também aceitar mais tarde, por escritura ou documento autenticado, declarando a aceitação à doadora. Até à aceitação, Teodora pode revogar a proposta de doação (art. 969.º do CC).'],
+      ['A escritura deve conter a reserva de usufruto vitalício a favor de Teodora (art. 958.º do CC) e a cláusula de reversão para o caso de Teodora sobreviver a Úrsula, ou a esta e aos seus descendentes (art. 960.º). Ambas devem ser registadas. Se ocorrer a reversão, o apartamento regressa a Teodora livre dos encargos entretanto constituídos (art. 961.º). Úrsula é neta: se o seu progenitor, filho de Teodora, for vivo, ela não é presuntiva herdeira legitimária, e a doação não está, em princípio, sujeita a colação (art. 2105.º do CC).']]);
+
+  N('func', 'rnq1', 'O notário é, segundo o Estatuto do Notariado:', ['Simultaneamente oficial público e profissional liberal', 'Apenas funcionário público', 'Apenas profissional liberal', 'Um magistrado'], 'Art. 1.º do Estatuto do Notariado.');
+  N('func', 'rnq2', 'Perante um ato anulável, o notário deve:', ['Lavrá-lo, advertindo as partes e mencionando a advertência', 'Recusá-lo', 'Remetê-lo ao tribunal', 'Lavrá-lo sem qualquer menção'], 'Art. 174.º do CN.');
+  N('func', 'rnq3', 'O notário deve recusar o ato quando:', ['O ato for nulo', 'O ato for anulável', 'As partes forem estrangeiras', 'O valor for elevado'], 'Art. 173.º, n.º 1, al. a), do CN.');
+  N('func', 'rnq4', 'O sistema de notariado consagrado em Portugal é o:', ['Latino ou romano-germânico', 'Anglo-saxónico', 'Exclusivamente administrativo', 'Judicial'], 'O notário redige, aconselha e confere fé pública.');
+  N('func', 'rnq5', 'Os impedimentos do notário abrangem os parentes:', ['Em linha reta e, na colateral, até aos irmãos', 'Só os filhos', 'Até ao 6.º grau', 'Nenhum parente'], 'Art. 5.º do CN.');
+  N('org', 'rnq6', 'O documento particular autenticado:', ['Tem a força probatória do autêntico, mas não o substitui quando a lei o exija para a validade', 'Substitui sempre a escritura pública', 'Não tem qualquer força probatória', 'É um documento autêntico'], 'Art. 377.º do CC.');
+  N('org', 'rnq7', 'A força probatória do documento autêntico só pode ser ilidida com base:', ['Na sua falsidade', 'Em prova testemunhal simples', 'Em presunção judicial', 'Na vontade das partes'], 'Art. 372.º do CC.');
+  N('org', 'rnq8', 'Podem autenticar documentos particulares, além dos notários:', ['Advogados, solicitadores, conservadores e oficiais de registo', 'Apenas juízes', 'Qualquer pessoa maior', 'Apenas as câmaras municipais'], 'Art. 38.º do DL n.º 76-A/2006.');
+  N('org', 'rnq9', 'São lavrados nos livros de notas:', ['Os testamentos públicos e os atos que exijam escritura pública', 'Os reconhecimentos de assinatura', 'Os termos de autenticação', 'As certidões'], 'Art. 36.º do CN.');
+  N('exec', 'rnq10', 'As palavras emendadas e não ressalvadas num instrumento notarial:', ['Consideram-se não escritas', 'Valem plenamente', 'Tornam sempre o ato inexistente', 'Valem se o notário rubricar'], 'Art. 41.º do CN.');
+  N('exec', 'rnq11', 'A identidade de um outorgante pode ser verificada por:', ['Declaração de dois abonadores identificados', 'Declaração de um vizinho', 'Fatura da luz', 'Cartão de estudante'], 'Art. 48.º, n.º 1, al. d), do CN.');
+  N('exec', 'rnq12', 'A leitura do instrumento pode ser dispensada se:', ['Todos os intervenientes declararem conhecer o conteúdo e o notário não vir inconveniente', 'O notário estiver com pressa', 'Uma das partes o pedir', 'Nunca'], 'Art. 50.º, n.º 2, do CN; a explicação mantém-se.');
+  N('exec', 'rnq13', 'Para países da Convenção da Haia de 1961, a legalização de documentos faz-se por:', ['Apostila', 'Reconhecimento consular obrigatório', 'Tradução certificada apenas', 'Despacho do Ministro'], 'Simplificação da legalização no país de origem.');
+  N('exec', 'rnq14', 'A assinatura do notário no instrumento deve ser:', ['A última', 'A primeira', 'Facultativa', 'Substituída por carimbo'], 'Art. 46.º, n.º 1, al. n), do CN.');
+  N('esp', 'rnq15', 'Num prédio urbano, a harmonização de áreas é dispensada se a diferença não exceder:', ['10 % da área maior', '20 %', '5 %', '50 %'], 'Art. 28.º-A, al. c), do Código do Registo Predial.');
+  N('esp', 'rnq16', 'O princípio da legitimação exige que, para titular a venda de um imóvel:', ['O prédio esteja definitivamente inscrito a favor do vendedor', 'O comprador tenha registo prévio', 'Haja cadastro geométrico', 'O prédio esteja livre de hipotecas'], 'Código do Registo Predial, art. 9.º.');
+  N('esp', 'rnq17', 'A prova do artigo matricial faz-se por caderneta ou certidão passada há menos de:', ['Um ano', 'Três meses', 'Cinco anos', 'Um mês'], 'Art. 57.º do CN.');
+  N('esp', 'rnq18', 'As menções ao registo e à matriz dos arts. 54.º a 58.º do CN aplicam-se aos testamentos?', ['Não', 'Sim, sempre', 'Só aos testamentos cerrados', 'Só se houver imóveis'], 'Art. 61.º do CN.');
+  N('interv', 'rnq19', 'Não pode ser interveniente acidental:', ['Quem obtenha vantagem patrimonial com o ato', 'Um vizinho idóneo', 'Um amigo maior de idade', 'Um advogado sem relação com as partes'], 'Art. 68.º do CN.');
+  N('interv', 'rnq20', 'As testemunhas instrumentárias são obrigatórias:', ['Nos testamentos públicos e nas escrituras de revogação de testamentos', 'Em todas as escrituras', 'Nas procurações', 'Nos reconhecimentos'], 'Art. 67.º, n.º 1, al. a), do CN.');
+  N('interv', 'rnq21', 'Se o notário tiver a certeza da incapacidade mental de um outorgante, a intervenção de peritos médicos:', ['Não permite lavrar o ato: o notário deve recusar', 'Permite sempre lavrar o ato', 'É obrigatória', 'Substitui o notário'], 'Os peritos afastam dúvidas, não certezas.');
+  N('interv', 'rnq22', 'Podem as mesmas pessoas ser simultaneamente testemunhas e abonadores?', ['Sim', 'Não, nunca', 'Só nos testamentos', 'Só com autorização judicial'], 'Art. 48.º, n.º 4, do CN.');
+  N('nul', 'rnq23', 'A nulidade formal do ato notarial existe:', ['Apenas nos casos taxativos previstos no Código do Notariado', 'Em qualquer irregularidade', 'Só por decisão judicial', 'Só nos testamentos'], 'Arts. 70.º e 71.º do CN.');
+  N('nul', 'rnq24', 'A nulidade por incompetência do funcionário em razão da matéria é:', ['Insanável', 'Sanável por declaração das partes', 'Sanável pelo conservador', 'Irrelevante'], 'Art. 71.º do CN.');
+  N('nul', 'rnq25', 'A falta da assinatura de um outorgante sana-se se este declarar, por forma autêntica:', ['Que esteve presente à leitura e explicação, que o ato exprime a sua vontade e que não recusou assinar', 'Que concorda com o preço', 'Que perdoa ao notário', 'Que o ato foi registado'], 'Art. 70.º, n.º 2, do CN.');
+  N('nul', 'rnq26', 'A revalidação de um ato notarial nulo é decidida:', ['Pelo notário do cartório onde o ato foi lavrado', 'Pelo tribunal da Relação', 'Pelo conservador', 'Pelas partes, por acordo'], 'Art. 73.º do CN.');
+  N('habil', 'rnq27', 'A habilitação notarial consiste na declaração, por escritura pública, de:', ['Três pessoas idóneas, ou o cabeça de casal', 'Todos os herdeiros', 'Um médico', 'Dois vizinhos'], 'Art. 83.º do CN.');
+  N('habil', 'rnq28', 'Não podem ser declarantes na habilitação:', ['Os parentes sucessíveis dos habilitandos e os seus cônjuges', 'Os amigos do falecido', 'Os vizinhos', 'Os colegas de trabalho'], 'Art. 84.º do CN.');
+  N('habil', 'rnq29', 'A habilitação de herdeiros é instruída, entre outros, com:', ['A certidão de óbito de quem deixou a herança', 'O cartão de cidadão do notário', 'A caderneta predial', 'O testamento do notário'], 'Art. 85.º do CN.');
+  N('habil', 'rnq30', 'Na sucessão de irmãos, o quinhão do irmão germano é:', ['O dobro do do irmão unilateral', 'Igual ao do unilateral', 'Metade do do unilateral', 'O triplo'], 'Art. 2146.º do CC; deve ser indicado na habilitação.');
+  N('just', 'rnq31', 'A justificação para estabelecimento de novo trato sucessivo assenta em:', ['Uma aquisição originária, normalmente a usucapião', 'Uma compra documentada', 'Um testamento', 'Uma doação registada'], 'Art. 91.º do CN.');
+  N('just', 'rnq32', 'As declarações do justificante são confirmadas por:', ['Três declarantes', 'Dois abonadores', 'Um perito', 'O conservador'], 'Art. 96.º do CN.');
+  N('just', 'rnq33', 'No reatamento do trato sucessivo, faltando um título em que interveio o titular inscrito, é necessária:', ['A notificação prévia do titular inscrito', 'A autorização do tribunal', 'A presença do conservador', 'A confissão do titular'], 'Art. 99.º do CN.');
+  N('just', 'rnq34', 'A escritura de justificação é publicada:', ['Por extrato num dos jornais mais lidos do concelho do prédio', 'No Diário da República', 'Apenas no portal do registo', 'Não é publicada'], 'Art. 100.º do CN.');
+  N('just', 'rnq35', 'Na justificação registal, havendo oposição dos interessados:', ['O processo é declarado findo e remetido para os meios judiciais', 'O conservador decide a favor do justificante', 'A oposição é ignorada', 'O processo suspende-se por um ano'], 'Art. 117.º-H, n.º 2, do Código do Registo Predial.');
+  N('avul', 'rnq36', 'O testamento cerrado é:', ['Escrito e assinado pelo testador ou a seu rogo, e aprovado pelo notário', 'Escrito pelo notário no livro de notas', 'Sempre oral', 'Escrito pelo conservador'], 'Art. 2206.º do CC.');
+  N('avul', 'rnq37', 'O instrumento de depósito de testamento cerrado é lavrado em:', ['Duplicado', 'Um só exemplar', 'Triplicado', 'Livro de notas'], 'Arts. 103.º e 104.º do CN.');
+  N('repr', 'rnq38', 'Para fazer uma doação por procurador, a procuração deve:', ['Designar o donatário e determinar o objeto', 'Ter apenas poderes gerais', 'Ser verbal', 'Ser assinada por testemunhas'], 'Art. 949.º do CC.');
+  N('repr', 'rnq39', 'A procuração conferida também no interesse do procurador:', ['Só é revogável com acordo do interessado, salvo justa causa', 'É livremente revogável', 'Não pode existir', 'Caduca num ano'], 'Art. 265.º, n.º 3, do CC.');
+  N('repr', 'rnq40', 'Os pais, como representantes do filho menor, para venderem um imóvel deste precisam de:', ['Autorização do Ministério Público', 'Autorização do notário', 'Consentimento do conservador', 'Nada'], 'Art. 1889.º do CC.');
+  N('instr', 'rnq41', 'A venda de um pai a um filho, sem consentimento dos outros filhos, é:', ['Anulável', 'Nula', 'Válida sem restrições', 'Inexistente'], 'Art. 877.º do CC.');
+  N('instr', 'rnq42', 'A compra e venda entre cônjuges é:', ['Proibida, salvo separação judicial de pessoas e bens', 'Sempre permitida', 'Permitida só em comunhão de adquiridos', 'Permitida com autorização do notário'], 'Art. 1714.º, n.º 2, do CC.');
+  N('instr', 'rnq43', 'A declaração do administrador do condomínio na venda de uma fração:', ['É documento instrutório obrigatório, salvo se o adquirente dela prescindir', 'É facultativa', 'Só é exigida em prédios novos', 'Substitui o registo'], 'Art. 1424.º-A do CC.');
+  N('doac', 'rnq44', 'A doação não aceite em vida do doador:', ['Caduca', 'Converte-se em legado', 'Torna-se válida', 'Passa aos herdeiros do donatário'], 'Art. 945.º do CC.');
+  N('doac', 'rnq45', 'Podem ser objeto de doação bens futuros?', ['Não', 'Sim, sempre', 'Só imóveis', 'Só se aceites'], 'Art. 942.º do CC.');
+  N('doac', 'rnq46', 'Pela cláusula de reversão, os bens doados regressam ao doador:', ['Se este sobreviver ao donatário, ou a este e aos seus descendentes', 'Se o donatário casar', 'Em qualquer momento', 'Se o doador o pedir'], 'Art. 960.º do CC.');
+  N('part', 'rnq47', 'Concorrendo o cônjuge com cinco filhos, o cônjuge recebe:', ['Um quarto da herança', 'Um sexto', 'Metade', 'Um terço'], 'Art. 2139.º do CC.');
+  N('part', 'rnq48', 'Concorrendo o cônjuge com ascendentes, o cônjuge recebe:', ['Dois terços', 'Metade', 'Um terço', 'Tudo'], 'Art. 2142.º do CC.');
+  N('part', 'rnq49', 'Os herdeiros podem manter a herança indivisa por convenção até:', ['Cinco anos, renováveis', 'Um ano', 'Dez anos', 'Sem limite'], 'Art. 2101.º, n.º 2, do CC.');
+  N('regp', 'rnq50', 'Os factos sujeitos a registo, enquanto não registados:', ['Valem entre as partes, mas não são oponíveis a terceiros', 'Não produzem efeitos', 'São nulos', 'São anuláveis'], 'Arts. 4.º e 5.º do Código do Registo Predial.');
+  N('regp', 'rnq51', 'O registo definitivo de aquisição depende, em regra, da prévia inscrição a favor do transmitente. É o princípio:', ['Do trato sucessivo', 'Da instância', 'Da prioridade', 'Da especialidade'], 'Art. 34.º do Código do Registo Predial.');
+  N('regp', 'rnq52', 'A descrição predial destina-se:', ['À identificação física, económica e fiscal do prédio', 'A definir a situação jurídica', 'A cancelar hipotecas', 'A registar ações'], 'Art. 79.º do Código do Registo Predial.');
+
+  [
+    ['Fé pública', 'rn', 'Confiança que a lei atribui aos atos do notário: o que ele atesta presume-se verdadeiro perante todos.', 'art. 1.º do CN', []],
+    ['Documento particular autenticado', 'rn', 'Documento particular confirmado pelas partes perante notário ou entidade habilitada, com força probatória de documento autêntico.', 'art. 377.º do CC', ['DPA']],
+    ['Instrumento avulso', 'rn', 'Documento autêntico lavrado pelo notário fora dos livros de notas.', 'art. 36.º do CN', []],
+    ['Abonador', 'rn', 'Interveniente acidental que atesta a identidade de um outorgante.', 'art. 48.º do CN', []],
+    ['Interveniente acidental', 'rn', 'Pessoa que intervém no ato notarial sem ser parte: abonador, intérprete, leitor, perito ou testemunha.', 'art. 68.º do CN', []],
+    ['Revalidação notarial', 'rn', 'Decisão do notário que torna válido um ato nulo insanável, a pedido dos interessados.', 'art. 73.º do CN', []],
+    ['Habilitação de herdeiros', 'rn', 'Declaração de que os habilitandos são os únicos herdeiros do falecido, feita por três pessoas idóneas ou pelo cabeça de casal.', 'art. 83.º do CN', ['habilitação notarial']],
+    ['Justificação notarial', 'rn', 'Escritura que supre a falta de títulos para obter o registo de um direito sobre imóveis.', 'art. 89.º do CN', ['escritura de justificação']],
+    ['Trato sucessivo', 'rn', 'Exigência de cadeia ininterrupta de inscrições: o registo depende da inscrição prévia a favor de quem transmite ou onera.', 'art. 34.º do Código do Registo Predial', []],
+    ['Legitimação de direitos', 'rn', 'Proibição de titular atos de transmissão ou oneração de imóveis não inscritos a favor de quem transmite ou onera.', 'art. 9.º do Código do Registo Predial', []],
+    ['Testamento cerrado', 'rn', 'Testamento escrito pelo testador ou a seu rogo e aprovado pelo notário, sem que este conheça o conteúdo.', 'art. 2206.º do CC', []],
+    ['Apostila', 'rn', 'Certificado que legaliza documentos públicos entre Estados da Convenção da Haia de 1961.', '', []],
+    ['Tornas', 'rn', 'Compensação em dinheiro paga, na partilha, por quem recebe bens de valor superior ao seu quinhão.', '', []],
+    ['Colação', 'rn', 'Restituição à massa da herança do valor dos bens doados a descendentes, para igualação na partilha.', 'art. 2104.º do CC', []]
   ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 })();
 
@@ -12641,11 +12751,499 @@ GUIAS.reais.fiduc = {
 /* complemento ao tema da propriedade horizontal */
 if (GUIAS.reais.compr && GUIAS.reais.compr.regime) {
   GUIAS.reais.compr.regime.push(
-    ['Modos de constituir a propriedade horizontal', 'A propriedade horizontal pode constituir-se por negócio jurídico, por usucapião, por decisão administrativa ou por decisão judicial em ação de divisão de coisa comum ou em inventário (art. 1417.º do CC). A usucapião serve, por exemplo, quando um andar foi vendido sem a forma legal e o comprador o possuiu durante o prazo necessário.', 'O título pode ser feito com o edifício ainda em construção, o que é o caso mais frequente na prática.'],
-    ['Falta de requisitos e conversão', 'As frações têm de ser unidades independentes, distintas e isoladas entre si, com saída própria para uma parte comum ou para a via pública (art. 1415.º do CC). Faltando algum requisito, o título é nulo, e o prédio fica em compropriedade, com quotas iguais às fixadas para as frações (art. 1416.º do CC).', 'Casas geminadas ou em banda, sem estruturas comuns, não cabem neste regime.'],
+    ['Modos de constituir a propriedade horizontal', 'A propriedade horizontal pode constituir-se por negócio jurídico, por usucapião, por decisão administrativa ou por sentença proferida numa divisão de coisa comum ou num inventário (art. 1417.º do CC). A usucapião serve, por exemplo, quando um andar foi vendido sem a forma legal e o comprador o possuiu durante o prazo necessário.', 'O título pode ser feito com o edifício ainda em construção, o que é o caso mais frequente na prática.'],
+    ['Falta de requisitos e conversão', 'Cada fração tem de formar uma unidade independente, separada das outras e com acesso próprio, seja a uma parte comum seja à rua (art. 1415.º do CC). Faltando algum requisito, o título é nulo, e o prédio fica em compropriedade, com quotas iguais às fixadas para as frações (art. 1416.º do CC).', 'Casas geminadas ou em banda, sem estruturas comuns, não cabem neste regime.'],
     ['Alteração do título', 'Exige a unanimidade dos condóminos, formalizada por escritura ou por documento particular autenticado (art. 1419.º, n.º 1, do CC). A falta de acordo quanto a partes comuns pode ser suprida judicialmente se os que se opõem representarem menos de um décimo do capital investido e a alteração não mexer no uso, no valor relativo ou no fim das frações (n.º 2).', '']
   );
 }
+
+/* Matéria explicada — Registos e Notariado (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.rn = {
+  func: {
+    sub: 'O notário como oficial público e profissional liberal, os sistemas de notariado, a função notarial (dar forma legal e fé pública) e os princípios que regem a atividade (legalidade, autonomia, imparcialidade, exclusividade, livre escolha).',
+    ideia: 'O notário é um jurista que dá forma legal aos atos das pessoas e lhes confere fé pública: aquilo que atesta merece a confiança de todos. Em Portugal vigora o notariado de tipo latino. O notário é ao mesmo tempo oficial público, porque os seus documentos fazem prova plena, e profissional liberal, escolhido livremente pelos interessados e independente do Estado. Para garantir essa confiança, a lei impõe-lhe princípios rigorosos, sobretudo a legalidade e a imparcialidade.',
+    conceitos: [
+      ['Sistemas de notariado', 'No modelo latino, de raiz romano-germânica, quem exerce o notariado é independente, com função pública, que redige os documentos, aconselha as partes e pode recusar atos ilegais. No sistema anglo-saxónico, o notary é um profissional que se limita a certificar assinaturas. No notariado administrativo, o notário é funcionário público integrado numa hierarquia, como sucedeu em Portugal entre 1945 e a reforma de 2004.'],
+      ['Dupla natureza do notário', 'Por um lado, dá autenticidade aos documentos e guarda-os em arquivo, como agente público; por outro, trabalha como profissional liberal, que exerce com independência e imparcialidade e é escolhido livremente (art. 1.º do Estatuto do Notariado, DL n.º 26/2004).'],
+      ['Função notarial', 'Tem dois objetivos: dar forma legal aos atos jurídicos extrajudiciais e conferir-lhes fé pública (art. 1.º do CN e art. 4.º do Estatuto do Notariado). O notário indaga a vontade das partes, adequa-a ao ordenamento jurídico e explica-lhes o valor e o alcance do ato.'],
+      ['Competência territorial', 'O notário exerce funções na área do município onde está instalado o seu cartório (art. 7.º do Estatuto do Notariado). Os interessados podem, contudo, escolher qualquer notário para os seus atos.'],
+      ['Legalidade', 'O notário examina o ato à luz da lei e dos documentos, verificando a legitimidade das partes, a regularidade dos documentos e a legalidade do conteúdo (art. 11.º do Estatuto do Notariado).'],
+      ['Imparcialidade e impedimentos', 'O notário não pode assessorar só uma das partes e está impedido de intervir em atos em que tenha interesse pessoal ou em que sejam interessados ou representantes o seu cônjuge (ou unido de facto há mais de dois anos) ou familiares (parentes e afins em linha reta, e na colateral até irmãos e cunhados) (art. 13.º do Estatuto do Notariado; art. 5.º do CN). Os impedimentos estendem-se aos seus trabalhadores.']
+    ],
+    regime: [
+      ['Quando o notário deve recusar', 'Se o ato for nulo; se não couber na sua competência ou estiver impedido; se tiver dúvidas sobre a integridade mental dos intervenientes; se as partes não fizerem os preparos; ou se não tiverem cumprido as obrigações declarativas do Registo Central do Beneficiário Efetivo (art. 173.º, n.º 1, do CN).', 'As dúvidas sobre a sanidade mental deixam de justificar a recusa se intervierem dois peritos médicos que a garantam (art. 173.º, n.º 2, do CN).'],
+      ['Atos anuláveis ou ineficazes', 'O notário não pode recusar um ato apenas por ser anulável ou ineficaz. Deve, porém, advertir as partes do vício e mencionar a advertência no instrumento (art. 174.º do CN).', 'A distinção é decisiva: nulidade obriga a recusar; anulabilidade obriga a advertir.'],
+      ['Exclusividade e livre escolha', 'As funções de notário são incompatíveis com outras atividades remuneradas, salvo docência e formação autorizadas, conferências e direitos de autor (art. 15.º do Estatuto do Notariado). O notário é livremente escolhido e não pode fazer publicidade da sua atividade (art. 16.º).', '']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Situação', 'Atitude do notário', 'Base'], linhas: [
+      ['Ato nulo', 'Recusar', 'art. 173.º do CN'],
+      ['Ato anulável ou ineficaz', 'Lavrar, advertindo e mencionando a advertência', 'art. 174.º do CN'],
+      ['Notário impedido', 'Recusar', 'arts. 5.º e 173.º do CN'],
+      ['Dúvida sobre sanidade mental', 'Recusar, salvo intervenção de dois peritos', 'art. 173.º, n.º 2, do CN']
+    ] },
+    exemplo: ['Pedro, notário, é procurado pelo irmão da sua mulher para lavrar uma escritura de compra e venda em que este é comprador. Na semana seguinte, um casal pede-lhe uma escritura de venda de um imóvel do filho menor, sem autorização do Ministério Público.',
+      'No primeiro caso, o comprador é afim de Pedro em 2.º grau da linha colateral: Pedro está impedido de lavrar o ato (art. 5.º do CN; art. 13.º do Estatuto do Notariado) e deve recusá-lo (art. 173.º, n.º 1, al. b), do CN). Os interessados terão de procurar outro notário.',
+      'No segundo caso, os pais não podem alienar bens do filho menor sem autorização (art. 1889.º do CC). A falta da autorização torna o negócio anulável (art. 1893.º do CC), e não nulo. O notário não pode recusar com esse fundamento, mas deve advertir as partes e consignar a advertência (art. 174.º do CN). Na prática, deve aconselhar a obter primeiro a autorização.'],
+    erros: [
+      'Confundir o notariado latino com a mera certificação de assinaturas dos sistemas anglo-saxónicos.',
+      'Dizer que o notário deve recusar atos anuláveis.',
+      'Esquecer que os impedimentos do notário abrangem os seus trabalhadores.',
+      'Pensar que os interessados só podem recorrer ao notário do seu município.'
+    ],
+    artigos: ['art. 1.º do CN', 'art. 5.º do CN', 'art. 173.º do CN', 'art. 174.º do CN', 'arts. 1.º, 4.º, 7.º e 11.º a 16.º do Estatuto do Notariado', 'art. 1889.º do CC']
+  },
+
+  org: {
+    sub: 'Órgãos da função notarial (próprios e especiais), entidades com competência para autenticar, livros e arquivo; documentos autênticos, autenticados e com reconhecimento e a sua força probatória.',
+    ideia: 'O notário não é o único a praticar atos notariais. Cônsules, comandantes de navios e, sobretudo desde 2006 e 2008, advogados, solicitadores e conservadores podem autenticar documentos e titular negócios sobre imóveis. Para perceber o valor de cada documento, é essencial distinguir o documento autêntico, o documento particular autenticado e o documento com reconhecimento de assinatura: a força probatória e a aptidão para cumprir exigências de forma variam muito.',
+    conceitos: [
+      ['Órgão próprio', 'O notário é o órgão próprio da função notarial (art. 2.º do CN).'],
+      ['Órgãos especiais', 'Cônsules portugueses; notários privativos de municípios e da Caixa Geral de Depósitos; comandantes militares, de navios e de aeronaves, nos casos previstos (por exemplo, testamentos em situações especiais); e as entidades a quem a lei atribua competência notarial para certos atos (art. 3.º, n.º 1, do CN). Em caso de calamidade pública, juízes, sacerdotes e qualquer notário podem praticar atos notariais (n.º 2).'],
+      ['Autenticação por outras profissões', 'Conservadores, oficiais de registo, advogados, solicitadores e câmaras de comércio podem autenticar documentos particulares, com a mesma força probatória que teriam com intervenção notarial (art. 38.º do DL n.º 76-A/2006).'],
+      ['Imóveis por documento particular autenticado', 'Desde 2008, os negócios que constituam, transmitam, modifiquem ou extingam a propriedade, o usufruto, o uso e habitação, a superfície ou servidões sobre imóveis podem ser celebrados por documento particular autenticado, em alternativa à escritura pública (DL n.º 116/2008).'],
+      ['Documento autêntico', 'Exarado com as formalidades legais por autoridade pública ou pelo notário, dentro da sua competência (n.º 2 do art. 363.º do CC). Faz prova plena dos factos praticados pelo documentador e dos que ele atesta com base nas suas perceções (art. 371.º do CC), só ilidível com base em falsidade (art. 372.º).'],
+      ['Documento particular autenticado', 'Documento particular confirmado pelas partes perante o notário (art. 35.º, n.º 3, do CN). Prova como um documento autêntico, mas não pode ocupar o seu lugar quando a validade do ato dependa, por lei, de documento autêntico (art. 377.º do CC).']
+    ],
+    regime: [
+      ['Reconhecimento de assinaturas', 'Com reconhecimento presencial, presume-se verdadeira a assinatura (e a letra, se também reconhecida) (art. 375.º, n.º 1, do CC). Esse documento prova plenamente que o autor fez as declarações que lhe são imputadas (art. 376.º, n.º 1, do CC).', ''],
+      ['Onde se lavram os atos', 'Nos livros de notas: testamentos públicos, atos que exijam escritura e atos que as partes queiram celebrar por essa forma. Fora das notas (instrumentos avulsos): atos que exijam documento autêntico sem escritura. No próprio documento ou em folha anexa: termos de autenticação e reconhecimentos (art. 36.º do CN).', ''],
+      ['Livros', 'Os livros de notas destinam-se a testamentos públicos, a escrituras de revogação de testamentos e a escrituras diversas. Há ainda livros especiais (art. 7.º do CN).', 'A origem é medieval: já no reinado de D. Dinis se ordenou que os tabeliães tivessem livros de notas, para evitar o extravio dos atos.'],
+      ['Arquivo', 'Ficam arquivados os livros, os instrumentos avulsos que não se entregam às partes e os documentos que instruem os atos, salvo se a lei dispuser o contrário ou exigir apenas a sua exibição (art. 27.º do CN).', '']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Documento', 'Quem intervém', 'Força probatória', 'Substitui a escritura?'], linhas: [
+      ['Autêntico (escritura)', 'Notário, nos livros', 'Prova plena (art. 371.º CC)', 'É a própria escritura'],
+      ['Particular autenticado', 'Notário, advogado, solicitador, conservador', 'Como autêntico (art. 377.º CC)', 'Só quando a lei o admita'],
+      ['Particular com reconhecimento', 'Notário e entidades habilitadas', 'Prova plena das declarações do autor (art. 376.º CC)', 'Não'],
+      ['Particular simples', '—', 'Livre apreciação', 'Não']
+    ] },
+    exemplo: ['Raul quer vender a Sónia um terreno rústico. A advogada de Sónia sugere fazer tudo no seu escritório, por documento particular autenticado. Raul tem dúvidas: acha que a venda de imóveis exige escritura pública.',
+      'Para vender um imóvel, a lei aceita tanto a escritura como o documento particular autenticado (art. 875.º do CC, na redação dada pelo DL n.º 116/2008). Os advogados têm competência para autenticar documentos particulares (art. 38.º do DL n.º 76-A/2006).',
+      'O documento autenticado pela advogada tem a força probatória de um documento autêntico (art. 377.º do CC) e cumpre a forma legal da venda. A advogada deve, no entanto, observar as mesmas verificações que um notário faria (legitimação, matriz, registo, licenças) e promover o registo.'],
+    erros: [
+      'Dizer que só o notário pode titular a venda de imóveis.',
+      'Confundir documento autenticado com documento com assinatura reconhecida.',
+      'Esquecer que o documento autenticado não substitui o autêntico quando a lei o exija para a validade.',
+      'Tratar a força probatória plena como inatacável: pode ser ilidida provando a falsidade.'
+    ],
+    artigos: ['art. 2.º do CN', 'art. 3.º do CN', 'art. 7.º do CN', 'art. 27.º do CN', 'art. 35.º do CN', 'art. 36.º do CN', 'art. 363.º do CC', 'art. 371.º do CC', 'art. 372.º do CC', 'art. 375.º do CC', 'art. 376.º do CC', 'art. 377.º do CC', 'art. 875.º do CC']
+  },
+
+  exec: {
+    sub: 'Como se lavra um instrumento notarial: composição, escrita, ressalvas, redação e minutas, documentos estrangeiros e apostila; requisitos gerais do art. 46.º, verificação da identidade, leitura, explicação e assinatura.',
+    ideia: 'Um instrumento notarial tem de ser rigoroso na forma, porque é dessa forma que nasce a sua força probatória. A lei regula desde a cor da tinta até à ordem das assinaturas. Por tradição, o instrumento tem três partes: abertura (data, lugar, notário, outorgantes e verificação da identidade), narração (o conteúdo do negócio) e encerramento (documentos, intervenientes, advertências, leitura, explicação e assinaturas). Algumas falhas geram nulidade formal.',
+    conceitos: [
+      ['Composição', 'Em regra, pode usar-se qualquer processo gráfico legível. As escrituras são dactilografadas ou processadas informaticamente. Os testamentos e os atos que lhes respeitam têm regras próprias mais exigentes (art. 38.º do CN). Os materiais devem ser de cor preta e garantir duração e inalterabilidade (art. 39.º).'],
+      ['Escrita por extenso', 'Escreve-se tudo por extenso e não se deixam espaços livres: os que sobrem são trancados. Algarismos e abreviaturas só são permitidos em casos tipificados, como reconhecimentos, números de polícia, artigos matriciais e referências a diplomas (art. 40.º do CN).'],
+      ['Ressalvas', 'Palavras emendadas, rasuradas ou entrelinhadas têm de ser ressalvadas, sob pena de se considerarem não escritas. As palavras a eliminar são cortadas com traços que as deixem legíveis (art. 41.º do CN).'],
+      ['Redação e minutas', 'Os atos são redigidos em português, com correção e clareza, traduzindo a vontade das partes em linguagem jurídica, sem menções supérfluas (art. 42.º do CN). As partes podem apresentar minutas, que o notário reproduz, salvo no que contrariar a ordem pública, e corrige se forem imperfeitas, advertindo os interessados (art. 43.º).'],
+      ['Documentos estrangeiros', 'São aceites sem legalização prévia, acompanhados de tradução; se houver dúvidas sobre a autenticidade, pode exigir-se a legalização (art. 44.º do CN; art. 440.º do CPC). Nos países da Convenção da Haia de 1961, a legalização faz-se por apostila no país de origem.']
+    ],
+    regime: [
+      ['Requisitos gerais (art. 46.º do CN)', 'O instrumento indica o dia, mês, ano e lugar; o nome e qualidade do notário e o cartório; a identificação completa dos outorgantes e representados; a forma de verificação da identidade; as procurações e documentos de representação; os documentos arquivados e exibidos; os intervenientes acidentais; a leitura e a explicação; e as assinaturas, sendo a do notário a última.', 'As sociedades identificam-se pela firma, tipo, sede, conservatória e número de pessoa coletiva.'],
+      ['Verificação da identidade', 'Faz-se pelo conhecimento pessoal do notário; pela exibição de documento de identificação ou carta de condução emitidos num país da UE; pelo passaporte; ou pela declaração de dois abonadores identificados por uma dessas formas (art. 48.º, n.º 1, do CN).', ''],
+      ['Leitura e explicação', 'O instrumento é lido em voz alta pelo notário, ou por oficial perante ele, na presença simultânea de todos. A leitura pode ser dispensada se todos declararem conhecer o conteúdo e o notário não vir inconveniente. A explicação do conteúdo e das consequências legais é sempre feita antes da assinatura (art. 50.º do CN).', ''],
+      ['Assinatura e impressões digitais', 'Quem não souber assinar, ou estiver impossibilitado, declara-o, e apõem a impressão digital (art. 51.º do CN). O notário assina em último lugar.', ''],
+      ['Menções especiais', 'No repúdio de herança ou legado, menciona-se se o repudiante tem descendentes. Se um outorgante não for português, indica-se a nacionalidade (art. 46.º, n.os 3 e 4, do CN). Nos testamentos, indica-se a data de nascimento do testador e o nome dos pais (art. 47.º).', '']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['Abertura', 'Data e lugar, notário, outorgantes e representados, verificação da identidade'],
+      ['Narração', 'Conteúdo do ato; descrição dos prédios com menções à matriz e ao registo'],
+      ['Encerramento', 'Documentos arquivados e exibidos, intervenientes acidentais, advertências'],
+      ['Leitura e explicação', 'Em voz alta, a todos (art. 50.º do CN)'],
+      ['Assinaturas', 'Outorgantes, intervenientes e, por último, o notário (art. 46.º, n.º 1, al. n))']
+    ] },
+    exemplo: ['Numa escritura de compra e venda, por lapso, o notário escreveu «cem mil» e emendou à mão para «cento e vinte mil», sem qualquer ressalva. A escritura foi lida, explicada e assinada por todos.',
+      'As palavras emendadas que não sejam ressalvadas consideram-se não escritas (art. 41.º do CN). Assim, a emenda «cento e vinte mil» não vale, e o preço que resulta do texto é o que estava escrito antes, se for legível.',
+      'O problema não é de nulidade, mas de prova do preço. As partes podem corrigir a situação através de escritura de retificação. Se a falha estivesse na forma de eliminar palavras (por exemplo, palavras apagadas e ilegíveis), já haveria nulidade formal do ato, sanável nos termos do art. 70.º do CN.'],
+    erros: [
+      'Esquecer que as emendas não ressalvadas se têm por não escritas.',
+      'Aceitar documento de identificação de um país fora da UE que não seja passaporte.',
+      'Tratar a leitura e a explicação como uma única formalidade: a leitura pode ser dispensada, a explicação não.',
+      'Exigir sempre legalização de documentos estrangeiros.'
+    ],
+    artigos: ['art. 38.º do CN', 'art. 39.º do CN', 'art. 40.º do CN', 'art. 41.º do CN', 'art. 42.º do CN', 'art. 43.º do CN', 'art. 44.º do CN', 'art. 46.º do CN', 'art. 47.º do CN', 'art. 48.º do CN', 'art. 50.º do CN', 'art. 51.º do CN', 'art. 440.º do CPC']
+  },
+
+  esp: {
+    sub: 'Requisitos especiais dos instrumentos sobre imóveis: menções ao registo e princípio da legitimação, menções à matriz, harmonização entre título, matriz e descrição, propriedade horizontal, documentos complementares; e a evolução do cadastro predial.',
+    ideia: 'Quando um ato respeita a imóveis, o instrumento tem de dialogar com três sistemas de informação: o registo predial (quem é o titular), a matriz fiscal (como o prédio está inscrito para efeitos de imposto) e, onde existe, o cadastro (como o prédio está delimitado no terreno). A lei exige que o instrumento identifique o prédio de forma harmónica com a matriz e o registo, para evitar que os dados se contradigam e para que o registo possa ser feito sem obstáculos.',
+    conceitos: [
+      ['Menções ao registo', 'Os instrumentos sobre factos sujeitos a registo indicam o número da descrição do prédio ou declaram que ainda não está descrito (art. 54.º, n.º 1, do CN). Prova-se por certidão, incluindo a certidão permanente.'],
+      ['Princípio da legitimação', 'Só se pode titular a venda ou a oneração de um imóvel se este já estiver registado, a título definitivo, em nome de quem vende ou onera (Código do Registo Predial, art. 9.º, n.º 1; art. 54.º, n.º 2, do CN). Há exceções, como a partilha, a expropriação e a venda executiva (art. 9.º, n.º 2).'],
+      ['Menções à matriz', 'Indica-se o artigo matricial ou, se o prédio estiver omisso, que foi apresentada a participação para a sua inscrição. Prova-se com caderneta predial atualizada ou certidão matricial com menos de um ano (art. 57.º do CN).'],
+      ['Harmonização', 'Nos atos sujeitos a registo, a identificação do prédio deve harmonizar-se com a matriz e com a descrição (art. 58.º do CN; art. 28.º do Código do Registo Predial), a menos que a diferença se explique por uma alteração posterior ou por um mero erro de medição.'],
+      ['Tolerância de áreas', 'Não é preciso harmonizar quando a divergência de área, calculada sobre a maior das duas, fica dentro de 20 % nos rústicos sem cadastro geométrico, 5 % nos rústicos com cadastro e 10 % nos urbanos ou terrenos para construção (art. 28.º-A do Código do Registo Predial).']
+    ],
+    regime: [
+      ['Declaração do condomínio', 'Nos atos que transmitam ou onerem frações, faz-se referência à declaração do administrador sobre encargos e dívidas de condomínio (art. 54.º, n.º 3, do CN; art. 1424.º-A do CC), salvo se o adquirente declarar que dela prescinde, assumindo as dívidas do vendedor.', ''],
+      ['Propriedade horizontal', 'A constituição exige documento camarário comprovativo de que as frações reúnem os requisitos legais (art. 59.º do CN). A transmissão de direitos sobre frações tem também regras próprias (art. 62.º).', ''],
+      ['Testamentos e documentos complementares', 'As menções dos arts. 54.º a 58.º do CN não se aplicam aos testamentos (art. 61.º). Os bens, os estatutos e as cláusulas contratuais podem constar de documento complementar separado, desde que respeite as regras de escrita dos atos (art. 64.º).', ''],
+      ['Do cadastro à BUPi', 'O cadastro geométrico da propriedade rústica foi executado entre 1926 e 1994 e cobre cerca de metade do território, sobretudo no sul. O Regulamento do Cadastro Predial de 1995 e o projeto SINERGIC tiveram fraca execução. Em 2017 surgiu a representação gráfica georreferenciada dos prédios através do balcão único BUPi, e em 2023 um novo regime do cadastro predial (DL n.º 72/2023).', 'A falta de um cadastro completo explica porque continuam a existir descrições duplicadas e divergências de áreas.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Tipo de prédio', 'Tolerância de área', 'Base'], linhas: [
+      ['Rústico sem cadastro geométrico', '20 %', 'art. 28.º-A, al. a)'],
+      ['Rústico com cadastro geométrico', '5 %', 'art. 28.º-A, al. b)'],
+      ['Urbano ou terreno para construção', '10 %', 'art. 28.º-A, al. c)']
+    ] },
+    exemplo: ['Teresa quer vender um terreno rústico num concelho sem cadastro geométrico. A descrição predial indica 1 000 m², a matriz indica 1 150 m². Além disso, o terreno ainda está registado em nome do pai, já falecido, de quem Teresa é única herdeira.',
+      'Quanto à área, a diferença é de 150 m² sobre a área maior (1 150 m²), cerca de 13 %. Não excede os 20 % admitidos para rústicos sem cadastro, pelo que a harmonização é dispensada (art. 28.º-A, al. a), do Código do Registo Predial).',
+      'Quanto à legitimação, Teresa não pode vender sem que o prédio esteja inscrito a seu favor (Código do Registo Predial, art. 9.º, n.º 1; art. 54.º, n.º 2, do CN). Tem primeiro de registar a aquisição por sucessão, com base na habilitação de herdeiros e, sendo caso disso, na partilha. Só depois pode titular a venda.'],
+    erros: [
+      'Esquecer o princípio da legitimação e titular a venda por quem não tem o prédio inscrito.',
+      'Calcular a percentagem de divergência sobre a área menor.',
+      'Aplicar aos testamentos as menções ao registo e à matriz.',
+      'Confundir matriz (fiscal) com descrição predial (registo) e com cadastro (geometria).'
+    ],
+    artigos: ['art. 54.º do CN', 'art. 57.º do CN', 'art. 58.º do CN', 'art. 59.º do CN', 'art. 61.º do CN', 'art. 64.º do CN', 'art. 1424.º-A do CC', 'arts. 9.º, 28.º e 28.º-A do Código do Registo Predial']
+  },
+
+  interv: {
+    sub: 'Intervenientes acidentais: abonadores, intérpretes, leitores, peritos médicos e testemunhas; incapacidades e inabilidades, número de intervenientes, outorgantes surdos e mudos e juramento.',
+    ideia: 'Além do notário e dos outorgantes, intervêm por vezes outras pessoas, chamadas intervenientes acidentais: para identificar uma parte, traduzir, suprir a surdez ou a mudez, atestar a sanidade mental ou testemunhar o ato. A lei controla quem pode desempenhar estas funções, porque a sua falta de idoneidade pode comprometer a fé pública. A incapacidade ou inabilidade de um interveniente acidental torna o ato nulo, embora em certos casos a nulidade seja sanável.',
+    conceitos: [
+      ['Funções', 'Identificar outorgantes (abonadores), traduzir (intérpretes), suprir a surdez ou a cegueira (leitores), verificar a sanidade mental (peritos médicos) e testemunhar quando a natureza do ato o exija (testemunhas).'],
+      ['Quem não pode intervir', 'Quem não esteja no seu perfeito juízo; quem não entenda português; menores não emancipados, surdos, mudos e cegos; trabalhadores do cartório; familiares próximos do notário ou das partes (cônjuge, parentes e afins em linha reta ou até ao segundo grau colateral); marido e mulher conjuntamente; quem obtenha vantagem patrimonial com o ato; quem não saiba ou não possa assinar (art. 68.º do CN).'],
+      ['Idoneidade', 'O notário pode recusar um interveniente acidental se não o considerar digno de crédito (art. 68.º do CN).'],
+      ['Número', 'Duas testemunhas; dois peritos; um intérprete; um leitor. Em regra, ninguém pode intervir em mais de uma qualidade, mas as mesmas pessoas podem ser testemunhas e abonadores (art. 48.º, n.º 4, do CN).'],
+      ['Juramento', 'Intérpretes, peritos e leitores prestam juramento ou compromisso de honra perante o notário, mencionando-se no texto os motivos da sua intervenção (art. 69.º do CN).']
+    ],
+    regime: [
+      ['Intérprete', 'Se um outorgante não compreender português, intervém um intérprete da sua escolha, que transmite verbalmente a tradução e a vontade. É dispensado se o notário dominar a língua ao ponto de fazer ele próprio a tradução (art. 65.º do CN).', ''],
+      ['Outorgante surdo', 'Faz ele próprio a leitura, em voz alta; se não for capaz, indica alguém que leia de novo o texto e lho explique (art. 66.º, n.º 1, do CN).', ''],
+      ['Outorgante mudo', 'Se souber escrever, declara por escrito no instrumento que o leu e que exprime a sua vontade. Se não souber, manifesta-se por sinais compreensíveis. Se nem isso for possível, intervém um intérprete (art. 66.º, n.º 2, do CN).', ''],
+      ['Peritos médicos', 'Podem intervir a pedido das partes ou do notário, para atestar a sanidade mental. Afastam dúvidas, não certezas: se o notário tiver a certeza da incapacidade, deve recusar o ato (art. 67.º e art. 173.º, n.º 2, do CN).', ''],
+      ['Testemunhas', 'Exigem-se em todos os atos ligados a testamentos: o testamento público, a aprovação e a abertura dos cerrados e internacionais, e a revogação. O notário pode dispensá-las se houver urgência e dificuldade em as obter, mencionando o facto. Nos outros atos são facultativas, salvo nos protestos (art. 67.º do CN).', '']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Interveniente', 'Função', 'Número'], linhas: [
+      ['Abonador', 'Atestar a identidade', '2'],
+      ['Intérprete', 'Traduzir', '1'],
+      ['Leitor', 'Suprir surdez ou cegueira', '1'],
+      ['Perito médico', 'Atestar a sanidade mental', '2'],
+      ['Testemunha', 'Assistir ao ato (testamentos)', '2']
+    ] },
+    exemplo: ['Ulisses, que fala apenas ucraniano, quer fazer um testamento público. Traz como intérprete a sua sobrinha, que herdará metade dos bens, e como testemunhas dois vizinhos.',
+      'A sobrinha não pode ser intérprete: é parente do testador e, sobretudo, obtém vantagem patrimonial com o ato (art. 68.º do CN). Ulisses tem de escolher outro intérprete idóneo (art. 65.º do CN).',
+      'As duas testemunhas são obrigatórias no testamento público (art. 67.º, n.º 1, al. a), do CN) e os vizinhos podem sê-lo, se não estiverem abrangidos por nenhuma inabilidade. Se o testamento fosse lavrado com a sobrinha como intérprete, seria nulo por inabilidade de um interveniente acidental (art. 71.º, n.º 2, do CN).'],
+    erros: [
+      'Aceitar como interveniente acidental quem beneficia com o ato.',
+      'Pensar que os peritos médicos podem «validar» uma incapacidade que o notário tem como certa.',
+      'Esquecer que as testemunhas só são obrigatórias em certos atos, sobretudo nos testamentos.',
+      'Admitir marido e mulher como testemunhas no mesmo ato.'
+    ],
+    artigos: ['art. 48.º do CN', 'art. 65.º do CN', 'art. 66.º do CN', 'art. 67.º do CN', 'art. 68.º do CN', 'art. 69.º do CN', 'art. 71.º do CN', 'art. 173.º do CN']
+  },
+
+  nul: {
+    sub: 'Nulidade substantiva e nulidade formal dos atos notariais, casos taxativos de nulidade por vício de forma (art. 70.º), outros casos (art. 71.º), sanação e revalidação.',
+    ideia: 'Há duas invalidades diferentes. A nulidade substantiva diz respeito ao negócio em si (por exemplo, contrário a norma imperativa) e rege-se pelo Código Civil. A nulidade formal diz respeito ao próprio instrumento notarial e só existe nos casos taxativamente previstos no Código do Notariado. Muitas destas nulidades formais podem ser sanadas por declaração das partes ou do notário. As que não podem ser sanadas podem, em certos casos, ser revalidadas através de um procedimento próprio.',
+    conceitos: [
+      ['Nulidade formal taxativa', 'Só há nulidade formal se faltar um dos requisitos da lista fechada do art. 70.º, n.º 1, do CN. Outras irregularidades não geram nulidade.'],
+      ['Casos do art. 70.º', 'Falta da menção da data ou do lugar; falta da declaração de cumprimento das formalidades relativas a intérpretes, surdos e mudos; eliminação de palavras sem as deixar legíveis; falta da assinatura de interveniente acidental, de outorgante que saiba e possa assinar, ou do notário.'],
+      ['Outros casos (art. 71.º)', 'Gera também nulidade a intervenção de funcionário sem competência material ou territorial, ou impedido, e o ato em que intervenha interveniente acidental incapaz ou inábil.'],
+      ['Nulidades insanáveis', 'A incompetência em razão da matéria e o impedimento do funcionário não admitem sanação.'],
+      ['Sanação e revalidação', 'A sanação opera por mera declaração autêntica das pessoas indicadas na lei. A revalidação depende de decisão do notário, a pedido dos interessados, num procedimento com notificação de quem possa opor-se (arts. 73.º a 78.º do CN).']
+    ],
+    regime: [
+      ['Exemplos de sanação', 'Falta de assinatura de um outorgante: sana-se se ele declarar, por forma autêntica, que esteve presente na leitura e explicação, que o texto corresponde ao que quis e que nunca se negou a assinar. Falta da assinatura do notário: sana-se se este declarar, por documento autêntico, que esteve presente e cumpriu as formalidades (art. 70.º, n.º 2, do CN).', ''],
+      ['Incompetência territorial', 'Sana-se com declaração do notário competente de que estava ausente nessa data e com justificação escrita das partes sobre a urgência do ato (art. 71.º, n.º 3, al. a), do CN).', ''],
+      ['Interveniente inábil', 'Sana-se se o vício respeitar a um só dos abonadores ou testemunhas e puder considerar-se suprido pela idoneidade do outro (art. 71.º, n.º 3, al. c), do CN).', ''],
+      ['Revalidação', 'Atos nulos por incompetência territorial ou por falta dos requisitos das alíneas b) a f) do art. 70.º, n.º 1, que não possam ser sanados, podem ser revalidados por decisão do notário do cartório onde foram lavrados (art. 73.º do CN). O pedido é feito por qualquer interessado, os outros são notificados para se oporem e a decisão é recorrível (arts. 74.º a 78.º).', '']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['Que vício?', 'Substantivo (negócio) ou formal (instrumento)?'],
+      ['Está na lista?', 'Só os arts. 70.º e 71.º do CN geram nulidade formal'],
+      ['Insanável?', 'Incompetência em razão da matéria ou impedimento: sim'],
+      ['Sanação', 'Declaração autêntica das pessoas indicadas na lei'],
+      ['Revalidação', 'Decisão do notário, com contraditório (arts. 73.º a 78.º do CN)']
+    ] },
+    exemplo: ['Numa escritura de doação, o doador assistiu à leitura e explicação mas, por esquecimento, saiu do cartório sem assinar. O donatário só reparou meses depois, quando quis registar a aquisição.',
+      'Faltando a assinatura de quem sabia e podia assinar, o instrumento padece de nulidade formal (art. 70.º, n.º 1, al. e), do CN). A doação não pode ser registada enquanto o vício subsistir.',
+      'A nulidade é, porém, sanável: basta que o doador declare, por forma autêntica, que esteve presente à leitura e explicação, que o texto corresponde ao que quis e que nunca se negou a assinar (art. 70.º, n.º 2, do CN). Se o doador entretanto tivesse falecido, restaria a via da revalidação, se aplicável, ou uma nova escritura com os herdeiros.'],
+    erros: [
+      'Considerar nulo o ato por qualquer irregularidade formal, esquecendo que a lista é taxativa.',
+      'Confundir nulidade formal do instrumento com nulidade substantiva do negócio.',
+      'Admitir sanação da incompetência em razão da matéria.',
+      'Confundir sanação (declaração) com revalidação (decisão do notário).'
+    ],
+    artigos: ['art. 70.º do CN', 'art. 71.º do CN', 'art. 73.º do CN', 'arts. 74.º a 78.º do CN', 'art. 294.º do CC']
+  },
+
+  habil: {
+    sub: 'Habilitação notarial de herdeiros e legatários: noção, declarantes, conteúdo, documentos, efeitos e impugnação; e os procedimentos simplificados de sucessão hereditária nas conservatórias.',
+    ideia: 'Quando alguém morre, é preciso provar quem são os seus herdeiros. A existência de certos parentes prova-se por certidões, mas a inexistência de outros herdeiros não se prova por documento. É para isso que serve a habilitação: três pessoas dignas de crédito, ou o cabeça de casal, declaram perante o notário que os habilitandos são herdeiros e que não há quem lhes prefira ou com eles concorra. A habilitação é o passo prévio da partilha e permite registar bens e levantar dinheiro.',
+    conceitos: [
+      ['Formas de habilitação', 'Judicial (como incidente processual), notarial (por escritura pública) ou no âmbito dos procedimentos simplificados de sucessão hereditária do registo civil (arts. 210.º-A e seguintes do Código do Registo Civil).'],
+      ['Noção', 'Escritura em que três pessoas merecedoras de confiança, no juízo do notário, afirmam quem são os herdeiros do falecido e que não existem outros com preferência ou em concurso com eles (art. 83.º, n.º 1, do CN). Pode ser feita, em alternativa, pelo cabeça de casal (n.º 2).'],
+      ['Declarantes', 'Estão excluídos quem não possa ser testemunha instrumentária e, ainda, quem possa vir a herdar dos habilitandos, bem como os respetivos cônjuges (art. 84.º do CN). Respondem criminalmente pela falsidade.'],
+      ['Conteúdo', 'Identificação completa do falecido e dos habilitandos, com indicação de menores e, quanto aos casados, do cônjuge e do regime de bens. Deve conter os dados necessários ao cálculo dos quinhões: pré-morte ou repúdio (direito de representação), substituição direta, direito de acrescer, transmissão de quinhões, e se os irmãos são germanos ou unilaterais.'],
+      ['Habilitação de legatários', 'A qualidade de legatário também se prova por habilitação notarial, quando o testador designou os legatários de forma genérica ou distribuiu toda a herança em legados (art. 88.º do CN).']
+    ],
+    regime: [
+      ['Documentos', 'Prova do óbito por certidão; certidões de registo civil que comprovem a sucessão legal (casamento, nascimento dos descendentes, ou do falecido no caso de ascendentes e colaterais); certidão do testamento ou da doação por morte, se existir (art. 85.º do CN). Sendo aplicável lei estrangeira que o notário não conheça, junta-se documento que a comprove.', ''],
+      ['Efeitos', 'A habilitação serve para registar bens nas conservatórias, averbar títulos de crédito e direitos de propriedade intelectual e levantar dinheiro ou valores depositados (art. 86.º do CN).', ''],
+      ['Impugnação', 'O herdeiro preterido impugna a habilitação judicialmente e deve pedir ao tribunal a comunicação imediata da pendência da ação ao cartório (art. 87.º do CN).', ''],
+      ['Procedimentos simplificados', 'Nas conservatórias, o cabeça de casal pode promover num único atendimento a habilitação de herdeiros, a partilha e os registos, verificando-se o óbito, a qualidade de herdeiro e os poderes de representação, com cumprimento das obrigações fiscais (arts. 210.º-A e seguintes do Código do Registo Civil).', 'São alternativas à escritura notarial, muito usadas na prática.']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['Óbito', 'Certidão narrativa de óbito'],
+      ['Herdeiros', 'Certidões do registo civil e testamento, se houver'],
+      ['Declaração', 'Três declarantes idóneos ou o cabeça de casal (art. 83.º do CN)'],
+      ['Conteúdo', 'Identificações e dados para o cálculo dos quinhões'],
+      ['Efeitos', 'Registos, levantamentos e preparação da partilha (art. 86.º)']
+    ] },
+    exemplo: ['Vicente morreu viúvo, sem testamento, deixando dois filhos, Xénia e Zeferino, e um neto, Amadeu, filho de uma terceira filha que morreu antes dele. A família quer fazer a habilitação para depois partilhar a casa.',
+      'São herdeiros os dois filhos e, por direito de representação, o neto Amadeu, que ocupa o lugar da mãe pré-falecida (art. 2039.º do CC). A habilitação deve mencionar expressamente a pré-morte da filha, por ser fundamento da representação e determinar os quinhões: um terço para cada estirpe.',
+      'Os declarantes não podem ser parentes sucessíveis dos habilitandos, nem os seus cônjuges (art. 84.º do CN). Alternativamente, o cabeça de casal, que será em princípio o filho mais velho, pode fazer a declaração (art. 83.º, n.º 2). Instrui-se com as certidões de óbito de Vicente e da filha e as de nascimento dos filhos e do neto (art. 85.º do CN).'],
+    erros: [
+      'Usar como declarante um sobrinho do falecido, que é parente sucessível.',
+      'Omitir a pré-morte ou o repúdio que fundamentam o direito de representação.',
+      'Pensar que a habilitação se prova apenas com certidões, sem declaração.',
+      'Esquecer que existem os procedimentos simplificados nas conservatórias.'
+    ],
+    artigos: ['art. 83.º do CN', 'art. 84.º do CN', 'art. 85.º do CN', 'art. 86.º do CN', 'art. 87.º do CN', 'art. 88.º do CN', 'art. 2039.º do CC', 'arts. 210.º-A e seguintes do Código do Registo Civil']
+  },
+
+  just: {
+    sub: 'Justificação de direitos para efeitos de registo predial: modalidades (estabelecimento, reatamento e novo trato sucessivo), usucapião, restrições, declarantes, documentos, notificação prévia, publicidade e impugnação; justificação notarial e justificação registal.',
+    ideia: 'O registo só aceita factos comprovados por documentos (art. 43.º do Código do Registo Predial) e exige uma cadeia ininterrupta de inscrições: é o trato sucessivo. Muitas pessoas, porém, são donas de prédios sem qualquer título: herdaram sem partilha, compraram «de palavra» ou possuem há décadas. A justificação é o meio excecional para obter um título que permita registar, suprindo a falta de documentos. Pode fazer-se por escritura notarial ou por processo na conservatória.',
+    conceitos: [
+      ['Fundamento', 'Quem adquiriu e não tem documento que o prove pode conseguir a primeira inscrição por escritura de justificação notarial ou por decisão no processo de justificação registal (art. 116.º do Código do Registo Predial).'],
+      ['Estabelecimento do trato sucessivo', 'Para prédios não descritos ou descritos sem inscrição de aquisição em vigor. O justificante afirma-se titular, com exclusão de outrem, explica de onde lhe veio o direito e por que não o consegue provar pelos meios comuns (art. 89.º do CN).'],
+      ['Reatamento do trato sucessivo', 'Existe um titular inscrito e uma sequência de transmissões, mas falta o título de alguma delas. O justificante reconstitui as sucessivas transmissões a partir do último inscrito, indicando as causas, os sujeitos e a razão da falta de cada título (art. 90.º do CN).'],
+      ['Novo trato sucessivo', 'Há titular inscrito, mas a cadeia de aquisições derivadas quebrou-se. O justificante invoca uma aquisição originária, normalmente a usucapião, e indica as transmissões anteriores e posteriores (art. 91.º do CN).'],
+      ['Usucapião', 'Se a posse não for titulada, alegam-se expressamente as circunstâncias de facto do início da posse e as que a caracterizam como posse pública, pacífica e contínua, geradora de usucapião (art. 89.º, n.º 2, do CN). Os prazos vão de 5 anos (registo da mera posse e boa-fé) a 20 anos (sem registo e de má-fé) (arts. 1294.º a 1296.º do CC).']
+    ],
+    regime: [
+      ['Restrições', 'Só se justificam direitos que, segundo a lei fiscal, devam constar da matriz se nela estiverem inscritos, embora não necessariamente em nome do justificante (art. 92.º, n.º 1, do CN). Têm legitimidade o pretenso titular e quem tenha legítimo interesse no registo, como os credores (n.º 2).', 'Nos prédios urbanos, exige-se a referência à autorização de utilização, salvo se construídos antes de 1951 (RGEU).'],
+      ['Declarantes e documentos', 'As declarações do justificante são confirmadas por três declarantes, sujeitos às inabilidades do art. 84.º (art. 96.º do CN). Arquivam-se certidões do registo e da matriz com menos de três meses e, sendo caso disso, a prova da notificação prévia (art. 98.º).', ''],
+      ['Notificação prévia', 'No reatamento e no novo trato, quando o título em falta é precisamente um em que participou quem está inscrito, este tem de ser notificado antes de se lavrar a escritura, feita pelo notário a requerimento do interessado (art. 99.º do CN). Permite-lhe opor-se.', ''],
+      ['Publicidade e impugnação', 'A escritura é publicada por extrato num dos jornais mais lidos do concelho do prédio (art. 100.º do CN). Qualquer interessado pode impugnar o facto justificado em juízo e deve pedir a comunicação da pendência ao notário. Só podem ser passadas certidões da escritura 30 dias após a publicação, se não houver comunicação de impugnação (art. 101.º).', ''],
+      ['Justificação registal', 'Corre na conservatória com testemunhas em vez de declarantes. Após a apresentação, averba-se a pendência. Os interessados são notificados (editalmente, quando necessário) e podem opor-se em 10 dias. Havendo oposição, o processo termina e as partes são remetidas para os tribunais. A decisão do conservador é publicada e é recorrível para o tribunal de 1.ª instância (arts. 117.º-B a 117.º-I do Código do Registo Predial).', '']
+    ],
+    esquema: { tipo: 'tabela', cab: ['', 'Justificação notarial', 'Justificação registal'], linhas: [
+      ['Onde', 'Qualquer cartório', 'Qualquer conservatória'],
+      ['Prova', 'Três declarantes (art. 96.º CN)', 'Três testemunhas (art. 117.º-C)'],
+      ['Notificação do titular', 'Prévia, pelo notário (art. 99.º CN)', 'Pela conservatória, com editais'],
+      ['Oposição', 'Impugnação judicial (art. 101.º CN)', 'Em 10 dias; com oposição, o processo termina'],
+      ['Publicidade', 'Extrato em jornal (art. 100.º CN)', 'Publicação eletrónica da decisão']
+    ] },
+    exemplo: ['Bento cultiva há 25 anos, à vista de todos e sem oposição, um terreno que o pai lhe «deu de palavra». O terreno está descrito e inscrito no registo em nome de um tio-avô já falecido, com quem nunca houve qualquer negócio. Está inscrito na matriz em nome do pai. Bento quer registá-lo em seu nome.',
+      'Há um titular inscrito, mas a cadeia de transmissões está quebrada: não houve qualquer negócio documentado desde o tio-avô. A via adequada é a justificação para estabelecimento de novo trato sucessivo, invocando a usucapião (art. 91.º do CN). Como a posse não é titulada (a doação verbal de imóvel é nula), Bento tem de descrever o início da posse e os factos que a caracterizam (art. 89.º, n.º 2). Sem registo, 25 anos de posse excedem os 20 anos exigidos mesmo de má-fé (art. 1296.º do CC).',
+      'O terreno está inscrito na matriz (não é preciso que seja em nome de Bento: art. 92.º, n.º 1, do CN). Como o título em falta envolve o próprio inscrito, os herdeiros do tio-avô têm de ser previamente notificados (art. 99.º). A escritura é confirmada por três declarantes não parentes sucessíveis de Bento e publicada no jornal (arts. 96.º e 100.º do CN).'],
+    erros: [
+      'Usar a justificação quando existem títulos que permitem provar a aquisição pelos meios normais.',
+      'Escolher a modalidade errada: estabelecimento (sem inscrição de aquisição), reatamento (falta de títulos intermédios) ou novo trato (quebra da cadeia).',
+      'Esquecer a notificação prévia do titular inscrito no reatamento e no novo trato.',
+      'Invocar a usucapião sem descrever os factos da posse.'
+    ],
+    artigos: ['art. 89.º do CN', 'art. 90.º do CN', 'art. 91.º do CN', 'art. 92.º do CN', 'art. 96.º do CN', 'art. 98.º do CN', 'art. 99.º do CN', 'art. 100.º do CN', 'art. 101.º do CN', 'arts. 34.º, 43.º, 116.º e 117.º-B a 117.º-I do Código do Registo Predial', 'arts. 1294.º a 1296.º do CC']
+  },
+
+  avul: {
+    sub: 'Instrumentos públicos avulsos: noção, rubrica, exemplares e arquivo; formas de testamento (público, cerrado e internacional); aprovação, depósito, restituição e abertura de testamentos.',
+    ideia: 'Nem todos os atos notariais ficam nos livros. Os instrumentos avulsos são documentos autênticos lavrados fora das notas, normalmente em folhas soltas entregues aos interessados. O exemplo mais importante é o do testamento cerrado: escrito pelo próprio testador, é aprovado pelo notário, que lhe dá autenticidade sem conhecer o seu conteúdo, pode ser depositado no cartório e é aberto, depois da morte, num ato próprio.',
+    conceitos: [
+      ['Instrumento avulso', 'Documento autêntico exarado fora dos livros de notas (arts. 35.º e 36.º do CN). As suas folhas são rubricadas pelo notário, pelos outorgantes e pelos demais intervenientes, salvo as que contêm as assinaturas (art. 52.º).'],
+      ['Exemplares', 'Em regra, lavra-se um só exemplar, entregue aos interessados. O depósito de um testamento cerrado ou internacional documenta-se em duplicado: o original fica arquivado e o outro é entregue ao depositante (arts. 103.º e 104.º do CN).'],
+      ['Instrumentos que ficam arquivados', 'Os de abertura de testamentos cerrados e internacionais; as atas de reuniões de órgãos sociais; as procurações que servem também o interesse do procurador ou de terceiro; e os de ratificação de atos notariais (art. 104.º do CN).'],
+      ['Formas de testamento', 'Público: escrito pelo notário no livro de notas (art. 2205.º do CC). Cerrado: escrito e assinado pelo testador ou a seu rogo, e depois aprovado pelo notário (art. 2206.º do CC; art. 106.º do CN). Internacional: elaborado segundo a Lei Uniforme da Convenção de Washington de 1973 e aprovado pelo notário.']
+    ],
+    regime: [
+      ['Aprovação', 'O testador apresenta o testamento cerrado ao notário, que lavra o instrumento de aprovação, começando logo a seguir à assinatura do testamento (art. 108.º do CN). O notário não fica a conhecer o conteúdo.', ''],
+      ['Depósito e restituição', 'O testador pode guardar o testamento, entregá-lo a terceiro ou depositá-lo em qualquer cartório (art. 2209.º do CC; art. 109.º do CN). O testamento depositado é cosido e lacrado. Pode ser retirado pelo próprio testador ou por procurador com poderes especiais (art. 110.º do CN).', ''],
+      ['Abertura', 'Quem tenha em seu poder um testamento cerrado deve apresentá-lo ao notário para abertura (art. 111.º do CN), que se faz com a certidão de óbito ou com a decisão judicial em caso de ausência (art. 112.º). O notário lê-o em voz alta perante o apresentante e as testemunhas, e o testamento perde o caráter confidencial. A lei prevê ainda a abertura oficiosa (art. 115.º).', '']
+    ],
+    esquema: { tipo: 'tabela', cab: ['', 'Público', 'Cerrado', 'Internacional'], linhas: [
+      ['Quem escreve', 'Notário', 'Testador ou outrem a rogo', 'Testador ou terceiro, qualquer língua'],
+      ['Onde fica', 'Livro de notas', 'Testador, terceiro ou cartório', 'Testador ou cartório'],
+      ['Intervenção do notário', 'Redige', 'Aprova', 'Aprova'],
+      ['Conhecimento do conteúdo', 'Sim', 'Não', 'Não']
+    ] },
+    exemplo: ['Celeste escreveu e assinou o seu testamento em casa e quer garantir que ninguém o conhece antes da sua morte e que ele não se perde.',
+      'Celeste pode apresentá-lo a um notário para aprovação como testamento cerrado (art. 2206.º do CC; arts. 106.º e 108.º do CN). O notário lavra o instrumento de aprovação sem ler o conteúdo, com intervenção de duas testemunhas (art. 67.º, n.º 1, al. a), do CN).',
+      'Para evitar extravios, pode depositá-lo no cartório: o notário cose-o e lacra-o e lavra o instrumento de depósito em duplicado, entregando-lhe um exemplar (arts. 103.º, 104.º e 109.º do CN). Depois da morte, será aberto pelo notário, com base na certidão de óbito (arts. 111.º e 112.º).'],
+    erros: [
+      'Dizer que o notário conhece o conteúdo do testamento cerrado.',
+      'Esquecer as testemunhas obrigatórias na aprovação e abertura.',
+      'Confundir a abertura material (romper o invólucro) com o instrumento de abertura.',
+      'Admitir a restituição do testamento depositado a qualquer familiar.'
+    ],
+    artigos: ['art. 52.º do CN', 'art. 103.º do CN', 'art. 104.º do CN', 'art. 106.º do CN', 'art. 108.º do CN', 'art. 109.º do CN', 'art. 110.º do CN', 'art. 111.º do CN', 'art. 112.º do CN', 'art. 115.º do CN', 'arts. 2204.º a 2206.º e 2209.º do CC']
+  },
+
+  repr: {
+    sub: 'Representação legal, voluntária e orgânica nos atos notariais: procurações e substabelecimentos, procurações especiais exigidas, procurações irrevogáveis, extinção e proteção de terceiros, base de dados de procurações e gestão de negócios.',
+    ideia: 'Muitos atos notariais são celebrados por representantes. O notário tem de verificar sempre a qualidade e os poderes de quem age em nome de outrem. Isso exige conhecer as três espécies de representação: legal (pais de menores), voluntária (procuração) e orgânica (pessoas coletivas). Certos atos exigem procurações especiais, e as procurações irrevogáveis sobre imóveis têm de ser registadas para produzir efeitos.',
+    conceitos: [
+      ['Representação legal', 'Supre a incapacidade dos menores e cabe aos pais, mesmo separados (arts. 124.º, 1901.º e 1906.º do CC). Perante o notário, os pais não têm de provar que representam os filhos (art. 46.º, n.º 5, do CN). Certos atos dependem de autorização do Ministério Público, como alienar ou onerar bens do filho (art. 1889.º do CC).'],
+      ['Representação voluntária', 'Os poderes resultam da procuração, negócio unilateral pelo qual alguém atribui a outrem poderes representativos (art. 262.º, n.º 1, do CC). Distingue-se do mandato, que é um contrato (art. 1157.º do CC).'],
+      ['Forma da procuração', 'A procuração segue a forma do negócio para que é passada (art. 262.º, n.º 2, do CC). Quando precise de intervenção notarial, admite três formas: instrumento público, documento com letra e assinatura reconhecidas presencialmente, ou documento autenticado (art. 116.º, n.º 1, do CN). Os substabelecimentos seguem a mesma forma (n.º 3).'],
+      ['Procurações especiais', 'Não valem procurações genéricas para: atos entre cônjuges que exijam consentimento; partilhas; doações (é preciso designar o donatário e o objeto, art. 949.º do CC); casamento (art. 1620.º do CC); pedidos de registo (poderes especiais).'],
+      ['Representação orgânica', 'As pessoas coletivas agem através dos seus órgãos. Nas sociedades por quotas, pela gerência; nas anónimas, pelo conselho de administração ou administrador único. A prova faz-se por certidão do registo comercial. Nas associações e fundações, pelos estatutos e atas de eleição.']
+    ],
+    regime: [
+      ['Negócio consigo mesmo', 'É anulável, salvo consentimento do representado ou se o negócio excluir, pela sua natureza, conflito de interesses (art. 261.º do CC). O notário deve verificar se a procuração o autoriza expressamente.', ''],
+      ['Procurações irrevogáveis', 'Quando a procuração serve também o interesse do procurador ou de um terceiro, a revogação só é possível com o acordo do interessado, salvo justa causa (art. 265.º, n.º 3, do CC). Deve ser lavrada por instrumento público arquivado no cartório (art. 116.º, n.º 2, do CN).', 'Para efeitos de IMT, a procuração irrevogável com poderes para alienar imóvel é tratada como transmissão onerosa (art. 2.º, n.º 3, al. c), do CIMT).'],
+      ['Base de dados de procurações', 'As procurações irrevogáveis com poderes de transferência de imóveis estão sujeitas a registo obrigatório, no próprio dia ou no dia útil seguinte, e só produzem efeitos depois de registadas. As outras procurações escritas podem ser registadas facultativamente (Decreto Regulamentar n.º 3/2009).', ''],
+      ['Extinção e terceiros', 'A procuração extingue-se por renúncia do procurador, por revogação do representado ou pela cessação da relação base (art. 265.º do CC). Se a revogação ou a alteração não forem comunicadas a terceiros por meio adequado, não lhes podem ser opostas (art. 266.º do CC), e são averbadas ao instrumento.', ''],
+      ['Gestão de negócios e representação sem poderes', 'Quem age em nome de outrem sem poderes celebra um negócio ineficaz em relação a este, salvo ratificação (art. 268.º do CC). A ratificação tem a forma exigida para a procuração.', '']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Espécie', 'Fonte dos poderes', 'Prova perante o notário'], linhas: [
+      ['Legal', 'Lei (pais de menores)', 'Não precisa de justificação (art. 46.º, n.º 5, CN)'],
+      ['Voluntária', 'Procuração', 'Instrumento, documento reconhecido ou autenticado (art. 116.º CN)'],
+      ['Orgânica', 'Estatutos e lei', 'Certidão do registo comercial ou estatutos e atas']
+    ] },
+    exemplo: ['Daniel passou ao primo Elias uma procuração genérica «para administrar e dispor de todos os meus bens». Elias quer usá-la para doar um apartamento de Daniel à filha de Elias.',
+      'Uma procuração genérica não basta para doar: a procuração para doações tem de designar o donatário e determinar o objeto, porque a doação é um ato pessoal (art. 949.º, n.º 1, do CC). O notário deve recusar o ato com base nesta procuração (art. 173.º do CN).',
+      'Acresce que a doação a uma filha do procurador gera um evidente conflito de interesses. Mesmo com uma procuração especial, convém que esta autorize expressamente esse negócio, para afastar dúvidas à luz do art. 261.º do CC.'],
+    erros: [
+      'Aceitar procuração genérica para doar ou partilhar.',
+      'Exigir aos pais prova da representação dos filhos menores.',
+      'Esquecer o registo obrigatório das procurações irrevogáveis sobre imóveis.',
+      'Confundir procuração (negócio unilateral) com mandato (contrato).'
+    ],
+    artigos: ['art. 46.º do CN', 'art. 116.º do CN', 'art. 173.º do CN', 'art. 261.º do CC', 'art. 262.º do CC', 'art. 265.º do CC', 'art. 266.º do CC', 'art. 268.º do CC', 'art. 949.º do CC', 'art. 1889.º do CC', 'Decreto Regulamentar n.º 3/2009']
+  },
+
+  instr: {
+    sub: 'Verificações e documentos instrutórios nos negócios sobre imóveis: legitimação e harmonização, venda entre cônjuges e a filhos ou netos, autorizações para menores, fracionamento, licenças, mediação imobiliária, certificação energética, direitos de preferência e declaração do condomínio.',
+    ideia: 'Antes de titular uma venda ou doação de um imóvel, quem titula tem de verificar uma longa lista de requisitos. Uns resultam do Código Civil (proibições e consentimentos), outros de legislação avulsa (urbanismo, energia, mediação, habitação). Falhar uma verificação pode significar um negócio nulo ou anulável, um registo recusado ou uma sanção. Na prática, esta lista é a parte mais importante do trabalho notarial.',
+    conceitos: [
+      ['Legitimação e harmonização', 'O prédio tem de estar inscrito a favor de quem aliena ou onera (art. 9.º do Código do Registo Predial; art. 54.º, n.º 2, do CN), e a sua identificação tem de estar harmonizada com a matriz e a descrição (art. 58.º do CN; art. 28.º do Código do Registo Predial).'],
+      ['Venda entre cônjuges', 'É proibida, salvo se estiverem separados judicialmente de pessoas e bens (art. 1714.º, n.º 2, do CC), em coerência com a imutabilidade do regime de bens.'],
+      ['Venda a filhos ou netos', 'Exige o consentimento dos outros filhos ou netos. Sem ele, o negócio é anulável a pedido destes no prazo de um ano após o conhecimento (art. 877.º do CC). Visa impedir doações disfarçadas que ofendam a legítima.'],
+      ['Bens de menores', 'Os pais precisam de autorização do Ministério Público para alienar ou onerar bens do filho, adquirir estabelecimentos comerciais e outros atos previstos (art. 1889.º do CC). Também não podem adquirir bens dos filhos sem autorização (art. 1892.º).'],
+      ['Fracionamento', 'Os terrenos aptos para cultura não podem ser fracionados abaixo da área mínima fixada por região (a «unidade de cultura») (arts. 1376.º e seguintes do CC; Portaria n.º 219/2016).']
+    ],
+    regime: [
+      ['Licenças urbanísticas', 'A exigência de exibir a autorização de utilização na transmissão de prédios urbanos foi profundamente alterada pela reforma de simplificação de 2024 (DL n.º 10/2024), que revogou também a ficha técnica da habitação. É um ponto a confirmar sempre na legislação em vigor.', 'Nos prédios anteriores ao RGEU (1951) não se exige licença.'],
+      ['Mediação imobiliária', 'O título deve mencionar se houve intervenção de mediador e, em caso afirmativo, a sua identificação e licença. O titulador deve advertir as partes desse dever, cuja violação é punida como desobediência (art. 40.º do DL n.º 15/2013).', ''],
+      ['Certificação energética', 'Na venda ou arrendamento de edifícios, exige-se, em regra, o certificado energético (DL n.º 101-D/2020).', ''],
+      ['Direitos de preferência', 'Além das preferências do Código Civil (arrendatário, comproprietário, confinante), o Estado, as regiões e os municípios gozam de preferência nas alienações onerosas de imóveis habitacionais em zonas de pressão urbanística e territórios identificados (art. 6.º do DL n.º 89/2021).', ''],
+      ['Declaração do condomínio', 'Na alienação de uma fração, o condómino pede ao administrador uma declaração com os encargos e dívidas, a emitir em 10 dias. Esta declaração é documento instrutório obrigatório, salvo se o adquirente declarar que prescinde dela e assume as dívidas (art. 1424.º-A do CC; art. 54.º, n.º 3, do CN).', 'Os encargos que se vençam depois da transmissão são do novo proprietário (art. 1424.º-A, n.º 4).']
+    ],
+    esquema: { tipo: 'lista', itens: ['Registo: prédio inscrito a favor do alienante (legitimação)', 'Matriz e descrição harmonizadas', 'Capacidade e consentimentos (cônjuges, filhos, Ministério Público)', 'Fracionamento e unidade de cultura (prédios rústicos)', 'Licenças e certificado energético (prédios urbanos)', 'Mediação imobiliária mencionada', 'Preferências legais notificadas', 'Declaração do condomínio (frações)'] },
+    exemplo: ['Francisco quer vender ao filho Gonçalo um apartamento por um preço muito inferior ao de mercado. Tem outra filha, Helena, que não sabe do negócio. O apartamento é uma fração de um prédio em propriedade horizontal.',
+      'A venda a um filho exige o consentimento dos outros filhos (art. 877.º do CC). Sem o consentimento de Helena, a venda é anulável a pedido dela, no prazo de um ano após dela tomar conhecimento. O titulador deve advertir as partes e, preferencialmente, obter o consentimento de Helena antes da escritura.',
+      'Sendo uma fração, deve ser apresentada a declaração do administrador sobre encargos e dívidas de condomínio, salvo se Gonçalo declarar que prescinde dela e assume as dívidas do pai (art. 1424.º-A do CC; art. 54.º, n.º 3, do CN). Deve ainda verificar-se o registo a favor de Francisco, a harmonização com a matriz e o certificado energético.'],
+    erros: [
+      'Titular uma venda de pai para filho sem verificar o consentimento dos outros filhos.',
+      'Esquecer a autorização do Ministério Público nos atos dos pais sobre bens dos filhos menores.',
+      'Ignorar a declaração do condomínio na venda de frações.',
+      'Aplicar automaticamente exigências documentais entretanto revogadas, sem verificar a lei em vigor.'
+    ],
+    artigos: ['art. 54.º do CN', 'art. 58.º do CN', 'art. 877.º do CC', 'art. 1376.º do CC', 'art. 1424.º-A do CC', 'art. 1714.º do CC', 'art. 1889.º do CC', 'art. 1892.º do CC', 'arts. 9.º e 28.º do Código do Registo Predial']
+  },
+
+  doac: {
+    sub: 'Doação: noção, objeto, aceitação, forma, caráter pessoal, doação a nascituros, reserva de usufruto e de dispor, reversão, revogação por ingratidão, colação, doações para casamento e entre casados.',
+    ideia: 'A doação é o contrato pelo qual alguém, com intenção de beneficiar outrem e empobrecendo o seu património, transfere sem contrapartida um bem a outra pessoa (art. 940.º do CC). É um dos atos mais frequentes nos cartórios, sobretudo entre pais e filhos. Tem regras específicas sobre aceitação, forma e cláusulas, e pode afetar a futura herança através da colação e da redução por inoficiosidade.',
+    conceitos: [
+      ['Objeto', 'Bens de qualquer natureza, exceto bens futuros (art. 942.º do CC). A doação feita a várias pessoas presume-se feita em partes iguais, sem direito de acrescer entre os donatários (art. 944.º).'],
+      ['Aceitação', 'Sem aceitação enquanto o doador for vivo, a doação caduca. Se não for aceite no próprio ato, a aceitação é feita na forma exigida e declarada ao doador (art. 945.º do CC). As doações puras a incapazes produzem efeitos independentemente de aceitação, naquilo que os beneficie (art. 951.º, n.º 2).'],
+      ['Forma', 'A doação de imóveis exige escritura pública ou documento particular autenticado. A de móveis não exige forma se acompanhada da entrega; sem entrega, tem de ser escrita (art. 947.º do CC).'],
+      ['Caráter pessoal', 'Não se pode deixar a outrem, por mandato, a escolha do donatário ou do objeto (art. 949.º do CC).'],
+      ['Doação a nascituros', 'Os nascituros, concebidos ou não, podem receber doações se forem filhos de pessoa determinada viva no momento da declaração. Presume-se que o doador reserva o usufruto até ao nascimento (art. 952.º do CC).']
+    ],
+    regime: [
+      ['Reserva de usufruto e de dispor', 'O doador pode guardar o usufruto para si, ou atribuí-lo a terceiro (art. 958.º do CC). Pode também reservar o direito de dispor de algum dos bens doados, reserva que, quanto a imóveis, está sujeita a registo (art. 959.º).', ''],
+      ['Reversão', 'Pode estipular-se que os bens regressam ao doador se este sobreviver ao donatário ou a este e aos seus descendentes (art. 960.º do CC). Os bens regressam livres dos encargos entretanto constituídos (art. 961.º). A cláusula está sujeita a registo quanto a imóveis.', ''],
+      ['Revogação por ingratidão', 'Há ingratidão quando o donatário se torne indigno de suceder ao doador ou pratique factos que justificariam a deserdação (arts. 970.º e 974.º do CC). As doações para casamento não se revogam por ingratidão (art. 975.º). Os efeitos retroagem à propositura da ação, ressalvados os direitos de terceiros adquiridos antes e registados (arts. 978.º e 979.º).', 'Enquanto não for aceite, a proposta de doação é livremente revogável (art. 969.º).'],
+      ['Colação', 'Os descendentes que eram presuntivos herdeiros legitimários à data da doação têm de restituir à massa da herança o valor dos bens doados, para igualação na partilha (arts. 2104.º e 2105.º do CC), salvo dispensa pelo doador.', ''],
+      ['Doações para casamento e entre casados', 'As doações para casamento só podem fazer-se na convenção antenupcial e produzem efeitos com o casamento (arts. 1755.º e 1756.º do CC). As doações entre casados são proibidas no regime de separação imperativa, só incidem sobre bens próprios e são livremente revogáveis pelo doador (arts. 1762.º, 1764.º e 1765.º).', '']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Cláusula', 'Efeito', 'Registo (imóveis)'], linhas: [
+      ['Reserva de usufruto', 'Doador mantém o gozo', 'Sim'],
+      ['Reserva de dispor', 'Doador pode ainda dispor de certos bens', 'Sim (art. 959.º CC)'],
+      ['Reversão', 'Bens regressam se o doador sobreviver', 'Sim (art. 960.º CC)'],
+      ['Encargo (modo)', 'Donatário fica obrigado', 'Conforme o caso'],
+      ['Dispensa de colação', 'Bens não se imputam no quinhão', 'Não']
+    ] },
+    exemplo: ['Ilda, viúva, quer doar a casa à filha Joana, mas pretende continuar a viver nela até morrer e evitar que, se Joana morrer antes dela, a casa vá parar ao genro. Tem ainda um filho, Leonel.',
+      'A doação de imóvel faz-se por escritura ou documento particular autenticado (art. 947.º do CC). Ilda pode reservar para si o usufruto vitalício (art. 958.º) e estipular uma cláusula de reversão para o caso de sobreviver a Joana e aos seus descendentes (art. 960.º). Ambas as cláusulas devem ser registadas.',
+      'Como Joana é presuntiva herdeira legitimária, a doação está sujeita a colação: na partilha por morte de Ilda, o valor da casa imputa-se no quinhão de Joana, para igualar com Leonel (art. 2104.º do CC). Ilda pode dispensar a colação, mas a doação continuará sujeita a redução se ofender a legítima de Leonel.'],
+    erros: [
+      'Esquecer que a doação caduca se não for aceite em vida do doador.',
+      'Admitir procuração genérica para doar.',
+      'Confundir reversão com revogação.',
+      'Ignorar a colação nas doações a descendentes.'
+    ],
+    artigos: ['art. 940.º do CC', 'art. 942.º do CC', 'art. 944.º do CC', 'art. 945.º do CC', 'art. 947.º do CC', 'art. 949.º do CC', 'art. 952.º do CC', 'art. 958.º do CC', 'art. 959.º do CC', 'art. 960.º do CC', 'art. 969.º do CC', 'art. 974.º do CC', 'art. 979.º do CC', 'art. 2104.º do CC']
+  },
+
+  part: {
+    sub: 'Partilha: espécies, direito de exigir partilha e indivisão, forma extrajudicial, títulos de vocação sucessória, sucessão legítima e legitimária e cálculo dos quinhões.',
+    ideia: 'A partilha põe fim à comunhão sobre um património: a herança, os bens de um casal que se divorcia, os bens de uma sociedade liquidada. Na partilha da herança, atribuem-se aos herdeiros bens concretos que preencham o seu quinhão, compensando-se as diferenças com tornas. Para a titular, o notário tem de saber quem são os herdeiros e quanto cabe a cada um, o que exige dominar as regras da sucessão legal.',
+    conceitos: [
+      ['Espécies de partilha', 'Da herança; dos bens do casal (divórcio, separação de pessoas e bens ou simples separação de bens); de bens sociais (liquidação de sociedades); e partilha em vida (doação a presuntivos herdeiros legitimários, com consentimento dos outros, art. 2029.º do CC).'],
+      ['Direito de exigir partilha', 'Qualquer co-herdeiro ou o cônjuge meeiro pode exigir a partilha quando quiser, e o direito é irrenunciável. Pode convencionar-se a indivisão por prazo não superior a cinco anos, renovável (art. 2101.º do CC).'],
+      ['Forma', 'Havendo acordo, a partilha pode ser extrajudicial, mesmo com herdeiros menores devidamente representados e autorizados (art. 2102.º do CC). A omissão de bens não invalida a partilha: faz-se partilha adicional (art. 2122.º).'],
+      ['Tornas', 'Quem recebe bens de valor superior ao seu quinhão paga aos outros a diferença em dinheiro.'],
+      ['Títulos de vocação', 'A sucessão pode ser testamentária, contratual (só nos casos admitidos em convenção antenupcial) e legal, esta legítima ou legitimária (art. 2026.º do CC).']
+    ],
+    regime: [
+      ['Classes de sucessíveis legítimos', 'Por esta ordem: 1.º cônjuge com descendentes; 2.º cônjuge com ascendentes; 3.º irmãos e respetivos descendentes; 4.º restantes colaterais até ao quarto grau; 5.º Estado (art. 2133.º do CC).', ''],
+      ['Cônjuge e descendentes', 'A divisão faz-se por cabeça, mas o cônjuge tem sempre garantido pelo menos um quarto. Com mais de três filhos, o cônjuge recebe um quarto e os filhos dividem o resto (art. 2139.º do CC). Os descendentes de um filho pré-falecido ou que repudiou herdam por representação.', ''],
+      ['Cônjuge e ascendentes', 'O cônjuge recebe dois terços e os ascendentes um terço (art. 2142.º do CC). Sem descendentes nem ascendentes, o cônjuge herda tudo (art. 2144.º).', ''],
+      ['Irmãos', 'Concorrendo irmãos germanos e unilaterais, o quinhão de cada germano é o dobro do de cada unilateral (art. 2146.º do CC). Nos outros colaterais não há direito de representação, e os mais próximos preferem.', ''],
+      ['Sucessão legitimária', 'Os herdeiros legitimários (cônjuge, descendentes e ascendentes) têm direito a uma parte da herança de que o autor não pode dispor: a legítima. As liberalidades que a ofendam são reduzidas por inoficiosidade (arts. 2156.º e seguintes do CC).', 'A habilitação de herdeiros precede a partilha e fixa os quinhões.']
+    ],
+    esquema: { tipo: 'tabela', cab: ['Herdeiros', 'Divisão'], linhas: [
+      ['Cônjuge + 2 filhos', '1/3 a cada um'],
+      ['Cônjuge + 5 filhos', 'Cônjuge 1/4; filhos repartem 3/4'],
+      ['Cônjuge + pais', 'Cônjuge 2/3; pais 1/3'],
+      ['Só irmãos (germano + unilateral)', 'Germano 2/3; unilateral 1/3'],
+      ['Ninguém', 'Estado']
+    ] },
+    exemplo: ['Martim morreu sem testamento, casado no regime de comunhão de adquiridos com Natália, deixando quatro filhos. Os bens comuns valem 400 000 euros e Martim tinha bens próprios de 100 000 euros. A família quer fazer a partilha no notário.',
+      'Primeiro, partilha-se a comunhão conjugal: Natália recebe a sua meação de 200 000 euros. A herança de Martim é composta pela outra meação (200 000) e pelos bens próprios (100 000): 300 000 euros.',
+      'Concorrendo cônjuge com quatro filhos (mais de três), Natália recebe um quarto da herança, 75 000 euros, e os filhos dividem os restantes 225 000, cabendo 56 250 euros a cada um (art. 2139.º do CC). A partilha pode ser extrajudicial, havendo acordo (art. 2102.º), e deve ser precedida de habilitação de herdeiros. Quem receber bens acima do seu quinhão paga tornas.'],
+    erros: [
+      'Esquecer de separar a meação do cônjuge antes de calcular a herança.',
+      'Aplicar a regra da divisão por cabeça sem respeitar o mínimo de um quarto do cônjuge.',
+      'Admitir direito de representação entre primos.',
+      'Pensar que a omissão de bens anula a partilha.'
+    ],
+    artigos: ['art. 2026.º do CC', 'art. 2029.º do CC', 'art. 2101.º do CC', 'art. 2102.º do CC', 'art. 2122.º do CC', 'art. 2133.º do CC', 'art. 2139.º do CC', 'art. 2142.º do CC', 'art. 2146.º do CC', 'art. 2156.º do CC']
+  },
+
+  regp: {
+    sub: 'Registo predial: fins, factos sujeitos a registo, eficácia e oponibilidade, prioridade e presunções, obrigatoriedade, princípios da instância, legalidade, legitimação e trato sucessivo, e os atos de registo (descrição, inscrição e averbamento).',
+    ideia: 'O registo predial dá publicidade à situação jurídica dos prédios, para segurança do comércio imobiliário. Em Portugal é, em regra, declarativo: os direitos nascem do contrato, e o registo torna-os oponíveis a terceiros e faz presumir a sua existência. Assenta num conjunto de princípios (instância, legalidade, legitimação, trato sucessivo, prioridade) que o notário tem sempre presentes ao titular um ato.',
+    conceitos: [
+      ['Fins', 'Tornar pública a situação jurídica dos prédios, para que quem compra e vende imóveis o possa fazer com segurança (art. 1.º do Código do Registo Predial).'],
+      ['Eficácia entre as partes', 'Os factos sujeitos a registo podem ser invocados entre as partes e seus herdeiros mesmo sem registo (art. 4.º, n.º 1).'],
+      ['Oponibilidade', 'Só produzem efeitos contra terceiros depois de registados. Para este efeito, terceiros são os que receberam do mesmo transmitente direitos que se excluem (art. 5.º, n.os 1 e 4).'],
+      ['Prioridade e presunções', 'Quem regista primeiro prevalece sobre quem regista depois (art. 6.º). Uma vez definitivo, o registo leva a presumir que o direito existe, que é de quem consta como titular e que tem o conteúdo inscrito (art. 7.º).'],
+      ['Obrigatoriedade', 'O registo de muitos factos é obrigatório e deve ser pedido nos prazos legais, normalmente pelos tituladores (notários, advogados, solicitadores) logo após o ato (arts. 8.º-A a 8.º-D).']
+    ],
+    regime: [
+      ['Princípio da instância', 'O registo depende de pedido de um interessado legítimo, com exceção dos registos oficiosos (art. 41.º do Código do Registo Predial).', ''],
+      ['Prova documental', 'Só se registam factos provados por documento idóneo (art. 43.º, n.º 1).', 'É daqui que nasce a necessidade da justificação quando faltam títulos.'],
+      ['Princípio da legalidade', 'O conservador aprecia a viabilidade do pedido face à lei, aos documentos e aos registos anteriores, controlando sobretudo a identificação do prédio, a legitimidade de quem pede, a forma dos títulos e a validade dos negócios (art. 68.º). Pode recusar o registo ou lavrá-lo como provisório por dúvidas (arts. 69.º e 70.º).', ''],
+      ['Legitimação e trato sucessivo', 'Não se titula a transmissão ou oneração de imóveis sem inscrição definitiva a favor de quem transmite ou onera (art. 9.º). O registo definitivo de aquisição ou de encargo depende da prévia inscrição a favor do transmitente ou de quem onera (art. 34.º).', 'O registo da aquisição por partilha dispensa a inscrição prévia (art. 34.º, n.º 3).'],
+      ['Atos de registo', 'A descrição identifica física, económica e fiscalmente o prédio (art. 79.º). A inscrição define a sua situação jurídica (art. 91.º). Os averbamentos completam ou atualizam descrições e inscrições. Há registos provisórios por natureza, como os de ações ou de aquisições antes de titulado o contrato (art. 92.º).', '']
+    ],
+    esquema: { tipo: 'passos', itens: [
+      ['Pedido', 'Instância: quem tem legitimidade pede (art. 41.º)'],
+      ['Documentos', 'Prova documental do facto (art. 43.º)'],
+      ['Qualificação', 'Legalidade: o conservador aprecia (art. 68.º)'],
+      ['Trato sucessivo', 'Inscrição prévia do transmitente (art. 34.º)'],
+      ['Decisão', 'Registo definitivo, provisório ou recusa (arts. 69.º e 70.º)']
+    ] },
+    exemplo: ['Olga comprou um apartamento por escritura e o notário pediu o registo no próprio dia. O conservador detetou que o prédio estava inscrito, não em nome do vendedor, mas em nome do pai deste, já falecido.',
+      'O registo definitivo de aquisição depende da prévia inscrição do prédio a favor de quem transmite (Código do Registo Predial, art. 34.º, n.º 2). Além disso, o próprio ato não devia ter sido titulado sem essa inscrição (art. 9.º, n.º 1, e art. 54.º, n.º 2, do CN).',
+      'O conservador lavra o registo como provisório por dúvidas ou recusa-o, conforme o caso (arts. 69.º e 70.º). Para regularizar, os herdeiros do pai devem registar a aquisição por sucessão (com habilitação e, se necessário, partilha). Feito esse registo intermédio, o registo de Olga pode converter-se em definitivo.'],
+    erros: [
+      'Dizer que em Portugal a propriedade se adquire com o registo.',
+      'Esquecer que o registo é eficaz entre as partes mesmo sem registo.',
+      'Confundir legitimação (titulação) com trato sucessivo (registo).',
+      'Esquecer a exceção da partilha ao trato sucessivo.'
+    ],
+    artigos: ['arts. 1.º, 4.º a 7.º, 8.º-A a 8.º-D, 9.º, 34.º, 41.º, 43.º, 68.º a 70.º, 79.º, 91.º e 92.º do Código do Registo Predial']
+  }
+};
 
 /* Matéria explicada — Teoria Geral do Direito Civil (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
@@ -22220,6 +22818,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-rn', data: '2026-11-29', tit: 'Nova cadeira: Registos e Notariado', txt: 'Catorze temas (função notarial, documentos, requisitos dos instrumentos, intervenientes acidentais, nulidades, registo predial, habilitação, justificação, testamentos, procurações, verificações, doação e partilha), quatro casos práticos e 52 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-fisc2', data: '2026-11-29', tit: 'Direito Fiscal: garantias dos contribuintes', txt: 'Sete temas novos (garantias não impugnatórias, avaliação indireta e revisão da matéria coletável, reclamação graciosa e recurso hierárquico, revisão do ato tributário, impugnação judicial, arbitragem tributária e execução fiscal), três casos práticos e 30 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-tgdc2', data: '2026-11-29', tit: 'Teoria Geral do Direito Civil alargada', txt: 'Nove temas novos (direitos de personalidade, maior acompanhado, património, factos e classificação dos negócios, aquisição de direitos, formação do contrato, outras perturbações da declaração, objeto negocial e usura, cláusulas acessórias), redução teleológica e conversão, três casos práticos e 36 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-reais2', data: '2026-11-29', tit: 'Direitos Reais alargados e custas processuais', txt: 'Sete temas novos em Direitos Reais (coisas e animais, princípios estruturantes, os três terceiros protegidos, efeitos da posse, sistemas de transmissão, defesa da propriedade e propriedade fiduciária), três casos práticos e 27 perguntas. Em Processo Civil, um tema novo sobre custas processuais e a citação eletrónica.', go: 'guias', bt: 'Ver a matéria' },
@@ -24015,7 +24614,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='e3333d3e4734';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='2dc16cc4ebd3';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
