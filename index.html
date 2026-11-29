@@ -3468,6 +3468,7 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   TEMAS.ue = [['hist', 'Origem, natureza e valores da União'], ['comp', 'Competências da União'], ['inst', 'Instituições'], ['fontes', 'Fontes e atos jurídicos'], ['rel', 'Direito da União e direito nacional'], ['cont', 'Contencioso da União'], ['merc', 'Mercado interno e liberdades'], ['dirf', 'Cidadania e direitos fundamentais']];
   TEMAS.reais = [['geral', 'Princípios e noções gerais'], ['princ', 'Princípios estruturantes e conflitos de direitos'], ['coisas', 'Coisas e animais: o objeto dos direitos reais'], ['reg', 'Registo predial'], ['terc', 'Os três terceiros protegidos'], ['posse', 'Posse'], ['posse2', 'Aquisição, perda e efeitos da posse'], ['aquis', 'Usucapião e outras formas de aquisição'], ['transm', 'Sistemas de transmissão da propriedade'], ['prop', 'Conteúdo, limites e defesa da propriedade'], ['viz', 'Relações de vizinhança'], ['compr', 'Compropriedade e propriedade horizontal'], ['menores', 'Usufruto, superfície e servidões'], ['fiduc', 'Propriedade fiduciária, resolúvel e garantias']];
   (function () { var i = TEMAS.pc.map(function (x) { return x[0]; }).indexOf('sent'); if (!TEMAS.pc.some(function (x) { return x[0] === 'custas'; })) TEMAS.pc.splice(i + 1, 0, ['custas', 'Custas processuais']); })();
+  TEMAS.tgdc = [['pess', 'Pessoas e personalidade'], ['perso', 'Direitos de personalidade'], ['acomp', 'Regime do maior acompanhado'], ['patr', 'Objeto da relação jurídica e património'], ['coisas', 'Coisas'], ['facto', 'Factos jurídicos e classificação dos negócios'], ['aquis', 'Aquisição, modificação e extinção de direitos'], ['neg', 'Declaração negocial e forma'], ['contr', 'Formação do contrato e cláusulas contratuais gerais'], ['vic', 'Vícios da vontade'], ['vic2', 'Outras perturbações da declaração'], ['obj', 'Objeto negocial e negócios usurários'], ['inval', 'Invalidade do negócio'], ['repr', 'Representação, condição e termo'], ['clau', 'Cláusula modal, cláusula penal e alteração das circunstâncias'], ['tempo', 'Prescrição e caducidade'], ['exerc', 'Exercício e prova dos direitos']];
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -5808,7 +5809,7 @@ var CASOS_MODELO = {
   N('reais', 'princ', 'rqb7', 'Extinto o usufruto, o proprietário recupera a plenitude do seu direito por força do princípio da:', ['Elasticidade', 'Tipicidade', 'Publicidade', 'Especialidade'], 'A propriedade «expande-se» quando cessam os ónus que a comprimiam.');
   N('reais', 'terc', 'rqb8', 'Terceiros para efeitos de registo são os que:', ['Adquiriram do mesmo autor comum direitos incompatíveis entre si', 'Não intervieram no negócio', 'Estão de boa-fé', 'Adquiriram em hasta pública'], 'Código do Registo Predial, art. 5.º, n.º 4.');
   N('reais', 'terc', 'rqb9', 'O art. 291.º do CC protege o terceiro adquirente:', ['A título oneroso e de boa-fé, cumpridos os demais requisitos', 'A título gratuito e de boa-fé', 'Mesmo de má-fé, se registar primeiro', 'De bens móveis não sujeitos a registo'], 'Art. 291.º, n.os 1 e 3, do CC.');
-  N('reais', 'terc', 'rqb10', 'Os direitos do terceiro não são reconhecidos, nos termos do art. 291.º do CC, se a ação de nulidade ou anulação for proposta e registada:', ['Nos três anos posteriores à conclusão do negócio', 'No ano seguinte ao registo do terceiro', 'Nos cinco anos posteriores à conclusão do negócio', 'A qualquer momento'], 'Art. 291.º, n.º 2, do CC.');
+  N('reais', 'terc', 'rqb10', 'Os direitos do terceiro não são reconhecidos, nos termos do art. 291.º do CC, se a ação de nulidade ou anulação for proposta e registada:', ['Dentro de três anos após o negócio inválido', 'No ano seguinte ao registo do terceiro', 'Nos cinco anos posteriores à conclusão do negócio', 'A qualquer momento'], 'Art. 291.º, n.º 2, do CC.');
   N('reais', 'terc', 'rqb11', 'O registo definitivo faz presumir que:', ['O direito existe e é de quem figura como titular inscrito', 'O direito foi validamente constituído e é inatacável', 'O titular inscrito é possuidor', 'Não há outros direitos sobre o prédio'], 'Presunção ilidível (art. 7.º do Código do Registo Predial).');
   N('reais', 'terc', 'rqb12', 'Os factos sujeitos a registo, mesmo não registados:', ['Podem ser invocados entre as próprias partes e seus herdeiros', 'Não produzem quaisquer efeitos', 'Só valem perante terceiros', 'São nulos'], 'Código do Registo Predial, art. 4.º, n.º 1.');
   N('reais', 'posse2', 'rqb13', 'No constituto possessório:', ['O possuidor aliena o direito e passa a deter a coisa em nome do adquirente', 'O detentor passa a possuidor sem entrega', 'A posse é adquirida por violência', 'A posse transmite-se por morte'], 'Art. 1264.º do CC.');
@@ -5952,6 +5953,88 @@ var CASOS_MODELO = {
   N('tempo', 'tgq20', 'O prazo de caducidade, em regra:', ['Não se suspende nem se interrompe', 'Interrompe-se com a citação', 'Suspende-se nas férias judiciais', 'É sempre de 20 anos'], 'Art. 328.º do CC.');
   N('exerc', 'tgq21', 'É ilegítimo o exercício de um direito quando o titular exceda manifestamente os limites impostos:', ['Da boa-fé, dos bons costumes ou da finalidade social ou económica do direito', 'Pela vontade da outra parte', 'Pelo interesse público em geral', 'Pela equidade'], 'Art. 334.º do CC.');
   N('exerc', 'tgq22', 'Àquele que invocar um direito cabe provar:', ['Os factos constitutivos do direito alegado', 'Os factos extintivos', 'Todos os factos do processo', 'Nada, se houver documento'], 'Art. 342.º, n.º 1, do CC.');
+})();
+
+/* ---------- TEORIA GERAL DO DIREITO CIVIL: casos e questões complementares (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'tgdc', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'tgdc', t: t, q: q, o: o, a: 0, e: e }); }
+
+  C('caso-tgdc4', 'O vídeo do balneário',
+    'Filipa, nadadora de 22 anos, foi filmada às escondidas por Gil, funcionário do clube, enquanto se vestia no balneário. Gil partilhou o vídeo num grupo de mensagens e, dias depois, uma revista publicou uma fotografia de Filipa a receber uma medalha num campeonato nacional. Filipa nunca autorizou nenhuma das divulgações.',
+    ['Que direitos de personalidade estão em causa em cada divulgação?', 'Alguma das divulgações é lícita?', 'Que pode Filipa pedir, e contra quem?'],
+    ['Direito à imagem e reserva da intimidade da vida privada (arts. 79.º e 80.º do CC).', 'Exceções do art. 79.º, n.º 2, do CC; consentimento (art. 340.º).', 'Providências (art. 70.º, n.º 2, do CC), indemnização (arts. 483.º e 496.º) e responsabilidade do comitente (art. 500.º do CC).'],
+    [['O vídeo atinge a imagem de Filipa e, sobretudo, a reserva da intimidade da vida privada (arts. 79.º e 80.º do CC): foi captado num espaço íntimo e sem conhecimento. A fotografia da revista atinge apenas o direito à imagem.'],
+      ['O vídeo é claramente ilícito: não houve consentimento (arts. 81.º e 340.º do CC), e nenhuma exceção legal o cobre. A fotografia da medalha, pelo contrário, foi tirada num acontecimento público, e Filipa é uma atleta com alguma notoriedade. A reprodução está coberta pela exceção do art. 79.º, n.º 2, do CC, desde que não prejudique a sua honra ou reputação (n.º 3). A fotografia é, em princípio, lícita.'],
+      ['Contra Gil, Filipa pode pedir providências urgentes, como a eliminação do vídeo e a proibição de nova divulgação (art. 70.º, n.º 2, do CC), e ser indemnizada pelos prejuízos, materiais e morais (arts. 483.º e 496.º do CC). Se Gil agiu no exercício das suas funções no clube, o clube pode responder como comitente, independentemente de culpa (art. 500.º do CC). Os membros do grupo que voltaram a partilhar o vídeo podem também ser responsabilizados.']]);
+
+  C('caso-tgdc5', 'A proposta por correio eletrónico e o anúncio da montra',
+    'Henrique expôs na montra da sua loja uma bicicleta com a etiqueta «450 €». Isabel entrou, disse que a queria levar e pagou, mas o empregado recusou, afirmando que a bicicleta «já estava prometida». No mesmo dia, Henrique enviou a João, por correio eletrónico, uma proposta de venda de uma mota por 3 000 euros, «resposta até dia 10». No dia 5 mudou de ideias e enviou nova mensagem a desistir. João aceitou no dia 8.',
+    ['A exposição da bicicleta na montra é uma proposta ou um convite a contratar?', 'Isabel pode exigir a bicicleta?', 'Há contrato quanto à mota?'],
+    ['Oferta ao público e convite a contratar.', 'Revogação da oferta ao público (art. 230.º, n.º 3, do CC).', 'Eficácia e irrevogabilidade da proposta e prazo de aceitação (arts. 224.º, 228.º e 230.º do CC).'],
+    [['A bicicleta estava exposta com preço e sem qualquer indicação de reserva. A declaração era completa, firme e dirigida a qualquer pessoa: é uma oferta ao público, que é uma verdadeira proposta, e não um mero convite a contratar.'],
+      ['Isabel aceitou a oferta antes de qualquer revogação, que teria de ser feita na mesma forma ou em forma equivalente (art. 230.º, n.º 3, do CC), por exemplo retirando a etiqueta ou afixando «reservado». Com a aceitação, o contrato ficou concluído. Isabel pode exigir a entrega contra o pagamento do preço. A recusa do empregado é incumprimento do contrato.'],
+      ['A proposta tornou-se eficaz quando chegou a João (art. 224.º, n.º 1, do CC) e ficou, desde então, irrevogável (art. 230.º, n.º 1). A desistência do dia 5 chegou depois, pelo que não produz efeito (n.º 2). João aceitou dentro do prazo fixado (art. 228.º, n.º 1, al. a), do CC), e o contrato de compra e venda da mota ficou concluído. A venda de um veículo não exige forma especial.']]);
+
+  C('caso-tgdc6', 'A herança, a doação com encargo e a cláusula penal',
+    'Lourenço morreu deixando à filha, Mariana, um armazém de 80 000 euros e dívidas de 95 000 euros. Mariana aceitou a herança a benefício de inventário. Meses depois, doou o armazém ao município, com o encargo de ali ser instalada uma biblioteca no prazo de dois anos. No contrato, acordaram que, se a biblioteca não abrisse a tempo, o município pagaria a Mariana 200 000 euros.',
+    ['Os credores de Lourenço podem exigir a Mariana os 95 000 euros?', 'Que figura é o encargo imposto ao município, e quem pode exigir o seu cumprimento?', 'É válida a indemnização de 200 000 euros?'],
+    ['Herança como património autónomo (arts. 2070.º e 2071.º do CC).', 'Cláusula modal na doação (arts. 963.º e 965.º do CC).', 'Cláusula penal e redução equitativa (arts. 810.º e 812.º do CC).'],
+    [['A herança responde pelas dívidas do falecido como património autónomo. Tendo a aceitação sido feita a benefício de inventário, só respondem os bens inventariados, salvo se os credores provarem que existem outros (art. 2071.º, n.º 1, do CC). Os credores podem pagar-se pelo armazém, com preferência sobre os credores pessoais de Mariana durante cinco anos (art. 2070.º do CC), mas não podem exigir-lhe os 15 000 euros em falta. Ao doar o armazém, porém, Mariana dispôs de um bem que garantia os credores da herança. Estes podem reagir, por exemplo, pela impugnação pauliana (art. 610.º do CC); sendo a doação um ato gratuito, não precisam de provar a má-fé (art. 612.º do CC).'],
+      ['O encargo é uma cláusula modal (art. 963.º do CC): o município adquire logo o armazém, mas fica obrigado a instalar a biblioteca, dentro dos limites do valor recebido. O cumprimento pode ser exigido pela doadora, pelos seus herdeiros e por outros interessados (art. 965.º do CC).'],
+      ['A indemnização fixada antecipadamente é uma cláusula penal (art. 810.º do CC). É válida, mas parece manifestamente excessiva: corresponde a mais do dobro do valor do armazém, que, de resto, foi doado. O tribunal pode reduzi-la segundo a equidade, e as partes não podem afastar essa possibilidade (art. 812.º, n.º 1, do CC).']]);
+
+  N('perso', 'tgqb1', 'As providências do art. 70.º, n.º 2, do CC:', ['Podem ser pedidas independentemente da responsabilidade civil', 'Só existem se houver danos patrimoniais', 'Só podem ser pedidas pelo Ministério Público', 'Substituem sempre a indemnização'], 'Visam evitar ou atenuar a ofensa.');
+  N('perso', 'tgqb2', 'A limitação voluntária de um direito de personalidade, quando legal:', ['É sempre revogável, com eventual dever de indemnizar', 'É irrevogável', 'É sempre nula', 'Só é revogável com autorização judicial'], 'Art. 81.º, n.º 2, do CC.');
+  N('perso', 'tgqb3', 'Depois da morte do titular, os direitos de personalidade:', ['Continuam protegidos, com legitimidade de certos familiares e herdeiros', 'Extinguem-se totalmente', 'Passam a pertencer ao Estado', 'Só são protegidos se houver testamento'], 'Art. 71.º do CC.');
+  N('perso', 'tgqb4', 'O consentimento do lesado não exclui a ilicitude quando o ato:', ['Violar uma proibição da lei ou os bons costumes', 'For praticado por um desconhecido', 'Causar danos patrimoniais', 'For praticado em lugar público'], 'Art. 340.º, n.º 2, do CC.');
+  N('acomp', 'tgqb5', 'O acompanhamento de maior é decidido:', ['Pelo tribunal, após audição pessoal e direta do beneficiário', 'Pelo médico assistente', 'Pela família, por escritura', 'Pelo conservador do registo civil'], 'Art. 139.º, n.º 1, do CC.');
+  N('acomp', 'tgqb6', 'Salvo lei ou decisão em contrário, o maior acompanhado:', ['Pode casar, testar e celebrar negócios da vida corrente', 'Não pode praticar quaisquer atos', 'Só pode praticar atos com autorização do acompanhante', 'Perde o direito de votar e de testar'], 'Art. 147.º do CC.');
+  N('acomp', 'tgqb7', 'As medidas de acompanhamento são revistas, no mínimo:', ['De cinco em cinco anos', 'Todos os anos', 'De dez em dez anos', 'Nunca'], 'Art. 155.º do CC.');
+  N('acomp', 'tgqb8', 'Sem autorização do beneficiário, pode requerer o acompanhamento:', ['O Ministério Público', 'Qualquer vizinho', 'O cônjuge, sempre', 'O banco credor'], 'Art. 141.º, n.º 1, do CC; o tribunal pode ainda suprir a autorização.');
+  N('patr', 'tgqb9', 'O critério para identificar um património autónomo é:', ['O regime próprio de responsabilidade por dívidas', 'A administração separada dos bens', 'O valor dos bens', 'O registo dos bens'], 'Responde só por certas dívidas e só ele responde por elas.');
+  N('patr', 'tgqb10', 'Pode uma pessoa ser objeto de relações jurídicas?', ['Não: outra pessoa nunca é objeto de direitos', 'Sim, nas relações familiares', 'Sim, se consentir', 'Sim, se for menor'], 'Os poderes familiares são funcionais, e não de domínio.');
+  N('patr', 'tgqb11', 'Na aceitação pura e simples da herança, quem tem de provar a insuficiência dos bens?', ['O herdeiro', 'Os credores', 'O Ministério Público', 'O cabeça de casal, sempre'], 'Art. 2071.º, n.º 2, do CC.');
+  N('patr', 'tgqb12', 'Os bens comuns do casal são um exemplo de:', ['Património coletivo', 'Compropriedade', 'Património autónomo de liquidação', 'Universalidade de facto'], 'Pertencem em bloco ao casal, sem quotas.');
+  N('facto', 'tgqb13', 'O testamento é um negócio jurídico:', ['Unilateral não recetício', 'Unilateral recetício', 'Bilateral', 'Real quanto à constituição'], 'Produz efeitos sem precisar de chegar a um destinatário.');
+  N('facto', 'tgqb14', 'A interpelação do devedor é:', ['Um simples ato jurídico (quase negocial)', 'Um negócio jurídico unilateral', 'Um contrato', 'Um facto natural'], 'Os efeitos decorrem da lei.');
+  N('facto', 'tgqb15', 'O comodato e o mútuo são negócios reais:', ['Quanto à constituição: só se concluem com a entrega', 'Quanto aos efeitos: transmitem a propriedade', 'Sempre formais', 'Sempre onerosos'], 'Arts. 1129.º e 1142.º do CC.');
+  N('facto', 'tgqb16', 'A doação é um contrato:', ['Unilateral quanto às obrigações', 'Bilateral quanto às obrigações', 'Não é um contrato', 'Sinalagmático'], 'Só o doador fica obrigado.');
+  N('aquis', 'tgqb17', 'A constituição de uma hipoteca pelo proprietário a favor do banco é uma aquisição:', ['Derivada constitutiva', 'Originária', 'Derivada translativa', 'Derivada restitutiva'], 'O direito do banco forma-se à custa da propriedade.');
+  N('aquis', 'tgqb18', 'A usucapião é uma forma de aquisição:', ['Originária', 'Derivada translativa', 'Derivada constitutiva', 'Não é forma de aquisição'], 'Adquire-se apesar do direito anterior.');
+  N('aquis', 'tgqb19', 'O princípio característico da aquisição derivada é:', ['Ninguém transmite mais direitos do que tem', 'A posse vale título', 'Primeiro no tempo, mais forte no direito', 'O registo é constitutivo'], 'Nemo plus iuris, com exceções legais.');
+  N('aquis', 'tgqb20', 'A proteção do terceiro de boa-fé face à simulação (art. 243.º do CC):', ['Não exige registo nem aquisição a título oneroso', 'Exige registo e onerosidade', 'Só vale para imóveis', 'Exige o decurso de três anos'], 'Distingue-se do regime do art. 291.º do CC.');
+  N('contr', 'tgqb21', 'A aceitação com modificações:', ['Vale como rejeição e, se precisa, como nova proposta', 'Conclui o contrato com as modificações', 'Conclui o contrato nos termos da proposta', 'É nula'], 'Art. 233.º do CC.');
+  N('contr', 'tgqb22', 'Depois de recebida pelo destinatário, a proposta é, salvo declaração em contrário:', ['Irrevogável', 'Livremente revogável', 'Revogável no prazo de cinco dias', 'Ineficaz'], 'Art. 230.º, n.º 1, do CC.');
+  N('contr', 'tgqb23', 'A responsabilidade por culpa na formação dos contratos funda-se:', ['No dever de agir de boa-fé nos preliminares e na conclusão', 'No incumprimento do contrato', 'Na responsabilidade pelo risco', 'No enriquecimento sem causa'], 'Art. 227.º do CC.');
+  N('contr', 'tgqb24', 'Uma montra com artigos e preços, sem indicação de reserva, é em regra:', ['Uma oferta ao público', 'Um convite a contratar', 'Um contrato-promessa', 'Uma declaração não séria'], 'Proposta dirigida a pessoas indeterminadas.');
+  N('vic2', 'tgqb25', 'A declaração emitida sob coação física:', ['Não produz qualquer efeito', 'É anulável', 'É válida', 'É nula, mas confirmável'], 'Art. 246.º do CC.');
+  N('vic2', 'tgqb26', 'O erro de escrita evidente no contexto da declaração dá direito:', ['Apenas à retificação', 'À anulação', 'À nulidade', 'À resolução'], 'Art. 249.º do CC.');
+  N('vic2', 'tgqb27', 'A anulação por erro na declaração não procede se:', ['A outra parte aceitar o negócio tal como o declarante o pretendia', 'O erro for grave', 'O negócio for oneroso', 'O declarante for menor'], 'Art. 248.º do CC.');
+  N('vic2', 'tgqb28', 'A incapacidade acidental torna a declaração anulável se o facto for:', ['Notório ou conhecido do declaratário', 'Desconhecido de todos', 'Posterior à declaração', 'Declarado por médico'], 'Art. 257.º do CC.');
+  N('vic2', 'tgqb29', 'O erro sobre a base do negócio segue o regime:', ['Da alteração das circunstâncias', 'Do dolo', 'Da simulação', 'Da coação moral'], 'Art. 252.º, n.º 2, que remete para o art. 437.º do CC.');
+  N('obj', 'tgqb30', 'O negócio usurário é:', ['Anulável, ou modificável segundo a equidade', 'Nulo', 'Inexistente', 'Válido em qualquer caso'], 'Arts. 282.º e 283.º do CC.');
+  N('obj', 'tgqb31', 'Se só o fim do negócio for contrário à lei, o negócio é nulo quando:', ['Ambas as partes partilharem esse fim', 'Uma das partes o conhecer', 'For registado', 'O valor for elevado'], 'Art. 281.º do CC.');
+  N('obj', 'tgqb32', 'É nulo o negócio cujo objeto seja:', ['Impossível física ou legalmente, ilegal ou impossível de determinar', 'Simplesmente difícil de cumprir', 'De valor elevado', 'Celebrado por escrito particular'], 'N.º 1 do art. 280.º do CC.');
+  N('clau', 'tgqb33', 'A cláusula penal manifestamente excessiva:', ['Pode ser reduzida pelo tribunal segundo a equidade', 'É sempre nula', 'Não pode ser alterada', 'Converte-se em sinal'], 'Art. 812.º do CC.');
+  N('clau', 'tgqb34', 'O donatário onerado com um encargo só está obrigado a cumpri-lo:', ['Dentro dos limites do valor da coisa doada', 'Sem qualquer limite', 'Se o doador morrer', 'Se o encargo for registado'], 'Art. 963.º, n.º 2, do CC.');
+  N('inval', 'tgqb35', 'A redução do negócio parcialmente inválido não ocorre quando:', ['Se prove que, sem a parte inválida, não teria havido negócio', 'A parte viciada for pequena', 'Houver boa-fé', 'O negócio for gratuito'], 'Art. 292.º do CC.');
+  N('inval', 'tgqb36', 'A conversão do negócio nulo exige:', ['Que contenha os requisitos de substância e de forma do outro negócio, e vontade hipotética das partes', 'Apenas acordo posterior das partes', 'Decisão administrativa', 'Que o negócio seja anulável e não nulo'], 'Art. 293.º do CC.');
+
+  [
+    ['Direitos de personalidade', 'tgdc', 'Direitos absolutos e irrenunciáveis que protegem bens da própria pessoa, como a vida, a integridade, a honra, a imagem e a intimidade.', 'art. 70.º do CC', []],
+    ['Maior acompanhado', 'tgdc', 'Maior que, por razões de saúde, deficiência ou comportamento, beneficia de medidas de acompanhamento decretadas pelo tribunal, limitadas ao necessário.', 'art. 138.º do CC', ['acompanhamento']],
+    ['Património autónomo', 'tgdc', 'Conjunto de bens que só responde por certas dívidas e é o único a responder por elas, como a herança.', 'art. 2070.º do CC', ['património separado']],
+    ['Esfera jurídica', 'tgdc', 'Conjunto de todas as relações jurídicas de uma pessoa, patrimoniais ou não.', '', []],
+    ['Negócio recetício', 'tgdc', 'Negócio unilateral cuja declaração só produz efeitos quando chega ao destinatário ou é dele conhecida.', 'art. 224.º do CC', []],
+    ['Aquisição derivada constitutiva', 'tgdc', 'Aquisição de um direito novo formado à custa do direito de outrem, que fica limitado, como na constituição de um usufruto.', '', []],
+    ['Oferta ao público', 'tgdc', 'Proposta contratual dirigida a pessoas indeterminadas, revogável na mesma forma ou em forma equivalente.', 'art. 230.º do CC', []],
+    ['Culpa in contrahendo', 'tgdc', 'Responsabilidade de quem, nas negociações ou na formação do contrato, viola as regras da boa-fé.', 'art. 227.º do CC', ['culpa na formação dos contratos']],
+    ['Falta de consciência da declaração', 'tgdc', 'Situação em que o declarante não sabe que está a emitir uma declaração negocial; a declaração não produz efeitos.', 'art. 246.º do CC', []],
+    ['Negócio usurário', 'tgdc', 'Negócio em que alguém explora a fraqueza ou necessidade de outrem para obter benefícios excessivos ou injustificados.', 'art. 282.º do CC', ['usura']],
+    ['Cláusula modal', 'tgdc', 'Encargo imposto ao beneficiário de uma liberalidade, que o obriga sem suspender os efeitos do negócio.', 'art. 963.º do CC', ['modo', 'encargo']],
+    ['Redução teleológica', 'tgdc', 'Manutenção do negócio parcialmente inválido imposta pelo fim da norma violada, independentemente da vontade hipotética das partes.', 'art. 292.º do CC', []]
+  ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 })();
 
 /* ---------- OBRIGAÇÕES E CONTRATOS EM ESPECIAL: casos práticos com resolução-modelo e questões (texto original do LEXDESK) ---------- */
@@ -11974,7 +12057,7 @@ GUIAS.reais = GUIAS.reais || {};
 
 GUIAS.reais.coisas = {
   sub: 'O que pode ser objeto de direitos reais: coisas corpóreas no comércio, imóveis e móveis, partes integrantes e acessórias, frutos, benfeitorias e o estatuto dos animais.',
-  ideia: 'Os direitos reais só se compreendem a partir do seu objeto. A disciplina ocupa-se, no essencial, de coisas corpóreas que estejam no comércio jurídico privado. As criações intelectuais têm leis próprias, e os bens do domínio público não podem ser apropriados por particulares. Saber classificar a coisa (imóvel ou móvel, sujeita ou não a registo, integrante ou acessória) é o primeiro passo para escolher o regime aplicável.',
+  ideia: 'Os direitos reais só se compreendem a partir do seu objeto. A disciplina ocupa-se, no essencial, de coisas corpóreas que estejam no comércio jurídico privado. As criações intelectuais têm leis próprias, e o domínio público está vedado à apropriação privada. Saber classificar a coisa (imóvel ou móvel, sujeita ou não a registo, integrante ou acessória) é o primeiro passo para escolher o regime aplicável.',
   conceitos: [
     ['Coisa em sentido amplo e restrito', 'Em sentido jurídico amplo, coisa é qualquer bem suscetível de ser objeto de uma relação jurídica (art. 202.º, n.º 1, do CC). O direito de propriedade regulado no Código incide, porém, sobre coisas corpóreas, móveis ou imóveis (art. 1302.º, n.º 1, do CC). A propriedade intelectual fica para legislação especial, aplicando-se o Código só a título subsidiário (art. 1303.º do CC).'],
     ['Coisas fora do comércio', 'Ficam de fora da apropriação privada as insuscetíveis, por natureza, de apropriação individual (o ar, as nuvens) e as que integram o domínio público (art. 202.º, n.º 2, do CC). Um bem pode sair do domínio público por desafetação e regressar ao comércio privado; pode também ser concessionado a um particular sem deixar de ser público.'],
@@ -12060,7 +12143,7 @@ GUIAS.reais.terc = {
   regime: [
     ['Terceiro para efeitos de registo: como funciona', 'Sérgio vende a Rita, que não regista; depois vende o mesmo prédio a Ulisses, que regista. A segunda venda é nula, mas, estando Ulisses de boa-fé, a nulidade não lhe é oponível (art. 892.º do CC), e ele adquire um crédito contra Sérgio. Com o registo, prevalece sobre Rita (arts. 5.º e 6.º do Código do Registo Predial), cujo direito se extingue. Ulisses adquire a non domino.', 'A proteção pretende sobretudo sancionar quem não registou e incentivar o registo. Abrange também adquirentes a título gratuito. O ponto é discutido.'],
     ['Só aquisições negociais do mesmo autor', 'O conceito pressupõe que os dois adquirentes receberam o direito de um transmitente comum, por negócio. Por isso se entende, nas aulas, que um credor que obtém e regista uma hipoteca judicial não é terceiro face ao comprador que não registou: o direito do credor não vem de um ato do devedor, mas de uma decisão do tribunal.', 'O entendimento é controverso, e a jurisprudência oscilou ao longo dos anos. Na resposta, apresente o critério do autor comum e assinale a divergência.'],
-    ['Art. 291.º do CC: requisitos cumulativos', 'O negócio respeita a imóveis ou a móveis sujeitos a registo. O terceiro adquiriu a título oneroso e estava de boa-fé, isto é, desconhecia sem culpa o vício do negócio anterior (n.º 3). Registou antes de ser registada a ação de nulidade ou anulação (n.º 1). A ação não foi proposta e registada nos três anos posteriores à conclusão do negócio inválido (n.º 2).', 'Preenchidos os requisitos, a invalidação do primeiro negócio deixa intacto o direito do terceiro: a retroatividade do art. 289.º do CC não o atinge.'],
+    ['Art. 291.º do CC: requisitos cumulativos', 'O negócio respeita a imóveis ou a móveis sujeitos a registo. O terceiro adquiriu a título oneroso e estava de boa-fé, isto é, desconhecia sem culpa o vício do negócio anterior (n.º 3). Registou antes de ser registada a ação de nulidade ou anulação (n.º 1). Entre a conclusão do negócio inválido e a propositura e registo da ação passaram mais de três anos (n.º 2).', 'Preenchidos os requisitos, a invalidação do primeiro negócio deixa intacto o direito do terceiro: a retroatividade do art. 289.º do CC não o atinge.'],
     ['Diferenças essenciais', 'No art. 5.º do Código do Registo Predial há disposições sucessivas do mesmo autor; no art. 291.º do CC há uma cadeia de negócios em que o primeiro é inválido. O primeiro protege de imediato e também adquirentes a título gratuito; o segundo só protege adquirentes a título oneroso e só depois dos três anos.', 'O art. 17.º, n.º 2, do Código do Registo Predial cobre os vícios do próprio ato de registo, e não os do negócio.'],
     ['Dupla descrição do mesmo prédio', 'Se o mesmo prédio tiver duas descrições no registo, com inscrições a favor de pessoas diferentes, nenhuma delas pode beneficiar da presunção do art. 7.º do Código do Registo Predial. O conflito resolve-se pelas regras do direito substantivo.', '']
   ],
@@ -12516,6 +12599,342 @@ GUIAS.tgdc = {
     artigos: ['art. 334.º do CC', 'art. 335.º do CC', 'art. 336.º do CC', 'art. 337.º do CC', 'art. 339.º do CC', 'art. 342.º do CC', 'art. 344.º do CC', 'art. 349.º do CC', 'art. 350.º do CC']
   }
 };
+
+/* Matéria explicada — Teoria Geral do Direito Civil, temas complementares (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.tgdc = GUIAS.tgdc || {};
+
+GUIAS.tgdc.perso = {
+  sub: 'Os direitos de personalidade: tutela geral, direitos em especial (nome, imagem, reserva da vida privada, cartas), consentimento do lesado e um método para resolver casos práticos.',
+  ideia: 'Toda a pessoa tem direitos que protegem aquilo que ela é: a vida, o corpo, a honra, a imagem, a intimidade. São direitos absolutos, irrenunciáveis e, em regra, intransmissíveis. O Código protege-os de duas formas cumuláveis: com indemnização, se houver danos, e com providências do tribunal para evitar ou atenuar a ofensa (art. 70.º do CC). Nos casos práticos, a pergunta central é quase sempre a mesma: a ofensa foi ilícita, ou estava justificada?',
+  conceitos: [
+    ['Tutela geral', 'O Código protege cada pessoa contra lesões ilícitas, consumadas ou apenas iminentes, da sua personalidade física ou moral (art. 70.º, n.º 1, do CC). A cláusula é aberta: protege bens não enumerados na lei, como a integridade psíquica ou a identidade pessoal.'],
+    ['Providências adequadas', 'Independentemente de haver responsabilidade civil, o ameaçado ou ofendido pode pedir ao tribunal as medidas que evitem a consumação da ofensa ou atenuem os seus efeitos (art. 70.º, n.º 2, do CC): retirar um vídeo da internet, publicar um desmentido, encerrar uma atividade ruidosa.'],
+    ['Direitos em especial', 'O Código regula, entre outros, o direito ao nome (art. 72.º), as cartas-missivas confidenciais (art. 75.º), o direito à imagem (art. 79.º) e a privacidade da vida íntima (art. 80.º). A honra e o bom nome cabem na tutela geral e no art. 484.º do CC.'],
+    ['Proteção depois da morte', 'Os direitos de personalidade continuam protegidos depois da morte do titular. As providências podem ser pedidas pelo cônjuge sobrevivo, descendentes, ascendentes, irmãos, sobrinhos ou herdeiros (art. 71.º do CC).'],
+    ['Limitação voluntária', 'O titular pode limitar o exercício dos seus direitos de personalidade, por exemplo autorizando a divulgação de fotografias. A limitação é nula se contrariar a ordem pública e, quando válida, é sempre revogável, com obrigação de indemnizar as expectativas legítimas da outra parte (art. 81.º do CC).'],
+    ['Consentimento do lesado', 'O consentimento torna lícito o ato lesivo, salvo se este contrariar uma proibição legal ou os bons costumes (art. 340.º, n.os 1 e 2, do CC). Vale também o consentimento presumido, quando a lesão serve o interesse do lesado e corresponde ao que ele presumivelmente quereria (n.º 3).']
+  ],
+  regime: [
+    ['Imagem: regra e exceções', 'O retrato de uma pessoa não pode ser exposto, reproduzido ou comercializado sem o seu consentimento (art. 79.º, n.º 1, do CC). Dispensa-se o consentimento em razão da notoriedade ou do cargo, de exigências de polícia ou de justiça, de fins científicos, didáticos ou culturais, ou quando a imagem surge integrada em lugares ou factos públicos (n.º 2).', 'Mesmo nesses casos, a imagem não pode ser usada de forma que prejudique a honra, a reputação ou o decoro da pessoa retratada (n.º 3).'],
+    ['Reserva da vida privada', 'Todos devem respeitar a intimidade da vida privada alheia (art. 80.º, n.º 1, do CC). A extensão dessa reserva varia conforme a natureza do caso e a condição das pessoas (n.º 2): uma figura pública tem uma esfera reservada mais estreita, mas não deixa de ter uma.', ''],
+    ['Colisão com outros direitos', 'A liberdade de expressão e de imprensa colide muitas vezes com a honra e a privacidade. Resolve-se pela ponderação dos direitos em presença (art. 335.º do CC), atendendo ao interesse público da informação, à verdade dos factos e à forma da divulgação.', ''],
+    ['Consequência da ilicitude', 'Sendo a ofensa ilícita, o lesado pode cumular a indemnização (arts. 483.º e seguintes do CC, incluindo danos não patrimoniais, art. 496.º) com as providências do art. 70.º, n.º 2. Podem responder também o vigilante de um incapaz (art. 491.º do CC) ou o comitente (art. 500.º do CC).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Qualificar', 'Que direito de personalidade está em causa? Normas aplicáveis (arts. 70.º a 81.º do CC)'],
+    ['Ilicitude', 'Houve lesão, ou existe perigo de lesão (art. 70.º, n.º 1)?'],
+    ['Justificação', 'Consentimento (arts. 81.º e 340.º), exceções legais (arts. 79.º, n.º 2, e 80.º, n.º 2) ou outro direito prevalecente?'],
+    ['Efeitos', 'Se ilícita: responsabilidade civil (arts. 483.º e 496.º) e providências (art. 70.º, n.º 2)'],
+    ['Responsáveis e danos', 'Agente, vigilante ou comitente; danos patrimoniais e não patrimoniais'],
+    ['Conclusão', 'Indemnização e medida concreta a pedir ao tribunal']
+  ] },
+  exemplo: ['Lívia, atriz conhecida, é fotografada por um vizinho, Mateus, através da janela do quarto, enquanto descansa. Mateus publica as fotografias numa rede social. Lívia quer que sejam retiradas e pede indemnização.',
+    'Estão em causa o direito à imagem (art. 79.º do CC) e a reserva da vida privada (art. 80.º do CC). Não houve consentimento. A notoriedade de Lívia não justifica a captação: a exceção do art. 79.º, n.º 2, não abrange cenas da intimidade, captadas dentro de casa e sem qualquer interesse público.',
+    'A ofensa é ilícita. Lívia pode pedir ao tribunal a remoção imediata das fotografias (art. 70.º, n.º 2, do CC) e uma indemnização pelos danos, incluindo os não patrimoniais, desde que verificados os pressupostos dos arts. 483.º e 496.º do CC.'],
+  erros: [
+    'Esquecer que as providências do art. 70.º, n.º 2, do CC não dependem de haver danos indemnizáveis.',
+    'Tratar a notoriedade como autorização geral para usar a imagem de alguém.',
+    'Considerar irrevogável o consentimento dado à limitação de um direito de personalidade.',
+    'Não ponderar o direito em colisão (liberdade de expressão, de imprensa).'
+  ],
+  artigos: ['art. 70.º do CC', 'art. 71.º do CC', 'art. 72.º do CC', 'art. 79.º do CC', 'art. 80.º do CC', 'art. 81.º do CC', 'art. 335.º do CC', 'art. 340.º do CC', 'art. 483.º do CC', 'art. 496.º do CC']
+};
+
+GUIAS.tgdc.acomp = {
+  sub: 'O regime do maior acompanhado (Lei n.º 48/2018): quem pode ser acompanhado, quem o requer, medidas possíveis, atos do acompanhado e aplicação às antigas interdições e inabilitações.',
+  ideia: 'Desde 2019, a lei deixou de declarar adultos «interditos» ou «inabilitados». Em vez disso, o tribunal decreta medidas de acompanhamento feitas à medida de cada pessoa, limitadas ao estritamente necessário. A pessoa acompanhada mantém, em princípio, os seus direitos pessoais e a liberdade de celebrar os negócios do dia a dia. O objetivo é apoiar, e não substituir.',
+  conceitos: [
+    ['Quem pode ser acompanhado', 'O maior que, por razões de saúde, deficiência ou pelo seu comportamento, não consiga exercer plena, pessoal e conscientemente os seus direitos ou cumprir os seus deveres (art. 138.º do CC).'],
+    ['Subsidiariedade', 'O acompanhamento só se decreta quando o seu objetivo não puder ser assegurado pelos deveres gerais de cooperação e assistência, por exemplo da família (art. 140.º, n.º 2, do CC).'],
+    ['Decisão judicial', 'O acompanhamento é decidido pelo tribunal, depois de ouvir pessoal e diretamente o beneficiário (art. 139.º, n.º 1, do CC). Podem ser decretadas medidas provisórias e urgentes durante o processo (n.º 2).'],
+    ['Legitimidade', 'Requer o próprio. Com a sua autorização, também o cônjuge, o unido de facto ou qualquer parente sucessível. O Ministério Público pode requerer sem autorização (art. 141.º, n.º 1, do CC). O tribunal pode suprir a autorização quando o beneficiário não a possa dar livremente (n.º 2).'],
+    ['Menores', 'O acompanhamento pode ser requerido no ano anterior à maioridade, para produzir efeitos a partir dela (art. 142.º do CC).'],
+    ['Mandato com vista a acompanhamento', 'Qualquer maior pode, prevenindo uma futura incapacidade, conferir a alguém, por mandato, poderes para cuidar dos seus assuntos (art. 156.º do CC).']
+  ],
+  regime: [
+    ['Medidas à medida', 'O acompanhamento limita-se ao necessário (art. 145.º, n.º 1, do CC). Conforme o caso, o tribunal pode atribuir ao acompanhante, por exemplo: o exercício das responsabilidades parentais, a representação geral ou especial, a administração de bens, a autorização prévia para certos atos, ou outras intervenções (n.º 2).', 'O tribunal não fica preso ao pedido: decide em função das necessidades concretas da pessoa.'],
+    ['Direitos pessoais livres', 'Salvo lei ou decisão em contrário, o acompanhado exerce livremente os seus direitos pessoais e celebra os negócios da vida corrente (art. 147.º, n.º 1, do CC). São pessoais, por exemplo, os direitos de casar, de procriar, de perfilhar, de escolher profissão, de fixar residência e de testar (n.º 2).', ''],
+    ['O acompanhante', 'Quem o indica é, em primeiro lugar, o próprio acompanhado (ou quem o represente); o tribunal designa-o. Na falta de escolha, o tribunal designa quem melhor salvaguarde o interesse do beneficiário, como o cônjuge, o unido de facto ou um dos pais (art. 143.º do CC). Deve atuar com o cuidado de uma pessoa média e zelosa e visitar o acompanhado pelo menos uma vez por mês (art. 146.º do CC).', 'As funções são gratuitas, sem prejuízo do reembolso de despesas (art. 151.º do CC). O acompanhante não pode agir em conflito de interesses com o acompanhado (art. 150.º do CC).'],
+    ['Atos do acompanhado', 'Os atos que desrespeitem as medidas decretadas são anuláveis se forem posteriores ao registo do acompanhamento. Se forem praticados depois de anunciado o processo, só são anuláveis após a decisão final e se forem prejudiciais ao acompanhado (art. 154.º, n.º 1, do CC). O prazo da ação de anulação conta-se a partir do registo da sentença (n.º 2). Aos atos anteriores ao anúncio do processo aplica-se o regime da incapacidade acidental (n.º 3, e art. 257.º do CC).', ''],
+    ['Revisão e cessação', 'As medidas são revistas com a frequência que a sentença indicar, e nunca com intervalos superiores a cinco anos (art. 155.º do CC). Cessam ou modificam-se por decisão judicial quando mudarem as causas que as justificaram (art. 149.º do CC).', ''],
+    ['Antigas interdições e inabilitações', 'A lei aplica-se de imediato aos processos pendentes. Às interdições decretadas antes da sua entrada em vigor aplica-se o regime do maior acompanhado, com poderes gerais de representação para o acompanhante (art. 26.º da Lei n.º 48/2018).', 'Nos exames, convém dominar também as figuras antigas, para comentar decisões e casos anteriores a 2019.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Regime anterior', 'Maior acompanhado'], linhas: [
+    ['Lógica', 'Incapacidade decretada em bloco', 'Apoio na medida do necessário'],
+    ['Figuras', 'Interdição e inabilitação', 'Medida única e flexível'],
+    ['Direitos pessoais', 'Fortemente limitados', 'Livres, salvo decisão em contrário'],
+    ['Audição do beneficiário', 'Interrogatório', 'Audição pessoal e direta obrigatória'],
+    ['Revisão', 'Sem revisão periódica', 'No mínimo de cinco em cinco anos']
+  ] },
+  exemplo: ['Norberto, de 78 anos, sofre de uma demência em fase inicial. Continua a fazer as suas compras e a gerir pequenas despesas, mas assinou há pouco a venda da sua casa por um terço do valor. A filha, Olívia, pretende que seja decretado o acompanhamento e que a venda seja anulada.',
+    'Olívia só pode requerer o acompanhamento com autorização de Norberto, salvo se o tribunal a suprir, por ele não a poder dar livre e conscientemente. Em alternativa, o Ministério Público pode requerê-lo (art. 141.º do CC). O tribunal ouvirá pessoalmente Norberto e decretará apenas o necessário, por exemplo autorização prévia para atos de disposição de imóveis, deixando livres os negócios da vida corrente (arts. 145.º e 147.º do CC).',
+    'A venda foi anterior ao anúncio do processo. Por isso, a sua anulação segue o regime da incapacidade acidental (art. 154.º, n.º 3, e art. 257.º do CC): é necessário provar que Norberto estava incapacitado de entender o ato e que isso era notório ou conhecido do comprador. A desproporção do preço pode ainda justificar a anulação por usura (art. 282.º do CC).'],
+  erros: [
+    'Falar em «interdição» ou «inabilitação» como figuras em vigor.',
+    'Dizer que o acompanhado perde automaticamente o direito de casar ou de testar.',
+    'Esquecer a audição pessoal e direta do beneficiário.',
+    'Aplicar o art. 154.º, n.º 1, do CC a atos anteriores ao anúncio do processo.'
+  ],
+  artigos: ['art. 138.º do CC', 'art. 139.º do CC', 'art. 140.º do CC', 'art. 141.º do CC', 'art. 143.º do CC', 'art. 145.º do CC', 'art. 146.º do CC', 'art. 147.º do CC', 'art. 149.º do CC', 'art. 150.º do CC', 'art. 154.º do CC', 'art. 155.º do CC', 'art. 156.º do CC', 'art. 257.º do CC']
+};
+
+GUIAS.tgdc.patr = {
+  sub: 'Objeto da relação jurídica (imediato e mediato), o que pode ser objeto de direitos, esfera jurídica e património, autonomia patrimonial e património coletivo.',
+  ideia: 'Toda a relação jurídica tem um objeto: o bem a que se dirigem os poderes de quem é titular. Pode ser uma coisa, uma prestação, outro direito, ou até aspetos da própria pessoa. Já o património é o conjunto das relações de uma pessoa que têm valor económico, e a sua função principal é garantir as dívidas. Saber quando um conjunto de bens responde só por certas dívidas é o problema da autonomia patrimonial.',
+  conceitos: [
+    ['Objeto e conteúdo', 'O conteúdo designa o conjunto de poderes e deveres; o objeto, o bem a que esses poderes se dirigem. No direito de propriedade, o conteúdo é usar, fruir e dispor; o objeto é a coisa.'],
+    ['Objeto imediato e mediato', 'O objeto imediato é o quid sobre que diretamente recaem os poderes (numa compra, a prestação de entregar). O objeto mediato é o bem a que essa prestação se refere (a coisa vendida).'],
+    ['Possíveis objetos', 'Coisas corpóreas, coisas incorpóreas (obras, invenções), prestações (nos créditos), outros direitos (o penhor ou o usufruto de créditos) e bens da personalidade. Outra pessoa nunca pode ser objeto de um direito: nas relações familiares, os poderes são funcionais e exercidos no interesse do outro.'],
+    ['Esfera jurídica e património', 'A esfera jurídica abrange todas as relações de que uma pessoa é titular, patrimoniais ou não. O património reúne só as que são avaliáveis em dinheiro. O direito ao nome está na esfera jurídica, mas não no património.'],
+    ['Património global, bruto e líquido', 'O global soma relações ativas e passivas. O bruto (ou ilíquido) considera apenas o ativo, que é o que os credores podem atacar (art. 817.º do CC). O líquido é o saldo entre ativo e passivo.'],
+    ['Garantia geral', 'Pelo cumprimento da obrigação respondem todos os bens penhoráveis do devedor, ressalvados os regimes de separação de patrimónios (art. 601.º do CC).']
+  ],
+  regime: [
+    ['Autonomia patrimonial', 'Em regra, cada pessoa tem um só património. Há autonomia quando um conjunto de bens só responde por certas dívidas, e só ele responde por elas. O critério decisivo é este tratamento próprio em matéria de responsabilidade por dívidas.', 'A mera administração separada de certos bens não basta para os autonomizar.'],
+    ['A herança como exemplo', 'Durante cinco anos, quem era credor do falecido, e também os legatários, passam à frente de quem é credor pessoal do herdeiro (art. 2070.º do CC). O herdeiro só responde pelos encargos até ao valor dos bens herdados. Na aceitação a benefício de inventário, cabe aos credores provar que há outros bens; na aceitação pura e simples, cabe ao herdeiro provar que a herança não chega (art. 2071.º do CC).', 'A autonomia da herança é de liquidação: serve para pagar primeiro os credores do falecido.'],
+    ['Compropriedade e património coletivo', 'Na compropriedade, cada consorte tem uma quota ideal, de que pode dispor (art. 1408.º do CC), e pode exigir a divisão (art. 1412.º do CC). No património coletivo, os bens pertencem em bloco a um grupo, sem quotas, e ninguém pode pedir a divisão enquanto durar a causa da comunhão. O exemplo típico é a comunhão conjugal.', 'Não se pode criar livremente, por negócio, um património coletivo: a figura depende da lei.'],
+    ['Alienação do património', 'O património não é um objeto unitário de negócios: quem quiser transmitir todos os seus bens tem de celebrar os negócios adequados a cada um deles, com a respetiva forma.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Compropriedade', 'Património coletivo'], linhas: [
+    ['Titularidade', 'Cada um tem uma quota ideal', 'O grupo, em bloco'],
+    ['Disposição', 'Cada um dispõe da sua quota', 'Ninguém dispõe de «parte»'],
+    ['Divisão', 'Pode ser exigida a todo o tempo', 'Só quando cessa a causa'],
+    ['Exemplo', 'Dois irmãos que compram um terreno', 'Bens comuns do casal']
+  ] },
+  exemplo: ['Paulina herda do pai uma casa no valor de 100 000 euros, mas o pai deixou dívidas de 130 000 euros. Paulina tem, por seu lado, um credor pessoal, Quintino, a quem deve 20 000 euros. Paulina aceitou a herança pura e simplesmente.',
+    'A herança funciona como património autónomo. Os credores do pai são pagos pelos bens da herança com preferência sobre Quintino durante cinco anos (art. 2070.º do CC). Quintino só se pode pagar pela casa depois de satisfeitos aqueles credores.',
+    'Paulina não responde pelas dívidas do pai além do valor da herança. Como aceitou pura e simplesmente, cabe-lhe provar que os bens herdados (100 000 euros) não chegam para pagar os 130 000 euros (art. 2071.º, n.º 2, do CC). Os 30 000 euros remanescentes não atingem o seu património pessoal.'],
+  erros: [
+    'Confundir esfera jurídica com património.',
+    'Dizer que uma pessoa pode ser objeto de direitos.',
+    'Confundir compropriedade com património coletivo.',
+    'Esquecer quem tem o ónus da prova consoante a forma de aceitação da herança.'
+  ],
+  artigos: ['art. 601.º do CC', 'art. 817.º do CC', 'art. 1408.º do CC', 'art. 1412.º do CC', 'art. 2070.º do CC', 'art. 2071.º do CC']
+};
+
+GUIAS.tgdc.facto = {
+  sub: 'Facto jurídico, ato jurídico e negócio jurídico; simples atos jurídicos; elementos do negócio; e as principais classificações dos negócios jurídicos.',
+  ideia: 'O Direito liga efeitos a acontecimentos. Alguns são naturais (o nascimento, a morte), outros dependem da vontade humana. Entre os atos voluntários, os negócios jurídicos ocupam o centro do direito civil, porque neles os efeitos se produzem por terem sido queridos. Classificar corretamente um negócio é o primeiro passo para saber que regras lhe aplicar: forma, revogabilidade, proteção de terceiros, prazos.',
+  conceitos: [
+    ['Facto jurídico', 'Qualquer acontecimento a que a ordem jurídica liga efeitos. Pode ser natural ou involuntário (o decurso do tempo, um raio que destrói um bem seguro) ou voluntário, isto é, um ato jurídico.'],
+    ['Negócio jurídico', 'Ato voluntário composto por declarações de vontade, cujos efeitos jurídicos coincidem, por força da lei, com aquilo que as partes pretenderam alcançar. Os efeitos produzem-se porque foram queridos.'],
+    ['Simples ato jurídico', 'Ato voluntário cujos efeitos decorrem da lei, mesmo que o autor não os tenha querido. Inclui os atos quase negociais (a interpelação do devedor, a notificação de uma cessão de créditos) e as operações materiais (a ocupação, a descoberta de um tesouro).'],
+    ['Elementos do negócio', 'Os essenciais caracterizam o tipo (na compra e venda, coisa e preço). Os naturais decorrem da lei supletiva sem necessidade de estipulação (a garantia contra vícios). Os acidentais só existem se as partes os acordarem (uma condição, um termo, uma cláusula penal).'],
+    ['Unilaterais recetícios e não recetícios', 'Nos negócios unilaterais há uma só declaração. Os recetícios só produzem efeitos quando chegam ao destinatário, como a denúncia de um arrendamento. Os não recetícios valem desde que a vontade seja exteriorizada pela forma devida, como o testamento (art. 224.º, n.º 1, do CC).'],
+    ['Contratos unilaterais e bilaterais', 'Todos os contratos são negócios bilaterais, por terem duas ou mais declarações. Quanto às obrigações, porém, são unilaterais se só uma parte fica obrigada (doação) e bilaterais ou sinalagmáticos se ambas se obrigam reciprocamente (compra e venda).']
+  ],
+  regime: [
+    ['Formais e consensuais', 'Vigora a liberdade de forma (art. 219.º do CC). São formais os negócios para os quais a lei exige uma forma especial, como a compra e venda de imóveis por escritura ou documento particular autenticado (art. 875.º do CC). A falta da forma legal gera nulidade (art. 220.º do CC).', ''],
+    ['Reais quanto aos efeitos e quanto à constituição', 'Os negócios reais quanto aos efeitos (quoad effectum) constituem ou transmitem direitos reais, como a compra e venda (art. 408.º do CC). Os reais quanto à constituição (quoad constitutionem) só se concluem com a entrega da coisa, como o comodato, o mútuo ou o depósito (arts. 1129.º, 1142.º e 1185.º do CC).', 'Um contrato pode ser real nos dois sentidos: a doação verbal de um móvel exige a tradição (art. 947.º, n.º 2, do CC) e transmite a propriedade.'],
+    ['Onerosos e gratuitos', 'Nos onerosos, há atribuições patrimoniais de ambos os lados; nos gratuitos, só de um, com intenção de beneficiar o outro. A distinção pesa, por exemplo, na proteção de terceiros (art. 291.º do CC só protege adquirentes a título oneroso) e no erro sobre a pessoa.', ''],
+    ['Administração e disposição', 'Os atos de administração conservam e frutificam o património (arrendar por curto prazo, fazer reparações). Os de disposição afetam a sua substância (vender, hipotecar). A distinção decide os poderes de representantes legais, acompanhantes e administradores.', ''],
+    ['Outras classificações', 'Entre vivos e por morte (o testamento); típicos e atípicos (art. 405.º do CC); causais e abstratos (a letra de câmbio); obrigacionais, reais, familiares e sucessórios; patrimoniais e pessoais.', '']
+  ],
+  esquema: { tipo: 'lista', itens: ['Facto jurídico: natural ou voluntário', 'Voluntário: lícito ou ilícito', 'Lícito: negócio jurídico (efeitos queridos) ou simples ato (efeitos da lei)', 'Negócio: unilateral (recetício ou não) ou contrato', 'Contrato: unilateral ou bilateral quanto às obrigações', 'Outras: formal ou consensual, oneroso ou gratuito, real, de administração ou de disposição'] },
+  exemplo: ['Rosália empresta o seu carro ao amigo Sebastião durante uma semana, sem nada pedir em troca. Na véspera, tinha-lhe enviado uma mensagem a dizer «empresto-te o carro», mas só lho entregou no dia seguinte. Antes da entrega, arrependeu-se.',
+    'Trata-se de um comodato: contrato gratuito pelo qual uma parte entrega a outra uma coisa para que a use e restitua (art. 1129.º do CC). É um contrato real quanto à constituição: só se conclui com a entrega da coisa.',
+    'Antes da entrega não havia ainda contrato de comodato, mas, quando muito, uma promessa. Rosália podia, em princípio, não entregar o carro. Ficaria eventualmente obrigada a indemnizar Sebastião se tivesse frustrado de forma censurável expectativas criadas (art. 227.º do CC).'],
+  erros: [
+    'Chamar «unilateral» a um contrato por só uma parte se obrigar, esquecendo que continua a ser um negócio bilateral.',
+    'Confundir negócios reais quanto aos efeitos com negócios reais quanto à constituição.',
+    'Tratar a interpelação do devedor como negócio jurídico.',
+    'Esquecer que a forma especial só existe quando a lei a exige.'
+  ],
+  artigos: ['art. 219.º do CC', 'art. 220.º do CC', 'art. 224.º do CC', 'art. 405.º do CC', 'art. 408.º do CC', 'art. 875.º do CC', 'art. 947.º do CC', 'art. 1129.º do CC', 'art. 1142.º do CC', 'art. 1185.º do CC']
+};
+
+GUIAS.tgdc.aquis = {
+  sub: 'Aquisição originária e derivada (translativa, constitutiva e restitutiva), o princípio «ninguém transmite mais do que tem» e as suas exceções, modificação e extinção de direitos.',
+  ideia: 'Adquirir um direito é tornar-se seu titular. Se o direito nasce independentemente de um direito anterior, a aquisição é originária. Se assenta no direito de outra pessoa, é derivada. A distinção é decisiva: na aquisição derivada, o adquirente fica sujeito aos limites e aos vícios do direito do transmitente. Só a lei pode, excecionalmente, dar-lhe mais do que este tinha.',
+  conceitos: [
+    ['Aquisição e constituição', 'Toda a constituição de um direito implica uma aquisição, mas nem toda a aquisição constitui um direito novo. Quem compra uma casa adquire um direito que já existia na esfera do vendedor.'],
+    ['Aquisição originária', 'O direito nasce sem depender de um direito anterior, e mesmo que este exista, adquire-se apesar dele. São exemplos a usucapião, a ocupação e a acessão.'],
+    ['Derivada translativa', 'O adquirente recebe o mesmo direito que pertencia ao anterior titular, como na compra, na doação ou na sucessão por morte.'],
+    ['Derivada constitutiva', 'O direito do adquirente forma-se à custa do direito do anterior titular, limitando-o, sem nele existir antes como direito autónomo. Por exemplo, o proprietário constitui um usufruto ou uma hipoteca a favor de outrem.'],
+    ['Derivada restitutiva', 'O titular de um direito real limitado renuncia-lhe ou este extingue-se, e a propriedade onerada recupera a plenitude. É o caso de quem renuncia a uma servidão.'],
+    ['Nemo plus iuris', 'Na aquisição derivada, ninguém transmite mais direitos do que tem: se o transmitente não era titular, ou o seu direito era limitado ou precário, o adquirente fica na mesma situação.']
+  ],
+  regime: [
+    ['Exceção 1: registo', 'Quando o mesmo autor dispõe duas vezes de um bem sujeito a registo, prevalece quem registar primeiro (arts. 5.º e 6.º do Código do Registo Predial), mesmo que tenha adquirido em segundo lugar. A regra vale também para automóveis e outros bens registáveis.', 'São terceiros para efeitos de registo os que adquiriram do mesmo autor comum direitos incompatíveis.'],
+    ['Exceção 2: simulação', 'A nulidade do negócio simulado não pode ser oposta pelos simuladores a terceiros de boa-fé (art. 243.º, n.º 1, do CC). A boa-fé consiste na ignorância da simulação ao tempo da constituição do direito (n.º 2).', 'Não se exige registo nem onerosidade, e a proteção vale para quaisquer bens.'],
+    ['Exceção 3: art. 291.º do CC', 'A invalidação de um negócio sobre imóveis ou móveis registáveis deixa intacta a posição do terceiro que adquiriu a título oneroso e de boa-fé, se registou antes da ação e esta só entrou em juízo (e no registo) depois de passados três anos sobre o negócio inválido.', ''],
+    ['Modificação de direitos', 'Pode ser subjetiva (muda o titular, como na cessão de créditos) ou objetiva (muda o conteúdo ou o objeto, como na alteração do montante de uma renda).', ''],
+    ['Extinção de direitos', 'Pode ser subjetiva, quando o direito passa para outro titular e se perde para o anterior, ou objetiva, quando desaparece de vez, como na destruição da coisa ou na renúncia. A prescrição e a caducidade são formas de extinção ligadas ao decurso do tempo.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Originária', 'Derivada'], linhas: [
+    ['Ligação ao direito anterior', 'Nenhuma: adquire-se apesar dele', 'Assenta nele'],
+    ['Vícios do direito anterior', 'Não passam', 'Passam (nemo plus iuris)'],
+    ['Exemplos', 'Usucapião, ocupação, acessão', 'Compra, doação, sucessão, usufruto'],
+    ['Exceções', '—', 'Registo, art. 243.º e art. 291.º do CC']
+  ] },
+  exemplo: ['Tomás e Úrsula simulam uma venda da casa de Tomás, para a afastar dos credores. Úrsula, que figura como compradora, vende depois a casa a Valter, que paga o preço e ignora a simulação. Tomás quer recuperar a casa.',
+    'A venda simulada é nula (art. 240.º, n.º 2, do CC). Pela regra nemo plus iuris, Úrsula nada adquiriu e nada podia transmitir: Valter adquiriu de quem não era titular.',
+    'Contudo, Tomás e Úrsula não podem opor a nulidade a Valter, terceiro de boa-fé (art. 243.º do CC). Valter fica com a casa, numa exceção à regra da aquisição derivada. Os credores de Tomás que quisessem invocar a simulação também esbarrariam na posição de Valter.'],
+  erros: [
+    'Classificar a constituição de um usufruto como aquisição originária.',
+    'Esquecer que a usucapião é aquisição originária e por isso «limpa» os vícios anteriores.',
+    'Exigir registo ou onerosidade para a proteção do art. 243.º do CC.',
+    'Confundir o terceiro do art. 243.º com o do art. 291.º do CC.'
+  ],
+  artigos: ['art. 240.º do CC', 'art. 243.º do CC', 'art. 291.º do CC', 'art. 1287.º do CC', 'art. 1316.º do CC', 'arts. 5.º e 6.º do Código do Registo Predial']
+};
+
+GUIAS.tgdc.contr = {
+  sub: 'Como se forma um contrato: proposta, aceitação, oferta ao público, convite a contratar, duração e revogação da proposta, culpa na formação dos contratos e cláusulas contratuais gerais.',
+  ideia: 'O contrato nasce do encontro de duas declarações: uma proposta, que tem de ser completa, firme e na forma adequada, e uma aceitação que lhe corresponda sem alterações. O Código diz quanto tempo o proponente fica vinculado, quando pode voltar atrás e quando o contrato se considera concluído. Durante as negociações, ambas as partes devem agir de boa-fé. Nos contratos de massa, as cláusulas pré-redigidas por uma das partes têm um controlo próprio.',
+  conceitos: [
+    ['Proposta', 'Declaração que contém todos os elementos do contrato, revela intenção inequívoca de contratar e respeita a forma exigida. Basta a aceitação para o contrato ficar concluído.'],
+    ['Convite a contratar', 'Declaração que apenas abre negociações ou convida a apresentar propostas. Um anúncio sem preço ou um artigo na montra marcado como «reservado» não é proposta.'],
+    ['Oferta ao público', 'Proposta dirigida a pessoas indeterminadas: uma montra com preços, um menu, uma máquina de venda automática. Pode ser revogada, desde que na mesma forma ou em forma equivalente (art. 230.º, n.º 3, do CC), mas não depois de alguém a ter aceitado.'],
+    ['Aceitação', 'Declaração de concordância integral com a proposta. A aceitação com aditamentos, limitações ou outras modificações vale como rejeição e, se for suficientemente precisa, como nova proposta (art. 233.º do CC).'],
+    ['Âmbito do acordo', 'O contrato não está concluído enquanto as partes não acordarem em todas as cláusulas que qualquer delas tenha considerado necessárias (art. 232.º do CC).'],
+    ['Cláusulas contratuais gerais', 'Cláusulas elaboradas antecipadamente, sem negociação individual, que proponentes ou destinatários indeterminados se limitam a subscrever ou aceitar, como nos contratos de telecomunicações e de seguro. Têm um regime próprio no DL n.º 446/85.']
+  ],
+  regime: [
+    ['Eficácia e irrevogabilidade da proposta', 'A proposta, que tem destinatário, ganha eficácia logo que o destinatário a recebe ou dela toma conhecimento (art. 224.º, n.º 1, do CC). A partir daí é irrevogável, salvo declaração em contrário, a menos que a retratação chegue antes ou ao mesmo tempo (art. 230.º, n.os 1 e 2).', ''],
+    ['Quanto tempo dura a proposta', 'Se houver prazo fixado pelo proponente ou acordado, dura até ele terminar. Se o proponente pedir resposta imediata, dura o tempo necessário para que proposta e aceitação cheguem ao destino em condições normais. Feita a pessoa ausente, ou por escrito a pessoa presente, dura até cinco dias depois desse tempo (art. 228.º, n.º 1, do CC).', 'Fora destes casos, a proposta feita verbalmente a pessoa presente caduca se não for logo aceite.'],
+    ['Dispensa de aceitação expressa', 'Quando a proposta, a natureza do negócio ou os usos dispensarem a declaração de aceitação, o contrato conclui-se logo que a conduta da outra parte revele intenção de aceitar (art. 234.º do CC). É o caso de quem encomenda um quarto de hotel e este lho reserva.', ''],
+    ['Culpa na formação dos contratos', 'Quem negoceia deve agir de boa-fé nos preliminares e na conclusão do contrato, sob pena de indemnizar os danos que culposamente causar (art. 227.º, n.º 1, do CC). Exemplos: romper negociações sem justificação depois de criar confiança séria na conclusão, ou omitir informações essenciais.', 'A responsabilidade prescreve nos termos do art. 498.º do CC (art. 227.º, n.º 2).'],
+    ['Controlo das cláusulas contratuais gerais', 'O utilizador tem de comunicar as cláusulas na íntegra e de as explicar. As que não forem comunicadas consideram-se excluídas do contrato. As cláusulas absolutamente proibidas são nulas, e as relativamente proibidas são-no consoante o quadro negocial. Em caso de ambiguidade, a interpretação pende para o lado de quem se limitou a aderir.', 'Os artigos da lei especial (DL n.º 446/85) devem ser confirmados no diploma; aqui fica o essencial do regime.']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Proposta?', 'Completa, firme, inequívoca e na forma adequada? Se não, é convite a contratar'],
+    ['Eficaz?', 'Chegou ao destinatário (art. 224.º do CC)?'],
+    ['Ainda vigente?', 'Dentro do prazo do art. 228.º do CC e não revogada validamente (art. 230.º)?'],
+    ['Aceitação conforme?', 'Sem modificações (art. 233.º do CC)? Ou dispensada (art. 234.º)?'],
+    ['Boa-fé', 'Houve rutura ou conduta censurável nas negociações (art. 227.º do CC)?']
+  ] },
+  exemplo: ['Xénia envia por correio eletrónico a Zacarias uma proposta para lhe vender o seu escritório por 150 000 euros, com «resposta até sexta-feira». Na quarta-feira, recebe uma oferta melhor e envia outra mensagem a revogar a primeira. Na quinta-feira, Zacarias aceita.',
+    'A proposta tornou-se eficaz quando chegou a Zacarias (art. 224.º, n.º 1, do CC) e, a partir daí, ficou irrevogável (art. 230.º, n.º 1). A revogação de quarta-feira chegou depois da proposta, pelo que não produz efeito.',
+    'Zacarias aceitou dentro do prazo fixado (art. 228.º, n.º 1, al. a), do CC), e o acordo sobre a venda ficou formado. Atenção, porém: tratando-se de um imóvel, a compra e venda exige escritura pública ou documento particular autenticado (art. 875.º do CC). Sem essa forma, o contrato é nulo (art. 220.º). Na prática, as declarações por correio eletrónico valem como base para um contrato-promessa ou para negociações, e uma rutura injustificada pode gerar responsabilidade (art. 227.º do CC).'],
+  erros: [
+    'Tratar qualquer anúncio como proposta.',
+    'Admitir a revogação da proposta depois de ela ter chegado ao destinatário.',
+    'Considerar concluído o contrato com uma aceitação que introduz alterações.',
+    'Esquecer que a forma legal se aplica também às declarações de proposta e aceitação.'
+  ],
+  artigos: ['art. 224.º do CC', 'art. 227.º do CC', 'art. 228.º do CC', 'art. 230.º do CC', 'art. 232.º do CC', 'art. 233.º do CC', 'art. 234.º do CC', 'DL n.º 446/85']
+};
+
+GUIAS.tgdc.vic2 = {
+  sub: 'Outras perturbações da declaração: declarações não sérias, falta de consciência da declaração, coação física, erro na declaração e na transmissão, erro de cálculo, erro sobre a base do negócio, estado de necessidade e incapacidade acidental.',
+  ideia: 'Além da simulação, do erro-vício, do dolo e da coação moral, há situações em que a declaração não corresponde ao que o declarante quis, ou em que a vontade se formou em condições anormais. A lei trata-as de forma muito diferente: umas não produzem qualquer efeito, outras tornam o negócio anulável, e há casos em que basta corrigir a declaração. A chave é identificar com precisão o tipo de perturbação.',
+  conceitos: [
+    ['Declaração não séria', 'Feita a contar que todos percebam que não é a sério (uma brincadeira, um exemplo numa aula). Não produz qualquer efeito, mas, se as circunstâncias levaram o destinatário a acreditar nela justificadamente, este tem direito a ser indemnizado (art. 245.º do CC).'],
+    ['Falta de consciência da declaração', 'O declarante nem sabe que está a fazer uma declaração negocial, como quem levanta a mão num leilão para cumprimentar alguém. A declaração não produz efeitos, mas há dever de indemnizar se a falta de consciência foi culposa (art. 246.º do CC).'],
+    ['Coação física', 'A declaração é arrancada pela força, sem qualquer vontade: alguém guia à força a mão do declarante para assinar. Não produz efeitos (art. 246.º do CC). Distingue-se da coação moral, em que há vontade, embora viciada pelo medo, e que gera anulabilidade (art. 256.º do CC).'],
+    ['Erro na declaração', 'O declarante quer uma coisa e, por engano, declara outra, por exemplo escrevendo 1 000 em vez de 10 000. A declaração é anulável se o declaratário conhecia ou não devia ignorar a essencialidade do elemento afetado (art. 247.º do CC). Mas o declaratário pode evitar a anulação, aceitando o negócio nos termos que o declarante realmente pretendia (art. 248.º).'],
+    ['Erro de cálculo ou de escrita', 'Se o erro for evidente no próprio contexto da declaração ou nas circunstâncias em que é feita, dá apenas direito à retificação (art. 249.º do CC).'],
+    ['Erro na transmissão', 'A declaração transmitida inexatamente por um intermediário (um mensageiro, um tradutor) é anulável nos termos do erro na declaração. Se o intermediário agiu com dolo, é sempre anulável (art. 250.º do CC).']
+  ],
+  regime: [
+    ['Erro sobre a base do negócio', 'Quando o engano atinge circunstâncias que ambos os contraentes tomaram como pressuposto do contrato, segue-se o regime do art. 437.º do CC, por remissão do art. 252.º, n.º 2. O lesado pode pedir a resolução ou a modificação do contrato, se mantê-lo afetar gravemente a boa-fé.', 'Distingue-se do erro sobre os motivos, que só releva se as partes tiverem reconhecido por acordo a essencialidade do motivo (art. 252.º, n.º 1).'],
+    ['Estado de necessidade', 'Quem contrata em situação de perigo que não foi criada pela outra parte não sofre coação moral. Se a outra parte se aproveitou dessa necessidade para obter benefícios excessivos ou injustificados, o negócio é anulável por usura (art. 282.º do CC).', 'Se o benefício for apenas razoável (um preço justo por um serviço urgente), o negócio é válido.'],
+    ['Incapacidade acidental', 'A declaração de quem, por qualquer causa, estava acidentalmente incapaz de entender o seu sentido ou de querer livremente pode ser anulada, mas só se essa situação fosse evidente ou estivesse ao conhecimento da outra parte (art. 257.º, n.º 1, do CC). É notório o que uma pessoa de normal diligência teria notado (n.º 2).', 'Exemplos: embriaguez, efeito de medicamentos, choque emocional grave.'],
+    ['Inexistência de efeitos e anulabilidade', 'As declarações não sérias, a falta de consciência e a coação física levam à ineficácia: o negócio não produz efeitos, por faltar a própria vontade de declarar. Já o erro na declaração, o erro na transmissão, a usura e a incapacidade acidental geram anulabilidade, sujeita ao prazo de um ano do art. 287.º do CC.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Figura', 'Consequência', 'Base'], linhas: [
+    ['Declaração não séria', 'Sem efeitos (indemnização possível)', 'art. 245.º do CC'],
+    ['Falta de consciência / coação física', 'Sem efeitos', 'art. 246.º do CC'],
+    ['Erro na declaração', 'Anulável', 'art. 247.º do CC'],
+    ['Erro de cálculo ou de escrita', 'Retificação', 'art. 249.º do CC'],
+    ['Erro sobre a base do negócio', 'Resolução ou modificação', 'arts. 252.º, n.º 2, e 437.º do CC'],
+    ['Incapacidade acidental', 'Anulável', 'art. 257.º do CC'],
+    ['Exploração de necessidade', 'Anulável ou modificável', 'arts. 282.º e 283.º do CC']
+  ] },
+  exemplo: ['Amélia caiu numa ravina durante uma caminhada guiada. O guia, Bruno, só aceitou ajudá-la depois de ela lhe prometer, por escrito, o seu relógio de 8 000 euros. Três anos depois, Amélia quer desfazer o negócio.',
+    'O perigo não foi criado por Bruno, pelo que não há coação moral. Bruno aproveitou-se do estado de necessidade de Amélia para obter um benefício manifestamente excessivo: o negócio é usurário e anulável (art. 282.º do CC). Amélia poderia, em alternativa, pedir a sua modificação segundo a equidade (art. 283.º do CC).',
+    'A anulação tinha de ser pedida no ano seguinte ao fim da situação de necessidade (art. 287.º, n.º 1, do CC), e esse prazo terá passado. Resta saber se o negócio é também nulo por ofender os bons costumes (art. 280.º, n.º 2, do CC). Explorar o perigo de vida de alguém para obter um bem valioso pode merecer essa qualificação, e a nulidade pode ser arguida sem limite de tempo (art. 286.º do CC). A questão é discutida: na resposta, apresente os dois enquadramentos.'],
+  erros: [
+    'Tratar a coação física como coação moral e aplicar a anulabilidade.',
+    'Anular um negócio por simples erro de escrita evidente, quando basta retificar.',
+    'Ver coação moral em qualquer negócio feito sob pressão de uma situação de perigo.',
+    'Esquecer o requisito da notoriedade na incapacidade acidental.'
+  ],
+  artigos: ['art. 245.º do CC', 'art. 246.º do CC', 'art. 247.º do CC', 'art. 248.º do CC', 'art. 249.º do CC', 'art. 250.º do CC', 'art. 252.º do CC', 'art. 257.º do CC', 'art. 282.º do CC', 'art. 287.º do CC', 'art. 437.º do CC']
+};
+
+GUIAS.tgdc.obj = {
+  sub: 'Requisitos do objeto negocial (possibilidade, licitude, determinabilidade), negócios contrários à ordem pública e aos bons costumes, fim ilícito e negócios usurários.',
+  ideia: 'Não basta que a vontade seja livre e esclarecida: aquilo que as partes acordam tem de ser possível, lícito e determinável, e não pode contrariar a ordem pública nem os bons costumes. Quando falha algum destes requisitos, o negócio é nulo (art. 280.º do CC). Os negócios usurários, em que alguém explora a fraqueza de outrem, têm um regime próprio, mais flexível: anulabilidade ou modificação.',
+  conceitos: [
+    ['Objeto negocial', 'É o conteúdo do negócio, os efeitos que as partes visam (objeto imediato), e também o bem sobre que recaem (objeto mediato). Os requisitos do art. 280.º do CC aplicam-se a ambos.'],
+    ['Possibilidade física e legal', 'A impossibilidade física ou legal do objeto gera nulidade (n.º 1 do art. 280.º do CC): vender uma coisa que já não existe, ou hipotecar um bem do domínio público. A impossibilidade tem de ser originária, objetiva e absoluta. A mera dificuldade não basta.'],
+    ['Licitude', 'Também é nulo o negócio que viole normas imperativas (n.º 1 do art. 280.º do CC), como um contrato que preveja trabalho sem qualquer descanso.'],
+    ['Determinabilidade', 'O objeto tem de estar definido, ou pelo menos ser possível defini-lo, segundo critérios fixados no negócio ou na lei. A venda de «algumas coisas» sem qualquer critério é nula. A escolha pode ser deixada a uma das partes ou a terceiro (art. 400.º do CC).'],
+    ['Ordem pública e bons costumes', 'A nulidade atinge também os negócios que choquem com a ordem pública ou com os bons costumes (n.º 2 do art. 280.º do CC). A ordem pública reúne os princípios fundamentais do sistema; os bons costumes, as regras de moral social aceites pela generalidade das pessoas honestas e corretas. Exemplos: um pacto de nunca casar, a compra de um voto.'],
+    ['Fim contrário à lei', 'Se só o fim do negócio for ilícito ou imoral, só há nulidade se ambos os contraentes partilharem esse fim (art. 281.º do CC). Quem vende uma arma sem saber que o comprador a quer usar para um crime celebra um negócio válido.']
+  ],
+  regime: [
+    ['Negócios usurários', 'É anulável o negócio em que alguém, se aproveita de uma situação de inferioridade de outrem (necessidade, inexperiência, leviandade, dependência, perturbação mental, fraqueza de caráter) e obtém para si ou para terceiro benefícios excessivos ou injustificados (art. 282.º, n.º 1, do CC).', 'Há dois requisitos: um subjetivo (a exploração de uma situação de inferioridade) e um objetivo (o benefício excessivo ou injustificado).'],
+    ['Modificação em vez de anulação', 'O lesado pode preferir, à anulação, que o negócio seja ajustado equitativamente. Se pedir a anulação, a outra parte pode opor-se, aceitando a modificação (art. 283.º do CC).', ''],
+    ['Usura nos juros', 'No mútuo, a lei considera usurários os juros anuais acima da taxa legal mais 3 pontos (com garantia real) ou mais 5 pontos (sem garantia real), segundo o art. 1146.º, n.º 1, do CC. Nesse caso, a taxa é reduzida ao máximo legal, e o contrato mantém-se.', 'É um exemplo de redução imposta pela finalidade da lei, independentemente da vontade das partes.'],
+    ['Usura criminosa', 'Se a usura constituir crime, o prazo para pedir a anulação ou a modificação não termina enquanto o crime não prescrever (art. 284.º do CC).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Possível?', 'Física e legalmente (n.º 1 do art. 280.º do CC)'],
+    ['Lícito?', 'Conforme às normas imperativas'],
+    ['Determinável?', 'Há critério para fixar o objeto?'],
+    ['Ordem pública e bons costumes?', 'art. 280.º, n.º 2, do CC'],
+    ['Fim ilícito comum?', 'art. 281.º do CC'],
+    ['Exploração e benefício excessivo?', 'Usura: anulação ou modificação (arts. 282.º e 283.º do CC)']
+  ] },
+  exemplo: ['Carolina, de 19 anos e acabada de chegar à cidade, aceita arrendar a Duarte um quarto minúsculo por um valor três vezes superior ao de mercado, depois de ele lhe dizer que «é o preço normal para estudantes». No contrato, Carolina obriga-se também a nunca receber visitas.',
+    'A inexperiência de Carolina foi explorada para obter uma renda excessiva: estão reunidos os requisitos da usura (art. 282.º do CC). Carolina pode pedir a anulação ou, se preferir manter o quarto, a modificação da renda segundo a equidade (art. 283.º do CC).',
+    'A cláusula que proíbe quaisquer visitas restringe de forma desproporcionada a liberdade pessoal e pode ser considerada contrária à ordem pública e aos bons costumes, logo nula (art. 280.º, n.º 2, do CC). Pela regra da redução (art. 292.º do CC), a nulidade dessa cláusula não afeta o resto do contrato, salvo prova de que as partes não o teriam celebrado sem ela.'],
+  erros: [
+    'Aplicar a nulidade a um negócio usurário, quando a consequência é a anulabilidade.',
+    'Declarar nulo um negócio por fim ilícito de só uma das partes.',
+    'Confundir impossibilidade originária com impossibilidade superveniente, que é matéria do cumprimento das obrigações.',
+    'Esquecer a possibilidade de modificar, em vez de anular, o negócio usurário.'
+  ],
+  artigos: ['art. 280.º do CC', 'art. 281.º do CC', 'art. 282.º do CC', 'art. 283.º do CC', 'art. 284.º do CC', 'art. 292.º do CC', 'art. 400.º do CC', 'art. 1146.º do CC']
+};
+
+GUIAS.tgdc.clau = {
+  sub: 'Cláusulas acessórias além da condição e do termo: cláusula modal (encargo), cláusula penal e alteração das circunstâncias.',
+  ideia: 'Os negócios podem ter cláusulas que não fazem parte do seu tipo, mas que as partes acrescentam para moldar os efeitos: um encargo imposto ao beneficiário de uma liberalidade, uma indemnização fixada antecipadamente para o incumprimento. A lei admite ainda que a mudança anormal das circunstâncias em que se contratou justifique resolver ou adaptar o contrato. São instrumentos de equilíbrio entre o que se acordou e a realidade.',
+  conceitos: [
+    ['Cláusula modal', 'Encargo imposto ao beneficiário de uma liberalidade, como a doação de um terreno com a obrigação de nele construir um parque infantil. As doações podem ser oneradas com encargos, mas o donatário só os cumpre até ao valor do bem recebido (art. 963.º do CC).'],
+    ['Modo e condição', 'O modo obriga, mas não suspende os efeitos do negócio: o donatário adquire logo e fica obrigado. A condição não obriga ninguém: limita-se a subordinar os efeitos a um facto futuro e incerto.'],
+    ['Cláusula penal', 'Acordo pelo qual as partes fixam antecipadamente a indemnização exigível em caso de incumprimento (art. 810.º, n.º 1, do CC). Está sujeita às formalidades da obrigação principal e é nula se esta o for (n.º 2).'],
+    ['Redução equitativa', 'O tribunal pode reduzir a cláusula penal manifestamente excessiva, mesmo por causa superveniente, e é nula qualquer estipulação que o impeça (art. 812.º, n.º 1, do CC). Também pode reduzi-la se a obrigação foi parcialmente cumprida (n.º 2).'],
+    ['Alteração das circunstâncias', 'Se o quadro de facto em que as partes basearam a decisão de contratar mudar de forma anormal, a parte lesada pode pedir a resolução ou a modificação do contrato. Exige-se que mantê-lo afete gravemente a boa-fé e que o risco não esteja coberto pelo próprio contrato (art. 437.º, n.º 1, do CC).']
+  ],
+  regime: [
+    ['Requisitos da alteração das circunstâncias', 'Alteração anormal e imprevisível da base do negócio; lesão grave para uma das partes, tal que exigir o cumprimento contrarie a boa-fé; e risco não assumido no contrato. Requerida a resolução, a outra parte pode opor-se, aceitando a modificação (art. 437.º, n.º 2, do CC).', 'Uma pandemia ou uma subida brutal e imprevisível de custos podem preenchê-los; a normal variação de preços, não.'],
+    ['Base do negócio desde o início', 'Se as partes estavam em erro sobre essas circunstâncias logo no momento da celebração, o caminho é o mesmo, por remissão do art. 252.º, n.º 2, do CC.', ''],
+    ['Funções da cláusula penal', 'Pode ter uma função indemnizatória (fixar o dano), compulsória (pressionar o devedor a cumprir) ou ambas. A qualificação depende da interpretação do contrato e pesa na apreciação do excesso.', ''],
+    ['Incumprimento do encargo', 'O cumprimento dos encargos pode ser exigido pelo doador, pelos seus herdeiros ou por outros interessados (art. 965.º do CC). Em certos casos, o incumprimento permite resolver a doação.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Condição', 'Termo', 'Modo'], linhas: [
+    ['Facto', 'Futuro e incerto', 'Futuro e certo', 'Encargo do beneficiário'],
+    ['Suspende os efeitos?', 'Pode suspender ou resolver', 'Pode suspender ou fazer cessar', 'Não'],
+    ['Obriga alguém?', 'Não', 'Não', 'Sim'],
+    ['Onde surge', 'Qualquer negócio', 'Qualquer negócio', 'Liberalidades']
+  ] },
+  exemplo: ['Elisa contrata com a empresa Fénix, Lda., a construção da sua moradia até junho. Fixam que, por cada dia de atraso, a empresa paga 2 000 euros. A obra atrasa-se 60 dias, e Elisa exige 120 000 euros, quando a moradia custou 200 000.',
+    'A cláusula é uma cláusula penal (art. 810.º do CC): fixa antecipadamente a indemnização pelo atraso. É válida, porque as partes a acordaram livremente.',
+    'O montante, porém, parece manifestamente excessivo face ao valor da obra e ao dano provável de Elisa. A Fénix pode pedir ao tribunal a sua redução segundo a equidade (art. 812.º do CC), e essa faculdade não pode ser afastada por acordo. Se o atraso resultasse de um facto anormal e imprevisível que afetasse a base do contrato, poderia ainda discutir-se a adaptação do contrato à nova realidade (art. 437.º do CC).'],
+  erros: [
+    'Confundir modo com condição suspensiva.',
+    'Achar que a cláusula penal nunca pode ser reduzida por ter sido aceite.',
+    'Invocar a alteração das circunstâncias para riscos normais do contrato.'
+  ],
+  artigos: ['art. 252.º do CC', 'art. 437.º do CC', 'art. 810.º do CC', 'art. 811.º do CC', 'art. 812.º do CC', 'art. 963.º do CC', 'art. 965.º do CC']
+};
+
+/* complemento à invalidade: redução, redução teleológica e conversão */
+if (GUIAS.tgdc.inval && GUIAS.tgdc.inval.regime) {
+  GUIAS.tgdc.inval.regime.push(
+    ['Quando surge um problema de redução', 'Quando a invalidade atinge só uma parte do negócio, como uma cláusula nula numa venda válida. O critério legal é a vontade hipotética das partes: a parte sã mantém-se, a menos que se prove que, sem a parte inválida, as partes não teriam contratado (art. 292.º do CC). O ónus de provar essa vontade cabe a quem pretende a invalidade total.', ''],
+    ['Redução teleológica', 'Há casos em que a finalidade da norma violada impõe a manutenção do negócio reduzido, mesmo contra a vontade hipotética das partes. Por exemplo, juros usurários reduzidos ao máximo legal (art. 1146.º do CC), ou uma cláusula abusiva expurgada de um contrato com consumidores. A lei quer proteger a parte mais fraca, e invalidar todo o negócio prejudicá-la-ia.', 'A redução deixa então de depender da vontade hipotética e passa a obedecer ao fim da norma.'],
+    ['Redução e conversão', 'Na redução, o negócio mantém-se o mesmo, só que amputado da parte inválida. Na conversão, o negócio inválido aproveita-se como outro negócio, de tipo ou conteúdo distinto, cujos requisitos de substância e de forma nele se encontrem, desde que o objetivo das partes leve a crer que o teriam escolhido caso conhecessem a invalidade (art. 293.º do CC).', 'Exemplo de conversão: uma compra e venda de imóvel feita por documento particular, nula por falta de forma, pode valer como contrato-promessa, se tiver a forma deste e for essa a vontade presumível das partes.']
+  );
+  if (GUIAS.tgdc.inval.artigos) ['art. 292.º do CC', 'art. 293.º do CC', 'art. 1146.º do CC'].forEach(function (a) { if (GUIAS.tgdc.inval.artigos.indexOf(a) < 0) GUIAS.tgdc.inval.artigos.push(a); });
+}
 
 /* Matéria explicada — Direito do Trabalho (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
@@ -21471,6 +21890,7 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-tgdc2', data: '2026-11-29', tit: 'Teoria Geral do Direito Civil alargada', txt: 'Nove temas novos (direitos de personalidade, maior acompanhado, património, factos e classificação dos negócios, aquisição de direitos, formação do contrato, outras perturbações da declaração, objeto negocial e usura, cláusulas acessórias), redução teleológica e conversão, três casos práticos e 36 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-reais2', data: '2026-11-29', tit: 'Direitos Reais alargados e custas processuais', txt: 'Sete temas novos em Direitos Reais (coisas e animais, princípios estruturantes, os três terceiros protegidos, efeitos da posse, sistemas de transmissão, defesa da propriedade e propriedade fiduciária), três casos práticos e 27 perguntas. Em Processo Civil, um tema novo sobre custas processuais e a citação eletrónica.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-ied2', data: '2026-11-28', tit: 'Introdução ao Direito alargada', txt: 'Seis temas novos (direito objetivo e subjetivo, Estado, relação jurídica e pessoas, técnica legislativa, meios de tutela e aplicação da lei no tempo), três casos práticos e 33 perguntas, seguindo o programa da cadeira.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-ano1', data: '2026-11-28', tit: 'Novas cadeiras do 1.º ano e reforço geral', txt: 'História do Direito, Direito Romano, Economia Política e Ciência Política com matéria explicada, casos e perguntas; novo guia de Família sobre filiação, parentesco e alimentos; mais casos e perguntas em Constitucional, Internacional Privado, Bancário e Prática Judiciária.', go: 'guias', bt: 'Ver a matéria' },
@@ -23264,7 +23684,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='525f2e59e2cb';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='525e8f6e4408';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
