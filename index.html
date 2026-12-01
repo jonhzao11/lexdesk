@@ -3502,6 +3502,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   [  ['parte', 'Contratos com parte fraca: consumo, trabalho e seguros'], ['cip', 'Culpa in contrahendo e Roma II'], ['capac', 'Capacidade nos contratos internacionais'], ['conj', 'Relações entre cônjuges e regime de bens']].forEach(function (t) { if (!TEMAS.dipr.some(function (x) { return x[0] === t[0]; })) TEMAS.dipr.push(t); });
   DISC.dpa = { nome: 'Direito Processual Administrativo', curto: 'Processual Administrativo', chave: ['processual administrativo', 'contencioso administrativo', 'cpta', 'etaf'] };
   TEMAS.dpa = [['ambito', 'Âmbito da jurisdição administrativa'], ['organ', 'Organização e competência dos tribunais'], ['pressup', 'Tutela efetiva, formas de processo e legitimidade'], ['impug', 'Impugnação de atos administrativos'], ['condena', 'Condenação à prática de ato devido'], ['normas', 'Contencioso de normas'], ['urgentes', 'Processos urgentes: eleitoral, massa e pré-contratual'], ['intim', 'Intimações'], ['cautel', 'Providências cautelares'], ['recursos', 'Recursos jurisdicionais']];
+  DISC.cons = { nome: 'Direito do Consumo', curto: 'Consumo', chave: ['direito do consumo', 'direito do consumidor', 'consumidor', 'ldc', 'cláusulas contratuais gerais'] };
+  TEMAS.cons = [['nocao', 'Fontes, consumidor e direitos'], ['info', 'Informação e interesses económicos'], ['ccg', 'Cláusulas contratuais gerais'], ['pcd', 'Práticas comerciais desleais'], ['dist', 'Contratos à distância e fora do estabelecimento'], ['venda', 'Venda de bens móveis de consumo'], ['imov', 'Imóveis, produtor, garantia comercial e plataformas'], ['spe', 'Serviços públicos essenciais'], ['credito', 'Crédito aos consumidores'], ['tutela', 'Tutela coletiva e resolução de litígios']];
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -5967,6 +5969,110 @@ var CASOS_MODELO = {
   ['Recurso per saltum', 'dpa', 'Recurso direto do TAC para o STA em questões de direito de valor elevado (art. 151.º do CPTA).']
 ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 
+/* ---------- DIREITO DO CONSUMO: casos práticos e questões (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'cons', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-cons1', 'O telemóvel comprado online e a avaria ao 25.º mês',
+    'A Leonor, estudante, comprou em 2 de maio, no site da «TecnoMais, Lda.», um telemóvel por 600 €, recebido em 6 de maio. No checkout, o botão final dizia apenas «Continuar». As condições gerais, acessíveis por uma ligação no rodapé, diziam que «as devoluções só são aceites com troca por vale de compras» e que «a garantia é exclusivamente a do fabricante». Em 15 de maio a Leonor pediu a devolução por email, por ter encontrado o mesmo modelo mais barato. Imagine, em alternativa, que ficou com o telemóvel e que, ao 25.º mês, a bateria deixou de carregar.',
+    ['A Leonor ficou vinculada ao contrato?', 'Podia devolver o telemóvel em 15 de maio? Em que condições?', 'As cláusulas das condições gerais são válidas?', 'Na hipótese alternativa, que direitos tem quanto à bateria e a quem os pode exigir?'],
+    ['Botão de encomenda (art. 5.º da LCD).', 'Livre resolução (arts. 10.º a 13.º da LCD).', 'CCG e nulidade de proteção (DL n.º 446/85; art. 16.º da LDC).', 'Conformidade, prazo e ónus da prova (art. 12.º do DL n.º 84/2021, art. 13.º do DL n.º 84/2021, art. 15.º do DL n.º 84/2021 e art. 40.º do DL n.º 84/2021).'],
+    [['Trata-se de um contrato celebrado à distância (art. 3.º da LCD, alínea h)). Na venda online, o botão final tem de indicar de forma inequívoca que a encomenda implica obrigação de pagar (art. 5.º da LCD, n.º 4). A expressão «Continuar» não cumpre este requisito, pelo que a Leonor não fica vinculada ao contrato (art. 5.º, n.º 9). Ainda assim, convém analisar os restantes direitos, caso se entenda que houve vinculação.'],
+      ['Sim. O prazo de livre resolução é de 14 dias a contar da posse física do bem (art. 10.º da LCD, n.º 1, alínea b)): começou a 6 de maio. A declaração por email, em 15 de maio, foi tempestiva e não precisa de motivo (arts. 10.º e 11.º). A loja deve reembolsar tudo o que recebeu, incluindo a entrega normal, em 14 dias e pelo mesmo meio de pagamento, sob pena de devolução em dobro (art. 12.º da LCD). A Leonor devolve o telemóvel em 14 dias e paga o custo da devolução se tiver sido informada disso (art. 13.º).'],
+      ['Não. A troca obrigatória por vale contraria o direito de reembolso e é nula por impor uma penalização ao exercício da livre resolução (art. 11.º da LCD, n.º 7). Afastar a garantia legal do vendedor exclui direitos imperativos do consumidor e é nulo (art. 16.º da LDC; art. 21.º do DL n.º 446/85, alínea d)). Além disso, cláusulas apenas acessíveis por uma ligação discreta podem considerar-se não comunicadas e, por isso, excluídas do contrato (art. 5.º do DL n.º 446/85 e art. 8.º do DL n.º 446/85).'],
+      ['A falta de conformidade manifesta-se dentro dos três anos de responsabilidade do vendedor (art. 12.º do DL n.º 84/2021, n.º 1). Como já passaram dois anos, deixa de funcionar a presunção: a Leonor terá de provar que o defeito existia na entrega, por exemplo através de perícia (art. 13.º, n.os 1 e 4). Provado isso, pode exigir a reparação ou a substituição e, se falharem, a redução do preço ou a resolução (art. 15.º). Pode também dirigir-se diretamente ao produtor para obter a reparação ou a substituição (art. 40.º).']]);
+
+  C('caso-cons2', 'O ginásio, a operadora e a fatura da água',
+    'O Simão celebrou com um ginásio um contrato de adesão em que se lia, em letra minúscula, que o ginásio «não responde por quaisquer danos sofridos pelos sócios» e que o contrato se renova por 12 meses «salvo oposição comunicada com 90 dias de antecedência». Celebrou ainda um contrato de internet com uma operadora que, meses depois, lhe suspendeu também o serviço de televisão por falta de pagamento de um telemóvel incluído na mesma fatura. Por fim, recebeu da empresa municipal de água uma fatura de 480 € referente a consumos de há oito meses, nunca faturados por erro do contador.',
+    ['As cláusulas do ginásio são válidas?', 'A operadora podia suspender o serviço de televisão?', 'O Simão tem de pagar a fatura da água?', 'Como pode resolver estes litígios sem recorrer aos tribunais judiciais?'],
+    ['CCG proibidas (art. 18.º do DL n.º 446/85, art. 21.º do DL n.º 446/85 e art. 22.º do DL n.º 446/85).', 'Suspensão de serviços (art. 5.º da LSPE).', 'Prescrição e caducidade (art. 10.º da LSPE).', 'Arbitragem necessária e RAL (art. 15.º da LSPE; Lei RAL).'],
+    [['A exclusão total de responsabilidade abrange danos à integridade física e danos por dolo ou culpa grave, o que é absolutamente proibido (art. 18.º do DL n.º 446/85, alíneas a) e c)). A letra de tamanho inferior ao mínimo legal torna a cláusula também proibida (art. 21.º, alínea i)). Quanto à renovação, o prazo de oposição de 90 dias pode considerar-se excessivamente distante do termo num contrato anual (art. 22.º, n.º 1, alínea h)), dependendo do quadro negocial padronizado. As cláusulas proibidas são nulas (art. 12.º) e o Simão pode manter o contrato sem elas (art. 13.º).'],
+      ['A suspensão de um serviço público essencial por falta de pagamento de outro, ainda que incluído na mesma fatura, é proibida, salvo se forem funcionalmente indissociáveis (art. 5.º da LSPE, n.º 4). Internet, televisão e telemóvel não são, em regra, indissociáveis. Além disso, mesmo para o serviço em dívida, a suspensão exige advertência escrita com pelo menos 20 dias de antecedência (n.º 2) e, nas comunicações eletrónicas, as regras próprias desse setor.'],
+      ['Não. Tratando-se de consumos efetivos mas não faturados por erro do prestador, aplica-se o regime da prescrição de seis meses do direito ao preço (art. 10.º da LSPE, n.º 1); se o Simão tivesse pago um valor inferior ao devido, o direito à diferença caducaria seis meses após o pagamento (n.º 2). Decorridos oito meses, pode invocar a prescrição. O ónus da prova das comunicações cabe ao prestador (art. 11.º).'],
+      ['Pode apresentar reclamação no livro de reclamações e recorrer a um centro de arbitragem de conflitos de consumo, onde o procedimento é gratuito ou de custo reduzido e não exige advogado (art. 10.º da Lei RAL). Nos litígios com a operadora e a empresa de água, por serem serviços públicos essenciais, a escolha da arbitragem pelo Simão obriga o prestador a aceitar (art. 15.º da LSPE, n.º 1), e suspende os prazos do art. 10.º (n.º 2).']]);
+
+  C('caso-cons3', 'O carro financiado e a promoção enganosa',
+    'Num stand, o Fausto viu um anúncio: «Último dia! Carro usado com 50% de desconto — de 20.000 € por 10.000 €». O vendedor insistiu durante duas horas, dizendo que «se saísse sem assinar perderia a oportunidade para sempre». O Fausto assinou a compra e um contrato de crédito de 10.000 € com uma financeira parceira do stand, com uma TAEG muito acima das médias publicadas. Soube depois que o carro nunca tinha sido anunciado por 20.000 € e que a promoção se repetia todas as semanas. Três dias depois da entrega, o carro deixou de arrancar por avaria na caixa de velocidades.',
+    ['Que práticas comerciais estão em causa e que direitos tem o Fausto?', 'Pode desistir do crédito? E qual o efeito sobre a compra?', 'Que consequência tem a TAEG excessiva?', 'Que pode exigir quanto à avaria?'],
+    ['Ações enganosas e práticas agressivas (art. 7.º do DL n.º 57/2008, art. 8.º do DL n.º 57/2008, art. 11.º do DL n.º 57/2008, art. 12.º do DL n.º 57/2008 e art. 14.º do DL n.º 57/2008).', 'Livre revogação e crédito coligado (art. 17.º do DL n.º 133/2009 e art. 18.º do DL n.º 133/2009).', 'Usura (art. 28.º do DL n.º 133/2009).', 'Direito de rejeição e hierarquia (art. 15.º do DL n.º 84/2021 e art. 16.º do DL n.º 84/2021).'],
+    [['O anúncio de um desconto sobre um preço nunca praticado é uma ação enganosa quanto à existência de uma vantagem de preço (art. 7.º do DL n.º 57/2008, n.º 1, alínea d)). A falsa urgência («último dia», repetida todas as semanas) integra as práticas enganosas em qualquer circunstância (art. 8.º, alínea i)). A insistência prolongada para impedir a reflexão pode ser prática agressiva por assédio (art. 11.º). O Fausto tem direito à redução adequada do preço ou à resolução do contrato, e a indemnização (art. 14.º).'],
+      ['Sim. Tem 14 dias de calendário para revogar o contrato de crédito sem indicar motivo (art. 17.º do DL n.º 133/2009). Como o crédito foi concedido em cooperação com o vendedor para financiar aquela compra, é um contrato coligado: a revogação ou invalidade de um repercute-se no outro, e o incumprimento do vendedor pode ser oposto ao credor (art. 18.º).'],
+      ['Se a TAEG exceder os limites de usura do trimestre, divulgados pelo Banco de Portugal, o contrato é usurário e a TAEG considera-se automaticamente reduzida para metade do limite máximo, sem prejuízo de responsabilidade criminal (art. 28.º do DL n.º 133/2009, n.os 1, 2 e 6).'],
+      ['A falta de conformidade manifestou-se nos primeiros 30 dias após a entrega: o Fausto pode exercer o direito de rejeição e pedir logo a substituição do carro ou a resolução do contrato (art. 16.º do DL n.º 84/2021). Sendo um carro usado, o prazo de responsabilidade pode ter sido reduzido por acordo a 18 meses, mas isso não afeta a avaria ocorrida em três dias (art. 12.º, n.º 3). Resolvida a compra, a resolução repercute-se no crédito coligado (art. 18.º do DL n.º 133/2009, n.º 2).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'cons', t: t, q: q, o: o, a: 0, e: e }); }
+  N('nocao', 'csq1', 'Para a LDC, é consumidor quem adquire bens ou serviços:', ['Destinados a uso não profissional, a quem exerce profissionalmente uma atividade económica', 'Para revenda', 'A qualquer pessoa, profissional ou não', 'Apenas a entidades públicas'], 'Art. 2.º da LDC, n.º 1.');
+  N('nocao', 'csq2', 'No DL n.º 84/2021, o consumidor é:', ['Uma pessoa singular que atua fora da sua atividade profissional', 'Qualquer pessoa coletiva', 'Qualquer comprador', 'Apenas quem compra imóveis'], 'Art. 2.º do DL n.º 84/2021, alínea g).');
+  N('nocao', 'csq3', 'A nulidade das cláusulas que restringem direitos atribuídos pela LDC pode ser invocada:', ['Apenas pelo consumidor ou pelos seus representantes', 'Por qualquer interessado', 'Só pelo profissional', 'Só pelo Ministério Público'], 'Art. 16.º da LDC, n.º 2.');
+  N('nocao', 'csq4', 'Uma venda de bicicleta entre dois particulares rege-se:', ['Pelo regime geral do CC', 'Pelo DL n.º 84/2021', 'Pela LDC', 'Pela LCD'], 'Falta o profissional: art. 2.º da LDC.');
+  N('nocao', 'csq5', 'A LDC abrange também os bens e serviços fornecidos:', ['Pela Administração Pública e por concessionárias de serviços públicos', 'Apenas por empresas privadas', 'Só por comerciantes registados', 'Apenas por particulares'], 'Art. 2.º da LDC, n.º 2.');
+  N('info', 'csq6', 'O consumidor que recebe bens que não encomendou:', ['Não tem de pagar nem de os devolver', 'Tem de os devolver em 14 dias', 'Tem de pagar se não os devolver', 'Responde pelo seu perecimento'], 'Art. 9.º da LDC, n.º 4.');
+  N('info', 'csq7', 'Perante informação insuficiente que comprometa a utilização do bem, o consumidor pode retratar-se em:', ['Sete dias úteis', '14 dias', '30 dias', 'Um ano'], 'Art. 8.º da LDC, n.º 4.');
+  N('info', 'csq8', 'Condicionar a venda de um bem à compra de outro é:', ['Proibido', 'Permitido se informado', 'Permitido em promoções', 'Obrigatório nos serviços essenciais'], 'Art. 9.º da LDC, n.º 6.');
+  N('info', 'csq9', 'A redução deliberada da vida útil de um bem para estimular a sua substituição é:', ['Proibida', 'Permitida', 'Permitida nos bens digitais', 'Apenas uma contraordenação leve'], 'Art. 9.º da LDC, n.º 7.');
+  N('ccg', 'csq10', 'As CCG que não foram devidamente comunicadas ao aderente:', ['Consideram-se excluídas do contrato singular', 'São válidas', 'Tornam nulo todo o contrato', 'São anuláveis em um ano'], 'Art. 8.º do DL n.º 446/85, alínea a).');
+  N('ccg', 'csq11', 'O ónus da prova da comunicação adequada das CCG cabe:', ['A quem as submete a outrem', 'Ao aderente', 'Ao tribunal', 'A ambos'], 'Art. 5.º do DL n.º 446/85, n.º 3.');
+  N('ccg', 'csq12', 'Na dúvida, uma CCG ambígua tem o sentido:', ['Mais favorável ao aderente', 'Mais favorável ao predisponente', 'Que o juiz escolher livremente', 'Literal'], 'Art. 11.º do DL n.º 446/85, n.º 2.');
+  N('ccg', 'csq13', 'A cláusula que exclui a responsabilidade por danos à saúde das pessoas é:', ['Absolutamente proibida', 'Relativamente proibida', 'Válida se aceite', 'Válida entre empresários'], 'Art. 18.º do DL n.º 446/85, alínea a).');
+  N('ccg', 'csq14', 'Nas relações com consumidores, aplicam-se as proibições:', ['As quatro listas: arts. 18.º e 19.º e ainda 21.º e 22.º', 'Apenas dos arts. 18.º e 19.º', 'Apenas dos arts. 21.º e 22.º', 'Apenas da cláusula geral'], 'Art. 20.º do DL n.º 446/85.');
+  N('ccg', 'csq15', 'Sendo nula uma CCG, o aderente pode:', ['Optar por manter o contrato, aplicando-se as normas supletivas', 'Apenas pedir a nulidade total', 'Exigir uma nova cláusula do predisponente', 'Nada fazer'], 'Art. 13.º do DL n.º 446/85.');
+  N('ccg', 'csq16', 'A ação inibitória contra CCG:', ['Pode ser proposta mesmo que as cláusulas não estejam incluídas em contratos concretos', 'Exige um contrato já celebrado', 'Só pode ser proposta pelo aderente', 'Prescreve em seis meses'], 'Art. 25.º da LCCG.');
+  N('pcd', 'csq17', 'Na avaliação da deslealdade de uma prática comercial usa-se como referência:', ['O consumidor médio ou o membro médio do grupo visado', 'O consumidor mais desatento', 'O profissional médio', 'O juiz'], 'Art. 5.º do DL n.º 57/2008, n.º 2.');
+  N('pcd', 'csq18', 'Uma prática que consta da lista de ações enganosas «em qualquer circunstância»:', ['É desleal sem necessidade de avaliar o caso concreto', 'Só é desleal se causar dano', 'Exige prova de dolo', 'É lícita se informada'], 'Arts. 6.º, alínea c), e 8.º do DL n.º 57/2008.');
+  N('pcd', 'csq19', 'O consumidor que contratou por efeito de uma prática desleal tem direito a:', ['Redução adequada do preço ou resolução do contrato', 'Apenas indemnização', 'Apenas anulação por erro', 'Nada, salvo dolo'], 'Art. 14.º do DL n.º 57/2008, n.º 1.');
+  N('pcd', 'csq20', 'É prática agressiva aquela que, por assédio, coação ou influência indevida:', ['Limita significativamente a liberdade de escolha do consumidor', 'Apresenta o preço com IVA', 'Oferece descontos', 'Usa publicidade comparativa'], 'Art. 11.º do DL n.º 57/2008, n.º 1.');
+  N('pcd', 'csq21', 'A violação das proibições de práticas comerciais desleais constitui:', ['Contraordenação económica grave', 'Crime de burla', 'Mera irregularidade', 'Ilícito disciplinar'], 'Art. 21.º do DL n.º 57/2008, n.º 1.');
+  N('pcd', 'csq22', 'Podem propor ação inibitória contra práticas comerciais desleais:', ['Qualquer pessoa com interesse legítimo, incluindo concorrentes', 'Apenas o Ministério Público', 'Apenas o consumidor lesado', 'Apenas a ASAE'], 'Art. 16.º do DL n.º 57/2008.');
+  N('dist', 'csq23', 'O prazo regra de livre resolução nos contratos à distância é de:', ['14 dias', '7 dias úteis', '30 dias', '12 meses'], 'Art. 10.º da LCD, n.º 1.');
+  N('dist', 'csq24', 'Nos contratos celebrados no domicílio do consumidor, o prazo de livre resolução é de:', ['30 dias', '14 dias', '7 dias', '60 dias'], 'Art. 10.º da LCD, n.º 1, e art. 3.º, alínea i), subalínea ii).');
+  N('dist', 'csq25', 'Na compra e venda à distância, o prazo de livre resolução conta-se:', ['Da aquisição da posse física dos bens', 'Da encomenda', 'Do pagamento', 'Da emissão da fatura'], 'Art. 10.º da LCD, n.º 1, alínea b).');
+  N('dist', 'csq26', 'Se o consumidor não for informado do direito de livre resolução, o prazo:', ['Prolonga-se por 12 meses após o fim do prazo inicial', 'Não começa a correr nunca', 'Reduz-se a 7 dias', 'Mantém-se inalterado'], 'Art. 10.º da LCD, n.º 2.');
+  N('dist', 'csq27', 'Exercida a livre resolução, o profissional deve reembolsar o consumidor em:', ['14 dias, sob pena de devolver em dobro', '30 dias', '60 dias', 'Um ano'], 'Art. 12.º da LCD, n.os 1 e 6.');
+  N('dist', 'csq28', 'O reembolso por vale de compras após livre resolução:', ['Só é admissível com acordo expresso do consumidor', 'É sempre admissível', 'É obrigatório', 'É a regra nos sites'], 'Art. 12.º da LCD, n.º 2.');
+  N('dist', 'csq29', 'Em regra, não há direito de livre resolução na compra de:', ['Bens feitos segundo as especificações do consumidor', 'Roupa', 'Eletrodomésticos', 'Livros'], 'Art. 17.º da LCD, n.º 1, alínea c).');
+  N('dist', 'csq30', 'Se o botão de encomenda online não indicar inequivocamente a obrigação de pagar:', ['O consumidor não fica vinculado', 'O contrato é anulável em 14 dias', 'O preço é reduzido a metade', 'Nada acontece'], 'Art. 5.º da LCD, n.os 4 e 9.');
+  N('venda', 'csq31', 'O vendedor profissional responde pelas faltas de conformidade de bens móveis que se manifestem em:', ['Três anos a contar da entrega', 'Dois anos', 'Seis meses', 'Cinco anos'], 'Art. 12.º do DL n.º 84/2021, n.º 1.');
+  N('venda', 'csq32', 'A falta de conformidade que se manifeste nos primeiros dois anos:', ['Presume-se existente à data da entrega', 'Tem de ser provada pelo consumidor', 'Não releva', 'Só é relevante se denunciada em 30 dias'], 'Art. 13.º do DL n.º 84/2021, n.º 1.');
+  N('venda', 'csq33', 'Nos bens móveis usados, o prazo de responsabilidade pode ser reduzido por acordo a:', ['18 meses, salvo bens recondicionados', '6 meses', '1 ano em qualquer caso', 'Não pode ser reduzido'], 'Art. 12.º do DL n.º 84/2021, n.º 3.');
+  N('venda', 'csq34', 'Perante a falta de conformidade, o consumidor deve começar, em regra, por exigir:', ['A reparação ou a substituição', 'A resolução', 'A redução do preço', 'Uma indemnização'], 'Art. 15.º do DL n.º 84/2021, n.os 2 a 4.');
+  N('venda', 'csq35', 'Se a falta de conformidade surgir nos 30 dias após a entrega, o consumidor pode:', ['Pedir logo a substituição ou a resolução', 'Apenas pedir reparação', 'Apenas pedir redução', 'Nada'], 'Art. 16.º do DL n.º 84/2021.');
+  N('venda', 'csq36', 'A reparação deve ser feita, em regra, num prazo não superior a:', ['30 dias', '15 dias', '60 dias', '90 dias'], 'Art. 18.º do DL n.º 84/2021, n.º 3.');
+  N('venda', 'csq37', 'Cada reparação confere ao bem uma garantia adicional de:', ['Seis meses, até quatro reparações', 'Três meses, sem limite', 'Um ano', 'Nenhuma'], 'Art. 18.º do DL n.º 84/2021, n.º 4.');
+  N('venda', 'csq38', 'Os direitos do consumidor na venda de bens móveis caducam:', ['Dois anos após a comunicação da falta de conformidade', 'Seis meses após a entrega', 'Um ano após a compra', 'Nunca'], 'Art. 17.º do DL n.º 84/2021, n.º 1.');
+  N('venda', 'csq39', 'O consumidor não tem direito à resolução se o profissional provar que a falta de conformidade é:', ['Mínima', 'Grave', 'Oculta', 'Reiterada'], 'Art. 15.º do DL n.º 84/2021, n.º 6.');
+  N('imov', 'csq40', 'Nos imóveis vendidos a consumidores, o prazo para faltas em elementos estruturais é de:', ['10 anos', '5 anos', '3 anos', '20 anos'], 'Art. 23.º do DL n.º 84/2021, n.º 1, alínea a).');
+  N('imov', 'csq41', 'Nos imóveis, as restantes faltas de conformidade respondem durante:', ['5 anos', '10 anos', '2 anos', '1 ano'], 'Art. 23.º do DL n.º 84/2021, n.º 1, alínea b).');
+  N('imov', 'csq42', 'Os direitos do consumidor de imóvel caducam:', ['Três anos após a comunicação da falta de conformidade', 'Um ano após a entrega', 'Cinco anos após a escritura', 'Nunca'], 'Art. 25.º do DL n.º 84/2021, n.º 1.');
+  N('imov', 'csq43', 'O consumidor pode exigir diretamente ao produtor:', ['A reparação ou a substituição do bem', 'Apenas a resolução', 'Apenas a redução do preço', 'Nada'], 'Art. 40.º do DL n.º 84/2021, n.º 1.');
+  N('imov', 'csq44', 'A plataforma online que exerça influência predominante na celebração do contrato:', ['Responde solidariamente pela falta de conformidade', 'Nunca responde', 'Responde só por dolo', 'Responde apenas perante o vendedor'], 'Art. 44.º do DL n.º 84/2021, n.º 1.');
+  N('spe', 'csq45', 'O direito ao preço de um serviço público essencial prescreve em:', ['Seis meses após a prestação', 'Cinco anos', 'Um ano', 'Vinte anos'], 'Art. 10.º da LSPE, n.º 1.');
+  N('spe', 'csq46', 'A suspensão do serviço por mora do utente exige advertência escrita com antecedência mínima de:', ['20 dias', '8 dias', '30 dias úteis', '5 dias'], 'Art. 5.º da LSPE, n.º 2.');
+  N('spe', 'csq47', 'A cobrança de consumos mínimos nos serviços públicos essenciais é:', ['Proibida', 'Permitida', 'Permitida só na água', 'Obrigatória'], 'Art. 8.º da LSPE, n.º 1.');
+  N('spe', 'csq48', 'Se o utente pessoa singular optar pela arbitragem de um centro de consumo, o prestador:', ['Fica sujeito a ela (arbitragem necessária)', 'Pode recusar', 'Só aceita se o valor for superior a 5.000 €', 'Tem de propor ação judicial'], 'Art. 15.º da LSPE, n.º 1.');
+  N('spe', 'csq49', 'É utente, para a LSPE:', ['Qualquer pessoa, singular ou coletiva, que receba o serviço', 'Só a pessoa singular', 'Só o proprietário do imóvel', 'Só o consumidor da LDC'], 'Art. 1.º da LSPE, n.º 3.');
+  N('credito', 'csq50', 'O consumidor pode revogar livremente um contrato de crédito ao consumo no prazo de:', ['14 dias de calendário', '7 dias úteis', '30 dias', '3 meses'], 'Art. 17.º do DL n.º 133/2009, n.º 1.');
+  N('credito', 'csq51', 'O regime do crédito aos consumidores aplica-se, em regra, a créditos entre:', ['200 € e 75.000 €', '100 € e 50.000 €', '500 € e 100.000 €', 'Qualquer valor'], 'Art. 2.º do DL n.º 133/2009, n.º 1, alínea c).');
+  N('credito', 'csq52', 'A revogação do contrato de compra e venda coligado:', ['Repercute-se no contrato de crédito', 'Não tem efeito no crédito', 'Obriga a pagar o crédito de imediato', 'Só produz efeitos com acordo do credor'], 'Art. 18.º do DL n.º 133/2009, n.º 2.');
+  N('credito', 'csq53', 'A comissão de reembolso antecipado, havendo mais de um ano até ao termo, não pode exceder:', ['0,5% do capital reembolsado', '2%', '1%', '0,25% em qualquer caso'], 'Art. 19.º do DL n.º 133/2009, n.º 4.');
+  N('credito', 'csq54', 'É usurário o contrato de crédito cuja TAEG exceda a TAEG média do trimestre anterior em:', ['Um quarto', 'Metade', 'O dobro', 'Dez por cento'], 'Art. 28.º do DL n.º 133/2009, n.º 1.');
+  N('tutela', 'csq55', 'A ação inibitória da LDC destina-se a:', ['Impedir, corrigir ou pôr termo a práticas lesivas', 'Obter apenas indemnização', 'Anular contratos individuais', 'Punir criminalmente'], 'Art. 10.º da LDC, n.º 1.');
+  N('tutela', 'csq56', 'Os procedimentos das entidades de RAL devem ser decididos, em regra, em:', ['90 dias após a reclamação completa', '30 dias', '6 meses', '1 ano'], 'Art. 10.º da Lei RAL, n.º 5.');
+  N('tutela', 'csq57', 'Nos procedimentos de RAL, as partes:', ['Não têm de recorrer a advogado', 'Têm de constituir advogado', 'Só podem ser representadas pelo MP', 'Não podem ser acompanhadas'], 'Art. 10.º da Lei RAL, n.º 2.');
+  N('tutela', 'csq58', 'Têm legitimidade para as ações de defesa do consumidor, além dos lesados:', ['Associações de consumidores, o Ministério Público e a Direção-Geral do Consumidor', 'Apenas a ASAE', 'Apenas os tribunais', 'Só o Provedor de Justiça'], 'Art. 13.º da LDC.');
+})();
+
+[
+  ['Consumidor', 'cons', 'Quem adquire bens ou serviços para uso não profissional a quem atua profissionalmente (art. 2.º da LDC).'],
+  ['Cláusulas contratuais gerais', 'cons', 'Cláusulas pré-elaboradas, sem negociação individual, que o aderente se limita a aceitar (art. 1.º do DL n.º 446/85).'],
+  ['Prática comercial desleal', 'cons', 'Prática contrária à diligência profissional que distorce o comportamento económico do consumidor médio (art. 5.º do DL n.º 57/2008).'],
+  ['Livre resolução', 'cons', 'Direito de desistir de um contrato à distância ou fora do estabelecimento sem indicar motivo (art. 10.º da LCD).'],
+  ['Falta de conformidade', 'cons', 'Desconformidade do bem com o contrato e com o que o consumidor pode razoavelmente esperar (arts. 5.º a 9.º do DL n.º 84/2021).'],
+  ['Direito de rejeição', 'cons', 'Faculdade de pedir logo substituição ou resolução se o defeito surgir nos 30 dias após a entrega (art. 16.º do DL n.º 84/2021).'],
+  ['Serviços públicos essenciais', 'cons', 'Água, energia, gás, comunicações eletrónicas, correios, saneamento, resíduos e transporte de passageiros (art. 1.º da LSPE).'],
+  ['Arbitragem necessária', 'cons', 'Arbitragem a que o prestador de serviço essencial fica sujeito se o utente a escolher (art. 15.º da LSPE).'],
+  ['Contrato de crédito coligado', 'cons', 'Crédito ligado a uma compra financiada, cujo destino depende do contrato de compra (art. 18.º do DL n.º 133/2009).']
+].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
+
 /* ---------- CADEIRAS DO 1.º ANO: casos e exercícios com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
 (function () {
   function C(d, id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
@@ -8183,7 +8289,7 @@ GUIAS.ce.cv = {
   sub: 'Noção de compra e venda, forma, efeitos reais e obrigacionais, momento da transferência do risco, reserva de propriedade e falta de pagamento do preço.',
   ideia: 'A compra e venda é o contrato típico de troca de uma coisa (ou de outro direito) por dinheiro (art. 874.º do CC). No direito português vigora o princípio da consensualidade: a propriedade passa para o comprador por mero efeito do contrato, sem necessidade de entrega (art. 408.º, n.º 1, e art. 879.º do CC, alínea a)). Ao lado deste efeito real nascem duas obrigações: entregar a coisa e pagar o preço. Perceber esta dupla natureza é a chave para resolver quase todos os casos práticos da disciplina.',
   conceitos: [
-    ['Noção', 'Contrato em que alguém aliena a propriedade de uma coisa (ou outro direito) em troca de um preço em dinheiro (art. 874.º do CC). Se a contrapartida não for dinheiro, estamos perante uma troca ou permuta.'],
+    ['Noção', 'Contrato em que alguém transfere para outrem o domínio sobre uma coisa, ou outro direito, em troca de um preço em dinheiro (art. 874.º do CC). Se a contrapartida não for dinheiro, estamos perante uma troca ou permuta.'],
     ['Efeitos essenciais', 'Transmissão do direito, obrigação de entrega e obrigação de pagar o preço (art. 879.º do CC). O primeiro é real e imediato; os outros dois são obrigacionais.'],
     ['Forma', 'A venda de imóveis exige escritura pública ou documento particular autenticado (art. 875.º do CC); a sua falta gera nulidade (art. 220.º do CC). A venda de móveis é, em regra, consensual.'],
     ['Risco', 'Nos contratos com eficácia real, o perecimento casual da coisa corre por conta do adquirente a partir da transmissão, ainda que a coisa não tenha sido entregue (art. 796.º do CC, n.º 1), com as exceções do n.º 2 e n.º 3.'],
@@ -9190,6 +9296,344 @@ GUIAS.con = {
     ],
     artigos: ['art. 284.º da CRP', 'art. 285.º da CRP', 'art. 286.º da CRP', 'art. 287.º da CRP', 'art. 288.º da CRP', 'art. 289.º da CRP']
   }
+};
+
+/* Matéria explicada — Direito do Consumo (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.cons = GUIAS.cons || {};
+
+GUIAS.cons.nocao = {
+  sub: 'Fontes do direito do consumo, conceito de consumidor e de profissional, direitos fundamentais do consumidor e caráter imperativo da proteção.',
+  ideia: 'O direito do consumo parte de uma constatação: nas relações entre quem vende ou presta serviços profissionalmente e quem compra para uso pessoal, há uma desigualdade estrutural de informação e de poder negocial. Por isso a Constituição consagra os direitos dos consumidores (art. 60.º da CRP) e a Lei de Defesa do Consumidor (LDC) funciona como lei-quadro. Quase todas as matérias têm depois um diploma próprio, quase sempre de origem europeia. A primeira pergunta de qualquer caso é sempre a mesma: há uma relação de consumo? Só depois se escolhe o regime.',
+  conceitos: [
+    ['Consumidor na LDC', 'Aquele a quem são fornecidos bens, prestados serviços ou transmitidos direitos destinados a uso não profissional, por quem exerce profissionalmente uma atividade económica com fim lucrativo (art. 2.º da LDC, n.º 1).'],
+    ['Consumidor nos diplomas europeus', 'Os regimes de transposição (venda de bens, contratos à distância, práticas desleais, crédito) limitam o conceito à pessoa singular que atua fora da sua atividade profissional, por exemplo art. 2.º do DL n.º 84/2021, alínea g).'],
+    ['Profissional', 'A contraparte que atua no âmbito da sua atividade comercial, industrial, artesanal ou profissional. A LDC abrange também a Administração Pública e as concessionárias de serviços públicos (art. 2.º da LDC, n.º 2).'],
+    ['Direitos do consumidor', 'Qualidade dos bens, saúde e segurança, formação, informação, proteção dos interesses económicos, reparação de danos, justiça acessível e participação (art. 3.º da LDC).'],
+    ['Imperatividade', 'São nulas as cláusulas que excluam ou restrinjam os direitos atribuídos pela LDC; a nulidade só pode ser invocada pelo consumidor, que pode optar por manter o contrato (art. 16.º da LDC).']
+  ],
+  regime: [
+    ['Uso misto', 'Quando um bem serve fins pessoais e profissionais, a solução dominante atende ao uso predominante; a questão é discutida e deve ser fundamentada no caso concreto.', 'Exemplo típico: computador comprado por um advogado para casa e escritório.'],
+    ['Nulidade atípica', 'A nulidade de proteção difere da nulidade do art. 286.º do CC: só aproveita ao consumidor e não destrói necessariamente o contrato (art. 16.º da LDC, n.os 2 e 3).', ''],
+    ['Relação com o CC', 'Os regimes de consumo são especiais. Fora do seu âmbito, aplicam-se as regras gerais do CC (por exemplo, arts. 913.º e ss. na venda entre particulares).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Quem adquire atua fora da sua atividade profissional?', 'Art. 2.º da LDC; definições dos diplomas especiais.'],
+    ['A contraparte atua profissionalmente?', 'Sem profissional não há relação de consumo.'],
+    ['Que diploma especial se aplica?', 'Venda, contrato à distância, crédito, serviço essencial, CCG...'],
+    ['Há cláusula que reduza direitos?', 'Nulidade de proteção (art. 16.º da LDC).']
+  ] },
+  exemplo: ['A Patrícia, enfermeira, compra a um vizinho, através de um anúncio online, uma bicicleta usada para passear ao fim de semana. A bicicleta avaria passadas duas semanas. Pode invocar o regime de defesa do consumidor?',
+    'A Patrícia atua para uso pessoal, mas o vendedor é um particular que não exerce atividade profissional. Falta o elemento profissional exigido pelo art. 2.º da LDC, n.º 1, e pelos diplomas especiais.',
+    'Não há relação de consumo. A Patrícia terá de recorrer ao regime geral da venda de coisas defeituosas do CC (arts. 913.º e ss.), com os respetivos prazos de denúncia e caducidade.'],
+  erros: [
+    'Aplicar o regime de consumo a vendas entre particulares.',
+    'Esquecer que vários diplomas só protegem pessoas singulares.',
+    'Tratar a nulidade de proteção como uma nulidade comum invocável por qualquer interessado.'
+  ],
+  artigos: ['art. 60.º da CRP', 'art. 2.º da LDC', 'art. 3.º da LDC', 'art. 16.º da LDC', 'art. 2.º do DL n.º 84/2021']
+};
+
+GUIAS.cons.info = {
+  sub: 'Direito à informação pré-contratual, proteção dos interesses económicos, bens não solicitados, vendas associadas e obsolescência programada.',
+  ideia: 'Um consumidor só decide bem se estiver informado. A LDC impõe ao profissional um dever geral de informação claro e adequado, tanto nas negociações como na celebração (art. 8.º da LDC), e protege os interesses económicos do consumidor através da boa-fé, da igualdade material e de várias proibições concretas (art. 9.º). Estes deveres valem para qualquer contrato de consumo e são completados pelos deveres específicos dos regimes especiais.',
+  conceitos: [
+    ['Dever de informação', 'Características do bem, identidade do profissional, preço total com impostos e encargos, modalidades de pagamento e entrega, garantia, duração e denúncia do contrato, entre outros (art. 8.º da LDC, n.º 1).'],
+    ['Consequências do incumprimento', 'Se a falta ou insuficiência de informação comprometer a utilização adequada do bem ou serviço, o consumidor pode retratar-se do contrato em sete dias úteis, contados da receção do bem ou da celebração do contrato de serviços (art. 8.º da LDC, n.º 4); o profissional responde ainda pelos danos (n.º 5).'],
+    ['Bens não solicitados', 'O consumidor não tem de pagar bens ou serviços que não encomendou, nem de os devolver, nem responde pelo seu perecimento (art. 9.º da LDC, n.º 4); o silêncio não vale como consentimento (art. 28.º da LCD, n.º 2).'],
+    ['Vendas associadas', 'É proibido fazer depender o fornecimento de um bem ou serviço da aquisição de outro (art. 9.º da LDC, n.º 6).'],
+    ['Obsolescência programada', 'É proibido usar técnicas que reduzam deliberadamente a vida útil de um bem para estimular a sua substituição (art. 9.º da LDC, n.º 7).']
+  ],
+  regime: [
+    ['Contratos pré-elaborados', 'As cláusulas gerais devem ser redigidas de forma clara e legível, e não podem ser incluídas em contratos singulares cláusulas que gerem desequilíbrio significativo; a violação segue o regime das CCG (art. 9.º da LDC, n.os 2 e 3).', ''],
+    ['Assistência pós-venda', 'O consumidor tem direito a peças e acessórios durante a duração média normal dos produtos (art. 9.º da LDC, n.º 5); o DL n.º 84/2021 impõe ao produtor a disponibilização de peças durante 10 anos (art. 21.º do DL n.º 84/2021).', ''],
+    ['Ónus da prova', 'Cabe ao profissional provar que cumpriu o dever de informação, por ser ele quem está em melhores condições de o fazer.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Que informação era devida?', 'Art. 8.º da LDC e regime especial.'],
+    ['Foi prestada de forma clara e atempada?', 'Avaliação concreta.'],
+    ['Que consequência?', 'Retratação, indemnização, contraordenação.'],
+    ['Há uma proibição específica violada?', 'Art. 9.º da LDC (n.os 4, 6, 7).']
+  ] },
+  exemplo: ['Uma operadora envia ao Hugo, sem pedido dele, um router novo e começa a cobrar 4 € por mês pelo «serviço premium». O Hugo ignora a carta. Tem de pagar ou devolver o equipamento?',
+    'Trata-se de fornecimento de bens e serviços não solicitados. O consumidor não fica obrigado a pagar, nem a devolver, nem responde pelo risco do bem (art. 9.º da LDC, n.º 4).',
+    'O silêncio do Hugo não vale como aceitação (art. 28.º da LCD, n.os 1 e 2). Pode recusar a cobrança, reclamar no livro de reclamações e, se for o caso, recorrer à arbitragem de consumo, que é necessária nos serviços públicos essenciais se o utente a escolher (art. 15.º da LSPE).'],
+  erros: [
+    'Considerar que o silêncio perante um envio não solicitado vale como aceitação.',
+    'Confundir o dever geral do art. 8.º da LDC com os deveres reforçados dos contratos à distância.',
+    'Esquecer a proibição de vendas associadas.'
+  ],
+  artigos: ['art. 8.º da LDC', 'art. 9.º da LDC', 'art. 28.º da LCD', 'art. 21.º do DL n.º 84/2021']
+};
+
+GUIAS.cons.ccg = {
+  sub: 'Cláusulas contratuais gerais: âmbito, inclusão (comunicação e informação), interpretação, cláusulas proibidas e consequências da nulidade.',
+  ideia: 'Grande parte dos contratos de consumo é celebrada por adesão: o profissional redige as cláusulas e o consumidor limita-se a aceitar. O regime das cláusulas contratuais gerais (DL n.º 446/85) funciona em três filtros sucessivos: primeiro, a cláusula foi devidamente comunicada e explicada? Se não, fica excluída do contrato. Segundo, como se interpreta? Na dúvida, a favor do aderente. Terceiro, o conteúdo é permitido? Se for proibido, é nulo. Nas relações com consumidores aplicam-se as listas mais exigentes.',
+  conceitos: [
+    ['Âmbito', 'Cláusulas elaboradas sem negociação prévia, para proponentes ou destinatários indeterminados, e também cláusulas de contratos individualizados que o aderente não pode influenciar (art. 1.º do DL n.º 446/85, n.os 1 e 2).'],
+    ['Comunicação e informação', 'As cláusulas devem ser comunicadas na íntegra, com antecedência e de modo adequado, e o predisponente deve esclarecer o que se justifique; o ónus da prova é seu (art. 5.º do DL n.º 446/85 e art. 6.º do DL n.º 446/85).'],
+    ['Cláusulas excluídas', 'Não comunicadas, não explicadas, que passem despercebidas pelo contexto ou apresentação, ou inseridas depois da assinatura (art. 8.º do DL n.º 446/85).'],
+    ['Interpretação', 'Valem com o sentido que lhes daria um aderente normal; se a dúvida persistir, vence a leitura que mais beneficia o aderente, exceto em ação inibitória (art. 11.º do DL n.º 446/85).'],
+    ['Cláusulas proibidas', 'Proibição geral das cláusulas contrárias à boa-fé (art. 15.º) e listas de proibições absolutas e relativas, entre empresários (arts. 18.º e 19.º) e com consumidores (art. 21.º do DL n.º 446/85 e art. 22.º do DL n.º 446/85).']
+  ],
+  regime: [
+    ['Relações com consumidores', 'Somam-se as quatro listas: as gerais (arts. 18.º e 19.º) e as próprias dos consumidores (arts. 21.º e 22.º), como manda o art. 20.º do DL n.º 446/85.', 'As relativas exigem um juízo de acordo com o quadro negocial padronizado; as absolutas não admitem ponderação.'],
+    ['Exemplos frequentes', 'Exclusão de responsabilidade por danos pessoais ou por dolo e culpa grave, alteração unilateral do contrato sem razão atendível, renovação automática com prazo de oposição excessivo e letra inferior ao tamanho mínimo legal (art. 18.º do DL n.º 446/85, art. 21.º do DL n.º 446/85 e art. 22.º do DL n.º 446/85).', ''],
+    ['Consequência', 'As cláusulas proibidas são nulas; o aderente pode optar por manter o contrato, aplicando-se as normas supletivas (art. 12.º do DL n.º 446/85 e art. 13.º do DL n.º 446/85).', ''],
+    ['Ação inibitória', 'Cláusulas destinadas a uso futuro podem ser proibidas judicialmente mesmo sem inclusão em contratos concretos (art. 25.º da LCCG e art. 26.º do DL n.º 446/85).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['É uma CCG?', 'Art. 1.º do DL n.º 446/85.'],
+    ['Foi comunicada e explicada?', 'Arts. 5.º, 6.º e 8.º — se não, fica excluída.'],
+    ['Qual o seu sentido?', 'Art. 11.º — na dúvida, a favor do aderente.'],
+    ['É proibida?', 'Arts. 15.º a 22.º — se sim, é nula.'],
+    ['O contrato mantém-se?', 'Art. 13.º.']
+  ] },
+  exemplo: ['O contrato de adesão de um ginásio, assinado pelo Gil, prevê que «o ginásio não responde por quaisquer lesões sofridas nas instalações» e que o contrato se renova automaticamente por um ano se o cliente não se opuser com seis meses de antecedência. O Gil lesiona-se por falta de manutenção de uma máquina. Estas cláusulas valem?',
+    'Ambas são cláusulas contratuais gerais (art. 1.º do DL n.º 446/85). A exclusão de responsabilidade por danos à integridade física é absolutamente proibida (art. 18.º do DL n.º 446/85, alínea a)) e, por isso, nula (art. 12.º).',
+    'A renovação automática com prazo de oposição muito distante do termo do contrato é relativamente proibida nas relações com consumidores (art. 22.º do DL n.º 446/85, n.º 1, alínea h)). Seis meses num contrato anual parece excessivo, pelo que a cláusula também é nula. O Gil pode manter o contrato sem estas cláusulas (art. 13.º) e pedir indemnização pelos danos nos termos gerais.'],
+  erros: [
+    'Saltar diretamente para as proibições sem verificar primeiro a comunicação e informação.',
+    'Esquecer que nas relações com consumidores se aplicam as quatro listas.',
+    'Pensar que a nulidade de uma cláusula invalida sempre todo o contrato.'
+  ],
+  artigos: ['art. 1.º do DL n.º 446/85', 'art. 5.º do DL n.º 446/85', 'art. 6.º do DL n.º 446/85', 'art. 8.º do DL n.º 446/85', 'art. 11.º do DL n.º 446/85', 'art. 15.º do DL n.º 446/85', 'art. 18.º do DL n.º 446/85', 'art. 21.º do DL n.º 446/85', 'art. 22.º do DL n.º 446/85', 'art. 25.º da LCCG']
+};
+
+GUIAS.cons.pcd = {
+  sub: 'Práticas comerciais desleais: cláusula geral, ações e omissões enganosas, práticas agressivas, listas negras, direitos do consumidor e sanções; anúncios de redução de preço.',
+  ideia: 'O DL n.º 57/2008 proíbe as práticas comerciais desleais nas relações com consumidores. A análise faz-se do particular para o geral: primeiro verifica-se se a prática consta das listas consideradas desleais «em qualquer circunstância» (arts. 8.º e 12.º); se não constar, se é enganosa ou agressiva (arts. 7.º, 9.º e 11.º); só por último se aplica a cláusula geral (art. 5.º). O critério de referência é o consumidor médio — ou o membro médio de um grupo vulnerável.',
+  conceitos: [
+    ['Prática comercial', 'Qualquer ação, omissão, conduta ou afirmação do profissional, incluindo publicidade, diretamente ligada à promoção, venda ou fornecimento de um bem ou serviço (art. 3.º do DL n.º 57/2008, alínea d)).'],
+    ['Cláusula geral', 'É desleal a prática contrária à diligência profissional que distorça, ou possa distorcer, de forma substancial o comportamento económico do consumidor médio (art. 5.º do DL n.º 57/2008).'],
+    ['Ações e omissões enganosas', 'Informações falsas ou que, embora corretas, induzam em erro; omissão ou apresentação tardia ou pouco clara de informação substancial (art. 7.º do DL n.º 57/2008 e art. 9.º do DL n.º 57/2008).'],
+    ['Práticas agressivas', 'Assédio, coação ou influência indevida que limitem significativamente a liberdade de escolha do consumidor (art. 11.º do DL n.º 57/2008).'],
+    ['Consumidores vulneráveis', 'São desleais as práticas que distorçam o comportamento de um grupo particularmente vulnerável por doença, idade ou credulidade, se o profissional o pudesse prever (art. 6.º do DL n.º 57/2008, alínea a)).']
+  ],
+  regime: [
+    ['Direitos do consumidor', 'Redução adequada do preço ou resolução do contrato, salvo impossibilidade ou abuso do direito, além de indemnização nos termos gerais (art. 14.º do DL n.º 57/2008).', 'O consumidor não tem de provar erro nos termos do CC: basta a prática desleal.'],
+    ['Ação inibitória', 'Qualquer pessoa com interesse legítimo, incluindo concorrentes, pode propor ação inibitória (art. 16.º do DL n.º 57/2008).', ''],
+    ['Contraordenações', 'A violação constitui contraordenação económica grave; em infrações generalizadas a nível europeu, a coima pode chegar a 4% do volume de negócios (art. 21.º do DL n.º 57/2008).', ''],
+    ['Reduções de preço', 'No regime dos anúncios de redução de preço, o preço anterior a indicar é o mais baixo praticado nos 30 dias anteriores à redução; anunciar como desconto um preço que nunca foi praticado é também uma ação enganosa sobre o preço (art. 7.º do DL n.º 57/2008, n.º 1, alínea d)).', 'Tema típico nas campanhas de «Black Friday».']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['A prática consta das listas negras?', 'Arts. 8.º e 12.º — desleal sempre.'],
+    ['É enganosa ou agressiva?', 'Arts. 7.º, 9.º e 11.º.'],
+    ['Viola a diligência profissional e distorce o comportamento?', 'Art. 5.º.'],
+    ['Que remédios?', 'Art. 14.º; ação inibitória; contraordenação.']
+  ] },
+  exemplo: ['Uma loja online anuncia na «Black Friday» uns auscultadores «de 199 € por 99 €». Na verdade, nas quatro semanas anteriores o preço praticado tinha sido de 109 €. O Duarte compra-os convencido de que fez um negócio excecional. Que pode fazer?',
+    'A indicação de um preço de referência que não corresponde ao preço anteriormente praticado induz em erro quanto à existência de uma vantagem de preço: é uma ação enganosa (art. 7.º do DL n.º 57/2008, n.º 1, alínea d)), capaz de levar o consumidor médio a uma decisão que não tomaria.',
+    'O Duarte pode pedir a redução adequada do preço ou a resolução do contrato (art. 14.º do DL n.º 57/2008). Pode ainda denunciar a situação à ASAE, que instaura o processo de contraordenação (art. 21.º).'],
+  erros: [
+    'Aplicar logo a cláusula geral sem verificar as listas negras.',
+    'Exigir prova de erro nos termos do CC para obter a redução do preço.',
+    'Esquecer o padrão do consumidor médio ou do grupo vulnerável.'
+  ],
+  artigos: ['art. 3.º do DL n.º 57/2008', 'art. 5.º do DL n.º 57/2008', 'art. 6.º do DL n.º 57/2008', 'art. 7.º do DL n.º 57/2008', 'art. 8.º do DL n.º 57/2008', 'art. 9.º do DL n.º 57/2008', 'art. 11.º do DL n.º 57/2008', 'art. 12.º do DL n.º 57/2008', 'art. 14.º do DL n.º 57/2008', 'art. 21.º do DL n.º 57/2008']
+};
+
+GUIAS.cons.dist = {
+  sub: 'Venda online, ao domicílio e noutros locais fora da loja: noções, informação pré-contratual, «botão de encomenda», direito de livre resolução, prazos, efeitos e exceções.',
+  ideia: 'Quem compra pela internet não vê o produto; quem é abordado em casa ou numa excursão organizada é apanhado de surpresa. Em ambos os casos a lei dá ao consumidor um direito de arrependimento: pode desfazer o contrato, sem indicar motivo e sem custos (salvo os previstos), dentro de um prazo curto. O DL n.º 24/2014 (LCD) regula estes contratos, impondo deveres de informação reforçados e o direito de livre resolução.',
+  conceitos: [
+    ['Contrato à distância', 'Celebrado sem presença física simultânea das partes, num sistema organizado de venda à distância, usando exclusivamente técnicas de comunicação à distância até à celebração (art. 3.º da LCD, alínea h)).'],
+    ['Contrato fora do estabelecimento', 'Celebrado na presença física das partes fora do estabelecimento do profissional: no domicílio, no local de trabalho, em reuniões de demonstração, em excursões organizadas, entre outros (art. 3.º da LCD, alínea i)).'],
+    ['Informação pré-contratual', 'Identidade, características essenciais, preço total, modalidades de pagamento e entrega, existência e condições do direito de livre resolução, entre muitos outros elementos (art. 4.º da LCD).'],
+    ['Botão de encomenda', 'Na venda online, o botão final deve indicar de forma inequívoca que a encomenda implica obrigação de pagar; se isso não for respeitado, o consumidor não fica vinculado (art. 5.º da LCD, n.os 2 a 4 e 9). Nos contratos por telefone iniciados pelo profissional, o consumidor só fica vinculado depois de assinar a oferta ou dar consentimento escrito (n.º 8).'],
+    ['Livre resolução', 'O consumidor pode resolver o contrato em 14 dias, sem indicar motivo; nos contratos celebrados no domicílio ou em excursões organizadas, o prazo é de 30 dias (art. 10.º da LCD, n.º 1).']
+  ],
+  regime: [
+    ['Início do prazo', 'Nos serviços, conta da celebração; na compra e venda, da aquisição da posse física dos bens pelo consumidor (art. 10.º da LCD, n.º 1).', ''],
+    ['Falta de informação', 'Se o consumidor não for informado do direito de livre resolução, o prazo prolonga-se por 12 meses a contar do fim do prazo inicial (art. 10.º da LCD, n.º 2).', ''],
+    ['Efeitos', 'O profissional reembolsa todos os pagamentos, incluindo a entrega normal, em 14 dias, sob pena de devolução em dobro; o consumidor devolve o bem em 14 dias e suporta o custo da devolução se tiver sido informado disso (arts. 12.º e 13.º da LCD).', ''],
+    ['Exceções', 'Bens personalizados, perecíveis, selados abertos por razões de higiene, jornais, alojamento ou lazer com data marcada, conteúdos digitais já fornecidos com consentimento, entre outras (art. 17.º da LCD).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['É contrato à distância ou fora do estabelecimento?', 'Art. 3.º da LCD.'],
+    ['Foi prestada a informação devida?', 'Arts. 4.º e 5.º.'],
+    ['Está em prazo para a livre resolução?', 'Art. 10.º (14 ou 30 dias; prolongamento de 12 meses).'],
+    ['Há exceção?', 'Art. 17.º.'],
+    ['Quais os efeitos?', 'Arts. 11.º a 13.º.']
+  ] },
+  exemplo: ['A Íris compra num site um casaco a 1 de março e recebe-o a 5 de março. A 17 de março envia um email a dizer que quer devolver o casaco. A loja responde que só aceita trocas por vale de compras e recusa o reembolso. Tem razão?',
+    'Trata-se de um contrato celebrado à distância (art. 3.º da LCD, alínea h)). Na compra e venda, o prazo de 14 dias conta da posse física do bem (art. 10.º da LCD, n.º 1, alínea b)): começou a 5 de março e terminou a 19. A declaração foi enviada dentro do prazo (art. 11.º, n.º 3) e pode ser feita por email, por palavras do consumidor (n.º 2).',
+    'A loja tem de reembolsar todos os pagamentos, incluindo o custo de envio normal, em 14 dias, pelo mesmo meio de pagamento; um vale só é admissível com acordo expresso da consumidora (art. 12.º da LCD, n.os 1 e 2). Se não reembolsar a tempo, fica obrigada a devolver em dobro (n.º 6). A Íris suporta o custo da devolução se tiver sido informada disso (art. 13.º, n.º 2).'],
+  erros: [
+    'Contar o prazo da encomenda em vez da receção do bem.',
+    'Aceitar o vale de compras como forma de reembolso sem acordo do consumidor.',
+    'Esquecer o prolongamento de 12 meses quando falta a informação sobre o direito de livre resolução.'
+  ],
+  artigos: ['art. 3.º da LCD', 'art. 4.º da LCD', 'art. 5.º da LCD', 'art. 10.º da LCD', 'art. 11.º da LCD', 'art. 12.º da LCD', 'art. 13.º da LCD', 'art. 14.º da LCD', 'art. 17.º da LCD']
+};
+
+GUIAS.cons.venda = {
+  sub: 'Compra e venda de bens móveis de consumo (DL n.º 84/2021): conformidade, prazo de responsabilidade, presunção, direitos do consumidor e sua hierarquia, prazos e caducidade.',
+  ideia: 'Quando um consumidor compra um bem a um profissional e o bem não está conforme com o contrato, aplica-se o DL n.º 84/2021, e não o regime da venda de coisas defeituosas do CC. O regime gira em torno de três ideias: o profissional responde pelas faltas de conformidade que se manifestem nos três anos seguintes à entrega; nos primeiros dois anos presume-se que o defeito já existia; e os direitos do consumidor estão organizados numa hierarquia — primeiro repor a conformidade, depois reduzir o preço ou resolver.',
+  conceitos: [
+    ['Âmbito', 'Compra e venda entre profissionais e consumidores, incluindo bens a fabricar, bens fornecidos em empreitada ou locação e conteúdos digitais incorporados (art. 3.º do DL n.º 84/2021).'],
+    ['Conformidade', 'Requisitos subjetivos (o que foi acordado) e objetivos (o que um consumidor pode razoavelmente esperar de bens do mesmo tipo), incluindo instalação incorreta (arts. 5.º a 9.º do DL n.º 84/2021).'],
+    ['Prazo de responsabilidade', 'Três anos a contar da entrega; em bens usados pode ser reduzido por acordo a 18 meses, salvo bens recondicionados (art. 12.º do DL n.º 84/2021, n.os 1 e 3).'],
+    ['Presunção', 'A falta de conformidade que se manifeste nos dois anos seguintes à entrega presume-se existente à data da entrega; depois, a prova cabe ao consumidor (art. 13.º do DL n.º 84/2021).'],
+    ['Direitos', 'Reposição da conformidade (reparação ou substituição), redução proporcional do preço ou resolução (art. 15.º do DL n.º 84/2021, n.º 1).']
+  ],
+  regime: [
+    ['Hierarquia', 'O consumidor escolhe entre reparar ou substituir, salvo impossibilidade ou custos desproporcionados; só passa à redução ou resolução se a reposição falhar, for recusada, o defeito reaparecer ou a gravidade o justificar (art. 15.º do DL n.º 84/2021, n.os 2 a 4).', 'Não há direito de resolução se o profissional provar que a falta é mínima (n.º 6).'],
+    ['Direito de rejeição', 'Se a falta de conformidade se manifestar nos 30 dias após a entrega, o consumidor pode pedir logo a substituição ou a resolução (art. 16.º do DL n.º 84/2021).', ''],
+    ['Reparação', 'Gratuita, em prazo razoável, em regra não superior a 30 dias; cada reparação acrescenta seis meses de garantia, até quatro reparações (art. 18.º do DL n.º 84/2021).', ''],
+    ['Caducidade', 'Os direitos caducam dois anos após a comunicação da falta de conformidade, com suspensão durante a reparação e tentativas de resolução extrajudicial (art. 17.º do DL n.º 84/2021).', ''],
+    ['Resolução', 'Exerce-se por declaração ao profissional; o reembolso deve ser feito em 14 dias (art. 20.º do DL n.º 84/2021).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há venda de profissional a consumidor?', 'Arts. 2.º e 3.º.'],
+    ['O bem está desconforme?', 'Arts. 5.º a 9.º.'],
+    ['Manifestou-se nos 3 anos? Funciona a presunção dos 2 anos?', 'Arts. 12.º e 13.º.'],
+    ['Que direito exercer e por que ordem?', 'Arts. 15.º e 16.º.'],
+    ['Os direitos ainda não caducaram?', 'Art. 17.º.']
+  ] },
+  exemplo: ['O Vítor compra numa loja um frigorífico novo. Vinte meses depois, o compressor avaria. A loja diz que «a garantia é só do fabricante» e que o Vítor terá de provar que o defeito vinha de origem. Tem razão?',
+    'Há venda de profissional a consumidor, sujeita ao DL n.º 84/2021. O vendedor é diretamente responsável pela falta de conformidade que se manifeste nos três anos seguintes à entrega (art. 12.º, n.º 1); a existência de garantia do fabricante não afasta essa responsabilidade.',
+    'Como a avaria surgiu ao fim de 20 meses, presume-se que já existia na entrega (art. 13.º, n.º 1): é a loja que tem de provar o contrário. O Vítor pode exigir a reparação ou a substituição, a título gratuito e, em regra, em 30 dias (arts. 15.º e 18.º). Só se a loja falhar poderá pedir a redução do preço ou a resolução. Pode também, em alternativa, exigir a reparação ou a substituição diretamente ao produtor (art. 40.º).'],
+  erros: [
+    'Aplicar os prazos do CC (30 dias e seis meses) a uma venda de consumo.',
+    'Confundir a garantia legal do vendedor com a garantia comercial do fabricante.',
+    'Inverter a presunção dos dois anos.'
+  ],
+  artigos: ['art. 3.º do DL n.º 84/2021', 'art. 6.º do DL n.º 84/2021', 'art. 7.º do DL n.º 84/2021', 'art. 12.º do DL n.º 84/2021', 'art. 13.º do DL n.º 84/2021', 'art. 15.º do DL n.º 84/2021', 'art. 16.º do DL n.º 84/2021', 'art. 17.º do DL n.º 84/2021', 'art. 18.º do DL n.º 84/2021', 'art. 20.º do DL n.º 84/2021']
+};
+
+GUIAS.cons.imov = {
+  sub: 'Imóveis de consumo, responsabilidade direta do produtor, garantia comercial, mercados em linha e direito de regresso.',
+  ideia: 'O DL n.º 84/2021 estende a proteção à compra de habitação a profissionais (construtores, promotores) e reforça a posição do consumidor perante outros intervenientes da cadeia: o produtor, o garante comercial e a plataforma de venda online. A lógica é dar ao consumidor mais do que um responsável, para que a reparação do problema não fique dependente apenas do vendedor.',
+  conceitos: [
+    ['Imóveis', 'Prédios urbanos para habitação, com logradouro e partes integrantes (art. 2.º do DL n.º 84/2021, alínea d)).'],
+    ['Prazos nos imóveis', '10 anos para faltas de conformidade em elementos construtivos estruturais e 5 anos para as restantes, a contar da entrega (art. 23.º do DL n.º 84/2021, n.º 1).'],
+    ['Direitos nos imóveis', 'Reparação ou substituição, redução do preço ou resolução, à escolha do consumidor, salvo impossibilidade ou abuso do direito; transmitem-se ao adquirente seguinte (art. 24.º do DL n.º 84/2021).'],
+    ['Responsabilidade direta do produtor', 'O consumidor pode exigir ao produtor a reparação ou a substituição, com as defesas previstas, e o prazo-limite de 10 anos após a colocação no mercado (art. 40.º do DL n.º 84/2021).'],
+    ['Garantia comercial', 'Vincula o garante nos termos da declaração e da publicidade, prevalecendo as condições mais favoráveis; deve constar de suporte duradouro e em português (art. 43.º do DL n.º 84/2021).']
+  ],
+  regime: [
+    ['Caducidade nos imóveis', 'Os direitos caducam três anos após a comunicação da falta de conformidade (art. 25.º do DL n.º 84/2021).', ''],
+    ['Mercado em linha', 'A plataforma que seja parceira contratual do vendedor, por exercer influência predominante na celebração do contrato, responde solidariamente pela falta de conformidade (art. 44.º do DL n.º 84/2021).', 'Indícios: contrato e pagamento feitos só através da plataforma, termos fixados por ela, publicidade centrada na plataforma.'],
+    ['Direito de regresso', 'O profissional que respondeu perante o consumidor pode agir contra os responsáveis anteriores na cadeia contratual (art. 41.º do DL n.º 84/2021).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Situação', 'Prazo', 'Base'], linhas: [
+    ['Móvel novo', '3 anos (presunção 2 anos)', 'arts. 12.º e 13.º'],
+    ['Móvel usado com acordo', '18 meses (presunção 1 ano)', 'arts. 12.º e 13.º'],
+    ['Imóvel — estrutura', '10 anos', 'art. 23.º'],
+    ['Imóvel — restantes', '5 anos', 'art. 23.º'],
+    ['Ação (móveis / imóveis)', '2 anos / 3 anos após comunicação', 'arts. 17.º e 25.º']
+  ] },
+  exemplo: ['A Sara comprou em 2023 um apartamento novo a uma promotora imobiliária. Em 2026 surgem fissuras nas vigas e infiltrações na casa de banho. Comunicou-as por email à promotora em outubro de 2026. Que direitos tem e até quando?',
+    'Há venda de imóvel por profissional a consumidora (art. 2.º, alínea d), e art. 3.º do DL n.º 84/2021). As fissuras nas vigas respeitam a elementos estruturais (10 anos); as infiltrações às restantes faltas (5 anos) — ambas dentro do prazo (art. 23.º, n.º 1), presumindo-se que existiam na entrega (n.º 4).',
+    'A Sara pode exigir a reparação, a substituição, a redução do preço ou a resolução, sem hierarquia rígida, salvo abuso do direito (art. 24.º). Deve agir judicialmente dentro de três anos a contar da comunicação de outubro de 2026, com as suspensões legais (art. 25.º).'],
+  erros: [
+    'Aplicar ao imóvel de consumo os prazos do art. 1225.º do CC em vez dos do DL n.º 84/2021.',
+    'Pensar que a garantia comercial substitui a legal.',
+    'Esquecer a responsabilidade solidária da plataforma online.'
+  ],
+  artigos: ['art. 23.º do DL n.º 84/2021', 'art. 24.º do DL n.º 84/2021', 'art. 25.º do DL n.º 84/2021', 'art. 40.º do DL n.º 84/2021', 'art. 41.º do DL n.º 84/2021', 'art. 43.º do DL n.º 84/2021', 'art. 44.º do DL n.º 84/2021']
+};
+
+GUIAS.cons.spe = {
+  sub: 'Lei dos Serviços Públicos Essenciais (LSPE): âmbito, informação, suspensão do serviço, faturação, proibição de consumos mínimos, prescrição e caducidade, ónus da prova e arbitragem necessária.',
+  ideia: 'Água, eletricidade, gás, telecomunicações, serviços postais, saneamento, resíduos e transporte de passageiros são serviços de que ninguém pode prescindir. A LSPE protege o utente — que pode ser pessoa singular ou coletiva — com regras imperativas: o serviço não pode ser cortado sem aviso, os créditos do prestador prescrevem em seis meses e o utente pessoa singular pode forçar o prestador a ir a arbitragem.',
+  conceitos: [
+    ['Âmbito', 'Água, energia elétrica, gás, comunicações eletrónicas, serviços postais, águas residuais, resíduos urbanos e transporte de passageiros (art. 1.º da LSPE, n.º 2).'],
+    ['Utente', 'Qualquer pessoa, singular ou coletiva, perante quem o prestador assume a obrigação de fornecer o serviço (art. 1.º da LSPE, n.º 3).'],
+    ['Suspensão', 'Exige pré-aviso adequado; em caso de mora, advertência escrita com pelo menos 20 dias de antecedência, indicando o motivo e os meios para a evitar (art. 5.º da LSPE, n.os 1 a 3).'],
+    ['Consumos mínimos', 'É proibido impor ou cobrar consumos mínimos e alugueres de contadores (art. 8.º da LSPE).'],
+    ['Prescrição de seis meses', 'O direito ao preço prescreve seis meses após a prestação; se foi pago menos do que o devido, o direito à diferença caduca seis meses após o pagamento (art. 10.º da LSPE, n.os 1 e 2).']
+  ],
+  regime: [
+    ['Serviços indissociáveis', 'Não pode suspender-se um serviço por falta de pagamento de outro, ainda que faturado em conjunto, salvo se forem funcionalmente indissociáveis (art. 5.º da LSPE, n.º 4).', ''],
+    ['Faturação', 'Fatura mensal e discriminada; a exigência de pagamento é comunicada com pelo menos 10 dias úteis de antecedência (arts. 9.º e 10.º da LSPE).', ''],
+    ['Ónus da prova', 'Cabe ao prestador provar o cumprimento das suas obrigações e as comunicações de exigência de pagamento (art. 11.º da LSPE).', ''],
+    ['Arbitragem necessária', 'Se o utente pessoa singular optar pela arbitragem de um centro de consumo, o prestador fica sujeito a ela; o recurso a meios extrajudiciais suspende os prazos do art. 10.º (art. 15.º da LSPE).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['É serviço público essencial?', 'Art. 1.º da LSPE.'],
+    ['A suspensão respeitou o pré-aviso?', 'Art. 5.º.'],
+    ['O crédito já prescreveu?', 'Art. 10.º — seis meses.'],
+    ['Há cobranças proibidas?', 'Art. 8.º.'],
+    ['Onde resolver o litígio?', 'Arbitragem necessária (art. 15.º).']
+  ] },
+  exemplo: ['Em novembro de 2026, a empresa de água envia à Carla uma fatura de «acerto» de 600 € relativa a consumos de janeiro a março de 2026, que nunca foram faturados por avaria do contador. Ameaça cortar a água se não pagar em cinco dias. Que pode a Carla fazer?',
+    'O direito ao preço do serviço prescreve seis meses após a sua prestação (art. 10.º da LSPE, n.º 1). Os consumos de janeiro a março estavam prescritos em novembro, pelo que a Carla pode invocar a prescrição e recusar o pagamento.',
+    'A suspensão também não seria lícita: além de a dívida estar prescrita, a lei exige advertência escrita com pelo menos 20 dias de antecedência (art. 5.º, n.º 2). A Carla pode submeter o litígio a um centro de arbitragem de consumo, ficando a empresa obrigada a aceitar (art. 15.º, n.º 1).'],
+  erros: [
+    'Aplicar o prazo geral de prescrição do CC às dívidas de serviços essenciais.',
+    'Esquecer o pré-aviso de 20 dias para a suspensão por falta de pagamento.',
+    'Pensar que a arbitragem necessária pode ser imposta pelo prestador ao utente.'
+  ],
+  artigos: ['art. 1.º da LSPE', 'art. 4.º da LSPE', 'art. 5.º da LSPE', 'art. 8.º da LSPE', 'art. 9.º da LSPE', 'art. 10.º da LSPE', 'art. 11.º da LSPE', 'art. 13.º da LSPE', 'art. 15.º da LSPE']
+};
+
+GUIAS.cons.credito = {
+  sub: 'Crédito aos consumidores (DL n.º 133/2009): âmbito, informação e avaliação de solvabilidade, forma, livre revogação, contratos coligados, reembolso antecipado e usura.',
+  ideia: 'O crédito ao consumo financia compras do dia a dia — carros, eletrodomésticos, viagens — e expõe o consumidor ao sobre-endividamento. O DL n.º 133/2009 impõe ao credor deveres de informação e de avaliação da solvabilidade, dá ao consumidor 14 dias para se arrepender, liga o destino do crédito ao do contrato de compra financiado e limita os juros através de tetos de usura fixados trimestralmente.',
+  conceitos: [
+    ['Âmbito', 'Contratos de crédito a consumidores entre 200 € e 75.000 €, com exclusões como o crédito à habitação garantido por hipoteca e o crédito sem juros nem encargos (art. 2.º do DL n.º 133/2009).'],
+    ['Contrato de crédito', 'Diferimento de pagamento, mútuo, cartão de crédito ou acordo de financiamento semelhante concedido a um consumidor (art. 4.º do DL n.º 133/2009, alínea c)).'],
+    ['Livre revogação', '14 dias de calendário, sem indicar motivo, contados da celebração ou da receção do contrato e das informações, se posterior (art. 17.º do DL n.º 133/2009, n.os 1 e 2).'],
+    ['Contrato coligado', 'A invalidade ou revogação da compra repercute-se no crédito, e vice-versa; perante incumprimento do vendedor, o consumidor pode opor ao credor a exceção de não cumprimento, a redução ou a resolução (art. 18.º do DL n.º 133/2009).'],
+    ['Usura', 'É usurário o contrato cuja TAEG exceda em um quarto a TAEG média do trimestre anterior; a TAEG excessiva é automaticamente reduzida (art. 28.º do DL n.º 133/2009).']
+  ],
+  regime: [
+    ['Efeitos da revogação', 'O consumidor restitui o capital e os juros vencidos em 30 dias, calculados à taxa nominal, nada mais sendo devido (art. 17.º do DL n.º 133/2009, n.os 4 e 5).', ''],
+    ['Reembolso antecipado', 'Possível a todo o tempo com pré-aviso de 30 dias; comissão máxima de 0,5% (mais de um ano até ao termo) ou 0,25% (um ano ou menos), só em períodos de taxa fixa (art. 19.º do DL n.º 133/2009).', ''],
+    ['Avaliação de solvabilidade', 'O credor deve avaliar a capacidade do consumidor para cumprir, consultando as bases de dados adequadas (art. 10.º do DL n.º 133/2009 e art. 11.º do DL n.º 133/2009).', ''],
+    ['Imperatividade', 'O consumidor não pode renunciar aos direitos conferidos pelo diploma; é proibida a fraude à lei (art. 26.º do DL n.º 133/2009 e art. 27.º do DL n.º 133/2009).', 'O regime foi alterado em 2025; confirme sempre a redação em vigor.']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['É crédito a consumidor abrangido?', 'Arts. 2.º e 4.º.'],
+    ['Houve informação e avaliação de solvabilidade?', 'Arts. 6.º, 10.º e 12.º.'],
+    ['O consumidor quer desistir?', 'Art. 17.º — 14 dias.'],
+    ['O crédito está ligado a uma compra?', 'Art. 18.º.'],
+    ['A TAEG é usurária?', 'Art. 28.º.']
+  ] },
+  exemplo: ['O Rafael compra uma mota de 8.000 € num stand, financiada por uma financeira com quem o stand tem acordo. Dias depois, o stand não entrega a mota e deixa de responder. A financeira exige as prestações. Tem de pagar?',
+    'O crédito foi concedido para financiar aquela compra, com cooperação entre vendedor e credor: é um contrato de crédito coligado (art. 18.º do DL n.º 133/2009).',
+    'Perante o incumprimento do vendedor, e depois de o interpelar sem sucesso, o Rafael pode opor à financeira a exceção de não cumprimento ou resolver o contrato de crédito (art. 18.º, n.º 3), não tendo de pagar o montante que o stand recebeu (n.º 4). Se ainda estiver nos 14 dias, pode simplesmente revogar o crédito (art. 17.º).'],
+  erros: [
+    'Tratar o crédito e a compra como contratos totalmente independentes.',
+    'Esquecer os limites de valor do âmbito do diploma.',
+    'Aplicar comissões de reembolso antecipado em períodos de taxa variável.'
+  ],
+  artigos: ['art. 2.º do DL n.º 133/2009', 'art. 4.º do DL n.º 133/2009', 'art. 10.º do DL n.º 133/2009', 'art. 17.º do DL n.º 133/2009', 'art. 18.º do DL n.º 133/2009', 'art. 19.º do DL n.º 133/2009', 'art. 28.º do DL n.º 133/2009']
+};
+
+GUIAS.cons.tutela = {
+  sub: 'Tutela do consumidor: ação inibitória, ação popular e ações coletivas, legitimidade do Ministério Público e das associações, livro de reclamações e resolução alternativa de litígios.',
+  ideia: 'Muitas lesões de consumidores têm pouco valor individual e afetam muitas pessoas: quase ninguém vai a tribunal por 20 € cobrados a mais. Por isso o direito do consumo combina meios individuais baratos e rápidos (livro de reclamações, mediação, arbitragem em centros de consumo) com meios coletivos que permitem travar a prática para todos (ação inibitória, ação popular, ações coletivas).',
+  conceitos: [
+    ['Ação inibitória', 'Serve para impedir, corrigir ou pôr termo a práticas que lesem os consumidores, como cláusulas proibidas ou práticas comerciais proibidas, podendo ser acompanhada de sanção pecuniária compulsória (art. 10.º da LDC).'],
+    ['Legitimidade', 'Consumidores lesados, consumidores e associações em ação popular, Ministério Público e Direção-Geral do Consumidor (art. 13.º da LDC).'],
+    ['Ação popular', 'Permite a qualquer cidadão e às associações defender interesses difusos e individuais homogéneos, como os dos consumidores (Lei n.º 83/95).'],
+    ['Resolução alternativa', 'Entidades de RAL, como os centros de arbitragem de consumo, devem oferecer procedimentos acessíveis, gratuitos ou de custo reduzido, sem advogado obrigatório, decididos em 90 dias (art. 10.º da Lei RAL).'],
+    ['Livro de reclamações', 'Os fornecedores de bens e prestadores de serviços abrangidos devem disponibilizar o livro, físico e eletrónico, e as reclamações são remetidas à entidade de controlo (DL n.º 156/2005).']
+  ],
+  regime: [
+    ['Ações coletivas europeias', 'O DL n.º 114-A/2023 regula as ações coletivas para proteção dos interesses dos consumidores, incluindo medidas de reparação, propostas por entidades qualificadas.', ''],
+    ['Arbitragem necessária', 'Nos serviços públicos essenciais, a escolha da arbitragem pelo utente pessoa singular vincula o prestador (art. 15.º da LSPE).', ''],
+    ['Proteção mínima', 'A decisão arbitral não pode privar o consumidor da proteção das normas imperativas do Estado da sua residência habitual (art. 14.º da Lei RAL).', ''],
+    ['Caducidade e prazos', 'As tentativas de resolução extrajudicial suspendem os prazos de caducidade dos direitos na venda de bens (art. 17.º do DL n.º 84/2021, n.º 2).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Meio', 'Quem usa', 'Para quê'], linhas: [
+    ['Livro de reclamações', 'Consumidor', 'Registar e fiscalizar'],
+    ['Centro de arbitragem', 'Consumidor', 'Decidir o litígio individual'],
+    ['Ação inibitória', 'Consumidor, associação, MP, DGC', 'Fazer cessar a prática'],
+    ['Ação popular / coletiva', 'Associações, entidades qualificadas, cidadãos', 'Reparar danos de muitos']
+  ] },
+  exemplo: ['Uma operadora inclui nos contratos de adesão uma cláusula que permite aumentar os preços a qualquer momento, sem dar ao cliente o direito de sair. Uma associação de consumidores quer acabar com a cláusula para todos os clientes. Como?',
+    'A cláusula atribui ao predisponente o direito de alterar unilateralmente o contrato sem razão atendível, o que é proibido nas relações com consumidores (art. 22.º do DL n.º 446/85, n.º 1, alínea c)).',
+    'A associação pode propor uma ação inibitória para proibir a cláusula, independentemente da sua inclusão em contratos concretos (art. 25.º da LCCG e art. 26.º do DL n.º 446/85; art. 10.º da LDC). A sentença pode ser acompanhada de sanção pecuniária compulsória, e os clientes com contratos que incluam a cláusula podem invocar em seu benefício a nulidade declarada (art. 32.º do DL n.º 446/85).'],
+  erros: [
+    'Pensar que só o consumidor lesado pode agir.',
+    'Confundir a ação inibitória (impedir a prática) com a ação de indemnização.',
+    'Ignorar que a arbitragem de consumo não exige advogado.'
+  ],
+  artigos: ['art. 10.º da LDC', 'art. 13.º da LDC', 'art. 25.º da LCCG', 'art. 26.º do DL n.º 446/85', 'art. 10.º da Lei RAL', 'art. 14.º da Lei RAL', 'art. 15.º da LSPE']
 };
 
 /* Matéria explicada — Direito Internacional Público (texto original do LEXDESK) */
@@ -24092,20 +24536,20 @@ function leiTextoHtml(t) {
   return esc(t || '').split(/\n+/).map(function (l) { l = l.trim(); if (!l) return ''; var m = l.match(/^(\d+\s*[-.]|[a-z]\)|[ivx]+\))\s*/i); return '<p' + (m ? ' class="' + (/^\d/.test(m[1]) ? 'n' : 'al') + '"' : '') + '>' + l + '</p>'; }).join('');
 }
 function leiDipInfo(dip) { return DIPLOMAS.filter(function (d) { return d.id === dip; })[0] || { id: dip, sigla: dip.toUpperCase(), nome: dip, url: '#' }; }
-var LEI_VERSAO = { bxl1bis: 'versão consolidada de 26 de fevereiro de 2015', cire: 'novembro de 2024 (após o DL n.º 87/2024)', crpred: 'outubro de 2023 (após o DL n.º 90/2023)', cnot: 'julho de 2021', crcivil: 'agosto de 2021' };
+var LEI_VERSAO = { ldc: 'julho de 2023 (após a Lei n.º 28/2023)', lccg: 'dezembro de 2023 (após o DL n.º 123/2023)', lcd: 'março de 2023 (após a Lei n.º 10/2023)', pcd: 'março de 2023 (após a Lei n.º 10/2023)', lrecl: 'maio de 2026 (após o DL n.º 102/2026)', rgco: 'novembro de 2024 (após o DL n.º 91/2024)', crcom: 'abril de 2024 (após o DL n.º 28/2024)', ccp: 'novembro de 2026 (após a Retificação n.º 39-A/2026)', rjue: 'julho de 2026 (após a Retificação n.º 29-A/2026)', bxl1bis: 'versão consolidada de 26 de fevereiro de 2015', cire: 'novembro de 2024 (após o DL n.º 87/2024)', crpred: 'outubro de 2023 (após o DL n.º 90/2023)', cnot: 'julho de 2021', crcivil: 'agosto de 2021' };
 function leiFonteNota(dip) { var m = LEI.meta && LEI.meta[dip]; if (LEI_VERSAO[dip]) return 'Texto legal na versão de ' + LEI_VERSAO[dip] + ', sem anotações. Pode haver alterações posteriores: confirme sempre no Diário da República.'; if (m && m.fonte && m.fonte.indexOf('/dr/detalhe/') > 0) return 'Texto publicado no Diário da República (sem alterações posteriores)' + (m.extraido_em ? ', obtido a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme no texto oficial.'; if (m && m.fonte && m.fonte.indexOf('diariodarepublica.pt') < 0) return 'Versão consolidada não oficial (o Diário da República não publica versão consolidada deste código)' + (m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme sempre no texto oficial.'; return 'Versão consolidada do Diário da República' + (m && m.extraido_em ? ', obtida a ' + new Date(m.extraido_em).toLocaleDateString('pt-PT') : '') + '. Confirme alterações posteriores no texto oficial.'; }
 /* ligações automáticas nas explicações: «art. 569.º do CPC» abre o artigo */
-var LEI_SIG = { 'Regulamento (UE) n.º 1215/2012': 'bxl1bis', 'Regulamento (UE) n.º 650/2012': 'rsuc', 'Regulamento (UE) 2016/1103': 'rrm', 'Regulamento Bruxelas I bis': 'bxl1bis', 'Bruxelas I bis': 'bxl1bis', 'Regulamento Roma II': 'romaii', 'Roma II': 'romaii', 'Regulamento Roma I': 'romai', 'Roma I': 'romai', 'Código da Insolvência e da Recuperação de Empresas': 'cire', CIRE: 'cire', 'Carta das Nações Unidas': 'onu', 'Carta da ONU': 'onu', 'Estatuto do TIJ': 'tij', 'Convenção de Viena de 1969': 'cvdt', CVDT: 'cvdt', CNUDM: 'cnudm', CVRD: 'cvrd', TUE: 'tue', TFUE: 'tfue', CDFUE: 'cdfue', Carta: 'cdfue', CRP: 'crp', CC: 'cc', CPC: 'cpc', CP: 'cp', CPP: 'cpp', CT: 'ct', CSC: 'csc', CPA: 'cpa', CPTA: 'cpta', ETAF: 'etaf', CCom: 'ccom', LGT: 'lgt', CPPT: 'cppt', CIRS: 'cirs', CIRC: 'circ', CIVA: 'civa', CPT: 'cpt', RGIT: 'rgit', CIS: 'cis', CIMI: 'cimi', CIMT: 'cimt', RGICSF: 'rgicsf', RJCS: 'rjcs', SORCA: 'sorca', RCP: 'rcp', LOSJ: 'losj', 'Código do Registo Predial': 'crpred', CRPredial: 'crpred', 'Código do Notariado': 'cnot', CN: 'cnot', 'Código do Registo Civil': 'crcivil', CRCivil: 'crcivil' };
+var LEI_SIG = { LDC: 'ldc', LSPE: 'lspe', LCCG: 'lccg', LCD: 'lcd', LAP: 'lap', LAV: 'lav', RJAT: 'rjat', RGCO: 'rgco', CRCom: 'crcom', CCP: 'ccp', RRCEE: 'rcee', RJUE: 'rjue', 'Lei RAL': 'lral', 'Regulamento (UE) n.º 1215/2012': 'bxl1bis', 'Regulamento (UE) n.º 650/2012': 'rsuc', 'Regulamento (UE) 2016/1103': 'rrm', 'Regulamento Bruxelas I bis': 'bxl1bis', 'Bruxelas I bis': 'bxl1bis', 'Regulamento Roma II': 'romaii', 'Roma II': 'romaii', 'Regulamento Roma I': 'romai', 'Roma I': 'romai', 'Código da Insolvência e da Recuperação de Empresas': 'cire', CIRE: 'cire', 'Carta das Nações Unidas': 'onu', 'Carta da ONU': 'onu', 'Estatuto do TIJ': 'tij', 'Convenção de Viena de 1969': 'cvdt', CVDT: 'cvdt', CNUDM: 'cnudm', CVRD: 'cvrd', TUE: 'tue', TFUE: 'tfue', CDFUE: 'cdfue', Carta: 'cdfue', CRP: 'crp', CC: 'cc', CPC: 'cpc', CP: 'cp', CPP: 'cpp', CT: 'ct', CSC: 'csc', CPA: 'cpa', CPTA: 'cpta', ETAF: 'etaf', CCom: 'ccom', LGT: 'lgt', CPPT: 'cppt', CIRS: 'cirs', CIRC: 'circ', CIVA: 'civa', CPT: 'cpt', RGIT: 'rgit', CIS: 'cis', CIMI: 'cimi', CIMT: 'cimt', RGICSF: 'rgicsf', RJCS: 'rjcs', SORCA: 'sorca', RCP: 'rcp', LOSJ: 'losj', 'Código do Registo Predial': 'crpred', CRPredial: 'crpred', 'Código do Notariado': 'cnot', CN: 'cnot', 'Código do Registo Civil': 'crcivil', CRCivil: 'crcivil' };
 /* diplomas avulsos citados pelo número («art. 17.º do DL n.º 133/2009») */
-var LEI_DL = { '298/92': 'rgicsf', '72/2008': 'rjcs', '291/2007': 'sorca', '149/95': 'locfin', '105/2004': 'garfin', '27-C/2000': 'smb', '454/91': 'cheque', '74-A/2017': 'rcci', '133/2009': 'rcc', '171/95': 'factoring', '183/88': 'segcred', '227/2012': 'persi', '34/2008': 'rcp', '91/2024': 'citel' };
+var LEI_DL = { '84/2021': 'dlbc', '57/2008': 'pcd', '24/2014': 'lcd', '446/85': 'lccg', '156/2005': 'lrecl', '114-A/2023': 'lacol', '433/82': 'rgco', '18/2008': 'ccp', '555/99': 'rjue', '403/86': 'crcom', '10/2011': 'rjat', '298/92': 'rgicsf', '72/2008': 'rjcs', '291/2007': 'sorca', '149/95': 'locfin', '105/2004': 'garfin', '27-C/2000': 'smb', '454/91': 'cheque', '74-A/2017': 'rcci', '133/2009': 'rcc', '171/95': 'factoring', '183/88': 'segcred', '227/2012': 'persi', '34/2008': 'rcp', '91/2024': 'citel' };
 function leiSigDip(sig) { if (LEI_SIG[sig]) return LEI_SIG[sig]; var m = /(\d+(?:-[A-Z])?\/\d+)$/.exec(sig); return m ? LEI_DL[m[1]] : null; }
 function leiLinkify(txt) {
   var h = esc(txt || '');
-  h = h.replace(/\b([Aa]rts\.\s*)((?:\d+\.?º(?:-[A-Z])?\s*(?:,|\be\b|\ba\b)\s*)+\d+\.?º(?:-[A-Z])?)(\s*(?:do|da)\s+)(Regulamento \(UE\) n\.\s?º 1215\/2012|Regulamento \(UE\) n\.\s?º 650\/2012|Regulamento \(UE\) 2016\/1103|Regulamento Bruxelas I bis|Regulamento Roma II|Regulamento Roma I|Bruxelas I bis|Roma II|Roma I|RGICSF|RJCS|SORCA|RCP|LOSJ|Código da Insolvência e da Recuperação de Empresas|Código do Registo Predial|Código do Registo Civil|CIRE|Código do Notariado|CRPredial|CRCivil|CN|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a0, lista, mid, sig) {
+  h = h.replace(/\b([Aa]rts\.\s*)((?:\d+\.?º(?:-[A-Z])?\s*(?:,|\be\b|\ba\b)\s*)+\d+\.?º(?:-[A-Z])?)(\s*(?:do|da)\s+)(LDC|LSPE|LCCG|LCD|LAP|LAV|RJAT|RGCO|CRCom|CCP|RRCEE|RJUE|Lei RAL|Regulamento \(UE\) n\.\s?º 1215\/2012|Regulamento \(UE\) n\.\s?º 650\/2012|Regulamento \(UE\) 2016\/1103|Regulamento Bruxelas I bis|Regulamento Roma II|Regulamento Roma I|Bruxelas I bis|Roma II|Roma I|RGICSF|RJCS|SORCA|RCP|LOSJ|Código da Insolvência e da Recuperação de Empresas|Código do Registo Predial|Código do Registo Civil|CIRE|Código do Notariado|CRPredial|CRCivil|CN|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a0, lista, mid, sig) {
     var dip = leiSigDip(sig); if (!dip || (LEI.meta && !LEI.meta[dip])) return m;
     return a0 + lista.replace(/(\d+)\.?º(-[A-Z])?/g, function (x, n, suf) { return '<a href="#" class="lei-lk" data-a="lei-ver" data-id="' + dip + '|' + n + (suf || '') + '" title="Ler o artigo">' + x + '</a>'; }) + mid + sig;
   });
-  return h.replace(/\b([Aa]rt(?:igo|s)?\.?\s*)(\d+)\.?º(-[A-Z])?((?:,\s*n\.?\s?(?:º|os)[^;]{0,40}?)?(?:,\s*al[^,;]*?)?,?\s*(?:do|da)\s+)(Regulamento \(UE\) n\.\s?º 1215\/2012|Regulamento \(UE\) n\.\s?º 650\/2012|Regulamento \(UE\) 2016\/1103|Regulamento Bruxelas I bis|Regulamento Roma II|Regulamento Roma I|Bruxelas I bis|Roma II|Roma I|RGICSF|RJCS|SORCA|RCP|LOSJ|Código da Insolvência e da Recuperação de Empresas|Código do Registo Predial|Código do Registo Civil|CIRE|Código do Notariado|CRPredial|CRCivil|CN|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a, n, suf, mid, sig) {
+  return h.replace(/\b([Aa]rt(?:igo|s)?\.?\s*)(\d+)\.?º(-[A-Z])?((?:,\s*n\.?\s?(?:º|os)[^;]{0,40}?)?(?:,\s*al[^,;]*?)?,?\s*(?:do|da)\s+)(LDC|LSPE|LCCG|LCD|LAP|LAV|RJAT|RGCO|CRCom|CCP|RRCEE|RJUE|Lei RAL|Regulamento \(UE\) n\.\s?º 1215\/2012|Regulamento \(UE\) n\.\s?º 650\/2012|Regulamento \(UE\) 2016\/1103|Regulamento Bruxelas I bis|Regulamento Roma II|Regulamento Roma I|Bruxelas I bis|Roma II|Roma I|RGICSF|RJCS|SORCA|RCP|LOSJ|Código da Insolvência e da Recuperação de Empresas|Código do Registo Predial|Código do Registo Civil|CIRE|Código do Notariado|CRPredial|CRCivil|CN|Carta das Nações Unidas|Carta da ONU|Estatuto do TIJ|Convenção de Viena de 1969|CVDT|CNUDM|CVRD|TFUE|TUE|CDFUE|Carta|CRP|CCom|CC|CPC|CPPT|CPP|CPTA|CPT|CPA|CP|CT|CSC|ETAF|LGT|CIRS|CIRC|CIVA|RGIT|CIS|CIMI|CIMT|(?:DL|Decreto-Lei) n\.\s?º \d+(?:-[A-Z])?\/\d+)\b/g, function (m, a, n, suf, mid, sig) {
     var dip = leiSigDip(sig); if (!dip || (LEI.meta && !LEI.meta[dip])) return m;
     return '<a href="#" class="lei-lk" data-a="lei-ver" data-id="' + dip + '|' + n + (suf || '') + '" title="Ler o artigo">' + m + '</a>';
   });
@@ -25189,7 +25633,7 @@ function exrTemaChaves(d, t) {
   var m = {}; exrPalavras(txt).forEach(function (w) { m[w.slice(0, 7)] = (m[w.slice(0, 7)] || 0) + 1; }); return m;
 }
 function exrCCDisc(n) { n = parseInt(n, 10); return n <= 396 ? 'tgdc' : n <= 1250 ? 'obr' : n <= 1575 ? 'reais' : n <= 2023 ? 'fam' : 'suc'; }
-var EXR_DIP_DISC = { romai: 'dipr', romaii: 'dipr', bxl1bis: 'dipr', rrm: 'dipr', rsuc: 'dipr', onu: 'dip', tij: 'dip', cvdt: 'dip', cnudm: 'dip', cvrd: 'dip', tue: 'ue', tfue: 'ue', cdfue: 'ue', cpc: 'pc', cpp: 'pp', cp: 'pen', crp: 'con', ct: 'trab', cpt: 'trab', csc: 'com', ccom: 'com', cpa: 'adm', cpta: 'adm', lgt: 'fisc', cirs: 'fisc', circ: 'fisc', civa: 'fisc', cppt: 'fisc', rgicsf: 'banc', rjcs: 'banc', sorca: 'banc', rcc: 'banc', rcci: 'banc', persi: 'banc', smb: 'banc', cheque: 'banc', locfin: 'banc', factoring: 'banc', garfin: 'banc', segcred: 'banc', rcp: 'pc', losj: 'pc', citel: 'pc', cire: 'ins', crpred: 'rn', cnot: 'rn', crcivil: 'rn' };
+var EXR_DIP_DISC = { ldc: 'cons', lspe: 'cons', lccg: 'cons', lcd: 'cons', dlbc: 'cons', pcd: 'cons', lral: 'cons', lrecl: 'cons', lacol: 'cons', romai: 'dipr', romaii: 'dipr', bxl1bis: 'dipr', rrm: 'dipr', rsuc: 'dipr', onu: 'dip', tij: 'dip', cvdt: 'dip', cnudm: 'dip', cvrd: 'dip', tue: 'ue', tfue: 'ue', cdfue: 'ue', cpc: 'pc', cpp: 'pp', cp: 'pen', crp: 'con', ct: 'trab', cpt: 'trab', csc: 'com', ccom: 'com', cpa: 'adm', cpta: 'adm', lgt: 'fisc', cirs: 'fisc', circ: 'fisc', civa: 'fisc', cppt: 'fisc', rgicsf: 'banc', rjcs: 'banc', sorca: 'banc', rcc: 'banc', rcci: 'banc', persi: 'banc', smb: 'banc', cheque: 'banc', locfin: 'banc', factoring: 'banc', garfin: 'banc', segcred: 'banc', rcp: 'pc', losj: 'pc', citel: 'pc', cire: 'ins', crpred: 'rn', cnot: 'rn', crcivil: 'rn' };
 function exrTipo(t) {
   var n = norm(t);
   if ((n.match(/(^|\n)\s*[a-d]\)\s/g) || []).length >= 3 && /assinale|escolha|selecione|indique a (opcao|resposta)|verdadeir|correta/.test(n)) return 'multipla';
@@ -25851,6 +26295,8 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-cons', data: '2026-12-01', tit: 'Nova cadeira: Direito do Consumo', txt: 'Dez temas (consumidor e direitos, informação, cláusulas contratuais gerais, práticas comerciais desleais, contratos à distância, venda de bens de consumo, imóveis e plataformas, serviços públicos essenciais, crédito ao consumo e tutela coletiva), três casos práticos e 58 perguntas.', go: 'guias', bt: 'Ver a matéria' },
+  { id: 'n-leg-cons', data: '2026-12-01', tit: 'Mais 17 diplomas na legislação', txt: 'Entraram a Lei de Defesa do Consumidor, os serviços públicos essenciais, as cláusulas contratuais gerais, os contratos à distância, o DL n.º 84/2021, as práticas comerciais desleais, a resolução alternativa de litígios, o livro de reclamações, a ação popular e as ações coletivas, e ainda a Lei da Arbitragem Voluntária, a arbitragem tributária, o regime das contraordenações, o Código do Registo Comercial, o Código dos Contratos Públicos, a responsabilidade civil do Estado e o RJUE.', go: 'lei', bt: 'Abrir a legislação' },
   { id: 'n-leg-ue', data: '2026-11-30', tit: 'Regulamentos europeus de DIP na legislação', txt: 'Roma I, Roma II, Bruxelas I bis, regimes matrimoniais (2016/1103) e sucessões (650/2012) estão agora na legislação, em versão integral. As citações da matéria de Internacional Privado abrem diretamente o artigo.', go: 'lei', bt: 'Abrir a legislação' },
   { id: 'n-ins', data: '2026-11-30', tit: 'Nova cadeira: Direito da Insolvência', txt: 'Onze temas explicados (pressupostos, declaração, órgãos, massa e créditos, efeitos, resolução em benefício da massa, verificação, qualificação, plano e PER, exoneração e plano de pagamentos), três casos práticos e 47 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-leg-cire', data: '2026-11-30', tit: 'CIRE na legislação', txt: 'O CIRE, código que regula a insolvência e a recuperação de empresas, está agora na legislação, com as citações da matéria ligadas diretamente aos artigos.', go: 'lei', bt: 'Abrir a legislação' },
@@ -27658,7 +28104,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='30f2b2b9fb2f';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='6f78baad9237';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
