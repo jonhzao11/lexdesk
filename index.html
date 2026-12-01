@@ -3551,6 +3551,7 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   [['exame2', 'Esquemas de resposta — Administrativo II']].forEach(function (t) { if (!TEMAS.adm.some(function (x) { return x[0] === t[0]; })) TEMAS.adm.push(t); });
   [['conceito', 'Conceito, estrutura e características da obrigação'], ['contratos', 'Contratos: formação, princípios e classificações'], ['prefer', 'Pacto de preferência, contrato a favor de terceiro e para pessoa a nomear'], ['gestesc', 'Negócios unilaterais, gestão de negócios e enriquecimento sem causa'], ['rc2', 'Responsabilidade civil: risco, factos lícitos e casos especiais'], ['modal2', 'Modalidades das obrigações em profundidade'], ['extin', 'Resolução, revogação, denúncia e alteração das circunstâncias']].forEach(function (t) { if (!TEMAS.obr.some(function (x) { return x[0] === t[0]; })) TEMAS.obr.push(t); });
   [['metodos', 'Métodos, história e normas de aplicação imediata'], ['conexao', 'Elemento de conexão, conflito móvel e interpretação'], ['questprev', 'Questão prévia, adaptação e substituição'], ['suces', 'Sucessões internacionais (Regulamento 650/2012)'], ['famint', 'Divórcio, filhos e alimentos em situações internacionais']].forEach(function (t) { if (!TEMAS.dipr.some(function (x) { return x[0] === t[0]; })) TEMAS.dipr.push(t); });
+  [['introd', 'Conceções, fontes e lacunas do Direito Comercial'], ['qualif', 'Quem é comerciante: art. 230.º e casos duvidosos'], ['estatuto', 'Firma, escrituração, registo e prestação de contas'], ['estab', 'Estabelecimento comercial, trespasse e locação'], ['letra', 'Letra de câmbio em profundidade']].forEach(function (t) { if (!TEMAS.com.some(function (x) { return x[0] === t[0]; })) TEMAS.com.push(t); });
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -6890,7 +6891,7 @@ var CASOS_MODELO = {
     'Vânia pediu ao banco um empréstimo de 15.000 € para a sua loja e subscreveu uma livrança em branco, com pacto de preenchimento, avalizada pelo pai, Xavier. Vânia deixou de pagar. O banco preencheu a livrança por 18.000 €, incluindo juros e despesas superiores aos acordados, e exige o pagamento a Xavier. Xavier diz que o banco deve executar primeiro os bens da filha.',
     ['Xavier tem de pagar antes de serem executados os bens de Vânia?', 'Pode opor ao banco o preenchimento abusivo?', 'Se pagar, que direito tem?'],
     ['O avalista responde como o avalizado, sem benefício da excussão; distinção do fiador (art. 638.º do CC).', 'Preenchimento abusivo de título em branco: oponível ao portador que interveio no pacto, na medida do excesso.', 'Direito de regresso contra a avalizada.'],
-    [['Não. O avalista responde da mesma maneira que a pessoa por ele avalizada, assumindo uma obrigação cambiária autónoma e solidária. Ao contrário do fiador civil (art. 638.º do CC), não goza do benefício da excussão prévia. O banco pode exigir o pagamento diretamente a Xavier.'],
+    [['Não. O avalista fica obrigado nos mesmos termos que o avalizado, assumindo uma obrigação cambiária autónoma e solidária. Ao contrário do fiador civil (art. 638.º do CC), não goza do benefício da excussão prévia. O banco pode exigir o pagamento diretamente a Xavier.'],
       ['Sim, na medida do excesso. A livrança foi entregue em branco com um pacto de preenchimento, e o banco foi parte nesse pacto. O preenchimento em violação do acordado pode ser oposto ao portador que interveio no pacto. Se se provar que os juros e despesas incluídos excedem o acordado, Xavier só responde pelo valor devidamente apurado, cabendo-lhe a prova do abuso.'],
       ['Pagando, Xavier adquire os direitos resultantes da livrança contra a avalizada, Vânia, e contra os obrigados para com esta, podendo exigir-lhe tudo o que pagou. Se Vânia não tiver bens, o regresso será, na prática, ineficaz, o que mostra o risco elevado do aval.']]);
 
@@ -6931,7 +6932,7 @@ var CASOS_MODELO = {
     ['Aviso assinado por quem não tem competência: assembleia tida por não convocada (art. 56.º, n.º 2, do CSC); nulidade salvo presença de todos (art. 56.º, n.º 1, alínea a)).', 'Supressão de direito especial sem consentimento: ineficácia (arts. 24.º, n.º 5, e 55.º); falta de informação mínima: anulabilidade (art. 58.º, n.º 1, alínea c)); voto em conflito de interesses (art. 251.º).', 'Nulidade invocável a todo o tempo; anulação em 30 dias (art. 59.º); assentimento posterior dos ausentes (art. 56.º, n.º 3).'],
     [['A convocação compete, nas sociedades por quotas, à gerência. Um aviso convocatório assinado por quem não tem essa competência faz com que a assembleia se considere não convocada (art. 56.º, n.º 2, do CSC). Como Hugo não esteve presente nem representado, as deliberações tomadas são nulas (art. 56.º, n.º 1, alínea a)). A nulidade só não poderá ser invocada se Hugo der depois, por escrito, o seu assentimento (n.º 3).'],
       ['Para efeitos de estudo, e supondo que o vício de convocação era sanado: (1) A supressão do direito especial à gerência exige o consentimento de Graça (art. 24.º, n.º 5, e art. 257.º, n.º 3, do CSC); sem ele, a deliberação é ineficaz (art. 55.º). (2) A aprovação das contas sem que os documentos tenham estado disponíveis para exame é anulável por falta de elementos mínimos de informação (art. 58.º, n.os 1, alínea c), e 4, alínea b)). (3) O perdão da dívida de Elsa é a liberação de uma obrigação própria da sócia: Elsa estava impedida de votar (art. 251.º, n.º 1, alínea a)). Os seus 40% não contam; se, sem eles, não houver maioria, a deliberação é anulável por violação da lei (art. 58.º, n.º 1, alínea a)), podendo ainda ser abusiva (alínea b)).'],
-      ['Qualquer interessado, sem limite de tempo, pode invocar a nulidade, incluindo Hugo e Graça. Quanto às deliberações anuláveis, têm legitimidade os sócios que não votaram no sentido vencedor nem as aprovaram depois, e o órgão de fiscalização, se existir (art. 59.º, n.º 1, do CSC); a ação tem de ser proposta em 30 dias desde o encerramento da assembleia, ou, se o assunto deliberado não figurava na convocatória, da data em que o sócio dela teve conhecimento (art. 59.º, n.º 2). Graça pode, além disso, limitar-se a recusar o consentimento, mantendo a ineficácia da deliberação (1).']]);
+      ['Qualquer interessado, sem limite de tempo, pode invocar a nulidade, incluindo Hugo e Graça. Quanto às deliberações anuláveis, têm legitimidade os sócios que não votaram no sentido vencedor nem as aprovaram depois, e o órgão de fiscalização, se existir (CSC, art. 59.º, n.º 1); a ação tem de ser proposta em 30 dias desde o encerramento da assembleia, ou, se o assunto deliberado não figurava na convocatória, da data em que o sócio dela teve conhecimento (art. 59.º, n.º 2). Graça pode, além disso, limitar-se a recusar o consentimento, mantendo a ineficácia da deliberação (1).']]);
 
   C('caso-com6', 'A perda de metade do capital e a garantia ao amigo',
     'A «Ferro & Forma, Lda.» tem capital de 80.000 € e é gerida por Inês e Jaime. As contas do último exercício revelam um capital próprio de 35.000 €. Sem convocar os sócios, os gerentes decidem: (1) prestar, em nome da sociedade, uma fiança a um empréstimo pessoal de Leonor, amiga de Inês, sem qualquer relação com a atividade social; (2) distribuir aos sócios 10.000 € «por conta de lucros futuros». Meses depois, a sociedade não consegue pagar aos fornecedores.',
@@ -6997,6 +6998,54 @@ var CASOS_MODELO = {
   ['Acordo parassocial', 'com', 'Acordo entre sócios sobre a sua conduta enquanto tais, com efeitos apenas entre as partes (art. 17.º do CSC).'],
   ['Reserva legal', 'com', 'Reserva obrigatória formada com parte dos lucros até atingir a quinta parte do capital (art. 295.º do CSC).']
 ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
+
+/* ---------- DIREITO COMERCIAL: comerciantes, estabelecimento e letra (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'com', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-com7', 'A oficina, o restaurante e a promessa de não abrir outro',
+    'Tiago, casado com Úrsula em comunhão de adquiridos, explora há anos uma oficina de reparação de bicicletas onde trabalha sozinho com duas máquinas. Em 2025 abriu também uma loja de venda de bicicletas que compra a fabricantes, com três empregados. Em 2026 vendeu o restaurante «O Ciclista», que tinha numa loja arrendada, a Vânia: o contrato, por escrito, abrangeu equipamento, nome e lista de fornecedores, mas excluiu expressamente a transmissão do arrendamento, porque Tiago queria usar a loja para alargar a venda de bicicletas. Para pagar fornecedores da loja de bicicletas, Tiago assinou uma confissão de dívida de 20 000 euros. Úrsula, que é enfermeira, afirma que nada tem a ver com essa dívida.',
+    ['Tiago é comerciante? Justifique em relação a cada atividade.', 'A venda do restaurante a Vânia é um trespasse?', 'Responde Úrsula pela dívida de 20 000 euros?', 'Se Tiago tivesse transmitido também o arrendamento e, seis meses depois, abrisse um restaurante na mesma rua, que poderia Vânia fazer?'],
+    ['Comerciante (arts. 13.º e 230.º do CCom).', 'Compra para revenda (art. 463.º do CCom).', 'Trespasse e âmbito mínimo (art. 1112.º do CC).', 'Dívidas do cônjuge comerciante (art. 15.º do CCom e art. 1691.º do CC).'],
+    [['A oficina, em que Tiago exerce diretamente o seu ofício, cai na exceção do § 1.º do art. 230.º do CCom: não a torna empresa comercial. Já a loja de bicicletas consiste na compra de coisas móveis para revenda, ato objetivamente comercial (art. 463.º do CCom, n.º 1), praticado de modo organizado e habitual. Tiago faz do comércio profissão e é comerciante (art. 13.º do CCom, n.º 1).'],
+      ['Duvidoso, e provavelmente não. O trespasse exige a transmissão dos elementos que integram o estabelecimento no seu âmbito mínimo (art. 1112.º do CC, n.º 2, alínea a)). Num restaurante, o local é em regra elemento essencial para manter a clientela; sem ele, Vânia recebe bens e informações, mas não uma organização apta a funcionar. Há quem admita trespasse sem o local quando a clientela não dependa dele — o que deve ser discutido em face dos factos. Se não houver trespasse, trata-se de uma venda de bens avulsos.'],
+      ['A dívida foi contraída por Tiago, comerciante, para a sua atividade comercial: presume-se contraída no exercício do comércio (art. 15.º do CCom). Sendo casados em comunhão de adquiridos, a dívida contraída no exercício do comércio é da responsabilidade de ambos, salvo se se provar que não foi em proveito comum do casal (art. 1691.º do CC, n.º 1, alínea d)). Respondem os bens comuns e, subsidiária e solidariamente, os bens próprios de cada um (art. 1695.º do CC). Cabe a Úrsula provar a falta de proveito comum.'],
+      ['Haveria trespasse, transmitindo-se a posição de arrendatário sem autorização do senhorio, desde que feito por escrito e comunicado (art. 1112.º do CC, n.os 1 e 3). Abrir um restaurante na mesma rua, pouco depois, viola a obrigação de não concorrência que decorre do trespasse e da boa-fé. Vânia pode exigir o encerramento da atividade concorrente e indemnização pelos danos (art. 798.º do CC, com apoio na boa-fé do art. 762.º, n.º 2).']]);
+
+  C('caso-com8', 'A letra do camião e o avalista arrependido',
+    'Xavier vendeu um camião usado a Yara por 30 000 euros. Para pagamento, Xavier sacou sobre Yara uma letra a 90 dias, que esta aceitou; Zacarias, pai de Yara, assinou no verso com a menção «bom para aval à aceitante». Xavier endossou a letra ao Banco Atlântico para obter crédito. No vencimento, Yara não pagou, alegando que o camião tinha o motor avariado; Zacarias diz que só assinou porque Xavier lhe garantira que a letra nunca seria cobrada. O banco não protestou a letra, que tinha a cláusula «sem despesas».',
+    ['Quem são os obrigados cambiários e a que título?', 'Yara pode opor ao banco a avaria do camião?', 'Zacarias pode recusar o pagamento ao banco?', 'O banco pode agir contra Xavier? Em que prazo?'],
+    ['Aceite e saque (arts. 9.º e 28.º da LULL).', 'Exceções e relações imediatas (art. 17.º da LULL).', 'Aval (arts. 30.º a 32.º da LULL).', 'Protesto, cláusula sem despesas e prescrição (arts. 44.º, 46.º e 70.º da LULL).'],
+    [['Yara é aceitante, obrigada principal (art. 28.º da LULL). Xavier é sacador e endossante: garante a aceitação e o pagamento (arts. 9.º e 15.º da LULL). Zacarias é avalista da aceitante e responde da mesma maneira que ela (art. 32.º da LULL). O banco é portador legítimo por endosso (arts. 14.º e 16.º da LULL).'],
+      ['Não, em princípio. A avaria respeita à relação fundamental entre Yara e Xavier (compra e venda). O banco é portador mediato e, salvo se tiver adquirido a letra conscientemente em detrimento da devedora, não lhe podem ser opostas exceções baseadas nas relações pessoais de Yara com o sacador (art. 17.º da LULL). Yara poderá reagir contra Xavier pelos meios da compra e venda (venda de coisa defeituosa), não contra o banco.'],
+      ['Não. A promessa de Xavier de não cobrar a letra é uma exceção pessoal da relação entre Zacarias e Xavier, inoponível ao banco de boa-fé (art. 17.º da LULL). O avalista responde como a avalizada, e a sua obrigação é autónoma (art. 32.º da LULL). Só se provasse que o banco conhecia o acordo e adquiriu a letra conscientemente em seu prejuízo poderia opor-lha.'],
+      ['Sim. Normalmente, a ação contra o sacador e endossante exige protesto por falta de pagamento (arts. 44.º e 53.º da LULL), mas a cláusula «sem despesas» dispensou-o (art. 46.º da LULL). Todos os obrigados respondem solidariamente perante o banco (art. 47.º da LULL). A ação contra Xavier prescreve num ano a contar do vencimento; contra Yara e Zacarias, em três anos a contar do vencimento (art. 70.º da LULL).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'com', t: t, q: q, o: o, a: 0, e: e }); }
+  N('introd', 'cmx1', 'Na falta de norma comercial expressa, o art. 3.º do CCom manda recorrer, antes do Direito Civil:', ['Ao espírito da lei comercial e aos casos análogos nela previstos', 'Aos usos do comércio', 'À equidade', 'Ao direito estrangeiro'], 'A analogia dentro da lei comercial prevalece.');
+  N('introd', 'cmx2', 'O Código Comercial português de 1888 adota um sistema:', ['Misto, objetivo e subjetivo', 'Puramente subjetivo', 'Puramente objetivo', 'Exclusivamente empresarial'], 'Arts. 1.º e 2.º do CCom.');
+  N('introd', 'cmx3', 'Os usos do comércio valem como fonte de Direito:', ['Só quando a lei para eles remete', 'Sempre, prevalecendo sobre a lei', 'Nunca', 'Só entre comerciantes estrangeiros'], 'Art. 3.º do CC.');
+  N('introd', 'cmx4', 'Nas obrigações comerciais, os codevedores são, salvo estipulação contrária:', ['Solidários', 'Conjuntos', 'Subsidiários', 'Responsáveis só pela sua quota'], 'Art. 100.º do CCom.');
+  N('qualif', 'cmx5', 'São comerciantes, segundo o art. 13.º do CCom:', ['Os que, com capacidade, fazem do comércio profissão, e as sociedades comerciais', 'Todos os que praticam um ato de comércio', 'Apenas os inscritos no registo comercial', 'Apenas as sociedades'], 'A qualidade é material.');
+  N('qualif', 'cmx6', 'O artesão que exerce diretamente o seu ofício, com operários e máquinas:', ['Não é, por isso, empresário comercial do art. 230.º, n.º 1', 'É sempre comerciante', 'É comerciante se tiver mais de cinco trabalhadores', 'É comerciante se estiver registado'], 'Art. 230.º, § 1.º, do CCom.');
+  N('qualif', 'cmx7', 'O Estado e as autarquias:', ['Podem praticar atos de comércio, mas não são comerciantes', 'São comerciantes quando praticam atos de comércio', 'Não podem praticar atos de comércio', 'São comerciantes se tiverem empresas públicas'], 'Art. 17.º do CCom.');
+  N('qualif', 'cmx8', 'Um advogado, no exercício da sua profissão:', ['Não pratica atos de comércio', 'É comerciante por ter escritório aberto ao público', 'É comerciante se tiver sociedade', 'Pratica atos de comércio subjetivos'], 'Atividade liberal, de natureza civil.');
+  N('qualif', 'cmx9', 'A compra de coisas móveis para revender é:', ['Comercial (art. 463.º do CCom)', 'Civil', 'Comercial só se o comprador for comerciante', 'Nunca regulada pelo CCom'], 'Ato objetivamente comercial.');
+  N('qualif', 'cmx10', 'A sentença que qualifique a insolvência como culposa pode inibir as pessoas afetadas do exercício do comércio durante:', ['2 a 10 anos', '1 ano', 'Toda a vida', '6 meses'], 'Art. 189.º, n.º 2, alínea c), do CIRE.');
+  N('estatuto', 'cmx11', 'A firma de uma sociedade por quotas deve terminar com:', ['«Limitada» ou «Lda.»', '«S.A.»', '«e Companhia»', '«Unipessoal» sempre'], 'Art. 200.º do CSC.');
+  N('estatuto', 'cmx12', 'O sinal que identifica o comerciante (sujeito) é:', ['A firma', 'A insígnia', 'A marca', 'O logótipo'], 'A marca distingue produtos; a insígnia, o estabelecimento.');
+  N('estatuto', 'cmx13', 'Os elementos característicos da firma de uma sociedade não podem sugerir:', ['Atividade diferente do objeto social', 'O nome de um sócio', 'Uma denominação de fantasia', 'A localização da sede'], 'Art. 10.º do CSC, n.º 1 (princípio da verdade).');
+  N('estatuto', 'cmx14', 'Entre os deveres especiais dos comerciantes, o art. 18.º do CCom inclui:', ['Adotar firma, ter escrituração, registar e prestar contas', 'Ter capital mínimo', 'Ter contabilista certificado em todos os casos', 'Ter um estabelecimento aberto ao público'], 'Art. 18.º do CCom.');
+  N('estab', 'cmx15', 'O trespasse de estabelecimento instalado em prédio arrendado:', ['Não depende de autorização do senhorio, mas deve ser escrito e comunicado', 'Depende sempre de autorização do senhorio', 'Exige escritura pública', 'É proibido'], 'Art. 1112.º do CC, n.os 1 e 3.');
+  N('estab', 'cmx16', 'No trespasse por venda, o senhorio do local tem:', ['Direito de preferência, salvo convenção em contrário', 'Direito a anular o negócio', 'Direito a aumentar a renda para o dobro', 'Nenhum direito'], 'Art. 1112.º do CC, n.º 4.');
+  N('estab', 'cmx17', 'A locação de estabelecimento instalado em local arrendado tem de ser levada ao conhecimento do senhorio em:', ['Um mês', '15 dias', '3 meses', 'Não é necessária comunicação'], 'Art. 1109.º do CC, n.º 2.');
+  N('estab', 'cmx18', 'Com a transmissão do estabelecimento, os contratos de trabalho:', ['Transmitem-se para o adquirente', 'Caducam', 'Só se transmitem com acordo de cada trabalhador', 'Ficam suspensos'], 'Art. 285.º do CT.');
+  N('letra', 'cmx19', 'Na letra de câmbio, o obrigado principal é:', ['O aceitante', 'O sacador', 'O primeiro endossante', 'O tomador'], 'Art. 28.º da LULL.');
+  N('letra', 'cmx20', 'O avalista responde:', ['Nos mesmos termos que o avalizado', 'Só subsidiariamente', 'Só se houver protesto', 'Apenas por metade'], 'Art. 32.º da LULL.');
+  N('letra', 'cmx21', 'Para agir contra o aceitante, o portador:', ['Não precisa de protestar a letra', 'Tem sempre de protestar', 'Tem de protestar no prazo de 8 dias', 'Precisa de autorização do sacador'], 'O protesto conserva o regresso contra os outros obrigados.');
+  N('letra', 'cmx22', 'A ação contra o aceitante prescreve em:', ['Três anos a contar do vencimento', 'Um ano', 'Seis meses', 'Vinte anos'], 'Art. 70.º da LULL.');
+  N('letra', 'cmx23', 'O devedor cambiário pode opor ao portador mediato de boa-fé as exceções da relação fundamental com o sacador?', ['Não, a menos que o portador tenha adquirido a letra sabendo que prejudicava o devedor', 'Sim, sempre', 'Só se a letra for de favor', 'Só se não houver aval'], 'Art. 17.º da LULL.');
+})();
 
 /* ---------- TEORIA GERAL DO DIREITO CIVIL: casos práticos com resolução-modelo e questões (texto original do LEXDESK) ---------- */
 (function () {
@@ -7773,7 +7822,7 @@ var NOTAS_LEI = typeof NOTAS_LEI !== 'undefined' ? NOTAS_LEI : {};
 
   /* ——— Contratos em especial ——— */
   n('874', 'Na compra e venda, o vendedor transmite um direito (normalmente a propriedade) e recebe em troca um preço em dinheiro. Se a contrapartida não for dinheiro, trata-se de troca. É um contrato oneroso, sinalagmático e, em regra, com eficácia real imediata.', '875 879 408 939', 'Qualificar como venda a troca de um bem por outro bem.');
-  n('875', 'A venda de imóveis só é válida por escritura pública ou documento particular autenticado; a falta de forma gera nulidade. As leis especiais podem prever outras formas, como o procedimento «Casa Pronta».', '220 286 293 410 947', 'Admitir a venda de imóvel por simples documento escrito assinado.');
+  n('875', 'Vender um imóvel exige escritura pública ou documento particular autenticado; a falta de forma gera nulidade. As leis especiais podem prever outras formas, como o procedimento «Casa Pronta».', '220 286 293 410 947', 'Admitir a venda de imóvel por simples documento escrito assinado.');
   n('877', 'Um ascendente que queira vender a um descendente precisa do acordo dos outros filhos ou netos; se faltar ou for recusado, o tribunal pode supri-lo. A sanção é a anulabilidade, que os descendentes preteridos podem pedir durante um ano depois de saberem do negócio. A dação em cumprimento fica fora da proibição.', '287 2104 940', 'Considerar nula a venda feita sem consentimento.');
   n('879', 'Efeitos essenciais da compra e venda: um efeito real (transmissão do direito) e dois obrigacionais (entregar a coisa e pagar o preço). O efeito real dá-se com o contrato; os obrigacionais são cumpridos depois.', '874 408 882 885', 'Dizer que a transmissão da propriedade depende da entrega da coisa.');
   n('892', 'A venda de bens alheios é nula, se o vendedor não tiver legitimidade para vender. É uma nulidade atípica: o vendedor não a pode opor ao comprador de boa-fé, e o comprador doloso não a pode opor ao vendedor de boa-fé. O vendedor deve convalidar o contrato, adquirindo o bem (art. 897.º do CC).', '893 894 895 897 291', 'Aplicar o regime geral da nulidade, invocável por qualquer interessado, sem atender às restrições deste artigo.');
@@ -7788,7 +7837,7 @@ var NOTAS_LEI = typeof NOTAS_LEI !== 'undefined' ? NOTAS_LEI : {};
   n('980', 'Contrato de sociedade civil: duas ou mais pessoas contribuem com bens ou serviços para desenvolver em conjunto uma atividade económica — não apenas desfrutar de bens — e dividir os lucros. É a noção-base, também usada no direito das sociedades comerciais.', '981 405', 'Qualificar como sociedade a compropriedade de um imóvel apenas fruído pelos donos.');
   n('1129', 'Comodato: empréstimo gratuito de uma coisa, móvel ou imóvel, para que o comodatário dela se sirva, com obrigação de restituição. Se houver contrapartida, deixa de ser comodato (pode ser arrendamento ou aluguer).', '1135 1137 1142', 'Confundir com o mútuo, que tem por objeto coisas fungíveis que passam a ser do mutuário.');
   n('1142', 'Mútuo: empréstimo de dinheiro ou outra coisa fungível, com obrigação de restituir o equivalente. A propriedade passa para o mutuário. Pode ser gratuito ou oneroso; em caso de dúvida presume-se oneroso (art. 1145.º do CC).', '1143 1145 1146 1129', 'Dizer que o mutuário deve devolver as mesmas notas que recebeu.');
-  n('1143', 'Forma do mútuo: acima de 25 000 euros, escritura pública ou documento particular autenticado; acima de 2500 euros, documento assinado pelo mutuário. Abaixo disso, não há forma especial. Sem a forma exigida, o mútuo é nulo, e o mutuário tem de restituir o que recebeu.', '1142 220 289', 'Usar o valor da escritura de venda de imóvel ou esquecer o escalão dos 2500 euros.');
+  n('1143', 'Forma do mútuo: acima de 25 000 euros, exige-se escritura ou documento particular autenticado; acima de 2500 euros, documento assinado pelo mutuário. Abaixo disso, não há forma especial. Sem a forma exigida, o mútuo é nulo, e o mutuário tem de restituir o que recebeu.', '1142 220 289', 'Usar o valor da escritura de venda de imóvel ou esquecer o escalão dos 2500 euros.');
   n('1146', 'Limita os juros no mútuo: são usurários juros anuais acima da taxa legal mais 3% (com garantia real) ou mais 5% (sem garantia). Para a cláusula penal por mora os acréscimos são 7% e 9%. Se forem ultrapassados, os juros ficam reduzidos ao máximo legal, independentemente da vontade das partes.', '1142 282 559 810', 'Considerar nulo todo o contrato, quando a lei determina apenas a redução.');
   n('1157', 'Mandato: o mandatário compromete-se a realizar atos jurídicos no interesse e por conta do mandante. Pode ou não envolver representação: se o mandatário tiver poderes de representação, age em nome do mandante; se não, age em nome próprio e depois transfere os efeitos.', '1158 1161 1178 1180 262', 'Confundir o mandato (contrato) com a procuração (ato unilateral que concede poderes).');
   n('1172', 'Quem revoga o mandato tem de indemnizar a outra parte em quatro casos: convenção nesse sentido, cláusula de irrevogabilidade ou renúncia à revogação, revogação pelo mandante de mandato oneroso com tempo ou assunto definido ou sem pré-aviso adequado, e revogação pelo mandatário sem pré-aviso adequado.', '1170 1171 1157', 'Concluir que a revogação é ilícita. É, em regra, livre; o que pode surgir é o dever de indemnizar.');
@@ -7819,7 +7868,7 @@ var NOTAS_LEI = typeof NOTAS_LEI !== 'undefined' ? NOTAS_LEI : {};
   n('1591', 'A promessa de casamento não obriga a casar nem dá direito a indemnizações para além das previstas no art. 1594.º do CC, mesmo que haja cláusula penal. A liberdade de casar prevalece sobre o compromisso.', '1592 1594 1595', 'Pedir execução específica ou indemnização por danos não patrimoniais com base na promessa.');
   n('1594', 'Quem rompe a promessa sem justo motivo, ou leva culposamente o outro a desistir, tem de indemnizar as despesas feitas e as obrigações assumidas tendo em vista o casamento, pelo noivo inocente, pelos seus pais ou por quem agiu em nome deles. O tribunal fixa o valor de forma prudente, atendendo à razoabilidade das despesas e às vantagens que os bens adquiridos ainda possam proporcionar.', '1591 1592 1595', 'Incluir na indemnização lucros cessantes ou danos morais.');
   n('1595', 'O direito à restituição de donativos e à indemnização pelo rompimento da promessa de casamento tem de ser exercido no ano seguinte ao rompimento ou à morte do promitente.', '1592 1594 328', 'Aplicar o prazo de três anos da responsabilidade civil.');
-  n('1691', 'Enumera as dívidas que responsabilizam ambos os cônjuges: as contraídas por ambos ou com consentimento do outro, as feitas para os encargos normais da vida familiar, as do cônjuge administrador em proveito comum, as do exercício do comércio (salvo prova em contrário ou separação de bens), entre outras. Por elas respondem os bens comuns e, subsidiariamente, os bens próprios de qualquer dos cônjuges (art. 1695.º do CC).', '1692 1695 1696 1717', 'Esquecer que, na comunhão, as dívidas comuns respondem primeiro com os bens comuns.');
+  n('1691', 'Enumera as dívidas que responsabilizam ambos os cônjuges: as contraídas por ambos ou com consentimento do outro, as feitas para os encargos normais da vida familiar, as do cônjuge administrador em proveito comum, as do exercício do comércio (salvo prova em contrário ou separação de bens), entre outras. Por elas responde primeiro o património comum e, na sua falta, o próprio de cada cônjuge (art. 1695.º do CC).', '1692 1695 1696 1717', 'Esquecer que, na comunhão, as dívidas comuns respondem primeiro com os bens comuns.');
   n('1717', 'Se não houver convenção antenupcial válida e eficaz, o regime de bens é o da comunhão de adquiridos. Excecionalmente, a lei impõe a separação de bens (art. 1720.º do CC).', '1720 1721 1722 1724', 'Dizer que o regime supletivo é a comunhão geral.');
   n('1719', 'Permite aos nubentes acordar que, se o casamento se dissolver por morte e houver descendentes comuns, a partilha se faça como na comunhão geral, qualquer que seja o regime adotado. Os direitos dos credores não são afetados.', '1698 1717 1790', 'Aplicar a cláusula a dissoluções por divórcio.');
   n('1733', 'Enumera os bens incomunicáveis mesmo na comunhão geral: por exemplo, os bens doados ou deixados com cláusula de incomunicabilidade, os direitos estritamente pessoais e os objetos de uso pessoal. É uma lista que serve de limite à comunhão.', '1732 1722 1717', 'Pensar que, na comunhão geral, todos os bens são comuns sem exceção.');
@@ -10814,8 +10863,8 @@ GUIAS.com = {
       ['Empresas comerciais', 'O art. 230.º do CCom enumera atividades exercidas de forma organizada que se consideram comerciais, como a indústria transformadora e certos fornecimentos.']
     ],
     regime: [
-      ['Solidariedade', 'Nas obrigações comerciais, os codevedores são solidários, salvo estipulação em contrário (art. 100.º do CCom), ao contrário do Direito Civil, em que a regra é a conjunção (art. 513.º do CC).', 'O fiador de obrigação comercial também responde solidariamente, sem benefício da excussão (art. 101.º do CCom).'],
-      ['Dívidas do cônjuge comerciante', 'As dívidas comerciais do cônjuge comerciante presumem-se contraídas no exercício do seu comércio (art. 15.º do CCom).', 'Esta presunção liga-se ao regime das dívidas dos cônjuges: as dívidas contraídas no exercício do comércio responsabilizam, em certos regimes, ambos os cônjuges (art. 1691.º, n.º 1, alínea d), do CC).'],
+      ['Solidariedade', 'Nas obrigações comerciais, os codevedores são solidários, salvo estipulação em contrário (art. 100.º do CCom), enquanto no Direito Civil vale, por regra, a conjunção (art. 513.º do CC).', 'O fiador de obrigação comercial também responde solidariamente, sem benefício da excussão (art. 101.º do CCom).'],
+      ['Dívidas do cônjuge comerciante', 'Presume-se que as dívidas comerciais do cônjuge comerciante nasceram do seu comércio (art. 15.º do CCom).', 'Esta presunção liga-se ao regime das dívidas dos cônjuges: as dívidas contraídas no exercício do comércio responsabilizam, em certos regimes, ambos os cônjuges (art. 1691.º/1, d), do CC).'],
       ['Juros comerciais', 'Os créditos de empresas comerciais vencem juros moratórios a uma taxa supletiva própria, fixada periodicamente por referência à taxa do Banco Central Europeu (art. 102.º do CCom).', 'Nas transações comerciais entre empresas aplicam-se ainda regras especiais contra os atrasos de pagamento.']
     ],
     esquema: { tipo: 'passos', itens: [
@@ -10849,9 +10898,9 @@ GUIAS.com = {
       ['Letra, livrança e cheque', 'A letra é uma ordem de pagamento dada pelo sacador ao sacado; a livrança é uma promessa de pagamento do subscritor; o cheque é uma ordem de pagamento sobre um banco, com provisão.']
     ],
     regime: [
-      ['Endosso', 'A letra transmite-se por endosso, escrito no título, que transfere todos os direitos dele resultantes. O endossante garante, em regra, a aceitação e o pagamento.', 'O portador legítimo é quem justifica o seu direito por uma série ininterrupta de endossos.'],
-      ['Aval', 'O aval garante o pagamento da letra, no todo ou em parte. O avalista responde da mesma maneira que a pessoa por ele afiançada, e a sua obrigação mantém-se mesmo que a obrigação garantida seja nula por qualquer razão que não seja um vício de forma.', 'Ao contrário do fiador, o avalista não pode invocar o benefício da excussão: responde solidariamente com os restantes obrigados.'],
-      ['Prescrição', 'As ações contra o aceitante da letra (e o subscritor da livrança) prescrevem em três anos a contar do vencimento; as do portador contra endossantes e sacador, em um ano a contar do protesto ou do vencimento.', 'As ações do portador do cheque contra os obrigados prescrevem em seis meses a contar do termo do prazo de apresentação. Prescrito o direito cambiário, o credor pode ainda invocar a relação fundamental, mas perde as vantagens do título.']
+      ['Endosso', 'A letra transmite-se por endosso, escrito no título, que transfere todos os direitos dele resultantes. O endossante garante, em regra, a aceitação e o pagamento.', 'É portador legítimo quem demonstra o seu direito por uma cadeia contínua de endossos.'],
+      ['Aval', 'O aval garante o pagamento da letra, no todo ou em parte. O avalista fica obrigado nos mesmos termos que o avalizado, e a sua obrigação mantém-se mesmo que a obrigação garantida seja inválida por motivo diferente de um vício de forma.', 'Ao contrário do fiador, o avalista não pode invocar o benefício da excussão: responde solidariamente com os restantes obrigados.'],
+      ['Prescrição', 'As ações contra o aceitante da letra (e o subscritor da livrança) prescrevem em três anos a contar do vencimento; as do portador contra endossantes e sacador, em um ano a contar do protesto ou do vencimento.', 'As ações do portador do cheque contra os obrigados prescrevem em seis meses, contados desde o fim do prazo para apresentar o cheque. Prescrito o direito cambiário, o credor pode ainda invocar a relação fundamental, mas perde as vantagens do título.']
     ],
     esquema: { tipo: 'tabela', cab: ['', 'Letra', 'Livrança', 'Cheque'], linhas: [
       ['Natureza', 'Ordem de pagamento', 'Promessa de pagamento', 'Ordem de pagamento sobre banco'],
@@ -10952,7 +11001,7 @@ GUIAS.com = {
       ['Regra da decisão empresarial', 'A responsabilidade é excluída se o administrador provar que atuou de forma informada, sem qualquer interesse pessoal em jogo e segundo critérios de racionalidade empresarial (art. 72.º, n.º 2, do CSC).']
     ],
     regime: [
-      ['Ação de anulação', 'A anulabilidade pode ser arguida pelo órgão de fiscalização ou por qualquer sócio que não tenha votado a favor do sentido que fez vencimento nem posteriormente tenha aprovado a deliberação (art. 59.º, n.º 1, do CSC).', 'A ação tem de dar entrada no prazo de 30 dias, contados nos termos do art. 59.º, n.º 2, do CSC. A nulidade não tem prazo para ser invocada, nos termos gerais.'],
+      ['Ação de anulação', 'A anulabilidade pode ser arguida pelo órgão de fiscalização ou por qualquer sócio que não tenha votado a favor do sentido que fez vencimento nem posteriormente tenha aprovado a deliberação (CSC, art. 59.º, n.º 1).', 'A ação tem de dar entrada no prazo de 30 dias, contados como manda o CSC (art. 59.º, n.º 2). A nulidade não tem prazo para ser invocada, nos termos gerais.'],
       ['Responsabilidade perante a sociedade', 'Os gerentes ou administradores respondem para com a sociedade pelos danos causados por atos ou omissões praticados com violação dos deveres legais ou contratuais, a menos que provem que não tiveram culpa (art. 72.º, n.º 1, do CSC).', 'A culpa presume-se. A sociedade pode agir por deliberação dos sócios e, na sua falta, os sócios com certa percentagem de capital podem propor a ação social (arts. 75.º e 77.º do CSC).'],
       ['Responsabilidade perante credores', 'Os gerentes ou administradores respondem para com os credores da sociedade quando, pela inobservância culposa de disposições destinadas à proteção destes, o património social se torne insuficiente para a satisfação dos respetivos créditos (art. 78.º do CSC).', 'Respondem ainda perante sócios e terceiros pelos prejuízos que diretamente lhes causem no exercício das funções (art. 79.º do CSC).']
     ],
@@ -10975,9 +11024,9 @@ GUIAS.com = {
 
   insolv: {
     sub: 'Situação de insolvência, dever de apresentação, efeitos da declaração, qualificação da insolvência e alternativas de recuperação.',
-    ideia: 'Quando uma empresa ou uma pessoa deixa de conseguir pagar as suas dívidas, a lei organiza um processo coletivo para repartir de forma justa o que resta entre os credores ou, sendo possível, recuperar a empresa. O Código da Insolvência e da Recuperação de Empresas (CIRE) regula tanto a liquidação como os planos de recuperação e o processo especial de revitalização (PER).',
+    ideia: 'Quando uma empresa ou uma pessoa deixa de conseguir pagar as suas dívidas, a lei organiza um processo coletivo para repartir de forma justa o que resta entre os credores ou, sendo possível, recuperar a empresa. O CIRE regula tanto a liquidação como os planos de recuperação e o processo especial de revitalização (PER).',
     conceitos: [
-      ['Situação de insolvência', 'Encontra-se em situação de insolvência o devedor que esteja impossibilitado de cumprir as suas obrigações vencidas (art. 3.º, n.º 1, do CIRE). Nas pessoas coletivas, pode ainda resultar de o passivo ser manifestamente superior ao ativo (art. 3.º, n.º 2).'],
+      ['Situação de insolvência', 'Encontra-se em situação de insolvência o devedor que não consegue cumprir as obrigações já vencidas (CIRE, art. 3.º, n.º 1). Nas pessoas coletivas, pode ainda resultar de o passivo ser manifestamente superior ao ativo (art. 3.º, n.º 2).'],
       ['Dever de apresentação', 'O devedor deve requerer a declaração da sua insolvência nos 30 dias seguintes à data do conhecimento da situação de insolvência (art. 18.º, n.º 1, do CIRE). As pessoas singulares não titulares de empresa estão dispensadas deste dever.'],
       ['Administrador da insolvência', 'Nomeado pelo juiz na sentença de declaração, assume a administração e disposição dos bens da massa insolvente (arts. 52.º e 81.º do CIRE).'],
       ['Qualificação da insolvência', 'A insolvência é culposa quando criada ou agravada por atuação dolosa ou com culpa grave do devedor ou dos seus administradores, nos três anos anteriores ao início do processo (art. 186.º do CIRE); caso contrário, é fortuita.'],
@@ -11061,7 +11110,7 @@ GUIAS.com.const = {
     ['Acordo parassocial', 'Acordo entre todos ou alguns sócios, nessa qualidade, sobre a sua conduta (por exemplo, como votar). Só produz efeitos entre os intervenientes: não serve para impugnar atos da sociedade (art. 17.º, n.º 1, do CSC).']
   ],
   regime: [
-    ['Antes de celebrado o contrato', 'Se duas ou mais pessoas criarem a falsa aparência de uma sociedade, respondem solidária e ilimitadamente pelas obrigações assim contraídas (art. 36.º, n.º 1, do CSC). Se acordaram constituir a sociedade e começaram a atividade antes de celebrarem o contrato, aplicam-se as regras da sociedade civil (art. 36.º, n.º 2, do CSC, com remissão para os arts. 980.º e segs. do CC).', 'Na sociedade civil, pelas dívidas respondem a sociedade e, pessoal e solidariamente, os sócios, podendo o sócio exigir a prévia excussão do património social (art. 997.º do CC).'],
+    ['Antes de celebrado o contrato', 'Se duas ou mais pessoas criarem a falsa aparência de uma sociedade, respondem solidária e ilimitadamente pelas obrigações assim contraídas (art. 36.º, n.º 1, do CSC). Se acordaram constituir a sociedade e começaram a atividade antes de celebrarem o contrato, aplicam-se as regras da sociedade civil (art. 36.º, n.º 2, do CSC, com remissão para os arts. 980.º e segs. do CC).', 'Na sociedade civil, pelas dívidas responde a sociedade e, solidariamente e com o seu património pessoal, cada sócio, podendo o sócio exigir a prévia excussão do património social (art. 997.º do CC).'],
     ['Entre o contrato e o registo: relações internas', 'Aplicam-se entre os sócios as regras do contrato e do CSC que não pressuponham o registo; a transmissão de participações e as alterações ao contrato exigem sempre unanimidade (art. 37.º do CSC).', ''],
     ['Entre o contrato e o registo: relações externas', 'Nas sociedades por quotas, anónimas e em comandita por ações, respondem ilimitada e solidariamente os que agiram em nome da sociedade e os sócios que autorizaram o negócio; os restantes respondem até ao valor das entradas a que se obrigaram (art. 40.º, n.º 1, do CSC).', 'Com o registo, a sociedade assume os direitos e obrigações previstos no art. 19.º do CSC; outros negócios podem ser assumidos por decisão da administração.'],
     ['Invalidade antes e depois do registo', 'Antes do registo, a invalidade do contrato rege-se pelas regras gerais dos negócios nulos e anuláveis, com as adaptações do art. 52.º (art. 41.º do CSC). Depois do registo de uma sociedade de capitais, o contrato só pode ser declarado nulo pelos vícios taxativamente indicados no art. 42.º (por exemplo, contrato omisso quanto à firma, à sede, ao objeto ou ao capital, ou objeto ilícito).', 'Invalidado o contrato, o passado não se apaga: a sociedade entra em liquidação e os negócios já celebrados em seu nome mantêm-se (art. 52.º, n.os 1 e 2, do CSC).'],
@@ -11128,7 +11177,7 @@ GUIAS.com.partic = {
   conceitos: [
     ['Direitos gerais', 'Quinhoar nos lucros, participar nas deliberações, informar-se sobre a vida social e poder ser escolhido para administrar ou fiscalizar (art. 21.º, n.º 1, do CSC). É proibido garantir a um sócio juros ou importância certa em troca do capital (art. 21.º, n.º 2).'],
     ['Lucros e perdas', 'Na falta de regra especial, reparte-se segundo a proporção das participações no capital; é nula a cláusula que exclua um sócio dos lucros ou o isente das perdas (pacto leonino), salvo quanto a sócios de indústria (art. 22.º, n.os 1 e 3, do CSC).'],
-    ['Direito à informação nas quotas', 'Os gerentes devem dar a qualquer sócio que o peça informação verdadeira, completa e elucidativa sobre a gestão e facultar a consulta dos livros e documentos (art. 214.º, n.º 1, do CSC). A recusa só se justifica em casos estreitos, como o receio fundado de uso para fins estranhos e com prejuízo da sociedade (art. 215.º).'],
+    ['Direito à informação nas quotas', 'Os gerentes devem dar a qualquer sócio que o peça informação fiel, completa e clara sobre a gestão e facultar a consulta dos livros e documentos (art. 214.º, n.º 1, do CSC). A recusa só se justifica em casos estreitos, como o receio fundado de uso para fins estranhos e com prejuízo da sociedade (art. 215.º).'],
     ['Entrada', 'A entrada pode ser em dinheiro ou em espécie; o valor da quota não pode exceder o valor da entrada (art. 25.º do CSC). Os atos que liberem sócios da obrigação de entrada são nulos (art. 27.º, n.º 1).'],
     ['Prestações acessórias', 'Prestações para além das entradas, impostas pelo contrato a todos ou alguns sócios, que deve fixar os seus elementos essenciais e dizer se são onerosas ou gratuitas (art. 209.º, n.º 1, do CSC). Podem ser de qualquer natureza (fornecer matéria-prima, prestar assistência técnica).'],
     ['Prestações suplementares', 'Só existem se o contrato as permitir e fixar o montante global, os sócios obrigados e o critério de repartição; a exigência depende de deliberação dos sócios e o objeto é sempre dinheiro (art. 210.º do CSC). Não vencem juros.'],
@@ -11170,7 +11219,7 @@ GUIAS.com.delib = {
     ['Ineficácia', 'Quando a lei faz depender um assunto do acordo de determinado sócio, a deliberação é ineficaz para todos enquanto esse sócio não der o seu acordo (art. 55.º do CSC). Exemplo: suprimir um direito especial (art. 24.º, n.º 5).']
   ],
   regime: [
-    ['Nulidade por procedimento', 'Assembleia não convocada, salvo se todos estiverem presentes ou representados; voto escrito sem que todos os sócios com direito de voto tenham sido convidados (art. 56.º, n.º 1, alíneas a) e b), do CSC). Não se considera convocada a assembleia cujo aviso foi assinado por quem não tinha competência, que omite dia, hora e local, ou que reúne noutro dia, hora ou local (art. 56.º, n.º 2).', 'A nulidade por falta de convocação não pode ser invocada se os ausentes deram depois, por escrito, o seu assentimento (art. 56.º, n.º 3).'],
+    ['Nulidade por procedimento', 'Assembleia não convocada, salvo se todos estiverem presentes ou representados; voto escrito sem que todos os sócios com direito de voto tenham sido convidados (art. 56.º/1, a) e b), do CSC). Não se considera convocada a assembleia cujo aviso foi assinado por quem não tinha competência, que omite dia, hora e local, ou que reúne noutro dia, hora ou local (art. 56.º, n.º 2).', 'A nulidade por falta de convocação não pode ser invocada se os ausentes deram depois, por escrito, o seu assentimento (art. 56.º, n.º 3).'],
     ['Nulidade por conteúdo', 'Deliberações cujo conteúdo não está, por natureza, sujeito a deliberação dos sócios, ou que ofendem os bons costumes ou normas que nem a unanimidade pode afastar (alíneas c) e d) do art. 56.º, n.º 1, do CSC).', ''],
     ['Anulabilidade', 'Violação da lei (sem ser caso de nulidade) ou do contrato; deliberação abusiva, apropriada a dar vantagens especiais a um sócio ou a terceiros em prejuízo da sociedade ou dos outros sócios, salvo prova de que seria tomada sem os votos abusivos; falta de elementos mínimos de informação (art. 58.º, n.º 1, do CSC).', 'Os sócios que formaram a maioria abusiva respondem solidariamente pelos prejuízos (art. 58.º, n.º 3).'],
     ['Ação de anulação', 'Tem legitimidade o órgão de fiscalização ou o sócio que não votou no sentido vencedor nem aprovou depois a deliberação; a ação tem de entrar em 30 dias, que se contam, em regra, desde o encerramento da assembleia (art. 59.º, n.os 1 e 2, do CSC).', 'A sentença vale para todos os sócios e órgãos, ressalvando os terceiros de boa-fé que adquiriram direitos com base em atos de execução (art. 61.º).'],
@@ -11297,6 +11346,186 @@ GUIAS.com.admin = {
     'Confundir o dano direto do sócio (art. 79.º) com o dano da sociedade (art. 72.º).'
   ],
   artigos: ['art. 64.º do CSC', 'art. 72.º do CSC', 'art. 78.º do CSC', 'art. 79.º do CSC', 'art. 252.º do CSC', 'art. 253.º do CSC', 'art. 254.º do CSC', 'art. 255.º do CSC', 'art. 256.º do CSC', 'art. 257.º do CSC', 'art. 260.º do CSC', 'art. 261.º do CSC']
+};
+
+/* Matéria explicada — Direito Comercial (parte geral, empresa e letra de câmbio; texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.com = GUIAS.com || {};
+
+GUIAS.com.introd = {
+  sub: 'O que é o Direito Comercial, de onde vem, porque se autonomizou do Direito Civil, quais as suas fontes e como se integram as suas lacunas.',
+  ideia: 'O Direito Comercial é um direito privado especial: aplica-se a uma parte das relações económicas (atos de comércio, comerciantes e empresas) e afasta, nessa parte, o regime civil. Nasceu das necessidades práticas dos mercadores — rapidez, segurança e confiança no crédito — e é isso que explica as suas regras próprias: solidariedade, juros mais elevados, menos formalismo e proteção de terceiros de boa-fé.',
+  conceitos: [
+    ['Conceção subjetiva', 'O Direito Comercial seria o direito dos comerciantes, uma classe profissional. Foi a lógica das corporações medievais de mercadores, com tribunais e costumes próprios.'],
+    ['Conceção objetiva', 'O Direito Comercial seria o direito dos atos de comércio, praticados por quem quer que seja. Foi a lógica do Código francês de 1807, que abriu a lei comercial a não comerciantes.'],
+    ['Sistema português', 'O Código Comercial de 1888 é misto: o art. 1.º aponta para os atos de comércio, sejam ou não comerciantes as pessoas que neles intervêm, mas o art. 2.º também qualifica como comerciais os atos dos comerciantes que não sejam exclusivamente civis.'],
+    ['Conceção empresarial', 'Hoje, grande parte da doutrina vê a empresa como o centro do Direito Comercial: as normas mais recentes (sociedades, insolvência, concorrência, registo) giram à volta da atividade económica organizada, e já não do ato isolado.'],
+    ['Traços distintivos', 'Celeridade (menos forma, prazos curtos), tutela do crédito (solidariedade — art. 100.º do CCom; juros comerciais — art. 102.º do CCom), proteção da aparência e de terceiros de boa-fé (registo comercial, títulos de crédito) e tendência internacional (convenções uniformes sobre letras e cheques).']
+  ],
+  regime: [
+    ['Fontes', 'Código Comercial (o que resta em vigor), Código das Sociedades Comerciais, Código do Registo Comercial, Lei Uniforme relativa às Letras e Livranças e Lei Uniforme relativa ao Cheque, CIRE, regime do registo de pessoas coletivas (firmas), legislação avulsa de contratos comerciais e Direito da União. Os usos do comércio só valem quando a lei para eles remete (art. 3.º do CC).', ''],
+    ['Integração de lacunas', 'O art. 3.º do CCom fixa uma ordem: primeiro, o texto da lei comercial; depois, o seu espírito; depois, os casos análogos nela previstos; só no fim o Direito Civil. Ou seja, a analogia dentro da lei comercial prevalece sobre a aplicação direta do Código Civil.', 'Pergunta clássica de exame.'],
+    ['Interpretação', 'Valem as regras gerais do art. 9.º do CC, mas interpretadas à luz das finalidades do Direito Comercial (segurança e rapidez do tráfego).', ''],
+    ['Relação com o Direito Civil', 'O Direito Civil é direito comum e subsidiário: vale sempre que a lei comercial nada disponha de especial. Muitos contratos comerciais (compra e venda, mandato, empréstimo) têm apenas algumas regras próprias no CCom, completadas pelo CC.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há norma comercial que resolva o caso pela letra?', 'Art. 3.º do CCom, 1.º passo.'],
+    ['E pelo seu espírito?', 'Interpretação teleológica da lei comercial.'],
+    ['Há caso análogo regulado na lei comercial?', 'Analogia dentro do sistema comercial.'],
+    ['Só então: aplicar o Direito Civil', 'Direito comum e subsidiário.']
+  ] },
+  exemplo: ['Num contrato comercial atípico, as partes discutem se o devedor responde solidariamente com um cofiador que não é comerciante.',
+    'Começa-se pela lei comercial: o art. 100.º do CCom estabelece a solidariedade nas obrigações comerciais, mas o seu parágrafo único exclui os não comerciantes nos contratos que, quanto a eles, não sejam atos comerciais.',
+    'Se a lei comercial não resolvesse a questão, nem pelo espírito nem por analogia, aplicar-se-ia o regime civil, em que a solidariedade não se presume (art. 513.º do CC).'],
+  erros: [
+    'Saltar diretamente para o Código Civil sem tentar a analogia dentro da lei comercial (art. 3.º do CCom).',
+    'Afirmar que o sistema português é puramente objetivo: o art. 2.º, 2.ª parte, introduz um critério subjetivo.',
+    'Tratar os usos comerciais como fonte autónoma, quando só valem por remissão da lei.'
+  ],
+  artigos: ['art. 1.º do CCom', 'art. 2.º do CCom', 'art. 3.º do CCom', 'art. 100.º do CCom', 'art. 102.º do CCom', 'art. 3.º do CC', 'art. 9.º do CC', 'art. 513.º do CC']
+};
+
+GUIAS.com.qualif = {
+  sub: 'Quem é e quem não é comerciante: profissionalidade, art. 230.º do CCom, agricultores, artesãos, autores, profissões liberais, sociedades civis e impedimentos.',
+  ideia: 'Ser comerciante não depende de um registo nem de uma declaração: depende de se praticarem atos de comércio de forma profissional. A maior parte das hipóteses de exame pede para qualificar uma pessoa e, a partir daí, um ato. O art. 230.º do CCom, com as exceções dos seus parágrafos, é a peça central para as empresas singulares.',
+  conceitos: [
+    ['Comerciante em nome individual', 'Pessoa que, tendo capacidade para praticar atos de comércio, faz deles profissão (art. 13.º do CCom, n.º 1): prática habitual e sistemática, em nome próprio, como modo de vida, ainda que não exclusivo.'],
+    ['Sociedades comerciais', 'São comerciantes por força da lei (art. 13.º do CCom, n.º 2): as que têm por objeto atos de comércio e adotam um dos tipos do CSC (art. 1.º do CSC, n.º 2). As sociedades civis sob forma comercial seguem o CSC, mas a sua qualidade de comerciante é discutida, por não terem objeto comercial.'],
+    ['Empresas do art. 230.º', 'Indústria transformadora, fornecimentos, agência de negócios, espetáculos públicos, edição, construção e transportes, desde que exercidos através de uma organização. O artigo serve para qualificar como comerciais atividades que, isoladas, não estariam reguladas no CCom.'],
+    ['Exceções do art. 230.º', 'Não são comerciantes por estas vias: o agricultor que transforma acessoriamente os produtos da sua terra e o artesão que exerce diretamente o seu ofício, mesmo com empregados e máquinas (§ 1.º); o agricultor que fornece produtos próprios (§ 2.º); o autor que edita ou vende as suas obras (§ 3.º).'],
+    ['Profissões liberais', 'Advogados, médicos, arquitetos ou engenheiros, quando exercem a profissão, não praticam atos de comércio: a sua atividade é civil, mesmo que organizada. Só seriam comerciantes se acrescentassem atividade comercial autónoma.']
+  ],
+  regime: [
+    ['Entidades que não podem ser comerciantes', 'O Estado, as autarquias e as instituições de beneficência podem praticar atos de comércio, mas não adquirem a qualidade de comerciante (art. 17.º do CCom). A profissão do comércio é vedada a associações sem fins económicos e a quem a lei o proíba (art. 14.º do CCom).', ''],
+    ['Incompatibilidades', 'Certos cargos (magistrados, alguns titulares de cargos públicos) são incompatíveis com o comércio. Entende-se em geral que quem exerce, apesar da proibição, não deixa de ser comerciante — responde como tal e sofre as sanções do seu estatuto.', ''],
+    ['Inibição do insolvente', 'A sentença que qualifique a insolvência como culposa declara as pessoas afetadas inibidas para o exercício do comércio por 2 a 10 anos (art. 189.º do CIRE, n.º 2, alínea c)).', ''],
+    ['Capacidade', 'Pode praticar atos de comércio quem tenha capacidade civil para se obrigar (art. 7.º do CCom). Um menor não pode, por isso, exercer o comércio em nome próprio.', ''],
+    ['Cônjuge do comerciante', 'Presume-se que as dívidas comerciais do cônjuge comerciante nasceram da sua atividade (art. 15.º do CCom), e as dívidas contraídas no exercício do comércio responsabilizam ambos os cônjuges, salvo prova de que não foram em proveito comum ou se vigorar a separação de bens (art. 1691.º do CC, n.º 1, alínea d)).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['É uma sociedade comercial?', 'Se sim, é comerciante (art. 13.º, n.º 2).'],
+    ['A pessoa pratica atos de comércio?', 'Ver art. 2.º, art. 230.º e os contratos regulados no CCom (ex.: art. 463.º).'],
+    ['Fá-lo profissionalmente?', 'Habitualidade, organização, modo de vida.'],
+    ['Cai numa exceção?', '§§ do art. 230.º, profissão liberal, art. 17.º.'],
+    ['Há impedimento ou incompatibilidade?', 'Arts. 14.º do CCom e 189.º do CIRE — com que consequências?']
+  ] },
+  exemplo: ['Joaquim tem uma quinta no Douro onde produz uvas; compra também uvas a vizinhos e vinifica-as numa adega com 15 trabalhadores, vendendo o vinho a supermercados. A mulher, Laura, é advogada.',
+    'Se Joaquim transformasse apenas as suas próprias uvas, acessoriamente à exploração agrícola, estaria abrangido pela exceção do § 1.º do art. 230.º do CCom. Ao comprar matéria-prima a terceiros para a transformar numa organização industrial, ultrapassa essa exceção: é empresa comercial (art. 230.º, n.º 1) e Joaquim é comerciante (art. 13.º do CCom, n.º 1).',
+    'Laura, enquanto advogada, não é comerciante. As dívidas que Joaquim contraia na exploração da adega presumem-se comerciais e, sendo casados em comunhão, respondem também os bens comuns, salvo prova de que não foram em proveito comum (art. 1691.º do CC, n.º 1, alínea d)).'],
+  erros: [
+    'Pensar que a inscrição no registo comercial ou nas Finanças faz de alguém comerciante: o critério é material.',
+    'Qualificar automaticamente como comerciante qualquer pessoa com trabalhadores e máquinas, esquecendo o § 1.º do art. 230.º.',
+    'Confundir prática de atos de comércio (que o Estado pode ter) com qualidade de comerciante (que o Estado não tem).'
+  ],
+  artigos: ['art. 7.º do CCom', 'art. 13.º do CCom', 'art. 14.º do CCom', 'art. 15.º do CCom', 'art. 17.º do CCom', 'art. 230.º do CCom', 'art. 463.º do CCom', 'art. 464.º do CCom', 'art. 1.º do CSC', 'art. 189.º do CIRE', 'art. 1691.º do CC']
+};
+
+GUIAS.com.estatuto = {
+  sub: 'Os deveres especiais dos comerciantes: firma, escrituração mercantil, registo comercial e prestação de contas — e a distinção entre firma, insígnia, logótipo e marca.',
+  ideia: 'Quem é comerciante fica sujeito a um estatuto próprio: deve identificar-se no comércio com uma firma, manter escrituração, registar os factos sujeitos a registo e prestar contas (art. 18.º do CCom). Estes deveres protegem sobretudo os terceiros que contratam com o comerciante.',
+  conceitos: [
+    ['Firma', 'Nome com que o comerciante se identifica e assina no exercício do comércio. Não se confunde com a insígnia ou o logótipo (sinais que identificam o estabelecimento) nem com a marca (sinal que distingue produtos ou serviços).'],
+    ['Firma do comerciante individual', 'Assenta no nome civil do comerciante, por inteiro ou em forma reduzida, podendo acrescentar alcunha ou referência à atividade; não pode sugerir que se trata de uma sociedade.'],
+    ['Firmas das sociedades', 'Cada tipo tem um aditamento obrigatório: «e Companhia» ou equivalente na sociedade em nome coletivo (art. 177.º do CSC), «Limitada» ou «Lda.» nas sociedades por quotas (art. 200.º do CSC), «Sociedade Anónima» ou «S.A.» nas anónimas (art. 275.º do CSC), «em Comandita» nas comanditas (art. 467.º do CSC).'],
+    ['Escrituração mercantil', 'Registo organizado das operações do comerciante, feito de acordo com a lei (art. 29.º do CCom). As sociedades têm ainda livros de atas (art. 31.º do CCom).'],
+    ['Registo comercial', 'Dá publicidade à situação jurídica dos comerciantes individuais e das sociedades. Para os comerciantes individuais registam-se o início, a alteração e a cessação da atividade, as mudanças de estado civil e de regime de bens e a mudança de estabelecimento principal (art. 2.º do CRCom); para as sociedades, entre muitos outros, a constituição (art. 3.º do CRCom).']
+  ],
+  regime: [
+    ['Princípios da firma', 'Verdade (a firma não pode induzir em erro sobre a identidade, a natureza ou a atividade — art. 10.º do CSC, n.º 1, quanto às sociedades), novidade e exclusividade (deve distinguir-se das já registadas e, uma vez registada, confere direito ao seu uso exclusivo), unidade (uma só firma por comerciante) e licitude.', 'O regime geral consta do Registo Nacional de Pessoas Coletivas (DL n.º 129/98).'],
+    ['Transmissão da firma', 'A firma não se transmite isoladamente: só pode acompanhar a transmissão do estabelecimento a que está ligada, e mediante autorização escrita do titular.', ''],
+    ['Obrigatoriedade do registo', 'Muitos registos comerciais são obrigatórios e têm prazo (art. 15.º do CRCom). Os factos sujeitos a registo e não registados não produzem efeitos contra terceiros.', ''],
+    ['Prestação de contas', 'As sociedades elaboram relatório de gestão e contas do exercício, que são aprovados pelos sócios e registados. A falta de registo da prestação de contas tem consequências sancionatórias.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Sinal', 'O que identifica', 'Onde se regula'], linhas: [
+    ['Firma', 'O comerciante (sujeito)', 'Art. 18.º do CCom; CSC; RNPC'],
+    ['Insígnia / logótipo', 'O estabelecimento ou a empresa', 'Código da Propriedade Industrial'],
+    ['Marca', 'Produtos ou serviços', 'Código da Propriedade Industrial'],
+    ['Denominação', 'Pessoas coletivas não comerciantes', 'RNPC']
+  ] },
+  exemplo: ['A sociedade «Tecnoverde — Soluções Agrícolas, Lda.» dedica-se, na verdade, apenas à venda de equipamento informático.',
+    'A firma viola o princípio da verdade: o elemento «Soluções Agrícolas» sugere uma atividade diferente do objeto social (art. 10.º do CSC, n.º 1). O registo da firma deveria ter sido recusado e pode ser pedida a sua alteração.',
+    'Se a sociedade usasse «Tecnoverde» também como insígnia da loja e como marca dos seus computadores, estaria a usar três sinais distintos, cada um com proteção própria: a firma identifica a sociedade; a insígnia, a loja; a marca, os produtos.'],
+  erros: [
+    'Chamar «firma» à empresa ou ao estabelecimento: a firma é o nome do comerciante.',
+    'Esquecer o aditamento obrigatório do tipo social na firma das sociedades.',
+    'Pensar que a firma se pode vender separada do estabelecimento.'
+  ],
+  artigos: ['art. 18.º do CCom', 'art. 29.º do CCom', 'art. 31.º do CCom', 'art. 10.º do CSC', 'art. 177.º do CSC', 'art. 200.º do CSC', 'art. 275.º do CSC', 'art. 467.º do CSC', 'art. 2.º do CRCom', 'art. 3.º do CRCom', 'art. 15.º do CRCom']
+};
+
+GUIAS.com.estab = {
+  sub: 'A empresa como objeto de negócios: noção e natureza do estabelecimento, trespasse, obrigação de não concorrência, locação de estabelecimento e outros negócios.',
+  ideia: 'O estabelecimento comercial (empresa em sentido objetivo) é a organização de bens, pessoas e relações com que o comerciante exerce a atividade. Vale mais do que a soma dos bens que o compõem — sobretudo pela clientela e pelo aviamento — e por isso a lei permite que seja transmitido e onerado como um todo, com regras próprias para o arrendamento do local.',
+  conceitos: [
+    ['Estabelecimento', 'Conjunto organizado de elementos corpóreos (instalações, máquinas, mercadorias) e incorpóreos (direito ao arrendamento, marcas, contratos, saber-fazer, clientela) afetos ao exercício de uma atividade económica.'],
+    ['Aviamento', 'Aptidão do estabelecimento para gerar lucros, resultante da organização dos seus elementos. É o que explica o valor que excede a soma dos bens.'],
+    ['Natureza jurídica', 'Discutiram-se teses que viam o estabelecimento como pessoa, património autónomo, universalidade ou bem imaterial. A posição corrente trata-o como coisa unitária, objeto de negócios e de direitos (trespasse, locação, usufruto, penhor, penhora — art. 782.º do CPC).'],
+    ['Trespasse', 'Transmissão definitiva e unitária do estabelecimento por ato entre vivos (venda, doação, entrada em sociedade). Não há trespasse se não forem transmitidos, em conjunto, os elementos que integram o estabelecimento, ou se o adquirente for usar o prédio para outro ramo (art. 1112.º do CC, n.º 2).'],
+    ['Locação de estabelecimento', 'Cedência temporária e onerosa do gozo e exploração do estabelecimento (também chamada cessão de exploração). Findo o contrato, o estabelecimento volta ao titular (art. 1109.º do CC).']
+  ],
+  regime: [
+    ['Âmbitos de entrega', 'Âmbito mínimo: os elementos sem os quais não há estabelecimento. Âmbito natural: os que se transmitem salvo convenção em contrário (como o direito ao arrendamento ou a firma, esta com autorização). Âmbito convencional: os que só passam se as partes o acordarem.', 'Útil para discutir se certo elemento foi ou não transmitido.'],
+    ['Obrigação de não concorrência', 'O trespassante não pode, durante um período razoável e numa área e ramo relevantes, iniciar atividade que desvie a clientela transmitida. Decorre da boa-fé e da própria natureza do trespasse, mesmo sem cláusula, e cede perante cláusula expressa.', ''],
+    ['Prédio arrendado', 'O trespasse transmite a posição do arrendatário sem autorização do senhorio (art. 1112.º do CC, n.º 1, alínea a)), mas deve ser feito por escrito e comunicado ao senhorio (n.º 3), a quem a lei reconhece preferência se o trespasse for feito por venda ou por dação (n.º 4). A locação de estabelecimento instalado em local arrendado também dispensa autorização, mas deve ser comunicada no prazo de um mês (art. 1109.º do CC, n.º 2).', ''],
+    ['Trabalhadores, créditos e dívidas', 'Os contratos de trabalho transmitem-se com o estabelecimento (art. 285.º do CT). As dívidas do trespassante não passam para o adquirente sem consentimento do credor (assunção de dívida — art. 595.º do CC); os créditos passam se houver cessão.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há estabelecimento?', 'Organização apta a funcionar; não meros bens soltos.'],
+    ['Que negócio foi celebrado?', 'Trespasse (definitivo) ou locação (temporária).'],
+    ['Foi transmitido o âmbito mínimo?', 'Art. 1112.º do CC, n.º 2.'],
+    ['Está em prédio arrendado?', 'Forma escrita, comunicação, preferência (arts. 1109.º e 1112.º do CC).'],
+    ['O transmitente concorre com o adquirente?', 'Obrigação de não concorrência.'],
+    ['E os trabalhadores e as dívidas?', 'Art. 285.º do CT; art. 595.º do CC.']
+  ] },
+  exemplo: ['Mafalda vende a Nuno, por documento escrito, a sua pastelaria instalada numa loja arrendada, com equipamento, receitas, nome e clientela, e comunica o negócio ao senhorio. Três meses depois, abre outra pastelaria na mesma rua.',
+    'Há trespasse: foram transmitidos em conjunto os elementos que integram o estabelecimento, para o mesmo ramo (art. 1112.º do CC). A posição de arrendatária passou para Nuno sem necessidade de autorização, porque o negócio foi feito por escrito e comunicado (n.º 3); o senhorio podia ter exercido preferência (n.º 4).',
+    'Ao abrir uma pastelaria concorrente na mesma rua, Mafalda viola a obrigação de não concorrência implícita no trespasse. Nuno pode exigir o encerramento da nova atividade e indemnização pelos danos (art. 798.º do CC). Os trabalhadores da pastelaria passaram a ser trabalhadores de Nuno (art. 285.º do CT).'],
+  erros: [
+    'Chamar trespasse à venda isolada do equipamento ou do direito ao arrendamento.',
+    'Exigir autorização do senhorio para o trespasse: basta o escrito e a comunicação.',
+    'Esquecer a preferência do senhorio no trespasse por venda.',
+    'Considerar que as dívidas do trespassante passam automaticamente para o adquirente.'
+  ],
+  artigos: ['art. 1109.º do CC', 'art. 1112.º do CC', 'art. 595.º do CC', 'art. 798.º do CC', 'art. 285.º do CT', 'art. 782.º do CPC']
+};
+
+GUIAS.com.letra = {
+  sub: 'A letra de câmbio em profundidade: requisitos, saque, aceite, endosso, aval, letra em branco, letra de favor, exceções oponíveis, protesto, ação cambiária e prescrição.',
+  ideia: 'A letra é uma ordem de pagamento dada pelo sacador ao sacado a favor do tomador. Cada assinatura cria uma obrigação cambiária autónoma, literal e abstrata, o que permite que a letra circule e sirva de garantia. O regime está na Lei Uniforme sobre letras e livranças (LULL), que se aplica também, com adaptações, à livrança.',
+  conceitos: [
+    ['Requisitos', 'A palavra «letra», a ordem incondicional de pagar certa quantia, o nome do sacado, a época e o lugar do pagamento, o nome do tomador, a data e o lugar do saque e a assinatura do sacador (art. 1.º da LULL). A falta de alguns tem supletivos legais (art. 2.º da LULL).'],
+    ['Saque e aceite', 'O sacador emite a letra; o sacado, ao aceitar, torna-se aceitante e obrigado principal: obriga-se a pagar no vencimento (art. 28.º da LULL). Até ao aceite, o sacado não está vinculado.'],
+    ['Endosso', 'Forma de transmissão: transmite todos os direitos emergentes da letra (art. 14.º da LULL) e, salvo cláusula em contrário, o endossante garante a aceitação e o pagamento (art. 15.º da LULL). É portador legítimo quem demonstra o seu direito através de uma cadeia contínua de endossos (art. 16.º da LULL).'],
+    ['Aval', 'Garantia do pagamento dada por um terceiro ou signatário (art. 30.º da LULL). O avalista responde da mesma maneira que o avalizado, e a sua obrigação mantém-se ainda que a obrigação garantida seja nula por razão que não seja vício de forma (art. 32.º da LULL).'],
+    ['Princípios', 'Incorporação (o direito está no papel), literalidade (vale o que está escrito), autonomia (cada portador adquire um direito próprio, imune a vícios dos anteriores) e abstração (a obrigação cambiária é independente da relação que lhe deu origem).']
+  ],
+  regime: [
+    ['Exceções oponíveis', 'O demandado não pode opor ao portador as exceções fundadas nas suas relações pessoais com o sacador ou com portadores anteriores, salvo se o portador, ao adquirir a letra, tiver procedido conscientemente em detrimento do devedor (art. 17.º da LULL). Nas relações imediatas (entre quem contratou diretamente), as exceções da relação fundamental podem ser opostas.', 'Distinção decisiva em exame: relações imediatas e mediatas.'],
+    ['Independência das assinaturas', 'Se a letra tiver assinaturas de incapazes, falsas ou de pessoas fictícias, as restantes obrigações continuam válidas (art. 7.º da LULL). Quem assina como representante sem poderes fica pessoalmente obrigado (art. 8.º da LULL).', ''],
+    ['Letra em branco', 'Se a letra incompleta for preenchida contra o acordo de preenchimento, a inobservância não pode ser oposta ao portador, salvo se este a adquiriu de má-fé ou com falta grave (art. 10.º da LULL).', ''],
+    ['Letra de favor', 'Um dos signatários assina apenas para ajudar outro a obter crédito, sem relação fundamental. O favorecente não pode opor essa circunstância ao terceiro portador de boa-fé, mas pode opô-la ao favorecido.', ''],
+    ['Protesto e regresso', 'Recusado o aceite ou o pagamento, o portador faz protestar a letra (art. 44.º da LULL) para conservar a ação contra endossantes, sacador e respetivos avalistas; a cláusula «sem despesas» dispensa-o (art. 46.º da LULL). Todos os signatários respondem solidariamente perante o portador (art. 47.º da LULL). Contra o aceitante, o protesto não é necessário.', ''],
+    ['Prescrição', 'Três anos a contar do vencimento contra o aceitante; um ano a contar do protesto (ou do vencimento, com cláusula sem despesas) contra endossantes e sacador; seis meses nas ações dos endossantes uns contra os outros (art. 70.º da LULL).', ''],
+    ['Livrança e cheque', 'Na livrança, o próprio subscritor promete pagar e responde como o aceitante de uma letra (arts. 75.º e 78.º da LULL). O cheque é uma ordem de pagamento sobre um banco, pagável à vista; deve ser apresentado a pagamento em 8 dias se for pagável no país de emissão, e a ação prescreve em 6 meses (arts. 29.º e 52.º da LUCh).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['A letra é válida formalmente?', 'Requisitos e supletivos (arts. 1.º e 2.º da LULL).'],
+    ['Quem é obrigado e a que título?', 'Aceitante, sacador, endossantes, avalistas.'],
+    ['O portador é legítimo?', 'Série ininterrupta de endossos (art. 16.º).'],
+    ['Que exceções pode o demandado opor?', 'Relações imediatas ou mediatas (art. 17.º); letra em branco (art. 10.º).'],
+    ['Houve protesto, se era necessário?', 'Arts. 44.º, 46.º e 53.º.'],
+    ['O direito está prescrito?', 'Art. 70.º.']
+  ] },
+  exemplo: ['Óscar vende uma máquina a Paula e saca sobre ela uma letra de 10 000 euros, que Paula aceita; Rui avaliza Paula. Óscar endossa a letra a Sónia, que a recebe de boa-fé. A máquina vem avariada e Paula recusa pagar no vencimento.',
+    'Paula, aceitante, é a obrigada principal (art. 28.º da LULL). Perante Sónia, portadora mediata de boa-fé, não pode invocar o defeito da máquina, que respeita à sua relação com Óscar (art. 17.º da LULL). Perante Óscar, se fosse ele o portador, já poderia opor a exceção, por estarem em relação imediata.',
+    'Rui responde como Paula (art. 32.º da LULL). Para agir contra Óscar como endossante/sacador, Sónia precisa de protestar a letra por falta de pagamento, salvo cláusula «sem despesas» (arts. 44.º e 46.º da LULL); contra Paula e Rui, não. A ação contra Paula prescreve em três anos a contar do vencimento (art. 70.º da LULL).'],
+  erros: [
+    'Opor a terceiros de boa-fé exceções da relação fundamental (compra e venda), esquecendo o art. 17.º da LULL.',
+    'Exigir protesto para demandar o aceitante.',
+    'Aplicar o prazo de três anos a todos os obrigados: endossantes e sacador têm prazos mais curtos.',
+    'Pensar que o avalista deixa de responder se a obrigação do avalizado for nula por razões substanciais.'
+  ],
+  artigos: ['art. 1.º da LULL', 'art. 7.º da LULL', 'art. 8.º da LULL', 'art. 10.º da LULL', 'art. 14.º da LULL', 'art. 16.º da LULL', 'art. 17.º da LULL', 'art. 28.º da LULL', 'art. 32.º da LULL', 'art. 44.º da LULL', 'art. 47.º da LULL', 'art. 70.º da LULL', 'art. 78.º da LULL']
 };
 
 /* Matéria explicada — Direito Constitucional */
@@ -29370,6 +29599,7 @@ modsAtivos = function () {
 var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
+  { id: 'n-com3', data: '2026-12-01', tit: 'Comercial: 5 novos temas, 2 casos e 23 questões', txt: 'Direito Comercial reforçado: conceções e fontes (e a integração de lacunas do art. 3.º do CCom), quem é comerciante (art. 230.º e casos duvidosos), firma, escrituração e registo, estabelecimento comercial e trespasse, e a letra de câmbio em profundidade (aceite, endosso, aval, exceções, protesto e prescrição).', go: 'guias', bt: 'Abrir os guias' },
   { id: 'n-dipr3', data: '2026-12-01', tit: 'DIP: 5 novos temas, 2 casos e 23 questões', txt: 'Direito Internacional Privado reforçado: métodos e normas de aplicação imediata, elemento de conexão e conflito móvel, questão prévia e adaptação, sucessões internacionais (Regulamento 650/2012) e divórcio, filhos e alimentos em situações internacionais (Roma III, Bruxelas II ter e Convenções da Haia).', go: 'guias', bt: 'Abrir os guias' },
   { id: 'n-obr3', data: '2026-12-01', tit: 'Obrigações: 7 novos temas, 2 casos e 28 questões', txt: 'Nova matéria de Direito das Obrigações: conceito e estrutura da obrigação, formação e classificação dos contratos, pacto de preferência e contratos com terceiros, gestão de negócios e enriquecimento sem causa, responsabilidade pelo risco e por factos lícitos, modalidades das obrigações e extinção dos contratos (resolução, revogação, denúncia e alteração das circunstâncias).', go: 'guias', bt: 'Abrir os guias' },
   { id: 'n-adm-exame2', data: '2026-12-01', tit: 'Administrativo II: esquemas de resposta para exame', txt: 'Um guia com o caminho de resolução das hipóteses de Administrativo II — qualificação, vícios e sanções, impugnabilidade, garantias, pedidos e pressupostos processuais, silêncio, revogação e anulação, regulamentos e responsabilidade do Estado — com um novo caso prático e 8 questões.', go: 'guias', bt: 'Abrir os guias' },
@@ -31196,7 +31426,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='caad89e175c6';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='bc247e188ade';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
