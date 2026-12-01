@@ -3548,6 +3548,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   TEMAS.fil = [['nocao', 'O que é a filosofia do direito'], ['justica', 'A justiça na tradição aristotélica'], ['jusnat', 'Jusnaturalismo clássico'], ['jusmod', 'Jusnaturalismo moderno e contratualismo'], ['kant', 'Kant: autonomia, direito e moral'], ['posit', 'Positivismo jurídico'], ['realis', 'Escola histórica, interesses e realismo'], ['dirmoral', 'Direito, moral e lei injusta'], ['teorjust', 'Teorias contemporâneas da justiça'], ['dirhum', 'Direitos humanos'], ['interp', 'Interpretação, princípios e argumentação']];
   [['funcao', 'Função administrativa e discricionariedade'], ['relac', 'Relações jurídicas administrativas'], ['hierar', 'Hierarquia, delegação, superintendência e tutela'], ['regul2', 'Regulamento administrativo em profundidade'], ['efic', 'Eficácia e execução do ato administrativo'], ['contr', 'Contrato administrativo'], ['resp', 'Responsabilidade civil do Estado']].forEach(function (t) { if (!TEMAS.adm.some(function (x) { return x[0] === t[0]; })) TEMAS.adm.push(t); });
   [['exame', 'Esquemas de resposta para exame'], ['classif', 'Classificar entidades administrativas']].forEach(function (t) { if (!TEMAS.adm.some(function (x) { return x[0] === t[0]; })) TEMAS.adm.push(t); });
+  [['exame2', 'Esquemas de resposta — Administrativo II']].forEach(function (t) { if (!TEMAS.adm.some(function (x) { return x[0] === t[0]; })) TEMAS.adm.push(t); });
+  [['conceito', 'Conceito, estrutura e características da obrigação'], ['contratos', 'Contratos: formação, princípios e classificações'], ['prefer', 'Pacto de preferência, contrato a favor de terceiro e para pessoa a nomear'], ['gestesc', 'Negócios unilaterais, gestão de negócios e enriquecimento sem causa'], ['rc2', 'Responsabilidade civil: risco, factos lícitos e casos especiais'], ['modal2', 'Modalidades das obrigações em profundidade'], ['extin', 'Resolução, revogação, denúncia e alteração das circunstâncias']].forEach(function (t) { if (!TEMAS.obr.some(function (x) { return x[0] === t[0]; })) TEMAS.obr.push(t); });
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -6225,6 +6227,24 @@ var CASOS_MODELO = {
   N('classif', 'admq148', 'Sobre as autarquias locais, o Governo exerce:', ['Apenas tutela de legalidade', 'Poder de direção', 'Superintendência', 'Tutela de mérito'], 'Art. 242.º da CRP.');
   N('classif', 'admq149', 'Uma sociedade anónima de capitais exclusivamente municipais é:', ['Pessoa coletiva privada sob influência dominante pública', 'Pessoa coletiva pública territorial', 'Órgão do município', 'Instituto público'], 'É um caso de privatização formal; continua sujeita a regras públicas.');
   N('classif', 'admq150', 'A direção regional de um ministério integra:', ['A administração direta periférica do Estado', 'A administração autónoma', 'A administração independente', 'O setor empresarial do Estado'], 'Art. 267.º da CRP, n.º 2 (desconcentração).');
+
+  C('caso-adm11', 'A esplanada encerrada sem aviso',
+    'A Câmara Municipal de Ribamar, em reunião com três dos sete vereadores presentes, deliberou revogar a licença de ocupação da via pública concedida em 2025 ao café «Maré Alta» para a sua esplanada, «por razões de estética urbana». A deliberação não foi precedida de audiência e foi comunicada à dona, Olga, por SMS. No dia seguinte, os serviços municipais retiraram as mesas e cadeiras sem qualquer outro aviso. Olga apresentou reclamação, que não foi decidida passados 90 dias.',
+    ['Qualifique as atuações da Câmara.', 'Identifique os vícios da deliberação e as respetivas sanções.', 'A retirada das mesas foi lícita?', 'Que meios judiciais pode Olga usar, em que prazo e com que pedidos?'],
+    ['Ato administrativo e operação material (arts. 148.º e 177.º do CPA).', 'Revogação de atos constitutivos de direitos (art. 167.º do CPA).', 'Nulidade e anulabilidade (arts. 161.º e 163.º do CPA).', 'Ação administrativa e providências cautelares (CPTA).'],
+    [['A deliberação é um ato administrativo secundário (revogatório) e desfavorável (art. 148.º do CPA), que extingue os efeitos de uma licença, ato constitutivo de direitos. A retirada das mesas é uma operação material de execução, que exige um ato exequendo eficaz e uma decisão de executar (art. 177.º do CPA).'],
+      ['(i) Falta de quórum: com três de sete membros, a deliberação foi tomada sem quórum, o que gera nulidade (art. 161.º do CPA, n.º 2, alínea h)). (ii) Revogação de ato constitutivo de direitos fora dos casos admitidos e sem indemnização (art. 167.º do CPA): violação de lei, anulabilidade. (iii) Falta de audiência prévia (art. 121.º do CPA) e fundamentação insuficiente (arts. 152.º e 153.º do CPA): anulabilidade. Sendo um dos vícios causa de nulidade, o ato é nulo.'],
+      ['Não. O ato nulo não produz efeitos (art. 162.º do CPA) e, de qualquer modo, faltou a decisão autónoma de execução notificada, com prazo para a interessada cumprir voluntariamente (art. 177.º do CPA). A comunicação por SMS também não cumpre as exigências de notificação de um ato desfavorável (arts. 114.º e 160.º do CPA). A retirada é uma operação material ilícita, geradora de responsabilidade do município (Lei n.º 67/2007).'],
+      ['Olga pode propor ação administrativa pedindo a declaração de nulidade da deliberação (art. 50.º do CPTA), sem prazo (art. 58.º do CPTA), cumulada com a condenação do município a repor a situação (devolução dos bens) e a indemnizar os danos (art. 4.º do CPTA). A falta de decisão da reclamação não a impede de ir a tribunal: a reclamação era facultativa e suspendeu o prazo, que de resto não corre para atos nulos. Para reabrir a esplanada rapidamente, deve requerer uma providência cautelar (arts. 112.º e 120.º do CPTA). O tribunal competente é o da área da sede do município (art. 20.º do CPTA).']]);
+
+  N('exame2', 'admq151', 'Uma deliberação tomada sem o quórum legal é:', ['Nula', 'Anulável', 'Inexistente por lei', 'Válida, se ninguém a impugnar'], 'Art. 161.º do CPA, n.º 2, alínea h).');
+  N('exame2', 'admq152', 'Se um ato tiver um vício que gera nulidade e outros que geram anulabilidade, o ato é:', ['Nulo', 'Anulável', 'Inexistente', 'Válido até ser impugnado'], 'Basta um vício causador de nulidade.');
+  N('exame2', 'admq153', 'Hoje, o critério de impugnabilidade dos atos administrativos é:', ['A produção de efeitos externos e a lesividade', 'A definitividade vertical e a executoriedade', 'A forma escrita', 'A aprovação pelo superior hierárquico'], 'Art. 268.º da CRP, n.º 4; art. 51.º do CPTA.');
+  N('exame2', 'admq154', 'Perante a omissão de decisão num caso sem deferimento tácito, o particular deve pedir:', ['A condenação à prática do ato devido', 'A anulação do indeferimento tácito', 'A declaração de nulidade', 'Nada, porque o silêncio vale deferimento'], 'Arts. 66.º e 67.º do CPTA; art. 129.º do CPA.');
+  N('exame2', 'admq155', 'A utilização de uma reclamação facultativa:', ['Suspende o prazo de impugnação judicial', 'Faz perder o direito de ir a tribunal', 'É obrigatória antes da ação', 'Interrompe a eficácia de todos os atos'], 'Art. 59.º do CPTA, n.º 4; art. 190.º do CPA.');
+  N('exame2', 'admq156', 'A revogação de um ato administrativo distingue-se da anulação administrativa porque:', ['Assenta em razões de mérito e, em regra, só produz efeitos para o futuro', 'Assenta na invalidade do ato', 'Tem sempre efeitos retroativos', 'Só pode ser feita pelos tribunais'], 'Arts. 165.º e 171.º do CPA.');
+  N('exame2', 'admq157', 'O decurso do prazo de impugnação de um ato anulável:', ['Torna-o inimpugnável, mas o vício não desaparece', 'Torna-o válido', 'Torna-o nulo', 'Obriga a Administração a revogá-lo'], 'Consolidação não é convalidação (art. 164.º do CPA).');
+  N('exame2', 'admq158', 'Na responsabilidade do Estado por facto ilícito com culpa leve do agente:', ['Responde exclusivamente a entidade pública', 'Responde só o agente', 'Respondem solidariamente, com regresso obrigatório', 'Ninguém responde'], 'Art. 7.º da Lei n.º 67/2007.');
 })();
 
 /* ---------- FILOSOFIA DO DIREITO: casos de reflexão e questões (texto original do LEXDESK) ---------- */
@@ -7269,6 +7289,59 @@ var CASOS_MODELO = {
   N('mandato', 'oq18', 'O mútuo de valor superior a 25.000 € só é válido se for celebrado por:', ['Escritura pública ou documento particular autenticado', 'Documento assinado pelo mutuário', 'Forma verbal', 'Mensagem eletrónica'], 'Art. 1143.º do CC.');
   N('mandato', 'oq19', 'O comodato é um contrato:', ['Gratuito', 'Sempre oneroso', 'Presumidamente oneroso', 'Real e oneroso'], 'Art. 1129.º do CC.');
   N('mandato', 'oq20', 'O mandato que tem por objeto atos que o mandatário pratica por profissão presume-se:', ['Oneroso', 'Gratuito', 'Nulo', 'Irrevogável'], 'Art. 1158.º, n.º 1, do CC.');
+})();
+
+/* ---------- DIREITO DAS OBRIGAÇÕES: casos e questões de aprofundamento (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'obr', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-obr4', 'A quinta, a preferência e o vizinho prestável',
+    'Em 2024, Rita celebrou com o primo Sérgio, por documento escrito assinado por ambos, um pacto pelo qual se obrigava a dar-lhe preferência na venda da Quinta das Tílias, sem lhe atribuir eficácia real. Em 2026, Rita vendeu a quinta a Tomás, por escritura, por 300 000 euros, sem nada comunicar a Sérgio. Antes da venda, durante uma ausência prolongada de Rita no estrangeiro, o vizinho Ulisses, vendo que um muro da quinta ameaçava ruir sobre a estrada, mandou repará-lo e pagou 3000 euros. Rita recusa reembolsá-lo, dizendo que nunca lho pediu. Tomás, por sua vez, descobriu que Rita recebera por engano, do banco, um depósito de 5000 euros destinado a outro cliente.',
+    ['Que direitos tem Sérgio perante Rita e perante Tomás?', 'Ulisses tem direito ao reembolso dos 3000 euros?', 'Como deve ser tratado o depósito recebido por engano?', 'Se Sérgio tivesse um pacto com eficácia real, que poderia fazer, e em que prazo?'],
+    ['Preferência convencional (arts. 414.º e seguintes do CC).', 'Ação de preferência (art. 1410.º do CC).', 'Gestão de negócios (arts. 464.º a 472.º do CC).', 'Enriquecimento sem causa (arts. 473.º a 482.º do CC).'],
+    [['O pacto é válido: consta de escrito assinado pela obrigada, como exige o art. 415.º do CC (por remissão para o art. 410.º, n.º 2). Rita violou-o ao vender sem comunicar o projeto de venda e as condições (art. 416.º do CC). Como o pacto tem eficácia meramente obrigacional, a venda a Tomás é válida e Sérgio não pode substituir-se ao comprador. Resta-lhe pedir a Rita indemnização pelos danos do incumprimento (art. 798.º do CC). Contra Tomás só poderia reagir se este tivesse atuado em abuso do direito (art. 334.º do CC), por exemplo combinando com Rita para frustrar a preferência.'],
+      ['Ulisses dirigiu um assunto alheio, em benefício e por conta de Rita, sem autorização (art. 464.º do CC). A reparação evitou a ruína do muro e danos a terceiros, correspondendo ao interesse e à vontade presumível de uma proprietária diligente. É gestão regular: Rita deve reembolsar as despesas indispensáveis, com juros desde que foram feitas (art. 468.º do CC, n.º 1). O facto de não ter pedido é irrelevante — é precisamente o pressuposto da gestão de negócios.'],
+      ['O banco (ou o cliente lesado) pode exigir a restituição a Rita: há vantagem obtida à custa de outra pessoa sem fundamento jurídico (art. 473.º do CC), na modalidade de prestação indevida (art. 476.º do CC). Não havendo outro meio específico, aplica-se o enriquecimento sem causa (art. 474.º do CC). Rita restitui o montante com que se enriqueceu (art. 479.º do CC) e, a partir do momento em que soube do erro, também juros (art. 480.º do CC). O direito prescreve em três anos a contar do conhecimento (art. 482.º do CC). Tomás não tem legitimidade para o exigir.'],
+      ['Com eficácia real (declaração expressa, escritura e registo — art. 421.º do CC), Sérgio poderia propor ação de preferência contra Rita e Tomás, para haver para si a quinta pelo preço da venda. Teria de a propor nos seis meses seguintes a conhecer os elementos essenciais do negócio e depositar o preço nos 15 dias seguintes à propositura (art. 1410.º do CC, aplicável por força do art. 421.º, n.º 2).']]);
+
+  C('caso-obr5', 'O condomínio, a dívida a três e a obra parada',
+    'Vasco, Xavier e Zélia, coproprietários de um prédio, contrataram por escrito com a empresa Construmar a reabilitação da fachada por 60 000 euros, sem estipularem solidariedade. Pagaram 30 000 euros de adiantamento. A Construmar parou a obra a meio, alegando que o preço do aço tinha subido 15% desde a celebração do contrato. Os coproprietários pretendem pôr fim ao contrato e recuperar o adiantamento. A Construmar responde que pode exigir os restantes 30 000 euros a qualquer um dos três e que tem direito a resolver o contrato por alteração das circunstâncias.',
+    ['A Construmar pode exigir a totalidade do preço em falta a um só dos coproprietários?', 'A subida de 15% do preço do aço permite resolver ou modificar o contrato?', 'Que meios têm os coproprietários para pôr fim ao contrato?', 'Quais os efeitos da extinção quanto ao adiantamento?'],
+    ['Obrigações conjuntas e solidárias (arts. 512.º e 513.º do CC).', 'Alteração das circunstâncias (art. 437.º do CC).', 'Resolução por incumprimento (arts. 801.º e 808.º do CC).', 'Efeitos da resolução (arts. 433.º e 434.º do CC).'],
+    [['Não. A obrigação de pagar o preço tem vários devedores e, numa relação civil, a solidariedade não se presume (art. 513.º do CC). Na falta de estipulação, a obrigação é conjunta: cada coproprietário responde pela sua parte, presumivelmente igual. A Construmar só poderia exigir 10 000 euros a cada um, e apenas se tivesse direito ao preço — o que não sucede enquanto não executar a obra.'],
+      ['Provavelmente não. O art. 437.º do CC exige uma modificação extraordinária da base em que as partes assentaram o negócio, cuja manutenção ofenda gravemente a boa-fé e que não caiba no risco que o contrato normalmente implica. Uma variação de 15% no preço de um material, previsível no setor da construção, integra em regra o risco normal do empreiteiro numa empreitada por preço global. Além disso, a Construmar, ao parar a obra, poderá estar em mora, o que excluiria o direito (art. 438.º do CC).'],
+      ['A paragem injustificada configura mora do empreiteiro (art. 804.º do CC). Os coproprietários podem fixar-lhe um prazo razoável para retomar e concluir a obra, convertendo a mora em incumprimento definitivo se não o fizer (interpelação admonitória — art. 808.º do CC), e depois resolver o contrato por declaração dirigida à Construmar (arts. 801.º, n.º 2, e 436.º do CC). Podem ainda pedir indemnização pelos danos (art. 798.º do CC). Em alternativa, podem desistir da empreitada (art. 1229.º do CC), mas teriam de indemnizar o empreiteiro — solução desfavorável.'],
+      ['A resolução tem efeito retroativo (arts. 433.º e 434.º do CC), aplicando-se o regime da restituição do art. 289.º do CC: a Construmar deve restituir o adiantamento, descontando o valor do trabalho útil já incorporado no prédio que não possa ser restituído em espécie. Os coproprietários podem cumular a indemnização pelos danos do incumprimento.']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'obr', t: t, q: q, o: o, a: 0, e: e }); }
+  N('conceito', 'obq1', 'A situação de quem tem de suportar os efeitos de um direito potestativo alheio chama-se:', ['Estado de sujeição', 'Obrigação', 'Ónus jurídico', 'Poder funcional'], 'Na sujeição não há conduta devida, apenas a submissão aos efeitos.');
+  N('conceito', 'obq2', 'Segundo o art. 398.º do CC, a prestação:', ['Não precisa de ser avaliável em dinheiro, mas tem de servir interesse do credor digno de proteção legal', 'Tem sempre de ter valor pecuniário', 'Pode ser qualquer comportamento, mesmo de pura cortesia', 'Só pode consistir em dar coisas'], 'Art. 398.º do CC, n.º 2.');
+  N('conceito', 'obq3', 'O registo predial de uma aquisição, para a tornar oponível, é exemplo de:', ['Ónus jurídico', 'Dever jurídico', 'Obrigação', 'Sujeição'], 'Quem não regista não sofre sanção, apenas perde a vantagem da oponibilidade.');
+  N('conceito', 'obq4', 'Os deveres acessórios de conduta numa relação obrigacional complexa fundam-se:', ['Na boa-fé', 'Apenas na vontade expressa das partes', 'No costume', 'Na equidade'], 'Art. 762.º do CC, n.º 2.');
+  N('contratos', 'obq5', 'Um contrato que combina num só negócio elementos de vários tipos legais é:', ['Um contrato misto', 'Uma união de contratos', 'Um contrato-quadro', 'Um contrato normativo'], 'Art. 405.º do CC, n.º 2.');
+  N('contratos', 'obq6', 'A exceção de não cumprimento só funciona em contratos:', ['Sinalagmáticos', 'Gratuitos', 'Unilaterais', 'Reais quoad constitutionem'], 'Art. 428.º do CC.');
+  N('contratos', 'obq7', 'Na compra e venda de coisa determinada, a propriedade transmite-se:', ['Por mero efeito do contrato', 'Com a entrega', 'Com o pagamento integral', 'Com o registo'], 'Art. 408.º do CC, n.º 1.');
+  N('prefer', 'obq8', 'Violado um pacto de preferência sem eficácia real, o preferente pode:', ['Pedir indemnização ao obrigado', 'Haver a coisa do comprador por ação de preferência', 'Anular a venda', 'Exigir a resolução da venda ao comprador'], 'A eficácia é meramente obrigacional; a ação de preferência exige eficácia real (art. 421.º do CC).');
+  N('prefer', 'obq9', 'Recebida a comunicação para preferência, o titular deve exercer o direito em:', ['Oito dias', 'Quinze dias', 'Trinta dias', 'Seis meses'], 'Art. 416.º do CC, n.º 2.');
+  N('prefer', 'obq10', 'O direito convencional de preferência perante uma preferência legal:', ['Não prevalece', 'Prevalece sempre', 'Prevalece se for mais antigo', 'Prevalece se tiver sido registado'], 'Art. 422.º do CC.');
+  N('prefer', 'obq11', 'Na estipulação em benefício de terceiro, este beneficiário adquire o direito:', ['Independentemente de aceitação', 'Só depois de aceitar', 'Só depois de o promissário morrer', 'Só por cessão do promissário'], 'Art. 444.º do CC, n.º 1.');
+  N('prefer', 'obq12', 'No contrato para pessoa a nomear, na falta de convenção, a nomeação faz-se em:', ['Cinco dias', 'Oito dias', 'Trinta dias', 'Um ano'], 'Art. 453.º do CC, n.º 1.');
+  N('gestesc', 'obq13', 'O enriquecimento sem causa é:', ['Subsidiário: só se aplica se a lei não facultar outro meio', 'O meio preferencial de restituição', 'Aplicável mesmo havendo contrato válido', 'Exclusivo das relações comerciais'], 'Art. 474.º do CC.');
+  N('gestesc', 'obq14', 'A medida da restituição no enriquecimento sem causa obedece:', ['Ao duplo limite do enriquecimento e do empobrecimento', 'Apenas ao valor do empobrecimento', 'Ao valor de mercado atual', 'Ao que o tribunal fixar livremente'], 'Art. 479.º do CC.');
+  N('gestesc', 'obq15', 'Na gestão de negócios regular, o dono deve:', ['Reembolsar as despesas fundadamente indispensáveis, com juros, e indemnizar o prejuízo', 'Pagar apenas o seu enriquecimento', 'Nada, por não ter pedido', 'Pagar uma remuneração ao gestor'], 'Art. 468.º do CC, n.º 1.');
+  N('gestesc', 'obq16', 'O reconhecimento de dívida sem indicação da causa:', ['Dispensa o credor de provar a relação fundamental, que se presume', 'É nulo', 'Torna a dívida abstrata e indiscutível', 'Só vale se for feito por escritura'], 'Art. 458.º do CC.');
+  N('gestesc', 'obq17', 'A pretensão de restituir o enriquecimento extingue-se por prescrição em:', ['Três anos a contar do conhecimento do direito e do responsável', 'Cinco anos', 'Vinte anos sempre', 'Um ano'], 'Art. 482.º do CC.');
+  N('rc2', 'obq18', 'Na responsabilidade obrigacional, a culpa do devedor:', ['Presume-se', 'Tem de ser provada pelo credor', 'É irrelevante', 'Só releva se for dolosa'], 'Art. 799.º do CC.');
+  N('rc2', 'obq19', 'Simples conselhos ou informações dados com negligência:', ['Não responsabilizam, salvo assunção de responsabilidade, dever de informar ou crime', 'Responsabilizam sempre', 'Só responsabilizam profissionais liberais', 'Geram responsabilidade pelo risco'], 'Art. 485.º do CC.');
+  N('rc2', 'obq20', 'Numa colisão de veículos sem culpa de nenhum condutor, a responsabilidade é repartida:', ['Na proporção do risco de cada veículo', 'Em partes iguais sempre', 'Pelo veículo mais pesado', 'Pelo condutor mais novo'], 'Art. 506.º do CC.');
+  N('rc2', 'obq21', 'O Estado, por prejuízos resultantes da sua atuação em gestão privada, responde:', ['Como os comitentes (art. 501.º do CC)', 'Pela Lei n.º 67/2007', 'Nunca', 'Só com dolo do agente'], 'Art. 501.º do CC.');
+  N('modal2', 'obq22', 'O pagamento espontâneo de uma obrigação natural:', ['Não pode ser repetido', 'Pode ser exigido de volta', 'É nulo', 'Gera enriquecimento sem causa'], 'Art. 403.º do CC.');
+  N('modal2', 'obq23', 'Sendo a prestação indivisível e vários os devedores, o credor, sem solidariedade:', ['Só pode exigi-la de todos', 'Pode exigi-la de qualquer um', 'Só pode exigir indemnização', 'Perde o direito'], 'Art. 535.º do CC, n.º 1.');
+  N('modal2', 'obq24', 'A obrigação genérica concentra-se, entre outros casos:', ['Por acordo, extinção do género até restar uma coisa, mora do credor ou nos termos do art. 797.º', 'Apenas com a entrega', 'Logo com a celebração do contrato', 'Nunca'], 'Art. 541.º do CC.');
+  N('modal2', 'obq25', 'Uma dívida em moeda estrangeira pode, em regra, ser paga:', ['Em euros, ao câmbio do dia e lugar do cumprimento, salvo convenção em contrário', 'Só na moeda estrangeira', 'Em euros, ao câmbio da data do contrato', 'Em qualquer moeda à escolha do credor'], 'Art. 558.º do CC.');
+  N('extin', 'obq26', 'A resolução de um contrato de execução continuada:', ['Não abrange, em regra, as prestações já efetuadas', 'Tem sempre efeito retroativo total', 'Só produz efeitos após um ano', 'Exige acordo da outra parte'], 'Art. 434.º do CC, n.º 2.');
+  N('extin', 'obq27', 'A parte lesada não pode invocar a alteração das circunstâncias se:', ['Estava em mora quando a alteração se verificou', 'O contrato é oneroso', 'O contrato tem mais de um ano', 'Não houver testemunhas'], 'Art. 438.º do CC.');
+  N('extin', 'obq28', 'A resolução faz-se:', ['Por declaração à outra parte', 'Sempre por sentença judicial', 'Por escritura pública', 'Por registo'], 'Art. 436.º do CC, n.º 1.');
 })();
 
 /* ---------- DIREITO INTERNACIONAL PRIVADO: casos práticos com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
@@ -9532,6 +9605,59 @@ GUIAS.adm.classif = {
     'Classificar sem dizer qual é a relação com o Governo.'
   ],
   artigos: ['art. 199.º da CRP', 'art. 235.º da CRP', 'art. 242.º da CRP', 'art. 250.º da CRP', 'art. 267.º da CRP', 'art. 2.º do CPA']
+};
+
+GUIAS.adm.exame2 = {
+  sub: 'Roteiros para os casos práticos de Administrativo II: qualificar a forma de atuação (ato, regulamento, contrato, operação material), identificar os vícios e a respetiva sanção, e escolher o meio de reação administrativo e judicial adequado.',
+  ideia: 'Os casos de Administrativo II seguem quase sempre a mesma sequência: (1) que forma de atuação é esta? (2) que vícios tem e qual a consequência (nulidade ou anulabilidade)? (3) o que pode o particular fazer, perante a Administração e perante os tribunais, com que pedido, em que prazo e em que tribunal? Responder por esta ordem garante que nenhum ponto da grelha de correção fica de fora.',
+  conceitos: [
+    ['1.º passo — qualificar a atuação', 'Ato administrativo: decisão de autoridade com efeitos externos num caso individual e concreto (art. 148.º do CPA). Regulamento: norma geral e abstrata com efeitos externos (art. 135.º do CPA). Contrato administrativo (art. 200.º do CPA e Código dos Contratos Públicos). Operação material: atuação de facto (demolir, rebocar um carro), que precisa de um ato prévio que a legitime (art. 177.º do CPA).'],
+    ['Classificar o ato', 'Primário ou secundário (decide de novo ou incide sobre ato anterior); favorável ou desfavorável; licença ou autorização; com ou sem cláusulas acessórias (art. 149.º do CPA). A classificação decide se há dever de fundamentar (art. 152.º do CPA), de notificar (art. 160.º do CPA) e qual o pedido judicial adequado.'],
+    ['2.º passo — vícios orgânicos', 'Usurpação de poder e falta de atribuições: nulidade (art. 161.º do CPA, n.º 2, alíneas a) e b)). Incompetência relativa: anulabilidade (art. 163.º do CPA). Impedimento do titular: anulabilidade (art. 76.º do CPA). Deliberação sem quórum ou maioria legal, ou tumultuosa: nulidade (art. 161.º do CPA, n.º 2, alínea h)).'],
+    ['Vícios formais e procedimentais', 'Carência absoluta de forma legal: nulidade (art. 161.º do CPA, n.º 2, alínea g)). Preterição total do procedimento: nulidade (alínea l)). Restantes formalidades (audiência prévia, fundamentação insuficiente): anulabilidade, sem efeito anulatório nos casos do art. 163.º do CPA, n.º 5. Há quem defenda a nulidade quando a falta de audiência atinge o direito de defesa em procedimento sancionatório (art. 161.º do CPA, n.º 2, alínea d)).'],
+    ['Vícios materiais (violação de lei)', 'Objeto impossível, ininteligível ou criminoso; ofensa do conteúdo essencial de direito fundamental; ofensa de caso julgado; obrigações pecuniárias sem base legal; certificação de factos falsos: nulidade (art. 161.º do CPA). Erro nos pressupostos de facto e violação de princípios (igualdade, proporcionalidade, imparcialidade): anulabilidade.'],
+    ['Vícios da vontade e desvio de poder', 'Coação: nulidade (alínea f)); erro e dolo: anulabilidade. Desvio de poder para fim privado: nulidade (alínea e)); para outro fim público: anulabilidade.'],
+    ['Vários vícios no mesmo ato', 'Não há «soma» de anulabilidades que gere nulidade: o ato é nulo se pelo menos um dos vícios gerar nulidade; se todos forem causa de anulabilidade, o ato é anulável. Em exame, indique cada vício e a sanção correspondente.'],
+    ['Inexistência', 'Figura doutrinária para casos extremos (sem autor identificável, sem conteúdo, sem destinatário). O CPA de 2015 não a regula; usar com cautela.'],
+    ['3.º passo — impugnabilidade', 'O critério é a produção de efeitos externos e a lesividade (art. 268.º da CRP, n.º 4; art. 51.º do CPTA), e já não a «definitividade e executoriedade».'],
+    ['Garantias administrativas', 'Em regra, a reclamação e o recurso hierárquico são facultativos (art. 185.º do CPA); só são necessários quando a lei especial o diga. A sua utilização suspende o prazo de impugnação judicial (art. 59.º do CPTA, n.º 4; art. 190.º do CPA). Vantagens: controlo do mérito, gratuitidade, sem advogado, celeridade.'],
+    ['Pedido judicial adequado', 'Ato de conteúdo positivo e lesivo: impugnação (anulação ou declaração de nulidade — art. 50.º do CPTA), eventualmente cumulada com pedido de reconstituição e indemnização (art. 4.º do CPTA). Indeferimento ou omissão: condenação à prática do ato devido (arts. 66.º e 67.º do CPTA). Tudo segue a forma única de ação administrativa (art. 37.º do CPTA); a «ação administrativa especial» já não existe.'],
+    ['Pressupostos processuais', 'Legitimidade (art. 55.º ou art. 68.º do CPTA), contrainteressados (art. 57.º do CPTA), prazos (três meses para anuláveis, nulos a todo o tempo — art. 58.º do CPTA; omissão: um ano — art. 69.º do CPTA) e tribunal competente (em regra, o da residência do autor — art. 16.º do CPTA; atos autárquicos, o da sede — art. 20.º do CPTA). Para travar a execução, providência cautelar (arts. 112.º e 120.º do CPTA).'],
+    ['Silêncio da Administração', 'O prazo geral de decisão é de 60 dias (art. 128.º do CPA). O deferimento tácito só existe quando a lei o preveja (art. 130.º do CPA). Fora disso, há omissão ilegal, a que se reage com ação de condenação, não com impugnação.'],
+    ['Revogação e anulação administrativa', 'Revogação: por razões de mérito, em regra com efeitos para o futuro e com os limites do art. 167.º do CPA. Anulação administrativa: por invalidade, com efeitos retroativos e nos prazos do art. 168.º do CPA (seis meses desde o conhecimento; um ano para atos constitutivos de direitos, salvo exceções).'],
+    ['Convalidação e consolidação', 'Convalidação: ratificação, reforma ou conversão (art. 164.º do CPA), que tornam válido o ato. Consolidação: o ato anulável não impugnado no prazo torna-se inimpugnável, mas o vício não desaparece e pode relevar, por exemplo, para a responsabilidade civil.'],
+    ['Regulamentos', 'Internos (efeitos dentro da organização) e externos (efeitos para os cidadãos); complementares ou de execução, independentes (com lei que defina a competência — art. 112.º da CRP, n.os 6 e 7) e delegados (proibidos se modificarem, suspenderem ou revogarem leis — art. 112.º da CRP, n.º 5). Inderrogabilidade singular (art. 142.º do CPA).'],
+    ['Responsabilidade do Estado e dos agentes', 'Lei n.º 67/2007: com culpa leve, responde só a entidade pública (art. 7.º); com dolo ou culpa grave, responde solidariamente com o agente, com direito de regresso (art. 8.º); funcionamento anormal do serviço (art. 7.º, n.os 3 e 4). O subalterno que cumpra ordem após ter reclamado ou pedido a sua confirmação por escrito fica excluído da responsabilidade, salvo se a ordem implicar crime.']
+  ],
+  regime: [
+    ['Nulidade', 'Art. 161.º e art. 162.º do CPA.', ''],
+    ['Anulabilidade', 'Art. 163.º e art. 164.º do CPA.', ''],
+    ['Garantias administrativas', 'Arts. 184.º a 199.º do CPA.', ''],
+    ['Ação administrativa', 'Arts. 37.º, 50.º a 71.º do CPTA.', ''],
+    ['Responsabilidade', 'Lei n.º 67/2007 (RRCEE).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Qualificar a atuação', 'Ato, regulamento, contrato ou operação material (arts. 135.º, 148.º e 200.º do CPA).'],
+    ['Identificar cada vício', 'Orgânico, formal/procedimental, material, vontade, fim.'],
+    ['Atribuir a sanção', 'Nulidade (art. 161.º do CPA) ou anulabilidade (art. 163.º do CPA); verificar o n.º 5 do art. 163.º.'],
+    ['O ato é impugnável?', 'Efeitos externos e lesividade (art. 51.º do CPTA).'],
+    ['Garantias administrativas', 'Facultativas em regra; suspendem o prazo judicial.'],
+    ['Pedido certo', 'Impugnação, condenação à prática de ato devido ou cumulação.'],
+    ['Pressupostos', 'Legitimidade, contrainteressados, prazo, tribunal.'],
+    ['Tutela urgente', 'Providência cautelar (arts. 112.º e 120.º do CPTA).']
+  ] },
+  exemplo: ['O presidente de um instituto público aplicou ao trabalhador Nuno uma sanção de suspensão, sem o ouvir e com a fundamentação «por conveniência de serviço». Nuno quer reagir. Analise.',
+    'É um ato administrativo desfavorável (art. 148.º do CPA). Há preterição da audiência do arguido em procedimento disciplinar: a lei do trabalho em funções públicas trata esta falta como nulidade insuprível do procedimento, e em geral entende-se que ofende o direito de defesa (art. 269.º da CRP, n.º 3; art. 161.º do CPA, n.º 2, alínea d)). Há ainda falta de fundamentação, porque a fórmula é genérica (arts. 152.º e 153.º do CPA): anulabilidade.',
+    'Nuno pode reclamar ou recorrer hierarquicamente (facultativo, suspendendo o prazo judicial) ou propor ação administrativa de impugnação no tribunal administrativo competente: sem prazo, se o ato for nulo; em três meses, se for apenas anulável (art. 58.º do CPTA). Para evitar o cumprimento da suspensão, deve pedir a suspensão da eficácia como providência cautelar (arts. 112.º e 120.º do CPTA).'],
+  erros: [
+    'Dizer que a cumulação de vários vícios anuláveis gera nulidade.',
+    'Referir a «ação administrativa especial», eliminada em 2015.',
+    'Exigir recurso hierárquico necessário como regra para aceder ao tribunal.',
+    'Indicar 90 dias como prazo geral de decisão; é de 60 dias (art. 128.º do CPA).',
+    'Afirmar que a anulação administrativa pode ser feita a todo o tempo.',
+    'Impugnar um silêncio em vez de pedir a condenação à prática do ato devido.'
+  ],
+  artigos: ['art. 112.º da CRP', 'art. 268.º da CRP', 'art. 128.º do CPA', 'art. 130.º do CPA', 'art. 135.º do CPA', 'art. 142.º do CPA', 'art. 148.º do CPA', 'art. 149.º do CPA', 'art. 152.º do CPA', 'art. 161.º do CPA', 'art. 163.º do CPA', 'art. 164.º do CPA', 'art. 167.º do CPA', 'art. 168.º do CPA', 'art. 177.º do CPA', 'art. 185.º do CPA', 'art. 190.º do CPA', 'art. 200.º do CPA', 'art. 4.º do CPTA', 'art. 37.º do CPTA', 'art. 50.º do CPTA', 'art. 51.º do CPTA', 'art. 55.º do CPTA', 'art. 58.º do CPTA', 'art. 59.º do CPTA', 'art. 66.º do CPTA', 'art. 69.º do CPTA', 'art. 112.º do CPTA', 'art. 120.º do CPTA']
 };
 
 /* Matéria explicada — cadeiras do 1.º ano: História do Direito, Economia, Ciência Política e Direito Romano (texto original do LEXDESK) */
@@ -15292,6 +15418,297 @@ GUIAS.obr.mandato = {
     'Esquecer a presunção de onerosidade do mandato profissional.'
   ],
   artigos: ['art. 1129.º do CC', 'art. 1135.º do CC', 'art. 1137.º do CC', 'art. 1142.º do CC', 'art. 1143.º do CC', 'art. 1145.º do CC', 'art. 1157.º do CC', 'art. 1158.º do CC', 'art. 1170.º do CC', 'art. 1172.º do CC', 'art. 1178.º do CC', 'art. 1180.º do CC', 'art. 1181.º do CC', 'art. 1185.º do CC']
+};
+
+/* Matéria explicada — Direito das Obrigações: temas de aprofundamento (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.obr = GUIAS.obr || {};
+
+GUIAS.obr.conceito = {
+  sub: 'O que é uma obrigação, como se distingue de figuras próximas (dever, sujeição, ónus, poder funcional), a sua estrutura, as modalidades da prestação, a relação obrigacional complexa e as características do direito das obrigações.',
+  ideia: 'Na obrigação, alguém fica juridicamente ligado a realizar uma prestação a outra (art. 397.º do CC). Tudo o resto do semestre assenta neste conceito: quem são os sujeitos, qual é o objeto (a prestação) e em que consiste o vínculo. Ao contrário dos direitos reais, que incidem diretamente sobre coisas e valem contra todos, a obrigação liga apenas credor e devedor e depende da colaboração deste para ser satisfeita.',
+  conceitos: [
+    ['Dever jurídico e obrigação', 'Todo o crédito corresponde a um dever, mas nem todo o dever é obrigação: o dever geral de respeito pelos bens alheios não tem um credor determinado nem uma prestação. A obrigação é um dever com credor certo e conteúdo prestacional.'],
+    ['Estado de sujeição', 'Situação de quem tem de suportar, sem poder impedir, os efeitos de um direito potestativo alheio (por exemplo, a resolução do contrato pela outra parte). Não há conduta a realizar, por isso não é obrigação.'],
+    ['Ónus jurídico', 'Necessidade de adotar uma conduta para obter ou manter uma vantagem própria (por exemplo, registar para tornar oponível um direito). O incumprimento não gera sanção, apenas perda da vantagem.'],
+    ['Poder funcional (poder-dever)', 'Poder atribuído no interesse de outrem, cujo exercício é obrigatório (por exemplo, as responsabilidades parentais).'],
+    ['Natureza jurídica', 'Discute-se se a obrigação é sobretudo um vínculo pessoal (teses pessoalistas, a clássica), um direito sobre o património do devedor (teses realistas) ou uma soma de débito e responsabilidade (teses dualistas). A posição tradicional portuguesa vê no direito à prestação o núcleo da obrigação, sendo a garantia patrimonial (art. 601.º do CC) o meio de a tornar efetiva.'],
+    ['Estrutura', 'Sujeitos (credor e devedor, determinados ou determináveis — art. 511.º do CC), objeto (a prestação, que deve ser possível, lícita e determinável — art. 280.º e art. 400.º do CC) e vínculo jurídico (o elo que permite ao credor exigir e executar).'],
+    ['Modalidades da prestação', 'De facto (positivo ou negativo) ou de coisa (dar, entregar, restituir); instantânea ou duradoura (continuada ou periódica); fungível ou infungível (conforme possa ou não ser realizada por terceiro — art. 767.º do CC).'],
+    ['Relação obrigacional complexa', 'Um contrato gera, além do dever principal de prestar, deveres secundários e deveres acessórios de conduta (informação, proteção, lealdade), fundados na boa-fé (art. 762.º do CC, n.º 2). A sua violação pode gerar responsabilidade mesmo havendo cumprimento da prestação principal.'],
+    ['Patrimonialidade', 'A prestação não precisa de ter valor económico, mas tem de servir um interesse do credor que o Direito considere merecedor de tutela (art. 398.º do CC, n.º 2). Ficam de fora meros compromissos sociais ou de cortesia.'],
+    ['Relatividade e eficácia externa', 'Em regra, a obrigação só vincula credor e devedor (art. 406.º do CC, n.º 2). Discute-se se um terceiro que colabora conscientemente no incumprimento responde perante o credor. A posição dominante nega a eficácia externa como regra, mas admite responsabilizar o terceiro por abuso do direito (art. 334.º do CC) quando a sua atuação for particularmente censurável.'],
+    ['Atipicidade', 'Ao contrário dos direitos reais (numerus clausus — art. 1306.º do CC), as partes podem criar obrigações e contratos não previstos na lei (art. 405.º do CC).'],
+    ['Direitos pessoais de gozo', 'Figura intermédia: o titular usa uma coisa alheia por força de uma relação obrigacional (arrendatário, comodatário). Têm alguma proteção perante terceiros (por exemplo, art. 407.º e art. 1037.º do CC, n.º 2), mas não são direitos reais.']
+  ],
+  regime: [
+    ['Noção legal', 'Art. 397.º do CC.', ''],
+    ['Conteúdo da prestação', 'Art. 398.º do CC: liberdade de fixar o conteúdo e exigência de interesse digno de proteção.', ''],
+    ['Prestação de coisa futura e determinação', 'Arts. 399.º e 400.º do CC.', ''],
+    ['Princípios', 'Autonomia privada (art. 405.º do CC), tutela da confiança (arts. 227.º e 762.º do CC), responsabilidade patrimonial (art. 601.º do CC) e proteção do devedor (por exemplo, arts. 437.º e 812.º do CC).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Figura', 'Há credor determinado?', 'Há conduta devida?', 'Consequência de não cumprir'], linhas: [
+    ['Obrigação', 'Sim', 'Sim (prestação)', 'Responsabilidade e execução'],
+    ['Dever geral', 'Não', 'Sim (abstenção)', 'Responsabilidade extracontratual'],
+    ['Sujeição', 'Sim (titular do direito potestativo)', 'Não', 'Suporta os efeitos'],
+    ['Ónus', 'Não', 'Sim, no próprio interesse', 'Perde a vantagem'],
+    ['Poder funcional', 'Interesse de outrem', 'Sim, exercício obrigatório', 'Sanções próprias do instituto']
+  ] },
+  exemplo: ['Ana prometeu ao seu vizinho Bruno regar-lhe as plantas durante as férias, sem qualquer contrapartida. Não o fez e as plantas secaram. Bruno pode exigir indemnização?',
+    'Há que saber se existe uma obrigação ou mero compromisso de cortesia. A prestação não precisa de ter valor económico (art. 398.º do CC, n.º 2), mas tem de haver vontade de vinculação jurídica e um interesse digno de proteção legal.',
+    'Se as circunstâncias mostrarem que ambos quiseram vincular-se (por exemplo, Bruno deixou as chaves e instruções escritas, confiando no compromisso), há obrigação e o incumprimento culposo gera dever de indemnizar (art. 798.º do CC). Se foi um simples favor social, não há obrigação jurídica.'],
+  erros: [
+    'Confundir sujeição com obrigação.',
+    'Exigir que a prestação tenha valor pecuniário.',
+    'Afirmar sem mais que o terceiro que induz o devedor a incumprir responde sempre perante o credor.',
+    'Tratar o arrendatário como titular de um direito real.'
+  ],
+  artigos: ['art. 397.º do CC', 'art. 398.º do CC', 'art. 400.º do CC', 'art. 405.º do CC', 'art. 406.º do CC', 'art. 407.º do CC', 'art. 511.º do CC', 'art. 601.º do CC', 'art. 762.º do CC', 'art. 767.º do CC', 'art. 1306.º do CC']
+};
+
+GUIAS.obr.contratos = {
+  sub: 'O contrato como fonte de obrigações: formação, princípios (liberdade contratual, pontualidade, justiça contratual) e classificações (típicos, reais, sinalagmáticos, onerosos, mistos, união de contratos), e as relações contratuais de facto.',
+  ideia: 'O contrato é a fonte de obrigações mais importante. Forma-se pelo encontro de uma proposta e de uma aceitação (arts. 224.º a 235.º do CC), rege-se pelo princípio da liberdade contratual (art. 405.º do CC) e, uma vez celebrado, tem de ser cumprido pontualmente (art. 406.º do CC). Classificar bem o contrato é o primeiro passo de qualquer caso prático, porque a classificação decide o regime aplicável.',
+  conceitos: [
+    ['Formação', 'Proposta completa, precisa e com vontade de vinculação; aceitação conforme (art. 233.º do CC); a proposta mantém-se durante os prazos do art. 228.º do CC e é irrevogável depois de recebida (art. 230.º do CC).'],
+    ['Liberdade contratual', 'Liberdade de celebrar ou não, de escolher o parceiro, de fixar o conteúdo e de criar contratos atípicos ou mistos (art. 405.º do CC). Limites: normas imperativas, ordem pública, bons costumes, obrigações de contratar (serviços essenciais) e regime das cláusulas contratuais gerais.'],
+    ['Pacta sunt servanda', 'O contrato cumpre-se ponto por ponto e só se altera por acordo ou nos casos legais (art. 406.º do CC).'],
+    ['Justiça contratual', 'O direito corrige desequilíbrios graves: usura (art. 282.º do CC), alteração das circunstâncias (art. 437.º do CC), redução da cláusula penal (art. 812.º do CC).'],
+    ['Contratos típicos e atípicos', 'Típicos são os regulados na lei; atípicos os criados pelas partes. Aos atípicos aplicam-se as regras gerais e, por analogia, as do tipo mais próximo.'],
+    ['Contratos com eficácia real e obrigacionais', 'Os primeiros transmitem ou constituem direitos reais logo com a celebração, sem necessidade de entrega (art. 408.º do CC); os segundos apenas criam obrigações. Não confundir com os contratos reais quanto à constituição (quoad constitutionem), que só se formam com a entrega da coisa (por exemplo, mútuo, comodato, depósito, segundo a conceção tradicional).'],
+    ['Sinalagmáticos', 'Geram obrigações recíprocas e interdependentes (compra e venda). Só neles se aplica a recusa de cumprir enquanto a contraparte não cumpre (art. 428.º do CC) e a resolução por incumprimento (art. 801.º do CC, n.º 2).'],
+    ['Onerosos e gratuitos', 'Nos onerosos há atribuições patrimoniais de ambos os lados; nos gratuitos só de um (doação, comodato). Releva, por exemplo, na impugnação pauliana (art. 612.º do CC).'],
+    ['Contratos mistos e união de contratos', 'Contrato misto: um só contrato que combina elementos de vários tipos (art. 405.º do CC, n.º 2). União de contratos: vários contratos distintos ligados entre si; a invalidade ou cessação de um pode afetar o outro se houver dependência.'],
+    ['Contratos-tipo, normativos e quadro', 'Contrato-tipo: modelo para contratos futuros; contrato normativo: fixa regras para contratos a celebrar (por exemplo, convenções coletivas); contrato-quadro: regula relações futuras entre as mesmas partes.'],
+    ['Relações contratuais de facto', 'Teoria que admite efeitos contratuais de comportamentos sociais típicos (usar um transporte público) sem declaração negocial. Em Portugal, a maioria resolve estes casos com a declaração tácita (art. 217.º do CC) e a aceitação sem declaração (art. 234.º do CC).']
+  ],
+  regime: [
+    ['Formação', 'Arts. 224.º a 235.º do CC.', ''],
+    ['Culpa na formação', 'Art. 227.º do CC.', ''],
+    ['Liberdade e eficácia', 'Arts. 405.º e 406.º do CC.', ''],
+    ['Contratos com eficácia real', 'Art. 408.º do CC.', ''],
+    ['Exceção de não cumprimento', 'Art. 428.º do CC.', ''],
+    ['Resolução e alteração das circunstâncias', 'Arts. 432.º e 437.º do CC.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há contrato?', 'Proposta e aceitação conformes (arts. 224.º a 234.º do CC).'],
+    ['É típico ou atípico?', 'Se atípico ou misto, aplicar regras gerais e por analogia as do tipo mais próximo.'],
+    ['Que forma exige?', 'Liberdade de forma (art. 219.º do CC) salvo exceções.'],
+    ['Que efeitos produz?', 'Reais (art. 408.º do CC) e/ou obrigacionais.'],
+    ['É sinalagmático?', 'Se sim: exceção de não cumprimento e resolução.'],
+    ['Há limites à liberdade?', 'Normas imperativas, CCG, usura.']
+  ] },
+  exemplo: ['Carla contrata com uma academia um pacote que inclui alojamento, refeições e aulas de surf durante um mês, por um preço global. As aulas são canceladas logo na primeira semana. Que regime se aplica?',
+    'É um contrato misto (art. 405.º do CC, n.º 2): combina elementos de locação/hospedagem, fornecimento e prestação de serviço. Cada prestação segue as regras do tipo a que pertence, desde que compatíveis com o conjunto.',
+    'Quanto às aulas não prestadas, há incumprimento parcial imputável à academia, que permite a Carla pedir redução do preço e indemnização (arts. 798.º e 802.º do CC) ou, se perder o interesse no contrato como um todo, resolvê-lo (art. 808.º do CC).'],
+  erros: [
+    'Confundir contrato com eficácia real com contrato real quoad constitutionem.',
+    'Aplicar a exceção de não cumprimento a contratos unilaterais.',
+    'Tratar como dois contratos independentes o que é um só contrato misto.',
+    'Esquecer os limites à liberdade contratual.'
+  ],
+  artigos: ['art. 217.º do CC', 'art. 224.º do CC', 'art. 227.º do CC', 'art. 228.º do CC', 'art. 230.º do CC', 'art. 233.º do CC', 'art. 234.º do CC', 'art. 405.º do CC', 'art. 406.º do CC', 'art. 408.º do CC', 'art. 428.º do CC', 'art. 437.º do CC', 'art. 802.º do CC', 'art. 808.º do CC']
+};
+
+GUIAS.obr.prefer = {
+  sub: 'Três figuras contratuais especiais: o preferência convencional (e respetiva ação), a estipulação em benefício de terceiro e o contrato para pessoa a nomear.',
+  ideia: 'São contratos que mexem com terceiros ou com contratos futuros. No pacto de preferência, alguém promete dar prioridade a outro se decidir vender. No contrato a favor de terceiro, as partes atribuem um direito a quem não participou no contrato. No contrato para pessoa a nomear, uma das partes reserva-se o direito de indicar mais tarde quem ficará no seu lugar. Em exame, o ponto crítico é quase sempre saber o que pode o preferente fazer quando é preterido.',
+  conceitos: [
+    ['Pacto de preferência', 'Obrigação de, querendo vender certa coisa, dar preferência a outrem nas mesmas condições (art. 414.º do CC). Não obriga a vender, ao contrário do contrato-promessa.'],
+    ['Forma', 'Aplicam-se as regras de forma do contrato-promessa (art. 415.º e art. 410.º do CC, n.º 2): se a venda exigir documento, o pacto tem de constar de escrito assinado pelo obrigado.'],
+    ['Comunicação para preferência', 'O obrigado comunica o projeto de venda e as cláusulas; o preferente tem oito dias para responder, sob pena de caducidade (art. 416.º do CC).'],
+    ['Eficácia meramente obrigacional', 'Em regra, se o obrigado vender a terceiro sem dar preferência, o preferente só pode pedir indemnização: o terceiro adquire validamente.'],
+    ['Eficácia real', 'Se o pacto sobre imóveis ou móveis registáveis tiver eficácia real (declaração expressa, forma e registo — art. 421.º do CC), o preferente preterido pode propor ação de preferência e ficar com a coisa no lugar do comprador, aplicando-se o art. 1410.º do CC.'],
+    ['Preferências legais', 'Há preferências impostas por lei (comproprietários, arrendatários, confinantes). Prevalecem sobre as convencionais (art. 422.º do CC) e permitem sempre ação de preferência.'],
+    ['Transmissibilidade', 'A posição de preferente e a de obrigado não se transmitem, em vida ou por morte, salvo estipulação em contrário (art. 420.º do CC).'],
+    ['Contrato a favor de terceiro', 'O promitente obriga-se perante o promissário a realizar uma prestação a um terceiro, que adquire o direito independentemente de aceitação (arts. 443.º e 444.º do CC). Exemplo: seguro de vida a favor dos filhos.'],
+    ['Revogação e adesão', 'Enquanto o terceiro não declarar que adere, o promissário pode revogar a promessa (art. 448.º do CC). O promitente pode opor ao terceiro os meios de defesa derivados do contrato (art. 449.º do CC).'],
+    ['Contrato para pessoa a nomear', 'Uma parte reserva-se a faculdade de indicar mais tarde outra pessoa, que ocupará a sua posição do contrato (art. 452.º do CC). A nomeação faz-se em cinco dias, salvo outro prazo, e deve ser acompanhada de ratificação ou procuração anterior (art. 453.º do CC); feita validamente, o nomeado ocupa a posição desde a celebração (art. 455.º do CC).']
+  ],
+  regime: [
+    ['Pacto de preferência', 'Arts. 414.º a 423.º do CC.', ''],
+    ['Ação de preferência', 'Art. 1410.º do CC (prazo de seis meses e depósito do preço).', 'Só com eficácia real ou preferência legal.'],
+    ['Contrato a favor de terceiro', 'Arts. 443.º a 451.º do CC.', ''],
+    ['Contrato para pessoa a nomear', 'Arts. 452.º a 456.º do CC.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há pacto de preferência válido?', 'Forma do art. 415.º do CC.'],
+    ['O obrigado comunicou a venda?', 'Art. 416.º do CC: oito dias para responder.'],
+    ['Vendeu a terceiro sem comunicar?', 'Violação do pacto.'],
+    ['O pacto tem eficácia real ou é preferência legal?', 'Sim: ação de preferência (art. 1410.º do CC). Não: apenas indemnização.']
+  ] },
+  exemplo: ['Daniel celebrou por escrito com Eva um pacto de preferência sobre o seu apartamento, sem eficácia real. Meses depois vendeu-o a Filipe, por escritura, sem nada dizer a Eva. Que direitos tem Eva?',
+    'O pacto é válido (art. 415.º do CC) e Daniel violou-o ao não comunicar a venda (art. 416.º do CC). Como o pacto tem eficácia meramente obrigacional, a venda a Filipe é válida e eficaz.',
+    'Eva não pode propor ação de preferência para ficar com o apartamento (só possível com eficácia real — art. 421.º do CC); resta-lhe pedir indemnização a Daniel pelos danos do incumprimento (art. 798.º do CC). Filipe só responderia se a sua conduta fosse abusiva (art. 334.º do CC).'],
+  erros: [
+    'Admitir ação de preferência com base num pacto sem eficácia real.',
+    'Confundir pacto de preferência com contrato-promessa.',
+    'Exigir a aceitação do terceiro para que este adquira o direito no contrato a seu favor.',
+    'Esquecer o prazo de oito dias do art. 416.º do CC.'
+  ],
+  artigos: ['art. 410.º do CC', 'art. 414.º do CC', 'art. 415.º do CC', 'art. 416.º do CC', 'art. 420.º do CC', 'art. 421.º do CC', 'art. 422.º do CC', 'art. 443.º do CC', 'art. 444.º do CC', 'art. 448.º do CC', 'art. 449.º do CC', 'art. 452.º do CC', 'art. 453.º do CC', 'art. 455.º do CC', 'art. 1410.º do CC']
+};
+
+GUIAS.obr.gestesc = {
+  sub: 'Fontes não contratuais: negócios unilaterais (reconhecimento de dívida, promessa pública, concursos), gestão de negócios e enriquecimento sem causa (pressupostos, subsidiariedade, medida da restituição e modalidades).',
+  ideia: 'Nem todas as obrigações nascem de contratos. Algumas nascem de uma só declaração (negócios unilaterais, admitidos apenas nos casos previstos — art. 457.º do CC); outras de alguém tratar de assuntos alheios sem autorização (gestão de negócios); outras ainda de uma deslocação patrimonial sem justificação (enriquecimento sem causa). Este instituto é subsidiário: só se usa quando o direito não oferece outro meio.',
+  conceitos: [
+    ['Tipicidade dos negócios unilaterais', 'Uma promessa unilateral vincula apenas quando a lei o admita (art. 457.º do CC).'],
+    ['Reconhecimento de dívida', 'Quem promete ou reconhece uma dívida sem indicar a causa dispensa o credor de provar a relação fundamental, que se presume (art. 458.º do CC).'],
+    ['Promessa pública', 'Anúncio público de uma prestação a quem esteja em certa situação ou pratique certo facto; vincula logo o promitente (art. 459.º do CC) e pode ser revogada nos termos do art. 461.º do CC.'],
+    ['Gestão de negócios — requisitos', 'Alguém trata de um assunto de outra pessoa, para benefício e por conta desta, sem autorização (art. 464.º do CC).'],
+    ['Deveres do gestor', 'Seguir o interesse e a vontade do dono, avisá-lo, prestar contas e entregar o que obteve (art. 465.º do CC); responde pelos danos culposos (art. 466.º do CC).'],
+    ['Gestão regular e irregular', 'Se a gestão foi conforme ao interesse e vontade do dono, este reembolsa as despesas e indemniza o gestor (art. 468.º do CC, n.º 1). Se não foi, responde apenas segundo o enriquecimento sem causa, salvo aprovação (arts. 468.º, n.º 2, e 469.º do CC).'],
+    ['Gestão representativa', 'Se o gestor agiu em nome do dono, aplicam-se as regras da representação sem poderes: os atos só valem para o dono se este os ratificar (art. 471.º do CC).'],
+    ['Enriquecimento sem causa — pressupostos', 'Enriquecimento de alguém, obtido à custa de outrem, sem causa justificativa (art. 473.º do CC), e inexistência de outro meio legal (art. 474.º do CC).'],
+    ['Medida da restituição', 'Restitui-se o enriquecimento, mas no limite do empobrecimento do lesado: duplo limite (art. 479.º do CC). Depois da citação ou do conhecimento da falta de causa, o enriquecido passa a responder pela perda ou estrago da coisa por culpa sua, pelos frutos que por culpa não colheu e por juros (art. 480.º do CC).'],
+    ['Modalidades', 'Repetição do indevido (art. 476.º do CC), pagamento de dívida alheia por erro (arts. 477.º e 478.º do CC), causa que deixou de existir e efeito que não se verificou (art. 473.º do CC, n.º 2).'],
+    ['Prescrição', 'Três anos a contar do conhecimento do direito e do responsável, com o limite do prazo ordinário (art. 482.º do CC).']
+  ],
+  regime: [
+    ['Negócios unilaterais', 'Arts. 457.º a 463.º do CC.', ''],
+    ['Gestão de negócios', 'Arts. 464.º a 472.º do CC.', ''],
+    ['Enriquecimento sem causa', 'Arts. 473.º a 482.º do CC.', ''],
+    ['Restituição por invalidade', 'Art. 289.º do CC (prevalece sobre o enriquecimento sem causa).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há contrato ou norma que resolva o caso?', 'Se sim, não se recorre ao enriquecimento sem causa (art. 474.º do CC).'],
+    ['Alguém tratou de assunto alheio sem autorização?', 'Gestão de negócios (art. 464.º do CC).'],
+    ['A gestão foi regular?', 'Reembolso integral (art. 468.º do CC, n.º 1); se não, regras do enriquecimento.'],
+    ['Houve deslocação patrimonial sem causa?', 'Enriquecimento sem causa (art. 473.º do CC).'],
+    ['Quanto se restitui?', 'Duplo limite (art. 479.º do CC).'],
+    ['O prazo foi respeitado?', 'Três anos (art. 482.º do CC).']
+  ] },
+  exemplo: ['Durante uma tempestade, Gonçalo vê o telhado da casa da vizinha Helena, emigrada, a ceder. Contrata um empreiteiro e paga 2000 euros pela reparação. Helena, quando regressa, recusa pagar, dizendo que tencionava vender a casa para demolição.',
+    'Há gestão de negócios: Gonçalo dirigiu um assunto alheio, em benefício e por conta de Helena, sem autorização (art. 464.º do CC). Atuou em conformidade com o interesse presumível de Helena, evitando danos maiores na casa.',
+    'Se a gestão for considerada regular (o interesse presumível era conservar a casa, enquanto Helena não se manifestou), Helena tem de reembolsar as despesas fundadamente consideradas indispensáveis, com juros (art. 468.º do CC, n.º 1). Se se provar que a vontade conhecida dela era outra, Gonçalo só recebe a medida do enriquecimento de Helena (art. 468.º do CC, n.º 2).'],
+  erros: [
+    'Usar o enriquecimento sem causa quando existe ação de invalidade ou de cumprimento.',
+    'Restituir o valor total do empobrecimento sem atender ao enriquecimento efetivo.',
+    'Considerar gestão de negócios a atuação de quem tinha mandato.',
+    'Admitir negócios unilaterais fora dos casos previstos na lei.'
+  ],
+  artigos: ['art. 289.º do CC', 'art. 457.º do CC', 'art. 458.º do CC', 'art. 459.º do CC', 'art. 461.º do CC', 'art. 464.º do CC', 'art. 465.º do CC', 'art. 466.º do CC', 'art. 468.º do CC', 'art. 469.º do CC', 'art. 471.º do CC', 'art. 473.º do CC', 'art. 474.º do CC', 'art. 476.º do CC', 'art. 477.º do CC', 'art. 478.º do CC', 'art. 479.º do CC', 'art. 480.º do CC', 'art. 482.º do CC']
+};
+
+GUIAS.obr.rc2 = {
+  sub: 'Responsabilidade civil em profundidade: responsabilidade obrigacional e extraobrigacional, funções, factos ilícitos especiais, causas de exclusão da ilicitude, titulares da indemnização, responsabilidade pelo risco (comitente, Estado, animais, veículos, energia) e por factos lícitos.',
+  ideia: 'A responsabilidade civil tem três modalidades: por factos ilícitos e culposos (a regra, art. 483.º do CC), pelo risco (sem culpa, só nos casos previstos — art. 483.º do CC, n.º 2) e por factos lícitos (quando a lei manda indemnizar um sacrifício imposto licitamente). Para cada caso, pergunte primeiro se há contrato (responsabilidade obrigacional, com presunção de culpa — art. 799.º do CC) ou não (extraobrigacional, onde o lesado prova a culpa — art. 487.º do CC).',
+  conceitos: [
+    ['Obrigacional e extraobrigacional', 'A primeira resulta do incumprimento de obrigações (arts. 798.º e seguintes do CC); a segunda da violação de direitos absolutos ou normas de proteção (arts. 483.º e seguintes do CC). Diferem na prova da culpa, na prescrição e na responsabilidade por auxiliares (art. 800.º vs. art. 500.º do CC). Discute-se o concurso das duas, admitido pela maioria com opção do lesado.'],
+    ['Funções', 'Função principal reparadora (art. 562.º do CC); funções secundárias preventiva e, em certos casos, sancionatória (graduação equitativa da indemnização — art. 494.º do CC).'],
+    ['Ofensa do crédito ou bom nome', 'Quem divulga factos capazes de abalar a reputação ou a confiança económica de que goza outrem responde pelos danos (art. 484.º do CC).'],
+    ['Conselhos e informações', 'Simples conselhos ou informações não geram responsabilidade, salvo se houver dever jurídico de os dar, se o agente assumiu responsabilidade ou se o facto constituir crime (art. 485.º do CC).'],
+    ['Omissões', 'Só geram responsabilidade quando havia dever jurídico de agir (art. 486.º do CC).'],
+    ['Causas de exclusão da ilicitude', 'Ação direta, legítima defesa, estado de necessidade e consentimento do lesado (arts. 336.º a 340.º do CC).'],
+    ['Titulares da indemnização', 'Em regra, o lesado direto. Por morte, terceiros podem pedir despesas, alimentos e danos não patrimoniais nos termos dos arts. 495.º e 496.º do CC.'],
+    ['Comitente', 'Responde sem culpa pelos danos do comissário no exercício das funções, se este também for responsável (art. 500.º do CC).'],
+    ['Estado e entes públicos', 'Atos de gestão privada: art. 501.º do CC. Atos de gestão pública: Lei n.º 67/2007 (RRCEE).'],
+    ['Animais e veículos', 'Quem utiliza animais no seu interesse responde pelo perigo especial (art. 502.º do CC). Quem tem a direção efetiva e usa o veículo no seu interesse responde pelos riscos próprios (art. 503.º do CC), com regras de concorrência de culpas e colisão (arts. 505.º e 506.º do CC).'],
+    ['Energia elétrica e gás', 'Responde quem tem a direção efetiva da instalação e a usa no seu interesse, pelos danos da condução ou entrega de energia e da própria instalação, salvo força maior (art. 509.º do CC).'],
+    ['Factos lícitos', 'Indemnização por sacrifícios impostos licitamente: estado de necessidade (art. 339.º do CC, n.º 2), passagem forçada (art. 1554.º do CC), expropriação e sacrifício por ato público (art. 16.º da Lei n.º 67/2007).']
+  ],
+  regime: [
+    ['Prova da culpa', 'Extraobrigacional: lesado (art. 487.º do CC). Obrigacional: presunção contra o devedor (art. 799.º do CC).', ''],
+    ['Prescrição', 'Extraobrigacional: três anos (art. 498.º do CC). Obrigacional: prazo ordinário (art. 309.º do CC).', ''],
+    ['Pluralidade de responsáveis', 'Solidariedade (art. 497.º do CC).', ''],
+    ['Concorrência com culpa do lesado', 'Arts. 505.º e 570.º do CC.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Modalidade', 'Fundamento', 'Exige culpa?', 'Artigos'], linhas: [
+    ['Factos ilícitos', 'Violação de direitos ou normas de proteção', 'Sim', 'arts. 483.º e ss. do CC'],
+    ['Risco', 'Atividade ou coisa perigosa em benefício próprio', 'Não', 'arts. 499.º a 510.º do CC'],
+    ['Factos lícitos', 'Sacrifício imposto licitamente', 'Não', 'art. 339.º do CC e RRCEE'],
+    ['Obrigacional', 'Incumprimento de obrigação', 'Presumida', 'arts. 798.º e 799.º do CC']
+  ] },
+  exemplo: ['Inês, motorista de uma empresa de distribuição, atropela um peão durante uma entrega, por excesso de velocidade. O peão pede indemnização à empresa. Quid iuris?',
+    'Há responsabilidade da condutora por facto ilícito e culposo (art. 483.º do CC), presumindo-se a culpa de quem conduz por conta de outrem (art. 503.º do CC, n.º 3). A empresa responde como comitente, sem culpa, porque o facto foi praticado no exercício da função (art. 500.º do CC), e também pelo risco do veículo que utiliza no seu interesse (art. 503.º do CC, n.º 1).',
+    'O peão pode demandar a empresa e Inês solidariamente (art. 497.º do CC); a empresa que pagar tem regresso contra Inês (art. 500.º do CC, n.º 3). Na prática, intervém o seguro obrigatório automóvel.'],
+  erros: [
+    'Aplicar a presunção de culpa contratual a um acidente entre estranhos.',
+    'Responsabilizar o comitente por factos alheios à função do comissário.',
+    'Esquecer a responsabilidade pelo risco nos acidentes de viação.',
+    'Responsabilizar por uma simples opinião ou conselho sem dever de informar.'
+  ],
+  artigos: ['art. 336.º do CC', 'art. 337.º do CC', 'art. 339.º do CC', 'art. 340.º do CC', 'art. 483.º do CC', 'art. 484.º do CC', 'art. 485.º do CC', 'art. 486.º do CC', 'art. 487.º do CC', 'art. 494.º do CC', 'art. 495.º do CC', 'art. 496.º do CC', 'art. 497.º do CC', 'art. 498.º do CC', 'art. 500.º do CC', 'art. 501.º do CC', 'art. 502.º do CC', 'art. 503.º do CC', 'art. 505.º do CC', 'art. 506.º do CC', 'art. 509.º do CC', 'art. 570.º do CC', 'art. 798.º do CC', 'art. 799.º do CC', 'art. 800.º do CC']
+};
+
+GUIAS.obr.modal2 = {
+  sub: 'Modalidades das obrigações em profundidade: civis e naturais; sujeito indeterminado; conjuntas e solidárias; divisíveis e indivisíveis; genéricas; alternativas e com faculdade alternativa; pecuniárias; juros; indemnização; informação e apresentação de documentos.',
+  ideia: 'As modalidades respondem a perguntas práticas: a quem posso exigir e quanto (pluralidade de sujeitos)? O que acontece se a coisa perecer (genéricas e específicas)? Quem escolhe (alternativas)? Em que moeda e com que valor se paga (pecuniárias)? Saber classificar a obrigação dá logo a resposta à maior parte dos casos.',
+  conceitos: [
+    ['Obrigação natural', 'Funda-se num dever moral ou social, não é judicialmente exigível, mas o que se paga espontaneamente não se pode pedir de volta (arts. 402.º e 403.º do CC). Exemplos: dívidas de jogo lícito, dívidas prescritas.'],
+    ['Sujeito ativo indeterminado', 'O credor pode ser indeterminado no momento da constituição, desde que determinável (art. 511.º do CC) — por exemplo, títulos ao portador, promessa pública.'],
+    ['Conjuntas e solidárias', 'Na conjunta, cada devedor responde só pela sua parte; na solidária, cada um responde pelo todo (art. 512.º do CC). A solidariedade não se presume (art. 513.º do CC).'],
+    ['Relações internas na solidariedade', 'Quem paga mais do que a sua parte tem direito de regresso contra os outros (art. 524.º do CC); presume-se a igualdade das partes (art. 516.º do CC).'],
+    ['Divisíveis e indivisíveis', 'Se a prestação for indivisível e houver vários devedores, o credor só pode exigi-la de todos, salvo solidariedade (art. 535.º do CC); havendo vários credores, qualquer um pode exigi-la por inteiro (art. 538.º do CC).'],
+    ['Genéricas', 'Determinadas pelo género; a escolha cabe, em regra, ao devedor (art. 539.º do CC); enquanto houver coisas do género, o devedor não se libera pelo perecimento das que separara (art. 540.º do CC); a obrigação concentra-se nos casos do art. 541.º do CC.'],
+    ['Alternativas e com faculdade alternativa', 'Na alternativa, devem-se várias prestações mas o devedor libera-se com a escolhida (art. 543.º do CC). Na faculdade alternativa (figura doutrinária), deve-se uma só prestação, mas o devedor pode liberar-se com outra.'],
+    ['Pecuniárias', 'Regem-se pelo nominalismo (art. 550.º do CC), com atualização apenas quando a lei o permita (art. 551.º do CC). Obrigações em moeda estrangeira podem, em regra, ser pagas em moeda portuguesa ao câmbio do dia do cumprimento (art. 558.º do CC).'],
+    ['Juros', 'Legais ou convencionais (art. 559.º do CC); anatocismo limitado (art. 560.º do CC); o crédito de juros é autónomo depois de constituído (art. 561.º do CC).'],
+    ['Obrigação de indemnização', 'Visa a reconstituição natural e, subsidiariamente, o pagamento em dinheiro (arts. 562.º e 566.º do CC).'],
+    ['Informação e apresentação', 'Quem tem dúvida fundada sobre a existência ou conteúdo de um direito pode exigir informações a quem as possa dar (art. 573.º do CC) ou a apresentação de coisas e documentos (arts. 574.º e 575.º do CC).']
+  ],
+  regime: [
+    ['Obrigações naturais', 'Arts. 402.º a 404.º do CC.', ''],
+    ['Solidariedade', 'Arts. 512.º a 533.º do CC.', ''],
+    ['Divisíveis e indivisíveis', 'Arts. 534.º a 538.º do CC.', ''],
+    ['Genéricas e alternativas', 'Arts. 539.º a 549.º do CC.', ''],
+    ['Pecuniárias e juros', 'Arts. 550.º a 561.º do CC.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Pergunta do caso', 'Modalidade a verificar', 'Artigo-chave'], linhas: [
+    ['Posso exigir tudo a um só devedor?', 'Solidária ou conjunta', 'arts. 512.º e 513.º do CC'],
+    ['A coisa pereceu: o devedor fica liberado?', 'Genérica ou específica', 'arts. 540.º e 541.º do CC'],
+    ['Quem escolhe a prestação?', 'Alternativa / genérica', 'arts. 539.º e 543.º do CC'],
+    ['A inflação aumenta a dívida?', 'Pecuniária (nominalismo)', 'art. 550.º do CC'],
+    ['O pagamento de dívida prescrita pode ser pedido de volta?', 'Obrigação natural', 'arts. 403.º e 304.º do CC']
+  ] },
+  exemplo: ['João e Kátia, irmãos, pediram 10 000 euros emprestados a Luís, sem nada estipularem sobre a responsabilidade de cada um. Luís exige os 10 000 euros apenas a Kátia.',
+    'Trata-se de dívida civil com vários devedores. A solidariedade não se presume (art. 513.º do CC), e o mútuo entre particulares não é comercial. Logo, a obrigação é conjunta: cada irmão deve, em princípio, metade.',
+    'Luís só pode exigir 5000 euros a Kátia. Se tivesse sido convencionada a solidariedade, poderia exigir-lhe tudo, e Kátia teria depois direito de regresso contra João pela sua parte (art. 524.º do CC).'],
+  erros: [
+    'Presumir a solidariedade numa dívida civil.',
+    'Liberar o devedor de obrigação genérica pelo perecimento das coisas que tinha separado.',
+    'Confundir obrigação alternativa com faculdade alternativa.',
+    'Atualizar a dívida pela inflação sem base legal.'
+  ],
+  artigos: ['art. 402.º do CC', 'art. 403.º do CC', 'art. 511.º do CC', 'art. 512.º do CC', 'art. 513.º do CC', 'art. 516.º do CC', 'art. 524.º do CC', 'art. 535.º do CC', 'art. 538.º do CC', 'art. 539.º do CC', 'art. 540.º do CC', 'art. 541.º do CC', 'art. 543.º do CC', 'art. 550.º do CC', 'art. 551.º do CC', 'art. 558.º do CC', 'art. 559.º do CC', 'art. 560.º do CC', 'art. 561.º do CC', 'art. 573.º do CC']
+};
+
+GUIAS.obr.extin = {
+  sub: 'Como terminam as relações contratuais duradouras ou complexas — resolução, revogação e denúncia — e o regime da alteração anormal das circunstâncias; distinção face às causas de extinção das obrigações singulares.',
+  ideia: 'Para pôr fim a um contrato há três instrumentos, que não se podem confundir. A resolução é unilateral e precisa de fundamento (legal ou convencional) e, em regra, tem efeito retroativo. A revogação é o acordo das partes para pôr fim ao contrato. A denúncia é unilateral e sem fundamento, mas só existe nos contratos de duração indeterminada (ou para impedir a renovação), com pré-aviso. A alteração das circunstâncias pode levar à resolução ou à modificação do contrato.',
+  conceitos: [
+    ['Resolução', 'Admitida quando a lei ou a convenção o preveja (art. 432.º do CC), sobretudo por incumprimento (art. 801.º do CC, n.º 2). Faz-se por declaração à outra parte (art. 436.º do CC).'],
+    ['Efeitos da resolução', 'Equiparam-se aos da nulidade ou anulabilidade (art. 433.º do CC): retroatividade, salvo se tal for contra o querido pelas partes ou o fim da resolução; em contratos de prestações duradouras ou repetidas, não abrange as prestações já efetuadas (art. 434.º do CC).'],
+    ['Resolução e terceiros', 'Não prejudica os direitos adquiridos por terceiros, salvo registo da ação de resolução quanto a bens registáveis (art. 435.º do CC).'],
+    ['Quem não pode resolver', 'Não pode resolver quem, por razões não imputáveis à outra parte, não consiga restituir o que recebeu (art. 432.º do CC, n.º 2).'],
+    ['Revogação', 'Extinção do contrato por acordo das partes (distrate), normalmente com efeitos para o futuro.'],
+    ['Denúncia', 'Declaração unilateral que faz cessar um contrato de duração indeterminada, com a antecedência devida, para não vincular as partes para sempre.'],
+    ['Alteração das circunstâncias', 'Se as circunstâncias em que as partes basearam a decisão de contratar se alterarem anormalmente, e manter as obrigações ofender gravemente a boa-fé, sem que o risco esteja coberto pelo contrato, a parte lesada pode pedir a resolução ou a modificação (art. 437.º do CC). Não pode invocá-la quem estava em mora quando a alteração ocorreu (art. 438.º do CC).'],
+    ['Extinção das obrigações singulares', 'Para lá do cumprimento: dação, consignação, compensação, novação, perdão da dívida (remissão) e confusão (arts. 837.º a 873.º do CC).']
+  ],
+  regime: [
+    ['Resolução', 'Arts. 432.º a 436.º do CC.', ''],
+    ['Alteração das circunstâncias', 'Arts. 437.º a 439.º do CC.', ''],
+    ['Resolução por incumprimento', 'Arts. 801.º, 802.º e 808.º do CC.', ''],
+    ['Outras causas de extinção', 'Arts. 837.º a 873.º do CC.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Figura', 'Unilateral?', 'Precisa de fundamento?', 'Efeitos'], linhas: [
+    ['Resolução', 'Sim', 'Sim (lei ou contrato)', 'Retroativos, salvo contratos duradouros'],
+    ['Revogação', 'Não (acordo)', 'Não', 'Em regra para o futuro'],
+    ['Denúncia', 'Sim', 'Não, mas exige pré-aviso', 'Para o futuro'],
+    ['Caducidade', '—', 'Facto previsto (termo)', 'Automática']
+  ] },
+  exemplo: ['Marta arrendou um espaço para a sua loja por cinco anos. Ao fim de um ano, uma obra pública imprevista fecha a rua ao trânsito durante três anos, e as vendas caem 80%. Pode desvincular-se?',
+    'Não há incumprimento do senhorio nem cláusula de resolução. Há, porém, uma modificação extraordinária da base em que as partes basearam a decisão de contratar (art. 437.º do CC), não coberta pelos riscos próprios do contrato.',
+    'Marta pode pedir a resolução ou a modificação do contrato segundo a equidade (por exemplo, redução temporária da renda), demonstrando que manter as obrigações ofende gravemente a boa-fé. O senhorio pode opor-se à resolução aceitando a modificação (art. 437.º do CC, n.º 2).'],
+  erros: [
+    'Chamar resolução ao acordo das partes para terminar o contrato.',
+    'Usar a denúncia para sair de um contrato com prazo certo antes do termo.',
+    'Atribuir efeito retroativo à resolução de um contrato de execução continuada quanto às prestações já cumpridas.',
+    'Invocar alteração das circunstâncias para riscos normais do negócio.'
+  ],
+  artigos: ['art. 432.º do CC', 'art. 433.º do CC', 'art. 434.º do CC', 'art. 435.º do CC', 'art. 436.º do CC', 'art. 437.º do CC', 'art. 438.º do CC', 'art. 801.º do CC', 'art. 802.º do CC', 'art. 808.º do CC', 'art. 837.º do CC', 'art. 847.º do CC', 'art. 857.º do CC', 'art. 863.º do CC', 'art. 868.º do CC']
 };
 
 /* Matéria explicada — Direito Processual Civil */
@@ -28723,6 +29140,8 @@ modsAtivos = function () {
 var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
+  { id: 'n-obr3', data: '2026-12-01', tit: 'Obrigações: 7 novos temas, 2 casos e 28 questões', txt: 'Nova matéria de Direito das Obrigações: conceito e estrutura da obrigação, formação e classificação dos contratos, pacto de preferência e contratos com terceiros, gestão de negócios e enriquecimento sem causa, responsabilidade pelo risco e por factos lícitos, modalidades das obrigações e extinção dos contratos (resolução, revogação, denúncia e alteração das circunstâncias).', go: 'guias', bt: 'Abrir os guias' },
+  { id: 'n-adm-exame2', data: '2026-12-01', tit: 'Administrativo II: esquemas de resposta para exame', txt: 'Um guia com o caminho de resolução das hipóteses de Administrativo II — qualificação, vícios e sanções, impugnabilidade, garantias, pedidos e pressupostos processuais, silêncio, revogação e anulação, regulamentos e responsabilidade do Estado — com um novo caso prático e 8 questões.', go: 'guias', bt: 'Abrir os guias' },
   { id: 'n-notas-cpa', data: '2026-12-01', tit: 'Notas LEXDESK ao CPA e ao CPTA', txt: 'Os 77 artigos do CPA e os 63 do CPTA usados na plataforma têm agora explicação própria, erro frequente em exame e ligações para a matéria e os casos.', go: 'lei', bt: 'Abrir a Legislação' },
   { id: 'n-notas-cp', data: '2026-12-01', tit: 'Notas LEXDESK ao Código Penal', txt: 'Os 90 artigos do Código Penal usados na matéria e nos casos práticos têm agora explicação própria, erro frequente em exame e ligações: lei penal, dolo e negligência, tentativa, comparticipação, causas de justificação e de desculpa, penas, queixa, prescrição e os principais crimes contra as pessoas, a honra e o património.', go: 'lei', bt: 'Abrir a Legislação' },
   { id: 'n-notas-cpc', data: '2026-12-01', tit: 'Notas LEXDESK ao Código de Processo Civil', txt: 'Os 260 artigos do CPC usados na matéria e nos casos práticos têm agora explicação própria, erro frequente em exame, artigos relacionados e ligações para onde são estudados: princípios, competência, citação, articulados, saneamento, sentença, recursos, procedimentos cautelares e ação executiva.', go: 'lei', bt: 'Abrir a Legislação' },
@@ -30538,7 +30957,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='e2e74cd2c441';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='14d0ed194e7e';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
