@@ -26866,6 +26866,7 @@ function estMinhas() {
   if (pf && pf.instId && typeof planoInst === 'function') { try { var p = planoInst(pf.instId); if (p && p.p && p.p[pf.ano]) nomes = nomes.concat(p.p[pf.ano].map(function (x) { return x[0]; })); } catch (e) { } }
   var n = norm(nomes.join(' | ')), out = {};
   Object.keys(DISC).forEach(function (k) { (DISC[k].chave || []).forEach(function (c) { if (n.indexOf(norm(c)) >= 0) out[k] = true; }); });
+  nomes.forEach(function (x) { var pr = typeof cadPratica === 'function' ? cadPratica(x) : null; if (pr) pr.forEach(function (k) { if (DISC[k]) out[k] = true; }); });
   if (out.pen && !/penal(?!.*process)/.test(n) && /processual penal|processo penal/.test(n) && !/direito penal/.test(n)) delete out.pen;
   return out;
 }
@@ -29463,26 +29464,30 @@ function modCadeiras() {
   var s = stats(), l = mc.l.slice(0, 8);
   var cards = l.map(function (c, i) {
     if (!c.k || !DISC[c.k]) return '<div class="cdm-c sem" style="--i:' + i + '"><div class="cdm-top"><span class="cdm-ic">' + esc(c.n.charAt(0)) + '</span><b>' + esc(c.n) + '</b></div><span class="cdm-s">Ainda não há conteúdos desta cadeira no LEXDESK.</span><div class="cdm-bt"><button class="btn sm" data-go="apontamentos">Apontamentos</button><button class="btn sm" data-go="aula">Notas de aula</button></div></div>';
-    var x = cdmInfo(c.k, s), pg = x.g ? Math.round(100 * x.gl / x.g) : 0, pc = x.c ? Math.round(100 * x.cf / x.c) : 0;
+    var x = cdmInfo(c.k, s), prc = cadPratica(c.n);
+    if (prc) { var csP = CASOS.filter(function (z) { return prc.indexOf(z.d) >= 0; }); x.c = csP.length; x.cf = csP.filter(function (z) { var st = Store.get('cs_' + z.id); return st && st.done; }).length; }
+    var pg = x.g ? Math.round(100 * x.gl / x.g) : 0, pc = x.c ? Math.round(100 * x.cf / x.c) : 0;
     var met = [['Guias', x.gl + '/' + x.g, pg], ['Casos', x.cf + '/' + x.c, pc], ['Acerto', x.ac == null ? '—' : x.ac + '%', x.ac || 0]];
     return '<div class="cdm-c" style="--i:' + i + '"><div class="cdm-top"><span class="cdm-ic">' + esc(c.n.charAt(0)) + '</span><b title="' + esc(c.n) + '">' + esc(c.n) + '</b>' + (x.fc ? '<span class="chip gold" title="Flashcards para rever hoje">' + x.fc + ' por rever</span>' : '') + '</div>' +
       '<div class="cdm-m">' + met.map(function (m) { return '<div><span>' + m[0] + '</span><b>' + m[1] + '</b><div class="bar"><i style="width:' + m[2] + '%"></i></div></div>'; }).join('') + '</div>' +
       (x.prox ? '<button class="cdm-next" data-a="guia-abrir" data-id="' + c.k + '|' + x.prox[0] + '"><span>Próximo tema</span><b>' + esc(x.prox[1]) + '</b><i>→</i></button>' : (x.g ? '<span class="cdm-s">✓ Leu todos os guias desta cadeira.</span>' : '')) +
-      '<div class="cdm-bt">' + (x.g ? '<button class="btn sm" data-a="cdm-guias" data-id="' + c.k + '">Matéria</button>' : '') + (x.c ? '<button class="btn sm" data-a="cdm-casos" data-id="' + c.k + '">Casos</button>' : '') + (x.q ? '<button class="btn sm" data-a="mp-cad" data-id="' + c.k + '">Exame</button><button class="btn sm" data-a="cdm-fc" data-id="' + c.k + '">Flashcards</button>' : '') + '</div></div>';
+      '<div class="cdm-bt">' + (x.g ? '<button class="btn sm" data-a="cdm-guias" data-id="' + c.k + '">Matéria</button>' : '') + (x.c ? '<button class="btn sm" data-a="cdm-casos" data-id="' + (cadPratica(c.n) ? cadPratica(c.n).join(',') : c.k) + '" data-n="' + esc(c.n) + '"' + (cadPratica(c.n) ? ' title="Casos de Teoria Geral, Obrigações e Reais"' : '') + '>Casos</button>' : '') + (x.q ? '<button class="btn sm" data-a="mp-cad" data-id="' + c.k + '">Exame</button><button class="btn sm" data-a="cdm-fc" data-id="' + c.k + '">Flashcards</button>' : '') + '</div></div>';
   }).join('');
   return '<section class="card cdm"><div class="row" style="justify-content:space-between;gap:8px"><div><h2>As minhas cadeiras</h2><span class="cdm-sub">' + mc.ano + '.º ano · ' + mc.sem + '.º semestre</span></div><button class="btn sm" data-go="cadeiras">Plano e horário</button></div>' +
     (l.length ? '<div class="cdm-g">' + cards + '</div>' + (mc.l.length > 8 ? '<button class="lk" data-go="cadeiras">+ ' + (mc.l.length - 8) + ' cadeiras · ver todas</button>' : '') : '<div class="cdm-vazio"><span>Não há cadeiras do ' + mc.sem + '.º semestre no seu plano.</span><button class="btn sm wine" data-go="cadeiras">Abrir «Cadeiras»</button></div>') + '</section>';
 }
 A['cdm-guias'] = function (el) { S.guFoco = el.dataset.id; go('guias'); setTimeout(function () { var n = DISC[S.guFoco] && DISC[S.guFoco].nome; [].some.call(document.querySelectorAll('.gu-d'), function (e) { var h = e.querySelector('h2'); if (h && h.textContent === n) { e.scrollIntoView({ behavior: 'smooth', block: 'start' }); e.classList.add('cdm-foco'); return true; } }); }, 120); };
-A['cdm-casos'] = function (el) { S.csFoco = el.dataset.id; S.caseId = null; go('casos'); };
+A['cdm-casos'] = function (el) { S.csFoco = el.dataset.id; S.csFocoN = el.dataset.n || ''; S.caseId = null; go('casos'); };
 A['cdm-fc'] = function (el) { S.fcCfg = { disc: el.dataset.id, tema: 'todos' }; go('flashcards'); };
 A['cdm-casos-todos'] = function () { S.csFoco = null; render(); };
 var _vCasosCDM = vCasos;
 vCasos = function () {
-  var k = S.csFoco; if (!k || !DISC[k]) return _vCasosCDM();
-  var orig = CASOS, h;
-  try { CASOS = orig.filter(function (c) { return c.d === k; }); h = _vCasosCDM(); } finally { CASOS = orig; }
-  return h.replace('<div class="grid"', '<div class="cdm-filtro"><span class="chip wine">' + esc(DISC[k].nome) + '</span><span>' + plural(orig.filter(function (c) { return c.d === k; }).length, 'caso', 'casos') + ' desta cadeira</span><button class="lk" data-a="cdm-casos-todos">Ver todos os casos</button></div><div class="grid"');
+  var k = S.csFoco, ks = k ? String(k).split(',').filter(function (x) { return DISC[x]; }) : [];
+  if (!ks.length) return _vCasosCDM();
+  var orig = CASOS, h, sel = orig.filter(function (c) { return ks.indexOf(c.d) >= 0; });
+  var rot = ks.length > 1 ? (S.csFocoN || ks.map(function (x) { return DISC[x].curto || DISC[x].nome; }).join(' · ')) : DISC[ks[0]].nome;
+  try { CASOS = sel; h = _vCasosCDM(); } finally { CASOS = orig; }
+  return h.replace('<div class="grid"', '<div class="cdm-filtro"><span class="chip wine">' + esc(rot) + '</span><span>' + plural(sel.length, 'caso', 'casos') + ' desta cadeira' + (ks.length > 1 ? ' (' + ks.map(function (x) { return DISC[x].curto || DISC[x].nome; }).join(', ') + ')' : '') + '</span><button class="lk" data-a="cdm-casos-todos">Ver todos os casos</button></div><div class="grid"');
 };
 
 /* ---------- ligar ao Início ---------- */
@@ -29495,6 +29500,10 @@ painelCompor = function (P, pf) {
 };
 var _goI2 = go;
 go = function (v) { if (v !== 'casos' && v !== 'caso') S.csFoco = null; return _goI2.apply(this, arguments); };
+
+/* ---------- cadeiras práticas que juntam matéria de várias disciplinas ---------- */
+var CAD_PRATICA = [{ re: /laboratorio de direito civil/, ds: ['tgdc', 'obr', 'reais'] }];
+function cadPratica(nome) { var n = norm(nome); for (var i = 0; i < CAD_PRATICA.length; i++) if (CAD_PRATICA[i].re.test(n)) return CAD_PRATICA[i].ds; return null; }
 
 /* ===== LEXDESK — perfil académico do mestrado, foto da universidade e acesso rápido às mensagens ===== */
 
@@ -31187,7 +31196,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='481d03e856ce';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='caad89e175c6';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
