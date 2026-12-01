@@ -3538,6 +3538,9 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   TEMAS.dpa = [['ambito', 'Âmbito da jurisdição administrativa'], ['organ', 'Organização e competência dos tribunais'], ['pressup', 'Tutela efetiva, formas de processo e legitimidade'], ['impug', 'Impugnação de atos administrativos'], ['condena', 'Condenação à prática de ato devido'], ['normas', 'Contencioso de normas'], ['urgentes', 'Processos urgentes: eleitoral, massa e pré-contratual'], ['intim', 'Intimações'], ['cautel', 'Providências cautelares'], ['recursos', 'Recursos jurisdicionais']];
   DISC.cons = { nome: 'Direito do Consumo', curto: 'Consumo', chave: ['direito do consumo', 'direito do consumidor', 'consumidor', 'ldc', 'cláusulas contratuais gerais'] };
   TEMAS.cons = [['nocao', 'Fontes, consumidor e direitos'], ['info', 'Informação e interesses económicos'], ['ccg', 'Cláusulas contratuais gerais'], ['pcd', 'Práticas comerciais desleais'], ['dist', 'Contratos à distância e fora do estabelecimento'], ['venda', 'Venda de bens móveis de consumo'], ['imov', 'Imóveis, produtor, garantia comercial e plataformas'], ['spe', 'Serviços públicos essenciais'], ['credito', 'Crédito aos consumidores'], ['tutela', 'Tutela coletiva e resolução de litígios']];
+  DISC.fil = { nome: 'Filosofia do Direito', curto: 'Filosofia do Direito', chave: ['filosofia do direito', 'filosofia', 'jusnaturalismo', 'positivismo', 'justiça'] };
+  TEMAS.fil = [['nocao', 'O que é a filosofia do direito'], ['justica', 'A justiça na tradição aristotélica'], ['jusnat', 'Jusnaturalismo clássico'], ['jusmod', 'Jusnaturalismo moderno e contratualismo'], ['kant', 'Kant: autonomia, direito e moral'], ['posit', 'Positivismo jurídico'], ['realis', 'Escola histórica, interesses e realismo'], ['dirmoral', 'Direito, moral e lei injusta'], ['teorjust', 'Teorias contemporâneas da justiça'], ['dirhum', 'Direitos humanos'], ['interp', 'Interpretação, princípios e argumentação']];
+  [['funcao', 'Função administrativa e discricionariedade'], ['relac', 'Relações jurídicas administrativas'], ['hierar', 'Hierarquia, delegação, superintendência e tutela'], ['regul2', 'Regulamento administrativo em profundidade'], ['efic', 'Eficácia e execução do ato administrativo'], ['contr', 'Contrato administrativo'], ['resp', 'Responsabilidade civil do Estado']].forEach(function (t) { if (!TEMAS.adm.some(function (x) { return x[0] === t[0]; })) TEMAS.adm.push(t); });
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -6107,6 +6110,169 @@ var CASOS_MODELO = {
   ['Contrato de crédito coligado', 'cons', 'Crédito ligado a uma compra financiada, cujo destino depende do contrato de compra (art. 18.º do DL n.º 133/2009).']
 ].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
 
+/* ---------- DIREITO ADMINISTRATIVO: casos e questões de aprofundamento (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'adm', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-adm6', 'A delegação caducada e a demolição surpresa',
+    'O Presidente da Câmara Municipal de Vale Alto delegou num vereador, em 2023, a competência para ordenar demolições de obras ilegais. Após as eleições autárquicas de 2025 tomou posse um novo presidente, que não renovou a delegação. Em 2026, o mesmo vereador ordenou a demolição de um anexo construído pelo Marco sem licença. A ordem foi enviada para uma morada antiga e o Marco nunca a recebeu. Um mês depois, os serviços municipais demoliram o anexo, sem qualquer outro aviso.',
+    ['O vereador tinha competência para ordenar a demolição?', 'A ordem era oponível ao Marco?', 'A execução da demolição respeitou o CPA?', 'Que pode o Marco pedir e onde?'],
+    ['Delegação e caducidade (arts. 44.º a 50.º do CPA).', 'Oponibilidade e notificação (art. 160.º do CPA).', 'Execução coerciva (arts. 176.º e 177.º do CPA).', 'Responsabilidade civil (RRCEE) e jurisdição.'],
+    [['A delegação de poderes caduca quando mudam as pessoas que ocupam o órgão delegante ou o delegado (art. 50.º do CPA, alínea b)). Com a posse do novo presidente, a delegação de 2023 extinguiu-se e não foi renovada. O vereador agiu sem competência; o ato é, em regra, anulável, podendo ser ratificado pelo órgão competente (art. 164.º do CPA, n.º 3).'],
+      ['A ordem de demolição impõe um dever ao destinatário e só lhe é oponível a partir da notificação (art. 160.º do CPA). Tendo sido enviada para uma morada errada e não recebida, não produziu efeitos contra o Marco.'],
+      ['Não. A execução coerciva exige base legal e uma decisão autónoma e fundamentada de proceder à execução, precedida do ato exequendo eficaz (arts. 176.º e 177.º do CPA). Nada disso existiu: a demolição foi uma operação material sem título.'],
+      ['O Marco pode impugnar a ordem de demolição e pedir a indemnização dos danos, nos tribunais administrativos (art. 4.º do ETAF, n.º 1, alíneas b) e f)). A atuação ilícita e culposa de agentes municipais no exercício da função administrativa gera responsabilidade do município (arts. 7.º, 9.º e 10.º do RRCEE). Note-se que, se o anexo fosse insuscetível de legalização, o dano indemnizável poderá ser discutido, mas a forma ilegal de atuação gera, pelo menos, responsabilidade pelos prejuízos causados pela violação do procedimento.']]);
+
+  C('caso-adm7', 'O regulamento que nunca chegou e a taxa nova',
+    'Uma lei de 2025 criou um apoio às famílias para obras de eficiência energética e mandou o Governo regulamentá-lo «no prazo de 60 dias». O regulamento nunca foi aprovado. Entretanto, a Assembleia Municipal de Rio Claro aprovou um regulamento que cria uma taxa sobre painéis solares, sem indicar qualquer lei habilitante. Um vereador quis isentar a empresa do irmão por despacho individual.',
+    ['A Inês, que preenche os requisitos da lei, pode reagir contra a falta do regulamento governamental?', 'O regulamento municipal é válido?', 'O despacho de isenção é válido?', 'Que meios de reação existem quanto ao regulamento municipal?'],
+    ['Regulamento devido (art. 137.º do CPA; art. 77.º do CPTA).', 'Habilitação legal (art. 136.º do CPA).', 'Inderrogabilidade singular e imparcialidade (arts. 142.º e 9.º do CPA).', 'Arts. 143.º, 144.º e 147.º do CPA; arts. 72.º e ss. do CPTA.'],
+    [['Trata-se de um regulamento devido, necessário à execução da lei, que deveria ter sido emitido no prazo legal de 60 dias (art. 137.º do CPA, n.º 1). A Inês, diretamente prejudicada, pode requerer a sua emissão ao Governo (n.º 2) e pedir ao tribunal a verificação da ilegalidade por omissão e a condenação à emissão do regulamento (art. 77.º do CPTA), no STA por se tratar de regulamento do Governo.'],
+      ['Não. A emissão de regulamentos depende sempre de lei habilitante, que deve ser expressamente indicada (art. 136.º do CPA, n.os 1 e 2). Além disso, a criação de taxas exige base legal própria. O regulamento é inválido por desconformidade com a lei (art. 143.º do CPA, n.º 1).'],
+      ['Não. Os regulamentos não podem ser derrogados por atos administrativos de caráter individual e concreto (art. 142.º do CPA, n.º 2). Acresce que a intervenção do vereador num assunto em que tem interesse familiar viola a imparcialidade e as garantias de imparcialidade do CPA (art. 9.º), sendo o despacho inválido.'],
+      ['Os interessados podem pedir à Administração a declaração de invalidade ou a revogação do regulamento (art. 147.º do CPA) e, judicialmente, pedir que a ilegalidade seja declarada com efeitos gerais ou que a norma seja desaplicada no seu caso (arts. 72.º e 73.º do CPTA). Tratando-se de vício substantivo, a invalidade pode ser invocada a todo o tempo (art. 144.º do CPA, n.º 1).']]);
+
+  C('caso-adm8', 'O contrato de transportes escolares',
+    'O Município de Serra Alta celebrou com a «Rota Segura, Lda.» um contrato administrativo de transporte escolar por quatro anos. No segundo ano, por causa da abertura de uma nova escola, o município ordenou unilateralmente a criação de duas novas rotas diárias, sem alterar o preço. A empresa, em protesto, deixou de fazer uma das rotas antigas durante um mês. O município aplicou uma multa equivalente a 30% do preço anual e, depois, resolveu o contrato.',
+    ['O município podia alterar o contrato unilateralmente?', 'A empresa tem direito a alguma compensação?', 'A multa e a resolução são lícitas?', 'E se o município quisesse terminar o contrato apenas por ter decidido criar um serviço municipal próprio?'],
+    ['Poderes do contraente público (art. 302.º do CCP).', 'Equilíbrio financeiro (arts. 282.º e 314.º do CCP).', 'Sanções e resolução sancionatória (arts. 325.º, 329.º e 333.º do CCP).', 'Resolução por interesse público (art. 334.º do CCP).'],
+    [['Sim, dentro dos limites legais. O contraente público tem o poder de modificar unilateralmente o contrato (art. 302.º do CCP, alínea c)), por ato administrativo e com fundamento em razões de interesse público, respeitando as permissões e limites dos arts. 311.º e 312.º.'],
+      ['Sim. Perante a modificação unilateral, o cocontratante pode exigir que seja reposto o equilíbrio financeiro (art. 314.º do CCP, n.º 1, e art. 282.º). A empresa deveria ter pedido essa reposição, e não deixar de cumprir.'],
+      ['O incumprimento da empresa é ilícito. Mas antes de resolver, o município deve, em regra, notificá-la para cumprir em prazo razoável (art. 325.º do CCP). Quanto à multa, as sanções pecuniárias não podem, em regra, exceder 20% do preço contratual (art. 329.º, n.º 2), pelo que uma multa de 30% do preço anual tem de ser apreciada à luz desse limite. A resolução sancionatória exige incumprimento definitivo ou grave violação dos deveres (art. 333.º); um mês de falha numa rota, sem interpelação prévia, dificilmente o justifica.'],
+      ['Seria resolução por razões de interesse público, admissível mediante fundamentação e pagamento de justa indemnização, que inclui danos emergentes e lucros cessantes, com dedução do benefício da antecipação (art. 334.º do CCP, n.os 1 e 2).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'adm', t: t, q: q, o: o, a: 0, e: e }); }
+  N('funcao', 'admq101', 'A Administração Pública visa, segundo a CRP:', ['A prossecução do interesse público, no respeito pelos direitos e interesses legalmente protegidos dos cidadãos', 'Apenas a execução das ordens do Governo', 'A obtenção de receitas', 'A defesa dos interesses dos seus funcionários'], 'Art. 266.º da CRP, n.º 1.');
+  N('funcao', 'admq102', 'No poder discricionário, é sempre vinculado:', ['O fim legal do poder', 'O conteúdo do ato', 'O momento da decisão', 'Nada'], 'O desvio do fim torna o ato ilegal (desvio de poder).');
+  N('funcao', 'admq103', 'Os tribunais administrativos, perante um ato discricionário:', ['Controlam a legalidade, incluindo os princípios, mas não o mérito', 'Não podem controlar nada', 'Substituem-se sempre à Administração', 'Só controlam a forma'], 'Art. 71.º do CPTA, n.º 2; arts. 3.º e ss. do CPA.');
+  N('funcao', 'admq104', 'Os atos praticados em estado de necessidade com preterição das regras do CPA são:', ['Válidos, se o resultado não pudesse ser alcançado de outro modo, com direito a indemnização', 'Sempre nulos', 'Sempre anuláveis', 'Inexistentes'], 'Art. 3.º do CPA, n.º 2.');
+  N('relac', 'admq105', 'O CPA aplica-se a entidades privadas quando:', ['Atuam no exercício de poderes públicos', 'Celebram contratos civis', 'Têm lucro', 'Nunca'], 'Art. 2.º do CPA, n.º 1.');
+  N('relac', 'admq106', 'A CRP garante aos administrados, entre outros, o direito a:', ['Impugnar atos lesivos e obter a condenação à prática de atos devidos', 'Escolher o funcionário que decide', 'Isenção de taxas', 'Dispensa de audiência'], 'Art. 268.º da CRP, n.º 4.');
+  N('relac', 'admq107', 'Os litígios sobre atos de entidades privadas no exercício de poderes públicos pertencem:', ['À jurisdição administrativa', 'Aos tribunais judiciais', 'Ao Tribunal Constitucional', 'Aos julgados de paz'], 'Art. 4.º do ETAF, n.º 1, alínea d).');
+  N('hierar', 'admq108', 'A delegação de poderes exige:', ['Lei de habilitação', 'Apenas acordo entre os órgãos', 'Autorização do tribunal', 'Parecer do Ministério Público'], 'Art. 44.º do CPA, n.º 1.');
+  N('hierar', 'admq109', 'Não pode ser delegada:', ['A globalidade dos poderes do delegante', 'A competência para decidir um tipo de pedidos', 'A assinatura de ofícios', 'A instrução de procedimentos'], 'Art. 45.º do CPA, alínea a).');
+  N('hierar', 'admq110', 'A delegação de poderes extingue-se, nomeadamente:', ['Quando mudam as pessoas que ocupam o órgão delegante ou o delegado', 'Com o decurso de um ano', 'Com o fim do ano civil', 'Nunca'], 'Art. 50.º do CPA, alínea b).');
+  N('hierar', 'admq111', 'O delegante pode, em relação aos atos do delegado:', ['Avocar, anular, revogar ou substituir', 'Apenas aplaudi-los', 'Apenas confirmá-los', 'Nada, porque perdeu a competência'], 'Art. 49.º do CPA, n.º 2.');
+  N('hierar', 'admq112', 'A falta de menção da delegação no ato praticado pelo delegado:', ['Não afeta a validade do ato, mas não pode prejudicar os interessados', 'Torna o ato nulo', 'Torna o ato inexistente', 'Obriga a repetir o procedimento'], 'Art. 48.º do CPA, n.º 2.');
+  N('hierar', 'admq113', 'A tutela do Governo sobre as autarquias locais é:', ['Apenas de legalidade', 'De mérito e de legalidade', 'Hierárquica', 'Inexistente'], 'Art. 242.º da CRP, n.º 1.');
+  N('hierar', 'admq114', 'O ato que renuncie à titularidade de uma competência é:', ['Nulo', 'Anulável', 'Válido', 'Ineficaz'], 'Art. 36.º do CPA, n.º 2.');
+  N('regul2', 'admq115', 'A emissão de regulamentos administrativos depende:', ['Sempre de lei habilitante', 'Apenas de vontade política', 'De autorização do Presidente da República', 'De referendo'], 'Art. 136.º do CPA, n.º 1.');
+  N('regul2', 'admq116', 'No silêncio da lei, o regulamento devido deve ser emitido em:', ['90 dias', '30 dias', '60 dias', '1 ano'], 'Art. 137.º do CPA, n.º 1.');
+  N('regul2', 'admq117', 'Os regulamentos podem ser afastados por atos administrativos individuais e concretos?', ['Não', 'Sim, sempre', 'Sim, se o ato for favorável', 'Só pelo Governo'], 'Art. 142.º do CPA, n.º 2.');
+  N('regul2', 'admq118', 'Na falta de data fixada, os regulamentos entram em vigor:', ['No quinto dia após a publicação', 'No dia seguinte', 'Trinta dias após a publicação', 'No dia da aprovação'], 'Art. 140.º do CPA.');
+  N('regul2', 'admq119', 'Os regulamentos municipais, perante regulamentos de freguesia:', ['Prevalecem, salvo normas especiais', 'Cedem sempre', 'Têm igual valor', 'São revogados'], 'Art. 138.º do CPA, n.º 2.');
+  N('regul2', 'admq120', 'Um regulamento necessário à execução de uma lei:', ['Não pode ser revogado sem nova regulamentação simultânea', 'Pode ser revogado livremente', 'Não pode ser alterado', 'Caduca em cinco anos'], 'Art. 146.º do CPA, n.º 2.');
+  N('efic', 'admq121', 'Em regra, o ato administrativo produz efeitos:', ['Desde a data em que é praticado', 'Desde a publicação no Diário da República', 'Trinta dias após a prática', 'Desde o trânsito em julgado'], 'Art. 155.º do CPA, n.º 1.');
+  N('efic', 'admq122', 'Os atos que imponham deveres ou sanções só são oponíveis aos destinatários:', ['A partir da notificação', 'A partir da prática', 'Após publicação', 'Após homologação judicial'], 'Art. 160.º do CPA.');
+  N('efic', 'admq123', 'A execução coerciva de atos administrativos pela própria Administração é possível:', ['Nos casos previstos na lei ou em urgente necessidade pública fundamentada', 'Sempre', 'Nunca', 'Apenas com autorização do Ministério Público'], 'Art. 176.º do CPA, n.º 1.');
+  N('efic', 'admq124', 'A execução de obrigações pecuniárias resultantes de atos administrativos segue:', ['O processo de execução fiscal', 'O processo executivo comum', 'A injunção', 'A arbitragem'], 'Art. 179.º do CPA, n.º 1.');
+  N('efic', 'admq125', 'Quando não possa executar coercivamente, a Administração:', ['Pede a execução ao tribunal administrativo', 'Desiste do ato', 'Recorre à polícia sem mais', 'Aplica uma coima'], 'Art. 183.º do CPA.');
+  N('efic', 'admq126', 'Têm eficácia retroativa, nomeadamente, os atos que:', ['Se limitem a interpretar atos anteriores', 'Imponham sanções', 'Revoguem licenças', 'Sejam desfavoráveis'], 'Art. 156.º do CPA, n.º 1, alínea a).');
+  N('contr', 'admq127', 'O contraente público pode modificar unilateralmente o contrato administrativo:', ['Sim, com os limites previstos no CCP', 'Não, nunca', 'Só com acordo', 'Só por via judicial'], 'Art. 302.º do CCP, alínea c).');
+  N('contr', 'admq128', 'A modificação unilateral do contrato dá ao cocontratante direito a:', ['Reposição do equilíbrio financeiro', 'Resolver imediatamente o contrato', 'Indemnização em dobro', 'Nada'], 'Art. 314.º do CCP, n.º 1.');
+  N('contr', 'admq129', 'As sanções pecuniárias contratuais não podem, em regra, exceder:', ['20% do preço contratual', '10%', '50%', '5%'], 'Art. 329.º do CCP, n.º 2.');
+  N('contr', 'admq130', 'A resolução do contrato por razões de interesse público obriga a:', ['Pagar justa indemnização, incluindo lucros cessantes', 'Nada pagar', 'Pagar só danos emergentes', 'Celebrar novo contrato com o mesmo cocontratante'], 'Art. 334.º do CCP.');
+  N('contr', 'admq131', 'Em regra, as declarações do contraente público sobre a interpretação do contrato são:', ['Meras declarações negociais', 'Atos administrativos', 'Regulamentos', 'Sentenças'], 'Art. 307.º do CCP, n.º 1.');
+  N('contr', 'admq132', 'Os contratos celebrados com ofensa de normas injuntivas são, em regra:', ['Anuláveis', 'Nulos', 'Inexistentes', 'Válidos'], 'Art. 284.º do CCP, n.º 1.');
+  N('resp', 'admq133', 'Com culpa leve do funcionário, pelos danos da função administrativa responde:', ['Exclusivamente a pessoa coletiva pública', 'Exclusivamente o funcionário', 'Solidariamente ambos', 'Ninguém'], 'Art. 7.º do RRCEE, n.º 1.');
+  N('resp', 'admq134', 'Com dolo ou culpa grave, a responsabilidade do funcionário e da entidade é:', ['Solidária, com direito de regresso', 'Só da entidade', 'Só do funcionário', 'Subsidiária'], 'Art. 8.º do RRCEE.');
+  N('resp', 'admq135', 'Na prática de atos jurídicos ilícitos presume-se:', ['Culpa leve', 'Dolo', 'Culpa grave', 'Ausência de culpa'], 'Art. 10.º do RRCEE, n.º 2.');
+  N('resp', 'admq136', 'A indemnização pelo sacrifício cobre danos:', ['Especiais e anormais impostos por razões de interesse público', 'Quaisquer danos', 'Apenas danos morais', 'Apenas danos de atos ilícitos'], 'Art. 16.º do RRCEE.');
+  N('resp', 'admq137', 'Os magistrados judiciais, pelos danos causados no exercício das funções:', ['Não respondem diretamente; o Estado tem regresso em caso de dolo ou culpa grave', 'Respondem sempre diretamente', 'Nunca respondem', 'Respondem solidariamente com o Estado'], 'Art. 14.º do RRCEE, n.º 1.');
+  N('resp', 'admq138', 'O Estado responde por atividades, coisas ou serviços especialmente perigosos:', ['Independentemente de culpa, salvo força maior ou culpa do lesado', 'Só com dolo', 'Nunca', 'Só se houver contrato'], 'Art. 11.º do RRCEE, n.º 1.');
+})();
+
+/* ---------- FILOSOFIA DO DIREITO: casos de reflexão e questões (texto original do LEXDESK) ---------- */
+(function () {
+  function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'fil', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  C('caso-fil1', 'A ordem injusta e o funcionário obediente',
+    'Num país imaginário, a Lei n.º 7 manda os funcionários públicos recusar quaisquer serviços de saúde às pessoas de uma minoria étnica. A lei foi aprovada pelo parlamento segundo todos os procedimentos constitucionais. A enfermeira Helena recusa cumpri-la e trata um doente dessa minoria; é punida disciplinarmente. Anos depois, já sob uma nova Constituição, o diretor que aplicou a lei a outros doentes, causando mortes, é acusado e alega que «apenas cumpriu o direito em vigor».',
+    ['A Lei n.º 7 era direito? Responda na perspetiva positivista e na jusnaturalista.', 'Como avaliaria a conduta da Helena?', 'O argumento do diretor deve ser aceite?', 'Que solução intermédia pode ser defendida?'],
+    ['Tese das fontes sociais e separação entre direito e moral.', 'Direito natural e lei injusta.', 'Fórmula da injustiça extrema.', 'Direito de resistência e desobediência civil.'],
+    [['Para o positivista, a lei foi produzida segundo as regras do sistema e, por isso, era direito válido; mas isso não implica que fosse moralmente obrigatória — validade e justiça são questões distintas. Para o jusnaturalista clássico, uma lei que contraria de forma tão grave exigências elementares de justiça não é verdadeira lei e não obriga em consciência.'],
+      ['A conduta da Helena pode ser lida como desobediência fundada em razões morais: desobedeceu publicamente a uma norma gravemente injusta, aceitando as consequências. Numa ordem constitucional como a portuguesa, existiria ainda um direito de resistência a ordens que ofendam direitos fundamentais (art. 21.º da CRP).'],
+      ['A resposta depende da conceção adotada. Um positivista estrito diria que o ato era permitido pelo direito da época, e invocaria a segurança jurídica e a proibição da retroatividade penal. Pela fórmula da injustiça extrema, porém, normas que negam de modo intolerável a igualdade e a vida humanas não podem servir de justificação, porque a contradição com a justiça é insuportável.'],
+      ['A fórmula da injustiça extrema propõe uma solução intermédia: em regra, a lei positiva prevalece, mesmo quando injusta, por razões de segurança; só deixa de valer quando a injustiça é extrema. A experiência histórica mostra ainda a importância de incorporar valores na própria Constituição (dignidade, igualdade — arts. 1.º e 13.º da CRP) e de garantir o controlo judicial das leis.']]);
+
+  C('caso-fil2', 'As bolsas, os impostos e o véu de ignorância',
+    'O Governo de um Estado imaginário dispõe de verba para 1.000 bolsas de estudo universitárias e discute três propostas: (A) sorteio entre todos os candidatos; (B) atribuição aos alunos com melhores notas; (C) atribuição prioritária aos estudantes de famílias com menores rendimentos que tenham aproveitamento mínimo. Para financiar o alargamento do programa, propõe ainda um imposto adicional sobre os rendimentos mais elevados.',
+    ['Que tipo de justiça está em causa na atribuição das bolsas, segundo a tradição aristotélica?', 'Como avaliariam as propostas um utilitarista e um defensor da justiça como equidade?', 'Como reagiria um libertário ao imposto adicional?', 'Que proposta parece mais conforme com a CRP?'],
+    ['Justiça distributiva e comutativa.', 'Utilitarismo e justiça como equidade (princípio da diferença).', 'Libertarismo.', 'Arts. 9.º, 76.º e 103.º da CRP.'],
+    [['Trata-se de justiça distributiva: reparte-se um bem comum escasso segundo um critério proporcional, e não segundo uma igualdade aritmética. O sorteio (A) trata como iguais situações diferentes e afasta-se desta lógica.'],
+      ['O utilitarista escolheria a proposta que maximizasse o bem-estar agregado, o que tende a favorecer quem mais ganha com a bolsa — muitas vezes os mais carenciados (C), dada a utilidade marginal decrescente. A justiça como equidade apoiaria (C), porque as desigualdades só se justificam se beneficiarem os menos favorecidos e se houver igualdade efetiva de oportunidades.'],
+      ['O libertário veria o imposto adicional como redistribuição forçada que viola títulos legitimamente adquiridos: tirar a uns para dar a outros só seria justo se corrigisse uma injustiça na aquisição.'],
+      ['A proposta (C), combinada com o mérito mínimo, está mais próxima da CRP, que incumbe o Estado de promover a igualdade real e de garantir o acesso ao ensino superior segundo as capacidades de cada um (arts. 9.º, alínea d), e 76.º da CRP), e um sistema fiscal orientado para a repartição justa dos rendimentos (art. 103.º, n.º 1).']]);
+
+  C('caso-fil3', 'O neto, o testamento e a lacuna',
+    'Num ordenamento imaginário, a lei sucessória diz apenas que «os descendentes sucedem ao falecido». Não há qualquer norma sobre indignidade. O neto de um homem rico mata o avô para receber a herança mais cedo e é condenado. A defesa do neto sustenta, no processo de inventário, que a lei é clara e que o juiz não pode criar exceções.',
+    ['Que tipo de caso é este para as teorias da argumentação?', 'Como o resolveria um positivista que admita discricionariedade judicial?', 'E um defensor da tese da resposta correta?', 'Como está resolvida a questão no direito português?'],
+    ['Casos fáceis e difíceis; regras e princípios.', 'Textura aberta e discricionariedade.', 'Integridade e princípios.', 'Art. 2034.º do CC; arts. 9.º e 10.º do CC.'],
+    [['É um caso difícil: a regra aplicável, lida à letra, conduz a um resultado que contraria princípios fundamentais do sistema. A dificuldade não está nos factos, mas no confronto entre a regra e os princípios.'],
+      ['O positivista que admite discricionariedade diria que a regra não resolve claramente o caso (zona de penumbra) e que o juiz deve criar uma solução, exercendo uma escolha que vai para lá do direito pré-existente.'],
+      ['O defensor da tese da resposta correta diria que o juiz não cria direito: descobre-o, porque o direito inclui princípios, como o de que ninguém pode beneficiar do próprio ilícito. A melhor interpretação do conjunto do sistema exclui o neto da sucessão.'],
+      ['No direito português, a questão tem regra expressa: é incapaz de suceder por indignidade o condenado por homicídio doloso contra o autor da sucessão (art. 2034.º do CC, alínea a)). A regra incorpora o princípio. Na falta dela, o intérprete recorreria à interpretação teleológica e à integração de lacunas (arts. 9.º e 10.º do CC).']]);
+
+  function N(t, id, q, o, e) { QUESTOES.push({ id: id, d: 'fil', t: t, q: q, o: o, a: 0, e: e }); }
+  N('nocao', 'filq1', 'A filosofia do direito ocupa-se sobretudo:', ['Do conceito, fundamento e fins do direito', 'Da descrição das normas de um ordenamento concreto', 'Da história das instituições', 'Da organização dos tribunais'], 'Distinção entre ciência jurídica, teoria do direito e filosofia do direito.');
+  N('nocao', 'filq2', 'A pergunta «para que serve o direito?» é uma questão:', ['Axiológica', 'Ontológica', 'Processual', 'Estatística'], 'A questão axiológica respeita aos fins e valores do direito.');
+  N('nocao', 'filq3', 'A proibição de o juiz recusar decidir com o argumento de que a lei é omissa ou obscura consta:', ['Do art. 8.º do CC', 'Do art. 1.º da CRP', 'Do art. 4.º do CC', 'Do art. 205.º da CRP'], 'Art. 8.º do CC, n.º 1.');
+  N('justica', 'filq4', 'Na tradição aristotélica, a justiça que reparte bens comuns segundo uma igualdade proporcional é a:', ['Justiça distributiva', 'Justiça comutativa', 'Justiça geral', 'Equidade'], 'A distributiva usa igualdade geométrica.');
+  N('justica', 'filq5', 'A justiça comutativa (ou corretiva) rege-se por uma igualdade:', ['Aritmética', 'Geométrica', 'Proporcional ao mérito', 'Discricionária'], 'Equivalência entre prestações, trocas e reparações.');
+  N('justica', 'filq6', 'A equidade, na tradição clássica, é:', ['A correção da lei geral no caso concreto', 'A aplicação literal da lei', 'A vontade do juiz', 'Um sentimento de compaixão'], 'Justiça do caso concreto.');
+  N('justica', 'filq7', 'A justiça geral (ou legal) corresponde:', ['À virtude de quem cumpre as leis e orienta a conduta para o bem comum', 'À repartição de bens', 'À reparação de danos', 'À decisão dos tribunais'], 'Justiça geral versus particular.');
+  N('justica', 'filq8', 'Segundo o CC, os tribunais só podem decidir segundo a equidade:', ['Nos casos previstos, como disposição legal ou acordo das partes', 'Sempre que entendam justo', 'Nunca', 'Só nos tribunais superiores'], 'Art. 4.º do CC.');
+  N('jusnat', 'filq9', 'Na síntese tomista, a lei natural é:', ['A participação da criatura racional na lei eterna', 'A lei escrita pelo rei', 'O costume', 'A vontade da maioria'], 'Lei eterna, natural e humana.');
+  N('jusnat', 'filq10', 'A fixação da idade da maioridade é um exemplo de derivação da lei humana por:', ['Determinação', 'Conclusão', 'Analogia', 'Equidade'], 'A lei natural deixa em aberto aspetos que a lei humana concretiza.');
+  N('jusnat', 'filq11', 'Para o jusnaturalismo clássico, uma lei humana contrária à lei natural:', ['Perde, nessa medida, a natureza de verdadeira lei', 'É sempre válida', 'Torna-se costume', 'Só vale se aprovada por referendo'], 'Tese clássica da lei injusta.');
+  N('jusmod', 'filq12', 'Para Hobbes, o estado de natureza caracteriza-se por:', ['Uma guerra de todos contra todos', 'Paz e cooperação', 'Direitos naturais protegidos', 'A vontade geral'], 'Estado de natureza hobbesiano.');
+  N('jusmod', 'filq13', 'Para Locke, o governo existe sobretudo para:', ['Proteger a vida, a liberdade e os bens', 'Garantir o poder absoluto do soberano', 'Eliminar a propriedade privada', 'Impor uma religião'], 'Contratualismo liberal.');
+  N('jusmod', 'filq14', 'Em Rousseau, a lei legítima exprime:', ['A vontade geral', 'A vontade do monarca', 'A vontade de cada indivíduo isolado', 'A tradição'], 'Contrato social e vontade geral.');
+  N('jusmod', 'filq15', 'O jusnaturalismo moderno caracteriza-se, entre outros aspetos, por:', ['Partir dos direitos subjetivos do indivíduo e da razão dedutiva', 'Negar a existência de direitos naturais', 'Identificar direito e costume', 'Rejeitar o contrato social'], 'Viragem individualista e racionalista.');
+  N('kant', 'filq16', 'Segundo Kant, a pessoa deve ser tratada:', ['Sempre como fim e nunca apenas como meio', 'Como meio para o bem comum', 'Segundo a sua utilidade social', 'Como súbdito do Estado'], 'Fórmula da humanidade do imperativo categórico.');
+  N('kant', 'filq17', 'Para Kant, o direito distingue-se da moral porque:', ['Se contenta com a conformidade externa da ação', 'Exige boas intenções', 'Não admite coação', 'É autónomo'], 'Moralidade e legalidade.');
+  N('kant', 'filq18', 'O princípio universal do direito kantiano exige que:', ['A liberdade de cada um coexista com a liberdade de todos segundo uma lei universal', 'Se maximize a felicidade', 'Se obedeça ao soberano', 'Se respeite a tradição'], 'Coexistência das liberdades.');
+  N('kant', 'filq19', 'A dignidade da pessoa humana, de matriz kantiana, é fundamento da República segundo:', ['O art. 1.º da CRP', 'O art. 2.º do CC', 'O art. 13.º do CC', 'O art. 1.º do CP'], 'Art. 1.º da CRP.');
+  N('posit', 'filq20', 'Segundo a tese das fontes sociais, a existência do direito depende:', ['De factos sociais, como decisões de autoridades', 'Da sua justiça', 'Da vontade de Deus', 'Da aprovação dos destinatários'], 'Positivismo jurídico.');
+  N('posit', 'filq21', 'Na teoria pura do direito, a validade de cada norma assenta:', ['Numa norma superior, até à norma fundamental pressuposta', 'Na sua justiça intrínseca', 'Na sua eficácia social apenas', 'Na vontade do juiz'], 'Estrutura escalonada do ordenamento.');
+  N('posit', 'filq22', 'A regra de reconhecimento é uma regra:', ['Secundária, que permite identificar as regras válidas', 'Primária, que impõe deveres', 'Moral', 'Costumeira sem relevância'], 'Regras primárias e secundárias.');
+  N('posit', 'filq23', 'O positivista que reconhece validade a uma lei injusta:', ['Não afirma por isso que ela deva ser moralmente obedecida', 'Defende necessariamente a sua aplicação', 'Considera-a justa', 'Nega a existência da moral'], 'Separação entre validade e obrigação moral.');
+  N('posit', 'filq24', 'A ideia de que a linguagem das regras deixa zonas de penumbra chama-se:', ['Textura aberta', 'Norma fundamental', 'Vontade geral', 'Justo meio'], 'Origem da discricionariedade judicial.');
+  N('realis', 'filq25', 'Para a escola histórica, o direito é sobretudo:', ['Produto do espírito do povo, manifestado no costume', 'Criação racional do legislador', 'O que os tribunais decidem', 'Comando do soberano'], 'Escola histórica.');
+  N('realis', 'filq26', 'A jurisprudência dos interesses defende que o juiz deve:', ['Interpretar as normas à luz dos interesses que o legislador quis proteger', 'Deduzir soluções de conceitos abstratos', 'Decidir livremente sem lei', 'Seguir apenas a letra da lei'], 'Reação contra a jurisprudência dos conceitos.');
+  N('realis', 'filq27', 'Para o realismo jurídico americano, o direito é:', ['A previsão do que os tribunais farão de facto', 'Um sistema de normas puras', 'A lei natural', 'A vontade geral'], 'Realismo americano.');
+  N('realis', 'filq28', 'Na falta de caso análogo, o CC manda o intérprete resolver a situação segundo:', ['A norma que ele próprio criaria dentro do espírito do sistema', 'A sua consciência pessoal', 'O direito estrangeiro', 'A equidade, sempre'], 'Art. 10.º do CC, n.º 3.');
+  N('dirmoral', 'filq29', 'Segundo a fórmula da injustiça extrema, a lei positiva injusta:', ['Prevalece em regra, mas deixa de valer quando a injustiça é insuportável', 'Nunca é válida', 'É sempre válida', 'Vale só se for antiga'], 'Solução intermédia entre positivismo e jusnaturalismo.');
+  N('dirmoral', 'filq30', 'O CC estabelece que o dever de obediência à lei:', ['Não pode ser afastado com o pretexto de o seu conteúdo ser injusto ou imoral', 'Cede sempre perante a consciência do juiz', 'Só vale para leis justas', 'Depende de parecer moral'], 'Art. 8.º do CC, n.º 2.');
+  N('dirmoral', 'filq31', 'O direito de resistência a ordens que ofendam direitos, liberdades e garantias está previsto:', ['No art. 21.º da CRP', 'No art. 8.º do CC', 'No art. 1.º do CP', 'No art. 205.º da CRP'], 'Art. 21.º da CRP.');
+  N('dirmoral', 'filq32', 'A desobediência civil caracteriza-se por ser:', ['Pública, não violenta e consciente, aceitando as consequências', 'Secreta e violenta', 'Um simples incumprimento por conveniência', 'Um direito previsto no CC'], 'Conceito de desobediência civil.');
+  N('dirmoral', 'filq33', 'A remissão do direito para os «bons costumes» mostra:', ['Pontos de contacto entre direito e moral', 'Que direito e moral são idênticos', 'Que a moral prevalece sempre', 'Que o direito ignora a moral'], 'Art. 280.º do CC.');
+  N('teorjust', 'filq34', 'Para o utilitarismo, é justa a ação que:', ['Produz a maior felicidade para o maior número', 'Respeita sempre direitos individuais', 'Segue a lei natural', 'Respeita a tradição'], 'Critério consequencialista.');
+  N('teorjust', 'filq35', 'O véu de ignorância serve para:', ['Garantir imparcialidade na escolha dos princípios de justiça', 'Esconder informação aos tribunais', 'Proteger dados pessoais', 'Justificar o poder do soberano'], 'Posição original.');
+  N('teorjust', 'filq36', 'Segundo o princípio da diferença, as desigualdades só se justificam se:', ['Beneficiarem os menos favorecidos', 'Resultarem do mercado', 'Forem aprovadas pela maioria', 'Respeitarem a tradição'], 'Justiça como equidade.');
+  N('teorjust', 'filq37', 'Para o libertarismo, a redistribuição forçada de riqueza:', ['Viola títulos legitimamente adquiridos', 'É sempre obrigatória', 'É o fim do Estado', 'É indiferente'], 'Teoria dos títulos.');
+  N('teorjust', 'filq38', 'Uma crítica clássica ao utilitarismo é que:', ['Pode sacrificar direitos de minorias pelo bem-estar agregado', 'Ignora as consequências', 'Recusa a felicidade como valor', 'É demasiado individualista'], 'Não leva a sério a distinção entre pessoas.');
+  N('teorjust', 'filq39', 'O comunitarismo critica as teorias liberais por:', ['Pressuporem um sujeito desenraizado das comunidades', 'Defenderem a comunidade', 'Recusarem direitos', 'Serem utilitaristas'], 'Debate liberais-comunitaristas.');
+  N('dirhum', 'filq40', 'A CRP manda interpretar os direitos fundamentais de harmonia com:', ['A Declaração Universal dos Direitos Humanos', 'O Código Civil', 'A Carta das Nações Unidas apenas', 'O costume local'], 'Art. 16.º da CRP, n.º 2.');
+  N('dirhum', 'filq41', 'São exemplos de direitos de segunda geração:', ['Saúde, educação e segurança social', 'Liberdade de expressão e voto', 'Ambiente e paz', 'Propriedade e herança'], 'Direitos económicos, sociais e culturais.');
+  N('dirhum', 'filq42', 'A cláusula aberta dos direitos fundamentais significa que:', ['Os direitos da CRP não excluem outros constantes das leis e do direito internacional', 'A CRP não tem catálogo de direitos', 'Os direitos podem ser suspensos livremente', 'Só valem direitos escritos'], 'Art. 16.º da CRP, n.º 1.');
+  N('interp', 'filq43', 'Os princípios, ao contrário das regras:', ['Têm peso e são ponderados', 'Aplicam-se em termos de tudo ou nada', 'Não fazem parte do direito', 'Só valem se escritos'], 'Distinção entre regras e princípios.');
+  N('interp', 'filq44', 'No direito português, a ponderação entre direitos fundamentais faz-se através:', ['Do princípio da proporcionalidade', 'Da sorte', 'Da hierarquia dos tribunais', 'Da vontade do legislador apenas'], 'Art. 18.º da CRP, n.º 2.');
+  N('interp', 'filq45', 'A exigência de fundamentação das decisões judiciais consta:', ['Do art. 205.º da CRP', 'Do art. 4.º do CC', 'Do art. 21.º da CRP', 'Do art. 2034.º do CC'], 'Art. 205.º da CRP, n.º 1.');
+  N('interp', 'filq46', 'Quem mata dolosamente o autor da sucessão fica, no direito português:', ['Incapaz de lhe suceder por indignidade', 'Sujeito apenas a coima', 'Com a herança reduzida a metade', 'Sem qualquer consequência sucessória'], 'Art. 2034.º do CC, alínea a).');
+})();
+
+[
+  ['Justiça distributiva', 'fil', 'Repartição de bens e encargos comuns segundo uma igualdade proporcional.'],
+  ['Justiça comutativa', 'fil', 'Justiça das trocas e reparações, segundo uma igualdade aritmética.'],
+  ['Jusnaturalismo', 'fil', 'Corrente que afirma a existência de exigências de justiça anteriores e superiores ao direito positivo.'],
+  ['Positivismo jurídico', 'fil', 'Corrente que identifica o direito com normas criadas por factos sociais, distinguindo validade e justiça.'],
+  ['Imperativo categórico', 'fil', 'Princípio moral kantiano de agir segundo máximas universalizáveis e tratar a pessoa como fim.'],
+  ['Norma fundamental', 'fil', 'Norma pressuposta que fecha o sistema escalonado de normas na teoria pura do direito.'],
+  ['Véu de ignorância', 'fil', 'Recurso hipotético para escolher princípios de justiça de forma imparcial.'],
+  ['Fórmula da injustiça extrema', 'fil', 'Critério segundo o qual a lei injusta perde validade quando a injustiça atinge grau insuportável.']
+].forEach(function (g) { if (!GLOSS.some(function (x) { return x[0] === g[0] && x[1] === g[1]; })) GLOSS.push(g); });
+
 /* ---------- CADEIRAS DO 1.º ANO: casos e exercícios com resolução-modelo, questões e glossário (texto original do LEXDESK) ---------- */
 (function () {
   function C(d, id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
@@ -7523,6 +7689,245 @@ GUIAS.adm = {
     erros: ['Propor no tribunal comum uma ação contra a Administração em matéria de relação jurídica administrativa.', 'Esquecer que a nulidade é invocável sem prazo, mas a anulabilidade tem prazo curto.', 'Pedir só a anulação quando o interesse do particular exige a condenação à prática do ato.'],
     artigos: ['art. 212.º da CRP', 'art. 268.º da CRP', 'art. 4.º do ETAF', 'art. 37.º do CPTA', 'art. 50.º do CPTA', 'art. 51.º do CPTA', 'art. 55.º do CPTA', 'art. 58.º do CPTA', 'art. 59.º do CPTA', 'art. 66.º do CPTA', 'art. 67.º do CPTA', 'art. 109.º do CPTA', 'art. 112.º do CPTA', 'art. 120.º do CPTA']
   }
+};
+
+/* Matéria explicada — Direito Administrativo (aprofundamento; texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.adm = GUIAS.adm || {};
+
+GUIAS.adm.funcao = {
+  sub: 'Função administrativa e interesse público; poderes vinculados e discricionários; conceitos indeterminados e margem de livre decisão; limites e controlo judicial.',
+  ideia: 'A Administração não age por vontade própria: executa escolhas feitas antes pelo legislador, ao serviço de interesses públicos definidos na lei (art. 266.º, n.º 1, da CRP). Mas a lei nem sempre diz tudo. Por vezes dá à Administração uma margem de escolha — quanto a decidir ou não, quando e como decidir. Compreender onde acaba a vinculação e começa a discricionariedade é essencial para saber o que um tribunal pode ou não controlar.',
+  conceitos: [
+    ['Função administrativa', 'Atividade pública, subordinada à lei, de satisfação regular e contínua de necessidades coletivas qualificadas como interesses públicos.'],
+    ['Interesse público primário e secundário', 'O primário corresponde às finalidades últimas da comunidade (segurança, justiça, bem-estar); os secundários são as tarefas concretas que a lei atribui a cada entidade.'],
+    ['Poder vinculado', 'A lei define todos os pressupostos e o conteúdo da decisão: verificados os factos, a Administração tem de praticar aquele ato.'],
+    ['Poder discricionário', 'A lei confere uma margem de escolha entre várias soluções igualmente legais; a escolha deve orientar-se pelo fim da norma e pelos princípios gerais.'],
+    ['Conceitos indeterminados', 'Expressões como «urgência», «interesse paisagístico» ou «idoneidade» podem exigir juízos de prognose ou de avaliação técnica que conferem uma margem de livre apreciação.']
+  ],
+  regime: [
+    ['Limites da discricionariedade', 'Competência, forma, fim legal e princípios gerais — legalidade, igualdade, proporcionalidade, imparcialidade, boa-fé (arts. 3.º e ss. do CPA) — vinculam sempre o exercício de poderes discricionários.', 'Daí que não existam atos totalmente discricionários.'],
+    ['Desvio de poder', 'Usar um poder discricionário para um fim diferente daquele para que foi conferido torna o ato ilegal.', ''],
+    ['Controlo judicial', 'O tribunal controla a legalidade, incluindo os princípios, mas não substitui as valorações próprias da Administração; na condenação à prática de ato devido, limita-se a fixar as vinculações a observar (art. 71.º do CPTA, n.º 2).', ''],
+    ['Estado de necessidade', 'Os atos praticados em estado de necessidade com preterição das regras do CPA são válidos se o resultado não pudesse ser alcançado de outro modo, ficando os lesados com direito a indemnização (art. 3.º do CPA, n.º 2).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Que norma confere o poder?', 'Habilitação legal (art. 3.º do CPA).'],
+    ['A norma deixa margem de escolha?', 'Poder vinculado ou discricionário.'],
+    ['A escolha respeitou fim e princípios?', 'Desvio de poder; proporcionalidade; igualdade.'],
+    ['Até onde vai o controlo do tribunal?', 'Legalidade, não mérito.']
+  ] },
+  exemplo: ['A lei permite à câmara municipal «conceder licenças de esplanada quando não prejudiquem a circulação pedonal». A câmara recusa a licença ao café da Vera, sem visitar o local, e concede-a ao café do lado, com espaço idêntico, cujo dono é vereador. A Vera pode reagir?',
+    'A norma tem um conceito indeterminado que deixa alguma margem de apreciação, mas essa margem não é arbitrária. A decisão está sujeita aos princípios da igualdade e da imparcialidade (arts. 6.º e 9.º do CPA) e a um dever de instrução adequada.',
+    'O tratamento diferente de situações idênticas, sem fundamento, e a ligação pessoal de um vereador ao beneficiário indiciam violação da igualdade e da imparcialidade. A recusa é anulável e a Vera pode impugná-la ou pedir a condenação à prática do ato devido; o tribunal fixará os limites que a câmara deve respeitar ao decidir de novo.'],
+  erros: [
+    'Dizer que os atos discricionários não podem ser controlados pelos tribunais.',
+    'Confundir mérito (oportunidade e conveniência) com legalidade.',
+    'Esquecer que o fim legal é sempre vinculado.'
+  ],
+  artigos: ['art. 266.º da CRP', 'art. 3.º do CPA', 'art. 6.º do CPA', 'art. 7.º do CPA', 'art. 9.º do CPA', 'art. 71.º do CPTA']
+};
+
+GUIAS.adm.relac = {
+  sub: 'Relações jurídicas administrativas: sujeitos, posições jurídicas dos particulares (direitos subjetivos e interesses legalmente protegidos), Administração em regime de direito privado e entidades privadas com poderes públicos.',
+  ideia: 'A visão moderna do direito administrativo já não vê o particular como mero «administrado», sujeito ao poder, mas como titular de posições jurídicas perante a Administração: direitos subjetivos e interesses legalmente protegidos (art. 268.º, n.os 4 e 5, da CRP). A relação jurídica administrativa é o quadro em que se situam esses direitos e deveres recíprocos — e é também o critério que delimita a jurisdição administrativa.',
+  conceitos: [
+    ['Relação jurídica administrativa', 'Relação entre sujeitos, pelo menos um deles atuando com poderes ou deveres de direito administrativo, regulada por normas de direito administrativo.'],
+    ['Direito subjetivo', 'Posição de vantagem atribuída diretamente ao particular para satisfação de um interesse próprio, exigível à Administração.'],
+    ['Interesse legalmente protegido', 'Interesse individual protegido apenas reflexamente pela norma que visa um interesse público, mas que confere ao particular meios de reação contra a atuação ilegal.'],
+    ['Direito privado da Administração', 'A Administração pode usar formas de direito privado (sociedades, contratos civis), mas continua vinculada aos princípios gerais e aos direitos fundamentais (art. 2.º do CPA, n.º 3).'],
+    ['Entidades privadas com poderes públicos', 'Concessionárias, ordens profissionais, federações desportivas: quando exercem poderes públicos, aplica-se-lhes o CPA e a jurisdição administrativa (art. 2.º do CPA, n.º 1; art. 4.º do ETAF, n.º 1, alínea d)).']
+  ],
+  regime: [
+    ['Tutela jurisdicional efetiva', 'A Constituição garante aos particulares a impugnação de atos lesivos, o reconhecimento de direitos, a condenação à prática de atos devidos e a tutela cautelar (art. 268.º da CRP, n.º 4).', ''],
+    ['Relações multipolares', 'Muitas decisões beneficiam uns e prejudicam outros (licenças, concursos): os terceiros afetados são também sujeitos da relação e, no processo, contrainteressados.', ''],
+    ['Fuga para o direito privado', 'Usar formas privadas não permite escapar às vinculações públicas: os princípios gerais aplicam-se a toda a atuação administrativa.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Quem são os sujeitos?', 'Entidade pública ou privada com poderes públicos; particulares.'],
+    ['A relação é regulada por direito administrativo?', 'Se sim, relação jurídica administrativa.'],
+    ['Que posição tem o particular?', 'Direito subjetivo ou interesse legalmente protegido.'],
+    ['Que meios de tutela?', 'Art. 268.º da CRP; CPTA.']
+  ] },
+  exemplo: ['Uma federação desportiva, pessoa coletiva privada com estatuto de utilidade pública desportiva, aplica a um clube uma sanção disciplinar de descida de divisão. O clube quer reagir. Que direito se aplica e onde?',
+    'A federação é uma entidade privada, mas o poder disciplinar desportivo é um poder público que lhe foi delegado. No exercício desse poder aplica-se o CPA (art. 2.º do CPA, n.º 1), e a decisão é materialmente um ato administrativo.',
+    'O litígio pertence à jurisdição administrativa, por estar em causa a fiscalização de atos praticados por uma entidade privada no exercício de poderes públicos (art. 4.º do ETAF, n.º 1, alínea d)), sem prejuízo das regras próprias da justiça desportiva.'],
+  erros: [
+    'Pensar que só pessoas coletivas públicas praticam atos administrativos.',
+    'Confundir direito subjetivo com interesse legalmente protegido para negar tutela a este último.',
+    'Assumir que a Administração em direito privado escapa aos princípios gerais.'
+  ],
+  artigos: ['art. 266.º da CRP', 'art. 268.º da CRP', 'art. 2.º do CPA', 'art. 4.º do ETAF']
+};
+
+GUIAS.adm.hierar = {
+  sub: 'Relações interorgânicas e intersubjetivas: hierarquia, delegação e subdelegação de poderes, superintendência e tutela administrativa.',
+  ideia: 'A organização administrativa só funciona se se souber quem manda em quem. Dentro da mesma pessoa coletiva, a hierarquia dá ao superior poder de direção sobre o subalterno. Entre pessoas coletivas distintas, o Governo pode orientar (superintendência) ou fiscalizar (tutela), mas nunca dar ordens como um superior hierárquico. A delegação de poderes permite redistribuir competências sem alterar a lei, dentro de limites apertados.',
+  conceitos: [
+    ['Hierarquia', 'Relação entre órgãos da mesma pessoa coletiva em que o superior tem poder de direção (ordens e instruções), de supervisão (revogar, anular ou suspender atos do subalterno) e disciplinar.'],
+    ['Delegação de poderes', 'Ato pelo qual um órgão, habilitado por lei, permite que outro órgão ou agente pratique atos administrativos na mesma matéria (art. 44.º do CPA).'],
+    ['Poderes indelegáveis', 'A globalidade dos poderes do delegante, os poderes a exercer sobre o próprio delegado e os que excedam a competência territorial do delegado (art. 45.º do CPA).'],
+    ['Superintendência', 'Poder do Governo de definir objetivos e orientar a atuação dos institutos públicos e empresas públicas (art. 199.º da CRP, alínea d)).'],
+    ['Tutela administrativa', 'Poder de fiscalização de uma pessoa coletiva sobre outra; sobre as autarquias locais é apenas de legalidade (art. 242.º da CRP).']
+  ],
+  regime: [
+    ['Requisitos da delegação', 'O ato de delegação deve especificar os poderes delegados e mencionar a norma habilitante, e está sujeito a publicação (art. 47.º do CPA).', ''],
+    ['Poderes do delegante', 'Pode emitir diretivas e instruções vinculativas, avocar, anular, revogar ou substituir os atos do delegado (art. 49.º do CPA).', ''],
+    ['Menção da delegação', 'O delegado deve mencionar essa qualidade; a falta de menção não invalida o ato, mas os interessados não podem ser prejudicados (art. 48.º do CPA).', ''],
+    ['Extinção', 'Por revogação ou anulação, ou por caducidade, incluindo a mudança dos titulares dos órgãos (art. 50.º do CPA).', 'Pergunta frequente: a mudança de ministro faz caducar as delegações.'],
+    ['Irrenunciabilidade da competência', 'A competência é irrenunciável e inalienável; é nulo o ato que a ela renuncie, salvo a delegação e figuras afins (art. 36.º do CPA).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Relação', 'Entre', 'Poderes'], linhas: [
+    ['Hierarquia', 'Órgãos da mesma pessoa coletiva', 'Direção, supervisão, disciplina'],
+    ['Delegação', 'Delegante e delegado', 'Diretivas, avocação, revogação (art. 49.º do CPA)'],
+    ['Superintendência', 'Governo e administração indireta', 'Orientação e objetivos'],
+    ['Tutela', 'Governo e entes autónomos', 'Fiscalização (nas autarquias, só legalidade)']
+  ] },
+  exemplo: ['O Ministro da Educação delegou no Secretário de Estado a competência para homologar concursos de professores. Depois de uma remodelação, entra um novo ministro, e o Secretário de Estado, que se mantém, homologa um concurso ao abrigo da delegação anterior. O ato é válido?',
+    'A delegação caduca com a mudança do titular do órgão delegante (art. 50.º do CPA, alínea b)). Com a entrada do novo ministro, o Secretário de Estado deixou de ter os poderes delegados.',
+    'O ato foi praticado sem competência, salvo se o novo ministro tiver renovado a delegação. A incompetência gera, em regra, anulabilidade; o novo ministro pode, querendo, ratificar o ato, sanando o vício. Os interessados devem confirmar sempre se existe delegação válida e publicada (art. 47.º, n.º 2).'],
+  erros: [
+    'Confundir superintendência com hierarquia.',
+    'Admitir tutela de mérito sobre as autarquias locais.',
+    'Esquecer que a mudança de titulares faz caducar a delegação.'
+  ],
+  artigos: ['art. 199.º da CRP', 'art. 242.º da CRP', 'art. 36.º do CPA', 'art. 44.º do CPA', 'art. 45.º do CPA', 'art. 46.º do CPA', 'art. 47.º do CPA', 'art. 48.º do CPA', 'art. 49.º do CPA', 'art. 50.º do CPA']
+};
+
+GUIAS.adm.regul2 = {
+  sub: 'Regulamento administrativo em profundidade: noção, habilitação legal, regulamentos de execução e independentes, omissão regulamentar, relações entre regulamentos, publicação, invalidade e revogação.',
+  ideia: 'O regulamento é uma norma geral e abstrata emitida pela Administração (art. 135.º do CPA). Como a Administração não legisla, todo o regulamento precisa de uma lei que o habilite (art. 136.º) e não pode contrariar a lei nem os princípios. O CPA disciplina também a omissão de regulamentos devidos, as relações entre regulamentos de diferentes entidades e as consequências da sua invalidade.',
+  conceitos: [
+    ['Noção', 'Normas jurídicas gerais e abstratas que, no exercício de poderes jurídico-administrativos, visam produzir efeitos externos (art. 135.º do CPA).'],
+    ['Habilitação legal', 'A emissão de regulamentos depende sempre de lei habilitante, que deve ser expressamente indicada (art. 136.º do CPA, n.os 1 e 2).'],
+    ['Regulamentos independentes', 'Introduzem disciplina inovadora no âmbito das atribuições da entidade, devendo indicar as leis que definem a competência subjetiva e objetiva (art. 136.º do CPA, n.º 3).'],
+    ['Regulamento devido', 'Quando necessário para executar uma lei, deve ser emitido em 90 dias no silêncio desta; os interessados podem requerê-lo e reagir judicialmente (art. 137.º do CPA).'],
+    ['Inderrogabilidade singular', 'Os regulamentos não podem ser afastados por atos administrativos individuais e concretos (art. 142.º do CPA, n.º 2).']
+  ],
+  regime: [
+    ['Relações entre regulamentos', 'Os regulamentos do Governo prevalecem, nas atribuições concorrentes, sobre os regionais e autárquicos; os municipais prevalecem sobre os das freguesias, salvo normas especiais (art. 138.º do CPA).', ''],
+    ['Publicação e vigência', 'A produção de efeitos depende de publicação no Diário da República; entram em vigor na data neles fixada ou no quinto dia após a publicação (arts. 139.º e 140.º do CPA).', ''],
+    ['Invalidade', 'É inválido o regulamento que contrarie normas constitucionais ou legais, princípios do direito administrativo, o direito internacional ou europeu, ou regulamentos de grau superior (art. 143.º do CPA); a invalidade é invocável a todo o tempo, salvo vícios formais e procedimentais (art. 144.º).', ''],
+    ['Revogação', 'Os regulamentos necessários à execução de leis não podem ser revogados sem nova regulamentação simultânea (art. 146.º do CPA, n.º 2).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['É regulamento (geral e abstrato, efeitos externos)?', 'Art. 135.º do CPA.'],
+    ['Tem lei habilitante indicada?', 'Art. 136.º.'],
+    ['Respeita a hierarquia normativa?', 'Arts. 138.º e 143.º.'],
+    ['Foi publicado?', 'Art. 139.º.'],
+    ['Como reagir?', 'Art. 147.º do CPA; arts. 72.º e ss. do CPTA.']
+  ] },
+  exemplo: ['Uma lei de 2025 manda o Governo regulamentar, «no prazo de 60 dias», o apoio ao arrendamento jovem. Passado um ano, o regulamento não existe. O Tiago, jovem que preenche os requisitos legais, não consegue candidatar-se. Que pode fazer?',
+    'Trata-se de um regulamento devido, necessário para dar exequibilidade à lei. O prazo é o fixado na própria lei — 60 dias (art. 137.º do CPA, n.º 1, aplica o prazo de 90 dias apenas no silêncio da lei).',
+    'O Tiago, diretamente prejudicado, pode requerer a emissão do regulamento ao órgão competente (art. 137.º, n.º 2) e pedir ao tribunal administrativo a verificação da ilegalidade por omissão, com condenação à emissão do regulamento em prazo (art. 77.º do CPTA). Sendo o regulamento do Governo, o tribunal competente é o STA.'],
+  erros: [
+    'Admitir regulamentos sem lei habilitante.',
+    'Pensar que um despacho individual pode dispensar a aplicação de um regulamento.',
+    'Esquecer o regime especial dos vícios formais e procedimentais.'
+  ],
+  artigos: ['art. 135.º do CPA', 'art. 136.º do CPA', 'art. 137.º do CPA', 'art. 138.º do CPA', 'art. 139.º do CPA', 'art. 142.º do CPA', 'art. 143.º do CPA', 'art. 144.º do CPA', 'art. 146.º do CPA', 'art. 147.º do CPA']
+};
+
+GUIAS.adm.efic = {
+  sub: 'Eficácia do ato administrativo (regra, retroatividade, eficácia diferida), oponibilidade dos atos desfavoráveis, execução coerciva e caso decidido.',
+  ideia: 'Um ato administrativo válido pode ainda não produzir efeitos, ou produzi-los para trás no tempo. E um ato que impõe deveres pode ter de ser executado contra a vontade do destinatário. O CPA de 2015 alterou profundamente esta matéria: a Administração só pode executar coercivamente os seus atos quando a lei o preveja ou em casos de urgência, deixando de existir um poder geral de execução prévia.',
+  conceitos: [
+    ['Regra geral', 'O ato produz efeitos desde a data em que é praticado, salvo eficácia retroativa, diferida ou condicionada (art. 155.º do CPA).'],
+    ['Retroatividade', 'Os atos interpretativos e aqueles a que a lei a atribua; fora disso, só em casos limitados, como quando é favorável e não lesa terceiros (art. 156.º do CPA).'],
+    ['Eficácia diferida', 'Atos sujeitos a aprovação ou referendo, a condição ou termo suspensivos, ou dependentes de trâmite posterior (art. 157.º do CPA).'],
+    ['Oponibilidade', 'Os atos que imponham deveres, encargos ou sanções só são oponíveis aos destinatários a partir da notificação (art. 160.º do CPA).'],
+    ['Legalidade da execução', 'A Administração só pode impor coercivamente obrigações decorrentes de atos nos casos e formas previstos na lei, ou em urgente necessidade pública fundamentada (art. 176.º do CPA, n.º 1).']
+  ],
+  regime: [
+    ['Ato exequendo', 'Não há execução sem prévio ato administrativo, nem procedimento executivo sem decisão autónoma e fundamentada de proceder à execução (art. 177.º do CPA).', ''],
+    ['Obrigações pecuniárias', 'Seguem o processo de execução fiscal, com certidão com valor de título executivo (art. 179.º do CPA).', ''],
+    ['Execução judicial', 'Quando não possa executar por si, a Administração pede a execução ao tribunal administrativo (art. 183.º do CPA).', ''],
+    ['Caso decidido', 'Decorrido o prazo de impugnação de um ato anulável, este consolida-se na ordem jurídica, à semelhança do caso julgado, sem prejuízo da anulação administrativa nos prazos do art. 168.º do CPA.', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['O ato já produz efeitos?', 'Arts. 155.º a 157.º.'],
+    ['Foi notificado (se desfavorável)?', 'Art. 160.º.'],
+    ['A lei permite a execução coerciva?', 'Art. 176.º.'],
+    ['Houve decisão de executar?', 'Art. 177.º.'],
+    ['Que via de execução?', 'Arts. 179.º e 183.º.']
+  ] },
+  exemplo: ['A câmara municipal ordena ao Bernardo a demolição de um muro, mas nunca lhe notifica a ordem. Meses depois, os serviços aparecem com uma máquina e demolem o muro. A atuação foi lícita?',
+    'A ordem de demolição impõe um dever ao destinatário e só lhe é oponível a partir da notificação (art. 160.º do CPA). Sem notificação, não lhe podia ser exigida.',
+    'Além disso, a execução coerciva exige base legal (no caso, a lei do urbanismo prevê a demolição coerciva) e uma decisão autónoma e fundamentada de proceder à execução (arts. 176.º e 177.º do CPA). A demolição sem estes passos é uma atuação material ilegal, que gera responsabilidade civil da autarquia (art. 9.º do RRCEE).'],
+  erros: [
+    'Partir do princípio de que a Administração pode sempre executar os seus atos pela força.',
+    'Confundir validade com eficácia.',
+    'Esquecer que os atos desfavoráveis só são oponíveis após notificação.'
+  ],
+  artigos: ['art. 155.º do CPA', 'art. 156.º do CPA', 'art. 157.º do CPA', 'art. 160.º do CPA', 'art. 175.º do CPA', 'art. 176.º do CPA', 'art. 177.º do CPA', 'art. 179.º do CPA', 'art. 183.º do CPA']
+};
+
+GUIAS.adm.contr = {
+  sub: 'Contrato administrativo: noção, poderes de conformação do contraente público, modificação, reposição do equilíbrio financeiro, sanções, resolução e invalidade.',
+  ideia: 'No contrato administrativo, a Administração não é uma parte como outra qualquer: mantém poderes de direção, fiscalização, modificação unilateral e resolução, porque o contrato serve o interesse público. Em troca, o cocontratante é protegido pela regra do equilíbrio financeiro. O Código dos Contratos Públicos (CCP) regula, na Parte III, o regime substantivo destes contratos.',
+  conceitos: [
+    ['Contrato administrativo', 'Contrato em que pelo menos uma das partes é um contraente público e que se integra nas categorias legais: qualificado como tal, com objeto passível de ato administrativo, que confira poderes públicos, entre outros (art. 280.º do CCP).'],
+    ['Poderes do contraente público', 'Dirigir e fiscalizar a execução, modificar unilateralmente, aplicar sanções e resolver unilateralmente o contrato (art. 302.º do CCP).'],
+    ['Natureza das declarações', 'Em regra, as declarações do contraente público sobre o contrato são meras declarações negociais; só as que exercem poderes de conformação são atos administrativos (art. 307.º do CCP).'],
+    ['Modificação', 'Por acordo, decisão judicial ou arbitral, ou ato administrativo do contraente público, dentro das permissões e limites legais (arts. 311.º e 312.º do CCP).'],
+    ['Equilíbrio financeiro', 'A modificação unilateral confere ao cocontratante direito à reposição do equilíbrio financeiro, nos casos previstos (arts. 282.º e 314.º do CCP).']
+  ],
+  regime: [
+    ['Sanções', 'Em caso de incumprimento, o contraente público pode aplicar sanções contratuais; as pecuniárias não podem exceder, em regra, 20% do preço contratual (art. 329.º do CCP).', ''],
+    ['Resolução sancionatória', 'Por incumprimento definitivo imputável ao cocontratante ou desrespeito de ordens legítimas, entre outros casos (art. 333.º do CCP).', ''],
+    ['Resolução por interesse público', 'Possível mediante fundamentação e pagamento de justa indemnização, incluindo lucros cessantes (art. 334.º do CCP).', ''],
+    ['Invalidade', 'Invalidade consequente dos atos do procedimento e invalidade própria do contrato; os vícios da vontade seguem o CC (arts. 283.º a 285.º do CCP).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['É contrato administrativo?', 'Art. 280.º do CCP.'],
+    ['Que poder exerce o contraente público?', 'Art. 302.º; ato administrativo ou declaração negocial (art. 307.º).'],
+    ['A modificação é permitida?', 'Arts. 311.º e 312.º.'],
+    ['O cocontratante tem direito a compensação?', 'Arts. 282.º e 314.º.'],
+    ['Pode haver resolução?', 'Arts. 333.º a 335.º.']
+  ] },
+  exemplo: ['Um município celebrou com a «Verde Limpo, Lda.» um contrato de recolha de resíduos por cinco anos. No segundo ano, decide unilateralmente duplicar a frequência de recolha numa zona turística, sem alterar o preço. A empresa pode recusar?',
+    'Trata-se de um contrato administrativo (art. 280.º do CCP), em que o contraente público goza do poder de modificação unilateral, com os limites legais (arts. 302.º, alínea c), e 311.º).',
+    'A empresa não pode, em princípio, recusar a modificação, se esta respeitar os limites legais. Mas pode exigir que seja reposto o equilíbrio económico-financeiro do contrato (art. 314.º do CCP, n.º 1, e art. 282.º), por exemplo através de aumento do preço. Se a alteração exceder as permissões legais, pode impugnar o ato de modificação no tribunal administrativo.'],
+  erros: [
+    'Tratar o contrato administrativo como um contrato civil comum.',
+    'Esquecer o direito à reposição do equilíbrio financeiro.',
+    'Considerar todas as declarações do contraente público como atos administrativos.'
+  ],
+  artigos: ['art. 280.º do CCP', 'art. 282.º do CCP', 'art. 284.º do CCP', 'art. 302.º do CCP', 'art. 307.º do CCP', 'art. 311.º do CCP', 'art. 314.º do CCP', 'art. 329.º do CCP', 'art. 333.º do CCP', 'art. 334.º do CCP']
+};
+
+GUIAS.adm.resp = {
+  sub: 'Responsabilidade civil extracontratual do Estado (Lei n.º 67/2007): função administrativa, ilicitude, culpa, responsabilidade exclusiva e solidária, risco, indemnização pelo sacrifício, função jurisdicional e legislativa.',
+  ideia: 'A Constituição consagra a responsabilidade civil do Estado pelos danos causados no exercício das suas funções (art. 22.º da CRP). O regime aprovado pela Lei n.º 67/2007 (RRCEE) distingue três fundamentos — facto ilícito e culposo, risco e sacrifício — e três funções — administrativa, jurisdicional e político-legislativa. A grande questão prática é saber quem paga: a entidade pública sozinha, ou também o funcionário.',
+  conceitos: [
+    ['Ilicitude', 'Ações ou omissões que violem normas ou princípios, regras técnicas ou deveres de cuidado, ofendendo direitos ou interesses protegidos; também o funcionamento anormal do serviço (art. 9.º do RRCEE).'],
+    ['Culpa', 'Apreciada pelo padrão do agente zeloso e cumpridor; presume-se culpa leve na prática de atos jurídicos ilícitos (art. 10.º do RRCEE).'],
+    ['Responsabilidade exclusiva', 'Com culpa leve, responde apenas a pessoa coletiva pública (art. 7.º do RRCEE, n.º 1).'],
+    ['Responsabilidade solidária', 'Com dolo ou culpa grave, respondem solidariamente o agente e a entidade, que goza de direito de regresso (art. 8.º do RRCEE).'],
+    ['Risco e sacrifício', 'Responsabilidade por atividades, coisas ou serviços especialmente perigosos (art. 11.º) e indemnização por encargos ou danos especiais e anormais impostos por razões de interesse público (art. 16.º do RRCEE).']
+  ],
+  regime: [
+    ['Função jurisdicional', 'Danos por atraso na justiça seguem o regime da função administrativa; o erro judiciário exige decisão manifestamente ilegal ou erro grosseiro, previamente revogada (arts. 12.º e 13.º do RRCEE).', 'Os magistrados não respondem diretamente; há regresso em caso de dolo ou culpa grave (art. 14.º).'],
+    ['Função legislativa', 'O Estado responde por danos anormais causados por atos legislativos desconformes com a Constituição, o direito internacional ou europeu (art. 15.º do RRCEE).', ''],
+    ['Reconstituição natural', 'A indemnização visa reconstituir a situação que existiria sem o facto, sendo fixada em dinheiro quando isso não for possível (art. 3.º do RRCEE).', ''],
+    ['Tribunal competente', 'Estas ações pertencem à jurisdição administrativa (art. 4.º do ETAF, n.º 1, alíneas f) a h)).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Que função estava a ser exercida?', 'Administrativa, jurisdicional ou legislativa.'],
+    ['Há facto ilícito e culposo, risco ou sacrifício?', 'Arts. 9.º, 10.º, 11.º e 16.º.'],
+    ['Que grau de culpa?', 'Leve: art. 7.º; dolo ou grave: art. 8.º.'],
+    ['Há dano e nexo causal?', 'Art. 3.º.'],
+    ['Onde propor a ação?', 'Tribunais administrativos.']
+  ] },
+  exemplo: ['Um condutor de uma ambulância do INEM, a circular em marcha de emergência mas a uma velocidade muito superior à prudente, embate no carro da Clara, ferindo-a. A Clara quer ser indemnizada. Contra quem e em que tribunal?',
+    'Há uma ação ilícita no exercício da função administrativa (art. 9.º do RRCEE). Se se provar culpa leve, responde apenas o INEM (art. 7.º, n.º 1); se a condução revelar diligência manifestamente inferior à exigível — culpa grave —, respondem solidariamente o condutor e o INEM, que terá direito de regresso (art. 8.º).',
+    'A Clara pode demandar o INEM, e eventualmente o condutor, nos tribunais administrativos (art. 4.º do ETAF, n.º 1, alíneas f) e g)). A atividade de emergência médica com veículos em marcha urgente pode ainda ser vista como especialmente perigosa, permitindo invocar a responsabilidade pelo risco (art. 11.º).'],
+  erros: [
+    'Propor a ação nos tribunais judiciais.',
+    'Exigir sempre prova de culpa: em atos jurídicos ilícitos, a culpa leve presume-se.',
+    'Esquecer a responsabilidade pelo sacrifício quando o dano resulta de atuação lícita.'
+  ],
+  artigos: ['art. 22.º da CRP', 'art. 3.º do RRCEE', 'art. 7.º do RRCEE', 'art. 8.º do RRCEE', 'art. 9.º do RRCEE', 'art. 10.º do RRCEE', 'art. 11.º do RRCEE', 'art. 13.º do RRCEE', 'art. 15.º do RRCEE', 'art. 16.º do RRCEE']
 };
 
 /* Matéria explicada — cadeiras do 1.º ano: História do Direito, Economia, Ciência Política e Direito Romano (texto original do LEXDESK) */
@@ -11328,6 +11733,363 @@ GUIAS.fam.filia = {
   exemplo: ['Tomás nasceu em 2010, quando a mãe, Beatriz, estava casada com Nuno. Em 2026, já com 16 anos, Tomás descobre que o pai biológico é Gonçalo. Quem é o pai jurídico de Tomás e o que pode ele fazer?', 'Juridicamente, o pai é Nuno, por força da presunção de paternidade do marido da mãe (art. 1826.º, n.º 1, do CC). Tomás pode impugnar essa paternidade, provando que é manifestamente improvável (art. 1839.º do CC), até dez anos depois de atingir a maioridade ou três anos depois de conhecer as circunstâncias (art. 1842.º, n.º 1, al. c), do CC). Afastada a presunção, pode estabelecer a paternidade de Gonçalo por perfilhação ou por ação de investigação (arts. 1849.º e 1869.º do CC). O estabelecimento terá eficácia retroativa (art. 1797.º, n.º 2, do CC).'],
   erros: ['Contar os graus da linha colateral incluindo o progenitor comum.', 'Pensar que a afinidade cria direitos sucessórios: não cria.', 'Esquecer que o dever de suportar despesas pode manter-se depois dos 18 anos, enquanto o filho estiver em formação (art. 1880.º do CC).', 'Admitir a renúncia ao direito a alimentos futuros (art. 2008.º do CC).'],
   artigos: ['art. 1576.º do CC', 'art. 1578.º do CC', 'art. 1581.º do CC', 'art. 1584.º do CC', 'art. 1796.º do CC', 'art. 1797.º do CC', 'art. 1826.º do CC', 'art. 1839.º do CC', 'art. 1842.º do CC', 'art. 1849.º do CC', 'art. 1869.º do CC', 'art. 1871.º do CC', 'art. 1877.º do CC', 'art. 1878.º do CC', 'art. 1880.º do CC', 'art. 1906.º do CC', 'art. 2003.º do CC', 'art. 2004.º do CC', 'art. 2008.º do CC', 'art. 2009.º do CC']
+};
+
+/* Matéria explicada — Filosofia do Direito (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.fil = GUIAS.fil || {};
+
+GUIAS.fil.nocao = {
+  sub: 'O que é a filosofia do direito, porque estudá-la, relação com a ciência jurídica e com a teoria do direito; o problema da definição do direito.',
+  ideia: 'O jurista sabe aplicar normas, mas a ciência jurídica não responde a perguntas que estão antes dela: o que é o direito? Para que serve? Uma lei injusta é direito? Porque devemos obedecer? A filosofia do direito ocupa-se destas questões de fundamento. Não é um luxo teórico: quem interpreta uma norma, preenche uma lacuna ou pondera princípios está sempre a usar, consciente ou inconscientemente, uma certa ideia do que o direito é e do fim que serve.',
+  conceitos: [
+    ['Ciência jurídica', 'Estuda um ordenamento concreto (o direito português, por exemplo), descrevendo e sistematizando as suas normas; pressupõe o conceito de direito sem o discutir.'],
+    ['Filosofia do direito', 'Reflexão crítica sobre o conceito, o fundamento, os fins e o método do direito, a partir de uma perspetiva universal.'],
+    ['Teoria do direito', 'Análise das estruturas formais comuns aos ordenamentos (norma, sistema, validade, fontes), ponte entre a ciência jurídica e a filosofia.'],
+    ['Questão ontológica', 'O que é o direito? Ordem de normas, conjunto de decisões, prática social ou realização do justo?'],
+    ['Questão axiológica', 'Para que serve o direito? Justiça, segurança, bem comum, liberdade, paz social?']
+  ],
+  regime: [
+    ['Pluralidade de linguagens', 'A palavra «direito» tem vários sentidos: norma (direito objetivo), faculdade (direito subjetivo), ciência, ideal de justiça. Muitos desacordos filosóficos resultam de confundir estes sentidos.', ''],
+    ['Método dialético', 'A filosofia do direito avança pelo confronto de posições opostas — jusnaturalismo e positivismo, justiça e segurança — e não por demonstração matemática.', ''],
+    ['Utilidade prática', 'As grandes correntes refletem-se em regras concretas: a obrigação de julgar mesmo sem lei clara (art. 8.º do CC), os critérios de interpretação (art. 9.º do CC) ou o recurso à equidade (art. 4.º do CC).', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Pergunta', 'Disciplina'], linhas: [
+    ['Que diz a lei portuguesa sobre X?', 'Ciência jurídica'],
+    ['O que é uma norma válida?', 'Teoria do direito'],
+    ['O que é o direito e para que serve?', 'Filosofia do direito'],
+    ['Que conduta é moralmente correta?', 'Ética / filosofia moral']
+  ] },
+  exemplo: ['Um juiz depara-se com uma norma antiga que, aplicada à letra, conduz a um resultado manifestamente injusto num caso que o legislador não previu. Que perguntas filosóficas estão em jogo?',
+    'Está em causa, primeiro, a questão do conceito de direito: o direito é apenas o texto da lei, ou inclui princípios e o seu fim? Segundo, a questão do método: deve o juiz interpretar segundo a letra, a intenção do legislador ou a finalidade objetiva da norma?',
+    'O próprio CC dá pistas: manda reconstituir o pensamento legislativo a partir do texto e atender à unidade do sistema e às circunstâncias da sua aplicação (art. 9.º do CC), e proíbe o juiz de se abster de julgar (art. 8.º). Mas a escolha entre leitura literal e leitura teleológica depende sempre de uma conceção filosófica do direito.'],
+  erros: [
+    'Reduzir a filosofia do direito à história das ideias.',
+    'Confundir filosofia do direito com teoria geral do direito civil.',
+    'Usar «direito» sem precisar o sentido em que se fala.'
+  ],
+  artigos: ['art. 4.º do CC', 'art. 8.º do CC', 'art. 9.º do CC']
+};
+
+GUIAS.fil.justica = {
+  sub: 'A justiça na tradição aristotélica: justiça geral e particular, justiça distributiva e comutativa (corretiva), o justo meio, a equidade e o direito como objeto da justiça.',
+  ideia: 'Na tradição que remonta a Aristóteles, o direito não é primeiro uma regra, mas uma coisa justa — a justa parte que cabe a cada um numa relação com os outros. A justiça particular é a virtude de dar a cada um o que é seu, e o jurista é aquele que mede essa parte. Daqui nasce uma distinção clássica, ainda hoje útil: há relações em que se repartem bens comuns segundo o mérito ou a necessidade, e relações de troca ou reparação em que se exige equivalência.',
+  conceitos: [
+    ['Justiça geral (ou legal)', 'Virtude completa de quem cumpre as leis e orienta a sua conduta para o bem comum; abrange toda a moralidade nas relações com os outros.'],
+    ['Justiça particular', 'Virtude específica de dar a cada pessoa o quinhão que lhe é devido em bens exteriores repartíveis; é o domínio próprio do direito.'],
+    ['Justiça distributiva', 'Reparte bens e encargos comuns segundo uma igualdade proporcional (geométrica), atendendo ao mérito, à necessidade ou à contribuição de cada um.'],
+    ['Justiça comutativa ou corretiva', 'Rege as trocas e as reparações segundo uma igualdade aritmética: o preço deve equivaler à coisa e a indemnização ao dano.'],
+    ['Equidade', 'Correção da lei geral quando, pela sua generalidade, conduz a um resultado injusto no caso concreto; é a justiça do caso.']
+  ],
+  regime: [
+    ['O justo meio', 'O direito procura o meio-termo nas coisas — nem mais nem menos do que é devido —, que se descobre pela observação das relações concretas, e não por dedução abstrata.', ''],
+    ['Direito e moral', 'A justiça particular ocupa-se do resultado objetivo (a partilha correta), não da intenção do agente; nesse sentido distingue-se da moral, que avalia a virtude interior.', ''],
+    ['Projeções atuais', 'A justiça comutativa está presente na proporcionalidade das prestações e na reparação integral do dano (art. 562.º do CC); a distributiva no sistema fiscal e nas prestações sociais; a equidade no art. 4.º do CC.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Distributiva', 'Comutativa'], linhas: [
+    ['Objeto', 'Repartição de bens e encargos comuns', 'Trocas e reparações'],
+    ['Igualdade', 'Proporcional (geométrica)', 'Absoluta (aritmética)'],
+    ['Critério', 'Mérito, necessidade, contribuição', 'Equivalência entre prestações'],
+    ['Exemplo', 'Bolsas de estudo, impostos', 'Compra e venda, indemnização']
+  ] },
+  exemplo: ['Uma universidade tem 10 bolsas para 100 candidatos. Um aluno argumenta que, se as propinas são iguais para todos, também as bolsas devem ser sorteadas em partes iguais. Tem razão segundo a tradição aristotélica?',
+    'Não. A atribuição de bolsas é uma questão de justiça distributiva: reparte um bem comum escasso, segundo um critério proporcional (necessidade económica, mérito académico), e não em partes aritmeticamente iguais.',
+    'Já o pagamento das propinas, enquanto contrapartida de um serviço, aproxima-se da justiça comutativa. Confundir os dois tipos de relação conduz a soluções injustas: dar o mesmo a todos, numa repartição, pode ser tão injusto como cobrar preços diferentes pela mesma coisa numa troca.'],
+  erros: [
+    'Confundir justiça distributiva com igualdade aritmética.',
+    'Reduzir a equidade a decidir segundo sentimentos pessoais.',
+    'Ver a justiça apenas como virtude interior, esquecendo o seu objeto: a parte justa nas coisas.'
+  ],
+  artigos: ['art. 4.º do CC', 'art. 562.º do CC']
+};
+
+GUIAS.fil.jusnat = {
+  sub: 'Jusnaturalismo clássico e medieval: natureza e direito natural, a síntese tomista (lei eterna, natural, humana), relação entre direito natural e direito positivo.',
+  ideia: 'Para o jusnaturalismo clássico, o justo não depende apenas da vontade de quem legisla: existe uma ordem natural das coisas que a razão pode conhecer e que serve de medida ao direito positivo. Na síntese medieval de Tomás de Aquino, a lei humana deriva da lei natural, que é a participação da razão humana na lei eterna. Uma lei humana contrária à lei natural perde, nessa medida, a sua força de lei.',
+  conceitos: [
+    ['Direito natural', 'Conjunto de exigências de justiça que decorrem da natureza das coisas e do ser humano, independentemente de consagração positiva.'],
+    ['Lei eterna', 'Ordem racional do universo, tal como concebida por Deus.'],
+    ['Lei natural', 'Participação da criatura racional na lei eterna; conhecida pela razão, tem como primeiro princípio fazer o bem e evitar o mal.'],
+    ['Lei humana', 'Determinação concreta, feita pela autoridade, das exigências gerais da lei natural, tendo em vista o bem comum.'],
+    ['Natureza das coisas', 'Ideia de que as relações sociais têm uma estrutura própria que o jurista deve observar para descobrir o justo.']
+  ],
+  regime: [
+    ['Derivação da lei humana', 'Pode fazer-se por conclusão (proibir o homicídio, que decorre diretamente da lei natural) ou por determinação (fixar a idade da maioridade, que a lei natural deixa em aberto).', ''],
+    ['Lei injusta', 'A lei humana contrária à lei natural é, segundo esta tradição, uma corrupção de lei; ainda assim, a obediência pode ser devida para evitar escândalo ou desordem maior.', ''],
+    ['Caráter dinâmico', 'No jusnaturalismo clássico, o direito natural não é um código fixo: as suas exigências concretas variam com as circunstâncias.', 'Diferença importante face ao jusnaturalismo racionalista moderno.']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Lei eterna', 'Ordem racional do universo.'],
+    ['Lei natural', 'Conhecida pela razão humana.'],
+    ['Lei humana', 'Concretiza a lei natural (conclusão ou determinação).'],
+    ['Critério de validade material', 'Conformidade com a lei natural.']
+  ] },
+  exemplo: ['Numa peça de teatro clássico, uma personagem desobedece à ordem do rei que proíbe sepultar o irmão, invocando «leis não escritas» dos deuses. Como leria esta situação um jusnaturalista clássico?',
+    'O jusnaturalista veria aqui o conflito entre uma lei humana (a ordem do rei) e uma exigência superior de justiça (o dever de dar sepultura aos mortos), que nenhuma vontade humana pode revogar.',
+    'Na lógica tomista, a ordem régia, na medida em que contraria a lei natural, perderia a natureza de verdadeira lei e não obrigaria em consciência. O positivista, pelo contrário, diria que a ordem é direito válido, ainda que moralmente condenável — e o debate sobre essa diferença atravessa toda a filosofia do direito.'],
+  erros: [
+    'Confundir o jusnaturalismo clássico com o racionalista moderno.',
+    'Pensar que o direito natural clássico é um código de regras imutáveis.',
+    'Reduzir a lei natural a mandamentos religiosos: para esta tradição, ela é acessível à razão.'
+  ],
+  artigos: []
+};
+
+GUIAS.fil.jusmod = {
+  sub: 'Jusnaturalismo moderno e contratualismo: individualismo, direitos naturais subjetivos, estado de natureza, contrato social (Hobbes, Locke, Rousseau) e a racionalização do direito.',
+  ideia: 'A partir do século XVII, a filosofia do direito muda de centro: em vez da ordem natural das coisas, parte do indivíduo e dos seus direitos. O direito passa a ser pensado como construção racional, deduzida a partir de axiomas sobre a natureza humana, e a autoridade política como resultado de um contrato entre indivíduos livres. Esta viragem está na origem das declarações de direitos, do constitucionalismo e das grandes codificações.',
+  conceitos: [
+    ['Direito subjetivo natural', 'Faculdade ou liberdade que pertence ao indivíduo pela sua natureza, anterior ao Estado (vida, liberdade, propriedade).'],
+    ['Estado de natureza', 'Hipótese de uma condição humana anterior à sociedade política, usada para justificar a necessidade e os limites do poder.'],
+    ['Hobbes', 'O estado de natureza é uma guerra de todos contra todos; os indivíduos transferem ao soberano o seu poder em troca de segurança, e o soberano detém autoridade quase absoluta.'],
+    ['Locke', 'No estado de natureza já existem direitos (vida, liberdade, bens); o governo é constituído para os proteger, e o povo pode resistir a um governo que os viole.'],
+    ['Rousseau', 'O contrato social cria um corpo político guiado pela vontade geral; a liberdade consiste em obedecer à lei que cada um, como cidadão, contribuiu para fazer.']
+  ],
+  regime: [
+    ['Racionalismo jurídico', 'O direito natural passa a ser visto como sistema de regras deduzidas pela razão, à maneira da geometria, o que preparou o terreno para as codificações dos séculos XVIII e XIX.', ''],
+    ['Legado constitucional', 'A ideia de direitos anteriores ao Estado e de governo limitado reflete-se nos direitos fundamentais e na separação de poderes; a CRP fala de direitos que o Estado deve respeitar e garantir (art. 2.º da CRP).', ''],
+    ['Paradoxo positivista', 'Ao transferir para a lei escrita os direitos naturais, o jusnaturalismo moderno abriu caminho ao positivismo: uma vez codificado o direito racional, bastaria aplicar o código.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Autor', 'Estado de natureza', 'Fim do Estado'], linhas: [
+    ['Hobbes', 'Guerra de todos contra todos', 'Segurança e paz'],
+    ['Locke', 'Liberdade com direitos naturais', 'Proteger vida, liberdade e bens'],
+    ['Rousseau', 'Liberdade natural (bondade original)', 'Liberdade civil pela vontade geral']
+  ] },
+  exemplo: ['Um governo aprova, por maioria parlamentar, uma lei que permite confiscar sem indemnização as poupanças de uma minoria. Como reagiriam Hobbes e Locke?',
+    'Para Hobbes, o soberano, uma vez instituído, não pode ser contestado pelos súbditos, salvo quando ameace a sua própria vida: a lei seria obrigatória, por pior que fosse.',
+    'Para Locke, o governo existe para proteger a vida, a liberdade e os bens; uma lei que os confisca arbitrariamente trai o fim do contrato e pode legitimar resistência. A CRP adota uma lógica próxima desta última, ao garantir a propriedade privada e exigir justa indemnização na expropriação (art. 62.º da CRP).'],
+  erros: [
+    'Tratar o estado de natureza como facto histórico, quando é sobretudo uma hipótese explicativa.',
+    'Atribuir a Hobbes a defesa de direitos contra o soberano.',
+    'Confundir a vontade geral de Rousseau com a vontade da maioria.'
+  ],
+  artigos: ['art. 2.º da CRP', 'art. 62.º da CRP']
+};
+
+GUIAS.fil.kant = {
+  sub: 'Kant: autonomia, imperativo categórico, distinção entre direito e moral, princípio universal do direito, coação legítima e dignidade da pessoa.',
+  ideia: 'Kant dá à filosofia do direito uma base que ainda hoje sustenta os direitos fundamentais: cada pessoa vale por si própria, como fim e nunca apenas um meio, porque é capaz de se dar a si próprio a lei moral (autonomia). O direito, ao contrário da moral, não se ocupa das intenções, mas das ações externas: a sua função é tornar compatível a liberdade de cada um com a liberdade de todos, segundo uma lei universal, e para isso pode usar a coação.',
+  conceitos: [
+    ['Autonomia', 'Capacidade do sujeito racional de se dar a si mesmo a lei moral, em vez de a receber de fora.'],
+    ['Imperativo categórico', 'Age apenas segundo a máxima que possas querer que se torne lei universal; trata a humanidade, em ti e nos outros, sempre como fim e nunca apenas como meio.'],
+    ['Moral e direito', 'A moral exige que se cumpra o dever por dever (motivação interna); o direito contenta-se com a conformidade externa da ação.'],
+    ['Princípio universal do direito', 'É conforme ao direito a ação que permite que a liberdade de cada um coexista com a liberdade de todos segundo uma lei universal.'],
+    ['Coação legítima', 'A coação que impede um obstáculo à liberdade é conforme ao direito: é a negação de uma negação da liberdade.']
+  ],
+  regime: [
+    ['Dignidade', 'A ideia de que a pessoa não pode ser instrumentalizada está na base do princípio da dignidade da pessoa humana, fundamento da República (art. 1.º da CRP).', ''],
+    ['Direito privado e público', 'O direito privado garante o «meu e o teu» exterior; o Estado é necessário para tornar esses direitos seguros e definitivos.', ''],
+    ['Pena', 'Kant defendeu uma conceção retributiva: a pena aplica-se porque o agente cometeu o crime, e não apenas como meio para fins sociais, sob pena de instrumentalizar o condenado.', 'Contrasta com as finalidades preventivas do direito penal português (art. 40.º do CP).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Moral', 'Direito'], linhas: [
+    ['Objeto', 'Intenção (motivo do dever)', 'Ação externa'],
+    ['Legislação', 'Interna (autonomia)', 'Externa'],
+    ['Coação', 'Não admite', 'Admite coação legítima'],
+    ['Fim', 'Boa vontade', 'Coexistência das liberdades']
+  ] },
+  exemplo: ['Um hospital propõe usar, sem consentimento, os órgãos de um doente em estado terminal para salvar cinco pessoas. Do ponto de vista kantiano, é aceitável?',
+    'Não. Mesmo que o resultado global fosse melhor, a proposta trata o doente apenas como meio para fins alheios, violando a sua dignidade e a fórmula da humanidade do imperativo categórico.',
+    'Esta resposta contrasta com uma lógica puramente utilitarista, que poderia admitir o sacrifício se maximizasse o bem-estar. A ordem jurídica portuguesa, ao colocar a dignidade como fundamento (art. 1.º da CRP) e a inviolabilidade da vida e da integridade (arts. 24.º e 25.º da CRP), está mais próxima da posição kantiana.'],
+  erros: [
+    'Pensar que, para Kant, o direito exige boas intenções.',
+    'Confundir autonomia com fazer o que se quer.',
+    'Esquecer que a coação pode ser compatível com a liberdade.'
+  ],
+  artigos: ['art. 1.º da CRP', 'art. 24.º da CRP', 'art. 25.º da CRP', 'art. 40.º do CP']
+};
+
+GUIAS.fil.posit = {
+  sub: 'Positivismo jurídico: tese das fontes sociais, separação entre direito e moral, positivismo legalista e imperativista, teoria pura do direito (norma fundamental) e o direito como sistema de regras primárias e secundárias.',
+  ideia: 'O positivismo jurídico sustenta que o direito é um fenómeno social, identificável por factos — quem decretou, segundo que procedimento — sem necessidade de avaliar o seu conteúdo moral. Isto não significa que o positivista aprove qualquer lei: significa que distingue a pergunta «isto é direito?» da pergunta «isto é justo?». As versões mais influentes procuraram explicar o que torna uma norma válida e como se articula um sistema jurídico.',
+  conceitos: [
+    ['Tese das fontes sociais', 'A existência e o conteúdo do direito dependem de factos sociais (decisões de autoridades, práticas), e não da sua correção moral.'],
+    ['Tese da separação', 'Não há conexão necessária entre direito e moral: uma norma pode ser válida e injusta.'],
+    ['Imperativismo', 'O direito como conjunto de comandos de um soberano, habitualmente obedecido e apoiados na ameaça de sanção.'],
+    ['Teoria pura do direito', 'O direito é um sistema escalonado de normas: cada norma vale porque foi produzida segundo uma norma superior, até uma norma fundamental pressuposta que fecha o sistema.'],
+    ['Regras primárias e secundárias', 'As primárias impõem deveres; as secundárias (reconhecimento, alteração, julgamento) dizem como identificar, mudar e aplicar as primárias. A regra de reconhecimento existe como prática aceite pelos funcionários.']
+  ],
+  regime: [
+    ['Positivismo legalista', 'Identificação do direito com a lei escrita e do juiz com mero aplicador; associado à escola da exegese do século XIX.', ''],
+    ['Ponto de vista interno', 'Os participantes aceitam as regras como padrões de conduta, e não apenas como previsões de sanção; isso distingue a obrigação jurídica de uma simples ameaça.', ''],
+    ['Textura aberta', 'A linguagem das regras deixa zonas de penumbra; nos casos difíceis, o juiz tem discricionariedade para criar direito.', 'Ponto que gera o debate com as teorias dos princípios.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Versão', 'O que é o direito', 'Fundamento da validade'], linhas: [
+    ['Imperativista', 'Comandos do soberano com sanção', 'Hábito de obediência'],
+    ['Normativista (pura)', 'Sistema escalonado de normas', 'Norma fundamental pressuposta'],
+    ['Analítica (regras)', 'União de regras primárias e secundárias', 'Regra de reconhecimento aceite'],
+    ['Legalista', 'A lei escrita', 'Vontade do legislador']
+  ] },
+  exemplo: ['Num regime autoritário, uma lei aprovada segundo os procedimentos formais permite prender opositores sem julgamento. Um positivista tem de considerar essa lei «direito»?',
+    'Na lógica positivista, se a lei foi produzida segundo as regras do sistema, é direito válido desse ordenamento. Mas o positivista acrescenta que a validade jurídica não implica dever moral de obediência: pode ser direito e ser profundamente injusto.',
+    'Os críticos respondem que esta separação deixa os juristas desarmados perante a injustiça extrema. Num Estado constitucional como o português, porém, a própria Constituição incorpora valores — dignidade, liberdade, proibição de detenções arbitrárias (arts. 1.º e 27.º da CRP) — e uma lei como essa seria inválida por inconstitucionalidade, mesmo para um positivista.'],
+  erros: [
+    'Pensar que o positivista defende a obediência a qualquer lei.',
+    'Confundir positivismo jurídico com positivismo filosófico ou científico.',
+    'Reduzir todo o positivismo ao legalismo do século XIX.'
+  ],
+  artigos: ['art. 1.º da CRP', 'art. 27.º da CRP', 'art. 277.º da CRP']
+};
+
+GUIAS.fil.realis = {
+  sub: 'Correntes antiformalistas: escola histórica, jurisprudência dos interesses, escola do direito livre, realismo jurídico americano e escandinavo, sociologia do direito.',
+  ideia: 'Contra a imagem do juiz como autómato que deduz decisões da lei, várias correntes dos séculos XIX e XX chamaram a atenção para o que realmente se passa na vida do direito: o direito nasce do espírito do povo, serve interesses em conflito, é aquilo que os tribunais efetivamente decidem. Estas correntes não negam a lei, mas mostram que a sua aplicação envolve sempre escolhas, valorações e factos sociais.',
+  conceitos: [
+    ['Escola histórica', 'O direito é produto do espírito do povo, que se manifesta primeiro no costume; o legislador e o jurista devem recolhê-lo e não inventá-lo.'],
+    ['Jurisprudência dos conceitos', 'Construção de um sistema de conceitos jurídicos do qual se deduzem soluções por via lógica — alvo das críticas antiformalistas.'],
+    ['Jurisprudência dos interesses', 'As normas resolvem conflitos de interesses; o juiz deve interpretá-las à luz dos interesses que o legislador quis proteger.'],
+    ['Realismo americano', 'O direito é a previsão do que os tribunais farão de facto; as decisões dependem tanto das regras como de fatores pessoais e sociais.'],
+    ['Realismo escandinavo', 'Os conceitos jurídicos (direito, dever, propriedade) não designam entidades reais, mas funcionam psicologicamente como técnicas de orientação de comportamentos.']
+  ],
+  regime: [
+    ['Escola do direito livre', 'Defendeu que, perante lacunas, o juiz deve procurar a solução justa fora da lei, numa espécie de direito livre; foi acusada de pôr em risco a segurança jurídica.', ''],
+    ['Herança no direito português', 'O CC adota uma interpretação que vai além da letra, atende às circunstâncias e ao pensamento legislativo, e manda integrar lacunas como o intérprete legislaria se tivesse de criar uma norma coerente com o espírito do sistema (arts. 9.º e 10.º do CC).', ''],
+    ['Jurisprudência das valorações', 'Evolução da jurisprudência dos interesses: o juiz não pesa só interesses, mas valores e princípios do ordenamento.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Corrente', 'Ideia central'], linhas: [
+    ['Escola histórica', 'Direito como espírito do povo'],
+    ['Jurisprudência dos interesses', 'Normas resolvem conflitos de interesses'],
+    ['Direito livre', 'Juiz procura a solução justa fora da lei'],
+    ['Realismo americano', 'Direito é o que os tribunais decidem'],
+    ['Realismo escandinavo', 'Conceitos jurídicos como factos psicológicos']
+  ] },
+  exemplo: ['Dois tribunais decidem de forma oposta casos quase iguais sobre despedimento por uso de redes sociais. Como explicaria esta divergência um realista americano?',
+    'Para o realista, a resposta não está apenas nas regras, que são vagas («justa causa»), mas nos fatores que influenciam os juízes: valores pessoais, perceção dos factos, contexto social.',
+    'Daí a importância de mecanismos que reduzem a imprevisibilidade: fundamentação das decisões, recursos e uniformização de jurisprudência. O direito português procura conciliar a margem do juiz com a igualdade, mandando atender aos casos análogos na interpretação e aplicação (art. 8.º do CC, n.º 3).'],
+  erros: [
+    'Confundir o realismo jurídico com o realismo filosófico clássico.',
+    'Pensar que estas correntes negam toda a importância da lei.',
+    'Ignorar a influência da jurisprudência dos interesses nos métodos de interpretação atuais.'
+  ],
+  artigos: ['art. 8.º do CC', 'art. 9.º do CC', 'art. 10.º do CC']
+};
+
+GUIAS.fil.dirmoral = {
+  sub: 'Direito e moral: critérios de distinção, a questão da lei injusta, o direito de resistência, a fórmula da injustiça extrema e os julgamentos pós-autoritários.',
+  ideia: 'Direito e moral são ordens normativas distintas, mas próximas. A distinção clássica aponta várias diferenças — exterioridade, coercibilidade, heteronomia —, nenhuma delas absoluta. O ponto crítico é a lei injusta: se uma lei é gravemente injusta, ainda é direito? Deve ser obedecida? A experiência dos regimes totalitários do século XX tornou esta questão concreta e levou a soluções intermédias entre o positivismo puro e o jusnaturalismo.',
+  conceitos: [
+    ['Exterioridade', 'O direito atende sobretudo às condutas externas; a moral às intenções. Mas o direito também valora intenções (dolo, boa-fé).'],
+    ['Coercibilidade', 'O direito pode ser imposto pela força organizada; a moral apela à consciência.'],
+    ['Heteronomia', 'O direito vincula independentemente da adesão do destinatário; a moral pressupõe autonomia.'],
+    ['Fórmula da injustiça extrema', 'A lei positiva prevalece em regra, mesmo quando injusta, por razões de segurança; mas deixa de valer quando a sua contradição com a justiça atinge um grau insuportável.'],
+    ['Direito de resistência', 'Faculdade de não obedecer a ordens que ofendam direitos e de repelir agressões pela força se a autoridade pública não puder intervir a tempo (art. 21.º da CRP).']
+  ],
+  regime: [
+    ['Moral no direito', 'O direito remete muitas vezes para conceitos morais: bons costumes (art. 280.º do CC), boa-fé (arts. 227.º e 762.º do CC), abuso do direito (art. 334.º do CC).', ''],
+    ['O juiz perante a lei injusta', 'O CC impede o juiz de afastar a lei com o pretexto de que o seu conteúdo é injusto ou imoral (art. 8.º do CC, n.º 2); a reação contra leis injustas passa, entre nós, sobretudo pelo controlo da constitucionalidade.', 'Uma opção claramente positivista do legislador civil.'],
+    ['Desobediência civil', 'Violação pública, não violenta e consciente de uma norma, para chamar a atenção para a sua injustiça, aceitando as consequências.', ''],
+    ['Julgamentos de transição', 'Após regimes autoritários, os tribunais confrontaram-se com atos praticados ao abrigo de leis injustas; a fórmula da injustiça extrema foi usada para recusar-lhes valor justificativo.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Critério', 'Direito', 'Moral'], linhas: [
+    ['Âmbito', 'Condutas externas (em regra)', 'Intenções e consciência'],
+    ['Sanção', 'Coerciva e organizada', 'Interna ou social difusa'],
+    ['Fonte', 'Heterónoma', 'Autónoma'],
+    ['Fim', 'Convivência e justiça', 'Perfeição pessoal']
+  ] },
+  exemplo: ['Um guarda de fronteira de um regime autoritário dispara sobre um cidadão desarmado que tenta fugir do país, cumprindo uma ordem legal que mandava impedir as fugas «a todo o custo». Anos depois, já em democracia, é julgado. Pode invocar a lei em vigor?',
+    'Na perspetiva positivista estrita, a ordem era direito válido à data e excluiria a ilicitude. Mas a fórmula da injustiça extrema recusa valor a normas que contradizem a justiça de forma insuportável, como a permissão de matar quem apenas quer sair do país.',
+    'Os tribunais que enfrentaram casos semelhantes afastaram a justificação baseada nessa norma, por violação manifesta de direitos humanos elementares. A questão continua a gerar debate, porque toca a proibição da retroatividade penal (art. 29.º da CRP) — um dos pontos onde direito e moral mais se tensionam.'],
+  erros: [
+    'Apresentar os critérios de distinção como absolutos.',
+    'Dizer que, para quem segue a fórmula da injustiça extrema, qualquer lei injusta deixa de ser direito.',
+    'Confundir desobediência civil com simples incumprimento da lei.'
+  ],
+  artigos: ['art. 8.º do CC', 'art. 21.º da CRP', 'art. 29.º da CRP', 'art. 280.º do CC', 'art. 334.º do CC']
+};
+
+GUIAS.fil.teorjust = {
+  sub: 'Teorias contemporâneas da justiça: utilitarismo, justiça como equidade (posição original, véu de ignorância, princípios da liberdade e da diferença), libertarismo e comunitarismo.',
+  ideia: 'Depois da Segunda Guerra Mundial, a pergunta pela sociedade justa regressou ao centro da filosofia política e jurídica. As respostas dividem-se: maximizar o bem-estar total (utilitarismo), escolher princípios equitativos que todos aceitariam em condições imparciais (justiça como equidade), proteger acima de tudo a liberdade e a propriedade (libertarismo), ou partir das comunidades e das suas conceções de bem (comunitarismo). Estes modelos ajudam a ler debates atuais sobre impostos, saúde ou direitos sociais.',
+  conceitos: [
+    ['Utilitarismo', 'É justa a ação ou instituição que produz a maior felicidade para o maior número; avalia-se pelas consequências.'],
+    ['Posição original e véu de ignorância', 'Situação hipotética em que as pessoas escolhem os princípios de justiça sem saber que lugar ocuparão na sociedade, garantindo imparcialidade.'],
+    ['Princípio da liberdade', 'Cada pessoa tem direito ao mais extenso sistema de liberdades básicas compatível com igual sistema para os outros; tem prioridade sobre o seguinte.'],
+    ['Princípio da diferença', 'As desigualdades económicas e sociais só se justificam se beneficiarem os menos favorecidos e estiverem ligadas a posições abertas a todos em igualdade de oportunidades.'],
+    ['Libertarismo', 'A justiça respeita os títulos legítimos: o que foi adquirido e transmitido de forma justa pertence ao titular; a redistribuição forçada viola a liberdade.']
+  ],
+  regime: [
+    ['Crítica ao utilitarismo', 'Pode justificar sacrificar direitos de uma minoria para benefício da maioria, por não levar a sério a distinção entre as pessoas.', ''],
+    ['Comunitarismo', 'Critica o sujeito «desenraizado» das teorias liberais: as pessoas formam-se em comunidades, e a justiça não pode ser neutra quanto ao bem.', ''],
+    ['Projeção constitucional', 'A CRP combina liberdades, igualdade de oportunidades e tarefas de correção das desigualdades (arts. 9.º, alínea d), e 81.º da CRP), próxima de um modelo de justiça social liberal.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Teoria', 'Critério de justiça', 'Crítica típica'], linhas: [
+    ['Utilitarismo', 'Maior bem-estar agregado', 'Sacrifica indivíduos'],
+    ['Justiça como equidade', 'Princípios escolhidos sob o véu de ignorância', 'Abstração excessiva'],
+    ['Libertarismo', 'Respeito pelos títulos legítimos', 'Ignora desigualdades de partida'],
+    ['Comunitarismo', 'Bem comum da comunidade', 'Risco de impor uma conceção de bem']
+  ] },
+  exemplo: ['O Governo propõe aumentar o imposto sobre os rendimentos mais altos para financiar bolsas para estudantes carenciados. Como avaliariam a medida as principais teorias?',
+    'Um utilitarista aprová-la-ia se o ganho de bem-estar dos estudantes superasse a perda dos contribuintes, o que é provável dada a utilidade marginal decrescente do rendimento. A justiça como equidade aprová-la-ia porque melhora a posição dos menos favorecidos e reforça a igualdade de oportunidades.',
+    'Um libertário criticá-la-ia como redistribuição forçada que viola títulos legítimos. A CRP consagra um sistema fiscal que visa a repartição justa dos rendimentos e da riqueza (art. 103.º da CRP), próximo das duas primeiras posições.'],
+  erros: [
+    'Confundir o princípio da diferença com igualdade absoluta de resultados.',
+    'Pensar que o utilitarismo protege necessariamente os direitos individuais.',
+    'Ignorar a prioridade da liberdade sobre o princípio da diferença na justiça como equidade.'
+  ],
+  artigos: ['art. 9.º da CRP', 'art. 81.º da CRP', 'art. 103.º da CRP']
+};
+
+GUIAS.fil.dirhum = {
+  sub: 'Direitos humanos: fundamentos (dignidade, natureza, consenso), universalidade e relativismo cultural, gerações de direitos e a sua positivação constitucional e internacional.',
+  ideia: 'Os direitos humanos são hoje o vocabulário comum da justiça política. Mas a sua fundamentação é discutida: decorrem da natureza humana, da dignidade, de um consenso histórico ou apenas da sua positivação em tratados e constituições? E são universais ou dependem das culturas? Compreender estas perguntas é importante para o jurista, porque a forma como se fundamentam os direitos influencia a forma como se interpretam e ponderam.',
+  conceitos: [
+    ['Dignidade da pessoa humana', 'Valor intrínseco de cada ser humano, que impede a sua instrumentalização e serve de fundamento aos direitos (art. 1.º da CRP).'],
+    ['Fundamento jusnaturalista', 'Os direitos existem antes do Estado, por pertencerem à natureza humana; o Estado apenas os reconhece.'],
+    ['Fundamento consensual ou histórico', 'Os direitos resultam de um acordo progressivo entre povos, consagrado em declarações e tratados após experiências de violação.'],
+    ['Universalismo e relativismo', 'Debate sobre se os direitos valem para todos os povos ou se refletem uma tradição ocidental que não pode ser imposta.'],
+    ['Gerações de direitos', 'Liberdades civis e políticas (primeira), direitos económicos, sociais e culturais (segunda), direitos de solidariedade, como ambiente e paz (terceira).']
+  ],
+  regime: [
+    ['Positivação', 'A CRP integra a Declaração Universal na interpretação dos direitos fundamentais (art. 16.º da CRP, n.º 2) e admite direitos fundamentais fora do catálogo constitucional (n.º 1).', 'Cláusula aberta dos direitos fundamentais.'],
+    ['Direitos e deveres', 'A linguagem dos direitos é criticada por esquecer os deveres e a comunidade; outras tradições preferem partir das obrigações recíprocas.', ''],
+    ['Inflação de direitos', 'A multiplicação de «direitos a tudo» pode banalizá-los e dificultar a sua proteção efetiva; daí a exigência de critérios de fundamentação.', '']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Geração', 'Exemplos', 'Papel do Estado'], linhas: [
+    ['1.ª', 'Vida, liberdade, expressão, voto', 'Abstenção e garantia'],
+    ['2.ª', 'Saúde, educação, segurança social', 'Prestação'],
+    ['3.ª', 'Ambiente, paz, desenvolvimento', 'Cooperação e solidariedade']
+  ] },
+  exemplo: ['Um Estado invoca a sua tradição cultural para justificar uma prática que restringe gravemente a liberdade das mulheres. Pode a comunidade internacional criticá-lo em nome dos direitos humanos?',
+    'O universalista responde que sim: a dignidade é igual em todos os seres humanos e não depende da cultura, pelo que certas práticas são inaceitáveis em qualquer lugar.',
+    'O relativista alerta contra impor padrões ocidentais. Uma posição intermédia distingue um núcleo universal (proibição de tortura, de escravatura, de discriminação grave) de modos legítimos de concretização variáveis. A ordem portuguesa adota uma leitura universalista, interpretando os direitos à luz da Declaração Universal (art. 16.º da CRP, n.º 2).'],
+  erros: [
+    'Confundir direitos humanos com direitos fundamentais positivados.',
+    'Tratar as gerações de direitos como sucessivas e substitutas.',
+    'Ignorar o debate sobre o fundamento ao interpretar direitos.'
+  ],
+  artigos: ['art. 1.º da CRP', 'art. 16.º da CRP', 'art. 18.º da CRP']
+};
+
+GUIAS.fil.interp = {
+  sub: 'Interpretação e argumentação: casos fáceis e difíceis, regras e princípios, a tese da resposta correta, ponderação, tópica e o caráter prudencial da decisão jurídica.',
+  ideia: 'Decidir um caso não é só subsumir factos a regras. Nos casos difíceis — quando as regras são vagas, contraditórias ou omissas —, o juiz recorre a princípios, pondera valores e argumenta. As teorias contemporâneas discutem se há uma única resposta correta, se o juiz cria direito ou se o descobre, e como garantir racionalidade numa decisão que envolve valorações. A tradição clássica chamava a esta arte prudência: o saber prático de encontrar o justo no caso concreto.',
+  conceitos: [
+    ['Regras e princípios', 'As regras aplicam-se em termos de «tudo ou nada»; os princípios têm peso e são ponderados, cedendo uns perante outros consoante o caso.'],
+    ['Casos difíceis', 'Casos em que as regras não dão uma solução clara, exigindo recurso a princípios e valorações.'],
+    ['Tese da resposta correta', 'Ideia de que, mesmo nos casos difíceis, existe uma resposta juridicamente correta, construída a partir da melhor interpretação do conjunto do direito (integridade).'],
+    ['Ponderação', 'Método de resolução de colisões entre princípios, avaliando o grau de satisfação de um e de afetação do outro, à luz da proporcionalidade.'],
+    ['Tópica', 'Raciocínio a partir de lugares comuns argumentativos (tópicos) aceites pela comunidade jurídica, orientado para o problema e não para a dedução sistemática.']
+  ],
+  regime: [
+    ['Fundamentação', 'A exigência constitucional de fundamentação das decisões judiciais (art. 205.º da CRP) obriga a tornar públicos e controláveis os argumentos usados.', ''],
+    ['Proporcionalidade', 'A ponderação entre direitos fundamentais é feita, no direito português, através do princípio da proporcionalidade (art. 18.º da CRP, n.º 2).', ''],
+    ['Interpretação legal', 'O CC fixa critérios mínimos: letra, pensamento legislativo, unidade do sistema, circunstâncias da elaboração e da aplicação, presunção de racionalidade do legislador (art. 9.º do CC).', '']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Há regra clara aplicável?', 'Caso fácil: subsunção.'],
+    ['A regra é vaga, omissa ou conflitua?', 'Caso difícil.'],
+    ['Que princípios estão em jogo?', 'Identificar e pesar.'],
+    ['Qual a solução mais coerente com o sistema?', 'Integridade e proporcionalidade.'],
+    ['A decisão está fundamentada?', 'Art. 205.º da CRP.']
+  ] },
+  exemplo: ['Um neto mata o avô para receber mais cedo a herança. A lei sucessória da época não previa expressamente que o homicida ficasse excluído da sucessão. Deve o neto herdar?',
+    'Uma leitura literal das regras sucessórias diria que sim. Mas a decisão pode apoiar-se num princípio do direito: ninguém pode beneficiar do seu próprio ilícito. Este é o exemplo clássico de caso difícil resolvido com recurso a princípios.',
+    'No direito português atual a questão está resolvida por regra expressa: o autor de homicídio doloso contra o autor da sucessão é incapaz de lhe suceder por indignidade (art. 2034.º do CC, alínea a)). A regra incorporou o princípio — o que mostra como os princípios acabam muitas vezes por se transformar em regras.'],
+  erros: [
+    'Tratar princípios como regras aplicáveis em «tudo ou nada».',
+    'Confundir ponderação com arbítrio judicial.',
+    'Esquecer o dever de fundamentação como garantia de racionalidade.'
+  ],
+  artigos: ['art. 9.º do CC', 'art. 18.º da CRP', 'art. 205.º da CRP', 'art. 2034.º do CC']
 };
 
 /* Matéria explicada — Direito Fiscal (texto original do LEXDESK) */
@@ -26329,6 +27091,8 @@ modsAtivos = function () {
 
 /* ---------- Novidades ---------- */
 var NOVIDADES = [
+  { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
+  { id: 'n-adm2', data: '2026-12-01', tit: 'Direito Administrativo reforçado', txt: 'Sete temas novos (função administrativa e discricionariedade, relações jurídicas administrativas, hierarquia e delegação, regulamentos, eficácia e execução do ato, contrato administrativo e responsabilidade civil do Estado), três casos práticos e 38 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-cons', data: '2026-12-01', tit: 'Nova cadeira: Direito do Consumo', txt: 'Dez temas (consumidor e direitos, informação, cláusulas contratuais gerais, práticas comerciais desleais, contratos à distância, venda de bens de consumo, imóveis e plataformas, serviços públicos essenciais, crédito ao consumo e tutela coletiva), três casos práticos e 58 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-leg-cons', data: '2026-12-01', tit: 'Mais 17 diplomas na legislação', txt: 'Entraram a Lei de Defesa do Consumidor, os serviços públicos essenciais, as cláusulas contratuais gerais, os contratos à distância, o DL n.º 84/2021, as práticas comerciais desleais, a resolução alternativa de litígios, o livro de reclamações, a ação popular e as ações coletivas, e ainda a Lei da Arbitragem Voluntária, a arbitragem tributária, o regime das contraordenações, o Código do Registo Comercial, o Código dos Contratos Públicos, a responsabilidade civil do Estado e o RJUE.', go: 'lei', bt: 'Abrir a legislação' },
   { id: 'n-leg-ue', data: '2026-11-30', tit: 'Regulamentos europeus de DIP na legislação', txt: 'Roma I, Roma II, Bruxelas I bis, regimes matrimoniais (2016/1103) e sucessões (650/2012) estão agora na legislação, em versão integral. As citações da matéria de Internacional Privado abrem diretamente o artigo.', go: 'lei', bt: 'Abrir a legislação' },
@@ -28138,7 +28902,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='8242333d8c37';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='b6b808053401';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
