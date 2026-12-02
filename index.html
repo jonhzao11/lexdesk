@@ -2442,6 +2442,17 @@ section.oa.oa-dash{display:grid;grid-template-columns:minmax(250px,300px) minmax
 @media (max-width:1000px){section.oa.oa-dash{grid-template-columns:1fr}.oa-dash .oa-c:first-child{max-width:420px;width:100%;justify-self:center}}
 html.dark .lei-nota{background:rgba(255,176,32,.09);color:#E6E9F0}html.dark .lei-nota-err{color:#F0A27E}
 
+/* ---------- ecrãs grandes (iMac, monitores externos): ocupar toda a largura ---------- */
+@media (min-width:1400px){
+  body.tn .main{max-width:none;padding-left:var(--wpad,40px);padding-right:var(--wpad,40px)}
+  :root{--wpad:clamp(32px,2.6vw,72px)}
+  body.tn .side{padding-left:var(--wpad)!important;padding-right:var(--wpad)!important}
+  body.tn .main>.topbar{right:calc(var(--wpad) - 8px)!important}
+  .bv-hd{width:calc(100% - 2 * var(--wpad))}
+  .gu-grid,.head:has(+ .gu-grid){width:100%;max-width:1480px;margin-left:auto;margin-right:auto}
+  .gu-grid{grid-template-columns:minmax(0,1fr) 320px}
+}
+
 </style>
 </head>
 <body>
@@ -28027,7 +28038,7 @@ function glAplicar(raiz) {
     c.__glh = c.innerHTML; c.setAttribute('data-gl-ok', '1'); var ctx = c.getAttribute('data-gl') || '';
     var usados = {}, nos = [], w = document.createTreeWalker(c, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
       var p = n.parentNode; if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
-      if (p.closest && p.closest('a,button,.gl,h1,h2,h3,dt,summary,textarea,input,select,[contenteditable],.gl-no')) return NodeFilter.FILTER_REJECT;
+      if (p.closest && p.closest('a,button,.gl,h1,h2,h3,dt,summary,textarea,input,select,label,[contenteditable],.gl-no')) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     } }), n;
     while ((n = w.nextNode())) nos.push(n);
@@ -31426,7 +31437,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='bc247e188ade';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='9b128be8c7ed';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
