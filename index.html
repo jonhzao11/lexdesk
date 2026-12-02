@@ -2451,6 +2451,14 @@ html.dark .lei-nota{background:rgba(255,176,32,.09);color:#E6E9F0}html.dark .lei
   .bv-hd{width:calc(100% - 2 * var(--wpad))}
   .gu-grid,.head:has(+ .gu-grid){width:100%;max-width:1480px;margin-left:auto;margin-right:auto}
   .gu-grid{grid-template-columns:minmax(0,1fr) 320px}
+  /* página de boas-vindas: sem margens laterais e secções mais largas */
+  body.bvp .main{padding-left:0!important;padding-right:0!important}
+  .bv-hero{width:min(1560px,calc(100% - 2 * var(--wpad)))}
+  .bv-hero-in{max-width:820px}
+  .bv-summary,.bv-apr,.bv-page-footer:not(.rf){width:min(1440px,calc(100% - 2 * var(--wpad)));max-width:none}
+  .bv-picker{width:min(1240px,calc(100% - 2 * var(--wpad)))}
+  .bv-como,.bv-faq,.bv-cta{max-width:1100px}
+  .rf-in,.rf-base{width:min(1440px,calc(100% - 2 * var(--wpad)))}
 }
 
 </style>
@@ -31437,7 +31445,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='9b128be8c7ed';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='e2b26e02c0ec';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
