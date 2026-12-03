@@ -9277,6 +9277,312 @@ var MAPAS = typeof MAPAS !== 'undefined' ? MAPAS : [];
     ]);
 })();
 
+/* ---------- MAPAS MENTAIS — bloco 2 (texto original do LEXDESK) ----------
+   Cada nó: [título, explicação, filhos (opcional), tema do guia (opcional)] */
+var MAPAS = typeof MAPAS !== 'undefined' ? MAPAS : [];
+(function () {
+  function M(id, d, titulo, sub, centro, ramos) { MAPAS.push({ id: id, d: d, titulo: titulo, sub: sub, centro: centro, ramos: ramos }); }
+
+  /* ======================= 7. FAMÍLIA E SUCESSÕES ======================= */
+  M('fam-bens-sucessoes', 'fam', 'Regimes de bens e sucessão por morte', 'Os regimes de bens, a administração e as dívidas do casal, o divórcio e a partilha, e toda a sucessão: chamamento, sucessão legítima, legítima e partilha da herança.',
+    ['Património da família', 'Duas perguntas guiam quase todas as hipóteses: durante o casamento, de quem são os bens e quem responde pelas dívidas? Na morte de alguém, quem é chamado à herança e quanto recebe cada um?'],
+    [
+      ['1. Regimes de bens', 'Determinam que bens são comuns e que bens são próprios de cada cônjuge.', [
+        ['Convenção antenupcial', 'Os nubentes podem escolher um dos regimes do Código ou combinar regras (art. 1698.º do CC), com limites: não podem regular a sucessão, alterar deveres conjugais ou paternais, mudar as regras de administração nem tornar comuns os bens que a lei declara incomunicáveis (art. 1699.º do CC). Faz-se por declaração perante o conservador ou escritura (art. 1710.º do CC) e é, em regra, imutável depois do casamento (art. 1714.º do CC).', null, 'conv'],
+        ['Regime supletivo', 'Sem convenção, ou sendo esta inválida ou ineficaz, vale a comunhão de adquiridos (art. 1717.º do CC).', null, 'regimes'],
+        ['Separação imperativa', 'Impõe-se a separação de bens a quem casa sem processo preliminar ou a quem já completou 60 anos (art. 1720.º do CC).', null, 'regimes'],
+        ['Comunhão de adquiridos', 'O regime mais frequente: o que se adquire a título oneroso durante o casamento é comum.', [
+          ['Bens próprios', 'Os que cada um já tinha ao casar, os recebidos depois por herança ou doação e os adquiridos por direito próprio anterior (art. 1722.º do CC), bem como os que os substituam (sub-rogação, art. 1723.º do CC).', null, 'regimes'],
+          ['Bens comuns', 'O produto do trabalho e os bens adquiridos na constância do casamento que não sejam próprios (art. 1724.º do CC).', null, 'regimes'],
+          ['Aquisições mistas', 'Bens pagos em parte com dinheiro próprio e em parte com dinheiro comum seguem a natureza da prestação mais valiosa, com compensação na partilha (art. 1726.º do CC).', null, 'regimes']
+        ], 'regimes'],
+        ['Comunhão geral', 'Torna comuns todos os bens presentes e futuros, salvo os incomunicáveis, como os recebidos com cláusula de incomunicabilidade, os direitos pessoais e as indemnizações por danos pessoais (arts. 1732.º e 1733.º do CC).', null, 'regimes'],
+        ['Separação de bens', 'Cada cônjuge conserva o domínio e a fruição de todos os seus bens e pode deles dispor livremente (art. 1735.º do CC).', null, 'regimes']
+      ], 'regimes'],
+
+      ['2. Administração e disposição', 'Quem pode gerir e vender os bens do casal.', [
+        ['Administração', 'Cada cônjuge administra os seus bens próprios e certos bens comuns (por exemplo, os proventos do seu trabalho); os restantes bens comuns são administrados por ambos (art. 1678.º do CC).', null, 'admin'],
+        ['Móveis', 'A alienação de móveis comuns de administração conjunta precisa do consentimento de ambos, salvo administração ordinária (art. 1682.º do CC).', null, 'admin'],
+        ['Imóveis e estabelecimento', 'Fora da separação de bens, alienar, onerar ou arrendar imóveis (próprios ou comuns) e o estabelecimento comercial exige consentimento de ambos (art. 1682.º-A, n.º 1, do CC). A casa de morada de família exige-o sempre, qualquer que seja o regime (n.º 2); o mesmo vale para dispor do direito ao arrendamento dessa casa (art. 1682.º-B do CC).', null, 'admin'],
+        ['Suprimento e sanções', 'O consentimento é especial para cada ato e pode ser suprido judicialmente (art. 1684.º do CC). A falta torna o ato anulável a pedido do cônjuge que não consentiu, em regra nos seis meses seguintes ao conhecimento e até três anos após o ato (art. 1687.º do CC).', null, 'admin']
+      ], 'admin'],
+
+      ['3. Dívidas do casal', 'Saber quem é responsável e que bens respondem.', [
+        ['Dívidas comunicáveis', 'Responsabilizam ambos as dívidas assumidas em conjunto ou por um deles com autorização do outro, as contraídas para os encargos normais da vida familiar, as contraídas pelo administrador em proveito comum e as do cônjuge comerciante no exercício do comércio, entre outras (art. 1691.º do CC).', null, 'divid'],
+        ['Dívidas próprias', 'As restantes, nomeadamente as contraídas sem consentimento fora daqueles casos e as resultantes de crimes ou responsabilidades pessoais (art. 1692.º do CC).', null, 'divid'],
+        ['Bens que respondem', 'Pelas dívidas comuns paga primeiro o património comum; se não chegar, qualquer dos cônjuges responde solidariamente com os seus bens próprios (art. 1695.º do CC); pelas próprias, os bens do devedor e, subsidiariamente, a sua meação (art. 1696.º do CC).', null, 'divid']
+      ], 'divid'],
+
+      ['4. Divórcio e partilha', 'O fim do casamento em vida.', [
+        ['Modalidades', 'Por mútuo consentimento, na conservatória ou no tribunal se faltar acordo sobre algum dos assuntos exigidos; sem consentimento de um dos cônjuges, sempre no tribunal (art. 1773.º do CC).', null, 'div'],
+        ['Fundamentos do divórcio litigioso', 'Separação de facto por um ano consecutivo, alteração grave das faculdades mentais há mais de um ano, ausência sem notícias por um ano e quaisquer factos que mostrem a rutura definitiva do casamento (art. 1781.º do CC).', null, 'div'],
+        ['Partilha', 'Os cônjuges recebem os bens próprios e a meação nos comuns, pagando primeiro as dívidas (art. 1689.º do CC). No divórcio, ninguém pode receber mais do que receberia em comunhão de adquiridos (art. 1790.º do CC).', null, 'div']
+      ], 'div'],
+
+      ['5. Abertura e chamamento à herança', 'O momento da morte desencadeia todo o fenómeno sucessório.', [
+        ['Abertura', 'A herança abre-se quando o autor morre e no lugar onde tinha o último domicílio (art. 2031.º do CC).', null, 'sucg'],
+        ['Títulos de vocação', 'A sucessão resulta da lei (legítima e legitimária), do testamento ou do contrato, este apenas nos casos admitidos (art. 2026.º do CC).', null, 'sucg'],
+        ['Capacidade e exclusão', 'Têm capacidade sucessória os que existam à data da abertura (art. 2033.º do CC), salvo indignidade (art. 2034.º do CC). O herdeiro legitimário pode ainda ser deserdado por testamento, com causa legal (art. 2166.º do CC).', null, 'indig'],
+        ['Quando o chamado falta', 'Representação: os descendentes ocupam o lugar de quem não pôde ou não quis aceitar (arts. 2039.º e 2042.º do CC). Transmissão: se o chamado morrer sem aceitar nem repudiar, o direito passa aos seus herdeiros (art. 2058.º do CC). Acrescer: a parte do que não aceita vai para os co-herdeiros (arts. 2137.º e 2301.º do CC).', null, 'chamam'],
+        ['Aceitação e repúdio', 'A aceitação não pode ser parcial, condicional ou a termo (art. 2054.º do CC), e o direito de aceitar caduca dez anos após o conhecimento do chamamento (art. 2059.º do CC). O repúdio tem a forma exigida para alienar a herança e retroage à abertura (arts. 2062.º e 2063.º do CC). Aceite a benefício de inventário, só os bens inventariados respondem pelos encargos (art. 2071.º do CC).', null, 'acei']
+      ], 'sucg'],
+
+      ['6. Sucessão legítima', 'Aplica-se quando o falecido não dispôs validamente dos bens.', [
+        ['Classes de sucessíveis', 'Por esta ordem: 1.ª cônjuge com descendentes; 2.ª cônjuge com ascendentes; 3.ª irmãos e sobrinhos; 4.ª restantes colaterais até ao 4.º grau; 5.ª Estado (art. 2133.º do CC). Uma classe afasta as seguintes (art. 2134.º do CC) e, dentro dela, o parente mais próximo afasta o mais afastado (art. 2135.º do CC).', null, 'sleg'],
+        ['Cônjuge e filhos', 'Partilha por cabeça, mas o cônjuge nunca recebe menos de um quarto da herança (art. 2139.º do CC).', null, 'sleg'],
+        ['Cônjuge e ascendentes', 'Dois terços para o cônjuge e um terço para os ascendentes (art. 2142.º do CC).', null, 'sleg']
+      ], 'sleg'],
+
+      ['7. Sucessão legitimária', 'A parte da herança de que o autor não pode dispor.', [
+        ['Herdeiros legitimários', 'Cônjuge, descendentes e ascendentes, pela ordem da sucessão legítima (art. 2157.º do CC).', null, 'legit'],
+        ['Quotas', 'Cônjuge sozinho: metade (art. 2158.º do CC). Cônjuge e filhos: dois terços; só filhos: metade se for um, dois terços se forem dois ou mais (art. 2159.º do CC). Cônjuge e ascendentes: dois terços; só ascendentes: metade (pais) ou um terço (avós e seguintes) (art. 2161.º do CC). Os netos recebem a legítima do pai ou mãe (art. 2160.º do CC).', null, 'legit'],
+        ['Cálculo', 'Soma-se o valor dos bens deixados, das doações feitas em vida e das despesas sujeitas a colação, e subtraem-se as dívidas da herança (art. 2162.º do CC).', null, 'legit'],
+        ['Inoficiosidade e redução', 'São inoficiosas as liberalidades que ofendam a legítima (art. 2168.º do CC) e reduzem-se pela ordem: disposições testamentárias a título de herança, legados e, por fim, doações em vida (art. 2171.º do CC).', null, 'imput'],
+        ['Colação', 'Os descendentes que concorram à herança restituem à massa, para igualar a partilha, o valor do que receberam em doação, salvo dispensa (arts. 2104.º e 2113.º do CC).', null, 'imput']
+      ], 'legit'],
+
+      ['8. Partilha da herança', 'Qualquer co-herdeiro pode exigir a partilha quando quiser (art. 2101.º do CC); faz-se extrajudicialmente, havendo acordo, ou por inventário (art. 2102.º do CC).', null, 'partilha']
+    ]);
+
+  /* ======================= 8. TRABALHO — CESSAÇÃO ======================= */
+  M('trab-cessacao', 'trab', 'Cessação do contrato de trabalho', 'Todas as formas de pôr fim ao contrato, os procedimentos que cada uma exige, as compensações e as consequências de um despedimento ilícito.',
+    ['Segurança no emprego', 'A Constituição garante a segurança no emprego e veda despedir sem justa causa ou por razões políticas e ideológicas (CRP, art. 53.º), e o Código do Trabalho só admite as formas de cessação que prevê (arts. 338.º e 340.º do CT). A pergunta é sempre: quem fez cessar o contrato, com que fundamento e com que procedimento?'],
+    [
+      ['1. Caducidade', 'O contrato extingue-se por um facto que não depende de uma decisão de despedir.', [
+        ['Causas', 'Verificação do termo, impossibilidade superveniente, absoluta e definitiva de prestar ou receber o trabalho, e reforma por velhice ou invalidez (art. 343.º do CT).', null, 'cess'],
+        ['Termo certo', 'Caduca se uma das partes comunicar por escrito que não quer renovar: o empregador com 15 dias e o trabalhador com 8 dias de antecedência (art. 344.º do CT).', null, 'termo'],
+        ['Termo incerto', 'O empregador comunica a cessação com 7, 30 ou 60 dias de antecedência, conforme o contrato tenha durado até seis meses, até dois anos ou mais (art. 345.º do CT).', null, 'termo'],
+        ['Reforma', 'Se o trabalhador reformado por velhice continuar ao serviço mais de 30 dias após o conhecimento da reforma, o contrato passa a ser a termo, com regras especiais (art. 348.º do CT).', null, 'cess']
+      ], 'cess'],
+
+      ['2. Revogação por acordo', 'As partes fazem cessar o contrato de comum acordo, por documento assinado por ambas (art. 349.º do CT). O trabalhador pode arrepender-se até ao sétimo dia, devolvendo a compensação, salvo se as assinaturas tiverem reconhecimento presencial (art. 350.º do CT).', null, 'cess'],
+
+      ['3. Despedimento por facto imputável ao trabalhador', 'O despedimento disciplinar, com justa causa.', [
+        ['Justa causa', 'Comportamento culposo tão grave que torna imediata e praticamente impossível manter a relação; avalia-se em concreto, com os exemplos do art. 351.º, n.º 2, do CT.', null, 'justa'],
+        ['Procedimento', 'Nota de culpa com os factos descritos (art. 353.º do CT), possível suspensão preventiva (art. 354.º do CT), 10 dias úteis para o trabalhador se defender (art. 355.º do CT), diligências de prova que ele requeira (CT, art. 356.º) e decisão escrita e fundamentada em 30 dias (art. 357.º do CT).', null, 'procdisc'],
+        ['Prazos disciplinares', 'Instaurar o procedimento nos 60 dias seguintes ao conhecimento e dentro do ano seguinte à infração (art. 329.º do CT).', null, 'disc'],
+        ['Invalidade do procedimento', 'Falta de nota de culpa, de resposta possível ou de decisão escrita e fundamentada torna o despedimento ilícito (art. 382.º do CT).', null, 'procdisc']
+      ], 'justa'],
+
+      ['4. Despedimentos por causas objetivas', 'Motivos ligados à empresa ou à inadaptação, sem culpa do trabalhador; dão direito a compensação.', [
+        ['Despedimento coletivo', 'Abrange pelo menos 2 ou 5 trabalhadores em três meses, por motivos de mercado, estruturais ou tecnológicos (art. 359.º do CT). Exige comunicação às estruturas representativas, fase de informação e negociação (arts. 360.º e 361.º do CT) e decisão individual com menção do motivo e da compensação (art. 363.º do CT). Compensação de 14 dias por ano (art. 366.º do CT).', null, 'cess'],
+        ['Extinção do posto de trabalho', 'Despedimento individual pelos mesmos motivos (art. 367.º do CT), desde que o motivo não seja culposo, a relação se torne praticamente impossível, não existam contratos a termo para as mesmas tarefas e não caiba despedimento coletivo (art. 368.º do CT); segue as comunicações e a decisão dos arts. 369.º a 371.º do CT.', null, 'cess'],
+        ['Inadaptação', 'Quando, após modificações no posto de trabalho e formação adequada, o trabalhador revela redução continuada de produtividade ou de qualidade (arts. 373.º a 375.º do CT); exige manutenção do nível de emprego (art. 380.º do CT) e confere compensação (art. 379.º do CT).', null, 'cess']
+      ], 'cess'],
+
+      ['5. Despedimento ilícito', 'Consequências quando o empregador não respeita a lei.', [
+        ['Fundamentos', 'Motivos políticos, ideológicos, étnicos ou religiosos, motivo declarado improcedente, falta do procedimento ou do parecer prévio nos casos de parentalidade (art. 381.º do CT).', null, 'justa'],
+        ['Reação', 'Suspensão preventiva em 5 dias úteis (art. 386.º do CT); impugnação do despedimento individual em 60 dias, por formulário próprio, e do coletivo em seis meses (arts. 387.º e 388.º do CT).', null, 'justa'],
+        ['Efeitos', 'Indemnização de todos os danos e reintegração (art. 389.º do CT), salários intercalares (art. 390.º do CT) ou, em alternativa à reintegração, indemnização de 15 a 45 dias por ano de antiguidade (art. 391.º do CT). Nas microempresas e cargos de direção, o empregador pode pedir a exclusão da reintegração (art. 392.º do CT).', null, 'justa']
+      ], 'justa'],
+
+      ['6. Cessação por iniciativa do trabalhador', 'O trabalhador também pode pôr fim ao contrato.', [
+        ['Resolução com justa causa', 'Cessação imediata por comportamento do empregador, como salários em atraso ou assédio (art. 394.º do CT), comunicada por escrito em 30 dias com os factos (art. 395.º do CT); dá direito a indemnização de 15 a 45 dias por ano (art. 396.º do CT). O empregador pode impugnar a resolução (art. 398.º do CT) e a resolução ilícita obriga o trabalhador a indemnizar (art. 399.º do CT).', null, 'saida'],
+        ['Denúncia', 'Sem necessidade de motivo, com aviso prévio de 30 ou 60 dias (art. 400.º do CT); faltando o aviso, o trabalhador paga o valor do período em falta (art. 401.º do CT).', null, 'saida'],
+        ['Abandono', 'Ausência que revela intenção de não regressar, presumida após 10 dias úteis sem comunicação; vale como denúncia, depois de comunicada por carta registada (art. 403.º do CT).', null, 'saida']
+      ], 'saida'],
+
+      ['7. Depois da cessação', 'Créditos e obrigações finais.', [
+        ['Documentos e instrumentos', 'O empregador entrega o certificado de trabalho e os documentos oficiais (art. 341.º do CT); o trabalhador devolve os instrumentos de trabalho (art. 342.º do CT).', null, 'cess'],
+        ['Prescrição', 'Os créditos de ambas as partes prescrevem um ano após o dia seguinte à cessação (art. 337.º do CT).', null, 'cess']
+      ], 'cess']
+    ]);
+
+  /* ======================= 9. COMERCIAL — SOCIEDADES ======================= */
+  M('com-sociedades', 'com', 'Sociedades comerciais', 'Noção e constituição, os quatro tipos societários e as diferenças de responsabilidade e organização, deliberações e vicissitudes da sociedade.',
+    ['Sociedade comercial', 'Uma sociedade é comercial quando tem por objeto atos de comércio e adota um dos tipos legais (art. 1.º, n.º 2, do CSC). O tipo escolhido decide quase tudo: quem responde pelas dívidas, como se divide o capital e que órgãos existem.'],
+    [
+      ['1. Noção e constituição', 'Do contrato ao registo.', [
+        ['Noção', 'Contrato pelo qual duas ou mais pessoas contribuem com bens ou serviços para desenvolverem em conjunto uma atividade económica (que não se limite a fruir bens), com o objetivo de dividirem os lucros (art. 980.º do CC). Admitem-se sociedades unipessoais.', null, 'nocao'],
+        ['Forma e conteúdo', 'Contrato escrito com assinaturas reconhecidas presencialmente, salvo se for exigida forma mais solene (art. 7.º do CSC), com os elementos obrigatórios do art. 9.º do CSC (sócios, tipo, firma, objeto, sede, capital, entradas).', null, 'const'],
+        ['Personalidade jurídica', 'Só nasce com o registo definitivo do contrato (art. 5.º do CSC).', null, 'pers'],
+        ['Antes do registo', 'Pela aparência de sociedade respondem solidária e ilimitadamente os que a criaram (art. 36.º do CSC); pelos negócios feitos em nome de sociedade de capitais ainda não registada respondem ilimitada e solidariamente os que neles agiram (art. 40.º do CSC).', null, 'const']
+      ], 'const'],
+
+      ['2. Sociedade em nome coletivo', 'Tipo personalista, assente na confiança entre sócios.', [
+        ['Responsabilidade', 'Cada sócio responde pela sua entrada e, além disso, pelas dívidas sociais, subsidiariamente em relação à sociedade e solidariamente com os outros sócios (art. 175.º do CSC).', null, 'tipos'],
+        ['Entradas e gerência', 'Admitem-se entradas em indústria (serviços), cujo valor deve constar do contrato (art. 176.º do CSC); em regra, todos os sócios são gerentes (art. 191.º do CSC).', null, 'tipos']
+      ], 'tipos'],
+
+      ['3. Sociedade por quotas', 'O tipo mais comum em Portugal.', [
+        ['Responsabilidade', 'Os sócios respondem solidariamente pelas entradas de todos; pelas dívidas sociais responde só o património da sociedade (art. 197.º do CSC), salvo cláusula de responsabilidade direta até certo montante (art. 198.º do CSC).', null, 'tipos'],
+        ['Capital e entradas', 'Capital livremente fixado, quotas de pelo menos 1 euro (arts. 201.º e 219.º do CSC); não se admitem entradas em indústria (art. 202.º do CSC).', null, 'capital'],
+        ['Transmissão e saída', 'A cessão de quotas a estranhos depende do consentimento da sociedade (art. 228.º do CSC); há exoneração do sócio em certas deliberações contra o seu voto (art. 240.º do CSC) e exclusão nos casos legais ou contratuais (art. 241.º do CSC).', null, 'saida'],
+        ['Órgãos', 'Os sócios deliberam sobre as matérias do art. 246.º do CSC; a gerência administra e representa (art. 252.º do CSC), não pode concorrer com a sociedade sem consentimento (art. 254.º do CSC) e pode ser destituída a todo o tempo (art. 257.º do CSC).', null, 'admin'],
+        ['Unipessoal', 'Pode ter um único sócio, pessoa singular ou coletiva, titular de todo o capital (art. 270.º-A do CSC).', null, 'tipos']
+      ], 'tipos'],
+
+      ['4. Sociedade anónima', 'Tipo capitalista, preparado para muitos sócios e para o mercado.', [
+        ['Responsabilidade', 'O capital divide-se em ações e cada acionista responde apenas pelo valor das ações que subscreveu (art. 271.º do CSC).', null, 'tipos'],
+        ['Capital', 'Mínimo de 50 000 euros (art. 276.º, n.º 5, do CSC).', null, 'capital'],
+        ['Estruturas de governo', 'Três modelos: conselho de administração e conselho fiscal; conselho de administração com comissão de auditoria e revisor; modelo germânico, com administração executiva, órgão geral de supervisão e revisor (art. 278.º do CSC). O conselho de administração tem a composição fixada no contrato, podendo haver administrador único em sociedades de menor capital (art. 390.º do CSC).', null, 'orgs'],
+        ['Preferência dos acionistas', 'Nos aumentos de capital em dinheiro, os acionistas têm preferência na subscrição das novas ações (art. 458.º do CSC).', null, 'capital']
+      ], 'tipos'],
+
+      ['5. Sociedade em comandita', 'Combina sócios comanditados, que respondem como os de uma sociedade em nome coletivo, e comanditários, que respondem apenas pela sua entrada (art. 465.º do CSC).', null, 'tipos'],
+
+      ['6. Deliberações dos sócios', 'Como os sócios decidem e quando a decisão é inválida.', [
+        ['Formas', 'Só as admitidas para cada tipo (art. 53.º do CSC); deliberações unânimes por escrito e assembleias universais dispensam formalidades (art. 54.º do CSC).', null, 'delib'],
+        ['Invalidades', 'Nulas: assembleia não convocada sem presença de todos, matérias subtraídas aos sócios, conteúdo contrário aos bons costumes ou a normas imperativas (art. 56.º do CSC). Anuláveis: violação da lei ou do contrato nos restantes casos e votos abusivos (art. 58.º do CSC), impugnáveis em 30 dias (art. 59.º do CSC). Ineficazes: falta de consentimento de sócio quando exigido (art. 55.º do CSC).', null, 'delib'],
+        ['Prova', 'As deliberações provam-se pelas atas (art. 63.º do CSC).', null, 'delib']
+      ], 'delib'],
+
+      ['7. Vicissitudes', 'Mudanças na estrutura e fim da sociedade.', [
+        ['Fusão, cisão e transformação', 'Reunião de sociedades numa só (art. 97.º do CSC), destaque ou divisão do património (art. 118.º do CSC) e mudança de tipo (art. 130.º do CSC).', null, 'socg'],
+        ['Dissolução e liquidação', 'Dissolução imediata (decurso do prazo, deliberação, realização do objeto, insolvência) ou administrativa (arts. 141.º e 142.º do CSC); depois, a sociedade entra em liquidação (art. 146.º do CSC).', null, 'socg'],
+        ['Perda de metade do capital', 'Obriga a convocar de imediato a assembleia para informar os sócios e tomar medidas (art. 35.º do CSC).', null, 'capital']
+      ], 'socg']
+    ]);
+
+  /* ======================= 10. DIREITOS REAIS — POSSE E AQUISIÇÃO ======================= */
+  M('reais-posse', 'reais', 'Posse e aquisição de direitos reais', 'Princípios dos direitos reais, a posse (noção, caracteres, efeitos e defesa), a usucapião, a acessão, a ocupação e o papel do registo.',
+    ['Direitos reais', 'Poderes diretos e imediatos sobre coisas, oponíveis a todos. Numa hipótese, perguntar: que direito está em causa, como foi adquirido, quem tem a posse e o que diz o registo?'],
+    [
+      ['1. Princípios', 'As regras que estruturam toda a matéria.', [
+        ['Tipicidade', 'Só existem os direitos reais previstos na lei; restrições criadas por negócio fora desses casos valem apenas como obrigações (art. 1306.º do CC).', null, 'princ'],
+        ['Consensualidade', 'Quando a coisa é determinada, a propriedade passa logo com o contrato, sem ser preciso entregá-la (art. 408.º do CC).', null, 'transm'],
+        ['Modos de aquisição', 'Os direitos reais adquirem-se por contrato, herança, usucapião, ocupação, acessão e outras vias legais (art. 1316.º do CC).', null, 'aquis']
+      ], 'princ'],
+
+      ['2. Posse', 'Poder de facto que se manifesta quando alguém atua como titular de um direito real (art. 1251.º do CC).', [
+        ['Corpus e animus', 'A posse exige o controlo material (corpus) e a intenção de agir como titular (animus); quem não tem essa intenção é mero detentor (art. 1253.º do CC). Na dúvida, presume-se possuidor quem exerce o poder de facto (art. 1252.º, n.º 2, do CC).', null, 'posse'],
+        ['Aquisição', 'Por prática reiterada e pública de atos materiais, tradição, constituto possessório ou inversão do título (arts. 1263.º e 1264.º do CC).', null, 'posse2'],
+        ['Caracteres', 'Titulada ou não titulada (art. 1259.º do CC), de boa ou má-fé (art. 1260.º do CC), pacífica ou violenta (art. 1261.º do CC), pública ou oculta (art. 1262.º do CC). Estes caracteres determinam os prazos de usucapião e os efeitos da posse.', null, 'posse'],
+        ['Perda', 'Por abandono, perda ou destruição da coisa, cedência a outrem, ou quando outra pessoa passa a possuir há mais de um ano (CC, art. 1267.º).', null, 'posse2']
+      ], 'posse'],
+
+      ['3. Efeitos da posse', 'Vantagens de quem possui.', [
+        ['Presunção de titularidade', 'O possuidor presume-se titular do direito, salvo registo anterior a favor de outrem (art. 1268.º do CC).', null, 'posse2'],
+        ['Frutos', 'Quem possui de boa-fé fica com os frutos colhidos enquanto ignorar que prejudica o direito alheio (art. 1270.º do CC).', null, 'posse2'],
+        ['Benfeitorias', 'O possuidor é indemnizado das benfeitorias necessárias e pode levantar as úteis ou receber o seu valor (art. 1273.º do CC); as voluptuárias só pode levantá-las o de boa-fé sem detrimento da coisa (art. 1275.º do CC).', null, 'posse2']
+      ], 'posse2'],
+
+      ['4. Defesa da posse', 'Meios próprios, mesmo contra o titular do direito.', [
+        ['Ações possessórias', 'Prevenção, perante ameaça de turbação ou esbulho (art. 1276.º do CC); manutenção, perante turbação, e restituição, perante esbulho (art. 1278.º do CC). Caducam se não forem propostas no ano seguinte ao facto ou ao seu conhecimento (art. 1282.º do CC).', null, 'posse2'],
+        ['Restituição provisória', 'Em caso de esbulho violento, sem audiência do esbulhador (art. 1279.º do CC).', null, 'posse2'],
+        ['Embargos de terceiro', 'O possuidor ofendido por penhora ou outra diligência judicial pode defender a sua posse por embargos (art. 1285.º do CC).', null, 'posse2']
+      ], 'posse2'],
+
+      ['5. Usucapião', 'Aquisição do direito pela posse mantida durante certo tempo (art. 1287.º do CC), com efeitos retroativos ao início da posse (art. 1288.º do CC).', [
+        ['Requisitos gerais', 'Posse pública e pacífica (ou desde que cesse a violência ou ocultação), pelo prazo legal. Não se adquirem por usucapião as servidões não aparentes nem os direitos de uso e habitação (art. 1293.º do CC). Os detentores precisam de inverter o título (art. 1290.º do CC).', null, 'aquis'],
+        ['Imóveis', 'Com título e registo: 10 anos de boa-fé ou 15 de má-fé, desde o registo (art. 1294.º do CC). Com registo da mera posse: 5 ou 10 anos (art. 1295.º do CC). Sem registo: 15 anos de boa-fé ou 20 de má-fé (art. 1296.º do CC).', null, 'aquis'],
+        ['Móveis', 'Sujeitos a registo: com título registado, 2 anos de boa-fé ou 4 de má-fé; sem registo, 10 anos (art. 1298.º do CC). Não sujeitos a registo: 3 anos com boa-fé e justo título, ou 6 anos em qualquer caso (art. 1299.º do CC).', null, 'aquis']
+      ], 'aquis'],
+
+      ['6. Acessão e ocupação', 'Outros modos originários de aquisição.', [
+        ['Acessão', 'União de uma coisa de um dono a outra de outro dono (art. 1325.º do CC). Na industrial imobiliária, quem constrói de boa-fé em terreno alheio adquire o terreno se a obra valer mais, pagando o valor anterior (art. 1340.º do CC); de má-fé, o dono pode exigir a demolição ou ficar com a obra (art. 1341.º do CC). Há regime próprio para o prolongamento de edifício em terreno vizinho (art. 1343.º do CC).', null, 'aquis'],
+        ['Ocupação e achamento', 'Adquirem-se por ocupação as coisas móveis sem dono ou abandonadas (art. 1318.º do CC); quem achar coisa perdida deve restituí-la ou anunciar o achado, adquirindo-a se o dono não aparecer no prazo legal (art. 1323.º do CC).', null, 'aquis']
+      ], 'aquis'],
+
+      ['7. Registo predial', 'Publicidade e segurança no comércio imobiliário.', [
+        ['Oponibilidade', 'O que está sujeito a registo só é oponível a terceiros a partir do registo (art. 5.º do Código do Registo Predial); em caso de dupla alienação, prevalece quem registou primeiro de boa-fé.', null, 'reg'],
+        ['Terceiros adquirentes de boa-fé', 'Quem adquiriu a título oneroso e registou antes da ação de nulidade ou anulação fica protegido se a ação não for proposta e registada em três anos (art. 291.º do CC).', null, 'terc']
+      ], 'reg']
+    ]);
+
+  /* ======================= 11. INTRODUÇÃO AO ESTUDO DO DIREITO ======================= */
+  M('ied-fontes', 'ied', 'Fontes, vigência, interpretação e aplicação da lei', 'A norma jurídica, as fontes e a sua hierarquia, a entrada em vigor e a revogação, a interpretação, a integração de lacunas, a aplicação no tempo e a tutela dos direitos.',
+    ['A lei aplicada ao caso', 'Perante um problema jurídico, o jurista segue sempre o mesmo caminho: encontrar a fonte aplicável, verificar se está em vigor, interpretá-la, integrar a lacuna se não houver norma e determinar a lei aplicável no tempo.'],
+    [
+      ['1. Norma jurídica', 'A unidade básica do Direito.', [
+        ['Características', 'Generalidade (dirige-se a uma categoria de pessoas), abstração (regula um número indeterminado de casos), imperatividade e coercibilidade (pode ser imposta pela força organizada).', null, 'norma'],
+        ['Estrutura', 'Previsão (a situação de facto descrita) e estatuição (a consequência jurídica).', null, 'norma'],
+        ['Imperativas e supletivas', 'As imperativas aplicam-se independentemente da vontade das partes; as supletivas só se aplicam se as partes nada estipularem em contrário (por exemplo, o regime de bens supletivo do art. 1717.º do CC).', null, 'norma']
+      ], 'norma'],
+
+      ['2. Fontes do Direito', 'Modos de formação e revelação das normas.', [
+        ['Fontes imediatas', 'As leis e as normas corporativas (art. 1.º do CC); estas não podem contrariar lei imperativa.', null, 'fontes'],
+        ['Usos e equidade', 'Os usos só valem quando a lei o determine e não contrariem a boa-fé (art. 3.º do CC); a equidade só nos casos do art. 4.º do CC.', null, 'fontes'],
+        ['Costume, jurisprudência e doutrina', 'O costume é discutido como fonte autónoma; a jurisprudência tem relevo próprio nos acórdãos de uniformização; a doutrina não é fonte, mas influencia a interpretação.', null, 'fontes'],
+        ['Direito internacional e da União', 'O direito internacional geral faz parte do direito português; as convenções vigoram após publicação; o direito da União aplica-se nos termos por ele definidos (art. 8.º da CRP).', null, 'fontes']
+      ], 'fontes'],
+
+      ['3. Hierarquia', 'As normas inferiores não podem contrariar as superiores.', [
+        ['Constituição', 'A validade das leis e dos demais atos do Estado depende da sua conformidade com a Constituição (art. 3.º, n.º 3, da CRP); as normas inconstitucionais são inválidas (art. 277.º da CRP).', null, 'fontes'],
+        ['Atos legislativos', 'Leis, decretos-leis e decretos legislativos regionais; leis de valor reforçado; proibição de atos não legislativos interpretarem ou modificarem leis com eficácia externa (art. 112.º da CRP).', null, 'fontes'],
+        ['Regulamentos', 'Subordinados à lei que executam.', null, 'fontes']
+      ], 'fontes'],
+
+      ['4. Vigência', 'Quando a lei começa e deixa de vigorar.', [
+        ['Publicação e vacatio legis', 'A lei só obriga depois de publicada no jornal oficial, decorrido o período fixado na própria lei ou em lei especial (art. 5.º do CC); a falta de publicação gera ineficácia (art. 119.º da CRP).', null, 'vig'],
+        ['Revogação', 'Expressa, tácita (por incompatibilidade) ou global (nova regulação de toda a matéria) (art. 7.º, n.º 2, do CC). A lei geral não revoga a especial, salvo intenção inequívoca (n.º 3), e, revogada a lei que revogara outra, esta não volta a vigorar (n.º 4).', null, 'vig'],
+        ['Caducidade', 'Leis temporárias deixam de vigorar no fim do prazo ou quando desaparece a realidade que regulavam (art. 7.º, n.º 1, do CC).', null, 'vig']
+      ], 'vig'],
+
+      ['5. Interpretação', 'Fixar o sentido e o alcance da norma (art. 9.º do CC).', [
+        ['Elementos', 'Literal (a letra é ponto de partida e limite), sistemático (a unidade do sistema), histórico (circunstâncias da elaboração) e teleológico (razão de ser da norma e condições do tempo da aplicação).', null, 'interp'],
+        ['Presunção de razoabilidade', 'Parte-se do princípio de que o legislador escolheu as melhores soluções e soube dizê-las (art. 9.º, n.º 3, do CC).', null, 'interp'],
+        ['Resultados', 'Declarativa, extensiva (a letra diz menos do que o espírito), restritiva (diz mais) e, excecionalmente, ab-rogante. As normas excecionais admitem interpretação extensiva, mas não analogia (art. 11.º do CC).', null, 'interp']
+      ], 'interp'],
+
+      ['6. Integração de lacunas', 'Quando não há norma para o caso.', [
+        ['Proibição de não julgar', 'O tribunal não pode abster-se de decidir com fundamento na falta ou obscuridade da lei (art. 8.º, n.º 1, do CC).', null, 'interp'],
+        ['Analogia', 'Aplica-se a norma do caso semelhante, quando procedam as mesmas razões (art. 10.º, n.os 1 e 2, do CC).', null, 'interp'],
+        ['Norma ad hoc', 'Na falta de caso análogo, o intérprete decide pela norma que criaria se legislasse dentro do espírito do sistema (art. 10.º, n.º 3, do CC).', null, 'interp'],
+        ['Limites', 'Não há analogia em normas excecionais (art. 11.º do CC) nem para criar crimes ou agravar penas (art. 29.º da CRP).', null, 'interp']
+      ], 'interp'],
+
+      ['7. Aplicação da lei no tempo', 'Qual a lei aplicável quando a lei muda.', [
+        ['Não retroatividade', 'A lei só dispõe para o futuro; mesmo retroativa, presumem-se ressalvados os efeitos já produzidos (art. 12.º, n.º 1, do CC).', null, 'aplt'],
+        ['Factos e conteúdo de relações', 'Leis sobre validade ou efeitos de factos aplicam-se a factos novos; leis sobre o conteúdo de relações abstraindo dos factos que lhes deram origem aplicam-se às relações já existentes (art. 12.º, n.º 2, do CC).', null, 'aplt'],
+        ['Leis interpretativas', 'Integram-se na lei interpretada, salvo efeitos já produzidos por cumprimento, sentença transitada ou transação (art. 13.º do CC).', null, 'aplt'],
+        ['Limites constitucionais', 'Proibição de leis restritivas de direitos com efeito retroativo (art. 18.º, n.º 3, da CRP) e de retroatividade penal desfavorável (art. 29.º da CRP).', null, 'aplt']
+      ], 'aplt'],
+
+      ['8. Tutela dos direitos', 'Em regra, a tutela é pública, através dos tribunais; a autotutela é excecional.', [
+        ['Ação direta', 'Recurso à força para proteger ou realizar um direito próprio, quando seja indispensável por não haver tempo de recorrer aos meios normais (art. 336.º do CC).', null, 'tutela'],
+        ['Legítima defesa', 'Afastar agressão atual e ilícita quando não seja possível pelos meios normais (art. 337.º do CC).', null, 'tutela'],
+        ['Estado de necessidade', 'Destruir coisa alheia para afastar perigo atual de dano manifestamente superior (art. 339.º do CC).', null, 'tutela']
+      ], 'tutela']
+    ]);
+
+  /* ======================= 12. PROCESSO EXECUTIVO ======================= */
+  M('pex-execucao', 'pex', 'Ação executiva para pagamento de quantia certa', 'Do título executivo ao pagamento: requisitos, formas de processo, penhora, oposições, concurso de credores, venda e extinção.',
+    ['Execução', 'A ação executiva serve para obter, pela força, a realização de uma prestação já reconhecida num título (art. 10.º do CPC). Sem título não há execução; com ele, o processo avança pela penhora, venda e pagamento, com momentos próprios para o executado se defender.'],
+    [
+      ['1. Pressupostos', 'O que é preciso para executar.', [
+        ['Título executivo', 'Só podem servir de base à execução as sentenças condenatórias, as escrituras e documentos autenticados que constituam ou reconheçam uma obrigação, os títulos de crédito e os documentos a que lei especial atribua força executiva (art. 703.º do CPC).', null, 'titulo'],
+        ['Obrigação certa, exigível e líquida', 'Se não o for perante o título, a execução começa pelas diligências para a tornar certa, exigível e líquida (art. 713.º do CPC).', null, 'obrig'],
+        ['Objeto', 'Respondem todos os bens penhoráveis do devedor que, pela lei substantiva, garantem a dívida (art. 735.º do CPC).', null, 'penh']
+      ], 'titulo'],
+
+      ['2. Forma do processo', 'Ordinária ou sumária (art. 550.º do CPC).', [
+        ['Sumária', 'Para títulos mais seguros (decisões judiciais ou arbitrais que não devam ser executadas no próprio processo, requerimentos de injunção com fórmula executória, títulos extrajudiciais de obrigação vencida garantida por hipoteca ou penhor, ou de valor reduzido). A penhora faz-se antes da citação e o executado é citado depois, podendo deduzir embargos e oposição à penhora em 20 dias (art. 856.º do CPC).', null, 'formas'],
+        ['Ordinária', 'Nos restantes casos: o processo vai ao juiz para despacho liminar, que pode rejeitar o pedido se for evidente que não há título ou que este não basta ou ocorram exceções dilatórias insupríveis, e o executado é citado antes da penhora (art. 726.º do CPC).', null, 'formas']
+      ], 'formas'],
+
+      ['3. Início e intervenientes', 'Como arranca o processo.', [
+        ['Requerimento executivo', 'Identifica as partes, o título, a quantia e os bens a penhorar, quando conhecidos (art. 724.º do CPC).', null, 'geral'],
+        ['Agente de execução', 'Pratica as diligências que não cabem ao juiz ou à secretaria: citações, notificações, penhoras, vendas e pagamentos (art. 719.º do CPC).', null, 'geral']
+      ], 'geral'],
+
+      ['4. Oposição à execução (embargos)', 'A defesa do executado quanto à própria execução.', [
+        ['Prazo', '20 dias a contar da citação; se o fundamento for superveniente, a contar do seu conhecimento (art. 728.º do CPC).', null, 'opos'],
+        ['Fundamentos', 'Contra sentença, só os do art. 729.º do CPC (inexistência ou inexequibilidade do título, falsidade, falta de pressupostos, factos extintivos posteriores ao encerramento da discussão, entre outros). Contra outros títulos, também qualquer fundamento que se pudesse invocar na ação declarativa (art. 731.º do CPC).', null, 'opos'],
+        ['Efeitos', 'Os embargos só suspendem a execução se houver caução, impugnação da assinatura de documento particular com princípio de prova, ou noutros casos previstos (art. 733.º do CPC).', null, 'opos'],
+        ['Responsabilidade do exequente', 'Procedendo a oposição, o exequente imprudente responde pelos danos causados e paga multa (art. 858.º do CPC).', null, 'opos']
+      ], 'opos'],
+
+      ['5. Penhora', 'Apreensão judicial dos bens que vão pagar a dívida.', [
+        ['Bens impenhoráveis', 'Absolutamente: coisas inalienáveis, bens do domínio público, objetos de culto, bens essenciais à economia doméstica, entre outros (art. 736.º do CPC). Relativamente: certos bens públicos e instrumentos de trabalho indispensáveis (art. 737.º do CPC). Parcialmente: dois terços da parte líquida de salários e pensões, com limites mínimo e máximo (art. 738.º do CPC).', null, 'impenh'],
+        ['Ordem', 'Começa pelos bens de mais fácil realização e adequados ao montante do crédito (art. 751.º do CPC).', null, 'penh'],
+        ['Como se faz', 'Imóveis: comunicação ao registo predial (art. 755.º do CPC). Móveis não sujeitos a registo: apreensão efetiva e remoção para depósito (art. 764.º do CPC). Créditos: o devedor do executado é notificado de que deve pagar ao agente de execução e não ao seu credor (art. 773.º do CPC).', null, 'penh'],
+        ['Oposição à penhora', 'Com fundamento na inadmissibilidade dos bens penhorados, na extensão excessiva ou na penhora de bens que não deviam responder (art. 784.º do CPC), em 10 dias após a notificação (art. 785.º do CPC). Terceiros lesados usam embargos de terceiro.', null, 'defesa']
+      ], 'penh'],
+
+      ['6. Concurso de credores', 'Outros credores com garantia sobre os bens.', [
+        ['Citações', 'Concluída a penhora, são citados o cônjuge (em certos casos), os credores com garantia real registada ou conhecida e as Finanças e a Segurança Social (art. 786.º do CPC).', null, 'concurso'],
+        ['Reclamação', 'Só reclama quem tem garantia real sobre os bens penhorados, com base em título exequível (art. 788.º do CPC); a graduação define a ordem de pagamento.', null, 'concurso']
+      ], 'concurso'],
+
+      ['7. Venda e pagamento', 'Converter os bens em dinheiro e pagar.', [
+        ['Modalidades de venda', 'Propostas em carta fechada, mercados regulamentados, venda direta, negociação particular, estabelecimento de leilões, depósito público e leilão eletrónico (art. 811.º do CPC). Decide o agente de execução, ouvidas as partes (art. 812.º do CPC); imóveis vendem-se, em regra, por propostas em carta fechada (art. 816.º do CPC).', null, 'venda'],
+        ['Pagamento', 'Entrega de dinheiro, adjudicação dos bens, consignação de rendimentos ou produto da venda; admite-se pagamento em prestações (art. 795.º do CPC).', null, 'venda'],
+        ['Extinção', 'Pelo pagamento voluntário, pela liquidação e pagamentos efetuados ou noutros casos previstos (art. 849.º do CPC).', null, 'venda']
+      ], 'venda']
+    ]);
+})();
+
 /* ---------- TEORIA GERAL DO DIREITO CIVIL: casos práticos com resolução-modelo e questões (texto original do LEXDESK) ---------- */
 (function () {
   function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'tgdc', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
@@ -32160,6 +32466,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mapas2', data: '2026-12-03', tit: 'Mais seis mapas mentais', txt: 'A secção Mapas mentais passa a ter doze mapas aprofundados: juntam-se os regimes de bens e a sucessão por morte, a cessação do contrato de trabalho, as sociedades comerciais, a posse e a aquisição de direitos reais, as fontes e a interpretação da lei, e a ação executiva para pagamento de quantia certa.' },
   { id: 'n-mapas', data: '2026-12-03', tit: 'Nova secção: Mapas mentais', txt: 'Seis mapas aprofundados em árvore (teoria da infração penal, vícios e invalidades do negócio, responsabilidade civil, não cumprimento das obrigações, poder político e fiscalização da constitucionalidade, e do ato administrativo à impugnação), com artigos ligados, atalhos para os guias e modo «Testar-me». Os mapas do processo penal e do processo declarativo passam também a estar reunidos nesta secção.' },
   { id: 'n-notas-ct-cpp', data: '2026-12-03', tit: 'Notas LEXDESK ao Código do Trabalho e ao Código de Processo Penal', txt: 'Os 81 artigos do Código do Trabalho e os 81 do Código de Processo Penal mais usados na matéria e nos casos práticos têm agora explicação própria, erro frequente em exame e ligações para artigos relacionados, visíveis na Legislação.' },
   { id: 'n-dev-b3', data: '2026-12-03', tit: 'Mais hipóteses desenvolvidas: Processual Penal, Trabalho, Comercial e Introdução ao Estudo do Direito', txt: 'Com este terceiro bloco, as doze disciplinas nucleares passam a ter 15 questões desenvolvidas no nível Intermédio e 15 no Avançado (mais 88 hipóteses práticas), todas também em Verdadeiro ou falso.' },
@@ -34062,7 +34369,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='57e4841a9150';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='011da59031dc';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
