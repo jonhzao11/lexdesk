@@ -2472,6 +2472,51 @@ html.dark .lei-nota{background:rgba(255,176,32,.09);color:#E6E9F0}html.dark .lei
 .opt.vf .lt{font-weight:800}
 .ex-vf-chip{background:#EEF2FF!important;color:#3730A3!important}
 .ex-dif-nota{font-size:12px;color:var(--muted);line-height:1.5}
+/* ---------- Mapas mentais ---------- */
+.mm-fil{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.mm-fil .chip{cursor:pointer;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;padding:6px 12px}
+.mm-fil .chip.on{background:#7B1E2B;border-color:#7B1E2B;color:#fff}
+.mm-h2{font-size:17px;margin:18px 0 10px}
+.mm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.mm-card{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:16px;border:1px solid var(--line);transition:transform .18s,border-color .18s}
+.mm-card:hover{transform:translateY(-2px);border-color:#C9A45C}
+.mm-card b{font-size:15.5px;line-height:1.25}
+.mm-cs{font-size:13px;color:#5B6170;line-height:1.45}
+.mm-cn{font-size:12px;color:#8A7B62;margin-top:auto;padding-top:4px}
+.mm-pr{background:linear-gradient(180deg,#fff,#F7F4EE)}
+.mm-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.mm-dica{background:#FBF6EC;border:1px solid #EADFC6;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:0 0 12px}
+.mm-c{background:linear-gradient(135deg,#0F1B3D,#24345E);color:#fff;border-radius:18px;padding:18px 20px;margin-bottom:14px}
+.mm-c h2{margin:2px 0 6px;color:#fff;font-size:21px}.mm-c p{margin:0;font-size:14.5px;line-height:1.6;color:#E6E9F2}
+.mm-c .gu-k{color:#E8C76A}.mm-c .lei-lk{color:#F3D98B}
+.mm-rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr));gap:14px;align-items:start}
+.mm-r{padding:16px 16px 12px;border-top:4px solid var(--mmc,#7B1E2B)}
+.mm-rh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mm-rh h3{margin:0;font-size:16.5px;color:var(--mmc,#7B1E2B)}
+.mm-rx{font-size:14px;color:#3F4656;margin:6px 0 8px;line-height:1.55}
+.mm-fs{display:flex;flex-direction:column;gap:6px}
+.mm-n{border:1px solid #ECE7DE;border-radius:12px;background:#fff}
+.mm-n>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;font-weight:700;font-size:14px;line-height:1.3}
+.mm-n>summary::-webkit-details-marker{display:none}
+.mm-n>summary::before{content:'›';font-size:16px;color:var(--mmc,#7B1E2B);transition:transform .15s;margin-right:2px}
+.mm-n[open]>summary::before{transform:rotate(90deg)}
+.mm-n>summary span{flex:1}
+.mm-n>summary em{font-style:normal;font-size:11.5px;font-weight:700;color:#8A7B62;background:#F5F1EA;border-radius:999px;padding:2px 8px}
+.mm-folha>summary::before{content:'•'}
+.mm-folha[open]>summary::before{transform:none}
+.mm-b{padding:0 12px 10px 24px}
+.mm-b .mm-x{margin:0 0 6px;font-size:13.5px;line-height:1.6;color:#3F4656}
+.mm-l2{background:#FCFBF8}.mm-l3{background:#fff}
+.mm-gu{font-size:12.5px;margin:0 0 6px;display:inline-block}
+.mm-rv{display:none;font-size:12.5px;margin:0 0 6px}
+.mm-teste .mm-x{display:none}
+.mm-teste .mm-rv{display:inline-block}
+.mm-teste .mm-vis>.mm-x{display:block}
+.mm-out{margin-top:22px}
+@media (max-width:900px){.mm-rs{grid-template-columns:1fr}}
+@media (max-width:600px){.mm-c{padding:16px}.mm-r{padding:14px 12px 10px}.mm-b{padding:0 8px 8px 14px}.mm-n>summary{padding:9px 10px}.mm-grid{grid-template-columns:1fr}}
+@media print{.mm-bar,.mm-out,.mm-rv,.mm-gu,.mm-dica{display:none!important}.mm-teste .mm-x{display:block!important}.mm-r{break-inside:avoid;box-shadow:none}.mm-rs{grid-template-columns:1fr 1fr}.mm-c{background:#fff!important;color:#000;border:2px solid #0F1B3D}.mm-c h2,.mm-c p{color:#000}}
+.mm-gu{white-space:nowrap}
 
 </style>
 </head>
@@ -8875,6 +8920,361 @@ var CASOS_MODELO = {
       ['Não. A interpretação parte da letra, mas deve reconstituir o pensamento legislativo, tendo em conta a unidade do sistema e as circunstâncias da norma (art. 9.º, n.º 1, do CC). A razão de ser da proibição é a higiene e a tranquilidade dos clientes, que não ficam afetadas pelo cão-guia, animal treinado e indispensável à mobilidade do invisual. Há, por isso, que restringir o alcance da palavra «animais» (interpretação restritiva), excluindo os cães de assistência. A unidade do sistema confirma-o: existe legislação especial que garante o acesso de pessoas com deficiência acompanhadas de cães de assistência a locais públicos, e o princípio da igualdade proíbe a discriminação em razão da deficiência (art. 13.º da CRP). A lei especial prevalece sobre a geral.'],
       ['O juiz não se pode abster de julgar com fundamento em falta ou obscuridade da lei (art. 8.º, n.º 1, do CC). Perante uma lacuna, deve aplicar a norma que regula casos análogos, existindo analogia quando as razões que justificam a regra do caso previsto valem também para o omisso (CC, art. 10.º/1 e 2) — por exemplo, regras do arrendamento ou da prestação de serviços, consoante o que prevaleça no contrato. Na falta de caso análogo, decide pela regra que ele próprio criaria se legislasse de acordo com o espírito do sistema (n.º 3). Note-se que o contrato atípico é válido ao abrigo da liberdade contratual (art. 405.º), aplicando-se primeiro o que as partes estipularam.'],
       ['No topo está a Constituição, a que todas as normas devem conformidade (art. 3.º, n.º 3, e art. 277.º da CRP). O direito internacional geral faz parte do direito português e as convenções regularmente ratificadas vigoram após publicação (CRP, art. 8.º/1 e 2); o direito da União vale internamente nos termos que ele próprio define, com primado (art. 8.º/4). Seguem-se os atos legislativos — leis, decretos-leis e decretos legislativos regionais (art. 112.º, n.º 1), com as leis de valor reforçado em posição especial (n.º 3) — e, abaixo, os regulamentos, que não podem contrariar a lei. O Código Civil considera fontes imediatas as leis e as normas corporativas (art. 1.º), e os usos só valem quando a lei o determine (art. 3.º). O costume não é referido como fonte no CC, mas grande parte da doutrina admite-o como fonte autónoma, sobretudo no direito internacional e constitucional. A jurisprudência e a doutrina são fontes mediatas, de grande relevância prática (incluindo os acórdãos uniformizadores), e a equidade só é critério de decisão nos casos do art. 4.º.']]);
+})();
+
+/* ---------- MAPAS MENTAIS — bloco 1 (texto original do LEXDESK) ----------
+   Cada nó: [título, explicação, filhos (opcional), tema do guia (opcional)] */
+var MAPAS = typeof MAPAS !== 'undefined' ? MAPAS : [];
+(function () {
+  function M(id, d, titulo, sub, centro, ramos) { MAPAS.push({ id: id, d: d, titulo: titulo, sub: sub, centro: centro, ramos: ramos }); }
+
+  /* ======================= 1. PENAL — TEORIA DA INFRAÇÃO ======================= */
+  M('pen-infracao', 'pen', 'Teoria da infração penal', 'O método de análise de qualquer hipótese de Direito Penal: ação, tipicidade, ilicitude, culpa e punibilidade, com as formas especiais do crime.',
+    ['Crime', 'Facto humano voluntário, típico, ilícito, culposo e punível. Numa hipótese, analisam-se os degraus por esta ordem: se falhar um, não se passa ao seguinte (exceto para apurar responsabilidade por negligência ou formas atenuadas).'],
+    [
+      ['1. Ação', 'Primeiro filtro: só há crime se existir um comportamento humano dominado ou dominável pela vontade.', [
+        ['O que não é ação', 'Ficam de fora os movimentos reflexos, os atos praticados em estado de inconsciência (sono, desmaio, crise epilética) e os movimentos provocados por força física irresistível de terceiro (vis absoluta). Nestes casos falta logo o primeiro elemento do crime.'],
+        ['Ação e omissão', 'O crime pode resultar de um fazer ou de um não fazer. Nos crimes omissivos puros, a lei descreve diretamente a omissão (por exemplo, a omissão de auxílio, art. 200.º do CP). Nos omissivos impuros, imputa-se a quem não agiu um resultado descrito para a ação.', [
+          ['Dever de garante', 'A omissão só equivale à ação quando o omitente tinha o dever jurídico pessoal de evitar o resultado (art. 10.º, n.º 2, do CP). As fontes tradicionais são a lei, o contrato ou a assunção voluntária de funções de proteção, a ingerência (criação anterior do perigo) e as comunidades estreitas de vida ou de perigo.', null, 'omis'],
+          ['Atenuação', 'Na comissão por omissão, a pena pode ser especialmente atenuada (art. 10.º, n.º 3, do CP).', null, 'omis']
+        ], 'omis'],
+        ['Pessoas coletivas', 'Em regra, só as pessoas singulares respondem penalmente; as pessoas coletivas respondem nos crimes indicados na lei, quando o facto seja praticado em seu nome e no seu interesse por quem nelas ocupe posição de liderança, ou por quem atue sob a sua autoridade por violação dos deveres de vigilância (art. 11.º do CP).']
+      ], 'facto'],
+
+      ['2. Tipicidade', 'O facto tem de corresponder à descrição legal de um crime: tipo objetivo (o que acontece no mundo) e tipo subjetivo (o que se passa na cabeça do agente).', [
+        ['Tipo objetivo', 'Identificar quem age, o que faz, sobre que objeto e, quando o tipo o exige, o evento que se segue à conduta.', [
+          ['Crimes de resultado e de mera atividade', 'Nos primeiros, o tipo exige um evento separado da conduta (a morte, no homicídio); nos segundos, basta a conduta (a condução sob o efeito do álcool).'],
+          ['Crimes de dano e de perigo', 'Os de dano exigem lesão do bem jurídico; os de perigo bastam-se com a sua colocação em perigo, concreto (que tem de ser provado no caso) ou abstrato (presumido pela lei).']
+        ], 'facto'],
+        ['Imputação objetiva do resultado', 'Não basta que a conduta seja condição do resultado: é preciso que lhe seja objetivamente imputável.', [
+          ['Causalidade adequada', 'Ponto de partida legal: a ação tem de ser idónea, segundo a experiência comum, para produzir o resultado (art. 10.º, n.º 1, do CP).', null, 'imp'],
+          ['Teoria do risco', 'O resultado imputa-se a quem criou ou aumentou um risco não permitido que se concretizou nesse resultado. Excluem a imputação: a diminuição do risco, o risco permitido (tráfego rodoviário regular), o comportamento lícito alternativo que teria levado ao mesmo resultado, o resultado fora do âmbito de proteção da norma e a autocolocação em perigo livre e consciente da vítima.', null, 'imp']
+        ], 'imp'],
+        ['Tipo subjetivo', 'Em regra, só é punido o facto doloso; a negligência só nos casos que a lei prevê (art. 13.º do CP).', [
+          ['Dolo', 'Conhecimento e vontade de realizar o facto típico (art. 14.º do CP). Direto: o agente quer o facto. Necessário: o facto é consequência inevitável do que quer. Eventual: representa o facto como possível e conforma-se com ele.', null, 'facto'],
+          ['Negligência', 'Violação do dever objetivo de cuidado que o agente era capaz de cumprir (art. 15.º do CP). Consciente: prevê o resultado mas confia que não ocorrerá. Inconsciente: nem sequer o prevê.', null, 'facto'],
+          ['Fronteira dolo eventual / negligência consciente', 'Ambos representam o resultado como possível. Decide a atitude perante ele: quem se conforma age com dolo eventual; quem confia seriamente que não acontecerá age com negligência consciente.', null, 'facto']
+        ], 'facto'],
+        ['Erro sobre o tipo', 'Quem desconhece um elemento do tipo (pensa disparar sobre um animal e atinge uma pessoa) não age com dolo (art. 16.º, n.º 1, do CP), podendo responder por negligência (n.º 3).', [
+          ['Error in persona', 'Confusão sobre a identidade de um objeto equivalente: é irrelevante, responde-se pelo crime doloso consumado.', null, 'erro'],
+          ['Aberratio ictus', 'Desvio do golpe para outro objeto: segundo a solução maioritária, tentativa quanto ao visado e negligência quanto ao atingido.', null, 'erro']
+        ], 'erro']
+      ], 'facto'],
+
+      ['3. Ilicitude', 'O facto típico presume-se ilícito, salvo se uma causa de justificação o autorizar; a ilicitude afere-se pela ordem jurídica no seu todo (art. 31.º do CP).', [
+        ['Legítima defesa', 'Afastar uma agressão atual e ilícita a interesses do agente ou de terceiro, usando o meio necessário (art. 32.º do CP).', [
+          ['Requisitos', 'Agressão atual (iminente ou em curso), ilícita (não precisa de ser culposa, pelo que vale contra inimputáveis), necessidade do meio, e vontade de defesa. Não se exige proporcionalidade entre bens, mas a doutrina admite restrições ético-sociais (agressões de crianças, bagatelas, provocação).', null, 'just'],
+          ['Excesso', 'Se o meio excede o necessário, o facto é ilícito, com pena especialmente atenuável; fica isento de pena quem se excedeu por perturbação, medo ou susto que não lhe possam ser censurados (art. 33.º do CP).', null, 'just']
+        ], 'just'],
+        ['Direito de necessidade', 'Sacrificar um interesse para afastar um perigo atual que ameaça outro sensivelmente superior, desde que o perigo não tenha sido criado voluntariamente pelo agente (salvo para proteger terceiro) e seja razoável impor o sacrifício (art. 34.º do CP).', null, 'just'],
+        ['Conflito de deveres', 'Quem cumpre um dever de valor igual ou superior ao que sacrifica age licitamente; o dever de obediência hierárquica termina onde a ordem conduza a um crime (art. 36.º do CP).', null, 'just'],
+        ['Consentimento', 'Exclui a ilicitude quando incida sobre interesses livremente disponíveis e o facto não ofenda os bons costumes; tem de ser sério, livre e esclarecido, prestado por quem tenha mais de 16 anos e discernimento, e é revogável até à execução (art. 38.º do CP). Admite-se o consentimento presumido (art. 39.º do CP).', null, 'just'],
+        ['Legítima defesa putativa', 'Quem supõe erradamente uma situação de defesa (legítima defesa putativa) não age com dolo (art. 16.º, n.º 2, do CP), respondendo, quando muito, por negligência.', null, 'erro']
+      ], 'just'],
+
+      ['4. Culpa', 'Juízo de censura pessoal: exigia-se ao agente, naquelas circunstâncias, uma conduta diferente, que ele estava em condições de adotar.', [
+        ['Imputabilidade', 'Capacidade de avaliar a ilicitude e de se determinar por essa avaliação.', [
+          ['Idade', 'Os menores de 16 anos são inimputáveis (art. 19.º do CP).', null, 'culpa'],
+          ['Anomalia psíquica', 'É inimputável quem, por anomalia psíquica, for incapaz de avaliar a ilicitude ou de se determinar de acordo com ela (art. 20.º, n.º 1, do CP); pode haver imputabilidade diminuída (n.º 2). Não aproveita a quem provocou a anomalia para praticar o facto (actio libera in causa, n.º 4).', null, 'culpa']
+        ], 'culpa'],
+        ['Consciência da ilicitude', 'Quem age sem consciência da ilicitude, por erro não censurável, age sem culpa; se o erro for censurável, a pena pode ser especialmente atenuada (art. 17.º do CP).', null, 'erro'],
+        ['Exigibilidade', 'Situações em que não se pode exigir ao agente outro comportamento.', [
+          ['Estado de necessidade desculpante', 'Facto ilícito praticado para afastar perigo atual para bens pessoais do agente ou de terceiro (vida, corpo, honra, liberdade), em circunstâncias em que seria irrazoável pedir-lhe outra conduta (art. 35.º do CP).', null, 'culpa'],
+          ['Obediência indevida desculpante', 'Quem cumpre ordem sem saber que conduz a crime, não sendo isso evidente, age sem culpa (art. 37.º do CP).', null, 'culpa']
+        ], 'culpa']
+      ], 'culpa'],
+
+      ['5. Formas especiais do crime', 'Momentos anteriores à consumação e pluralidade de intervenientes.', [
+        ['Atos preparatórios', 'Não são puníveis, salvo disposição em contrário (art. 21.º do CP).', null, 'tent'],
+        ['Tentativa', 'Há tentativa quando alguém, decidido a cometer um crime, começa a executá-lo mas não chega à consumação (art. 22.º do CP). Atos de execução: os que preenchem o tipo, os idóneos a produzir o resultado e os que, segundo a experiência comum, fazem esperar que se lhes sigam atos desse tipo.', [
+          ['Punibilidade', 'Em regra, só se pune a tentativa de crimes com pena máxima superior a 3 anos, com pena especialmente atenuada (CP, art. 23.º).', null, 'tent'],
+          ['Tentativa impossível', 'Fica impune se for evidente que o meio não servia ou que o objeto não existia (art. 23.º, n.º 3, do CP).', null, 'tent'],
+          ['Desistência', 'Deixa de ser punível a tentativa quando o agente desiste voluntariamente, impede a consumação ou se esforça seriamente por evitá-la (art. 24.º do CP); na comparticipação, beneficia apenas quem desiste (art. 25.º do CP).', null, 'tent']
+        ], 'tent'],
+        ['Comparticipação', 'Várias pessoas no mesmo facto.', [
+          ['Autoria', 'É autor quem executa o facto (imediata), quem o executa por intermédio de outrem (mediata), quem toma parte direta na execução por acordo (coautoria) e quem convence intencionalmente outrem a praticar o facto, se este for executado ou pelo menos iniciado (instigação) (art. 26.º do CP).', null, 'part'],
+          ['Cumplicidade', 'Prestar auxílio material ou moral à prática do facto doloso; a pena é especialmente atenuada (art. 27.º do CP).', null, 'part'],
+          ['Qualidades especiais', 'Nos crimes específicos, basta que a qualidade exigida se verifique num dos comparticipantes para todos responderem (art. 28.º do CP), salvo se a lei dispuser o contrário.', null, 'part']
+        ], 'part']
+      ], 'tent'],
+
+      ['6. Concurso e punibilidade', 'Último passo: quantos crimes há e se o facto é efetivamente punível.', [
+        ['Concurso de crimes', 'Conta-se um crime por cada tipo que a conduta realiza efetivamente e por cada vez que realiza o mesmo tipo (art. 30.º, n.º 1, do CP).', [
+          ['Concurso aparente', 'Quando uma norma afasta outra: especialidade, subsidiariedade ou consunção. Aplica-se só uma.', null, 'conc'],
+          ['Crime continuado', 'Realização plúrima do mesmo tipo, de forma homogénea, no quadro de uma solicitação exterior que diminua consideravelmente a culpa (art. 30.º, n.º 2, do CP); é punido pela conduta mais grave (art. 79.º do CP).', null, 'conc'],
+          ['Pena única', 'No concurso efetivo, fixa-se uma pena única entre a mais elevada das penas parcelares e a sua soma, até 25 anos de prisão (art. 77.º do CP).', null, 'conc']
+        ], 'conc'],
+        ['Pressupostos processuais', 'Mesmo com crime, pode faltar a queixa nos crimes semipúblicos e particulares (art. 113.º do CP) ou ter decorrido o prazo de prescrição (art. 118.º do CP).', null, 'extin']
+      ], 'conc']
+    ]);
+
+  /* ======================= 2. TGDC — VÍCIOS E INVALIDADES ======================= */
+  M('tgdc-invalidades', 'tgdc', 'Vícios da vontade e invalidades do negócio', 'Das divergências entre vontade e declaração aos vícios da formação da vontade, requisitos do objeto e da forma, e o regime da nulidade e da anulabilidade.',
+    ['Negócio jurídico válido', 'Para produzir efeitos, o negócio exige vontade livre e esclarecida, coincidência entre o querido e o declarado, objeto e fim lícitos e possíveis e a forma legal. Cada falha tem uma consequência própria, que é o que este mapa organiza.'],
+    [
+      ['1. Divergências intencionais', 'O declarante sabe que declara algo diferente do que quer.', [
+        ['Simulação', 'Acordo entre declarante e declaratário, com intuito de enganar terceiros, para emitir uma declaração que não corresponde à vontade real (art. 240.º do CC).', [
+          ['Absoluta e relativa', 'Na absoluta, as partes nada querem; na relativa, escondem outro negócio, que vale se reunir os requisitos de forma e substância (art. 241.º do CC).', null, 'vic2'],
+          ['Consequência', 'O negócio simulado é nulo (art. 240.º, n.º 2, do CC). Os próprios simuladores podem invocá-la, e os herdeiros legitimários podem agir em vida do autor da sucessão quanto a negócios feitos para os prejudicar (art. 242.º do CC).', null, 'vic2'],
+          ['Terceiros de boa-fé', 'A nulidade não pode ser invocada pelo simulador contra terceiro de boa-fé, isto é, que ignorava a simulação no momento em que adquiriu o seu direito (art. 243.º do CC).', null, 'vic2']
+        ], 'vic2'],
+        ['Reserva mental', 'Declaração contrária à vontade com intenção de enganar o declaratário. É irrelevante, salvo se o declaratário a conhecer, caso em que segue o regime da simulação (art. 244.º do CC).', null, 'vic2'],
+        ['Declarações não sérias', 'Feitas contando que o outro perceba que não são a sério (brincadeira, teatro, ensino): não produzem efeitos, mas se criaram confiança justificada há dever de indemnizar (art. 245.º do CC).', null, 'vic2']
+      ], 'vic2'],
+
+      ['2. Divergências não intencionais', 'O declarante não se apercebe da divergência ou não domina a declaração.', [
+        ['Falta de consciência e coação física', 'Se o declarante não tem consciência de fazer uma declaração negocial, ou é fisicamente forçado, a declaração não produz efeitos; havendo culpa na falta de consciência, há dever de indemnizar (art. 246.º do CC).', null, 'vic'],
+        ['Erro na declaração', 'O declarante engana-se no que declara (troca o número do lote). O negócio é anulável se o declaratário conhecia ou não devia ignorar que o elemento era essencial para o declarante (art. 247.º do CC).', [
+          ['Validação', 'A anulação não procede se a outra parte concordar em manter o negócio nos termos realmente queridos pelo declarante (art. 248.º do CC).', null, 'vic'],
+          ['Erro de cálculo ou de escrita', 'Se for ostensivo, dá apenas direito à retificação (art. 249.º do CC).', null, 'vic'],
+          ['Erro na transmissão', 'A declaração inexatamente transmitida por quem foi incumbido de a comunicar segue o regime do erro na declaração; se o intermediário agiu com dolo, é sempre anulável (art. 250.º do CC).', null, 'vic']
+        ], 'vic']
+      ], 'vic'],
+
+      ['3. Vícios na formação da vontade', 'A declaração corresponde à vontade, mas esta formou-se mal.', [
+        ['Erro-vício', 'Representação inexata da realidade que determinou a decisão de contratar.', [
+          ['Sobre a pessoa ou o objeto', 'Segue o regime do erro na declaração: anulável se o declaratário conhecia ou não devia ignorar a essencialidade (art. 251.º do CC).', null, 'vic'],
+          ['Sobre os motivos', 'Só conta se ambas as partes tiverem aceitado que aquele motivo era determinante (art. 252.º, n.º 1, do CC).', null, 'vic'],
+          ['Sobre a base do negócio', 'Se o erro incidir sobre circunstâncias que constituem a base do negócio, aplica-se o regime da alteração das circunstâncias (art. 252.º, n.º 2, e art. 437.º do CC).', null, 'vic']
+        ], 'vic'],
+        ['Dolo', 'Sugestão ou artifício para induzir ou manter alguém em erro, ou dissimulação do erro (art. 253.º, n.º 1, do CC). As sugestões habituais do comércio não são dolo ilícito (dolus bonus, n.º 2). O negócio é anulável, mesmo com dolo bilateral (art. 254.º, n.º 1, do CC); o dolo de terceiro só releva se o declaratário o conhecia ou devia conhecer (n.º 2).', null, 'vic'],
+        ['Coação moral', 'Ameaça ilícita de um mal que leva a pessoa a declarar (art. 255.º do CC). Não constitui coação anunciar que se vai exercer normalmente um direito, nem o mero respeito ou receio de desagradar a alguém de quem se depende (n.º 3). Torna o negócio anulável; se vier de terceiro, exige-se que o mal seja grave e o receio justificado (art. 256.º do CC).', null, 'vic'],
+        ['Incapacidade acidental', 'Declaração feita por quem, por qualquer causa, estava incapaz de entender o seu sentido ou não tinha o livre exercício da vontade; é anulável se essa incapacidade fosse evidente ou a outra parte a conhecesse (art. 257.º do CC).', null, 'vic'],
+        ['Usura', 'Aproveitamento da necessidade, inexperiência, ligeireza, dependência ou fraqueza de caráter de outrem para obter benefícios manifestamente excessivos: anulabilidade ou modificação equitativa (arts. 282.º e 283.º do CC).', null, 'vic']
+      ], 'vic'],
+
+      ['4. Objeto, fim e forma', 'Requisitos do conteúdo e do modo de exteriorização do negócio.', [
+        ['Objeto', 'O negócio é nulo se o seu objeto for impossível (de facto ou de direito), ilegal, impossível de determinar, ou ofensivo da ordem pública e dos bons costumes (art. 280.º do CC).', null, 'obj'],
+        ['Fim', 'Um fim ilícito ou imoral só torna o negócio nulo quando ambas as partes o partilham (art. 281.º do CC).', null, 'obj'],
+        ['Forma', 'Vigora a liberdade de forma (art. 219.º do CC); quando a lei exige forma especial, a sua falta gera nulidade (art. 220.º do CC). As estipulações verbais acessórias só valem nos termos do art. 221.º do CC.', null, 'neg']
+      ], 'obj'],
+
+      ['5. Nulidade e anulabilidade', 'As duas grandes formas de invalidade, com regimes muito diferentes.', [
+        ['Nulidade', 'Qualquer interessado a pode arguir sem limite de tempo, e o tribunal deve conhecê-la mesmo sem pedido (art. 286.º do CC). Não se sana pelo decurso do tempo.', null, 'inval'],
+        ['Anulabilidade', 'Só a pode arguir quem a lei protege, dentro do ano seguinte ao fim do vício; enquanto o negócio não estiver cumprido, a todo o tempo (art. 287.º do CC). Sana-se por confirmação (art. 288.º do CC).', null, 'inval'],
+        ['Efeitos da declaração', 'Retroativos: deve ser restituído tudo o que foi prestado ou, sendo impossível, o valor correspondente (art. 289.º, n.º 1, do CC), aplicando-se as regras da posse de boa ou má-fé (n.º 3).', null, 'inval'],
+        ['Proteção de terceiros', 'A invalidade não prejudica terceiro de boa-fé que adquiriu a título oneroso direito sobre imóvel ou móvel sujeito a registo, se registou a aquisição antes de ser registada a ação, e esta só foi proposta e registada passados três anos sobre o negócio inválido (art. 291.º do CC).', null, 'inval'],
+        ['Aproveitamento do negócio', 'Redução: se só uma parte é inválida, o resto mantém-se, a menos que se prove que as partes não o teriam celebrado sem ela (art. 292.º do CC). Conversão: o negócio inválido pode valer como outro, se tiver os requisitos deste e as partes o tivessem querido (art. 293.º do CC).', null, 'inval'],
+        ['Negócios contra a lei', 'Os negócios celebrados contra disposição legal imperativa são nulos, salvo se outra solução resultar da lei (art. 294.º do CC).', null, 'inval']
+      ], 'inval']
+    ]);
+
+  /* ======================= 3. OBRIGAÇÕES — RESPONSABILIDADE CIVIL ======================= */
+  M('obr-rc', 'obr', 'Responsabilidade civil', 'Os pressupostos da responsabilidade por factos ilícitos, as presunções de culpa, a responsabilidade pelo risco, a contratual e o cálculo da indemnização.',
+    ['Obrigação de indemnizar', 'Quem causa um dano a outrem pode ter de o reparar. A pergunta inicial é sempre: há um título de imputação (culpa, risco ou facto lícito) e estão verificados os respetivos pressupostos?'],
+    [
+      ['1. Factos ilícitos (art. 483.º do CC)', 'Cinco pressupostos cumulativos: facto voluntário, ilicitude, culpa, dano e nexo de causalidade.', [
+        ['Facto voluntário', 'Ação ou omissão controlável pela vontade. A omissão só gera responsabilidade quando havia dever jurídico de praticar o ato omitido (art. 486.º do CC).', null, 'rc'],
+        ['Ilicitude', 'Duas modalidades principais e casos especiais.', [
+          ['Violação de direitos de outrem', 'Sobretudo direitos absolutos: personalidade, propriedade e outros direitos reais.', null, 'rc'],
+          ['Violação de normas de proteção', 'Normas que, não conferindo direitos, visam proteger interesses particulares (por exemplo, regras de segurança na construção).', null, 'rc'],
+          ['Casos especiais', 'Abuso do direito (art. 334.º do CC), afirmação ou difusão de factos que prejudiquem o crédito ou o bom nome (art. 484.º do CC), conselhos e informações quando haja dever de os dar ou responsabilidade assumida (art. 485.º do CC).', null, 'rc'],
+          ['Causas de exclusão', 'Ação direta (art. 336.º do CC), legítima defesa (art. 337.º do CC), estado de necessidade (art. 339.º do CC) e consentimento do lesado (art. 340.º do CC).', null, 'rc']
+        ], 'rc'],
+        ['Culpa', 'Juízo de censura ao agente.', [
+          ['Imputabilidade', 'Não responde quem, no momento do facto, não podia entender ou querer, salvo se se colocou culposamente nesse estado; presume-se a inimputabilidade dos menores de 7 anos (art. 488.º do CC). Pode haver indemnização por equidade (art. 489.º do CC).', null, 'rc'],
+          ['Dolo e negligência', 'A culpa aprecia-se em abstrato, pelo padrão de uma pessoa média, diligente, colocada nas mesmas circunstâncias (art. 487.º, n.º 2, do CC).', null, 'rc'],
+          ['Ónus da prova', 'Em regra, é o lesado que tem de demonstrar a culpa do lesante, salvo presunção legal (art. 487.º, n.º 1, do CC).', null, 'rc']
+        ], 'rc'],
+        ['Dano', 'Sem dano não há responsabilidade civil.', [
+          ['Patrimoniais', 'Danos emergentes (perdas efetivas) e lucros cessantes (ganhos que se deixaram de obter), incluindo os danos futuros previsíveis (art. 564.º do CC).', null, 'rc'],
+          ['Não patrimoniais', 'Dor, sofrimento, perda de qualidade de vida; indemnizáveis quando sejam suficientemente graves para justificar proteção jurídica (art. 496.º do CC).', null, 'rc']
+        ], 'rc'],
+        ['Nexo de causalidade', 'Só se reparam os danos que, com toda a probabilidade, não existiriam sem o facto lesivo (art. 563.º do CC): causalidade adequada, na formulação negativa.', null, 'rc'],
+        ['Pluralidade e prescrição', 'Havendo vários responsáveis, respondem solidariamente, com regresso entre si na medida das culpas (art. 497.º do CC). O direito prescreve em 3 anos desde o conhecimento do direito pelo lesado, sem prejuízo da prescrição ordinária (art. 498.º do CC).', null, 'rc']
+      ], 'rc'],
+
+      ['2. Presunções de culpa', 'Casos em que o lesado não tem de provar a culpa: é o responsável que tem de a afastar.', [
+        ['Vigilância de incapazes', 'Quem está obrigado a vigiar outrem responde pelos danos que este cause, salvo se cumpriu o dever de vigilância ou o dano se teria produzido mesmo assim (art. 491.º do CC).', null, 'rc'],
+        ['Edifícios e obras', 'O proprietário ou possuidor responde pela ruína de edifício ou obra quando a ruína se deva a defeitos de construção ou de manutenção, salvo prova em contrário (art. 492.º do CC).', null, 'rc'],
+        ['Coisas, animais e atividades perigosas', 'Quem tem coisa ou animal com dever de vigilância responde, salvo prova de que não teve culpa (art. 493.º, n.º 1, do CC); quem exerce atividade perigosa só se exime provando que adotou todas as providências exigidas (n.º 2).', null, 'rc']
+      ], 'rc2'],
+
+      ['3. Responsabilidade pelo risco', 'Responde-se independentemente de culpa, mas só nos casos previstos na lei (art. 483.º, n.º 2, do CC).', [
+        ['Comitente', 'Quem encarrega outrem de uma tarefa responde pelos danos que este cause, desde que o comissário também responda e o facto seja praticado no exercício da função (art. 500.º do CC); o comitente que paga tem regresso contra o comissário culpado.', null, 'rc2'],
+        ['Animais', 'Quem utiliza animais no seu próprio interesse responde pelos danos que resultem do perigo especial dessa utilização (art. 502.º do CC).', null, 'rc2'],
+        ['Veículos de circulação terrestre', 'Responde quem controla de facto o veículo e dele se serve em proveito próprio, pelos riscos próprios do veículo (art. 503.º, n.º 1, do CC). O condutor por conta de outrem presume-se culpado (n.º 3).', [
+          ['Exclusão', 'A responsabilidade pelo risco é afastada quando o acidente se deva ao próprio lesado, a um terceiro ou a uma causa de força maior alheia ao funcionamento do veículo (art. 505.º do CC).', null, 'rc2'],
+          ['Colisão', 'Na colisão sem culpa de nenhum condutor, a responsabilidade reparte-se na proporção do risco de cada veículo (art. 506.º do CC).', null, 'rc2'],
+          ['Limites', 'Sem culpa, a indemnização tem como limite o capital mínimo do seguro obrigatório (art. 508.º do CC).', null, 'rc2']
+        ], 'rc2'],
+        ['Instalações de energia', 'Quem tem a direção efetiva de instalações de produção ou condução de energia elétrica ou gás responde pelos danos da condução ou entrega, salvo se a instalação estava de acordo com as regras técnicas e em perfeito estado (art. 509.º do CC).', null, 'rc2']
+      ], 'rc2'],
+
+      ['4. Responsabilidade contratual', 'Resulta do não cumprimento de uma obrigação já existente.', [
+        ['Presunção de culpa', 'O devedor que falta ao cumprimento torna-se responsável pelo prejuízo (art. 798.º do CC) e presume-se culpado (art. 799.º do CC).', null, 'inc'],
+        ['Auxiliares', 'O devedor responde pelos atos das pessoas que utiliza no cumprimento como se fossem seus (art. 800.º do CC).', null, 'inc'],
+        ['Diferenças em relação à extracontratual', 'Presunção de culpa (contratual) contra ónus da prova do lesado (extracontratual); prescrição ordinária de 20 anos (art. 309.º do CC) contra o prazo de 3 anos (art. 498.º do CC); solidariedade automática só na extracontratual (art. 497.º do CC).', null, 'inc']
+      ], 'inc'],
+
+      ['5. Obrigação de indemnizar (arts. 562.º e ss. do CC)', 'Como se calcula o que é devido.', [
+        ['Reconstituição natural', 'Primeiro, repor a situação que existiria sem a lesão (art. 562.º do CC).', null, 'rc'],
+        ['Indemnização em dinheiro', 'Quando a reconstituição é impossível, insuficiente ou excessivamente onerosa (art. 566.º, n.º 1, do CC); mede-se pela diferença entre a situação patrimonial atual e a que existiria sem o dano (n.º 2), recorrendo-se à equidade quando o valor não puder ser apurado (n.º 3).', null, 'rc'],
+        ['Redução', 'Na mera culpa, pode ser fixada indemnização inferior ao dano, por equidade (art. 494.º do CC); se o lesado concorreu culposamente para o dano, o tribunal pode reduzi-la ou excluí-la (art. 570.º do CC).', null, 'rc']
+      ], 'rc']
+    ]);
+
+  /* ======================= 4. OBRIGAÇÕES — NÃO CUMPRIMENTO ======================= */
+  M('obr-incumprimento', 'obr', 'Cumprimento e não cumprimento', 'Como se cumpre, o que acontece quando a prestação se torna impossível, a mora, o incumprimento definitivo, o cumprimento defeituoso e os meios de reação do credor.',
+    ['A prestação não foi realizada como devia', 'Perante qualquer falha, perguntar: a prestação ainda é possível? A falha é imputável ao devedor? O credor ainda tem interesse? As respostas indicam se há impossibilidade, mora ou incumprimento definitivo.'],
+    [
+      ['1. Cumprimento', 'Cumprir é realizar a prestação devida, agindo de boa-fé, tal como o credor no exercício do seu direito (art. 762.º do CC).', [
+        ['Integralidade', 'A prestação deve ser realizada por inteiro, não podendo o devedor impor prestações parciais (art. 763.º do CC).', null, 'cumpr'],
+        ['Quem cumpre', 'Em regra, a prestação pode ser feita por terceiro, salvo se for infungível (art. 767.º do CC).', null, 'cumpr'],
+        ['Lugar', 'Em regra, no domicílio do devedor (art. 772.º do CC); nas dívidas de dinheiro, onde o credor tiver domicílio quando o pagamento é feito (art. 774.º do CC).', null, 'cumpr'],
+        ['Prazo', 'Sem prazo estipulado, qualquer das partes pode, a qualquer momento, exigir ou oferecer a prestação (art. 777.º do CC).', null, 'cumpr'],
+        ['Imputação', 'Havendo várias dívidas, o devedor escolhe a que paga (art. 783.º do CC); na falta de escolha, aplicam-se os critérios supletivos do art. 784.º do CC.', null, 'cumpr']
+      ], 'cumpr'],
+
+      ['2. Impossibilidade não imputável', 'A prestação torna-se impossível sem culpa do devedor.', [
+        ['Extinção', 'A obrigação extingue-se (art. 790.º do CC); se a impossibilidade for parcial, o devedor exonera-se cumprindo a parte possível, com redução da contraprestação (art. 793.º do CC).', null, 'inc'],
+        ['Contratos bilaterais', 'O credor fica desobrigado da contraprestação e, se já a realizou, pode pedir a sua devolução nos termos do enriquecimento sem causa (art. 795.º, n.º 1, do CC).', null, 'inc'],
+        ['Risco', 'Nos contratos que transferem a propriedade de coisa determinada, o risco corre por conta do adquirente a partir da transferência, salvo se a coisa continuar em poder do alienante em virtude de termo constituído a seu favor (art. 796.º do CC).', null, 'inc']
+      ], 'inc'],
+
+      ['3. Mora do devedor', 'Atraso culposo numa prestação que ainda é possível (art. 804.º, n.º 2, do CC).', [
+        ['Constituição em mora', 'Depende de interpelação; não é necessária se houver prazo certo, se a obrigação provier de facto ilícito ou se o devedor impedir a interpelação (art. 805.º do CC).', null, 'inc'],
+        ['Efeitos', 'Dever de indemnizar os danos causados ao credor (art. 804.º, n.º 1, do CC); nas dívidas de dinheiro, indemniza-se através de juros contados desde que o devedor entrou em mora (art. 806.º do CC); o devedor passa a suportar o risco (art. 807.º do CC).', null, 'inc'],
+        ['Conversão em incumprimento definitivo', 'Se o credor perder objetivamente o interesse na prestação ou se esta não for realizada no prazo razoável fixado por interpelação admonitória (art. 808.º do CC).', null, 'inc']
+      ], 'inc'],
+
+      ['4. Incumprimento definitivo imputável', 'A prestação torna-se impossível por culpa do devedor ou deixa de ter interesse para o credor.', [
+        ['Impossibilidade culposa', 'O devedor responde como se faltasse culposamente ao cumprimento (art. 801.º, n.º 1, do CC); nos contratos bilaterais, o credor pode ainda resolver o contrato e exigir a restituição da sua prestação (n.º 2).', null, 'inc'],
+        ['Impossibilidade parcial', 'O credor escolhe entre pôr fim ao contrato ou aceitar a parte ainda possível, pagando menos (art. 802.º do CC).', null, 'inc'],
+        ['Recusa de cumprir', 'A declaração inequívoca e definitiva de que não se cumprirá é equiparada pela doutrina e jurisprudência ao incumprimento definitivo, dispensando a interpelação admonitória.', null, 'inc']
+      ], 'inc'],
+
+      ['5. Cumprimento defeituoso', 'A prestação é realizada, mas não corresponde ao devido.', [
+        ['Regime geral', 'Aplica-se a presunção de culpa do art. 799.º do CC; o credor pode recusar a prestação defeituosa.', null, 'inc'],
+        ['Compra e venda de coisa defeituosa', 'O comprador pode exigir reparação ou substituição (art. 914.º do CC), redução do preço (art. 911.º do CC) ou anulação, além de indemnização, com denúncia e prazos curtos (arts. 916.º e 917.º do CC). Nas vendas a consumidores vigora regime especial.', null, 'compra'],
+        ['Empreitada', 'O dono da obra pode exigir eliminação dos defeitos, nova construção, redução do preço ou resolução, e indemnização (arts. 1221.º a 1223.º do CC).', null, 'empreit']
+      ], 'inc'],
+
+      ['6. Meios de reação do credor', 'O que o credor pode fazer perante o não cumprimento.', [
+        ['Exigir o cumprimento', 'Ação de cumprimento e execução do património do devedor (art. 817.º do CC); execução específica quando possível (arts. 827.º a 830.º do CC).', null, 'inc'],
+        ['Resolução', 'Faz-se por declaração à outra parte (art. 436.º do CC) e opera, em regra, retroativamente, salvo se isso for contra o querido pelas partes ou contra o fim da resolução (art. 434.º do CC).', null, 'contratos'],
+        ['Exceção de não cumprimento', 'Recusar a própria prestação enquanto a outra parte não cumprir ou oferecer o cumprimento simultâneo (art. 428.º do CC).', null, 'contratos'],
+        ['Indemnização e cláusula penal', 'Indemnização dos danos (art. 798.º do CC); as partes podem fixar antecipadamente a indemnização por cláusula penal, reduzível por equidade se manifestamente excessiva (arts. 810.º e 812.º do CC).', null, 'inc'],
+        ['Sinal', 'Se quem constituiu o sinal não cumprir, perde-o; se o incumprimento for de quem o recebeu, restitui-o em dobro (art. 442.º, n.º 2, do CC).', null, 'promessa'],
+        ['Direito de retenção', 'O devedor que disponha de crédito contra o credor relacionado com a coisa pode retê-la (art. 754.º do CC).', null, 'garant'],
+        ['Sanção pecuniária compulsória', 'Quantia por cada dia de atraso para forçar o cumprimento de prestações de facto infungível (art. 829.º-A do CC).', null, 'inc']
+      ], 'inc'],
+
+      ['7. Mora do credor', 'Quando é o credor que recusa sem razão a prestação oferecida ou não dá a colaboração de que o cumprimento depende (art. 813.º do CC): o devedor só responde por dolo e o risco passa para o credor (arts. 814.º e 815.º do CC).', null, 'inc']
+    ]);
+
+  /* ======================= 5. CONSTITUCIONAL — PODER POLÍTICO E FISCALIZAÇÃO ======================= */
+  M('con-poder', 'con', 'Organização do poder político e fiscalização', 'Os órgãos de soberania e as suas competências, os atos legislativos, a fiscalização da constitucionalidade e a revisão da Constituição.',
+    ['Poder político na CRP', 'Sistema semipresidencial: um Presidente eleito por sufrágio direto, um Governo responsável perante o Parlamento e o Presidente, tribunais independentes e um Tribunal Constitucional que controla a constitucionalidade das normas.'],
+    [
+      ['1. Presidente da República', 'Representa a República e garante o regular funcionamento das instituições democráticas.', [
+        ['Eleição e mandato', 'É eleito por sufrágio universal e direto, sendo necessária mais de metade dos votos validamente expressos, com segunda volta se ninguém a obtiver (art. 126.º da CRP). O mandato dura cinco anos (art. 128.º da CRP).', null, 'org'],
+        ['Promulgação e veto', 'Promulga ou veta os decretos da Assembleia e do Governo (art. 136.º da CRP). O veto de decretos da Assembleia pode ser superado por confirmação (n.os 2 e 3); o dos decretos do Governo é absoluto (n.º 4).', null, 'org'],
+        ['Poderes sobre outros órgãos', 'Dissolve a Assembleia, com limites temporais e circunstanciais (arts. 133.º, alínea e), e 172.º da CRP), nomeia o Primeiro-Ministro ouvidos os partidos e tendo em conta os resultados eleitorais (art. 187.º da CRP) e só pode demitir o Governo para assegurar o regular funcionamento das instituições (art. 195.º, n.º 2, da CRP).', null, 'org'],
+        ['Fiscalização', 'Pode requerer a fiscalização preventiva e sucessiva da constitucionalidade (arts. 278.º e 281.º da CRP).', null, 'fisc']
+      ], 'org'],
+
+      ['2. Assembleia da República', 'Assembleia representativa de todos os cidadãos, com 180 a 230 deputados (art. 148.º da CRP).', [
+        ['Reserva absoluta', 'Matérias que só a Assembleia pode legislar (art. 164.º da CRP): eleições, referendo, organização do Tribunal Constitucional, defesa nacional, estado de sítio e de emergência, nacionalidade, entre outras.', null, 'leg'],
+        ['Reserva relativa', 'Matérias da Assembleia que o Governo pode legislar mediante autorização (art. 165.º da CRP): direitos, liberdades e garantias, crimes e penas, impostos, bases da função pública, entre outras.', [
+          ['Lei de autorização', 'Define objeto, sentido, extensão e duração; caduca com a demissão do Governo, o fim da legislatura ou a dissolução, e não pode ser usada mais de uma vez (art. 165.º, n.os 2 a 4, da CRP).', null, 'leg']
+        ], 'leg'],
+        ['Fiscalização política', 'Aprecia o programa do Governo, pode votar moções de censura e de confiança (arts. 192.º a 194.º da CRP) e pode apreciar decretos-leis para cessação de vigência ou alteração (art. 169.º da CRP).', null, 'org']
+      ], 'org'],
+
+      ['3. Governo', 'Órgão de condução da política geral e órgão superior da Administração Pública.', [
+        ['Formação e responsabilidade', 'O Primeiro-Ministro é nomeado pelo Presidente (art. 187.º da CRP); o Governo responde perante o Presidente e a Assembleia (art. 190.º da CRP) e submete o programa à Assembleia (art. 192.º da CRP).', null, 'org'],
+        ['Competência legislativa', 'Decretos-leis em matérias não reservadas à Assembleia, em matérias da reserva relativa com autorização e de desenvolvimento de leis de bases (art. 198.º, n.º 1, da CRP); é exclusiva a competência sobre a sua própria organização e funcionamento (n.º 2).', null, 'leg'],
+        ['Demissão e gestão', 'Os casos de demissão constam do art. 195.º da CRP (início de legislatura, rejeição do programa, não aprovação de moção de confiança, aprovação de moção de censura por maioria absoluta, entre outros). Demitido, limita-se à gestão dos negócios públicos (art. 186.º, n.º 5, da CRP).', null, 'org']
+      ], 'org'],
+
+      ['4. Tribunais e Tribunal Constitucional', 'Órgãos de soberania que administram a justiça.', [
+        ['Independência e controlo difuso', 'Os tribunais são independentes e só estão sujeitos à lei (art. 203.º da CRP); não podem aplicar normas que infrinjam a Constituição (art. 204.º da CRP).', null, 'fisc'],
+        ['Tribunal Constitucional', 'Composto por treze juízes, dez designados pela Assembleia e três cooptados (art. 222.º da CRP); aprecia a inconstitucionalidade e a ilegalidade, verifica a morte e a impossibilidade do Presidente, aprecia a constitucionalidade dos referendos, entre outras competências (art. 223.º da CRP).', null, 'fisc']
+      ], 'fisc'],
+
+      ['5. Atos legislativos', 'Leis, decretos-leis e decretos legislativos regionais (art. 112.º, n.º 1, da CRP).', [
+        ['Valor', 'Leis e decretos-leis têm igual valor, salvo a subordinação dos decretos-leis autorizados e de desenvolvimento às respetivas leis (art. 112.º, n.º 2, da CRP); há leis de valor reforçado, como as orgânicas e as que exigem dois terços (n.º 3).', null, 'leg'],
+        ['Processo legislativo', 'Iniciativa dos deputados, grupos parlamentares, Governo e cidadãos, entre outros (art. 167.º da CRP), com a lei-travão em matéria orçamental (n.os 2 e 3); discussão e votação (art. 168.º da CRP); promulgação (art. 136.º da CRP); referenda ministerial (art. 140.º da CRP); publicação, sob pena de ineficácia (art. 119.º da CRP).', null, 'leg']
+      ], 'leg'],
+
+      ['6. Fiscalização da constitucionalidade', 'Quatro vias, com legitimidade, prazos e efeitos distintos.', [
+        ['Preventiva', 'Antes da promulgação: requerida pelo Presidente quanto a decretos da Assembleia, do Governo e tratados; também pelo Primeiro-Ministro ou um quinto dos deputados quanto a leis orgânicas (art. 278.º da CRP). Pedido em 8 dias; decisão em 25. Havendo pronúncia de inconstitucionalidade, o diploma é vetado e só pode ser promulgado se a norma for expurgada ou o decreto confirmado por dois terços (art. 279.º da CRP).', null, 'fisc'],
+        ['Sucessiva abstrata', 'A todo o tempo, a pedido do Presidente, do Presidente da Assembleia, do Primeiro-Ministro, do Provedor de Justiça, do Procurador-Geral, de um décimo dos deputados, entre outros (art. 281.º, n.º 2, da CRP). Também quando a mesma norma tenha sido julgada inconstitucional em três casos concretos (n.º 3). Efeitos: força obrigatória geral, retroativos e repristinatórios, salvo limitação (art. 282.º da CRP).', null, 'fisc'],
+        ['Concreta', 'Qualquer tribunal recusa aplicar a norma inconstitucional; o Tribunal Constitucional conhece em recurso das decisões que afastem uma norma por inconstitucionalidade ou que apliquem uma norma cuja inconstitucionalidade a parte tenha levantado (art. 280.º da CRP). A decisão vale só para o caso.', null, 'fisc'],
+        ['Por omissão', 'Verificação de que não foram tomadas as medidas legislativas necessárias para tornar exequíveis normas constitucionais, a pedido do Presidente ou do Provedor de Justiça (e, quanto às regiões, dos presidentes das assembleias regionais); o Tribunal apenas dá conhecimento ao órgão competente (art. 283.º da CRP).', null, 'fisc']
+      ], 'fisc'],
+
+      ['7. Revisão constitucional', 'Os limites que protegem a própria Constituição.', [
+        ['Limites temporais', 'Revisão ordinária cinco anos depois da última; antes disso, só com assunção de poderes extraordinários por quatro quintos dos deputados (art. 284.º da CRP).', null, 'rev'],
+        ['Limites formais', 'Iniciativa dos deputados (art. 285.º da CRP) e aprovação por dois terços dos deputados em efetividade de funções (art. 286.º da CRP); o Presidente não pode vetar a lei de revisão.', null, 'rev'],
+        ['Limites materiais', 'As revisões têm de respeitar, entre outros, a independência nacional, os direitos, liberdades e garantias, o sufrágio universal e a separação de poderes (art. 288.º da CRP).', null, 'rev'],
+        ['Limites circunstanciais', 'Não pode haver revisão durante o estado de sítio ou de emergência (art. 289.º da CRP).', null, 'rev']
+      ], 'rev']
+    ]);
+
+  /* ======================= 6. ADMINISTRATIVO — DO ATO À IMPUGNAÇÃO ======================= */
+  M('adm-ato', 'adm', 'Do ato administrativo à impugnação', 'Noção de ato, procedimento, requisitos de validade, eficácia, invalidade, revogação e anulação, impugnações administrativas e meios contenciosos.',
+    ['Ato administrativo', 'Decisão de um órgão da Administração que, usando poderes de direito administrativo, pretende definir com efeitos externos a situação de um caso individual e concreto (art. 148.º do CPA). É o centro de todo o percurso: como nasce, quando vale, quando é inválido e como se ataca.'],
+    [
+      ['1. Princípios da atividade administrativa', 'Parâmetros de validade de toda a atuação.', [
+        ['Legalidade', 'A Administração atua em obediência à lei e ao direito, dentro dos poderes conferidos e para os fins para que foram conferidos (art. 3.º do CPA).', null, 'princ'],
+        ['Interesse público e direitos dos particulares', 'Prossegue o interesse público, respeitando os direitos e interesses dos cidadãos (art. 4.º do CPA).', null, 'princ'],
+        ['Igualdade e proporcionalidade', 'Proibição de privilégios ou discriminações (art. 6.º do CPA); adequação, necessidade e equilíbrio das medidas que afetem particulares (art. 7.º do CPA).', null, 'princ'],
+        ['Imparcialidade e boa-fé', 'Ponderação objetiva dos interesses relevantes e garantias de isenção (art. 9.º do CPA); confiança legítima e primazia da materialidade (art. 10.º do CPA).', null, 'princ']
+      ], 'princ'],
+
+      ['2. Procedimento', 'Sequência de atos que prepara a decisão.', [
+        ['Início', 'Por iniciativa da Administração ou a requerimento dos interessados (art. 53.º do CPA).', null, 'proc'],
+        ['Instrução', 'O responsável averigua os factos relevantes, podendo recorrer a todos os meios de prova admitidos (art. 115.º do CPA).', null, 'proc'],
+        ['Audiência prévia', 'Os interessados têm direito a pronunciar-se sobre o projeto de decisão (art. 121.º do CPA), salvo dispensa legal (art. 124.º do CPA).', null, 'proc'],
+        ['Dever de decisão', 'Os procedimentos de iniciativa particular devem ser decididos em 60 dias, prorrogáveis excecionalmente (art. 128.º do CPA); a falta de decisão permite usar os meios de tutela adequados (art. 129.º do CPA), havendo deferimento tácito apenas quando a lei ou regulamento o prevejam (art. 130.º do CPA).', null, 'proc']
+      ], 'proc'],
+
+      ['3. Requisitos de validade', 'Elementos que o ato tem de respeitar.', [
+        ['Sujeito', 'Competência do órgão: irrenunciável e inalienável (art. 36.º do CPA), fixada no momento do início do procedimento (art. 37.º do CPA); delegável apenas com habilitação legal (art. 44.º do CPA).', null, 'ato'],
+        ['Forma e formalidades', 'Forma escrita, em regra (art. 150.º do CPA), com as menções obrigatórias (art. 151.º do CPA); fundamentação expressa, clara e suficiente dos atos desfavoráveis (arts. 152.º e 153.º do CPA).', null, 'ato'],
+        ['Conteúdo e fim', 'Objeto possível, inteligível e lícito; fim coincidente com o fim legal da competência, sob pena de desvio de poder.', null, 'ato']
+      ], 'ato'],
+
+      ['4. Eficácia', 'Quando o ato começa a produzir efeitos e perante quem.', [
+        ['Regra geral', 'O ato produz efeitos desde a data em que é praticado (art. 155.º do CPA).', null, 'efic'],
+        ['Retroatividade e eficácia diferida', 'Só nos casos admitidos (art. 156.º do CPA); a eficácia pode ficar dependente de condição, termo ou aprovação (art. 157.º do CPA).', null, 'efic'],
+        ['Publicação e notificação', 'Publicação quando a lei o exija (arts. 158.º e 159.º do CPA); os atos desfavoráveis só são oponíveis aos destinatários depois da notificação (art. 160.º do CPA).', null, 'efic']
+      ], 'efic'],
+
+      ['5. Invalidade', 'Desvalor do ato que viola a lei ou os princípios.', [
+        ['Nulidade', 'Nos casos em que a lei a comine, nomeadamente usurpação de poder, falta de atribuições, ofensa do conteúdo essencial de direito fundamental, coação, carência absoluta de forma ou ofensa de caso julgado (art. 161.º do CPA). Não produz efeitos, é invocável a todo o tempo, mas podem atribuir-se efeitos a situações de facto consolidadas (art. 162.º do CPA).', null, 'inval'],
+        ['Anulabilidade', 'Regra geral para as ilegalidades sem outra sanção (art. 163.º, n.º 1, do CPA). O ato produz efeitos até ser anulado, com eficácia retroativa.', [
+          ['Aproveitamento', 'Não há efeito anulatório quando o conteúdo do ato não podia ser outro, quando o fim da formalidade preterida foi alcançado ou quando se comprove que, sem o vício, o ato seria idêntico (art. 163.º, n.º 5, do CPA).', null, 'inval'],
+          ['Sanação', 'Ratificação, reforma e conversão, nos prazos da anulação administrativa; os atos nulos só admitem reforma ou conversão (art. 164.º do CPA).', null, 'inval']
+        ], 'inval']
+      ], 'inval'],
+
+      ['6. Revogação e anulação administrativas', 'A própria Administração retira o ato (art. 165.º do CPA).', [
+        ['Revogação', 'Por razões de mérito ou conveniência; os atos constitutivos de direitos só podem ser revogados nos casos do art. 167.º, n.º 2, do CPA (parte desfavorável, acordo dos beneficiários, alteração objetiva de circunstâncias, reserva de revogação).', null, 'inval'],
+        ['Anulação', 'Com fundamento em invalidade, no prazo de seis meses desde o conhecimento da causa, até cinco anos após a emissão; para atos constitutivos de direitos, em regra até um ano após a emissão (art. 168.º do CPA).', null, 'inval'],
+        ['Iniciativa e efeitos', 'Oficiosa ou a pedido dos interessados (art. 169.º do CPA); a anulação tem, em regra, efeitos retroativos e a revogação efeitos para o futuro (art. 171.º do CPA).', null, 'inval']
+      ], 'inval'],
+
+      ['7. Impugnações administrativas', 'Reação perante a própria Administração (art. 184.º do CPA).', [
+        ['Necessárias ou facultativas', 'São facultativas, salvo se a lei as qualificar como necessárias (art. 185.º do CPA). As necessárias suspendem os efeitos do ato; as facultativas não, salvo decisão em contrário (art. 189.º do CPA).', null, 'cont'],
+        ['Reclamação', 'Dirigida ao autor do ato, em regra no prazo de 15 dias (art. 191.º do CPA).', null, 'cont'],
+        ['Recurso hierárquico', 'Dirigido ao superior hierárquico (art. 193.º do CPA): o necessário em 30 dias; o facultativo no prazo de impugnação contenciosa. Deve ser decidido em 30 dias, até 60 com nova instrução (art. 198.º do CPA).', null, 'cont'],
+        ['Efeito no prazo judicial', 'A utilização de impugnação administrativa suspende o prazo de impugnação contenciosa (art. 59.º, n.º 4, do CPTA).', null, 'cont']
+      ], 'cont'],
+
+      ['8. Meios contenciosos (CPTA)', 'Reação nos tribunais administrativos através da ação administrativa (art. 37.º do CPTA).', [
+        ['Impugnação de atos', 'Objeto: anulação ou declaração de nulidade (art. 50.º do CPTA).', [
+          ['Impugnabilidade', 'Podem ser impugnadas as decisões que definam com efeitos externos uma situação individual e concreta (art. 51.º do CPTA).', null, 'cont'],
+          ['Legitimidade', 'Quem tenha interesse direto e pessoal, o Ministério Público, entidades públicas e privadas quanto aos interesses que lhes cumpra defender, e os titulares da ação popular, entre outros (art. 55.º do CPTA).', null, 'cont'],
+          ['Prazos', 'Atos nulos: sem prazo. Atos anuláveis: três meses, ou um ano para o Ministério Público (art. 58.º do CPTA).', null, 'cont']
+        ], 'cont'],
+        ['Condenação à prática de ato devido', 'Quando o ato foi omitido ou recusado; o objeto do processo é a pretensão do interessado (arts. 66.º e 67.º do CPTA).', null, 'cont'],
+        ['Normas', 'Declaração de ilegalidade de normas regulamentares (arts. 72.º e 73.º do CPTA) e de ilegalidade por omissão (art. 77.º do CPTA).', null, 'cont'],
+        ['Urgência e tutela cautelar', 'Processos urgentes como o contencioso pré-contratual (art. 100.º do CPTA), as intimações para informação (art. 104.º do CPTA) e para proteção de direitos, liberdades e garantias (art. 109.º do CPTA); providências cautelares com critérios de periculum in mora, fumus boni iuris e ponderação de interesses (arts. 112.º e 120.º do CPTA).', null, 'cont']
+      ], 'cont']
+    ]);
 })();
 
 /* ---------- TEORIA GERAL DO DIREITO CIVIL: casos práticos com resolução-modelo e questões (texto original do LEXDESK) ---------- */
@@ -24344,7 +24744,7 @@ Store.attach = function (session) {
 };
 
 /* ---------- estado da interface ---------- */
-var VIEWS = ['painel', 'reputacao', 'flashcards', 'aula', 'lei', 'guias', 'guia', 'glossario', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc', 'meet', 'instituicoes', 'atualidade', 'connect', 'chat', 'mensagens', 'salas', 'legal', 'bemvindo', 'prazos', 'agenda', 'dissertacao', 'ordem', 'docente', 'apontamentos', 'cadeiras', 'workspaces', 'biblioteca', 'exames', 'casos', 'minutas', 'embaixadores', 'jurisprudencia'];
+var VIEWS = ['painel', 'reputacao', 'flashcards', 'aula', 'lei', 'guias', 'guia', 'glossario', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc', 'mapas', 'mapa', 'meet', 'instituicoes', 'atualidade', 'connect', 'chat', 'mensagens', 'salas', 'legal', 'bemvindo', 'prazos', 'agenda', 'dissertacao', 'ordem', 'docente', 'apontamentos', 'cadeiras', 'workspaces', 'biblioteca', 'exames', 'casos', 'minutas', 'embaixadores', 'jurisprudencia'];
 var S = {
   view: 'painel', wsId: null, wsTab: '01', wsQ: '', q: '',
   libQ: '', libArea: 'Todas', libOpen: { cpc: true },
@@ -24473,6 +24873,8 @@ function render() {
     else if (v === 'glossario') h = vGlossario();
     else if (v === 'calcheranca') h = vCalcHeranca();
     else if (v === 'calculadoras') h = vCalculadoras();
+    else if (v === 'mapas') h = vMapas();
+    else if (v === 'mapa') h = vMapa();
     else if (v === 'mapapp') h = vMapaPP();
     else if (v === 'mapapc') h = vMapaPC();
     else if (v === 'meet') h = vMeet();
@@ -27437,16 +27839,16 @@ var MOD_PERFIL = {
   doc: ['docente', 'atualidade'],
   outro: ['kpis', 'progresso', 'calendario', 'horario', 'atualidade', 'continuar', 'ferramentas']
 };
-var NAV = { painel: ['Início', 'grid'], guias: ['Matéria explicada', 'book'], glossario: ['Glossário jurídico', 'book'], calcheranca: ['Calculadora da herança', 'grid'], calculadoras: ['Calculadoras jurídicas', 'grid'], mapapp: ['Mapa do processo penal', 'book'], mapapc: ['Mapa do processo declarativo', 'book'], aula: ['Sala de aula', 'aula'], flashcards: ['Flashcards', 'layers'], atualidade: ['Atualidade jurídica', 'news'], jurisprudencia: ['Jurisprudência essencial', 'scale'], biblioteca: ['Biblioteca jurídica', 'book'], instituicoes: ['Instituições', 'uni'], workspaces: ['Legal Workspaces', 'folder'], minutas: ['Gerador de minutas', 'file'], cadeiras: ['Cadeiras', 'layers'], apontamentos: ['Apontamentos', 'note'], exames: ['Estudar e praticar', 'check'], casos: ['Casos práticos', 'scale'], prazos: ['Contador de prazos', 'hour'], agenda: ['Agenda de diligências', 'cal'], dissertacao: ['Dissertação', 'cap'], ordem: ['Treino para a Ordem', 'badge'], docente: ['Ensino', 'pen'] };
+var NAV = { painel: ['Início', 'grid'], guias: ['Matéria explicada', 'book'], glossario: ['Glossário jurídico', 'book'], calcheranca: ['Calculadora da herança', 'grid'], calculadoras: ['Calculadoras jurídicas', 'grid'], mapas: ['Mapas mentais', 'book'], mapapp: ['Mapa do processo penal', 'book'], mapapc: ['Mapa do processo declarativo', 'book'], aula: ['Sala de aula', 'aula'], flashcards: ['Flashcards', 'layers'], atualidade: ['Atualidade jurídica', 'news'], jurisprudencia: ['Jurisprudência essencial', 'scale'], biblioteca: ['Biblioteca jurídica', 'book'], instituicoes: ['Instituições', 'uni'], workspaces: ['Legal Workspaces', 'folder'], minutas: ['Gerador de minutas', 'file'], cadeiras: ['Cadeiras', 'layers'], apontamentos: ['Apontamentos', 'note'], exames: ['Estudar e praticar', 'check'], casos: ['Casos práticos', 'scale'], prazos: ['Contador de prazos', 'hour'], agenda: ['Agenda de diligências', 'cal'], dissertacao: ['Dissertação', 'cap'], ordem: ['Treino para a Ordem', 'badge'], docente: ['Ensino', 'pen'] };
 var COMUN = ['chat', 'mensagens', 'salas', 'connect'];
 var NAV_PERFIL = {
-  lic: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc']], ['Trabalho', ['workspaces', 'minutas']]],
+  lic: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calcheranca', 'calculadoras', 'mapas']], ['Trabalho', ['workspaces', 'minutas']]],
   licd: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Próximo passo', ['ordem', 'prazos', 'calculadoras', 'minutas', 'workspaces']]],
   mest: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Investigação', ['dissertacao', 'workspaces', 'apontamentos']]],
   estag: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Prática', ['prazos', 'calculadoras', 'agenda', 'minutas', 'workspaces']], ['Preparação', ['ordem', 'casos']]],
   prof: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Prática', ['prazos', 'calculadoras', 'agenda', 'minutas', 'workspaces']]],
   doc: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Ensino', ['docente', 'casos', 'exames']]],
-  outro: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc']], ['Trabalho', ['workspaces', 'minutas', 'prazos', 'agenda']]]
+  outro: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calcheranca', 'calculadoras', 'mapas']], ['Trabalho', ['workspaces', 'minutas', 'prazos', 'agenda']]]
 };
 var AREAS_OPC = ['Civil', 'Processo Civil', 'Penal', 'Constitucional', 'Administrativo', 'Comercial', 'Fiscal', 'Laboral', 'Migrações', 'Institucional'];
 
@@ -31758,6 +32160,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mapas', data: '2026-12-03', tit: 'Nova secção: Mapas mentais', txt: 'Seis mapas aprofundados em árvore (teoria da infração penal, vícios e invalidades do negócio, responsabilidade civil, não cumprimento das obrigações, poder político e fiscalização da constitucionalidade, e do ato administrativo à impugnação), com artigos ligados, atalhos para os guias e modo «Testar-me». Os mapas do processo penal e do processo declarativo passam também a estar reunidos nesta secção.' },
   { id: 'n-notas-ct-cpp', data: '2026-12-03', tit: 'Notas LEXDESK ao Código do Trabalho e ao Código de Processo Penal', txt: 'Os 81 artigos do Código do Trabalho e os 81 do Código de Processo Penal mais usados na matéria e nos casos práticos têm agora explicação própria, erro frequente em exame e ligações para artigos relacionados, visíveis na Legislação.' },
   { id: 'n-dev-b3', data: '2026-12-03', tit: 'Mais hipóteses desenvolvidas: Processual Penal, Trabalho, Comercial e Introdução ao Estudo do Direito', txt: 'Com este terceiro bloco, as doze disciplinas nucleares passam a ter 15 questões desenvolvidas no nível Intermédio e 15 no Avançado (mais 88 hipóteses práticas), todas também em Verdadeiro ou falso.' },
   { id: 'n-dev-b2', data: '2026-12-03', tit: 'Mais hipóteses desenvolvidas: Reais, Família e Sucessões, Administrativo e Processual Civil', txt: 'Estas quatro disciplinas passam também a ter 15 questões desenvolvidas no nível Intermédio e 15 no Avançado (88 novas hipóteses práticas), disponíveis igualmente em Verdadeiro ou falso.' },
@@ -32158,7 +32561,7 @@ A['conta-menu'] = function () {
 }, 0);
 
 /* ---------- 2. Reportar erro ou sugestão ---------- */
-var VISTA_NOME = { painel: 'Início', guias: 'Guias', guia: 'Guia', casos: 'Casos práticos', exames: 'Simulador de exames', minutas: 'Minutas', calculadoras: 'Calculadoras', prazos: 'Prazos', agenda: 'Agenda', dissertacao: 'Dissertação', lei: 'Legislação', biblioteca: 'Legislação', flashcards: 'Flashcards', glossario: 'Glossário', atualidade: 'Atualidade', chat: 'Chat da comunidade', mensagens: 'Mensagens', salas: 'Salas de estudo', cadeiras: 'Cadeiras', aula: 'Notas de aula', apontamentos: 'Apontamentos', instituicoes: 'Instituições', reputacao: 'Reputação', ordem: 'Treino para a Ordem', docente: 'Ensino', workspaces: 'Workspaces', mapapp: 'Mapa do processo penal', mapapc: 'Mapa do processo civil', calcheranca: 'Calculadora de heranças', meet: 'Reuniões', legal: 'Termos e privacidade' };
+var VISTA_NOME = { painel: 'Início', guias: 'Guias', guia: 'Guia', casos: 'Casos práticos', exames: 'Simulador de exames', minutas: 'Minutas', calculadoras: 'Calculadoras', prazos: 'Prazos', agenda: 'Agenda', dissertacao: 'Dissertação', lei: 'Legislação', biblioteca: 'Legislação', flashcards: 'Flashcards', glossario: 'Glossário', atualidade: 'Atualidade', chat: 'Chat da comunidade', mensagens: 'Mensagens', salas: 'Salas de estudo', cadeiras: 'Cadeiras', aula: 'Notas de aula', apontamentos: 'Apontamentos', instituicoes: 'Instituições', reputacao: 'Reputação', ordem: 'Treino para a Ordem', docente: 'Ensino', workspaces: 'Workspaces', mapas: 'Mapas mentais', mapa: 'Mapa mental', mapapp: 'Mapa do processo penal', mapapc: 'Mapa do processo civil', calcheranca: 'Calculadora de heranças', meet: 'Reuniões', legal: 'Termos e privacidade' };
 function fbForm() {
   var t = S.fbTipo || 'erro', pag = VISTA_NOME[S.fbPag] || S.fbPag || 'Início';
   return '<div class="fb">' +
@@ -32735,6 +33138,76 @@ vGuia = function () {
   return h;
 };
 
+/* ---------- MAPAS MENTAIS: secção, leitura em árvore e modo «Testar-me» ---------- */
+var MM_PROC = [
+  { go: 'mapapp', d: 'pp', titulo: 'Mapa do processo penal', sub: 'Da notícia do crime à execução da pena: fases, quem decide, prazos e reações.' },
+  { go: 'mapapc', d: 'pc', titulo: 'Mapa do processo declarativo', sub: 'Da petição inicial ao recurso, com os prazos de cada fase.' }
+];
+function mmConta(ns) { var n = 0; (ns || []).forEach(function (x) { n++; n += mmConta(x[2]); }); return n; }
+function mmDisc(d) { return DISC[d] ? (DISC[d].curto || DISC[d].nome) : d; }
+function vMapas() {
+  var ds = [], sel = S.mmDisc || 'todas';
+  MAPAS.forEach(function (m) { if (ds.indexOf(m.d) < 0) ds.push(m.d); });
+  MM_PROC.forEach(function (m) { if (ds.indexOf(m.d) < 0) ds.push(m.d); });
+  if (sel !== 'todas' && ds.indexOf(sel) < 0) sel = 'todas';
+  var h = '<div class="head"><div><span class="crumb"><button data-go="guias">Matéria explicada</button> / Mapas mentais</span><h1>Mapas mentais</h1><p class="sub">Cada matéria organizada em árvore: os grandes blocos, os requisitos e as consequências, sempre com o artigo e o guia à distância de um clique. Use o modo «Testar-me» para rever de memória.</p></div></div>';
+  h += '<div class="mm-fil" role="group" aria-label="Filtrar por disciplina">' + ['todas'].concat(ds).map(function (d) {
+    return '<button class="chip' + (sel === d ? ' on' : '') + '" data-a="mm-disc" data-id="' + d + '" aria-pressed="' + (sel === d) + '">' + esc(d === 'todas' ? 'Todas' : mmDisc(d)) + '</button>';
+  }).join('') + '</div>';
+  var ms = MAPAS.filter(function (m) { return sel === 'todas' || m.d === sel; }), ps = MM_PROC.filter(function (m) { return sel === 'todas' || m.d === sel; });
+  if (ms.length) h += '<h2 class="mm-h2">Mapas de matéria</h2><div class="mm-grid">' + ms.map(function (m) {
+    return '<button class="card mm-card" data-a="mm-abrir" data-id="' + m.id + '"><span class="chip gray">' + esc(mmDisc(m.d)) + '</span><b>' + esc(m.titulo) + '</b><span class="mm-cs">' + esc(m.sub) + '</span><span class="mm-cn">' + m.ramos.length + ' ramos · ' + mmConta(m.ramos) + ' pontos</span></button>';
+  }).join('') + '</div>';
+  if (ps.length) h += '<h2 class="mm-h2">Mapas de processo</h2><div class="mm-grid">' + ps.map(function (m) {
+    return '<button class="card mm-card mm-pr" data-go="' + m.go + '"><span class="chip gray">' + esc(mmDisc(m.d)) + '</span><b>' + esc(m.titulo) + '</b><span class="mm-cs">' + esc(m.sub) + '</span><span class="mm-cn">Fases em linha do tempo</span></button>';
+  }).join('') + '</div>';
+  return h;
+}
+function mmNo(n, d, nivel, temaPai, cam) {
+  var L = function (x) { return typeof leiLinkify === 'function' ? leiLinkify(x) : esc(x); };
+  var fs = n[2] || [], tema = n[3], gu = tema && tema !== temaPai && GUIAS[d] && GUIAS[d][tema];
+  var corpo = '<div class="mm-b"><p class="mm-x">' + L(n[1]) + '</p><button class="lk mm-rv" data-a="mm-rv">Mostrar explicação</button>' +
+    (gu ? '<button class="lk mm-gu" data-a="guia-abrir" data-id="' + d + '|' + tema + '">📘 ' + esc(leiTemaNome(d, tema)) + '</button>' : '') +
+    (fs.length ? '<div class="mm-fs">' + fs.map(function (f, i) { return mmNo(f, d, nivel + 1, tema || temaPai, cam + '.' + i); }).join('') + '</div>' : '') + '</div>';
+  return '<details class="mm-n mm-l' + nivel + (fs.length ? '' : ' mm-folha') + '" data-k="' + cam + '"' + (S.mmTeste ? '' : (nivel < 2 && S.mmAbrir !== 'nada' || S.mmAbrir === 'tudo' ? ' open' : '')) + '><summary><span>' + esc(n[0]) + '</span>' + (fs.length ? '<em>' + fs.length + '</em>' : '') + '</summary>' + corpo + '</details>';
+}
+function vMapa() {
+  var m = MAPAS.filter(function (x) { return x.id === S.mm; })[0];
+  if (!m) { S.view = 'mapas'; return vMapas(); }
+  var L = function (x) { return typeof leiLinkify === 'function' ? leiLinkify(x) : esc(x); };
+  var h = '<div class="head"><div><span class="crumb"><button data-go="mapas">Mapas mentais</button> / ' + esc(mmDisc(m.d)) + '</span><h1>' + esc(m.titulo) + '</h1><p class="sub">' + esc(m.sub) + '</p></div></div>';
+  h += '<div class="mm-bar" role="toolbar" aria-label="Ferramentas do mapa"><button class="btn sm" data-a="mm-tudo">Expandir tudo</button><button class="btn sm" data-a="mm-nada">Recolher tudo</button>' +
+    '<button class="btn sm' + (S.mmTeste ? ' gold' : '') + '" data-a="mm-teste" aria-pressed="' + !!S.mmTeste + '">' + (S.mmTeste ? '✓ A testar-me' : '🧠 Testar-me') + '</button><button class="btn sm" data-a="mm-print">Imprimir</button></div>';
+  if (S.mmTeste) h += '<p class="mm-dica">Modo «Testar-me»: antes de abrir cada ramo, tente lembrar-se do que ele contém. Depois abra e confirme; as explicações só aparecem quando carrega em «Mostrar explicação».</p>';
+  h += '<div class="mm' + (S.mmTeste ? ' mm-teste' : '') + '"><section class="mm-c"><span class="gu-k">Ponto de partida</span><h2>' + esc(m.centro[0]) + '</h2><p>' + L(m.centro[1]) + '</p></section>' +
+    '<div class="mm-rs">' + m.ramos.map(function (r, i) {
+      var tema = r[3], gu = tema && GUIAS[m.d] && GUIAS[m.d][tema];
+      return '<section class="card mm-r" style="--mmc:' + MM_COR[i % MM_COR.length] + '"><div class="mm-rh"><h3>' + esc(r[0]) + '</h3>' + (gu ? '<button class="lk mm-gu" data-a="guia-abrir" data-id="' + m.d + '|' + tema + '">📘 Guia</button>' : '') + '</div>' +
+        '<p class="mm-x mm-rx">' + L(r[1]) + '</p><button class="lk mm-rv" data-a="mm-rv">Mostrar explicação</button>' +
+        '<div class="mm-fs">' + (r[2] || []).map(function (f, k) { return mmNo(f, m.d, 1, tema, i + '.' + k); }).join('') + '</div></section>';
+    }).join('') + '</div></div>';
+  var outros = MAPAS.filter(function (x) { return x.id !== m.id; });
+  h += '<section class="mm-out"><h2 class="mm-h2">Outros mapas</h2><div class="mm-grid">' + outros.map(function (x) {
+    return '<button class="card mm-card" data-a="mm-abrir" data-id="' + x.id + '"><span class="chip gray">' + esc(mmDisc(x.d)) + '</span><b>' + esc(x.titulo) + '</b></button>';
+  }).join('') + '</div></section>';
+  return h;
+}
+var MM_COR = ['#7B1E2B', '#0F1B3D', '#B8860B', '#2F6B4F', '#5B3A8C', '#1F6F8B', '#9A4A1C', '#4A5568'];
+A['mm-disc'] = function (el) { S.mmDisc = el.dataset.id; render(); };
+A['mm-abrir'] = function (el) { S.mm = el.dataset.id; S.mmAbrir = null; go('mapa'); };
+A['mm-tudo'] = function () { document.querySelectorAll('.mm details').forEach(function (d) { d.open = true; }); };
+A['mm-nada'] = function () { document.querySelectorAll('.mm details').forEach(function (d) { d.open = false; }); };
+A['mm-teste'] = function () { S.mmTeste = !S.mmTeste; render(); };
+A['mm-rv'] = function (el) { var p = el.closest('.mm-b, .mm-r'); if (p) p.classList.toggle('mm-vis'); el.textContent = p && p.classList.contains('mm-vis') ? 'Esconder explicação' : 'Mostrar explicação'; };
+A['mm-print'] = function () { var w = document.querySelector('.mm'); if (w) w.classList.add('mm-imp'); A['mm-tudo'](); setTimeout(function () { window.print(); if (w) w.classList.remove('mm-imp'); }, 80); };
+/* atalho no guia da disciplina */
+var _vGuiaMM = vGuia;
+vGuia = function () {
+  var h = _vGuiaMM(), g = S.guia || {}, ms = MAPAS.filter(function (m) { return m.d === g.d; });
+  if (ms.length) h = h.replace('<aside class="gu-side">', '<aside class="gu-side">' + ms.map(function (m) { return '<button class="card ch-cta" data-a="mm-abrir" data-id="' + m.id + '"><b>🧠 Mapa mental: ' + esc(m.titulo) + '</b><span>A matéria em árvore, com artigos e modo «Testar-me».</span></button>'; }).join(''));
+  return h;
+};
+
 /* ---------- BARRA SUPERIOR DO ESTUDANTE DE LICENCIATURA (organizada por intenções) ---------- */
 I.spark = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg>';
 I.glos = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M8.5 13l2-6 2 6M9.2 11h2.6M15 8.5h2M15 11h2"/></svg>';
@@ -32753,8 +33226,7 @@ var N2 = {
     { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Perceber a matéria', itens: [
       ['guias', 'Matéria explicada', 'Guias por tema, com esquemas e exemplos resolvidos', 'book'],
       ['glossario', 'Glossário jurídico', 'Os conceitos explicados em linguagem simples', 'glos'],
-      ['mapapp', 'Mapa do processo penal', 'Fases, prazos e reações num só ecrã', 'layers'],
-      ['mapapc', 'Mapa do processo declarativo', 'Da petição ao recurso, com prazos', 'layers'],
+      ['mapas', 'Mapas mentais', 'A matéria em árvore e os mapas do processo', 'layers'],
       ['jurisprudencia', 'Jurisprudência essencial', 'Acórdãos de referência resumidos', 'scale'],
       ['atualidade', 'Atualidade jurídica', 'Novas leis, acórdãos e notícias', 'news']] },
     { id: 'praticar', nome: 'Praticar', ic: 'target', cor: 'c3', lema: 'Testar o que sabe', itens: [
@@ -32797,14 +33269,14 @@ function n2Menu(g) {
 /* ---------- grupos da barra superior por fase (mesmo desenho para todas) ---------- */
 var N2_DESC = {
   guias: 'Guias por tema, com esquemas e exemplos resolvidos', glossario: 'Os conceitos explicados em linguagem simples', atualidade: 'Novas leis, acórdãos e notícias', jurisprudencia: 'Acórdãos de referência resumidos',
-  mapapp: 'Fases, prazos e reações num só ecrã', mapapc: 'Da petição ao recurso, com prazos', exames: 'Perguntas com correção e base legal', casos: 'Hipóteses com método e resolução-modelo',
+  mapas: 'A matéria em árvore e os mapas do processo', mapapp: 'Fases, prazos e reações num só ecrã', mapapc: 'Da petição ao recurso, com prazos', exames: 'Perguntas com correção e base legal', casos: 'Hipóteses com método e resolução-modelo',
   flashcards: 'Repetição espaçada para memorizar', calcheranca: 'Legítima e quota disponível, passo a passo', calculadoras: 'Custas, juros, prazos, crédito, penas, IMT',
   minutas: 'Peças processuais, cartas e contratos', prazos: 'Contagem com férias judiciais, feriados e multa', agenda: 'Julgamentos, audiências, reuniões e lembretes',
   workspaces: 'Reúna legislação, notas e documentos por assunto', ordem: 'Perguntas de deontologia e processo para o exame', dissertacao: 'Capítulos, prazos de entrega e bibliografia',
   apontamentos: 'Partilhe e descarregue resumos', docente: 'Crie perguntas e casos para as turmas', cadeiras: 'O plano de estudos, as aulas e as avaliações',
   aula: 'Tire notas, grave e transcreva as aulas', instituicoes: 'Faculdades, planos de estudos e contactos', biblioteca: 'Códigos e diplomas consolidados', salas: 'Estude em grupo, com temporizador'
 };
-var N2_IC = { prazos: 'hour', agenda: 'cal', ordem: 'badge', dissertacao: 'cap', docente: 'pen', calculadoras: 'calc', calcheranca: 'calc', glossario: 'glos', mapapp: 'layers', mapapc: 'layers' };
+var N2_IC = { prazos: 'hour', agenda: 'cal', ordem: 'badge', dissertacao: 'cap', docente: 'pen', calculadoras: 'calc', calcheranca: 'calc', glossario: 'glos', mapapp: 'layers', mapapc: 'layers', mapas: 'layers' };
 function n2It(k) { if (k === 'salas') return ['salas', 'Salas de estudo', N2_DESC.salas, 'door']; return [k, NAV[k] ? NAV[k][0] : k, N2_DESC[k] || '', N2_IC[k] || (NAV[k] ? NAV[k][1] : 'grid')]; }
 var N2_PERFIL = {
   licd: [{ id: 'passo', curto: 'Próximo', nome: 'Próximo passo', ic: 'target', cor: 'c1', lema: 'Estágio, mestrado ou concursos', v: ['ordem', 'prazos', 'calculadoras', 'minutas', 'workspaces'] },
@@ -32814,7 +33286,7 @@ var N2_PERFIL = {
   estag: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
     { id: 'prep', curto: 'Ordem', nome: 'Preparação', ic: 'target', cor: 'c3', lema: 'Exame de acesso à Ordem', v: ['ordem', 'casos', 'exames', 'guias', 'jurisprudencia', 'atualidade'] }],
   prof: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
-    { id: 'consulta', nome: 'Consulta', ic: 'book', cor: 'c2', lema: 'Estar a par', v: ['atualidade', 'jurisprudencia', 'guias', 'glossario', 'mapapp', 'mapapc'] }],
+    { id: 'consulta', nome: 'Consulta', ic: 'book', cor: 'c2', lema: 'Estar a par', v: ['atualidade', 'jurisprudencia', 'guias', 'glossario', 'mapas'] }],
   doc: [{ id: 'ensino', nome: 'Ensino', ic: 'pen', cor: 'c1', lema: 'Preparar e dar aulas', v: ['docente', 'casos', 'exames', 'salas'] },
     { id: 'aprender', nome: 'Matéria', ic: 'book', cor: 'c2', lema: 'Guias e conceitos', v: ['guias', 'glossario', 'jurisprudencia', 'atualidade'] }]
 };
@@ -33341,7 +33813,7 @@ A['tema'] = function () { var n = temaEscuro() ? 'claro' : 'escuro'; lsSet('lexd
 try { if (window.matchMedia) matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { if (!lsGet('lexdesk_tema')) temaAplicar(temaPref()); }); } catch (e) { }
 
 /* ---------- INTERATIVIDADE: animações, gráficos, pesquisa rápida (Ctrl+K), arrastar e largar ---------- */
-var VIEW_LBL = { painel: ['Início', I.grid], guias: ['Matéria explicada', I.book], guia: ['Guia de estudo', I.book], glossario: ['Glossário jurídico', I.book], mapapp: ['Mapa do processo penal', I.book], mapapc: ['Mapa do processo declarativo', I.book], calculadoras: ['Calculadoras jurídicas', I.calc || I.grid], calcheranca: ['Calculadora da herança', I.grid], meet: ['LexDesk Meet', I.grid], reputacao: ['Reputação', I.badge], flashcards: ['Flashcards', I.layers], aula: ['Sala de aula', I.note], lei: ['Texto integral da lei', I.book], atualidade: ['Atualidade jurídica', I.news], jurisprudencia: ['Jurisprudência essencial', I.scale], biblioteca: ['Biblioteca jurídica', I.book], instituicoes: ['Instituições', I.uni], workspaces: ['Legal Workspaces', I.folder], minutas: ['Gerador de minutas', I.file], cadeiras: ['Cadeiras', I.layers], apontamentos: ['Apontamentos', I.note], exames: ['Estudar e praticar', I.check], casos: ['Casos práticos', I.scale], connect: ['Mentoria e explicações', I.users], chat: ['Chat da comunidade', I.chat], mensagens: ['Mensagens', I.mail], salas: ['Salas de estudo', I.door], prazos: ['Contador de prazos', I.hour], agenda: ['Agenda de diligências', I.cal], dissertacao: ['Dissertação', I.cap], ordem: ['Treino para a Ordem', I.badge], docente: ['Ensino', I.pen] };
+var VIEW_LBL = { painel: ['Início', I.grid], guias: ['Matéria explicada', I.book], guia: ['Guia de estudo', I.book], glossario: ['Glossário jurídico', I.book], mapas: ['Mapas mentais', I.book], mapa: ['Mapa mental', I.book], mapapp: ['Mapa do processo penal', I.book], mapapc: ['Mapa do processo declarativo', I.book], calculadoras: ['Calculadoras jurídicas', I.calc || I.grid], calcheranca: ['Calculadora da herança', I.grid], meet: ['LexDesk Meet', I.grid], reputacao: ['Reputação', I.badge], flashcards: ['Flashcards', I.layers], aula: ['Sala de aula', I.note], lei: ['Texto integral da lei', I.book], atualidade: ['Atualidade jurídica', I.news], jurisprudencia: ['Jurisprudência essencial', I.scale], biblioteca: ['Biblioteca jurídica', I.book], instituicoes: ['Instituições', I.uni], workspaces: ['Legal Workspaces', I.folder], minutas: ['Gerador de minutas', I.file], cadeiras: ['Cadeiras', I.layers], apontamentos: ['Apontamentos', I.note], exames: ['Estudar e praticar', I.check], casos: ['Casos práticos', I.scale], connect: ['Mentoria e explicações', I.users], chat: ['Chat da comunidade', I.chat], mensagens: ['Mensagens', I.mail], salas: ['Salas de estudo', I.door], prazos: ['Contador de prazos', I.hour], agenda: ['Agenda de diligências', I.cal], dissertacao: ['Dissertação', I.cap], ordem: ['Treino para a Ordem', I.badge], docente: ['Ensino', I.pen] };
 var isMac = /Mac|iPhone|iPad/.test(navigator.platform || '');
 
 /* ===== animação de entrada e contadores ===== */
@@ -33590,7 +34062,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='2e0a5e7ba2cc';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='57e4841a9150';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
