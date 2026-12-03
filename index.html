@@ -9583,6 +9583,168 @@ var MAPAS = typeof MAPAS !== 'undefined' ? MAPAS : [];
     ]);
 })();
 
+/* ---------- MAPAS MENTAIS — bloco 3 (texto original do LEXDESK) ----------
+   Cada nó: [título, explicação, filhos (opcional), tema do guia (opcional)] */
+var MAPAS = typeof MAPAS !== 'undefined' ? MAPAS : [];
+(function () {
+  function M(id, d, titulo, sub, centro, ramos) { MAPAS.push({ id: id, d: d, titulo: titulo, sub: sub, centro: centro, ramos: ramos }); }
+
+  /* ======================= 13. PROCESSO PENAL — PROVA E MEDIDAS DE COAÇÃO ======================= */
+  M('pp-prova-coacao', 'pp', 'Prova, detenção e medidas de coação', 'Princípios e proibições de prova, os meios para provar e para recolher provas, valoração em julgamento, detenção, medidas de coação e de garantia patrimonial.',
+    ['Investigar sem violar direitos', 'O processo penal procura a verdade, mas não a qualquer preço: cada prova e cada restrição da liberdade tem de ter base legal, ser autorizada por quem a lei indica e respeitar a proporcionalidade. Numa hipótese, perguntar sempre: o meio era admitido? Quem o autorizou? A prova pode ser valorada?'],
+    [
+      ['1. Princípios da prova', 'As regras que valem para qualquer meio de prova.', [
+        ['Objeto da prova', 'Todos os factos relevantes para a existência do crime, a punibilidade, a pena e, havendo pedido cível, a responsabilidade civil (art. 124.º do CPP).', null, 'prova'],
+        ['Legalidade', 'São admissíveis as provas que a lei não proíba (art. 125.º do CPP): a lista de meios não é fechada, mas as proibições são intransponíveis.', null, 'prova'],
+        ['Livre apreciação', 'O tribunal decide segundo as regras da experiência e a sua livre convicção, salvo disposição em contrário (art. 127.º do CPP), como a força da perícia (art. 163.º do CPP) ou dos documentos autênticos (art. 169.º do CPP). Livre não é arbitrária: a convicção tem de ser fundamentada.', null, 'prova'],
+        ['Presunção de inocência', 'Até a condenação se tornar definitiva, o arguido é tido por inocente (CRP, art. 32.º); a dúvida razoável sobre os factos resolve-se a seu favor (in dubio pro reo).', null, 'prova'],
+        ['Proibições de prova', 'Provas obtidas por tortura, coação ou ofensa à integridade são nulas mesmo com consentimento; as obtidas por intromissão na vida privada, domicílio, correspondência ou comunicações sem consentimento só valem nos casos legais (art. 126.º do CPP). A doutrina discute o efeito à distância: as provas derivadas da prova proibida também podem ficar contaminadas.', null, 'prova']
+      ], 'prova'],
+
+      ['2. Meios de prova', 'O que pode ser produzido para demonstrar os factos.', [
+        ['Testemunhal', 'A testemunha depõe sobre factos de que tenha conhecimento direto (art. 128.º do CPP).', [
+          ['Depoimento indireto', 'O que se ouviu dizer só vale se a fonte for chamada a depor, salvo morte, anomalia ou impossibilidade de a encontrar (art. 129.º do CPP). Rumores e opiniões pessoais não valem como depoimento (art. 130.º do CPP).', null, 'prova'],
+          ['Deveres e recusa', 'A testemunha deve comparecer, prestar juramento e responder com verdade (art. 132.º do CPP); familiares próximos do arguido podem recusar depor (art. 134.º do CPP) e certos profissionais podem invocar segredo, que o tribunal superior pode mandar quebrar (art. 135.º do CPP).', null, 'prova']
+        ], 'prova'],
+        ['Declarações do arguido', 'O arguido depõe livre na sua pessoa (art. 140.º do CPP) e pode falar em qualquer momento da audiência ou remeter-se ao silêncio, sem prejuízo (art. 343.º do CPP). A confissão integral e sem reservas, nos crimes menos graves, dispensa a restante prova (art. 344.º do CPP).', null, 'prova'],
+        ['Outros sujeitos', 'Declarações do assistente e das partes civis (art. 145.º do CPP), acareação perante contradições (art. 146.º do CPP), reconhecimento de pessoas com regras rigorosas sob pena de não valer (art. 147.º do CPP) e reconstituição do facto (art. 150.º do CPP).', null, 'prova'],
+        ['Pericial e documental', 'Perícia quando sejam necessários conhecimentos especiais (art. 151.º do CPP), com valor reforçado (art. 163.º do CPP); prova por documento, incluindo meios técnicos (art. 164.º do CPP).', null, 'prova']
+      ], 'prova'],
+
+      ['3. Meios de obtenção de prova', 'Diligências que recolhem provas e que, por isso, restringem direitos.', [
+        ['Exames', 'Inspeção de pessoas, lugares e coisas para recolher vestígios (art. 171.º do CPP); quem se recuse pode ser compelido por decisão da autoridade judiciária competente, com respeito pela dignidade e pelo pudor da pessoa (art. 172.º do CPP).', null, 'prova'],
+        ['Revistas e buscas', 'Ordenadas ou autorizadas pela autoridade judiciária, com exceções urgentes para a polícia (art. 174.º do CPP). A busca domiciliária exige juiz e horário diurno, salvo exceções (art. 177.º do CPP).', null, 'prova'],
+        ['Apreensões', 'De instrumentos, produtos e objetos do crime (art. 178.º do CPP); regimes especiais para correspondência, com o juiz como primeiro a conhecer o conteúdo (art. 179.º do CPP), escritórios de advogado e consultórios médicos (art. 180.º do CPP) e bancos (art. 181.º do CPP).', null, 'prova'],
+        ['Escutas telefónicas', 'Só no inquérito, por despacho do juiz de instrução a pedido do Ministério Público, para crimes do catálogo e quando indispensáveis (art. 187.º do CPP), sob pena de nulidade (art. 190.º do CPP).', null, 'prova']
+      ], 'prova'],
+
+      ['4. Valoração em julgamento', 'A prova que conta para a decisão.', [
+        ['Imediação', 'Para decidir, o tribunal só pode usar a prova que passou pela audiência (CPP, art. 355.º).', null, 'julg'],
+        ['Leituras permitidas', 'Autos sem declarações, declarações para memória futura e outras situações limitadas (art. 356.º do CPP); as declarações anteriores do arguido só nos termos do art. 357.º do CPP.', null, 'julg'],
+        ['Memória futura', 'Testemunhas que previsivelmente não poderão depor em julgamento (doença grave, viagem) e vítimas de certos crimes podem ser ouvidas antecipadamente pelo juiz de instrução (art. 271.º do CPP).', null, 'julg']
+      ], 'julg'],
+
+      ['5. Detenção', 'Privação da liberdade por curto período, com finalidades taxativas (art. 254.º do CPP).', [
+        ['Em flagrante delito', 'Qualquer autoridade ou entidade policial deteve; qualquer pessoa pode deter se aquelas não puderem intervir a tempo (art. 255.º do CPP). Noção de flagrante, quase flagrante e presunção de flagrante no art. 256.º do CPP.', null, 'coac'],
+        ['Fora de flagrante', 'Por mandado do juiz ou, quando seja admissível prisão preventiva, do Ministério Público; as autoridades de polícia só em casos urgentes e de perigo na demora (art. 257.º do CPP). Os mandados têm requisitos sob pena de nulidade (art. 258.º do CPP).', null, 'coac'],
+        ['Garantias', 'Comunicação imediata da detenção (art. 259.º do CPP), libertação logo que se mostre que foi indevida ou que deixou de ser necessária (art. 261.º do CPP) e habeas corpus por detenção ilegal perante o juiz de instrução (art. 220.º do CPP).', null, 'coac']
+      ], 'coac'],
+
+      ['6. Medidas de coação', 'Restrições da liberdade do arguido para acautelar o processo.', [
+        ['Princípios', 'Legalidade (só as previstas na lei, art. 191.º do CPP), constituição prévia de arguido (art. 192.º do CPP), necessidade, adequação e proporcionalidade (art. 193.º do CPP), aplicação pelo juiz com audição do arguido (art. 194.º do CPP) e verificação de perigos concretos: fuga, perturbação do processo, continuação da atividade criminosa ou perturbação da ordem pública (art. 204.º do CPP).', null, 'coac'],
+        ['Elenco, da menos à mais grave', 'Termo de identidade e residência (art. 196.º do CPP); caução, se o crime for punível com prisão (art. 197.º do CPP); obrigação de apresentações periódicas; suspensão do exercício de funções e direitos, se a pena máxima exceder 2 anos (art. 199.º do CPP); proibição e imposição de condutas, se exceder 3 anos (art. 200.º do CPP); obrigação de permanência na habitação (art. 201.º do CPP); prisão preventiva (art. 202.º do CPP).', null, 'coac'],
+        ['Vida da medida', 'Revogação quando ilegal ou desnecessária e substituição por medida menos grave quando as exigências diminuam (art. 212.º do CPP); reexame da prisão preventiva e da permanência na habitação, no máximo de três em três meses (art. 213.º do CPP); extinção com o arquivamento, a não pronúncia, a absolvição ou o trânsito da condenação (art. 214.º do CPP).', null, 'coac'],
+        ['Prazos máximos', 'Prisão preventiva: 4 meses sem acusação, 8 sem decisão instrutória, 1 ano e 2 meses sem condenação em 1.ª instância, 1 ano e 6 meses sem trânsito, elevados nos casos graves (art. 215.º do CPP); prazos próprios para as outras medidas (art. 218.º do CPP).', null, 'coac'],
+        ['Reação', 'Recurso pelo arguido ou pelo Ministério Público, decidido em 30 dias (art. 219.º do CPP), e habeas corpus por prisão ilegal no Supremo Tribunal de Justiça (art. 222.º do CPP).', null, 'coac']
+      ], 'coac'],
+
+      ['7. Garantias patrimoniais', 'Acautelar o pagamento da pena pecuniária, das custas e da indemnização: caução económica, requerida pelo Ministério Público (art. 227.º do CPP), e arresto preventivo, a pedido do Ministério Público ou do lesado (art. 228.º do CPP).', null, 'coac']
+    ]);
+
+  /* ======================= 14. PROCESSO CIVIL — RECURSOS ======================= */
+  M('pc-recursos', 'pc', 'Recursos em processo civil', 'Espécies de recursos, admissibilidade, legitimidade, interposição e alegações, apelação, revista, recursos extraordinários e o julgamento nos tribunais superiores.',
+    ['Recorrer de uma decisão', 'Antes de discutir o mérito do recurso, é preciso passar três filtros: a decisão admite recurso? Quem recorre tem legitimidade? O recurso foi interposto no prazo e com as alegações e conclusões exigidas? Só depois se analisa o que o tribunal superior pode fazer.'],
+    [
+      ['1. Espécies', 'Os recursos são ordinários ou extraordinários (art. 627.º do CPC).', [
+        ['Ordinários', 'Apelação (para a Relação) e revista (para o Supremo), interpostos antes do trânsito em julgado.', null, 'rec'],
+        ['Extraordinários', 'Recurso para uniformização de jurisprudência e revisão, que atacam decisões já transitadas.', null, 'rec']
+      ], 'rec'],
+
+      ['2. Admissibilidade', 'Nem todas as decisões admitem recurso.', [
+        ['Valor e sucumbência', 'Para haver recurso ordinário, o valor da causa tem de ultrapassar a alçada do tribunal que decidiu e o recorrente tem de perder mais de metade desse montante (art. 629.º, n.º 1, do CPC). As alçadas são de 5 000 euros na 1.ª instância e de 30 000 euros na Relação.', null, 'rec'],
+        ['Recurso sempre admissível', 'Independentemente do valor, por exemplo, com fundamento em violação das regras de competência absoluta, ofensa de caso julgado, ou decisões contra jurisprudência uniformizada (art. 629.º, n.º 2, do CPC).', null, 'rec'],
+        ['Legitimidade', 'Pode recorrer a parte principal vencida e, em certos casos, quem seja direta e efetivamente prejudicado pela decisão (art. 631.º do CPC).', null, 'rec'],
+        ['Perda do direito', 'A renúncia antecipada só vale se vier de ambas as partes; perde o direito quem aceitar a decisão, expressa ou tacitamente (art. 632.º do CPC).', null, 'rec']
+      ], 'rec'],
+
+      ['3. Interposição e alegações', 'A forma do recurso.', [
+        ['Requerimento', 'Dirigido ao tribunal que proferiu a decisão, indicando espécie, efeito e modo de subida, e acompanhado das alegações (art. 637.º do CPC).', null, 'rec'],
+        ['Prazo', '30 dias desde a notificação da decisão, reduzido a 15 nos processos urgentes e em certas decisões interlocutórias; acrescem 10 dias se o recurso visar a reapreciação de prova gravada (art. 638.º do CPC).', null, 'rec'],
+        ['Conclusões', 'O recorrente conclui de forma sintética, indicando os fundamentos; em matéria de direito, as normas violadas e o sentido com que deviam ter sido aplicadas (art. 639.º do CPC). As conclusões delimitam o objeto do recurso (art. 635.º do CPC).', null, 'rec'],
+        ['Impugnação da matéria de facto', 'Sob pena de rejeição, especificar os concretos pontos de facto mal julgados, os meios de prova que impõem decisão diversa e a decisão que deve ser proferida, com indicação das passagens da gravação (art. 640.º do CPC).', null, 'rec'],
+        ['Recurso subordinado', 'Se ambas as partes ficarem vencidas, uma pode aderir ao recurso da outra, mas o subordinado caduca se o principal ficar sem efeito (art. 633.º do CPC).', null, 'rec'],
+        ['Indeferimento', 'Do despacho que não admita o recurso cabe reclamação para o tribunal superior em 10 dias (art. 643.º do CPC).', null, 'rec']
+      ], 'rec'],
+
+      ['4. Apelação', 'Recurso para a Relação das decisões de 1.ª instância.', [
+        ['Decisões apeláveis', 'A decisão final e as que ponham termo a procedimentos cautelares ou incidentes autónomos, bem como certas interlocutórias enumeradas, sobem de imediato; as restantes impugnam-se com o recurso da decisão final (art. 644.º do CPC).', null, 'rec'],
+        ['Subida e efeito', 'Sobem nos próprios autos as apelações de decisões finais (art. 645.º do CPC). Em regra, a apelação tem efeito meramente devolutivo, permitindo a execução provisória; o efeito suspensivo só nos casos previstos ou mediante caução (art. 647.º do CPC).', null, 'rec'],
+        ['Poderes da Relação', 'A Relação conhece de facto e de direito: deve alterar a decisão de facto quando a prova o imponha e pode ordenar a renovação ou produção de prova (art. 662.º do CPC). Mesmo anulando a decisão, deve conhecer do objeto da apelação (regra da substituição, art. 665.º do CPC).', null, 'rec'],
+        ['Relator', 'Prepara o recurso e pode decidi-lo sumariamente se a questão for simples (arts. 652.º e 656.º do CPC).', null, 'rec']
+      ], 'rec'],
+
+      ['5. Revista', 'Recurso para o Supremo Tribunal de Justiça.', [
+        ['Decisões recorríveis', 'Acórdãos da Relação que conheçam do mérito ou ponham termo ao processo (art. 671.º, n.º 1, do CPC).', null, 'rec'],
+        ['Dupla conforme', 'Não há revista normal quando a Relação mantém a decisão da 1.ª instância por unanimidade e com fundamentos no essencial iguais (art. 671.º, n.º 3, do CPC). Abre-se, porém, a revista excecional por relevância jurídica, relevância social ou contradição de julgados (art. 672.º do CPC).', null, 'rec'],
+        ['Fundamentos e poderes', 'Violação de lei substantiva ou processual e nulidades (art. 674.º do CPC). O Supremo aplica o direito aos factos fixados pela Relação, não os alterando salvo casos excecionais (art. 682.º do CPC).', null, 'rec'],
+        ['Efeito', 'Em regra devolutivo; suspende apenas nas causas sobre o estado das pessoas (CPC, art. 676.º).', null, 'rec'],
+        ['Julgamento ampliado', 'O Presidente do Supremo pode determinar o julgamento pelo pleno das secções cíveis para evitar contradição de jurisprudência (art. 686.º do CPC).', null, 'rec']
+      ], 'rec'],
+
+      ['6. Recursos extraordinários', 'Contra decisões transitadas em julgado.', [
+        ['Uniformização de jurisprudência', 'Para o pleno das secções cíveis, quando um acórdão do Supremo contradiga outro anterior quanto à mesma questão de direito essencial, decidida à luz da mesma lei (art. 688.º do CPC); prazo de 30 dias.', null, 'rec'],
+        ['Revisão', 'Com fundamentos taxativos, como sentença criminal que prove crime do juiz, falsidade de documento ou depoimento determinante, documento novo decisivo ou decisão contrária a decisão de instância internacional (art. 696.º do CPC). Interposto no tribunal que decidiu, nunca depois de cinco anos sobre o trânsito, e em 60 dias a contar do conhecimento do fundamento (art. 697.º do CPC).', null, 'rec']
+      ], 'rec']
+    ]);
+
+  /* ======================= 15. DIREITO DA UNIÃO EUROPEIA ======================= */
+  M('ue-ordem', 'ue', 'Ordem jurídica da União Europeia', 'Valores e princípios, competências, instituições, fontes e atos, relação com o direito nacional, contencioso e liberdades do mercado interno.',
+    ['União Europeia', 'Organização de integração em que os Estados-Membros atribuem competências à União (art. 1.º do TUE). O seu direito tem fontes próprias, órgãos próprios e uma relação muito particular com o direito nacional: prevalece sobre ele e pode ser invocado diretamente pelos particulares.'],
+    [
+      ['1. Valores e princípios estruturais', 'A base constitucional da União.', [
+        ['Valores', 'Dignidade humana, liberdade, democracia, igualdade, Estado de direito e direitos humanos (art. 2.º do TUE); a violação grave e persistente pode levar à suspensão de direitos de um Estado-Membro (art. 7.º do TUE).', null, 'hist'],
+        ['Cooperação leal', 'A União e os Estados respeitam-se e assistem-se mutuamente; os Estados tomam as medidas necessárias para cumprir as obrigações europeias e abstêm-se de as comprometer (art. 4.º, n.º 3, do TUE).', null, 'comp'],
+        ['Direitos fundamentais', 'A Carta dos Direitos Fundamentais tem o mesmo valor jurídico dos Tratados e a União adere à CEDH (art. 6.º do TUE). A Carta vincula as instituições e os Estados quando aplicam direito da União (art. 51.º da Carta); as restrições exigem lei, respeito do conteúdo essencial e proporcionalidade (art. 52.º da Carta).', null, 'dirf'],
+        ['Adesão e saída', 'Qualquer Estado europeu que respeite os valores pode pedir a adesão (art. 49.º do TUE); qualquer Estado-Membro pode retirar-se (art. 50.º do TUE). Os Tratados revêem-se pelos processos do art. 48.º do TUE.', null, 'hist']
+      ], 'hist'],
+
+      ['2. Competências', 'A União só tem os poderes que os Tratados lhe atribuem.', [
+        ['Atribuição, subsidiariedade e proporcionalidade', 'As competências não atribuídas pertencem aos Estados (art. 4.º, n.º 1, e art. 5.º do TUE); nas competências não exclusivas, a União só intervém se os objetivos forem melhor alcançados a nível europeu (subsidiariedade) e na medida do necessário (proporcionalidade).', null, 'comp'],
+        ['Categorias', 'Exclusivas, em que só a União legisla (art. 2.º, n.º 1, do TFUE), como a união aduaneira, a concorrência necessária ao mercado interno, a política monetária do euro e a política comercial comum (art. 3.º do TFUE); partilhadas, como o mercado interno, a agricultura e o ambiente (art. 4.º do TFUE); e de apoio, coordenação ou complemento, como a saúde, a cultura e a educação (art. 6.º do TFUE).', null, 'comp']
+      ], 'comp'],
+
+      ['3. Instituições', 'O quadro institucional único (art. 13.º do TUE).', [
+        ['Parlamento Europeu', 'Eleito por sufrágio direto; exerce com o Conselho a função legislativa e orçamental e controla politicamente a Comissão (art. 14.º do TUE).', null, 'inst'],
+        ['Conselho Europeu', 'Chefes de Estado ou de Governo; dá os impulsos e define as orientações políticas gerais, sem funções legislativas (art. 15.º do TUE).', null, 'inst'],
+        ['Conselho', 'Representantes ministeriais dos Estados; colegislador com o Parlamento, decide em regra por maioria qualificada (art. 16.º do TUE).', null, 'inst'],
+        ['Comissão', 'Promove o interesse geral, vela pela aplicação dos Tratados (guardiã dos Tratados) e tem, em regra, o monopólio da iniciativa legislativa (art. 17.º do TUE).', null, 'inst'],
+        ['Tribunal de Justiça da União Europeia', 'Inclui o Tribunal de Justiça e o Tribunal Geral; garante o respeito do direito na interpretação e aplicação dos Tratados (art. 19.º do TUE).', null, 'inst']
+      ], 'inst'],
+
+      ['4. Fontes e atos', 'Direito originário e derivado.', [
+        ['Originário', 'Os Tratados (TUE e TFUE) e a Carta dos Direitos Fundamentais, no topo da hierarquia; seguem-se os princípios gerais e o direito internacional que vincula a União.', null, 'fontes'],
+        ['Derivado', 'Os atos do art. 288.º do TFUE.', [
+          ['Regulamento', 'Geral, obrigatório em todos os elementos e diretamente aplicável em todos os Estados, sem transposição.', null, 'fontes'],
+          ['Diretiva', 'Vincula quanto ao resultado, cabendo a cada Estado decidir como lá chegar; exige transposição no prazo fixado.', null, 'fontes'],
+          ['Decisão', 'Obrigatória em todos os elementos; se designar destinatários, só para estes.', null, 'fontes'],
+          ['Recomendações e pareceres', 'Não vinculativos.', null, 'fontes']
+        ], 'fontes'],
+        ['Processo legislativo ordinário', 'Proposta da Comissão, adoção conjunta pelo Parlamento e pelo Conselho, com leituras sucessivas e, se necessário, comité de conciliação (art. 294.º do TFUE).', null, 'fontes']
+      ], 'fontes'],
+
+      ['5. Relação com o direito nacional', 'Os princípios construídos pelo Tribunal de Justiça.', [
+        ['Primado', 'O direito da União prevalece sobre qualquer norma nacional contrária, mesmo constitucional segundo o Tribunal de Justiça; o juiz nacional deve desaplicar a norma interna (acórdãos Costa/ENEL e Simmenthal). Em Portugal, o art. 8.º, n.º 4, da CRP acolhe-o, desde que não ponha em causa os princípios essenciais do Estado de direito democrático.', null, 'rel'],
+        ['Efeito direto', 'Normas claras, precisas e incondicionais podem ser invocadas pelos particulares perante os tribunais nacionais (Van Gend en Loos). As diretivas não transpostas a tempo têm efeito direto vertical (contra o Estado), mas não horizontal (entre particulares).', null, 'rel'],
+        ['Interpretação conforme', 'O juiz nacional deve interpretar o direito interno, tanto quanto possível, à luz da letra e da finalidade do direito da União, sobretudo das diretivas.', null, 'rel'],
+        ['Responsabilidade do Estado', 'O Estado responde pelos danos causados aos particulares por violação suficientemente caracterizada do direito da União, como a falta de transposição de uma diretiva (Francovich).', null, 'rel']
+      ], 'rel'],
+
+      ['6. Contencioso', 'Os meios jurisdicionais perante o Tribunal de Justiça.', [
+        ['Ação por incumprimento', 'A Comissão emite parecer fundamentado e, se o Estado não cumprir, recorre ao Tribunal (art. 258.º do TFUE); persistindo o incumprimento após o acórdão, pode haver sanção pecuniária (art. 260.º do TFUE).', null, 'cont'],
+        ['Recurso de anulação', 'Controla a legalidade dos atos das instituições; os particulares só podem impugnar atos de que sejam destinatários ou que os afetem direta e individualmente, ou atos regulamentares que os afetem diretamente sem medidas de execução; prazo de dois meses (art. 263.º do TFUE).', null, 'cont'],
+        ['Ação por omissão', 'Contra a abstenção ilegal de uma instituição de agir, após convite prévio (art. 265.º do TFUE).', null, 'cont'],
+        ['Reenvio prejudicial', 'Os tribunais nacionais perguntam ao Tribunal de Justiça sobre a interpretação dos Tratados ou a validade e interpretação dos atos; os tribunais de última instância estão obrigados a reenviar, salvo questão já esclarecida ou evidente (art. 267.º do TFUE).', null, 'cont'],
+        ['Responsabilidade extracontratual da União', 'Reparação dos danos causados pelas instituições ou agentes, segundo os princípios gerais comuns dos Estados (arts. 268.º e 340.º do TFUE).', null, 'cont']
+      ], 'cont'],
+
+      ['7. Mercado interno e cidadania', 'As liberdades fundamentais.', [
+        ['Mercadorias', 'Proibição de restrições quantitativas e de medidas de efeito equivalente (art. 34.º do TFUE), salvo justificações como a ordem pública ou a saúde, sem discriminação arbitrária (art. 36.º do TFUE) e exigências imperativas reconhecidas pela jurisprudência.', null, 'merc'],
+        ['Pessoas, serviços e capitais', 'Livre circulação de trabalhadores (art. 45.º do TFUE), liberdade de estabelecimento (art. 49.º do TFUE), livre prestação de serviços (art. 56.º do TFUE) e livre circulação de capitais (art. 63.º do TFUE).', null, 'merc'],
+        ['Não discriminação e cidadania', 'Proibição de discriminação em razão da nacionalidade no âmbito dos Tratados (art. 18.º do TFUE); todo o nacional de um Estado-Membro é cidadão da União, com direitos de circulação e residência, entre outros (art. 20.º do TFUE).', null, 'merc']
+      ], 'merc']
+    ]);
+})();
+
 /* ---------- TEORIA GERAL DO DIREITO CIVIL: casos práticos com resolução-modelo e questões (texto original do LEXDESK) ---------- */
 (function () {
   function C(id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: 'tgdc', titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
@@ -32466,6 +32628,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mapas3', data: '2026-12-03', tit: 'Mapas mentais: Processo Penal, Recursos e Direito da União', txt: 'Três novos mapas aprofundados: prova, detenção e medidas de coação no processo penal; recursos em processo civil (admissibilidade, apelação, revista e recursos extraordinários); e a ordem jurídica da União Europeia (competências, instituições, atos, primado e efeito direto, contencioso e liberdades). A secção passa a ter quinze mapas de matéria.' },
   { id: 'n-mapas2', data: '2026-12-03', tit: 'Mais seis mapas mentais', txt: 'A secção Mapas mentais passa a ter doze mapas aprofundados: juntam-se os regimes de bens e a sucessão por morte, a cessação do contrato de trabalho, as sociedades comerciais, a posse e a aquisição de direitos reais, as fontes e a interpretação da lei, e a ação executiva para pagamento de quantia certa.' },
   { id: 'n-mapas', data: '2026-12-03', tit: 'Nova secção: Mapas mentais', txt: 'Seis mapas aprofundados em árvore (teoria da infração penal, vícios e invalidades do negócio, responsabilidade civil, não cumprimento das obrigações, poder político e fiscalização da constitucionalidade, e do ato administrativo à impugnação), com artigos ligados, atalhos para os guias e modo «Testar-me». Os mapas do processo penal e do processo declarativo passam também a estar reunidos nesta secção.' },
   { id: 'n-notas-ct-cpp', data: '2026-12-03', tit: 'Notas LEXDESK ao Código do Trabalho e ao Código de Processo Penal', txt: 'Os 81 artigos do Código do Trabalho e os 81 do Código de Processo Penal mais usados na matéria e nos casos práticos têm agora explicação própria, erro frequente em exame e ligações para artigos relacionados, visíveis na Legislação.' },
@@ -34369,7 +34532,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='011da59031dc';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='1d0793cdd3a6';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
