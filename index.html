@@ -3628,6 +3628,10 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   [['conceito', 'Conceito, estrutura e características da obrigação'], ['contratos', 'Contratos: formação, princípios e classificações'], ['prefer', 'Pacto de preferência, contrato a favor de terceiro e para pessoa a nomear'], ['gestesc', 'Negócios unilaterais, gestão de negócios e enriquecimento sem causa'], ['rc2', 'Responsabilidade civil: risco, factos lícitos e casos especiais'], ['modal2', 'Modalidades das obrigações em profundidade'], ['extin', 'Resolução, revogação, denúncia e alteração das circunstâncias']].forEach(function (t) { if (!TEMAS.obr.some(function (x) { return x[0] === t[0]; })) TEMAS.obr.push(t); });
   [['metodos', 'Métodos, história e normas de aplicação imediata'], ['conexao', 'Elemento de conexão, conflito móvel e interpretação'], ['questprev', 'Questão prévia, adaptação e substituição'], ['suces', 'Sucessões internacionais (Regulamento 650/2012)'], ['famint', 'Divórcio, filhos e alimentos em situações internacionais']].forEach(function (t) { if (!TEMAS.dipr.some(function (x) { return x[0] === t[0]; })) TEMAS.dipr.push(t); });
   [['introd', 'Conceções, fontes e lacunas do Direito Comercial'], ['qualif', 'Quem é comerciante: art. 230.º e casos duvidosos'], ['estatuto', 'Firma, escrituração, registo e prestação de contas'], ['estab', 'Estabelecimento comercial, trespasse e locação'], ['letra', 'Letra de câmbio em profundidade']].forEach(function (t) { if (!TEMAS.com.some(function (x) { return x[0] === t[0]; })) TEMAS.com.push(t); });
+  [['forais', 'Forais, costumes e direito local medieval'], ['sec20', 'Século XX: República, Estado Novo e democracia']].forEach(function (t) { if (!TEMAS.hd.some(function (x) { return x[0] === t[0]; })) TEMAS.hd.push(t); });
+  [['suc', 'Sucessões: herança, testamento e legítima'], ['deli', 'Delitos e quase-delitos']].forEach(function (t) { if (!TEMAS.rom.some(function (x) { return x[0] === t[0]; })) TEMAS.rom.push(t); });
+  [['moeda', 'Moeda, banco central e inflação'], ['comint', 'Comércio internacional e integração económica']].forEach(function (t) { if (!TEMAS.econ.some(function (x) { return x[0] === t[0]; })) TEMAS.econ.push(t); });
+  [['ideol', 'Ideologias políticas'], ['local', 'Autonomias regionais e poder local']].forEach(function (t) { if (!TEMAS.cp.some(function (x) { return x[0] === t[0]; })) TEMAS.cp.push(t); });
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -9266,6 +9270,302 @@ var CASOS_MODELO = {
       'O facto de a lei portuguesa ser posterior ao Tratado é irrelevante: por força do primado, o juiz nacional deve desaplicar a norma interna contrária ao direito da União, sem esperar pela sua revogação. A Constituição acolhe a aplicação do direito da União nos termos definidos por este, sem pôr em causa os princípios essenciais do Estado de direito democrático (art. 8.º da CRP).'],
      ['Se o tribunal português tiver dúvidas sobre a interpretação do art. 45.º do TFUE (n.º 4), pode suspender a instância e colocar uma questão prejudicial ao Tribunal de Justiça (art. 267.º do TFUE). Se decidir em última instância, está obrigado a fazê-lo, salvo se a questão já tiver sido esclarecida pela jurisprudência ou a resposta for evidente.',
       'A resposta do Tribunal de Justiça vincula o tribunal que a pediu e orienta todos os tribunais nacionais na interpretação da norma. O tribunal português aplica depois essa interpretação ao caso concreto.']]);
+})();
+
+/* ---------- QUESTÕES DESENVOLVIDAS — reforço C (História do Direito, Romano, Economia, Ciência Política), texto original do LEXDESK ---------- */
+(function () {
+  function D(d, t, id, nv, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, nv: nv, q: q, o: o, a: 0, e: e }); }
+
+  /* ===== História do Direito Português — intermédio ===== */
+  D('hd', 'forais', 'dv-hd9', 2, 'Num arquivo municipal encontra-se, além da carta de foral, um texto extenso redigido pelo próprio concelho, com regras sobre heranças, contratos e processo, recolhidas da prática local. Esse texto corresponde a:',
+    ['Costumes ou foros extensos do concelho', 'Uma lei geral do rei aprovada em Cortes e aplicada a todo o Reino', 'Uma compilação de direito canónico destinada ao clero local', 'Um foral novo da reforma manuelina'],
+    'Muitos concelhos reduziram a escrito os seus costumes em textos longos, com direito privado, penal e processual, distintos da carta de foral.');
+  D('hd', 'forais', 'dv-hd10', 2, 'Comparando um foral do século XII com o foral novo que D. Manuel I concedeu à mesma vila, é correto afirmar que:',
+    ['O foral novo ficou reduzido, no essencial, a matéria tributária, porque o restante direito passara a constar das Ordenações', 'O foral novo alargou o direito privado local, incorporando os costumes do concelho e as regras de processo antes dispersas por textos avulsos e pela prática dos juízes', 'Os forais antigos foram revogados sem substituição', 'O foral novo deixou de ter qualquer conteúdo fiscal'],
+    'A reforma manuelina reviu os forais antigos e reduziu-os, sobretudo, a encargos e tributos, já que o direito geral estava nas Ordenações.');
+  D('hd', 'forais', 'dv-hd11', 2, 'Um historiador procura o momento em que os forais e os direitos senhoriais deles derivados deixaram de vigorar. Deve situá-lo:',
+    ['Na legislação liberal de 1832', 'Na Lei da Boa Razão de 1769', 'Nas Ordenações Filipinas de 1603', 'Na Constituição republicana de 1911, que acabou com todos os privilégios locais'],
+    'A legislação liberal de 1832 aboliu os forais e os direitos que deles resultavam, em nome da igualdade perante a lei.');
+  D('hd', 'sec20', 'dv-hd12', 2, 'Quanto ao Código Civil hoje em vigor em Portugal, é correto afirmar que:',
+    ['Data de 1966, substituiu o Código de 1867 e segue a sistematização germânica em cinco livros', 'Foi aprovado em 1976 pela Assembleia Constituinte', 'É o Código de 1867 com alterações pontuais', 'Segue a ordem do Código Civil francês, dividindo a matéria em pessoas, bens e modos de adquirir a propriedade, como o Código de 1867'],
+    'O Código Civil de 1966 (em vigor desde 1 de junho de 1967) adotou a sistematização de inspiração germânica: parte geral, obrigações, coisas, família e sucessões.');
+  D('hd', 'sec20', 'dv-hd13', 2, 'Logo após a implantação da República, em 1910-1911, foram aprovadas medidas que alteraram profundamente o direito da família e as relações com a Igreja. Entre elas conta-se:',
+    ['A separação do Estado e das Igrejas, com admissão do divórcio', 'A proibição do casamento civil', 'A reposição do Código Civil de 1867 na redação original, eliminando as alterações introduzidas durante a Monarquia constitucional', 'A criação do Tribunal Constitucional como garante da laicidade do Estado e da liberdade religiosa dos cidadãos'],
+    'A Primeira República promoveu a laicização: separação entre o Estado e a Igreja, registo civil obrigatório e admissão do divórcio.');
+  D('hd', 'sec20', 'dv-hd14', 2, 'Um estudante pergunta quando foi extinto o Conselho da Revolução e criado o Tribunal Constitucional. A resposta correta é:',
+    ['Na primeira revisão constitucional, em 1982', 'Na aprovação da Constituição, em 1976', 'Na revisão de 1989, com a abertura da economia e o fim da irreversibilidade das nacionalizações', 'Na adesão às Comunidades Europeias, em 1986, por exigência dos Tratados'],
+    'A revisão de 1982 extinguiu o Conselho da Revolução e criou o Tribunal Constitucional.');
+  D('hd', 'ord', 'dv-hd15', 2, 'Segundo as Ordenações Afonsinas, perante um caso não regulado pela lei do Reino, pelo estilo da corte ou pelo costume, o juiz devia recorrer, em matéria temporal:',
+    ['Ao direito romano, salvo se a sua aplicação levasse a pecado, caso em que prevalecia o direito canónico', 'Ao direito canónico em todas as matérias', 'Aos costumes de Castela, por serem o direito comum da Península Ibérica e por a lei do Reino os mandar seguir sempre que houvesse lacuna em matéria temporal', 'Ao seu próprio critério de equidade, sem outra fonte'],
+    'As Ordenações Afonsinas colocam o direito romano e o canónico como fontes subsidiárias: nas matérias temporais, o romano; o canónico quando estivesse em causa o pecado. Seguiam-se a Glosa de Acúrsio, a opinião de Bártolo e, por fim, a consulta ao rei.');
+  D('hd', 'ord', 'dv-hd16', 2, 'Em 1850, um tribunal português tem de decidir uma questão de compra e venda entre particulares. A fonte principal de direito civil aplicável era:',
+    ['As Ordenações Filipinas, com a legislação avulsa posterior', 'O Código Civil de 1867', 'O Código Civil francês, aplicado diretamente', 'As Ordenações Afonsinas'],
+    'As Ordenações Filipinas (1603) vigoraram em matéria civil até ao início de vigência do Código Civil de 1867.');
+
+  /* ===== História do Direito Português — avançado ===== */
+  D('hd', 'sec20', 'dv-hd17', 3, 'Ângela enviuvou em 1980; o marido deixara testamento a favor de um sobrinho. Comparando com o regime anterior a 1977, é correto afirmar que:',
+    ['Ângela passou a ser herdeira legitimária, beneficiando da reforma de 1977', 'Nada mudou, porque a reforma de 1977 só tratou do divórcio', 'O testamento é nulo, porque a Constituição de 1976 proíbe testamentos a favor de colaterais quando exista cônjuge', 'Ângela só teria direitos se houvesse filhos do casamento, porque o cônjuge herda sempre em conjunto com eles'],
+    'A reforma do Código Civil de 1977 colocou o cônjuge sobrevivo entre os herdeiros legitimários, adaptando o direito sucessório à igualdade dos cônjuges (art. 36.º da CRP).');
+  D('hd', 'sec20', 'dv-hd18', 3, 'Na versão original da Constituição de 1976, as nacionalizações efetuadas depois de 25 de Abril eram declaradas conquistas irreversíveis. Essa regra:',
+    ['Foi eliminada na revisão constitucional de 1989', 'Mantém-se em vigor como limite material de revisão', 'Foi eliminada logo em 1982, juntamente com o Conselho da Revolução', 'Nunca teve consagração constitucional, constando apenas de lei ordinária'],
+    'A revisão de 1989 abandonou a irreversibilidade das nacionalizações, abrindo caminho às privatizações.');
+  D('hd', 'sec20', 'dv-hd19', 3, 'Quanto à Constituição de 1933, é correto afirmar que:',
+    ['Foi aprovada por plebiscito e previa, ao lado da Assembleia Nacional, uma Câmara Corporativa', 'Foi aprovada por uma assembleia constituinte eleita em sufrágio universal e livre, depois de uma campanha com vários partidos em confronto', 'Consagrava um sistema parlamentar com Governo responsável perante a Assembleia', 'Admitia expressamente o pluralismo partidário'],
+    'A Constituição de 1933 foi plebiscitada e estruturou um Estado autoritário e corporativo, com uma Câmara Corporativa de natureza consultiva.');
+  D('hd', 'forais', 'dv-hd20', 3, 'No século XIV, discute-se a validade de um casamento celebrado numa vila com foral. Tendo em conta o pluralismo jurídico medieval, é correto afirmar que a questão:',
+    ['Cabia ao direito canónico e aos tribunais eclesiásticos, por o casamento ser sacramento', 'Era regulada pelo foral, por ser um assunto entre vizinhos', 'Só podia ser decidida pelo rei em pessoa', 'Era regida pelo direito romano justinianeu, com exclusão do canónico'],
+    'No sistema medieval, o casamento era matéria sacramental, submetida ao direito canónico e à jurisdição da Igreja.');
+  D('hd', 'med', 'dv-hd21', 3, 'Um documento do século XII invoca, para decidir uma partilha, uma fonte de origem visigótica que continuou a ser usada depois da formação do Reino. Essa fonte é:',
+    ['O Código Visigótico', 'O Digesto de Justiniano', 'As Ordenações Manuelinas', 'A Lei da Boa Razão'],
+    'O Código Visigótico manteve-se como referência nos primeiros séculos da nacionalidade, ao lado dos costumes e forais.');
+  D('hd', 'rom', 'dv-hd22', 3, 'Um estudo descreve juristas de Bolonha que anotavam o texto justinianeu com notas marginais e entre linhas, trabalho que culminou numa grande glosa no século XIII. Trata-se:',
+    ['Da Escola dos Glosadores, cuja obra final foi a Glosa de Acúrsio', 'Da Escola dos Comentadores do século XIV, que trabalhava sobre as obras de Bártolo e dos seus discípulos', 'Do humanismo jurídico do século XVI', 'Da Escola Histórica alemã do século XIX'],
+    'Os Glosadores trabalhavam diretamente sobre o texto justinianeu através de glosas; a Magna Glosa de Acúrsio sintetizou essa produção. Os Comentadores vieram depois.');
+  D('hd', 'lib', 'dv-hd23', 3, 'Quanto à codificação do direito comercial português no século XIX, é correto afirmar que:',
+    ['O Código de 1833 foi substituído pelo de 1888, que ainda vigora em parte', 'Nunca houve código comercial antes do Código Civil de 1966', 'O Código de 1888 foi totalmente revogado pelo Código das Sociedades Comerciais de 1986, que passou a regular toda a matéria mercantil', 'O primeiro Código Comercial é posterior ao Código Civil de 1867'],
+    'O primeiro Código Comercial português data de 1833; foi substituído pelo de 1888, que, embora muito esvaziado por legislação avulsa, mantém normas em vigor.');
+  D('hd', 'ord', 'dv-hd24', 3, 'Os Estatutos da Universidade de 1772 marcaram o ensino jurídico português porque:',
+    ['Introduziram o estudo do direito pátrio e o critério do uso moderno do direito romano', 'Proibiram o ensino do direito romano', 'Transferiram a universidade de Coimbra para Lisboa', 'Impuseram o ensino exclusivo do direito canónico, por se entender que o direito romano era incompatível com as leis do Reino e com a doutrina da Igreja'],
+    'A reforma pombalina do ensino criou o estudo do direito nacional e mandou ensinar o direito romano segundo o seu uso moderno, em articulação com a Lei da Boa Razão.');
+
+  /* ===== Direito Romano — intermédio ===== */
+  D('rom', 'suc', 'dv-rom9', 2, 'No testamento de Semprónio, Tício foi instituído herdeiro e Caio recebeu um legado do escravo Stico. Os credores de Semprónio pretendem ser pagos. É correto afirmar que respondem pelas dívidas:',
+    ['Tício, por suceder no conjunto do património', 'Tício e Caio em partes iguais', 'Apenas Caio, até ao valor do escravo, porque o legado é a única atribuição patrimonial concreta do testamento', 'Ninguém, porque as dívidas se extinguem com a morte do devedor'],
+    'O herdeiro sucede na universalidade das relações patrimoniais, incluindo as dívidas; o legatário apenas adquire um bem determinado.');
+  D('rom', 'suc', 'dv-rom10', 2, 'Um testamento contém vários legados e a deserdação de um sobrinho, mas não institui nenhum herdeiro. Segundo o direito clássico:',
+    ['Todo o testamento é inválido, incluindo os legados', 'Os legados valem e o resto da herança segue a sucessão legal, como sucede hoje quando o testamento só dispõe de parte dos bens', 'Só a deserdação é inválida', 'O pretor designa um herdeiro à escolha'],
+    'A instituição de herdeiro era a cabeça e o fundamento do testamento: sem ela, todas as disposições caíam.');
+  D('rom', 'suc', 'dv-rom11', 2, 'Lúcio morreu sem testamento, deixando um filho sob o seu poder e um irmão. Segundo a Lei das XII Tábuas, era chamado em primeiro lugar:',
+    ['O filho, como herdeiro próprio', 'O irmão, como agnado mais próximo, porque o filho ainda estava sob a potestas do pai no momento da morte', 'Ambos, em partes iguais, por serem os parentes mais próximos do falecido', 'Os membros da gens'],
+    'Na sucessão legal das XII Tábuas, os herdeiros próprios vinham à frente dos agnados e dos gentios.');
+  D('rom', 'suc', 'dv-rom12', 2, 'Caio deixou uma herança de 100 e legados de 95 a vários amigos. O herdeiro queixa-se de que nada lhe sobra. Segundo a lei Falcídia:',
+    ['Os legados são reduzidos de modo a garantir ao herdeiro um quarto dos bens', 'O herdeiro tem de cumprir todos os legados e fica apenas com 5, porque a vontade do testador prevalece sobre o interesse do herdeiro', 'Os legados são todos nulos', 'O herdeiro pode escolher que legados quer cumprir'],
+    'A lei Falcídia assegurou ao herdeiro pelo menos um quarto da herança, reduzindo proporcionalmente os legados excessivos.');
+  D('rom', 'deli', 'dv-rom13', 2, 'Mévio foi apanhado em flagrante a sair da casa de Tício com uma bolsa de moedas furtada. Segundo o direito clássico, Tício pode exigir:',
+    ['O quádruplo do valor, por se tratar de furto manifesto', 'Apenas a restituição da bolsa', 'O dobro do valor, como em qualquer furto', 'Nada, porque o furto era um crime perseguido exclusivamente pelo Estado, sem qualquer pretensão patrimonial da vítima'],
+    'No furto manifesto (ladrão apanhado em flagrante), a ação penal permitia obter o quádruplo; no não manifesto, o dobro.');
+  D('rom', 'deli', 'dv-rom14', 2, 'Um escravo de Caio danificou, por pequena distração, uma estátua de Tício. Quanto à responsabilidade pela lei Aquília, é correto afirmar que:',
+    ['Basta uma culpa ligeira, mesmo levíssima', 'Só há responsabilidade se o escravo agiu com intenção de causar o dano', 'A lei Aquília só protegia escravos e animais, nunca outras coisas', 'A responsabilidade dependia da prévia condenação penal do escravo'],
+    'Na lei Aquília bastava culpa, mesmo levíssima; o capítulo terceiro abrangia os danos a outras coisas alheias.');
+  D('rom', 'deli', 'dv-rom15', 2, 'O filho de Semprónio, sob o seu poder, cometeu um furto contra Lúcio. Quanto à posição de Semprónio, é correto afirmar que:',
+    ['Pode pagar a pena ou entregar o filho à vítima', 'Não responde de forma alguma', 'Tem de pagar sempre o dobro da pena, sem possibilidade de se libertar da responsabilidade por qualquer outro meio', 'Só o filho responde, quando sair da potestas'],
+    'Era a responsabilidade noxal: o pater familias podia pagar a pena ou fazer o abandono noxal do autor do delito.');
+  D('rom', 'deli', 'dv-rom16', 2, 'Da janela da casa arrendada por Mévio caiu um vaso que feriu um transeunte. Ninguém sabe quem o deixou cair. Segundo o direito romano:',
+    ['Mévio, como habitante, responde independentemente de culpa própria', 'Ninguém responde, por não se saber quem foi', 'Só responde o dono do prédio, se tiver agido com dolo', 'O transeunte suporta o dano, por ter passado junto à casa'],
+    'Era um dos quase-delitos: o habitante respondia pelas coisas lançadas ou caídas para a via pública, mesmo sem culpa provada.');
+
+  /* ===== Direito Romano — avançado ===== */
+  D('rom', 'suc', 'dv-rom17', 3, 'Tício deserdou, sem qualquer motivo, a sua única filha, deixando tudo a um amigo. A filha não recebeu nada. No período clássico, ela podia:',
+    ['Intentar a querela de testamento inoficioso, por não ter recebido a sua legítima', 'Apenas pedir alimentos ao herdeiro', 'Nada fazer, porque a vontade do testador era soberana e a deserdação expressa afastava qualquer pretensão', 'Exigir metade da herança através de uma ação penal'],
+    'A querela protegia os parentes próximos afastados sem justa causa que não tivessem recebido a quota mínima, de um quarto do que lhes caberia sem testamento.');
+  D('rom', 'suc', 'dv-rom18', 3, 'Um herdeiro receia que a herança tenha mais dívidas do que bens. No direito justinianeu, para não responder com o seu próprio património, devia:',
+    ['Fazer inventário dos bens da herança', 'Recusar sempre a herança', 'Aceitar só os bens e deixar as dívidas aos legatários', 'Pedir ao pretor a nulidade do testamento'],
+    'Justiniano criou o benefício de inventário, que limita a responsabilidade do herdeiro ao valor dos bens herdados.');
+  D('rom', 'suc', 'dv-rom19', 3, 'Um pater familias quer afastar da herança um filho sob o seu poder. Segundo o direito civil, a forma de o fazer validamente era:',
+    ['Deserdá-lo expressamente e de forma individualizada no testamento', 'Omiti-lo simplesmente no testamento', 'Emancipá-lo por mancipatio depois de morto', 'Declarar perante testemunhas, sem necessidade de testamento, que o filho nada herdaria, bastando essa declaração solene para o afastar da sucessão'],
+    'Os herdeiros próprios tinham de ser instituídos ou deserdados expressamente; a mera omissão viciava o testamento.');
+  D('rom', 'deli', 'dv-rom20', 3, 'O escravo de Tício foi ferido culposamente por Caio, sem morrer. Valia 1000 há onze meses, 800 há vinte dias e 600 no momento do ferimento. Pela lei Aquília, Tício pode exigir:',
+    ['Com base no capítulo terceiro, o maior valor nos trinta dias anteriores', 'O maior valor que o escravo teve no último ano, como em qualquer dano previsto na lei, ou seja, 1000', 'Apenas a diferença entre 600 e o valor atual', 'Nada, porque a lei só protegia a morte do escravo'],
+    'O ferimento cai no capítulo terceiro, cuja medida é o maior valor da coisa nos trinta dias anteriores; o capítulo primeiro (morte) usava o último ano.');
+  D('rom', 'deli', 'dv-rom21', 3, 'Mévio fechou o escravo de Lúcio num quarto, sem comida, e o escravo morreu de fome. Mévio alega que não lhe tocou. Quanto à lei Aquília:',
+    ['O caso não cabia na letra da lei, mas o pretor concedia uma ação adaptada', 'A conduta está diretamente prevista no capítulo primeiro', 'Não havia meio de responsabilizar Mévio', 'O caso era tratado como furto manifesto'],
+    'A lei exigia dano causado pelo corpo e sobre o corpo; nos danos indiretos, o pretor e os juristas alargaram a proteção com ações úteis ou em factum.');
+  D('rom', 'deli', 'dv-rom22', 3, 'Caio cometeu um furto contra Tício e morreu antes de ser demandado. Tício pretende agir com a ação de furto contra o herdeiro de Caio. É correto afirmar que:',
+    ['A ação penal não se transmitia contra o herdeiro', 'O herdeiro respondia pelo quádruplo', 'O herdeiro respondia sempre pelo dobro, por ter aceitado a herança', 'A ação transmitia-se se fosse intentada no prazo de um ano'],
+    'As ações penais eram, em regra, passivamente intransmissíveis; contra o herdeiro restavam meios de recuperar a coisa ou o enriquecimento.');
+  D('rom', 'deli', 'dv-rom23', 3, 'Lúcio foi esbofeteado em público por Semprónio. Quanto à ação de injúria criada pelo pretor, é correto afirmar que:',
+    ['O montante era avaliado pelo juiz, atendendo à gravidade', 'A pena era sempre a fixada pela Lei das XII Tábuas, independentemente da posição social do ofendido ou do local da ofensa', 'Só havia injúria se houvesse lesão corporal grave', 'A injúria era um delito público e não gerava obrigação'],
+    'O pretor substituiu as penas fixas das XII Tábuas por uma ação estimatória, em que se avaliava a ofensa em concreto.');
+  D('rom', 'deli', 'dv-rom24', 3, 'Mévio arrancou com violência um anel a Lúcio na rua. Lúcio só pensa reagir dois anos depois. Quanto à ação de rapina, é correto afirmar que:',
+    ['Dava o quádruplo se exercida no prazo de um ano; depois disso, apenas o simples valor', 'Dava sempre o quádruplo, sem qualquer limite temporal', 'Era imprescritível e dava o dobro', 'Não existia, sendo o caso tratado como injúria'],
+    'A ação pretória por bens roubados com violência permitia o quádruplo dentro de um ano útil; depois, apenas o simples valor.');
+
+  /* ===== Economia — intermédio ===== */
+  D('econ', 'moeda', 'dv-econ9', 2, 'Um consumidor compara o preço de um telemóvel com o de um frigorífico expressos em euros. Está a usar a moeda como:',
+    ['Unidade de conta', 'Reserva de valor', 'Meio de troca diferido', 'Garantia de crédito bancário perante terceiros'],
+    'A moeda como unidade de conta permite exprimir e comparar o valor de bens diferentes numa mesma medida.');
+  D('econ', 'moeda', 'dv-econ10', 2, 'O Banco Lusitano concede a uma empresa um empréstimo de 50 000 euros, creditando-o na conta dela. Do ponto de vista monetário:',
+    ['Criou um novo depósito, ou seja, moeda escritural', 'Limitou-se a transferir notas do cofre', 'Nada criou, porque só o banco central pode criar moeda e o banco comercial apenas empresta depósitos que já existiam', 'Reduziu a quantidade de moeda'],
+    'Os bancos comerciais criam moeda escritural quando concedem crédito, dentro dos limites da procura de crédito, da regulação e da política monetária.');
+  D('econ', 'moeda', 'dv-econ11', 2, 'Qual o objetivo primordial do Sistema Europeu de Bancos Centrais?',
+    ['A estabilidade dos preços', 'O pleno emprego em cada Estado-Membro, com prioridade sobre qualquer outro objetivo', 'O equilíbrio dos orçamentos nacionais', 'A desvalorização do euro face ao dólar'],
+    'O objetivo primordial é a estabilidade dos preços; sem prejuízo dele, o SEBC apoia as políticas económicas gerais da União (art. 127.º do TFUE).');
+  D('econ', 'moeda', 'dv-econ12', 2, 'Num período de inflação elevada e inesperada, quem tende a perder poder de compra?',
+    ['Credores a juro fixo e quem vive de rendimentos fixos', 'Os devedores a juro fixo, porque passam a pagar prestações com dinheiro que vale cada vez menos', 'Quem tem a riqueza em imóveis', 'Ninguém, a inflação afeta todos por igual'],
+    'A inflação reduz o valor real das quantias fixas: perdem os credores e quem tem rendimentos não atualizados; beneficiam, em regra, os devedores.');
+  D('econ', 'comint', 'dv-econ13', 2, 'Afirma-se que um país deve especializar-se no bem em que tem vantagem comparativa. Isto significa o bem:',
+    ['Que produz com menor custo de oportunidade', 'Que produz com menos horas de trabalho do que qualquer outro país, independentemente do que deixa de produzir', 'Com maior procura interna', 'Que exporta há mais tempo'],
+    'A vantagem comparativa mede-se pelo custo de oportunidade; a vantagem absoluta, pela quantidade de recursos usados.');
+  D('econ', 'comint', 'dv-econ14', 2, 'Três países eliminam os direitos aduaneiros entre si, mas cada um mantém a sua própria pauta face a terceiros. Este grau de integração é:',
+    ['Uma zona de comércio livre', 'Uma união aduaneira, porque basta a eliminação dos direitos entre os membros para que exista', 'Um mercado comum', 'Uma união económica e monetária, com coordenação das políticas orçamentais'],
+    'A união aduaneira exige uma pauta externa comum; sem ela, há apenas zona de comércio livre.');
+  D('econ', 'comint', 'dv-econ15', 2, 'A moeda de um país deprecia-se fortemente face às moedas dos seus parceiros comerciais. Em regra:',
+    ['As exportações ficam mais baratas lá fora e as importações mais caras', 'As importações ficam mais baratas, porque a moeda nacional passa a comprar mais bens estrangeiros do que antes', 'As exportações diminuem por ficarem mais caras', 'Não há efeito sobre o comércio'],
+    'A depreciação torna os produtos nacionais mais competitivos no exterior e encarece os produtos importados.');
+  D('econ', 'comint', 'dv-econ16', 2, 'Um país impõe um direito aduaneiro elevado sobre o calçado importado. Os efeitos esperados são:',
+    ['Subida do preço interno, ganho para os produtores nacionais e perda para os consumidores', 'Descida do preço interno do calçado', 'Benefício para todos os consumidores nacionais', 'Aumento das importações de calçado'],
+    'O direito aduaneiro encarece o produto importado, protege a produção nacional e transfere custos para os consumidores.');
+
+  /* ===== Economia — avançado ===== */
+  D('econ', 'moeda', 'dv-econ17', 3, 'Para financiar um défice, o Governo de um Estado-Membro pretende vender títulos de dívida pública diretamente ao Banco de Portugal. É correto afirmar que:',
+    ['É proibido, porque os bancos centrais não podem conceder crédito aos Estados nem comprar diretamente a sua dívida', 'É permitido, desde que a Assembleia da República o autorize previamente e o montante não exceda o défice orçamental previsto no Orçamento do Estado', 'É permitido em crise, sem limites', 'Depende apenas da concordância do Ministro das Finanças'],
+    'O art. 123.º do TFUE proíbe o financiamento monetário: crédito do BCE ou dos bancos centrais nacionais a entidades públicas e compra direta dos seus títulos de dívida.');
+  D('econ', 'moeda', 'dv-econ18', 3, 'Raquel tem um depósito a prazo com juro nominal de 3% ao ano; nesse ano a inflação foi de 5%. A taxa de juro real foi de aproximadamente:',
+    ['-2%', '8%', '2%', '3%, porque o juro real coincide sempre com o nominal'],
+    'A taxa de juro real aproxima-se da diferença entre a taxa nominal e a inflação: 3% - 5% = -2%. Raquel perdeu poder de compra.');
+  D('econ', 'moeda', 'dv-econ19', 3, 'Um país atravessa uma deflação prolongada. Qual dos efeitos seguintes é típico desta situação?',
+    ['Os consumidores adiam compras e o peso real das dívidas aumenta', 'O investimento cresce rapidamente, porque as empresas aproveitam a descida dos preços dos equipamentos e dos salários', 'As dívidas tornam-se mais leves', 'O desemprego diminui de forma automática'],
+    'Com preços a descer, as famílias adiam o consumo e as dívidas fixas valem mais em termos reais, o que pode alimentar uma espiral recessiva.');
+  D('econ', 'moeda', 'dv-econ20', 3, 'O Primeiro-Ministro de um Estado da área do euro envia uma carta ao BCE a exigir a descida das taxas de juro. Juridicamente:',
+    ['O BCE não pode receber nem pedir instruções dos governos', 'O BCE tem de cumprir, porque os Estados são os seus acionistas', 'O BCE só está vinculado se a carta for aprovada pelo Conselho Europeu', 'Depende do peso económico do Estado'],
+    'O art. 130.º do TFUE consagra a independência do BCE e dos bancos centrais nacionais face às instituições da União e aos governos.');
+  D('econ', 'comint', 'dv-econ21', 3, 'No país X, produzir um queijo exige 4 horas e uma garrafa de vinho 8; no país Y, o queijo exige 6 horas e o vinho 9. É correto afirmar que:',
+    ['X deve especializar-se em queijo e Y em vinho', 'X deve produzir os dois bens e Y nenhum, porque X é mais eficiente em ambos', 'Y deve especializar-se em queijo', 'Não há ganhos do comércio, porque X é mais eficiente em tudo e não precisa de importar'],
+    'X tem vantagem absoluta em ambos. Mas o vinho custa 2 queijos em X e 1,5 em Y: Y tem vantagem comparativa no vinho e X no queijo.');
+  D('econ', 'comint', 'dv-econ22', 3, 'Portugal pretende negociar sozinho com um país terceiro um acordo de redução de direitos aduaneiros sobre automóveis. É correto afirmar que:',
+    ['Não pode, porque a política comercial comum e a união aduaneira são da competência exclusiva da União', 'Pode, desde que informe a Comissão no prazo de 30 dias', 'Pode, porque a política comercial é competência partilhada', 'Só pode se o acordo for ratificado pela Assembleia da República'],
+    'A união aduaneira e a política comercial comum são competências exclusivas da União (art. 3.º do TFUE), assente em princípios uniformes (art. 207.º do TFUE).');
+  D('econ', 'comint', 'dv-econ23', 3, 'Um país membro da Organização Mundial do Comércio baixa os direitos sobre o café de um parceiro. Pelo princípio da nação mais favorecida:',
+    ['Deve estender essa vantagem aos restantes membros', 'Pode reservá-la a esse parceiro', 'Deve aumentar os direitos sobre o café nacional', 'Só tem de a estender aos países vizinhos'],
+    'A cláusula da nação mais favorecida impõe que a vantagem concedida a um membro seja estendida a todos os outros, salvo exceções como zonas de comércio livre.');
+  D('econ', 'comint', 'dv-econ24', 3, 'Um Estado-Membro cobra uma taxa de «inspeção sanitária» a todos os frutos importados de outros Estados-Membros quando atravessam a fronteira. É correto afirmar que:',
+    ['É um encargo de efeito equivalente a um direito aduaneiro, proibido no comércio intra-União', 'É lícita, por ter uma finalidade de proteção da saúde pública e por o seu montante ser destinado a cobrir os custos do serviço de inspeção', 'É lícita se o valor for baixo', 'Só seria proibida se se aplicasse também aos produtos nacionais'],
+    'São proibidos entre os Estados-Membros os direitos aduaneiros e os encargos de efeito equivalente (art. 30.º do TFUE).');
+
+  /* ===== Ciência Política — intermédio ===== */
+  D('cp', 'ideol', 'dv-cp9', 2, 'Um movimento defende a limitação do poder do Estado, a separação de poderes, os direitos individuais e a economia de mercado. Trata-se, no essencial, de:',
+    ['Liberalismo', 'Socialismo', 'Conservadorismo', 'Corporativismo'],
+    'O liberalismo coloca o indivíduo e as suas liberdades no centro, com um poder limitado e uma economia de mercado.');
+  D('cp', 'ideol', 'dv-cp10', 2, 'Um partido aceita a economia de mercado e a democracia representativa, mas defende impostos progressivos e serviços públicos universais. Melhor se enquadra na:',
+    ['Social-democracia', 'Doutrina comunista de tipo soviético, com planificação central', 'Corrente liberal clássica', 'Família ecologista'],
+    'A social-democracia corrige o mercado através do Estado social, sem pôr em causa o pluralismo nem a propriedade privada.');
+  D('cp', 'ideol', 'dv-cp11', 2, 'Uma corrente política valoriza a tradição e as instituições herdadas e prefere reformas graduais a mudanças radicais. É a definição de:',
+    ['Conservadorismo', 'Anarquismo', 'Socialismo revolucionário, que pretende a transformação rápida das estruturas sociais', 'Populismo, que opõe o povo às elites tradicionais'],
+    'O conservadorismo valoriza a continuidade e a mudança gradual.');
+  D('cp', 'ideol', 'dv-cp12', 2, 'A distinção entre «esquerda» e «direita» na política tem origem:',
+    ['Na disposição dos deputados na Assembleia francesa de 1789', 'Na Constituição dos Estados Unidos de 1787, que distinguiu federalistas e antifederalistas', 'No Parlamento inglês do século XVII, durante a guerra civil', 'Na Constituição portuguesa de 1822, que dividiu os deputados em duas bancadas'],
+    'Na Assembleia revolucionária francesa, os deputados agrupavam-se à esquerda ou à direita do presidente conforme as suas posições.');
+  D('cp', 'local', 'dv-cp13', 2, 'Um colega estrangeiro diz que Portugal é um Estado federal por ter regiões autónomas com parlamento. É correto responder que Portugal é:',
+    ['Um Estado unitário que respeita a autonomia insular', 'Um Estado federal com dois Estados federados', 'Uma confederação', 'Um Estado unitário totalmente centralizado'],
+    'O art. 6.º da CRP qualifica o Estado como unitário, respeitando o regime autonómico insular e a autonomia das autarquias.');
+  D('cp', 'local', 'dv-cp14', 2, 'São órgãos de governo próprio das regiões autónomas:',
+    ['A Assembleia Legislativa e o Governo Regional', 'O Representante da República e a Assembleia Legislativa', 'A câmara municipal da capital regional e o Governo Regional', 'O Governo Regional e o Tribunal Constitucional, que fiscaliza os diplomas regionais'],
+    'Art. 231.º da CRP: a Assembleia Legislativa, eleita por sufrágio universal, e o Governo Regional, responsável perante ela.');
+  D('cp', 'local', 'dv-cp15', 2, 'Segundo a Constituição, as autarquias locais no continente são:',
+    ['As freguesias, os municípios e as regiões administrativas', 'Os distritos, os concelhos e as freguesias, tal como vinham já da organização administrativa do século XIX', 'Apenas os municípios', 'As regiões autónomas e os municípios'],
+    'Art. 236.º, n.º 1, da CRP. As regiões administrativas estão previstas, mas nunca foram instituídas.');
+  D('cp', 'local', 'dv-cp16', 2, 'Sobre as autarquias locais, o Governo exerce:',
+    ['Apenas tutela de legalidade', 'Tutela de mérito e de oportunidade', 'Poder hierárquico, podendo dar ordens aos presidentes de câmara', 'Nenhum controlo, porque as autarquias são soberanas'],
+    'A tutela administrativa consiste na verificação do cumprimento da lei pelos órgãos autárquicos (art. 242.º da CRP).');
+
+  /* ===== Ciência Política — avançado ===== */
+  D('cp', 'ideol', 'dv-cp17', 3, 'Uma organização assume publicamente a ideologia fascista e pretende registar-se como partido. Perante a Constituição portuguesa:',
+    ['Não é consentida, podendo ser declarada extinta', 'É lícita, por força do pluralismo político e da liberdade de associação, cabendo apenas aos eleitores rejeitá-la nas urnas', 'É lícita, desde que não concorra a eleições', 'Só é ilícita se praticar crimes'],
+    'O art. 46.º, n.º 4, da CRP não consente organizações racistas ou que perfilhem a ideologia fascista.');
+  D('cp', 'ideol', 'dv-cp18', 3, 'Comparando regimes autoritários e totalitários, é correto afirmar que os autoritários se caracterizam tipicamente por:',
+    ['Pluralismo limitado, ausência de uma ideologia totalizante e fraca mobilização das massas', 'Uma ideologia oficial que pretende transformar todas as esferas da vida', 'Mobilização intensa e permanente das massas através do partido único', 'Eleições livres e alternância no poder'],
+    'Os regimes autoritários toleram algum pluralismo e não procuram controlar toda a vida social; os totalitários têm ideologia oficial abrangente e mobilização intensa.');
+  D('cp', 'ideol', 'dv-cp19', 3, 'Um movimento político apresenta o «povo» como puro e as «elites» como corruptas, combinando esse discurso ora com propostas de esquerda, ora de direita. Trata-se de:',
+    ['Populismo', 'Liberalismo social', 'Democracia cristã', 'Conservadorismo clássico'],
+    'O populismo assenta na oposição entre povo e elites e pode combinar-se com ideologias diferentes.');
+  D('cp', 'ideol', 'dv-cp20', 3, 'Um partido invoca a dignidade da pessoa, a família, a subsidiariedade e a economia social de mercado, inspirando-se na doutrina social da Igreja. Pertence à família:',
+    ['Democrata-cristã', 'Socialista, por defender a intervenção do Estado na economia e a proteção das famílias', 'Liberal clássica', 'Ecologista'],
+    'A democracia cristã, decisiva na integração europeia do pós-guerra, assenta nestes valores.');
+  D('cp', 'local', 'dv-cp21', 3, 'A Assembleia Legislativa dos Açores aprovou um decreto que o Representante da República considera inconstitucional. Este pode:',
+    ['Pedir a fiscalização preventiva ao Tribunal Constitucional ou exercer o veto, nos prazos constitucionais', 'Revogar o decreto, por ser o representante do Estado na região e ter competência para afastar atos contrários à Constituição', 'Dissolver a Assembleia Legislativa', 'Demitir o Governo Regional'],
+    'O Representante da República assina e manda publicar os decretos regionais, podendo vetá-los (art. 233.º da CRP) ou requerer a sua apreciação preventiva ao Tribunal Constitucional (art. 278.º da CRP).');
+  D('cp', 'local', 'dv-cp22', 3, 'Um Governo quer instituir as regiões administrativas do continente apenas por decreto-lei. É correto afirmar que:',
+    ['É necessária lei e voto favorável em consulta direta aos cidadãos', 'Basta um decreto-lei do Governo, aprovado em Conselho de Ministros e promulgado pelo Presidente da República', 'Basta uma resolução da Assembleia da República aprovada por maioria simples', 'As regiões administrativas foram abolidas na revisão de 1997, pelo que não podem ser criadas'],
+    'Art. 255.º e art. 256.º da CRP: a instituição em concreto depende de lei e de voto favorável dos cidadãos; o referendo de 1998 não a aprovou.');
+  D('cp', 'local', 'dv-cp23', 3, 'Um projeto de revisão constitucional pretende suprimir a autonomia político-administrativa dos Açores e da Madeira. É correto afirmar que:',
+    ['Viola um limite material da revisão', 'É possível com maioria de dois terços', 'É possível por referendo nacional', 'Só exige parecer das Assembleias Legislativas'],
+    'A autonomia político-administrativa dos arquipélagos é limite material de revisão (art. 288.º da CRP).');
+  D('cp', 'local', 'dv-cp24', 3, 'Uma assembleia municipal pretende realizar um referendo local sobre a reintrodução do serviço militar obrigatório. É correto afirmar que:',
+    ['Não pode, porque o referendo local só incide sobre matérias da competência dos órgãos autárquicos', 'Pode, porque o referendo local abrange qualquer matéria de interesse dos munícipes', 'Pode, desde que o resultado seja meramente consultivo', 'Só pode com autorização do Governo'],
+    'Art. 240.º da CRP: o referendo local só pode incidir sobre matérias incluídas nas competências dos órgãos da autarquia.');
+})();
+
+/* ---------- CASOS PRÁTICOS — reforço C (História do Direito, Romano, Economia, Ciência Política); texto original do LEXDESK, nomes fictícios ---------- */
+(function () {
+  function C(d, id, titulo, enunciado, perguntas, topicos, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, enunciado: enunciado, perguntas: perguntas, topicos: topicos }); CASOS_MODELO[id] = modelo; }
+
+  /* ===== História do Direito Português ===== */
+  C('hd', 'caso-hd4', 'A vila de Santa Eulália através dos séculos',
+    'Em 1250, na vila de Santa Eulália, que recebera foral no século anterior, Gil acusa o vizinho Martim de lhe ter ferido um boi e, no mesmo ano, a mulher de Gil pede que o seu casamento seja declarado inválido. Em 1515, a vila recebe um novo foral. Em 1835, os herdeiros de um senhor local exigem aos moradores as prestações anuais previstas no foral antigo.',
+    ['Que ordens jurídicas se aplicavam, em 1250, a cada um dos dois litígios?', 'Que mudou com o foral de 1515?', 'Podiam os herdeiros exigir as prestações em 1835?'],
+    ['Pluralismo jurídico medieval: foral e costumes, lei geral régia, direito canónico, direito comum subsidiário.', 'Reforma manuelina dos forais: conteúdo essencialmente tributário; o restante direito passa para as Ordenações.', 'Legislação liberal de 1832: abolição dos forais e dos direitos senhoriais deles derivados.'],
+    [['O dano ao boi é um litígio entre vizinhos, a resolver em primeiro lugar pelo foral e pelos costumes do concelho, que muitas vezes fixavam penas ou composições pecuniárias para estes casos, aplicados pelos magistrados locais. O direito régio geral só interviria se o rei tivesse legislado para todo o Reino sobre a matéria ou perante a omissão do direito local.',
+      'Já a validade do casamento, sacramento, era matéria reservada ao direito canónico e à jurisdição eclesiástica. Em 1250 coexistiam, pois, várias ordens jurídicas, cada uma com o seu âmbito, e o direito comum de base romana funcionava como fonte subsidiária.'],
+     ['O foral de 1515 insere-se na reforma manuelina dos forais. Os forais novos ficaram reduzidos, no essencial, à fixação de tributos e encargos, porque o direito privado, penal e processual passara a constar das Ordenações, aplicáveis a todo o Reino. É um sinal claro da afirmação do direito régio sobre o direito local.'],
+     ['Não. A legislação liberal de 1832 aboliu os forais e os direitos senhoriais que deles derivavam, em nome da igualdade perante a lei e da libertação da propriedade. Em 1835, as prestações previstas no foral antigo já não tinham fundamento jurídico.']]);
+
+  C('hd', 'caso-hd5', 'Três gerações de uma família no século XX',
+    'Rosa casou civilmente em 1912 e pediu o divórcio em 1915. A filha, Amélia, casou catolicamente em 1950 e, anos depois, quis divorciar-se pelos tribunais civis. O neto, Henrique, nasceu em 1979 fora do casamento; o pai dele morreu em 1985, deixando também a viúva e dois filhos nascidos do casamento.',
+    ['Podia Rosa divorciar-se em 1915?', 'Qual a situação de Amélia?', 'Que direitos sucessórios tinham Henrique e a viúva em 1985?'],
+    ['Primeira República: laicização, casamento civil obrigatório e admissão do divórcio.', 'Concordata de 1940: casamentos canónicos excluídos do divórcio civil; alteração em 1975.', 'Constituição de 1976 (art. 36.º da CRP) e reforma do Código Civil de 1977: igualdade dos filhos e cônjuge herdeiro legitimário.'],
+    [['Sim. A Primeira República, logo após 1910, promoveu a laicização do Estado e do direito da família, com o casamento civil obrigatório e a admissão do divórcio. Rosa, casada civilmente em 1912, podia requerer o divórcio nos tribunais civis.'],
+     ['Durante o Estado Novo, a Concordata de 1940 com a Santa Sé impediu os tribunais civis de decretar o divórcio dos casamentos católicos celebrados depois da sua entrada em vigor. Amélia, casada catolicamente em 1950, não podia divorciar-se civilmente enquanto essa regra vigorou.',
+      'Depois da Revolução, um protocolo adicional de 1975 eliminou esse impedimento, passando a ser possível o divórcio civil de casamentos católicos. A partir daí, Amélia pôde pedir o divórcio.'],
+     ['A Constituição de 1976 impede que os filhos de pais não casados sejam tratados de forma desigual (art. 36.º da CRP), e a reforma do Código Civil de 1977 retirou daí todas as consequências no direito das sucessões. Em 1985, Henrique herda em pé de igualdade com os dois irmãos.',
+      'A mesma reforma fez do cônjuge sobrevivo herdeiro legitimário, concorrendo com os descendentes. A viúva é, assim, também herdeira, em conjunto com os três filhos.']]);
+
+  /* ===== Direito Romano ===== */
+  C('rom', 'caso-rom4', 'O testamento de Semprónio',
+    'Semprónio, cidadão romano do período clássico, fez testamento com as formalidades exigidas. Instituiu herdeiro o amigo Caio, deserdou expressamente a filha Júlia, sob o seu poder, sem indicar qualquer motivo, e deixou legados a vários libertos que, somados, atingem 90% do valor da herança. Júlia nada recebeu. Caio receia, além disso, que a herança tenha dívidas avultadas.',
+    ['O testamento é válido quanto à forma de afastar Júlia?', 'Que meio tem Júlia ao seu dispor?', 'Como se protege Caio quanto aos legados e às dívidas?'],
+    ['Herdeiros próprios: instituição ou deserdação expressa; a omissão vicia o testamento.', 'Querela de testamento inoficioso e legítima de um quarto.', 'Lei Falcídia (quarta) e benefício de inventário (Justiniano).'],
+    [['Júlia, filha sob o poder do testador, era herdeira própria. Segundo o direito civil, tinha de ser instituída herdeira ou expressamente deserdada; a simples omissão viciaria o testamento. Como Semprónio a deserdou expressamente, o testamento é formalmente válido quanto a ela.'],
+     ['A validade formal não impede o controlo do conteúdo. Júlia, afastada sem justa causa e sem ter recebido qualquer parte da herança, pode intentar a querela de testamento inoficioso, alegando que o pai violou os deveres de piedade para com a família.',
+      'Como não recebeu sequer a quota mínima, de um quarto do que lhe caberia na sucessão legal, a querela tem fundamento. Se proceder, o testamento é afastado, no todo ou em parte, e Júlia é chamada à sucessão.'],
+     ['Quanto aos legados, a lei Falcídia garante ao herdeiro pelo menos um quarto dos bens. Como os legados absorvem 90% da herança, são reduzidos proporcionalmente até que Caio conserve esse quarto.',
+      'Quanto às dívidas, o herdeiro respondia em princípio sem limite. No direito clássico, Caio só podia ponderar antes de aceitar; no direito justinianeu, o benefício de inventário permitir-lhe-ia limitar a responsabilidade ao valor dos bens herdados.']]);
+
+  C('rom', 'caso-rom5', 'Uma manhã agitada no bairro de Mévio',
+    'Numa manhã, o escravo de Mévio, por distração, partiu a perna a um escravo de Tício, que valia 800 há quinze dias e 500 no momento. Pouco depois, caiu da janela da casa arrendada por Lúcio uma telha que feriu Caio, que passava na rua; não se sabe quem a deixou cair. Ao fim do dia, o filho de Semprónio, sob o seu poder, foi apanhado em flagrante a furtar uma túnica a Tício.',
+    ['Que pode Tício exigir pelo ferimento do seu escravo, e a quem?', 'Quem responde perante Caio?', 'Que consequências tem o furto praticado pelo filho de Semprónio?'],
+    ['Lei Aquília, capítulo terceiro: culpa levíssima e maior valor nos trinta dias anteriores; responsabilidade noxal.', 'Quase-delito: coisas lançadas ou caídas para a via pública; responsabilidade do habitante.', 'Furto manifesto: quádruplo; responsabilidade noxal do pater familias.'],
+    [['O ferimento de escravo alheio, sem morte, cabe no capítulo terceiro da lei Aquília. Basta culpa, mesmo levíssima, e a distração preenche esse requisito. A medida da condenação é o maior valor que o escravo teve nos trinta dias anteriores: 800.',
+      'Sendo o autor um escravo, a ação dirige-se contra o dono, Mévio, que pode pagar a condenação ou entregar o escravo a Tício (abandono noxal).'],
+     ['A queda da telha para a via pública é um quase-delito. Responde o habitante da casa, Lúcio, independentemente de se provar a sua culpa ou de se saber quem provocou a queda. Caio pode, assim, agir contra Lúcio pelos danos sofridos.'],
+     ['Trata-se de furto manifesto, porque o autor foi apanhado em flagrante: a ação permite a Tício exigir o quádruplo do valor da túnica, além de poder reivindicá-la. Como o autor é um filho sob potestas, Semprónio responde noxalmente: paga a pena ou entrega o filho à vítima.']]);
+
+  /* ===== Economia ===== */
+  C('econ', 'caso-econ4', 'A inflação, o BCE e o empréstimo da casa',
+    'Depois de um choque nos preços da energia, a inflação na área do euro sobe para 9%. O BCE aumenta as taxas de juro diretoras em vários pontos. Carla, com um crédito à habitação de taxa variável, vê a prestação subir muito; a mãe dela tem um depósito a prazo de 2%. O Governo português, sob pressão, anuncia que vai «pedir ao Banco de Portugal» que mantenha as taxas baixas e que pondera financiar o défice vendendo dívida diretamente ao banco central.',
+    ['Porque subiu o BCE as taxas e que efeitos isso tem sobre Carla e a mãe?', 'Pode o Governo dar instruções ao Banco de Portugal neste domínio?', 'É possível o financiamento do défice que o Governo pondera?'],
+    ['Objetivo primordial de estabilidade dos preços (art. 127.º do TFUE); transmissão das taxas diretoras ao crédito; juro real.', 'Eurosistema e independência dos bancos centrais (art. 130.º e art. 282.º do TFUE).', 'Proibição do financiamento monetário (art. 123.º do TFUE).'],
+    [['O objetivo primordial do SEBC é a estabilidade dos preços (art. 127.º do TFUE). Com a inflação muito acima da referência de 2%, a subida das taxas diretoras encarece o crédito, trava a procura e procura reduzir as expectativas de inflação.',
+      'Como o empréstimo de Carla tem taxa variável, indexada a taxas de mercado que acompanham as do BCE, a prestação sobe. A mãe, com 2% de juro nominal e 9% de inflação, tem um juro real de cerca de -7%: o depósito perde poder de compra, apesar de render juros.'],
+     ['Não. A política monetária da área do euro é definida pelo BCE e executada pelo Eurosistema, de que o Banco de Portugal faz parte (art. 282.º do TFUE). Nem o BCE nem os bancos centrais nacionais podem pedir ou receber instruções dos governos (art. 130.º do TFUE). O Governo pode exprimir opiniões, mas não vincular o banco central.'],
+     ['Não. O art. 123.º do TFUE proíbe que o BCE e os bancos centrais nacionais concedam crédito ao Estado ou comprem diretamente os seus títulos de dívida. O défice terá de ser financiado nos mercados, ou com recurso a outras fontes, respeitando ainda as regras orçamentais da União (art. 126.º do TFUE).']]);
+
+  C('econ', 'caso-econ5', 'Calçado português e vinho do outro lado do mundo',
+    'Uma associação de produtores de calçado portugueses queixa-se da concorrência de sapatos baratos importados de um país asiático e pede ao Governo um direito aduaneiro de 40%. Ao mesmo tempo, um Estado-Membro vizinho começa a cobrar uma «taxa de controlo» a cada camião de sapatos portugueses que entra no seu território. Um economista lembra que Portugal precisa de mais horas de trabalho do que esse país asiático tanto para fazer sapatos como para produzir vinho, mas defende que o comércio continua a ser vantajoso.',
+    ['Pode o Governo português fixar o direito aduaneiro pedido? Que efeitos económicos teria?', 'É lícita a taxa do Estado vizinho?', 'Tem razão o economista?'],
+    ['Competência exclusiva da União: união aduaneira e política comercial comum (art. 3.º e art. 207.º do TFUE); efeitos do protecionismo.', 'Proibição de encargos de efeito equivalente (art. 28.º e art. 30.º do TFUE).', 'Vantagem absoluta e vantagem comparativa; custo de oportunidade.'],
+    [['Não. A união aduaneira e a política comercial comum são competências exclusivas da União (art. 3.º do TFUE): a pauta aplicada aos produtos de países terceiros é comum e definida pela União (art. 28.º e art. 207.º do TFUE). Portugal pode, quando muito, pedir à Comissão medidas de defesa comercial, como direitos antidumping, se houver práticas desleais.',
+      'Economicamente, o direito aduaneiro faria subir o preço interno dos sapatos, beneficiando os produtores nacionais, mas prejudicando os consumidores, e poderia provocar retaliações contra as exportações.'],
+     ['Não. Entre os Estados-Membros são proibidos os direitos aduaneiros e os encargos de efeito equivalente (art. 30.º do TFUE). Uma taxa cobrada pelo simples facto de as mercadorias atravessarem a fronteira, qualquer que seja o nome que lhe deem, é um encargo de efeito equivalente.'],
+     ['Sim. O país asiático tem vantagem absoluta em ambos os bens, mas o que importa para a especialização é a vantagem comparativa, ou seja, o custo de oportunidade. Se, por exemplo, Portugal sacrificar menos sapatos por cada garrafa de vinho do que o outro país, terá vantagem comparativa no vinho; especializando-se cada país segundo essa vantagem e trocando, ambos podem consumir mais.']]);
+
+  /* ===== Ciência Política ===== */
+  C('cp', 'caso-cp4', 'Três partidos à procura de registo',
+    'Junto do Tribunal Constitucional são apresentados três pedidos de inscrição de partidos. A «Ordem Nova» exalta abertamente o regime fascista italiano e propõe um partido único. O «Bem Comum» defende a dignidade da pessoa, a família, a subsidiariedade e a economia social de mercado. A «Voz do Povo» afirma que os políticos de todos os partidos são uma elite corrupta que traiu o povo, propondo referendos frequentes, ora com medidas de esquerda, ora de direita.',
+    ['Pode a «Ordem Nova» ser inscrita?', 'Como classificar ideologicamente o «Bem Comum» e a «Voz do Povo»?', 'Qual a diferença entre o regime que a «Ordem Nova» defende e um regime meramente autoritário?'],
+    ['Pluralismo e seus limites: art. 2.º, art. 46.º, n.º 4, e art. 51.º da CRP.', 'Democracia cristã; populismo.', 'Totalitarismo e autoritarismo.'],
+    [['Não. A Constituição assenta no pluralismo de expressão e organização política (art. 2.º da CRP), mas não consente organizações que perfilhem a ideologia fascista (art. 46.º, n.º 4, da CRP). Um partido que exalta o fascismo e propõe o partido único nega o próprio pluralismo democrático, pelo que a inscrição deve ser recusada.'],
+     ['O «Bem Comum» enquadra-se na democracia cristã: dignidade da pessoa, família, subsidiariedade e economia social de mercado, valores inspirados na doutrina social da Igreja.',
+      'A «Voz do Povo» é populista: opõe um povo considerado homogéneo e puro a elites tidas por corruptas. O populismo não tem um programa económico próprio e combina-se com ideias de esquerda ou de direita. É um partido lícito, desde que respeite as regras constitucionais (art. 51.º da CRP).'],
+     ['O fascismo é uma ideologia totalitária: partido único, ideologia oficial que pretende abranger todas as esferas da vida, culto do chefe e mobilização permanente das massas. Um regime meramente autoritário admite algum pluralismo limitado, não tem uma ideologia totalizante e prefere a desmobilização da sociedade à sua mobilização.']]);
+
+  C('cp', 'caso-cp5', 'A ilha, o município e as regiões que nunca existiram',
+    'A Assembleia Legislativa da Madeira aprovou um decreto que o Representante da República entende violar a Constituição. No continente, o Governo, discordando da localização escolhida pela câmara municipal de Vale Verde para uma nova biblioteca, que respeita todas as leis, ameaça anular a deliberação. A assembleia municipal de Vale Verde quer ainda realizar um referendo local sobre a política externa portuguesa. Um deputado propõe, por fim, que o Governo crie por decreto-lei cinco regiões administrativas.',
+    ['Que pode fazer o Representante da República?', 'Pode o Governo anular a deliberação? E pode realizar-se o referendo?', 'É viável a proposta do deputado?'],
+    ['Representante da República: assinatura, veto e fiscalização preventiva (art. 233.º e art. 278.º da CRP).', 'Autonomia local e tutela de legalidade (art. 6.º, art. 235.º e art. 242.º da CRP); objeto do referendo local (art. 240.º da CRP).', 'Instituição das regiões administrativas: lei e consulta direta (art. 255.º e art. 256.º da CRP).'],
+    [['O Representante da República assina e manda publicar os decretos legislativos regionais (art. 233.º da CRP). Entendendo que o decreto é inconstitucional, pode pedir ao Tribunal Constitucional que se pronuncie, antes da publicação, sobre a conformidade do decreto com a Constituição (art. 278.º da CRP) e, se o Tribunal se pronunciar pela inconstitucionalidade, deve vetá-lo. Pode ainda, por razões políticas, exercer o veto e pedir nova apreciação à Assembleia Legislativa.'],
+     ['O Governo não pode anular a deliberação. O Estado é unitário, mas respeita a autonomia das autarquias (art. 6.º da CRP), que prosseguem interesses próprios das populações (art. 235.º da CRP). A tutela administrativa limita-se à legalidade (art. 242.º da CRP): como a deliberação respeita a lei, a escolha da localização é uma questão de mérito que pertence ao município.',
+      'O referendo também não pode realizar-se: o referendo local só incide sobre matérias da competência dos órgãos autárquicos (art. 240.º da CRP), e a política externa é matéria de órgãos de soberania.'],
+     ['Não. As regiões administrativas são criadas simultaneamente por lei (art. 255.º da CRP), e a instituição em concreto de cada uma depende ainda do voto favorável dos cidadãos em consulta direta (art. 256.º da CRP). Um decreto-lei do Governo não basta. Recorde-se que a proposta de regionalização submetida a referendo em 1998 não foi aprovada.']]);
 })();
 
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
@@ -22507,6 +22807,191 @@ if (GUIAS.reais.compr && GUIAS.reais.compr.regime) {
   );
 }
 
+/* Matéria explicada — reforço C1: História do Direito Português e Direito Romano (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.hd = GUIAS.hd || {};
+GUIAS.rom = GUIAS.rom || {};
+
+GUIAS.hd.forais = {
+  sub: 'Cartas de foral, concelhos, costumes e foros extensos, pluralismo jurídico medieval, reforma manuelina dos forais e a sua extinção no liberalismo.',
+  ideia: 'Durante boa parte da Idade Média, o direito que regulava a vida das pessoas era sobretudo local: cada concelho tinha o seu foral e os seus costumes. O poder régio foi afirmando progressivamente um direito geral para todo o Reino, mas durante séculos conviveram várias ordens jurídicas, cada uma com o seu âmbito.',
+  conceitos: [
+    ['Carta de foral', 'Documento concedido pelo rei ou por um senhor (laico ou eclesiástico) a uma povoação, que fixa as regras básicas da vida local: tributos e prestações devidas, serviço militar, organização das magistraturas, privilégios dos moradores e algumas normas penais e processuais.'],
+    ['Concelho', 'Comunidade de vizinhos com autonomia administrativa e judicial, dotada de magistrados próprios (alvazis ou juízes) e de assembleia de moradores. Era o principal destinatário dos forais.'],
+    ['Costumes e foros extensos', 'Além dos forais, muitos concelhos reduziram a escrito os seus costumes, em textos mais longos e desenvolvidos, com regras de direito privado, penal e processual, conhecidos como costumes ou foros extensos.'],
+    ['Pluralismo jurídico', 'Coexistência do direito local (forais e costumes), do direito régio (leis gerais do rei), do direito canónico (da Igreja) e, a partir do século XIII, do direito comum de base romana ensinado nas universidades. O jurista medieval tinha de saber qual destas ordens se aplicava a cada caso.'],
+    ['Reforma dos forais', 'Entre o final do século XV e as primeiras décadas do século XVI, D. Manuel I mandou rever os forais antigos. Os chamados forais novos ficaram reduzidos, no essencial, a textos de natureza tributária, perdendo o conteúdo de direito privado e penal, já então regulado pelas Ordenações.']
+  ],
+  regime: [
+    ['Afirmação do direito régio', 'As primeiras leis gerais surgem com D. Afonso II, nas Cúrias de 1211; seguem-se coletâneas de leis régias e, no século XV, as Ordenações Afonsinas, que organizam o direito do Reino e estabelecem a ordem das fontes a aplicar.'],
+    ['Lugar do direito local nas Ordenações', 'As Ordenações dão primazia à lei do Reino, ao estilo da corte e ao costume antigamente usado; o direito romano e o canónico surgem como fontes subsidiárias. O direito local mantém-se, mas cada vez mais subordinado ao direito geral.'],
+    ['Extinção', 'O liberalismo rompeu com o sistema de privilégios e encargos senhoriais: a legislação de 1832, associada a Mouzinho da Silveira, aboliu os forais e os direitos que deles derivavam, abrindo caminho à igualdade perante a lei.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Fonte medieval', 'Quem a cria', 'Âmbito'], linhas: [['Foral', 'Rei ou senhor', 'Um concelho'], ['Costumes e foros extensos', 'Prática local reduzida a escrito', 'Um concelho ou região'], ['Lei geral', 'Rei', 'Todo o Reino'], ['Direito canónico', 'Igreja', 'Matérias eclesiásticas e de pecado'], ['Direito comum', 'Juristas e universidades', 'Subsidiário, em toda a Europa']] },
+  exemplo: ['No século XIII, dois vizinhos de uma vila com foral discutem a pena aplicável a uma agressão. Que direito se aplica?', 'Em primeiro lugar, o foral e os costumes do concelho, que frequentemente fixavam penas pecuniárias para agressões; o direito régio geral aplicava-se quando o rei tivesse legislado com eficácia para todo o Reino ou quando o direito local fosse omisso. O direito romano e o canónico só intervinham subsidiariamente.'],
+  erros: ['Pensar que o foral era um código completo de direito privado.', 'Confundir os forais antigos com os forais novos manuelinos, que são sobretudo fiscais.', 'Esquecer que o pluralismo jurídico medieval convivia com a afirmação progressiva do direito régio.'],
+  artigos: []
+};
+
+GUIAS.hd.sec20 = {
+  sub: 'Primeira República e Constituição de 1911, Estado Novo e Constituição de 1933, Código Civil de 1966, Revolução de 1974, Constituição de 1976 e as suas revisões, e a integração europeia.',
+  ideia: 'O século XX português conheceu três regimes muito diferentes: uma república parlamentar, uma ditadura de longa duração e uma democracia constitucional. Cada um deixou marcas no Direito, e é no fim do século que se forma o ordenamento que hoje estudamos: o Código Civil de 1966, profundamente reformado em 1977, e a Constituição de 1976, revista várias vezes e aberta ao direito europeu.',
+  conceitos: [
+    ['Primeira República (1910-1926)', 'Implantada a 5 de outubro de 1910, aprovou a Constituição de 1911, de sistema parlamentar, e promoveu a laicização do Estado: separação entre o Estado e a Igreja, registo civil obrigatório e admissão do divórcio.'],
+    ['Estado Novo (1933-1974)', 'Regime autoritário consagrado pela Constituição de 1933, aprovada por plebiscito: concentração do poder no Governo, partido único, censura, polícia política e organização corporativa da economia e do trabalho, com uma Câmara Corporativa ao lado da Assembleia Nacional.'],
+    ['Código Civil de 1966', 'Substituiu o Código de Seabra de 1867 e começou a vigorar a 1 de junho de 1967. Adotou a sistematização de inspiração germânica: parte geral, obrigações, coisas, família e sucessões.'],
+    ['Revolução de 25 de Abril de 1974', 'Derrubou o Estado Novo e abriu um período de transição que culminou na eleição de uma Assembleia Constituinte por sufrágio universal.'],
+    ['Constituição de 1976', 'Aprovada pela Assembleia Constituinte em 2 de abril de 1976, consagrou o Estado de direito democrático, um amplo catálogo de direitos fundamentais e, na versão inicial, uma forte componente programática de transição para o socialismo e um órgão militar, o Conselho da Revolução.']
+  ],
+  regime: [
+    ['Reforma do Código Civil de 1977', 'Adaptou o Código à nova Constituição: igualdade dos cônjuges, fim da distinção discriminatória que penalizava os filhos de pais não casados e alterações profundas no direito da família e das sucessões, incluindo a qualidade de herdeiro legitimário do cônjuge.'],
+    ['Revisões constitucionais', '1982: extinção do Conselho da Revolução e criação do Tribunal Constitucional. 1989: abandono da irreversibilidade das nacionalizações e abertura da economia. 1992: adaptação ao Tratado de Maastricht. Seguiram-se revisões em 1997, 2001, 2004 e 2005, entre outras matérias sobre o Tribunal Penal Internacional, a integração europeia e as autonomias regionais.'],
+    ['Integração europeia', 'Portugal aderiu às Comunidades Europeias em 1986. Desde então, uma parte crescente do direito aplicável tem origem europeia, e a Constituição passou a prever a aplicação do direito da União na ordem interna (art. 8.º, n.º 4, da CRP).']
+  ],
+  esquema: { tipo: 'lista', itens: ['1910-1926: Primeira República; Constituição de 1911 e laicização', '1926-1933: ditadura militar', '1933-1974: Estado Novo; Constituição de 1933 e Código Civil de 1966', '1974-1976: Revolução e Assembleia Constituinte', '1976: Constituição democrática; 1977: reforma do Código Civil', '1982 e 1989: revisões que consolidam a democracia e abrem a economia', '1986: adesão às Comunidades Europeias'] },
+  exemplo: ['Um casamento celebrado em 1970 regia-se por regras que hoje parecem discriminatórias, como o poder marital. Que alteração jurídica as eliminou?', 'A Constituição de 1976 consagrou a igualdade dos cônjuges (art. 36.º, n.º 3, da CRP), e a reforma do Código Civil de 1977 adaptou o direito da família a esse princípio, eliminando o poder marital e as desigualdades entre filhos.'],
+  erros: ['Datar o atual Código Civil de 1976, confundindo-o com a Constituição.', 'Pensar que a Constituição de 1976 se mantém com a redação original.', 'Esquecer que foi a revisão de 1982 que criou o Tribunal Constitucional.'],
+  artigos: ['art. 8.º da CRP', 'art. 36.º da CRP']
+};
+
+GUIAS.rom.suc = {
+  sub: 'Herança e herdeiro, sucessão testamentária e legítima, formas de testamento, deserdação e querela de testamento inoficioso, legados, fideicomissos e benefício de inventário.',
+  ideia: 'Para os romanos, morrer sem testamento era quase uma desonra: o testamento era o meio normal de designar quem continuava a posição patrimonial e religiosa do falecido. A sucessão legal funcionava apenas quando não havia testamento válido, e o direito foi criando proteções para os familiares próximos que o testador deixava de fora.',
+  conceitos: [
+    ['Herança e herdeiro', 'A herança (hereditas) é o conjunto das relações patrimoniais do falecido; o herdeiro (heres) sucede nesse conjunto como um todo, assumindo também as dívidas, inicialmente sem limite ao valor dos bens herdados.'],
+    ['Prevalência do testamento', 'A sucessão testamentária prevalecia sobre a legal, e não se podia morrer parte testado e parte intestado: se o testamento só dispusesse de parte da herança, a instituição de herdeiro abrangia o todo.'],
+    ['Formas de testamento', 'No direito antigo, perante os comícios ou perante o exército; depois, o testamento por bronze e balança (per aes et libram). O pretor reconheceu o testamento com os selos de sete testemunhas, e o direito pós-clássico desenvolveu formas mais simples.'],
+    ['Instituição de herdeiro', 'Era a cabeça e fundamento do testamento: sem instituição válida de herdeiro, todo o testamento caía, incluindo os legados.'],
+    ['Sucessão legal', 'Na Lei das XII Tábuas, chamavam-se os herdeiros próprios (filhos sob o poder do falecido), depois o agnado mais próximo e, por fim, os membros da gens. O pretor alargou o chamamento aos parentes por sangue (cognados) e ao cônjuge, e Justiniano reorganizou a sucessão com base no parentesco de sangue.']
+  ],
+  regime: [
+    ['Deserdação', 'Os herdeiros próprios tinham de ser instituídos ou expressamente deserdados; a simples omissão viciava o testamento.'],
+    ['Querela de testamento inoficioso', 'Os parentes próximos afastados sem causa justa podiam atacar o testamento como contrário aos deveres de piedade familiar, desde que não tivessem recebido uma quota mínima (a legítima), fixada no período clássico em um quarto do que lhes caberia sem testamento.'],
+    ['Legados e quarta falcídia', 'Os legados atribuem bens singulares a não herdeiros; para evitar que esgotassem a herança, a lei Falcídia garantiu ao herdeiro pelo menos um quarto dos bens.'],
+    ['Fideicomissos', 'Pedidos dirigidos ao herdeiro para entregar bens a terceiro, inicialmente apenas morais e depois tornados vinculativos no Principado.'],
+    ['Benefício de inventário', 'Justiniano permitiu ao herdeiro que fizesse inventário limitar a sua responsabilidade pelas dívidas ao valor dos bens herdados.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Fase', 'Quem sucede sem testamento'], linhas: [['XII Tábuas', 'Herdeiros próprios; agnado mais próximo; gentios'], ['Direito pretório', 'Descendentes; herdeiros legais; cognados; cônjuge'], ['Justiniano', 'Descendentes; ascendentes e irmãos; outros colaterais; cônjuge']] },
+  exemplo: ['Tício fez testamento em que instituiu herdeiro um amigo, sem mencionar o filho que tinha sob o seu poder. Que acontece?', 'Os herdeiros próprios tinham de ser instituídos ou deserdados expressamente; omitido o filho, o testamento ficava viciado. Mesmo que o filho tivesse sido deserdado sem causa, poderia ainda recorrer à querela de testamento inoficioso, por não ter recebido a sua legítima.'],
+  erros: ['Confundir herdeiro (sucessor no todo) com legatário (adquirente de bens determinados).', 'Pensar que o herdeiro respondia sempre só até ao valor dos bens, esquecendo que foi Justiniano a criar o benefício de inventário.', 'Esquecer que a falta de instituição de herdeiro invalidava todo o testamento.'],
+  artigos: []
+};
+
+GUIAS.rom.deli = {
+  sub: 'Obrigações nascidas de delito, furto, rapina, injúria e dano (lei Aquília), quase-delitos, ações penais e responsabilidade noxal.',
+  ideia: 'No direito romano, os atos ilícitos contra particulares não eram, em regra, crimes perseguidos pelo Estado, mas delitos privados que faziam nascer uma obrigação de pagar uma pena à vítima. Do mais famoso desses delitos, o dano regulado pela lei Aquília, descende a moderna responsabilidade civil por culpa.',
+  conceitos: [
+    ['Fontes das obrigações', 'Gaio distinguia as obrigações nascidas de contrato e de delito; as Institutas de Justiniano acrescentaram as nascidas como que de contrato e como que de delito (quase-delitos).'],
+    ['Furto', 'Apropriação fraudulenta de coisa alheia, do seu uso ou da sua posse, com intenção de lucro. Distinguia-se o furto manifesto, em que o ladrão era apanhado em flagrante (pena do quádruplo do valor), do não manifesto (pena do dobro).'],
+    ['Rapina', 'Furto praticado com violência, punido pelo pretor com uma ação que permitia exigir o quádruplo do valor dentro de um ano.'],
+    ['Injúria', 'Ofensa à integridade física ou moral da pessoa. As XII Tábuas fixavam penas pecuniárias, mas o pretor criou uma ação em que o juiz avaliava o montante em função da gravidade.'],
+    ['Dano injusto (lei Aquília)', 'A lei Aquília puniu, no capítulo primeiro, a morte ilícita de escravo ou de animal de rebanho alheio (maior valor no último ano) e, no terceiro, outros danos a coisas alheias (maior valor nos últimos trinta dias). Exigia ilicitude e culpa, mesmo levíssima, e dano causado diretamente pelo corpo ao corpo, exigência depois alargada pelo pretor e pelos juristas.']
+  ],
+  regime: [
+    ['Quase-delitos', 'Casos de responsabilidade agravada ou sem culpa própria: o juiz que fazia sua a causa (julgava mal com dolo ou negligência), o habitante de casa de onde se lançavam ou caíam coisas sobre a via pública, quem colocava objetos perigosos suspensos e os responsáveis por navios, hospedarias e estábulos pelos furtos e danos dos seus auxiliares.'],
+    ['Natureza penal das ações', 'As ações delituais visavam uma pena, não apenas a reparação: eram cumuláveis entre vários autores e, em regra, não se transmitiam contra os herdeiros do delinquente.'],
+    ['Responsabilidade noxal', 'Se o delito fosse praticado por um filho ou escravo, o pater familias ou dono podia pagar a pena ou entregar o autor à vítima (abandono noxal).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Delito', 'Bem ofendido', 'Consequência típica'], linhas: [['Furto', 'Propriedade', 'Duplo ou quádruplo do valor'], ['Rapina', 'Propriedade e pessoa', 'Quádruplo em um ano'], ['Injúria', 'Pessoa e honra', 'Pena avaliada pelo juiz'], ['Dano (lei Aquília)', 'Coisas alheias', 'Maior valor no ano ou nos 30 dias anteriores']] },
+  exemplo: ['O escravo de Mévio, por descuido, matou uma ovelha do rebanho de Caio. Que pode Caio exigir?', 'Trata-se de dano previsto no capítulo primeiro da lei Aquília: morte ilícita e culposa de animal de rebanho alheio. Caio pode agir contra Mévio, que, por ser o delito do seu escravo, pode pagar o maior valor que a ovelha teve no último ano ou entregar o escravo a Caio.'],
+  erros: ['Tratar o furto romano como crime público, esquecendo que era um delito privado gerador de obrigação.', 'Exigir dolo na lei Aquília, quando bastava culpa, mesmo levíssima.', 'Pensar que a ação penal se transmitia sempre contra os herdeiros do autor do delito.'],
+  artigos: []
+};
+
+/* Matéria explicada — reforço C2: Economia e Ciência Política (texto original do LEXDESK) */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.econ = GUIAS.econ || {};
+GUIAS.cp = GUIAS.cp || {};
+
+GUIAS.econ.moeda = {
+  sub: 'Funções da moeda, criação de moeda pelos bancos, banco central e política monetária, inflação e deflação, o euro e o Banco Central Europeu.',
+  ideia: 'A moeda é aquilo que todos aceitam em pagamento. Hoje, a maior parte dela não são notas, mas depósitos criados pelos próprios bancos quando concedem crédito. O banco central não controla diretamente a quantidade de moeda, mas influencia o custo do crédito através das taxas de juro, e é por essa via que procura manter os preços estáveis.',
+  conceitos: [
+    ['Funções da moeda', 'Meio de troca (evita a dupla coincidência de necessidades da troca direta), unidade de conta (permite comparar valores) e reserva de valor (permite adiar o consumo).'],
+    ['Moeda fiduciária e escritural', 'A moeda atual não tem valor intrínseco: vale pela confiança e por ser imposta como meio legal de pagamento. A moeda escritural corresponde aos depósitos bancários movimentáveis por transferência, cartão ou cheque.'],
+    ['Criação de moeda', 'Quando um banco concede um empréstimo, credita a conta do cliente, criando um depósito novo. A capacidade de criar moeda é limitada pela procura de crédito, pela regulação prudencial (capital e liquidez) e pela política do banco central.'],
+    ['Inflação', 'Subida generalizada e persistente do nível de preços, que reduz o poder de compra da moeda. Pode resultar de excesso de procura, de aumento dos custos de produção (energia, salários) ou de expectativas. A deflação, descida generalizada dos preços, também é perigosa, porque adia o consumo e agrava o peso real das dívidas.'],
+    ['Instrumentos de política monetária', 'Taxas de juro diretoras (de depósito, de refinanciamento e de cedência de liquidez), operações de mercado aberto, reservas mínimas e, em tempos de crise, programas de compra de ativos em larga escala.']
+  ],
+  regime: [
+    ['Sistema Europeu de Bancos Centrais', 'É constituído pelo BCE e pelos bancos centrais nacionais; o BCE e os bancos centrais dos Estados que adotaram o euro formam o Eurosistema, que conduz a política monetária da União (art. 282.º do TFUE).'],
+    ['Objetivo primordial', 'A manutenção da estabilidade dos preços; sem prejuízo dele, o SEBC apoia as políticas económicas gerais da União (art. 127.º do TFUE). O BCE definiu como referência uma inflação de 2% a médio prazo.'],
+    ['Independência', 'O BCE e os bancos centrais nacionais não podem solicitar nem receber instruções das instituições da União ou dos governos (art. 130.º do TFUE).'],
+    ['Proibição de financiamento monetário', 'É proibido ao BCE e aos bancos centrais nacionais conceder crédito a entidades públicas ou comprar diretamente os seus títulos de dívida (art. 123.º do TFUE).'],
+    ['Emissão de notas', 'O BCE tem o direito exclusivo de autorizar a emissão de notas em euros (art. 128.º do TFUE).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Situação', 'Reação típica do banco central', 'Efeito pretendido'], linhas: [['Inflação acima do objetivo', 'Subir as taxas de juro', 'Encarecer o crédito e travar a procura'], ['Inflação abaixo do objetivo', 'Descer as taxas de juro', 'Estimular o crédito, o consumo e o investimento'], ['Crise financeira', 'Ceder liquidez e comprar ativos', 'Evitar a rutura do sistema bancário']] },
+  exemplo: ['Num ano em que a inflação da área do euro chega aos 8% devido à subida da energia, o governo de um Estado-Membro pede ao Banco de Portugal que mantenha as taxas baixas. Pode este atender o pedido?', 'Não. A política monetária pertence ao Eurosistema e é definida pelo BCE, cujo objetivo primordial é a estabilidade dos preços (art. 127.º do TFUE), e os bancos centrais não podem receber instruções dos governos (art. 130.º do TFUE). O mais provável é a subida das taxas diretoras para conter a inflação.'],
+  erros: ['Pensar que só o banco central cria moeda, esquecendo os depósitos criados pelos bancos comerciais.', 'Confundir política monetária (taxas de juro, a cargo do BCE) com política orçamental (impostos e despesa, a cargo de cada Estado).', 'Considerar a deflação um fenómeno sempre favorável aos consumidores.'],
+  artigos: ['art. 123.º do TFUE', 'art. 127.º do TFUE', 'art. 128.º do TFUE', 'art. 130.º do TFUE', 'art. 282.º do TFUE']
+};
+
+GUIAS.econ.comint = {
+  sub: 'Razões do comércio internacional, vantagem absoluta e comparativa, livre-cambismo e protecionismo, balança de pagamentos, taxas de câmbio e graus de integração económica.',
+  ideia: 'Os países comerciam porque não são igualmente eficientes a produzir tudo. Mesmo um país que produza tudo melhor do que outro ganha em especializar-se naquilo em que a sua vantagem é relativamente maior. O comércio cria ganhos globais, mas também perdedores internos, e é dessa tensão que nascem as políticas protecionistas e os acordos de integração.',
+  conceitos: [
+    ['Vantagem absoluta', 'Um país tem vantagem absoluta num bem quando o produz com menos recursos do que outro.'],
+    ['Vantagem comparativa', 'Um país tem vantagem comparativa no bem cujo custo de oportunidade (aquilo de que prescinde para o produzir) é menor do que no outro país. Mesmo sem qualquer vantagem absoluta, especializar-se segundo a vantagem comparativa e trocar aumenta a produção total.'],
+    ['Instrumentos protecionistas', 'Direitos aduaneiros (impostos sobre importações), quotas ou contingentes, subsídios à produção nacional e barreiras técnicas ou administrativas. Encarecem os produtos importados, protegem setores internos e prejudicam os consumidores.'],
+    ['Balança de pagamentos', 'Registo das transações de um país com o exterior: balança corrente (bens, serviços, rendimentos e transferências), balança de capital e balança financeira (investimento e empréstimos).'],
+    ['Taxa de câmbio', 'Preço de uma moeda expresso noutra. A depreciação da moeda nacional torna as exportações mais baratas no exterior e as importações mais caras no país.']
+  ],
+  regime: [
+    ['Graus de integração', 'Zona de comércio livre (eliminação de direitos entre os membros, cada um com a sua pauta externa); união aduaneira (acresce uma pauta externa comum); mercado comum (acresce a livre circulação dos fatores de produção); união económica e monetária (acresce a coordenação de políticas e uma moeda única).'],
+    ['União aduaneira europeia', 'A União compreende uma união aduaneira com proibição de direitos aduaneiros entre os Estados-Membros e uma pauta aduaneira comum nas relações com terceiros (art. 28.º e art. 30.º do TFUE); são igualmente proibidas as restrições quantitativas e as medidas de efeito equivalente (art. 34.º do TFUE).'],
+    ['Política comercial comum', 'É competência exclusiva da União e assenta em princípios uniformes quanto a pautas, acordos comerciais e medidas de defesa comercial, como o antidumping (art. 207.º do TFUE).'],
+    ['Organização Mundial do Comércio', 'Criada em 1995, administra os acordos multilaterais de comércio, assenta nos princípios da nação mais favorecida e do tratamento nacional e dispõe de um sistema de resolução de litígios entre Estados.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Grau', 'Comércio livre interno', 'Pauta externa comum', 'Livre circulação de fatores', 'Moeda única'], linhas: [['Zona de comércio livre', 'Sim', 'Não', 'Não', 'Não'], ['União aduaneira', 'Sim', 'Sim', 'Não', 'Não'], ['Mercado comum', 'Sim', 'Sim', 'Sim', 'Não'], ['União económica e monetária', 'Sim', 'Sim', 'Sim', 'Sim']] },
+  exemplo: ['O país A produz uma tonelada de trigo com 10 horas e um rolo de tecido com 20; o país B precisa de 30 horas para o trigo e de 40 para o tecido. Em que deve cada um especializar-se?', 'A tem vantagem absoluta em ambos os bens. Mas, em A, um rolo de tecido custa 2 toneladas de trigo, e em B custa apenas cerca de 1,33. B tem, por isso, vantagem comparativa no tecido e A no trigo: especializando-se e trocando, ambos podem consumir mais.'],
+  erros: ['Confundir vantagem absoluta com vantagem comparativa.', 'Chamar zona de comércio livre à União Europeia, que é uma união aduaneira e um mercado interno.', 'Pensar que uma moeda forte favorece sempre as exportações.'],
+  artigos: ['art. 28.º do TFUE', 'art. 30.º do TFUE', 'art. 34.º do TFUE', 'art. 207.º do TFUE']
+};
+
+GUIAS.cp.ideol = {
+  sub: 'Conceito de ideologia, eixo esquerda-direita, liberalismo, conservadorismo, socialismo e social-democracia, democracia cristã, ecologismo, populismo e ideologias totalitárias.',
+  ideia: 'Uma ideologia política é um conjunto relativamente coerente de ideias sobre a sociedade, o poder e o papel do Estado, que serve ao mesmo tempo para explicar o mundo e para orientar a ação. As grandes ideologias nasceram entre o final do século XVIII e o século XX e continuam a estruturar os partidos, embora hoje se misturem e convivam com novas clivagens.',
+  conceitos: [
+    ['Eixo esquerda-direita', 'A distinção nasce na Assembleia francesa de 1789, conforme os deputados se sentavam à esquerda ou à direita do presidente. Tradicionalmente, a esquerda privilegia a igualdade e a intervenção do Estado na economia, e a direita a liberdade económica, a ordem e a tradição.'],
+    ['Liberalismo', 'Coloca o indivíduo e as suas liberdades no centro: limitação do poder, Estado de direito, separação de poderes, direitos fundamentais e economia de mercado. Divide-se entre uma corrente mais económica (Estado mínimo) e uma corrente social, que aceita a intervenção pública para garantir igualdade de oportunidades.'],
+    ['Conservadorismo', 'Valoriza a tradição, as instituições herdadas e a mudança gradual, desconfiando de transformações sociais radicais desenhadas a partir de princípios abstratos.'],
+    ['Socialismo e social-democracia', 'O socialismo critica as desigualdades do capitalismo e defende a propriedade coletiva ou o controlo social da economia. A social-democracia aceita a democracia pluralista e a economia de mercado, mas corrigida por um Estado social, impostos progressivos e serviços públicos universais.'],
+    ['Democracia cristã', 'Inspira-se na doutrina social da Igreja: dignidade da pessoa, família, subsidiariedade e economia social de mercado. Foi decisiva na reconstrução e na integração europeia após 1945.']
+  ],
+  regime: [
+    ['Ideologias totalitárias', 'O fascismo e o nacional-socialismo (Estado total, partido único, culto do chefe, nacionalismo agressivo e, no nazismo, racismo) e o comunismo de tipo soviético (ditadura do partido, economia planificada) recusam o pluralismo e os direitos individuais.'],
+    ['Novas ideologias e clivagens', 'O ecologismo coloca a proteção do ambiente e a sustentabilidade no centro; o populismo opõe um povo considerado puro a elites consideradas corruptas e pode combinar-se com ideias de esquerda ou de direita. Ganham peso clivagens como globalização e identidade nacional.'],
+    ['Limites constitucionais', 'A Constituição portuguesa assenta no pluralismo de expressão e organização política (art. 2.º da CRP) e proíbe organizações racistas ou que perfilhem a ideologia fascista (art. 46.º, n.º 4, da CRP).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Ideologia', 'Valor central', 'Papel do Estado'], linhas: [['Liberalismo', 'Liberdade individual', 'Limitado, garante de direitos'], ['Conservadorismo', 'Tradição e ordem', 'Guardião das instituições'], ['Social-democracia', 'Igualdade e solidariedade', 'Estado social forte'], ['Democracia cristã', 'Dignidade da pessoa', 'Subsidiário'], ['Ecologismo', 'Sustentabilidade', 'Regulador ambiental']] },
+  exemplo: ['Um partido defende impostos progressivos, um serviço nacional de saúde universal e gratuito, mas também a economia de mercado e a democracia representativa. Como classificá-lo?', 'As propostas correspondem à social-democracia: aceita o mercado e o pluralismo democrático, mas corrige as desigualdades através do Estado social e de impostos progressivos, ao contrário do socialismo que defende a propriedade coletiva dos meios de produção.'],
+  erros: ['Confundir social-democracia com comunismo.', 'Reduzir o liberalismo à defesa do mercado, esquecendo a sua dimensão política (limitação do poder e direitos).', 'Tratar o populismo como uma ideologia exclusivamente de direita.'],
+  artigos: ['art. 2.º da CRP', 'art. 46.º da CRP']
+};
+
+GUIAS.cp.local = {
+  sub: 'Estado unitário descentralizado, regiões autónomas dos Açores e da Madeira, autarquias locais (freguesias e municípios), regiões administrativas, tutela e referendo local.',
+  ideia: 'Portugal é um Estado unitário, mas não centralizado: a Constituição reconhece autonomia político-administrativa aos Açores e à Madeira e garante a autonomia das autarquias locais. Há, assim, três níveis de poder com legitimidade democrática própria, cada um eleito pelos respetivos cidadãos.',
+  conceitos: [
+    ['Estado unitário regional', 'O Estado é unitário e respeita na sua organização o regime autonómico insular e os princípios da subsidiariedade, da autonomia das autarquias e da descentralização (art. 6.º da CRP).'],
+    ['Regiões autónomas', 'Pessoas coletivas territoriais com poderes legislativos próprios, fundados nas características geográficas, económicas, sociais e culturais dos arquipélagos e nas aspirações autonomistas das populações (art. 225.º e art. 227.º da CRP).'],
+    ['Órgãos regionais', 'A Assembleia Legislativa, eleita por sufrágio universal, e o Governo Regional, politicamente responsável perante ela (art. 231.º da CRP). O Representante da República assina e manda publicar os diplomas regionais, podendo vetá-los ou pedir a fiscalização da constitucionalidade (art. 233.º da CRP).'],
+    ['Autarquias locais', 'Pessoas coletivas territoriais com órgãos representativos que prosseguem interesses próprios das populações (art. 235.º da CRP). No continente são as freguesias, os municípios e as regiões administrativas; nas regiões autónomas, as freguesias e os municípios (art. 236.º da CRP).'],
+    ['Órgãos autárquicos', 'Uma assembleia eleita com poderes deliberativos e um órgão executivo colegial responsável perante ela (art. 239.º da CRP). No município, a assembleia municipal e a câmara municipal (art. 250.º a art. 252.º da CRP).']
+  ],
+  regime: [
+    ['Poder regulamentar e finanças', 'As autarquias têm poder regulamentar próprio (art. 241.º da CRP) e património e finanças próprios (art. 238.º da CRP).'],
+    ['Tutela administrativa', 'O Estado exerce sobre as autarquias apenas tutela de legalidade, ou seja, verifica o cumprimento da lei, nos casos e formas previstos na lei, sem controlar a conveniência das decisões (art. 242.º da CRP).'],
+    ['Referendo local', 'As autarquias podem submeter a referendo dos seus eleitores matérias da competência dos seus órgãos (art. 240.º da CRP).'],
+    ['Regiões administrativas', 'Previstas na Constituição para o continente, nunca foram instituídas: a sua criação em concreto depende de lei e de voto favorável em consulta direta aos cidadãos (art. 255.º e art. 256.º da CRP), e o referendo de 1998 não as aprovou.'],
+    ['Limite material da revisão', 'A autonomia político-administrativa dos Açores e da Madeira e a autonomia das autarquias locais estão entre os limites materiais da revisão constitucional (art. 288.º da CRP).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Nível', 'Órgão deliberativo', 'Órgão executivo', 'Poder legislativo'], linhas: [['Região autónoma', 'Assembleia Legislativa', 'Governo Regional', 'Sim'], ['Município', 'Assembleia municipal', 'Câmara municipal', 'Não (só regulamentar)'], ['Freguesia', 'Assembleia de freguesia', 'Junta de freguesia', 'Não (só regulamentar)']] },
+  exemplo: ['O Governo da República, discordando de uma decisão de uma câmara municipal sobre a localização de um jardim, que respeita a lei, pretende anulá-la. Pode fazê-lo?', 'Não. A tutela sobre as autarquias é apenas de legalidade (art. 242.º da CRP): o Governo pode verificar se a lei foi cumprida, mas não substituir o seu juízo de oportunidade ao do órgão autárquico, sob pena de violar a autonomia local (art. 6.º e art. 235.º da CRP).'],
+  erros: ['Confundir regiões autónomas (com poder legislativo) com regiões administrativas (autarquias nunca instituídas).', 'Pensar que o Governo exerce tutela de mérito sobre os municípios.', 'Classificar Portugal como Estado federal por ter regiões autónomas.'],
+  artigos: ['art. 6.º da CRP', 'art. 225.º da CRP', 'art. 227.º da CRP', 'art. 231.º da CRP', 'art. 235.º da CRP', 'art. 236.º da CRP', 'art. 242.º da CRP', 'art. 288.º da CRP']
+};
+
 /* Matéria explicada — Registos e Notariado (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
 GUIAS.rn = {
@@ -33098,6 +33583,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-ref-c', data: '2026-12-07', tit: 'Reforço: História do Direito, Romano, Economia e Ciência Política', txt: 'Cada uma das quatro disciplinas do 1.º ano ganha 16 questões desenvolvidas (passa a ter 12 no nível Intermédio e 12 no Avançado), dois casos práticos com resolução e dois novos temas na Matéria explicada: forais e direito local medieval e o século XX português; sucessões e delitos em Roma; moeda, banco central e inflação e comércio internacional; ideologias políticas e autonomias regionais e poder local.' },
   { id: 'n-ref-b', data: '2026-12-07', tit: 'Reforço: Banca e Seguros, Internacional Público e União Europeia', txt: 'Mais 48 questões desenvolvidas (12 no nível Intermédio e 12 no Avançado em cada disciplina) e seis novos casos práticos com resolução: o PERSI e o fiador no crédito à habitação, a omissão e o agravamento do risco no seguro, o tratado de pescas e o navio apresado, o embargo do Conselho de Segurança, o cartel do cimento e os auxílios de Estado, e a funcionária espanhola excluída de um concurso municipal.' },
   { id: 'n-ref-a', data: '2026-12-07', tit: 'Reforço: Prática Judiciária, Processo do Trabalho e Processual Administrativo', txt: 'Mais 48 questões desenvolvidas (as três disciplinas passam a ter 12 no nível Intermédio e 12 no Avançado) e seis novos casos práticos com resolução: a petição de indemnização por acidente, o pedido cível no processo penal, a impugnação do despedimento, o estafeta da plataforma digital, a licença do hotel na falésia e o concurso das refeições escolares.' },
   { id: 'n-mapas3', data: '2026-12-03', tit: 'Mapas mentais: Processo Penal, Recursos e Direito da União', txt: 'Três novos mapas aprofundados: prova, detenção e medidas de coação no processo penal; recursos em processo civil (admissibilidade, apelação, revista e recursos extraordinários); e a ordem jurídica da União Europeia (competências, instituições, atos, primado e efeito direto, contencioso e liberdades). A secção passa a ter quinze mapas de matéria.' },
@@ -35004,7 +35490,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='36c675ff8159';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='b5554b230756';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
