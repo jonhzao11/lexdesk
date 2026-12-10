@@ -9777,6 +9777,18 @@ var CASOS_MODELO = {
   N('trab', 'colet', 'tra-8', 'Numa empresa que satisfaz necessidades sociais impreteríveis, o aviso prévio de greve é de:', ['10 dias úteis', '5 dias úteis', '15 dias seguidos', '30 dias seguidos'], 'Art. 534.º do CT (n.º 1).');
 })();
 
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('adm', 'proc', 'ada-1', 'Na falta de prazo especial, um procedimento de iniciativa particular deve ser decidido em:', ['60 dias', '30 dias úteis', '90 dias seguidos', '120 dias'], 'Art. 128.º do CPA (n.º 1).');
+  N('adm', 'proc', 'ada-2', 'O silêncio da Administração vale como deferimento tácito:', ['Quando a lei ou regulamento o determine', 'Sempre, decorrido o prazo legal de decisão', 'Nunca, por o silêncio não ter valor jurídico', 'Apenas nos procedimentos de iniciativa oficiosa'], 'Art. 130.º do CPA (n.º 1).');
+  N('adm', 'inval', 'ada-3', 'Um ato estranho às atribuições da pessoa coletiva em que se integra o seu autor é:', ['Nulo', 'Anulável no prazo de três meses', 'Meramente irregular, sem consequências', 'Inexistente apenas se não for publicado'], 'Art. 161.º do CPA (n.º 2, alínea b)).');
+  N('adm', 'cont', 'ada-4', 'A impugnação de um ato anulável por um particular deve ser feita no prazo de:', ['Três meses', 'Um ano, a contar da prática do ato', 'Seis meses, a contar da notificação', 'A todo o tempo, sem qualquer prazo'], 'Art. 58.º do CPTA (n.º 1, alínea b)).');
+  N('adm', 'hierar', 'ada-5', 'O delegado pode subdelegar as competências recebidas:', ['Se o delegante o autorizar', 'Sempre, sem necessidade de qualquer autorização', 'Nunca, por a subdelegação ser proibida pelo CPA', 'Apenas com aprovação do Conselho de Ministros'], 'Art. 46.º do CPA (n.º 1).');
+  N('adm', 'regul2', 'ada-6', 'No silêncio da lei, o regulamento necessário para dar exequibilidade a um ato legislativo deve ser emitido em:', ['90 dias', '30 dias úteis', '6 meses', '1 ano civil'], 'Art. 137.º do CPA (n.º 1).');
+  N('adm', 'efic', 'ada-7', 'Os atos que imponham deveres ou sanções são oponíveis aos destinatários a partir:', ['Da notificação', 'Da data em que foram praticados', 'Da sua publicação em Diário da República', 'Do termo do prazo de impugnação'], 'Art. 160.º do CPA.');
+  N('adm', 'princ', 'ada-8', 'O ato que encerra um bar quando bastava limitar o horário viola sobretudo o princípio:', ['Da proporcionalidade', 'Da legalidade, na vertente de reserva de lei', 'Da gratuitidade do procedimento administrativo', 'Da colaboração com os particulares'], 'Art. 7.º do CPA.');
+})();
+
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
 (function () {
   function X(id, d, titulo, dur, enunciado, perguntas, grelha, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, ex: { dur: dur }, enunciado: enunciado, perguntas: perguntas, topicos: grelha }); CASOS_MODELO[id] = modelo; }
@@ -13092,12 +13104,12 @@ GUIAS.adm = {
       ['Administração indireta', 'Entidades com personalidade jurídica própria que prosseguem fins do Estado, como os institutos públicos e as entidades públicas empresariais. O Governo exerce sobre elas superintendência e tutela.'],
       ['Administração autónoma', 'Entidades que prosseguem interesses próprios das comunidades que representam: autarquias locais (arts. 235.º e seguintes da CRP) e associações públicas, como as ordens profissionais. Sobre elas o Governo só exerce tutela de legalidade.'],
       ['Hierarquia, superintendência e tutela', 'Na hierarquia o superior dá ordens e instruções ao subalterno; na superintendência o Governo define orientações gerais a entidades da administração indireta; na tutela apenas controla a legalidade (e, por vezes, o mérito) dos atos de outra pessoa coletiva.'],
-      ['Desconcentração e descentralização', 'Desconcentração é a repartição de competências entre órgãos da mesma pessoa coletiva; descentralização é a transferência de atribuições para pessoas coletivas diferentes do Estado. A Constituição impõe ambas (art. 267.º, n.º 2, da CRP).']
+      ['Desconcentração e descentralização', 'Desconcentração é a repartição de competências entre órgãos da mesma pessoa coletiva; descentralização é a transferência de atribuições para pessoas coletivas diferentes do Estado. A Constituição impõe ambas (art. 267.º da CRP (n.º 2)).']
     ],
     regime: [
       ['Delegação de poderes', 'Um órgão pode permitir que outro pratique atos da sua competência, desde que uma lei o habilite (art. 44.º do CPA). O ato de delegação deve especificar os poderes delegados e ser publicado (arts. 47.º e 159.º do CPA). O delegante pode avocar e revogar os atos do delegado (art. 49.º do CPA); a delegação extingue-se por revogação ou caducidade (art. 50.º do CPA).'],
       ['Garantias de imparcialidade', 'O titular de um órgão não pode intervir em procedimento em que tenha interesse pessoal ou familiar (impedimentos, art. 69.º do CPA); noutras situações que afetem a confiança na sua isenção pode pedir escusa ou ser alvo de suspeição (art. 73.º do CPA). A intervenção de titular impedido torna o ato anulável (art. 76.º do CPA).'],
-      ['Princípios constitucionais da organização', 'A Administração estrutura-se de modo a evitar a burocratização, aproximar os serviços das populações e assegurar a participação dos interessados (art. 267.º, n.º 1, da CRP).']
+      ['Princípios constitucionais da organização', 'A Administração estrutura-se de modo a evitar a burocratização, aproximar os serviços das populações e assegurar a participação dos interessados (art. 267.º da CRP (n.º 1)).']
     ],
     esquema: { tipo: 'tabela', cab: ['Tipo', 'Exemplos', 'Poder do Governo'], linhas: [
       ['Administração direta', 'Ministérios, direções-gerais', 'Direção (hierarquia)'],
@@ -13105,7 +13117,7 @@ GUIAS.adm = {
       ['Administração autónoma', 'Municípios, freguesias, ordens profissionais', 'Tutela de legalidade'],
       ['Entidades independentes', 'Entidades reguladoras', 'Sem direção nem superintendência']
     ] },
-    exemplo: ['O Diretor-Geral de um serviço do Estado delegou num chefe de divisão o poder de aplicar coimas, sem que nenhuma lei o permitisse. O chefe de divisão aplica uma coima a uma empresa. O ato é válido?', 'Não. A delegação de poderes exige lei de habilitação (art. 44.º, n.º 1, do CPA). Sem ela, o chefe de divisão atuou sem competência: o ato padece de incompetência relativa e é anulável (art. 163.º do CPA). A empresa pode reclamar, recorrer hierarquicamente ou impugnar o ato no tribunal administrativo.'],
+    exemplo: ['O Diretor-Geral de um serviço do Estado delegou num chefe de divisão o poder de aplicar coimas, sem que nenhuma lei o permitisse. O chefe de divisão aplica uma coima a uma empresa. O ato é válido?', 'Não. A delegação de poderes exige lei de habilitação (art. 44.º do CPA (n.º 1)). Sem ela, o chefe de divisão atuou sem competência: o ato padece de incompetência relativa e é anulável (art. 163.º do CPA). A empresa pode reclamar, recorrer hierarquicamente ou impugnar o ato no tribunal administrativo.'],
     erros: ['Confundir atribuições (da pessoa coletiva) com competência (do órgão).', 'Esquecer que a delegação de poderes exige lei de habilitação e publicação.', 'Tratar as autarquias como serviços do Estado: são administração autónoma, sujeita apenas a tutela de legalidade.'],
     artigos: ['art. 199.º da CRP', 'art. 235.º da CRP', 'art. 267.º da CRP', 'art. 36.º do CPA', 'art. 44.º do CPA', 'art. 47.º do CPA', 'art. 49.º do CPA', 'art. 69.º do CPA', 'art. 73.º do CPA']
   },
@@ -13113,8 +13125,8 @@ GUIAS.adm = {
     sub: 'Legalidade, prossecução do interesse público, igualdade, proporcionalidade, justiça e razoabilidade, imparcialidade, boa-fé, boa administração e participação.',
     ideia: 'A Administração não é livre como um particular: só pode agir com base na lei e dentro dos seus limites, e mesmo quando tem margem de escolha (discricionariedade) está vinculada por princípios gerais. Os princípios são o critério para controlar a atuação administrativa e são invocáveis contra qualquer ato.',
     conceitos: [
-      ['Legalidade', 'Os órgãos da Administração atuam em obediência à lei e ao direito, dentro dos limites dos poderes conferidos e para os fins para que foram conferidos (art. 3.º do CPA; art. 266.º, n.º 2, da CRP). Tem duas vertentes: preferência de lei (não contrariar a lei) e reserva de lei (só agir com base legal).'],
-      ['Prossecução do interesse público', 'A Administração prossegue o interesse público, no respeito dos direitos e interesses legalmente protegidos dos particulares (art. 4.º do CPA).'],
+      ['Legalidade', 'Os órgãos da Administração atuam em obediência à lei e ao direito, dentro dos limites dos poderes conferidos e para os fins para que foram conferidos (art. 3.º do CPA; art. 266.º da CRP (n.º 2)). Tem duas vertentes: preferência de lei (não contrariar a lei) e reserva de lei (só agir com base legal).'],
+      ['Prossecução do interesse público', 'A Administração serve o interesse público, mas sem atropelar os direitos e interesses protegidos dos cidadãos (art. 4.º do CPA).'],
       ['Igualdade', 'Proíbe privilegiar, beneficiar, prejudicar ou privar alguém de direitos por razões arbitrárias (art. 6.º do CPA).'],
       ['Proporcionalidade', 'As decisões que colidam com direitos dos particulares só podem afetá-los na medida necessária e em termos proporcionais aos objetivos (art. 7.º do CPA). Desdobra-se em adequação, necessidade e proporcionalidade em sentido estrito.'],
       ['Justiça e razoabilidade', 'A Administração deve tratar todos de forma justa e rejeitar soluções manifestamente desrazoáveis ou incompatíveis com a ideia de Direito (art. 8.º do CPA).'],
@@ -13124,8 +13136,8 @@ GUIAS.adm = {
     ],
     regime: [
       ['Vinculação e discricionariedade', 'Quando a lei define todos os elementos do ato, a atuação é vinculada. Quando deixa margem de escolha, há discricionariedade, mas o fim, a competência e os princípios continuam a vincular. O tribunal não substitui o juízo de mérito da Administração, mas controla o erro manifesto, o desvio de poder e a violação de princípios.'],
-      ['Dever de decisão', 'Os órgãos têm o dever de se pronunciar sobre os assuntos da sua competência que lhes sejam apresentados pelos particulares (art. 13.º do CPA).'],
-      ['Administração aberta', 'Todos têm direito de acesso aos arquivos e registos administrativos, mesmo sem procedimento em curso (art. 17.º do CPA; art. 268.º, n.º 2, da CRP).']
+      ['Dever de decisão', 'Quando um particular lhes apresenta uma questão da sua competência, os órgãos administrativos estão obrigados a responder (art. 13.º do CPA).'],
+      ['Administração aberta', 'Qualquer pessoa pode consultar arquivos e registos da Administração, ainda que não haja procedimento em curso (art. 17.º do CPA; art. 268.º da CRP (n.º 2)).']
     ],
     esquema: { tipo: 'passos', itens: [
       ['Há norma que habilite a Administração a agir?', 'Legalidade (art. 3.º do CPA).'],
@@ -13151,8 +13163,8 @@ GUIAS.adm = {
     ],
     regime: [
       ['Fases', 'Iniciativa, instrução, audiência dos interessados, preparação da decisão e decisão. Nos procedimentos de regulamentos e de atos com muitos destinatários pode haver consulta pública.'],
-      ['Falta de audiência prévia', 'Omitir a audiência quando era devida é um vício de forma que gera, em regra, anulabilidade (art. 163.º do CPA). O ato pode ainda assim ser mantido se o tribunal concluir que a decisão não podia ser outra (aproveitamento do ato, art. 163.º, n.º 5, do CPA).'],
-      ['Notificação', 'Os atos que decidam sobre pretensões ou imponham deveres devem ser notificados aos interessados (art. 114.º do CPA), com o texto integral, a autoria, a data e os meios de reação (art. 114.º, n.º 2, do CPA).']
+      ['Falta de audiência prévia', 'Omitir a audiência quando era devida é um vício de forma que gera, em regra, anulabilidade (art. 163.º do CPA). O ato pode ainda assim ser mantido se o tribunal concluir que a decisão não podia ser outra (aproveitamento do ato, art. 163.º do CPA (n.º 5)).'],
+      ['Notificação', 'Os atos que decidam sobre pretensões ou imponham deveres devem ser notificados aos interessados (art. 114.º do CPA), com o texto integral, a autoria, a data e os meios de reação (art. 114.º do CPA (n.º 2)).']
     ],
     esquema: { tipo: 'passos', itens: [
       ['Início', 'Oficioso ou requerimento (arts. 53.º e 102.º do CPA).'],
@@ -13167,9 +13179,9 @@ GUIAS.adm = {
   },
   ato: {
     sub: 'Noção de ato administrativo, elementos, fundamentação, eficácia, notificação e execução.',
-    ideia: 'O ato administrativo é a principal forma de atuação da Administração: uma decisão unilateral que, ao abrigo de normas de direito público, produz efeitos jurídicos externos numa situação individual e concreta. Identificar um ato é essencial, porque é contra ele que se reclama, recorre ou impugna.',
+    ideia: 'O ato administrativo é o instrumento típico da Administração: uma decisão unilateral, fundada em normas de direito público, que produz efeitos para fora dela num caso individual e concreto. Saber identificá-lo é decisivo, porque é sobre ele que incidem a reclamação, o recurso e a impugnação.',
     conceitos: [
-      ['Noção', 'Decisões que, no exercício de poderes jurídico-administrativos, visam produzir efeitos jurídicos externos numa situação individual e concreta (art. 148.º do CPA).'],
+      ['Noção', 'Decisões tomadas com poderes de autoridade pública que se destinam a produzir efeitos fora da Administração num caso individual e concreto (art. 148.º do CPA).'],
       ['Elementos', 'Sujeito (órgão competente), objeto, conteúdo, forma e fim. Cada elemento pode gerar um vício diferente: incompetência, vício de forma, violação de lei, desvio de poder.'],
       ['Fundamentação', 'Os atos que neguem, restrinjam ou afetem direitos, imponham deveres ou decidam em sentido contrário a pareceres devem ser fundamentados (art. 152.º do CPA). A fundamentação deve ser expressa, clara, suficiente e congruente (art. 153.º do CPA).'],
       ['Eficácia', 'O ato produz efeitos desde a data em que é praticado, salvo disposição em contrário (art. 155.º do CPA). Os atos desfavoráveis só são oponíveis aos interessados depois de notificados (art. 160.º do CPA).'],
@@ -13177,8 +13189,8 @@ GUIAS.adm = {
     ],
     regime: [
       ['Ato expresso e ato tácito', 'O ato expresso resulta de declaração do órgão; o deferimento tácito resulta do silêncio quando a lei o determina (art. 130.º do CPA).'],
-      ['Fundamentação por remissão', 'A fundamentação pode consistir em mera declaração de concordância com pareceres ou informações anteriores, que passam a fazer parte do ato (art. 153.º, n.º 1, do CPA). Fórmulas genéricas, obscuras ou contraditórias equivalem a falta de fundamentação (art. 153.º, n.º 2, do CPA).'],
-      ['Garantia constitucional', 'Os atos administrativos que afetem direitos ou interesses legalmente protegidos carecem de fundamentação expressa e acessível (art. 268.º, n.º 3, da CRP).']
+      ['Fundamentação por remissão', 'A fundamentação pode consistir em mera declaração de concordância com pareceres ou informações anteriores, que passam a fazer parte do ato (art. 153.º do CPA (n.º 1)). Fórmulas genéricas, obscuras ou contraditórias equivalem a falta de fundamentação (art. 153.º do CPA (n.º 2)).'],
+      ['Garantia constitucional', 'Os atos administrativos que afetem direitos ou interesses legalmente protegidos carecem de fundamentação expressa e acessível (art. 268.º da CRP (n.º 3)).']
     ],
     esquema: { tipo: 'tabela', cab: ['Elemento', 'Vício típico', 'Consequência habitual'], linhas: [
       ['Sujeito', 'Incompetência', 'Anulabilidade (absoluta: nulidade)'],
@@ -13186,7 +13198,7 @@ GUIAS.adm = {
       ['Conteúdo e objeto', 'Violação de lei', 'Anulabilidade (casos do art. 161.º: nulidade)'],
       ['Fim', 'Desvio de poder', 'Anulabilidade']
     ] },
-    exemplo: ['Uma universidade pública recusa a equivalência de uma cadeira com a frase «por não reunir os requisitos legais». O ato está fundamentado?', 'Não. É uma fórmula genérica que não permite perceber que requisitos faltam nem porquê; equivale a falta de fundamentação (art. 153.º, n.º 2, do CPA). O ato é desfavorável, logo tinha de ser fundamentado (art. 152.º do CPA). É anulável (art. 163.º do CPA).'],
+    exemplo: ['Uma universidade pública recusa a equivalência de uma cadeira com a frase «por não reunir os requisitos legais». O ato está fundamentado?', 'Não. É uma fórmula genérica que não permite perceber que requisitos faltam nem porquê; equivale a falta de fundamentação (art. 153.º do CPA (n.º 2)). O ato é desfavorável, logo tinha de ser fundamentado (art. 152.º do CPA). É anulável (art. 163.º do CPA).'],
     erros: ['Tratar como ato administrativo uma informação, um parecer ou um ato interno sem efeitos externos.', 'Considerar fundamentação suficiente a simples citação de um artigo.', 'Esquecer que o ato desfavorável só é oponível depois da notificação.'],
     artigos: ['art. 268.º da CRP', 'art. 130.º do CPA', 'art. 148.º do CPA', 'art. 152.º do CPA', 'art. 153.º do CPA', 'art. 155.º do CPA', 'art. 160.º do CPA', 'art. 175.º do CPA', 'art. 176.º do CPA']
   },
@@ -13194,17 +13206,17 @@ GUIAS.adm = {
     sub: 'Nulidade e anulabilidade, aproveitamento do ato, revogação e anulação administrativa, reclamação e recurso hierárquico.',
     ideia: 'Um ato que viole a lei é inválido, mas a invalidade tem graus. A regra é a anulabilidade: o ato produz efeitos até ser anulado e consolida-se se ninguém reagir a tempo. A nulidade é excecional e só existe nos casos previstos na lei. A própria Administração pode desfazer os seus atos por revogação ou anulação administrativa.',
     conceitos: [
-      ['Anulabilidade (regra)', 'São anuláveis os atos praticados com ofensa dos princípios ou de outras normas jurídicas aplicáveis para cuja violação não se preveja outra sanção (art. 163.º, n.º 1, do CPA). Produzem efeitos enquanto não forem anulados e podem ser impugnados dentro dos prazos legais.'],
+      ['Anulabilidade (regra)', 'São anuláveis os atos praticados com ofensa dos princípios ou de outras normas jurídicas aplicáveis para cuja violação não se preveja outra sanção (art. 163.º do CPA (n.º 1)). Produzem efeitos enquanto não forem anulados e podem ser impugnados dentro dos prazos legais.'],
       ['Nulidade (exceção)', 'São nulos os atos previstos no art. 161.º do CPA: por exemplo, os viciados de usurpação de poder, os estranhos às atribuições da pessoa coletiva, os que ofendam o conteúdo essencial de um direito fundamental, os praticados sob coação e os que careçam em absoluto de forma legal.'],
       ['Regime da nulidade', 'O ato nulo não produz efeitos, pode ser arguido por qualquer interessado sem limite temporal e pode ser declarado a todo o tempo pelos tribunais ou pela Administração (art. 162.º do CPA).'],
-      ['Aproveitamento do ato', 'Não se anula o ato anulável quando o seu conteúdo não pudesse ser outro, quando o fim visado pela exigência violada tenha sido alcançado ou quando se comprove que, sem o vício, o ato teria sido praticado com o mesmo conteúdo (art. 163.º, n.º 5, do CPA).'],
+      ['Aproveitamento do ato', 'Não se anula o ato anulável quando o seu conteúdo não pudesse ser outro, quando o fim visado pela exigência violada tenha sido alcançado ou quando se comprove que, sem o vício, o ato teria sido praticado com o mesmo conteúdo (art. 163.º do CPA (n.º 5)).'],
       ['Revogação e anulação administrativa', 'A revogação faz cessar os efeitos de um ato por razões de mérito, conveniência ou oportunidade; a anulação administrativa destrói os efeitos de um ato inválido (art. 165.º do CPA).'],
-      ['Garantias administrativas', 'O interessado pode reclamar para o autor do ato ou recorrer para o superior hierárquico (art. 184.º do CPA). A reclamação deve ser apresentada em 15 dias (art. 191.º, n.º 3, do CPA); o recurso hierárquico necessário em 30 dias e o facultativo dentro do prazo de impugnação contenciosa (art. 193.º, n.º 2, do CPA).']
+      ['Garantias administrativas', 'O interessado pode reclamar para o autor do ato ou recorrer para o superior hierárquico (art. 184.º do CPA). A reclamação deve ser apresentada em 15 dias (art. 191.º do CPA (n.º 3)); o recurso hierárquico necessário em 30 dias e o facultativo dentro do prazo de impugnação contenciosa (art. 193.º do CPA (n.º 2)).']
     ],
     regime: [
-      ['Prazo da anulação administrativa', 'Os atos podem ser anulados pela Administração no prazo de seis meses a contar do conhecimento da causa de invalidade, desde que não tenham decorrido cinco anos desde a sua emissão (art. 168.º, n.º 1, do CPA). Se o ato for constitutivo de direitos, o prazo é, em regra, de um ano a contar da emissão (art. 168.º, n.º 2, do CPA), salvo os casos do n.º 4 (por exemplo, fraude do beneficiário).'],
+      ['Prazo da anulação administrativa', 'A Administração pode anular os seus atos nos seis meses posteriores a conhecer a invalidade, desde que não tenham passado cinco anos desde a emissão (art. 168.º do CPA (n.º 1)). Sendo o ato constitutivo de direitos, o limite é, em regra, de um ano após a emissão (art. 168.º do CPA (n.º 2)), com as exceções do n.º 4 (por exemplo, fraude do beneficiário).'],
       ['Limites à revogação', 'Os atos constitutivos de direitos só podem ser revogados nas situações do art. 167.º do CPA, por exemplo com o acordo do beneficiário ou com fundamento em alteração das circunstâncias, com eventual indemnização.'],
-      ['Relação com o contencioso', 'A utilização de garantias administrativas suspende o prazo de impugnação contenciosa (art. 59.º, n.º 4, do CPTA). Em regra, as impugnações administrativas são facultativas, salvo quando a lei as torne necessárias (art. 185.º do CPA).']
+      ['Relação com o contencioso', 'A utilização de garantias administrativas suspende o prazo de impugnação contenciosa (art. 59.º do CPTA (n.º 4)). Em regra, as impugnações administrativas são facultativas, salvo quando a lei as torne necessárias (art. 185.º do CPA).']
     ],
     esquema: { tipo: 'tabela', cab: ['', 'Anulabilidade', 'Nulidade'], linhas: [
       ['Quando', 'Regra (art. 163.º do CPA)', 'Casos do art. 161.º do CPA'],
@@ -13212,7 +13224,7 @@ GUIAS.adm = {
       ['Prazo para reagir', 'Prazos legais (art. 58.º do CPTA)', 'A todo o tempo (art. 162.º do CPA)'],
       ['Sanação', 'Consolida-se se ninguém reagir', 'Não se sana pelo decurso do tempo']
     ] },
-    exemplo: ['Em 2025, um município concedeu um subsídio a uma associação com base num regulamento que já tinha sido revogado. Em 2026 a Câmara descobre o erro. Pode retirar o subsídio?', 'O ato é anulável por violação de lei (art. 163.º do CPA). Mas é constitutivo de direitos, pelo que, em regra, só pode ser anulado administrativamente dentro de um ano após a sua emissão (art. 168.º, n.º 2, do CPA), salvo os casos do n.º 4 (por exemplo, artifício fraudulento da associação). Se a Câmara ainda estiver em tempo, tem de ouvir previamente a associação (art. 121.º do CPA) e, se esta desconhecia sem culpa a invalidade, deve indemnizá-la pelos danos anormais (art. 168.º, n.º 6, do CPA).'],
+    exemplo: ['Em 2025, um município concedeu um subsídio a uma associação com base num regulamento que já tinha sido revogado. Em 2026 a Câmara descobre o erro. Pode retirar o subsídio?', 'O ato é anulável por violação de lei (art. 163.º do CPA). Mas é constitutivo de direitos, pelo que, em regra, só pode ser anulado administrativamente dentro de um ano após a sua emissão (art. 168.º do CPA (n.º 2)), salvo os casos do n.º 4 (por exemplo, artifício fraudulento da associação). Se a Câmara ainda estiver em tempo, tem de ouvir previamente a associação (art. 121.º do CPA) e, se esta desconhecia sem culpa a invalidade, deve indemnizá-la pelos danos anormais (art. 168.º do CPA (n.º 6)).'],
     erros: ['Classificar como nulo qualquer ato ilegal: a nulidade só existe nos casos da lei.', 'Confundir revogação (mérito) com anulação administrativa (invalidade).', 'Deixar passar o prazo de impugnação de um ato anulável e julgar que ainda se pode invocar o vício a todo o tempo.'],
     artigos: ['art. 161.º do CPA', 'art. 162.º do CPA', 'art. 163.º do CPA', 'art. 165.º do CPA', 'art. 167.º do CPA', 'art. 168.º do CPA', 'art. 184.º do CPA', 'art. 185.º do CPA', 'art. 191.º do CPA', 'art. 193.º do CPA', 'art. 59.º do CPTA']
   },
@@ -13221,10 +13233,10 @@ GUIAS.adm = {
     ideia: 'Além de atos individuais, a Administração cria normas gerais e abstratas, os regulamentos, e celebra contratos. Os regulamentos estão sempre abaixo da lei; os contratos administrativos dão à Administração poderes especiais que um contrato entre particulares não daria.',
     conceitos: [
       ['Regulamento administrativo', 'Normas jurídicas gerais e abstratas que, no exercício de poderes jurídico-administrativos, visam produzir efeitos jurídicos externos (art. 135.º do CPA).'],
-      ['Regulamentos de execução e independentes', 'Os regulamentos devem indicar expressamente as leis que visam regulamentar ou que definem a competência para a sua emissão (art. 136.º do CPA; art. 112.º, n.º 7, da CRP). Os regulamentos de execução concretizam uma lei; os independentes dinamizam a ordem jurídica em matérias de atribuições da entidade.'],
+      ['Regulamentos de execução e independentes', 'Os regulamentos devem indicar expressamente as leis que visam regulamentar ou que definem a competência para a sua emissão (art. 136.º do CPA; art. 112.º da CRP (n.º 7)). Os regulamentos de execução concretizam uma lei; os independentes dinamizam a ordem jurídica em matérias de atribuições da entidade.'],
       ['Procedimento regulamentar', 'O início do procedimento é publicitado para os interessados se constituírem e apresentarem contributos (art. 98.º do CPA); há audiência dos interessados ou consulta pública (arts. 100.º e 101.º do CPA).'],
       ['Invalidade do regulamento', 'São inválidos os regulamentos que violem a Constituição, a lei ou os princípios gerais de direito administrativo (art. 143.º do CPA). A invalidade pode ser invocada a todo o tempo, com as limitações do art. 144.º do CPA.'],
-      ['Contrato administrativo', 'Acordo de vontades pelo qual é constituída, modificada ou extinta uma relação jurídica administrativa (art. 200.º do CPA). O regime substantivo e a formação dos contratos públicos constam do Código dos Contratos Públicos.']
+      ['Contrato administrativo', 'Acordo através do qual se cria, altera ou extingue uma relação jurídica administrativa (art. 200.º do CPA). O Código dos Contratos Públicos regula a sua formação e o seu regime substantivo.']
     ],
     regime: [
       ['Hierarquia normativa', 'O regulamento não pode contrariar a lei; os regulamentos do Governo prevalecem sobre os das autarquias em matérias comuns, nos termos da lei.'],
@@ -13237,25 +13249,25 @@ GUIAS.adm = {
       ['Reação típica', 'Impugnação do ato (art. 50.º do CPTA)', 'Impugnação de normas (art. 72.º do CPTA)'],
       ['Invalidade', 'Anulabilidade ou nulidade', 'Invocável a todo o tempo (art. 144.º do CPA)']
     ] },
-    exemplo: ['Um regulamento municipal proíbe a abertura de qualquer novo estabelecimento de restauração no centro histórico, sem indicar a lei habilitante. O regulamento é válido?', 'Há dois problemas: a falta de indicação da lei habilitante (art. 136.º do CPA; art. 112.º, n.º 7, da CRP) e uma restrição desproporcionada à liberdade de iniciativa económica (art. 7.º do CPA). O regulamento é inválido (art. 143.º do CPA) e a sua ilegalidade pode ser declarada pelo tribunal administrativo (art. 73.º do CPTA).'],
+    exemplo: ['Um regulamento municipal proíbe a abertura de qualquer novo estabelecimento de restauração no centro histórico, sem indicar a lei habilitante. O regulamento é válido?', 'Há dois problemas: a falta de indicação da lei habilitante (art. 136.º do CPA; art. 112.º da CRP (n.º 7)) e uma restrição desproporcionada à liberdade de iniciativa económica (art. 7.º do CPA). O regulamento é inválido (art. 143.º do CPA) e a sua ilegalidade pode ser declarada pelo tribunal administrativo (art. 73.º do CPTA).'],
     erros: ['Confundir regulamento (geral e abstrato) com ato administrativo de destinatários plurais mas determinados.', 'Esquecer a exigência de indicação da lei habilitante.', 'Tratar um contrato administrativo como contrato civil comum, ignorando os poderes do contraente público.'],
     artigos: ['art. 112.º da CRP', 'art. 98.º do CPA', 'art. 100.º do CPA', 'art. 101.º do CPA', 'art. 135.º do CPA', 'art. 136.º do CPA', 'art. 143.º do CPA', 'art. 144.º do CPA', 'art. 200.º do CPA', 'art. 72.º do CPTA', 'art. 73.º do CPTA']
   },
   cont: {
     sub: 'Jurisdição administrativa, ação administrativa (impugnação de atos e condenação à prática de ato devido), prazos, legitimidade e providências cautelares.',
-    ideia: 'Quando as garantias administrativas não chegam, o particular recorre aos tribunais administrativos. A Constituição garante uma tutela jurisdicional efetiva contra a Administração, incluindo a impugnação de atos lesivos, a condenação à prática de atos devidos e as medidas cautelares adequadas (art. 268.º, n.º 4, da CRP).',
+    ideia: 'Quando as garantias administrativas não chegam, o particular recorre aos tribunais administrativos. A Constituição garante uma tutela jurisdicional efetiva contra a Administração, incluindo a impugnação de atos lesivos, a condenação à prática de atos devidos e as medidas cautelares adequadas (art. 268.º da CRP (n.º 4)).',
     conceitos: [
-      ['Jurisdição administrativa', 'Os tribunais administrativos julgam os litígios emergentes de relações jurídicas administrativas (art. 212.º, n.º 3, da CRP). O âmbito da jurisdição está concretizado no art. 4.º do ETAF.'],
+      ['Jurisdição administrativa', 'Os tribunais administrativos julgam os litígios emergentes de relações jurídicas administrativas (art. 212.º da CRP (n.º 3)). O âmbito da jurisdição está concretizado no art. 4.º do ETAF.'],
       ['Ação administrativa', 'Forma de processo comum do contencioso administrativo (art. 37.º do CPTA). Abrange, entre outros, a impugnação de atos, a condenação à prática de ato devido e a impugnação de normas.'],
       ['Impugnação de atos', 'Visa a anulação de um ato ou a declaração da sua nulidade (art. 50.º do CPTA). São impugnáveis as decisões com eficácia externa, em especial as suscetíveis de lesar direitos ou interesses legalmente protegidos (art. 51.º do CPTA).'],
       ['Legitimidade ativa', 'Tem legitimidade quem alegue ser titular de um interesse direto e pessoal, designadamente por ter sido lesado pelo ato, bem como o Ministério Público e outras entidades previstas (art. 55.º do CPTA).'],
-      ['Prazos de impugnação', 'A impugnação de atos nulos não está sujeita a prazo; a de atos anuláveis tem lugar no prazo de um ano, se promovida pelo Ministério Público, e de três meses nos restantes casos (art. 58.º, n.º 1, do CPTA).'],
+      ['Prazos de impugnação', 'A impugnação de atos nulos não está sujeita a prazo; a de atos anuláveis tem lugar no prazo de um ano, se promovida pelo Ministério Público, e de três meses nos restantes casos (art. 58.º do CPTA (n.º 1)).'],
       ['Condenação à prática de ato devido', 'Pode pedir-se quando a Administração não decidiu no prazo legal, recusou a prática do ato ou recusou apreciar o pedido (arts. 66.º e 67.º do CPTA).'],
       ['Providências cautelares', 'Destinam-se a assegurar a utilidade da sentença, como a suspensão da eficácia de um ato (art. 112.º do CPTA). São adotadas quando haja fundado receio de facto consumado ou de prejuízos de difícil reparação e seja provável a procedência da ação, ponderados os interesses em presença (art. 120.º do CPTA).']
     ],
     regime: [
       ['Intimação para proteção de direitos, liberdades e garantias', 'Processo urgente para quando seja indispensável uma decisão de mérito rápida para assegurar o exercício de um direito, liberdade ou garantia (art. 109.º do CPTA).'],
-      ['Suspensão do prazo', 'A utilização de meios de impugnação administrativa suspende o prazo de impugnação contenciosa (art. 59.º, n.º 4, do CPTA).'],
+      ['Suspensão do prazo', 'A utilização de meios de impugnação administrativa suspende o prazo de impugnação contenciosa (art. 59.º do CPTA (n.º 4)).'],
       ['Tribunais', 'Em primeira instância julgam, em regra, os tribunais administrativos de círculo; seguem-se os tribunais centrais administrativos e o Supremo Tribunal Administrativo (ETAF).']
     ],
     esquema: { tipo: 'passos', itens: [
@@ -13265,7 +13277,7 @@ GUIAS.adm = {
       ['Contar o prazo', 'Três meses para atos anuláveis; nulidade sem prazo (art. 58.º do CPTA).'],
       ['Pedir tutela cautelar se urgente', 'Suspensão de eficácia (arts. 112.º e 120.º do CPTA).']
     ] },
-    exemplo: ['A Direção-Geral indeferiu, em 10 de março, o pedido de Tiago para exercer funções em regime de acumulação. A notificação chegou no dia 12. Tiago reclamou no dia 20 e não obteve resposta. Até quando pode impugnar o ato no tribunal administrativo?', 'O prazo de impugnação de ato anulável é de três meses (art. 58.º, n.º 1, al. b), do CPTA), contado da notificação. A reclamação suspendeu esse prazo (art. 59.º, n.º 4, do CPTA), que volta a correr com a decisão da reclamação ou com o fim do prazo para a decidir. Em alternativa à mera anulação, Tiago pode cumular o pedido de condenação à prática do ato devido (art. 66.º do CPTA).'],
+    exemplo: ['A Direção-Geral indeferiu, em 10 de março, o pedido de Tiago para exercer funções em regime de acumulação. A notificação chegou no dia 12. Tiago reclamou no dia 20 e não obteve resposta. Até quando pode impugnar o ato no tribunal administrativo?', 'O prazo de impugnação de ato anulável é de três meses (art. 58.º do CPTA (n.º 1, al. b))), contado da notificação. A reclamação suspendeu esse prazo (art. 59.º do CPTA (n.º 4)), que volta a correr com a decisão da reclamação ou com o fim do prazo para a decidir. Em alternativa à mera anulação, Tiago pode cumular o pedido de condenação à prática do ato devido (art. 66.º do CPTA).'],
     erros: ['Propor no tribunal comum uma ação contra a Administração em matéria de relação jurídica administrativa.', 'Esquecer que a nulidade é invocável sem prazo, mas a anulabilidade tem prazo curto.', 'Pedir só a anulação quando o interesse do particular exige a condenação à prática do ato.'],
     artigos: ['art. 212.º da CRP', 'art. 268.º da CRP', 'art. 4.º do ETAF', 'art. 37.º do CPTA', 'art. 50.º do CPTA', 'art. 51.º do CPTA', 'art. 55.º do CPTA', 'art. 58.º do CPTA', 'art. 59.º do CPTA', 'art. 66.º do CPTA', 'art. 67.º do CPTA', 'art. 109.º do CPTA', 'art. 112.º do CPTA', 'art. 120.º do CPTA']
   }
@@ -13655,6 +13667,635 @@ GUIAS.adm.exame2 = {
     'Impugnar um silêncio em vez de pedir a condenação à prática do ato devido.'
   ],
   artigos: ['art. 112.º da CRP', 'art. 268.º da CRP', 'art. 128.º do CPA', 'art. 130.º do CPA', 'art. 135.º do CPA', 'art. 142.º do CPA', 'art. 148.º do CPA', 'art. 149.º do CPA', 'art. 152.º do CPA', 'art. 161.º do CPA', 'art. 163.º do CPA', 'art. 164.º do CPA', 'art. 167.º do CPA', 'art. 168.º do CPA', 'art. 177.º do CPA', 'art. 185.º do CPA', 'art. 190.º do CPA', 'art. 200.º do CPA', 'art. 4.º do CPTA', 'art. 37.º do CPTA', 'art. 50.º do CPTA', 'art. 51.º do CPTA', 'art. 55.º do CPTA', 'art. 58.º do CPTA', 'art. 59.º do CPTA', 'art. 66.º do CPTA', 'art. 69.º do CPTA', 'art. 112.º do CPTA', 'art. 120.º do CPTA']
+};
+
+/* Matéria aprofundada — Direito Administrativo (1): organização, princípios, função, relações, hierarquia e delegação, procedimento, ato. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.adm = GUIAS.adm || {};
+
+if (GUIAS.adm.org) GUIAS.adm.org.aprof = {
+  enq: [
+    'A Administração Pública, em sentido orgânico, é o conjunto de pessoas coletivas públicas, órgãos e serviços que desempenham a função administrativa. O ponto de partida do estudo é distinguir quem atua (que pessoa coletiva, que órgão) e com que relação com o Governo, porque disso dependem os poderes de controlo e os meios de reação do particular.'
+  ],
+  sec: [
+    ['Tipos de administração', [
+      'A administração direta do Estado é exercida por serviços integrados na pessoa coletiva Estado, sob direção do Governo (ministérios, direções-gerais). A administração indireta é exercida por pessoas coletivas criadas pelo Estado para prosseguir fins deste (institutos públicos, entidades públicas empresariais), sujeitas a superintendência e tutela. A administração autónoma prossegue interesses próprios das respetivas comunidades (autarquias locais, regiões autónomas, associações públicas como as ordens profissionais), estando sujeita apenas a tutela. Existem ainda as entidades administrativas independentes (reguladores).',
+      'A Constituição distribui ao Governo a direção da administração direta, a superintendência na indireta e a tutela sobre a indireta e a autónoma (art. 199.º da CRP (alínea d))).'
+    ]],
+    ['Conceitos organizatórios', [
+      'Atribuições são os fins ou interesses que a pessoa coletiva prossegue; competências são os poderes funcionais conferidos aos seus órgãos para os prosseguir. Os órgãos podem ser singulares ou colegiais, deliberativos ou executivos. A competência resulta de lei ou de regulamento e não pode ser renunciada nem alienada, ressalvadas a delegação, a suplência e a substituição (art. 36.º do CPA (n.º 1)); é nulo o ato que tenha por objeto essa renúncia (n.º 2).',
+      'Os princípios constitucionais de organização incluem a descentralização, a desconcentração, a aproximação dos serviços às populações e a participação dos interessados (art. 267.º da CRP).'
+    ]]
+  ],
+  contr: [
+    ['As empresas públicas sob forma societária fazem parte da Administração?', [
+      'Em sentido orgânico estrito, as sociedades comerciais de capitais públicos são entes de Direito privado, mas integram o setor empresarial do Estado e são frequentemente qualificadas como administração indireta em sentido amplo. Discute-se a aplicação a estas entidades dos princípios gerais da atividade administrativa e da jurisdição administrativa, que depende de exercerem ou não poderes públicos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma câmara municipal integra que tipo de administração?',
+      ['Administração autónoma: é órgão executivo do município, autarquia local que prossegue interesses próprios da população, sujeita apenas a tutela do Governo (art. 235.º e art. 242.º da CRP).']],
+    ['Intermédio', 'Uma ordem profissional é pessoa coletiva pública? Que tipo?',
+      ['Sim: é associação pública, integrada na administração autónoma, que prossegue interesses da profissão com poderes públicos (disciplinares, de acesso), sujeita a tutela de legalidade.']],
+    ['Exame', 'Classifique a relação entre o Ministro da Saúde e um instituto público na área da saúde, quanto aos poderes do ministro.',
+      ['O instituto público é pessoa coletiva distinta do Estado, integrada na administração indireta. O ministro não dispõe de poder de direção (próprio da hierarquia), mas de superintendência, que lhe permite definir objetivos e orientações, e de tutela, que lhe permite controlar a legalidade e, nos casos previstos, o mérito da atuação (art. 199.º da CRP (alínea d))).',
+        'Daí que o ministro não possa, em regra, revogar atos do instituto nem dar-lhe ordens concretas, salvo se a lei lhe conferir tutela revogatória ou substitutiva. A distinção é decisiva na resposta sobre meios de reação do particular: recurso hierárquico impróprio ou tutelar, apenas se previsto.']]
+  ],
+  metodo: [
+    ['Identifique a pessoa coletiva', 'Estado, instituto, autarquia, associação pública.'],
+    ['Classifique a administração', 'Direta, indireta, autónoma, independente.'],
+    ['Que poderes tem o Governo?', 'Direção, superintendência, tutela.'],
+    ['Atribuições e competências', 'O ato cabe nas atribuições? O órgão é competente?'],
+    ['Consequências', 'Vícios e meios de reação.']
+  ],
+  sintese: [
+    'Administração direta, indireta, autónoma e independente.',
+    'Direção, superintendência e tutela.',
+    'Atribuições da pessoa coletiva; competências do órgão.',
+    'Competência irrenunciável e inalienável.',
+    'Descentralização e desconcentração.'
+  ]
+};
+
+if (GUIAS.adm.princ) GUIAS.adm.princ.aprof = {
+  enq: [
+    'A atividade administrativa está sujeita a princípios constitucionais e legais (art. 266.º da CRP; art. 3.º a art. 19.º do CPA). Estes princípios são parâmetros de validade: a sua violação gera, em regra, anulabilidade do ato. São especialmente importantes no controlo dos poderes discricionários, onde a lei deixa margem de escolha à Administração.'
+  ],
+  sec: [
+    ['Legalidade e interesse público', [
+      'Os órgãos administrativos devem atuar em obediência à lei e ao direito, dentro dos poderes conferidos e de acordo com os respetivos fins (art. 3.º do CPA (n.º 1)). A legalidade tem duas dimensões: preferência de lei (a Administração não pode contrariar a lei) e reserva de lei (só pode agir com fundamento legal). Os atos praticados em estado de necessidade com preterição das regras do Código são válidos se os resultados não pudessem ter sido alcançados de outro modo, ficando os lesados com direito a indemnização (n.º 2).',
+      'A Administração deve prosseguir o interesse público, respeitando os direitos e interesses legalmente protegidos dos cidadãos (art. 4.º do CPA).'
+    ]],
+    ['Igualdade, proporcionalidade, justiça e imparcialidade', [
+      'A igualdade proíbe discriminações arbitrárias (art. 6.º do CPA). A proporcionalidade exige que as decisões sejam adequadas aos fins e que afetem os direitos dos particulares apenas na medida do necessário e de forma equilibrada (art. 7.º do CPA). A justiça e a razoabilidade impõem rejeitar soluções manifestamente desrazoáveis (art. 8.º do CPA). A imparcialidade exige ponderação objetiva de todos e só dos interesses relevantes, e a adoção de garantias de isenção (art. 9.º do CPA), concretizadas nos impedimentos e suspeições (art. 69.º e seguintes do CPA).'
+    ]],
+    ['Boa-fé e outros princípios', [
+      'A Administração e os particulares devem agir segundo a boa-fé, ponderando a confiança suscitada e o objetivo da atuação (art. 10.º do CPA). Juntam-se a colaboração com os particulares (art. 11.º do CPA), a participação, a decisão, a boa administração (eficiência, economicidade, celeridade), a gratuitidade e a responsabilidade.'
+    ]]
+  ],
+  contr: [
+    ['A legalidade abrange os atos favoráveis?', [
+      'A conceção clássica exigia lei apenas para atos agressivos (reserva de lei restrita). A conceção atual, mais exigente, entende que toda a atividade administrativa precisa de fundamento legal, ainda que genérico, também para conceder benefícios, por razões de igualdade e controlo democrático. Na prática, a exigência de densidade legal é maior nos atos que restringem direitos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um vereador decide um licenciamento requerido pelo próprio irmão. Que princípio é afetado?',
+      ['A imparcialidade (art. 9.º do CPA), concretizada no impedimento do titular do órgão em procedimento em que intervenha familiar próximo (art. 69.º do CPA). O ato é anulável.']],
+    ['Intermédio', 'Para combater ruído num bar, a câmara ordena o seu encerramento definitivo, quando bastaria limitar o horário. Que princípio está em causa?',
+      ['A proporcionalidade, na vertente da necessidade: havia medida menos lesiva igualmente eficaz (art. 7.º do CPA (n.º 2)).']],
+    ['Exame', 'Durante anos, uma câmara tolerou uma esplanada sem licença, chegando a cobrar taxas pela ocupação. Agora ordena a sua remoção imediata, sem aviso. Analise à luz dos princípios.',
+      ['Legalidade: a ocupação sem licença é ilegal, e a Administração pode reagir. Mas a cobrança reiterada de taxas criou uma situação de confiança no particular, relevante à luz da boa-fé (art. 10.º do CPA).',
+        'A boa-fé não legaliza a ocupação, mas exige ponderação: concessão de prazo razoável, audiência prévia (art. 121.º do CPA) e eventual indemnização pela confiança frustrada. A remoção imediata, sem aviso, viola também a proporcionalidade. O ato é anulável por violação de princípios.']]
+  ],
+  metodo: [
+    ['Identifique o poder exercido', 'Vinculado ou discricionário.'],
+    ['Há fundamento legal?', 'Legalidade (art. 3.º do CPA).'],
+    ['Que princípios podem ser violados?', 'Arts. 4.º a 19.º do CPA.'],
+    ['Aplique o teste do princípio', 'Ex.: adequação, necessidade, equilíbrio.'],
+    ['Consequência', 'Anulabilidade (art. 163.º do CPA).']
+  ],
+  sintese: [
+    'Legalidade: preferência e reserva de lei.',
+    'Interesse público com respeito pelos direitos.',
+    'Proporcionalidade: adequação, necessidade, equilíbrio.',
+    'Imparcialidade: impedimentos e suspeições.',
+    'Boa-fé e proteção da confiança.'
+  ]
+};
+
+if (GUIAS.adm.funcao) GUIAS.adm.funcao.aprof = {
+  enq: [
+    'A função administrativa consiste na prossecução concreta e contínua do interesse público, sob a lei. A lei pode vincular totalmente a Administração (poder vinculado) ou deixar-lhe margem de escolha (poder discricionário). Esta distinção determina a extensão do controlo judicial: os tribunais controlam a legalidade, não a conveniência.'
+  ],
+  sec: [
+    ['Vinculação e discricionariedade', [
+      'O poder é vinculado quando a lei determina todos os elementos da decisão (se, quando, como, com que conteúdo). É discricionário quando a lei permite à Administração escolher entre várias soluções igualmente legais, segundo critérios de conveniência e oportunidade. Nenhum poder é totalmente discricionário: a competência e o fim são sempre vinculados.',
+      'A discricionariedade não é liberdade: está sujeita aos princípios gerais da atividade administrativa, ao fim legal (cuja violação gera desvio de poder) e ao dever de fundamentação.'
+    ]],
+    ['Conceitos indeterminados e margem de livre apreciação', [
+      'A lei usa frequentemente conceitos vagos («interesse público relevante», «urgência», «aptidão»). Uns são meros conceitos interpretáveis, controláveis pelo tribunal; outros envolvem juízos de prognose ou avaliações técnicas (exames, concursos), em que se reconhece à Administração uma margem de livre apreciação, sindicável apenas em caso de erro grosseiro ou manifesto, violação de princípios ou de regras procedimentais.'
+    ]]
+  ],
+  contr: [
+    ['Até onde vai o controlo judicial da avaliação em concursos?', [
+      'A jurisprudência administrativa recusa substituir-se ao júri na avaliação técnica do mérito dos candidatos, limitando-se a erros manifestos, desigualdades de tratamento, violação de critérios fixados e falta de fundamentação. Parte da doutrina critica esta deferência como défice de tutela; outra entende que respeita a separação de poderes e a competência técnica da Administração.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'A lei diz que a câmara «deve» emitir a licença de utilização se a obra cumprir o projeto aprovado. É poder vinculado ou discricionário?',
+      ['Vinculado: verificado o pressuposto, a Administração tem de emitir a licença, sem margem de escolha.']],
+    ['Intermédio', 'Um ministro usa o poder de transferir funcionários para afastar um opositor político. Que vício?',
+      ['Desvio de poder: o poder discricionário foi usado para fim diverso do previsto na lei (o interesse do serviço). O ato é anulável e o tribunal pode controlar o fim prosseguido.']],
+    ['Exame', 'Uma autarquia recusa uma licença de ocupação de via pública com o fundamento genérico de «inconveniência para o interesse público», sem mais. Analise.',
+      ['A lei atribui um poder discricionário ou uma margem de apreciação sobre o interesse público. Mesmo assim, a decisão está vinculada ao fim legal, aos princípios (igualdade, proporcionalidade, imparcialidade) e ao dever de fundamentação (art. 152.º do CPA (n.º 1, alínea a))).',
+        'A fórmula genérica equivale à falta de fundamentação (art. 153.º do CPA (n.º 2)), por não permitir conhecer as razões da decisão. O ato é anulável. O tribunal pode anulá-lo por vício de forma, sem se substituir à autarquia na apreciação do interesse público; esta deverá decidir de novo, fundamentadamente.']]
+  ],
+  metodo: [
+    ['Leia a norma habilitante', 'O que está vinculado e o que é escolha?'],
+    ['Há conceitos indeterminados?', 'Interpretáveis ou de margem de apreciação.'],
+    ['Verifique os limites da discricionariedade', 'Fim, princípios, fundamentação.'],
+    ['Que vício?', 'Desvio de poder, violação de princípios, erro manifesto.'],
+    ['Extensão do controlo judicial', 'Legalidade, não mérito.']
+  ],
+  sintese: [
+    'Poderes vinculados e discricionários.',
+    'Competência e fim sempre vinculados.',
+    'Margem de livre apreciação em juízos técnicos.',
+    'Desvio de poder como vício típico.',
+    'Controlo judicial da legalidade, não do mérito.'
+  ]
+};
+
+if (GUIAS.adm.relac) GUIAS.adm.relac.aprof = {
+  enq: [
+    'A relação jurídica administrativa é a que se estabelece entre a Administração e os particulares (ou entre entes públicos) e é regulada por normas de Direito administrativo. Os particulares não são meros destinatários: são titulares de posições jurídicas protegidas, que podem fazer valer perante a Administração e os tribunais (art. 268.º da CRP).'
+  ],
+  sec: [
+    ['Posições jurídicas dos particulares', [
+      'O direito subjetivo público confere ao particular o poder de exigir da Administração um comportamento determinado, por a norma proteger diretamente o seu interesse. O interesse legalmente protegido verifica-se quando a norma visa primariamente o interesse público, mas protege também, reflexamente, o interesse do particular, conferindo-lhe o direito a uma atuação legal. A Constituição garante a tutela jurisdicional efetiva de ambos (art. 268.º da CRP (n.º 4)).'
+    ]],
+    ['Garantias dos administrados', [
+      'O particular tem direito à informação sobre os procedimentos em que seja diretamente interessado, ao acesso aos arquivos e registos administrativos, à notificação dos atos e à sua fundamentação expressa quando afetem direitos (art. 268.º da CRP (n.os 1 a 3)). Dispõe de garantias administrativas (reclamação, recursos) e contenciosas (ação administrativa, providências cautelares).'
+    ]]
+  ],
+  contr: [
+    ['Ainda faz sentido distinguir direito subjetivo e interesse legalmente protegido?', [
+      'A Constituição e o CPTA dão tutela equivalente às duas posições, o que leva muitos autores a considerar a distinção ultrapassada no plano processual. Outros mantêm-na como relevante para a responsabilidade civil e para a determinação do conteúdo da pretensão (exigir um ato concreto ou apenas uma atuação legal). A tendência é para uma noção ampla de posição jurídica subjetiva.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um aposentado reclama o pagamento da pensão fixada. Tem direito subjetivo ou interesse legalmente protegido?',
+      ['Direito subjetivo: a norma confere-lhe diretamente o poder de exigir a prestação.']],
+    ['Intermédio', 'Um candidato excluído de um concurso alega erro na avaliação. Que posição tem?',
+      ['Um interesse legalmente protegido: não tem direito a ser nomeado, mas a que o concurso decorra legalmente. Pode impugnar o ato e obter a repetição da avaliação.']],
+    ['Exame', 'Um vizinho pretende impugnar uma licença de construção concedida a outrem, alegando violação do plano de urbanismo que limita a altura dos edifícios. Tem legitimidade?',
+      ['As normas urbanísticas de altura visam primariamente o interesse público do ordenamento, mas protegem também os vizinhos (luz, vistas, privacidade). O vizinho é titular de um interesse legalmente protegido.',
+        'Tem legitimidade para impugnar a licença, por alegar um interesse direto e pessoal, sendo lesado pelo ato nas suas posições jurídicas (art. 55.º do CPTA (n.º 1, alínea a))). O prazo é de três meses, por se tratar de ato anulável (art. 58.º do CPTA (n.º 1, alínea b))), ou sem prazo, se houver nulidade.']]
+  ],
+  metodo: [
+    ['Identifique os sujeitos', 'Administração e particulares.'],
+    ['Que norma protege o particular?', 'Direta ou reflexamente.'],
+    ['Qualifique a posição', 'Direito subjetivo ou interesse protegido.'],
+    ['Que garantias?', 'Art. 268.º da CRP.'],
+    ['Legitimidade processual', 'Art. 55.º do CPTA.']
+  ],
+  sintese: [
+    'Particulares como titulares de posições jurídicas.',
+    'Direito subjetivo e interesse legalmente protegido.',
+    'Tutela jurisdicional efetiva de ambos.',
+    'Direitos à informação, notificação e fundamentação.',
+    'Garantias administrativas e contenciosas.'
+  ]
+};
+
+if (GUIAS.adm.hierar) GUIAS.adm.hierar.aprof = {
+  enq: [
+    'As relações entre órgãos da mesma pessoa coletiva (interorgânicas) e entre pessoas coletivas diferentes (intersubjetivas) obedecem a figuras distintas: hierarquia, delegação de poderes, superintendência e tutela. Saber qual se aplica é essencial para determinar quem pode dar ordens, revogar atos ou conhecer de recursos.'
+  ],
+  sec: [
+    ['Hierarquia', [
+      'A hierarquia é um modelo de organização vertical entre órgãos da mesma pessoa coletiva, em que o superior dispõe de poder de direção (dar ordens e instruções), de supervisão (revogar, anular, modificar atos do subalterno, salvo competência exclusiva deste) e disciplinar. O subalterno tem dever de obediência, que cessa quando a ordem implique a prática de crime (art. 271.º da CRP (n.º 3)).'
+    ]],
+    ['Delegação e subdelegação', [
+      'Os órgãos normalmente competentes podem, quando habilitados por lei, permitir que outro órgão ou agente pratique atos sobre a mesma matéria, através de um ato de delegação (art. 44.º do CPA (n.º 1)). Salvo disposição em contrário, o delegante pode autorizar o delegado a subdelegar, e o subdelegado pode subdelegar, salvo reserva (art. 46.º do CPA).',
+      'O ato de delegação deve especificar os poderes delegados e mencionar a norma atributiva do poder e a norma habilitante, e está sujeito a publicação (art. 47.º do CPA). O delegante pode emitir diretivas, avocar e anular, revogar ou substituir os atos do delegado (art. 49.º do CPA). Os atos do delegado devem mencionar essa qualidade (art. 151.º do CPA (n.º 1, alínea a))).'
+    ]],
+    ['Superintendência e tutela', [
+      'A superintendência é o poder de definir objetivos e orientar a atuação de pessoas coletivas da administração indireta. A tutela é o poder de controlo sobre outra pessoa coletiva, que pode ser de legalidade ou de mérito, e assumir formas inspetivas, integrativas (autorização, aprovação), sancionatórias, revogatórias ou substitutivas, apenas nos termos expressos da lei. Sobre as autarquias, a tutela é apenas de legalidade (art. 242.º da CRP).'
+    ]]
+  ],
+  contr: [
+    ['O ato praticado pelo delegado sem mencionar a delegação é inválido?', [
+      'A falta de menção da delegação é uma irregularidade formal. A jurisprudência tende a considerá-la geradora de mera irregularidade quando a delegação existia e foi publicada, sem prejuízo dos efeitos sobre os meios de reação (o particular pode ter sido induzido em erro sobre a autoria e o recurso). Se a delegação não existia ou não fora publicada, o ato padece de incompetência.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um diretor-geral pode revogar um ato do seu subdiretor?',
+      ['Em regra sim, ao abrigo do poder de supervisão hierárquica, salvo se o subdiretor tiver competência exclusiva.']],
+    ['Intermédio', 'Um ministro delega num secretário de Estado sem indicar a norma habilitante. O ato de delegação é válido?',
+      ['Não cumpre os requisitos do art. 47.º do CPA (n.º 1); os atos praticados ao abrigo dela padecem de incompetência, por falta de delegação válida.']],
+    ['Exame', 'O presidente de uma câmara municipal delega num vereador a competência para licenciar obras; o vereador subdelega num chefe de divisão, sem autorização do presidente. O chefe de divisão indefere um pedido. Analise.',
+      ['A subdelegação pelo delegado exige autorização do delegante, salvo disposição legal em contrário (art. 46.º do CPA (n.º 1)). Sem essa autorização, a subdelegação é inválida, e o chefe de divisão não tem competência.',
+        'O indeferimento padece de incompetência relativa, gerando anulabilidade (art. 163.º do CPA). O particular pode reclamar, recorrer administrativamente para o órgão competente ou impugnar o ato em três meses (art. 58.º do CPTA). O presidente pode anular o ato (art. 49.º do CPA (n.º 2)).']]
+  ],
+  metodo: [
+    ['Mesma pessoa coletiva ou diferente?', 'Interorgânica ou intersubjetiva.'],
+    ['Há hierarquia?', 'Direção, supervisão, disciplina.'],
+    ['Há delegação válida?', 'Arts. 44.º a 47.º do CPA.'],
+    ['Superintendência ou tutela?', 'Poderes só nos termos da lei.'],
+    ['Consequências', 'Incompetência e meios de reação.']
+  ],
+  sintese: [
+    'Hierarquia: direção, supervisão, disciplina.',
+    'Delegação depende de lei habilitante.',
+    'Subdelegação com autorização do delegante.',
+    'Superintendência sobre a administração indireta.',
+    'Tutela só nos termos expressos da lei.'
+  ]
+};
+
+if (GUIAS.adm.proc) GUIAS.adm.proc.aprof = {
+  enq: [
+    'O procedimento administrativo é a sucessão ordenada de atos e formalidades que conduzem à decisão administrativa. Serve a legalidade, a participação dos interessados e a ponderação dos interesses. O CPA regula a iniciativa, a instrução, a audiência prévia, a decisão e as consequências do silêncio.'
+  ],
+  sec: [
+    ['Fases', [
+      'O procedimento inicia-se oficiosamente ou a requerimento dos interessados. Segue-se a instrução, em que se apuram os factos, regida pelo princípio do inquisitório. Antes da decisão, os interessados têm direito de ser ouvidos, devendo ser informados do sentido provável desta (art. 121.º do CPA (n.º 1)); a audiência pode ser dispensada nos casos previstos, como a urgência da decisão (art. 124.º do CPA).'
+    ]],
+    ['Prazo e silêncio', [
+      'Os procedimentos de iniciativa particular devem ser decididos em sessenta dias, salvo outro prazo legal, prorrogável excecionalmente até noventa dias (art. 128.º do CPA (n.º 1)). A falta de decisão no prazo constitui incumprimento do dever de decisão, permitindo ao interessado usar os meios de tutela adequados (art. 129.º do CPA).',
+      'Só há deferimento tácito quando a lei ou regulamento atribuam ao silêncio esse valor (art. 130.º do CPA (n.º 1)). Fora desses casos, o particular deve reagir através da ação de condenação à prática do ato devido (art. 66.º e art. 67.º do CPTA).'
+    ]]
+  ],
+  contr: [
+    ['A falta de audiência prévia é sempre invalidante?', [
+      'A falta de audiência gera, em regra, anulabilidade. Mas a lei e a jurisprudência admitem o aproveitamento do ato quando o seu conteúdo não pudesse ser outro (atos vinculados) ou quando se comprove que, mesmo com audiência, a decisão seria a mesma (art. 163.º do CPA (n.º 5)). Parte da doutrina critica esta solução por desvalorizar a participação; outra defende-a por economia.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um requerimento de licença foi apresentado há setenta dias, sem resposta, e a lei nada diz sobre o silêncio. Há deferimento tácito?',
+      ['Não: só há deferimento tácito quando a lei o determine (art. 130.º do CPA (n.º 1)). Há incumprimento do dever de decisão (art. 129.º do CPA), e o particular pode pedir a condenação à prática do ato devido (art. 67.º do CPTA (n.º 1, alínea a))).']],
+    ['Intermédio', 'A Administração indefere um pedido sem ouvir o requerente, sem invocar urgência. Que vício?',
+      ['Preterição da audiência prévia (art. 121.º do CPA), vício de forma (procedimental) que gera anulabilidade, salvo aproveitamento do ato.']],
+    ['Exame', 'Quim pediu uma autorização. A Administração não decidiu no prazo. Oito meses depois, Quim quer reagir. Que meio e até quando?',
+      ['O silêncio, sem norma de deferimento tácito, constitui incumprimento do dever de decisão (art. 129.º do CPA). O meio próprio é a ação administrativa de condenação à prática do ato devido (art. 66.º e art. 67.º do CPTA (n.º 1, alínea a))).',
+        'Em situações de inércia, o direito de ação caduca no prazo de um ano contado do termo do prazo legal de decisão (art. 69.º do CPTA (n.º 1)). Oito meses depois, Quim ainda está em tempo. Pode cumular pedido de providência cautelar se houver urgência (art. 112.º do CPTA).']]
+  ],
+  metodo: [
+    ['Como se iniciou o procedimento?', 'Oficioso ou a requerimento.'],
+    ['Houve instrução e audiência prévia?', 'Arts. 121.º e 124.º do CPA.'],
+    ['Foi cumprido o prazo de decisão?', 'Art. 128.º do CPA.'],
+    ['Qual o valor do silêncio?', 'Art. 130.º do CPA.'],
+    ['Meios de reação', 'Condenação à prática de ato devido.']
+  ],
+  sintese: [
+    'Iniciativa, instrução, audiência, decisão.',
+    'Audiência prévia com informação do sentido provável.',
+    'Decisão em sessenta dias, prorrogável até noventa.',
+    'Deferimento tácito só quando a lei o preveja.',
+    'Silêncio: ação de condenação em um ano.'
+  ]
+};
+
+if (GUIAS.adm.ato) GUIAS.adm.ato.aprof = {
+  enq: [
+    'O ato administrativo é a forma típica de atuação da Administração. O CPA define-o como a decisão, tomada com poderes de autoridade pública, destinada a produzir efeitos fora da Administração num caso individual e concreto (art. 148.º do CPA). Identificar um ato administrativo é o primeiro passo de qualquer hipótese, porque dele dependem o regime de invalidade e os meios de impugnação.'
+  ],
+  sec: [
+    ['Elementos da noção', [
+      'Decisão: uma estatuição com caráter regulador (não meras informações ou pareceres). Poderes jurídico-administrativos: autoridade pública, mesmo que exercida por entidades privadas. Efeitos externos: projetam-se fora da Administração (não meras ordens internas). Situação individual e concreta: distingue o ato do regulamento.'
+    ]],
+    ['Menções e fundamentação', [
+      'Devem constar do ato, entre outras, a indicação da autoridade e da delegação, quando exista, a identificação do destinatário, os factos que lhe deram origem, os fundamentos, o conteúdo, a data e a assinatura (art. 151.º do CPA (n.º 1)).',
+      'Devem ser fundamentados, entre outros, os atos que neguem, restrinjam ou afetem direitos ou interesses, que decidam reclamações ou recursos, que decidam contra pretensão ou parecer, ou que revoguem ou anulem atos anteriores (art. 152.º do CPA (n.º 1)). A fundamentação deve ser expressa, contendo sucintamente os fundamentos de facto e de direito, podendo remeter para pareceres anteriores; equivale à falta de fundamentação a adoção de fundamentos obscuros, contraditórios ou insuficientes (art. 153.º do CPA (n.os 1 e 2)).'
+    ]]
+  ],
+  contr: [
+    ['Os atos internos ou preparatórios podem ser impugnados?', [
+      'O CPTA alargou a impugnabilidade a todas as decisões com eficácia externa, mesmo que não ponham termo ao procedimento (art. 51.º do CPTA (n.º 1)). Assim, atos preparatórios lesivos (por exemplo, uma exclusão de um concurso) são impugnáveis. A questão é saber quando um ato interno produz efeitos externos; a jurisprudência atende à lesão efetiva de posições jurídicas dos particulares.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um parecer técnico não vinculativo emitido num procedimento é ato administrativo?',
+      ['Não: não é uma decisão com efeitos externos, mas um ato instrumental do procedimento.']],
+    ['Intermédio', 'Uma ordem de serviço que obriga todos os funcionários de um departamento a usar uniforme é ato administrativo?',
+      ['Não: é uma ordem interna, de alcance geral, sem efeitos externos sobre particulares. Pode ter natureza de regulamento interno.']],
+    ['Exame', 'Uma sociedade concessionária de uma autoestrada aplica a um utente uma multa por não pagamento de portagem, ao abrigo de poderes conferidos pela lei. Que natureza tem a decisão?',
+      ['É uma decisão que visa produzir efeitos externos numa situação individual e concreta. Embora praticada por entidade privada, é emitida no exercício de poderes jurídico-administrativos delegados por lei (art. 148.º do CPA).',
+        'É, por isso, um ato administrativo, impugnável nos tribunais administrativos (art. 51.º do CPTA (n.º 1)), sujeito às regras do CPA sobre fundamentação, notificação e invalidade. A qualificação determina o regime de prazos e os meios de reação do utente.']]
+  ],
+  metodo: [
+    ['Há decisão?', 'Caráter regulador.'],
+    ['Exercício de poderes públicos?', 'Mesmo por privados.'],
+    ['Efeitos externos?', 'Projeção sobre particulares.'],
+    ['Situação individual e concreta?', 'Distinção do regulamento.'],
+    ['Menções e fundamentação', 'Arts. 151.º a 153.º do CPA.']
+  ],
+  sintese: [
+    'Decisão, poderes públicos, efeitos externos, caso concreto.',
+    'Privados com poderes públicos praticam atos administrativos.',
+    'Menções obrigatórias do art. 151.º do CPA.',
+    'Fundamentação expressa, clara e suficiente.',
+    'Impugnabilidade alargada a decisões com eficácia externa.'
+  ]
+};
+
+/* Matéria aprofundada — Direito Administrativo (2): eficácia, invalidade, regulamentos, contratos, responsabilidade, contencioso. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.adm = GUIAS.adm || {};
+
+if (GUIAS.adm.efic) GUIAS.adm.efic.aprof = {
+  enq: [
+    'Validade e eficácia são planos distintos: um ato pode ser válido mas ainda não eficaz (por depender de notificação ou de condição), ou inválido mas produzir efeitos enquanto não for anulado (anulabilidade). A eficácia determina a partir de quando o ato se impõe ao destinatário e pode ser executado.'
+  ],
+  sec: [
+    ['Regra e desvios', [
+      'O ato produz efeitos desde a data em que é praticado, salvo quando a lei ou o próprio ato lhe atribuam eficácia retroativa, diferida ou condicionada (art. 155.º do CPA (n.º 1)). Têm eficácia retroativa os atos meramente interpretativos e aqueles a que a lei a atribua; fora disso, o autor só pode conferir retroatividade em casos limitados, como quando seja favorável aos interessados e não lese terceiros (art. 156.º do CPA).',
+      'Os atos que imponham deveres, encargos, sanções ou restrinjam direitos só são oponíveis aos destinatários a partir da notificação (art. 160.º do CPA).'
+    ]],
+    ['Execução', [
+      'A Administração só pode usar a força para fazer cumprir os seus atos quando uma lei o preveja expressamente, e nos termos dela, ou perante uma necessidade pública urgente, fundamentada (art. 176.º do CPA (n.º 1)). Já não vigora o privilégio geral de execução prévia: a regra é a da legalidade da execução.',
+      'O ato não impugnado no prazo torna-se inimpugnável (caso decidido ou resolvido), consolidando-se na ordem jurídica, sem prejuízo da nulidade, invocável a todo o tempo.'
+    ]]
+  ],
+  contr: [
+    ['O fim do privilégio de execução prévia enfraqueceu a Administração?', [
+      'O CPA de 2015 restringiu a execução coerciva aos casos legalmente previstos ou de urgência. Os defensores veem nisto um reforço do Estado de direito, sujeitando a força pública a habilitação legal expressa. Os críticos receiam a paralisia administrativa perante incumprimentos. Na prática, muitas leis setoriais preveem expressamente a execução (por exemplo, em urbanismo, demolições e posse administrativa).'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma ordem de demolição foi decidida em março e notificada em maio. Desde quando é oponível ao destinatário?',
+      ['Desde a notificação, em maio, por se tratar de ato que impõe deveres (art. 160.º do CPA).']],
+    ['Intermédio', 'Um ato que concede um subsídio pode retroagir os seus efeitos a janeiro?',
+      ['Sim, se a retroatividade for favorável ao interessado, não lesar direitos de terceiros e os pressupostos já existissem nessa data, nos termos do art. 156.º do CPA (n.º 2).']],
+    ['Exame', 'A câmara ordena a Rita a demolição de um anexo ilegal e, findo o prazo, manda os seus serviços demoli-lo. Rita alega que a câmara não podia executar coercivamente. Analise.',
+      ['A execução coerciva exige previsão legal expressa ou urgente necessidade pública fundamentada (art. 176.º do CPA (n.º 1)). Em matéria urbanística, o regime jurídico da urbanização e edificação prevê a demolição coerciva e a posse administrativa, pelo que existe habilitação legal.',
+        'A execução deve, porém, respeitar os pressupostos: ato eficaz e notificado (art. 160.º do CPA), prazo de cumprimento voluntário, proporcionalidade e as formalidades legais. Se tudo foi cumprido, a execução é lícita; caso contrário, Rita pode impugnar os atos de execução e pedir indemnização.']]
+  ],
+  metodo: [
+    ['O ato é válido?', 'Plano da validade.'],
+    ['Desde quando é eficaz?', 'Art. 155.º do CPA.'],
+    ['Há retroatividade?', 'Art. 156.º do CPA.'],
+    ['Foi notificado?', 'Art. 160.º do CPA.'],
+    ['Pode ser executado coercivamente?', 'Art. 176.º do CPA.']
+  ],
+  sintese: [
+    'Validade e eficácia são planos distintos.',
+    'Eficácia desde a prática, salvo exceções.',
+    'Atos desfavoráveis só oponíveis após notificação.',
+    'Execução coerciva só com base legal ou urgência.',
+    'Caso decidido após o prazo de impugnação.'
+  ]
+};
+
+if (GUIAS.adm.inval) GUIAS.adm.inval.aprof = {
+  enq: [
+    'O ato administrativo desconforme com a ordem jurídica é inválido. As formas de invalidade são a nulidade e a anulabilidade, com regimes muito diferentes. Os vícios tradicionalmente identificados (usurpação de poder, incompetência, vício de forma, violação de lei, desvio de poder) ajudam a qualificar a invalidade.'
+  ],
+  sec: [
+    ['Nulidade e anulabilidade', [
+      'São nulos os atos para os quais a lei comine expressamente essa forma de invalidade, designadamente os viciados de usurpação de poder, os estranhos às atribuições da pessoa coletiva, aqueles cujo objeto seja impossível ou ininteligível, os que ofendam o conteúdo essencial de um direito fundamental, os praticados com desvio de poder para fins de interesse privado, entre outros (art. 161.º do CPA). O ato nulo não tem quaisquer efeitos, e qualquer interessado pode alegar a nulidade sem limite de tempo (art. 162.º do CPA).',
+      'São anuláveis os atos praticados com ofensa dos princípios ou normas aplicáveis para cuja violação não se preveja outra sanção (art. 163.º do CPA (n.º 1)): é a regra. O ato anulável produz efeitos até ser anulado, com eficácia retroativa (n.º 2), e só pode ser impugnado nos prazos legais (n.º 3). Não se produz o efeito anulatório quando o conteúdo do ato não pudesse ser outro, quando o fim da formalidade foi alcançado por outra via ou quando se comprove que o ato teria o mesmo conteúdo (n.º 5).'
+    ]],
+    ['Revogação e anulação administrativa', [
+      'A revogação faz cessar os efeitos de um ato por razões de mérito, conveniência ou oportunidade; a anulação administrativa destrói os efeitos de um ato com fundamento em invalidade (art. 165.º do CPA). Os atos constitutivos de direitos só podem ser revogados em casos limitados (art. 167.º do CPA (n.º 2)). A Administração dispõe de seis meses desde que conhece o vício, e nunca mais de cinco anos desde a emissão (art. 168.º do CPA (n.º 1)); se o ato for constitutivo de direitos, o limite é, em regra, de um ano desde a emissão, alargado a cinco anos em casos como a fraude do beneficiário (n.os 2 e 4).'
+    ]],
+    ['Garantias administrativas', [
+      'Os interessados podem reclamar para o autor do ato, em regra no prazo de quinze dias (art. 191.º do CPA (n.º 3)), ou interpor recurso hierárquico, necessário em trinta dias ou facultativo no prazo da impugnação contenciosa (art. 193.º do CPA (n.º 2)). Em regra, as impugnações administrativas são facultativas (art. 185.º do CPA (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['A incompetência gera nulidade ou anulabilidade?', [
+      'A incompetência absoluta (falta de atribuições da pessoa coletiva) gera nulidade (art. 161.º do CPA (n.º 2, alínea b))). A incompetência relativa (o órgão pertence à pessoa coletiva certa, mas não tem competência) gera, em regra, anulabilidade. A doutrina discute os casos fronteiriços, como a incompetência em razão da hierarquia; a solução maioritária é a anulabilidade, sanável por ratificação do órgão competente (art. 164.º do CPA (n.º 3)).'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma câmara municipal decide sobre a concessão de nacionalidade portuguesa. Que vício e que invalidade?',
+      ['Falta de atribuições da autarquia (incompetência absoluta): o ato é estranho às atribuições da pessoa coletiva e é nulo (art. 161.º do CPA (n.º 2, alínea b))).']],
+    ['Intermédio', 'Um ato de indeferimento não tem qualquer fundamentação. Que invalidade?',
+      ['Vício de forma por falta de fundamentação (art. 152.º e art. 153.º do CPA), que gera anulabilidade (art. 163.º do CPA (n.º 1)).']],
+    ['Exame', 'Em 2024, foi concedido a Sérgio um subsídio com base em documentos que ele próprio falsificou. Em 2026, a Administração descobre e anula o ato. Analise.',
+      ['O ato que concede o subsídio é constitutivo de direitos. Em regra, estes atos só podem ser anulados pela Administração no ano seguinte à sua emissão (art. 168.º do CPA (n.º 2)), prazo que já passou.',
+        'Mas, tendo o beneficiário recorrido a artifício fraudulento, o prazo estende-se a cinco anos desde a emissão (art. 168.º do CPA (n.º 4, alínea a))), sempre com o limite de seis meses após a Administração conhecer o vício (n.º 1). Descoberta a fraude em 2026, a anulação é possível dentro desses seis meses; Sérgio terá de restituir o subsídio e poderá responder criminalmente.']]
+  ],
+  metodo: [
+    ['Identifique o vício', 'Usurpação, incompetência, forma, violação de lei, desvio de poder.'],
+    ['Há cominação de nulidade?', 'Art. 161.º do CPA.'],
+    ['Senão, anulabilidade', 'Art. 163.º do CPA.'],
+    ['Há aproveitamento?', 'Art. 163.º do CPA (n.º 5).'],
+    ['Que meios de reação e prazos?', 'Reclamação, recurso, impugnação, anulação administrativa.']
+  ],
+  sintese: [
+    'Anulabilidade como regra; nulidade por cominação.',
+    'Nulidade a todo o tempo; anulabilidade em prazo.',
+    'Aproveitamento do ato anulável.',
+    'Revogação por mérito; anulação por invalidade.',
+    'Anulação: seis meses do conhecimento; um ano para atos constitutivos de direitos, salvo fraude.'
+  ]
+};
+
+if (GUIAS.adm.regul) GUIAS.adm.regul.aprof = {
+  enq: [
+    'Ao lado do ato administrativo, a Administração atua por regulamentos (normas gerais e abstratas) e por contratos. Este tema dá uma visão de conjunto das duas figuras, aprofundadas nos temas próprios.'
+  ],
+  sec: [
+    ['Regulamentos', [
+      'Regulamento administrativo é a norma geral e abstrata, emitida com poderes de autoridade pública, que se destina a produzir efeitos fora da Administração (art. 135.º do CPA). A emissão depende sempre de lei habilitante (art. 136.º do CPA (n.º 1)). Distinguem-se regulamentos de execução (pormenorizam uma lei), complementares, independentes (dinamizam a ordem jurídica dentro das atribuições do ente) e autónomos (das autarquias e associações públicas).'
+    ]],
+    ['Contratos', [
+      'Os órgãos da Administração podem celebrar contratos administrativos, sujeitos a regime de Direito administrativo, ou contratos de Direito privado (art. 200.º do CPA (n.º 1)). São contratos administrativos os assim qualificados pelo Código dos Contratos Públicos ou por lei especial (n.º 2). A formação dos contratos públicos obedece a procedimentos pré-contratuais (concurso público, ajuste direto, entre outros).'
+    ]]
+  ],
+  contr: [
+    ['O regulamento distingue-se sempre facilmente do ato?', [
+      'Há figuras intermédias: atos gerais (dirigidos a destinatários determináveis, como os candidatos de um concurso) e normas de efeito concreto (aplicáveis a uma situação única). A doutrina usa critérios como a generalidade (destinatários indeterminados) e a abstração (aplicação reiterada). A qualificação releva para o regime de invalidade e impugnação.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um edital municipal que fixa o horário de funcionamento de todos os estabelecimentos comerciais é ato ou regulamento?',
+      ['Regulamento: é geral (destinatários indeterminados) e abstrato (aplica-se repetidamente), com efeitos externos (art. 135.º do CPA).']],
+    ['Intermédio', 'Um ministério celebra um contrato de arrendamento de um imóvel para serviços. É contrato administrativo?',
+      ['Em regra não: é contrato de Direito privado, salvo se a lei o qualificar como administrativo (art. 200.º do CPA (n.os 1 e 2)). Sem prejuízo de a sua formação poder estar sujeita a regras de contratação pública.']],
+    ['Exame', 'Uma câmara aprova uma deliberação que proíbe, «a partir de hoje», a circulação de camiões na rua X para a realização de uma obra de seis meses. Qualifique.',
+      ['Trata-se de uma decisão dirigida a destinatários indeterminados (todos os condutores de camiões), mas relativa a uma situação concreta (uma rua, uma obra, um período). É uma figura de fronteira: ato geral ou regulamento de efeitos concretos.',
+        'A doutrina tende a qualificá-la como ato administrativo geral, por regular uma situação concreta, ainda que com destinatários indeterminados. Daí decorre a aplicação do regime de invalidade e impugnação dos atos (arts. 161.º e 163.º do CPA; art. 58.º do CPTA), e não o dos regulamentos.']]
+  ],
+  metodo: [
+    ['Qual a forma de atuação?', 'Ato, regulamento, contrato, operação material.'],
+    ['Generalidade e abstração?', 'Art. 135.º do CPA.'],
+    ['Há lei habilitante?', 'Art. 136.º do CPA.'],
+    ['Contrato administrativo ou privado?', 'Art. 200.º do CPA.'],
+    ['Regime aplicável', 'Invalidade e meios processuais.']
+  ],
+  sintese: [
+    'Regulamentos: normas gerais e abstratas com efeitos externos.',
+    'Dependência de lei habilitante.',
+    'Contratos administrativos e de Direito privado.',
+    'Qualificação pelo CCP ou lei especial.',
+    'Figuras de fronteira entre ato e regulamento.'
+  ]
+};
+
+if (GUIAS.adm.regul2) GUIAS.adm.regul2.aprof = {
+  enq: [
+    'O regulamento é uma fonte de Direito administrativo produzida pela própria Administração. O CPA regula o procedimento regulamentar, a omissão de regulamentos devidos, as relações entre regulamentos e o regime de invalidade. O CPTA prevê meios próprios de impugnação.'
+  ],
+  sec: [
+    ['Habilitação e tipos', [
+      'Os regulamentos devem indicar expressamente as leis que visam regulamentar ou, sendo independentes, as leis que definem a competência subjetiva e objetiva para a sua emissão (art. 136.º do CPA (n.º 2)). Os regulamentos governamentais prevalecem, no domínio das atribuições concorrentes, sobre os regionais e autárquicos, salvo se estes configurarem normas especiais (art. 138.º do CPA (n.º 1)).'
+    ]],
+    ['Omissão', [
+      'Quando um regulamento seja necessário para dar exequibilidade a ato legislativo, o prazo para a sua emissão é, no silêncio da lei, de noventa dias (art. 137.º do CPA (n.º 1)). Se não for emitido, os interessados diretamente prejudicados podem requerer a sua emissão e recorrer aos meios contenciosos, incluindo a declaração de ilegalidade por omissão (art. 77.º do CPTA).'
+    ]],
+    ['Invalidade', [
+      'O regulamento é inválido se contrariar a Constituição, a lei, os princípios gerais, o Direito internacional ou europeu, ou um regulamento de grau superior (art. 143.º do CPA). A invalidade pode ser invocada a todo o tempo, mas os vícios formais ou procedimentais que não gerem inconstitucionalidade só podem ser arguidos em seis meses a contar da publicação, salvo carência absoluta de forma legal ou falta de consulta pública exigida por lei (art. 144.º do CPA (n.os 1 e 2)).',
+      'Em tribunal, quem seja diretamente afetado por uma norma que opere por si só, o Ministério Público e outras entidades podem pedir que a sua ilegalidade seja declarada com efeitos para todos (art. 73.º do CPTA (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['Os regulamentos independentes são compatíveis com a legalidade?', [
+      'O regulamento independente não executa uma lei concreta, limitando-se a lei a definir a competência. A Constituição admite-o, exigindo a indicação da lei habilitante (art. 112.º da CRP (n.º 7)). A doutrina discute se pode regular matérias sem qualquer densidade legal; a posição dominante limita-o às atribuições do ente e proíbe-o em matérias de reserva de lei.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um regulamento municipal não indica a lei habilitante. Que consequência?',
+      ['É inválido, por violação do dever de indicação da lei habilitante (art. 136.º do CPA (n.º 2); art. 112.º da CRP (n.º 7)).']],
+    ['Intermédio', 'Uma lei exigiu regulamentação, mas o Governo não a emitiu em dois anos. Que podem fazer os prejudicados?',
+      ['Requerer a emissão (art. 137.º do CPA (n.º 2)) e pedir ao tribunal a declaração de ilegalidade por omissão (art. 77.º do CPTA).']],
+    ['Exame', 'Um regulamento municipal sobre taxas foi aprovado sem a audiência dos interessados exigida por lei, embora tenha havido consulta pública. Um comerciante pretende reagir dois anos depois. Analise.',
+      ['A preterição da audiência é um vício procedimental sem reflexo constitucional; por isso, o prazo para o invocar esgotou-se seis meses após a publicação (art. 144.º do CPA (n.º 2)). Seria diferente se faltasse a consulta pública legalmente exigida ou houvesse total falta de forma, situações que a lei subtrai àquele limite.',
+        'Pode, porém, invocar vícios materiais (por exemplo, violação da proporcionalidade ou da lei das finanças locais), cuja invalidade é invocável a todo o tempo (n.º 1), e impugnar os atos de liquidação das taxas com fundamento na ilegalidade do regulamento, por via incidental.']]
+  ],
+  metodo: [
+    ['Há lei habilitante indicada?', 'Art. 136.º do CPA.'],
+    ['Que tipo de regulamento?', 'Execução, independente, autónomo.'],
+    ['Relação com outros regulamentos', 'Art. 138.º do CPA.'],
+    ['Há omissão?', 'Art. 137.º do CPA.'],
+    ['Invalidade e meios', 'Arts. 143.º e 144.º do CPA; arts. 73.º e 77.º do CPTA.']
+  ],
+  sintese: [
+    'Indicação obrigatória da lei habilitante.',
+    'Prevalência dos regulamentos governamentais nas atribuições concorrentes.',
+    'Regulamento devido em noventa dias.',
+    'Vícios formais em seis meses (salvo falta de consulta pública ou de forma); materiais a todo o tempo.',
+    'Declaração de ilegalidade com força obrigatória geral.'
+  ]
+};
+
+if (GUIAS.adm.contr) GUIAS.adm.contr.aprof = {
+  enq: [
+    'O contrato administrativo é um acordo de vontades em que a Administração, sem perder a sua posição de autoridade, tem poderes especiais para assegurar o interesse público. O Código dos Contratos Públicos regula a formação (procedimentos pré-contratuais) e a execução (regime substantivo) destes contratos.'
+  ],
+  sec: [
+    ['Poderes do contraente público', [
+      'O contraente público dispõe de poderes de conformação da relação contratual: dirigir o modo de execução, fiscalizar, modificar unilateralmente as prestações por razões de interesse público, aplicar sanções previstas e resolver unilateralmente o contrato. Estes poderes exercem-se por atos administrativos, impugnáveis pelo cocontratante.'
+    ]],
+    ['Equilíbrio financeiro', [
+      'Se o contraente público alterar o contrato por sua iniciativa, ou se uma decisão sua provocar uma mudança anormal e imprevisível das circunstâncias, o cocontratante pode exigir que se restabeleça o equilíbrio económico do contrato. Trata-se de uma garantia essencial, que compensa os poderes exorbitantes da Administração.'
+    ]],
+    ['Resolução e invalidade', [
+      'O contraente público pode resolver o contrato por incumprimento grave do cocontratante ou por razões de interesse público, mediante indemnização neste último caso. A invalidade do contrato pode resultar de vícios próprios ou da invalidade dos atos procedimentais em que assentou a sua celebração.'
+    ]]
+  ],
+  contr: [
+    ['A modificação unilateral tem limites?', [
+      'Sim: deve fundar-se em razões de interesse público, não pode alterar o objeto do contrato nem configurar uma forma de contornar a concorrência, e confere direito à reposição do equilíbrio financeiro. A doutrina debate até que ponto as modificações podem ir sem exigir novo procedimento pré-contratual; o Direito europeu da contratação pública impõe limites estritos às modificações substanciais.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Num contrato de empreitada de obra pública, o dono da obra ordena alterações ao projeto. Pode fazê-lo?',
+      ['Sim, ao abrigo do poder de modificação unilateral por razões de interesse público, dentro dos limites legais, com direito do empreiteiro à reposição do equilíbrio financeiro.']],
+    ['Intermédio', 'Um município resolve um contrato de concessão por entender que o serviço deve passar a ser prestado diretamente. Que direito tem o concessionário?',
+      ['Trata-se de resolução por razões de interesse público, que confere ao concessionário direito a indemnização pelos danos sofridos, incluindo, em regra, lucros cessantes.']],
+    ['Exame', 'Uma empresa de limpeza contratada por um hospital vê o contrato modificado unilateralmente para incluir mais dois edifícios, sem alteração do preço. Analise.',
+      ['O hospital pode modificar unilateralmente o contrato por razões de interesse público, mas a modificação não pode desvirtuar o objeto nem ultrapassar os limites legais.',
+        'O acréscimo de prestações sem alteração do preço rompe o equilíbrio financeiro: a empresa tem direito à reposição, através de aumento do preço ou de outra forma de compensação. Se a modificação for de tal amplitude que corresponda a um novo contrato, pode exigir-se novo procedimento pré-contratual, sob pena de invalidade.']]
+  ],
+  metodo: [
+    ['É contrato administrativo?', 'Art. 200.º do CPA; CCP.'],
+    ['Que poder foi exercido?', 'Direção, fiscalização, modificação, sanção, resolução.'],
+    ['Há fundamento de interesse público?', 'Limites aos poderes.'],
+    ['Há direito à reposição do equilíbrio?', 'Garantia do cocontratante.'],
+    ['Meios de reação', 'Impugnação dos atos e ação sobre contratos.']
+  ],
+  sintese: [
+    'Contrato com poderes de autoridade do contraente público.',
+    'Direção, fiscalização, modificação, sanções, resolução.',
+    'Reposição do equilíbrio financeiro.',
+    'Resolução por interesse público com indemnização.',
+    'Limites às modificações substanciais.'
+  ]
+};
+
+if (GUIAS.adm.resp) GUIAS.adm.resp.aprof = {
+  enq: [
+    'A Constituição torna o Estado e os outros entes públicos responsáveis pelos danos que causem, por ação ou omissão, no exercício das suas funções (art. 22.º da CRP). O regime da responsabilidade extracontratual pelo exercício da função administrativa consta da Lei n.º 67/2007, que distingue responsabilidade por facto ilícito, pelo risco e por atos lícitos que imponham encargos ou danos especiais e anormais.'
+  ],
+  sec: [
+    ['Facto ilícito', [
+      'Exige-se um comportamento (ativo ou omissivo), ilícito (por violar normas, princípios, regras técnicas ou deveres de cuidado), culposo, um dano e a ligação causal entre ambos. Presume-se a culpa leve na prática de atos jurídicos ilícitos e quando haja incumprimento de deveres de vigilância. Admite-se a culpa do serviço (funcionamento anormal), quando não seja possível imputar o dano a um titular de órgão determinado.'
+    ]],
+    ['Responsabilidade exclusiva, solidária e direito de regresso', [
+      'Se o titular do órgão ou agente atuou com culpa leve, responde exclusivamente a entidade pública. Se atuou com dolo ou culpa grave, responde solidariamente com a entidade, que tem direito de regresso contra ele. O regime concretiza o art. 271.º da CRP sobre a responsabilidade dos funcionários.'
+    ]],
+    ['Risco e atos lícitos', [
+      'A entidade pública responde, independentemente de culpa, pelos danos decorrentes de atividades, coisas ou serviços administrativos especialmente perigosos. Responde ainda por atos lícitos que, por razões de interesse público, imponham a alguém encargos ou danos especiais e anormais, devendo indemnizá-lo.'
+    ]]
+  ],
+  contr: [
+    ['A culpa do serviço é compatível com o modelo tradicional de culpa individual?', [
+      'A figura do funcionamento anormal do serviço permite responsabilizar a Administração quando o dano resulta de deficiências organizativas, sem identificar um culpado individual. A doutrina vê nela uma objetivação parcial da responsabilidade, em nome da tutela dos lesados; os críticos alertam para o risco de diluir a responsabilidade pessoal dos agentes.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um carro cai num buraco de uma estrada municipal sem sinalização. Quem responde?',
+      ['O município, por facto ilícito (omissão do dever de conservação e sinalização). A culpa pode ser presumida por incumprimento de deveres de vigilância.']],
+    ['Intermédio', 'Um polícia, por negligência grosseira, dispara e fere um transeunte. Quem responde?',
+      ['O Estado e o agente solidariamente, por culpa grave; o Estado, se pagar, tem direito de regresso contra o agente.']],
+    ['Exame', 'A construção de um viaduto, lícita e conforme ao projeto, priva uma loja de acesso e visibilidade durante dois anos, provocando-lhe perda grave de clientela. Analise.',
+      ['Não há facto ilícito: a obra é legal e de interesse público. Mas o dano pode ser especial (atinge apenas alguns, não a generalidade das pessoas) e anormal (ultrapassa os encargos normais da vida em sociedade).',
+        'Verificados esses requisitos, a entidade pública responde pela indemnização dos danos causados por atos lícitos, nos termos da Lei n.º 67/2007, em concretização do princípio da igualdade perante os encargos públicos. O lojista deve provar a especialidade e anormalidade do dano.']]
+  ],
+  metodo: [
+    ['Que tipo de responsabilidade?', 'Facto ilícito, risco, ato lícito.'],
+    ['Pressupostos do facto ilícito', 'Facto, ilicitude, culpa, dano, nexo.'],
+    ['Grau de culpa do agente', 'Leve ou grave/dolo.'],
+    ['Responsabilidade exclusiva ou solidária?', 'Direito de regresso.'],
+    ['Dano especial e anormal?', 'Atos lícitos.']
+  ],
+  sintese: [
+    'Responsabilidade do Estado garantida pela Constituição.',
+    'Lei n.º 67/2007 como regime geral.',
+    'Culpa leve: responsabilidade exclusiva da entidade.',
+    'Dolo ou culpa grave: solidariedade e regresso.',
+    'Risco e atos lícitos com danos especiais e anormais.'
+  ]
+};
+
+if (GUIAS.adm.cont) GUIAS.adm.cont.aprof = {
+  enq: [
+    'O contencioso administrativo é o conjunto de meios processuais para a tutela dos particulares perante a Administração, perante os tribunais administrativos e fiscais. O CPTA assenta no princípio da tutela jurisdicional efetiva (art. 2.º do CPTA) e consagra a ação administrativa como forma comum, ao lado de processos urgentes e cautelares.'
+  ],
+  sec: [
+    ['Ação administrativa', [
+      'Seguem a forma da ação administrativa, entre outros, os processos de impugnação de atos, de condenação à prática de atos devidos, de impugnação de normas e de responsabilidade civil (art. 37.º do CPTA (n.º 1)). Impugnando um ato, pede-se que seja anulado ou que se declare nulo (art. 50.º do CPTA (n.º 1)); são impugnáveis todas as decisões com eficácia externa, ainda que não ponham termo ao procedimento (art. 51.º do CPTA (n.º 1)).',
+      'Tem legitimidade quem alegue interesse direto e pessoal, o Ministério Público, entidades quanto aos interesses que defendam e outros (art. 55.º do CPTA (n.º 1)). A impugnação de atos nulos não tem prazo; a de atos anuláveis faz-se em três meses, ou em um ano se for o Ministério Público (art. 58.º do CPTA (n.º 1)).'
+    ]],
+    ['Condenação à prática de ato devido', [
+      'Pode pedir-se a condenação da entidade competente à prática de um ato ilegalmente omitido ou recusado (art. 66.º do CPTA (n.º 1)), quando não tenha havido decisão no prazo legal, quando tenha havido indeferimento ou recusa de apreciação, ou um ato positivo que não satisfaça a pretensão (art. 67.º do CPTA (n.º 1)). Na inércia, o prazo é de um ano a partir do termo do prazo de decisão; no indeferimento, aplicam-se os prazos da impugnação (art. 69.º do CPTA).'
+    ]],
+    ['Providências cautelares', [
+      'Quem tenha legitimidade pode pedir providências cautelares, antecipatórias ou conservatórias, para assegurar a utilidade da sentença (art. 112.º do CPTA (n.º 1)). São adotadas quando haja fundado receio de facto consumado ou de prejuízos de difícil reparação e seja provável a procedência da ação principal, ponderando-se os interesses públicos e privados em presença (art. 120.º do CPTA).'
+    ]]
+  ],
+  contr: [
+    ['O tribunal pode condenar a Administração a praticar um ato com conteúdo determinado?', [
+      'Pode, quando o ato for vinculado ou quando a apreciação do caso permitir identificar uma única solução legal. Nos poderes discricionários, o tribunal limita-se a condenar à prática de um ato, indicando as vinculações a observar, sem se substituir na escolha. A fronteira entre os dois casos reflete a separação de poderes e é frequentemente discutida em exame.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em que prazo um particular pode impugnar um ato anulável que o lesa?',
+      ['Três meses (art. 58.º do CPTA (n.º 1, alínea b))).']],
+    ['Intermédio', 'O pedido de licença de Teresa foi indeferido. Que meio deve usar para obter a licença?',
+      ['A ação de condenação à prática do ato devido (art. 66.º e art. 67.º do CPTA (n.º 1, alínea b))), cujo objeto é a pretensão e não o ato de indeferimento, eliminado pela própria condenação (art. 66.º do CPTA (n.º 2)). O prazo é o da impugnação (art. 69.º do CPTA (n.º 2)).']],
+    ['Exame', 'Uma empresa é notificada de uma ordem de encerramento imediato do seu estabelecimento, com fundamentos que considera falsos. O encerramento causará despedimentos e perda de clientes. Que meios processuais tem?',
+      ['Como ação principal, deve impugnar a ordem, pedindo que seja anulada (ou declarada nula, se o vício o justificar), dentro de três meses (art. 50.º e art. 58.º do CPTA). A empresa tem legitimidade por ser diretamente lesada (art. 55.º do CPTA (n.º 1, alínea a))).',
+        'Dada a urgência, deve requerer uma providência cautelar de suspensão da eficácia do ato (art. 112.º do CPTA), demonstrando o fundado receio de prejuízos de difícil reparação e a probabilidade de procedência da ação (art. 120.º do CPTA (n.º 1)). O tribunal ponderará o interesse público invocado.']]
+  ],
+  metodo: [
+    ['Qual a pretensão do particular?', 'Anular, condenar, indemnizar.'],
+    ['Que meio processual?', 'Arts. 37.º, 50.º e 66.º do CPTA.'],
+    ['Há legitimidade?', 'Art. 55.º do CPTA.'],
+    ['Está em prazo?', 'Arts. 58.º e 69.º do CPTA.'],
+    ['Há urgência?', 'Providências cautelares (arts. 112.º e 120.º do CPTA).']
+  ],
+  sintese: [
+    'Ação administrativa como forma comum.',
+    'Impugnação de anuláveis em três meses; nulos sem prazo.',
+    'Condenação à prática do ato devido.',
+    'Inércia: um ano após o prazo de decisão.',
+    'Providências cautelares com ponderação de interesses.'
+  ]
 };
 
 /* Matéria explicada — cadeiras do 1.º ano: História do Direito, Economia, Ciência Política e Direito Romano (texto original do LEXDESK) */
@@ -44603,6 +45244,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mat-adm', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Administrativo', txt: 'Os 14 temas substantivos de Direito Administrativo passam ao formato aprofundado: organização, princípios, discricionariedade, relações jurídicas, hierarquia e delegação, procedimento, ato administrativo, eficácia e execução, invalidade e anulação, regulamentos, contratos, responsabilidade do Estado e contencioso administrativo.' },
   { id: 'n-mat-trab', data: '2026-12-10', tit: 'Matéria aprofundada: Direito do Trabalho', txt: 'Os 17 temas de Direito do Trabalho passam ao formato aprofundado: fontes e tratamento mais favorável, qualificação do contrato, período experimental, contrato a termo, modalidades especiais, personalidade e parentalidade, poderes do empregador, tempo de trabalho, horário, faltas, poder e procedimento disciplinar, justa causa, cessação, saída do trabalhador e direito coletivo.' },
   { id: 'n-mat-ied', data: '2026-12-10', tit: 'Matéria aprofundada: Introdução ao Estudo do Direito', txt: 'Os 14 temas de Introdução ao Estudo do Direito passam ao formato aprofundado: Direito e moral, direito subjetivo, justiça e segurança, Estado, ramos do Direito, norma jurídica e sua tipologia, relação jurídica, tutela e autotutela, fontes, vigência, aplicação da lei no tempo, interpretação e integração de lacunas.' },
   { id: 'n-mat-pj', data: '2026-12-10', tit: 'Matéria aprofundada: Prática Judiciária', txt: 'Os temas de Prática Judiciária passam ao formato aprofundado, com estrutura das peças, erros frequentes e hipóteses resolvidas: petição inicial, contestação, réplica, acusações do Ministério Público, do assistente e particular, e pedido de indemnização civil. Juntam-se quatro temas novos: articulado superveniente, queixa e constituição de assistente, requerimento de abertura de instrução e contestação em processo penal.' },
@@ -46523,7 +47165,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='d3adf8a7a956';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='4ff5d2cad7d3';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
