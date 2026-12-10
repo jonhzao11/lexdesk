@@ -9802,6 +9802,35 @@ var CASOS_MODELO = {
   N('obr', 'empreit', 'oba-9', 'O dono da obra deve denunciar os defeitos ao empreiteiro, sob pena de caducidade, no prazo de:', ['30 dias após o descobrimento', '6 meses após a entrega da obra', '1 ano após a aceitação da obra', '5 anos após a conclusão'], 'Art. 1220.º do CC (n.º 1).');
   N('obr', 'arrend', 'oba-10', 'No arrendamento, o senhorio perde o direito à indemnização de 20 % se a mora do arrendatário cessar em:', ['8 dias', '15 dias úteis', '30 dias seguidos', '3 meses'], 'Art. 1041.º do CC (n.º 2).');
 })();
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('fisc', 'princ', 'fia-1', 'Uma lei publicada a meio do ano que agrava a taxa do IRS aplica-se:', ['Só ao período posterior à entrada em vigor', 'A todos os rendimentos desse ano civil, sem exceção', 'Apenas aos rendimentos do ano civil seguinte', 'Aos rendimentos dos últimos quatro anos não liquidados'], 'Art. 12.º da LGT (n.º 2); art. 103.º da CRP (n.º 3).');
+  N('fisc', 'rel', 'fia-2', 'Em regra, o direito de liquidar tributos caduca se a liquidação não for notificada no prazo de:', ['Quatro anos', 'Oito anos', 'Dois anos', 'Doze anos completos'], 'Art. 45.º da LGT (n.º 1).');
+  N('fisc', 'rel', 'fia-3', 'A reversão da execução contra o gerente depende, desde logo, de:', ['Fundada insuficiência dos bens do devedor principal', 'Simples falta de pagamento voluntário pela sociedade', 'Decisão prévia do tribunal tributário de primeira instância', 'Declaração de insolvência da sociedade devedora'], 'Art. 23.º da LGT (n.º 2).');
+  N('fisc', 'proc', 'fia-4', 'As declarações dos contribuintes apresentadas nos termos legais:', ['Presumem-se verdadeiras e de boa-fé', 'Só valem se confirmadas por inspeção', 'Não têm qualquer valor probatório próprio', 'Valem apenas se acompanhadas de certificação'], 'Art. 75.º da LGT (n.º 1).');
+  N('fisc', 'recl', 'fia-5', 'O prazo da reclamação graciosa contra uma liquidação é de:', ['120 dias', '30 dias', '3 meses', '2 anos e meio'], 'Art. 70.º do CPPT (n.º 1).');
+  N('fisc', 'impug', 'fia-6', 'A impugnação judicial de uma liquidação deve, em regra, ser apresentada no prazo de:', ['3 meses', '120 dias', '30 dias', '4 anos'], 'Art. 102.º do CPPT (n.º 1).');
+  N('fisc', 'arb', 'fia-7', 'O pedido de constituição de tribunal arbitral tributário é apresentado no prazo de:', ['90 dias', '30 dias', '120 dias', '6 meses'], 'Art. 10.º do RJAT (n.º 1, alínea a)).');
+  N('fisc', 'exec', 'fia-8', 'A oposição à execução fiscal deduz-se, em regra, no prazo de:', ['30 dias após a citação', '10 dias após a penhora', '3 meses após o pagamento', '120 dias após a liquidação'], 'Art. 203.º do CPPT (n.º 1).');
+
+  N('ins', 'pressup', 'ina-1', 'Considera-se em situação de insolvência o devedor que:', ['Não consegue cumprir as obrigações vencidas', 'Deixou de pagar uma única fatura por discordar dela', 'Tem apenas lucros abaixo da média do seu setor', 'Tem dívidas futuras ainda não vencidas'], 'Art. 3.º do CIRE (n.º 1).');
+  N('ins', 'decl', 'ina-2', 'O devedor obrigado a apresentar-se à insolvência deve fazê-lo:', ['Em 30 dias após conhecer a situação', 'Em 6 meses após o primeiro incumprimento', 'Em 1 ano após a cessação de pagamentos', 'Só quando um credor o interpelar'], 'Art. 18.º do CIRE (n.º 1).');
+  N('ins', 'efeitos', 'ina-3', 'Num contrato bilateral não cumprido por nenhuma das partes, a insolvência leva a que:', ['O administrador escolha cumprir ou recusar', 'O contrato se extinga automaticamente', 'A outra parte seja logo paga com prioridade', 'O devedor continue a decidir livremente'], 'Art. 102.º do CIRE (n.º 1).');
+  N('ins', 'resol', 'ina-4', 'A resolução em benefício da massa abrange atos prejudiciais praticados nos:', ['Dois anos anteriores ao início do processo', 'Cinco anos anteriores à sentença declaratória', 'Seis meses posteriores à declaração', 'Dez anos anteriores a qualquer reclamação'], 'Art. 120.º do CIRE (n.º 1).');
+  N('ins', 'verif', 'ina-5', 'Os créditos por suprimentos de um sócio são, na insolvência da sociedade:', ['Subordinados', 'Garantidos', 'Privilegiados', 'Dívidas da massa'], 'Art. 48.º do CIRE (alínea g)).');
+  N('ins', 'qualif', 'ina-6', 'A falta de contabilidade organizada pelos administradores implica que a insolvência:', ['Seja sempre considerada culposa', 'Seja sempre considerada fortuita', 'Só possa ser culposa se houver crime', 'Não tenha relevância na qualificação'], 'Art. 186.º do CIRE (n.º 2, alínea h)).');
+  N('ins', 'exon', 'ina-7', 'Mesmo concedida a exoneração do passivo restante, mantêm-se:', ['Os créditos tributários', 'Todos os créditos comuns', 'Os créditos não reclamados', 'Os créditos de fornecedores'], 'Art. 245.º do CIRE (n.º 2).');
+  N('ins', 'plano', 'ina-8', 'A homologação do plano de insolvência só pode ocorrer decorridos pelo menos:', ['10 dias após a aprovação', '30 dias após a aprovação', '3 meses após a aprovação', '1 ano após a aprovação final'], 'Art. 214.º do CIRE.');
+
+  N('dipr', 'reenvio', 'dia-1', 'Quando a regra de conflitos portuguesa remete para uma lei estrangeira, em regra aplica-se:', ['O direito interno dessa lei', 'Também o seu direito internacional privado', 'Só as normas constitucionais dessa lei', 'A lei do foro se for mais favorável'], 'Art. 16.º do CC.');
+  N('dipr', 'limites', 'dia-2', 'Quando a aplicação da lei estrangeira ofende princípios fundamentais da ordem pública internacional portuguesa:', ['Afastam-se os preceitos ofensivos', 'Aplica-se ainda assim a lei estrangeira', 'O tribunal declara-se incompetente', 'Aplica-se a lei de um terceiro Estado'], 'Art. 22.º do CC (n.º 1).');
+  N('dipr', 'pessoal', 'dia-3', 'A lei pessoal de uma pessoa coletiva é, em regra, a do Estado:', ['Da sede efetiva da administração', 'Da nacionalidade dos sócios maioritários', 'Onde foram celebrados os seus contratos', 'Onde se situam os seus bens imóveis'], 'Art. 33.º do CC (n.º 1).');
+  N('dipr', 'romai', 'dia-4', 'Na falta de escolha, a compra e venda de mercadorias rege-se pela lei da residência habitual:', ['Do vendedor', 'Do comprador', 'Do transportador', 'Do banco pagador'], 'Art. 4.º do Regulamento Roma I (n.º 1, alínea a)).');
+  N('dipr', 'romaii', 'dia-5', 'Pela regra geral de Roma II, a responsabilidade extracontratual rege-se pela lei do país onde:', ['Ocorre o dano', 'O lesado é nacional', 'O processo é proposto', 'O agente tem bens'], 'Art. 4.º do Regulamento Roma II (n.º 1).');
+  N('dipr', 'compet', 'dia-6', 'Em matéria de direitos reais sobre imóveis, têm competência exclusiva os tribunais do Estado:', ['Onde se situa o imóvel', 'Do domicílio do réu', 'Do domicílio do autor', 'Escolhido livremente pelas partes'], 'Art. 24.º do Regulamento Bruxelas I bis.');
+  N('dipr', 'reconh', 'dia-7', 'A revisão e confirmação de uma sentença de um Estado terceiro cabe:', ['Ao tribunal da Relação', 'Ao Supremo Tribunal de Justiça', 'Ao tribunal de comarca', 'À conservatória do registo civil'], 'Art. 979.º do CPC.');
+  N('dipr', 'suces', 'dia-8', 'O Regulamento das sucessões manda aplicar, na falta de escolha, a lei:', ['Da última residência habitual', 'Da nacionalidade do herdeiro', 'Do lugar de cada imóvel', 'Do lugar da abertura do testamento'], 'Art. 21.º do Regulamento das sucessões (n.º 1).');
+})();
 
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
 (function () {
@@ -19895,6 +19924,822 @@ GUIAS.dipr.famint = {
   artigos: ['art. 52.º do CC', 'art. 55.º do CC', 'art. 56.º do CC', 'art. 57.º do CC', 'art. 60.º do CC', 'art. 61.º do CC', 'art. 5.º do Regulamento Roma III', 'art. 8.º do Regulamento Roma III', 'art. 10.º do Regulamento Roma III', 'art. 3.º do Regulamento Bruxelas II ter', 'art. 7.º do Regulamento Bruxelas II ter']
 };
 
+/* Matéria aprofundada — Direito Internacional Privado (parte 1). Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.dipr = GUIAS.dipr || {};
+
+if (GUIAS.dipr.geral) GUIAS.dipr.geral.aprof = {
+  enq: [
+    'O Direito Internacional Privado (DIP) ocupa-se das situações privadas que tocam mais do que uma ordem jurídica: um casamento entre nacionais de países diferentes, um contrato entre empresas de Estados distintos, uma herança com bens espalhados pelo mundo. Responde a três perguntas: que lei se aplica, que tribunal é competente e que efeitos têm cá as decisões estrangeiras.'
+  ],
+  sec: [
+    ['Fontes', [
+      'O DIP português combina fontes internas (sobretudo o capítulo do CC dedicado aos direitos dos estrangeiros e aos conflitos de leis, art. 14.º do CC e seguintes, e as regras de competência do CPC), convenções internacionais e, cada vez mais, regulamentos da União Europeia (Roma I, Roma II, Bruxelas I bis, sucessões, regimes matrimoniais). O direito internacional e o direito da União vigoram na ordem interna nos termos do art. 8.º da CRP, e os regulamentos prevalecem sobre as regras internas no seu âmbito.'
+    ]],
+    ['O método conflitual', [
+      'A técnica clássica é a regra de conflitos: em vez de resolver diretamente o caso, indica qual a lei, nacional ou estrangeira, que o deve resolver. A remissão dirige-se, em regra, ao direito material da lei designada (art. 16.º do CC). O estrangeiro é, quanto ao gozo de direitos civis, equiparado ao nacional, salvo reciprocidade (art. 14.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['O DIP é direito internacional ou direito interno?', [
+      'Apesar do nome, as regras de conflitos são, na maioria, direito interno de cada Estado: cada país tem o seu DIP. A europeização veio, porém, uniformizar boa parte das regras entre os Estados-Membros. Há quem fale de um DIP «europeu» autónomo, com conceitos interpretados pelo Tribunal de Justiça.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um contrato entre duas empresas portuguesas, para cumprir em Lisboa, é uma situação de DIP?',
+      ['Não: é uma situação puramente interna, sem contacto relevante com outra ordem jurídica.']],
+    ['Intermédio', 'Um francês residente em Portugal quer comprar uma casa no Algarve. Pode ser impedido por ser estrangeiro?',
+      ['Em princípio não: os estrangeiros são equiparados aos nacionais no gozo de direitos civis, salvo lei em contrário ou falta de reciprocidade (art. 14.º do CC).']],
+    ['Exame', 'Ana, portuguesa, e Klaus, alemão, residem em Madrid. Celebraram ali um contrato de mútuo e discutem agora o seu cumprimento em Portugal. Identifique as questões de DIP.',
+      ['Primeiro, a competência internacional: em matéria civil e comercial aplica-se o Regulamento Bruxelas I bis, cuja regra geral é o domicílio do réu. Segundo, a lei aplicável ao contrato: o Regulamento Roma I, com prioridade à escolha das partes. Terceiro, se houver sentença estrangeira, o seu reconhecimento em Portugal.',
+        'As regras internas do CC só intervêm fora do âmbito dos regulamentos. A remissão para uma lei estrangeira abrange o seu direito material, salvo regras próprias sobre reenvio (art. 16.º do CC).']]
+  ],
+  metodo: [
+    ['A situação é internacional?', 'Contacto com mais de uma ordem jurídica.'],
+    ['Que tribunal é competente?', 'Bruxelas I bis ou CPC.'],
+    ['Que lei se aplica?', 'Regulamentos ou CC.'],
+    ['Há decisão estrangeira a reconhecer?', 'Reconhecimento.'],
+    ['Fontes em conflito', 'Prevalência do direito da União.']
+  ],
+  sintese: [
+    'DIP regula situações privadas internacionais.',
+    'Três problemas: lei aplicável, competência, reconhecimento.',
+    'Fontes internas, convencionais e europeias.',
+    'Regra de conflitos remete para outra lei.',
+    'Equiparação dos estrangeiros aos nacionais.'
+  ]
+};
+
+if (GUIAS.dipr.regra) GUIAS.dipr.regra.aprof = {
+  enq: [
+    'A regra de conflitos tem uma estrutura própria: um conceito-quadro, que delimita a matéria (por exemplo, «relações entre cônjuges»), e um elemento de conexão, que liga essa matéria a uma ordem jurídica (por exemplo, a nacionalidade comum). Conhecer esta estrutura é essencial para resolver qualquer hipótese.'
+  ],
+  sec: [
+    ['Tipos de conexão', [
+      'As conexões podem ser pessoais (nacionalidade, residência habitual), reais (lugar da situação da coisa, art. 46.º do CC), ou ligadas a factos (lugar da celebração, lugar do dano) e à vontade das partes. Podem ser simples, subsidiárias (em cascata, como no art. 52.º do CC), alternativas (para favorecer a validade, como na forma, art. 36.º do CC) ou cumulativas.'
+    ]],
+    ['Conflito móvel e normas de aplicação imediata', [
+      'Quando o elemento de conexão muda no tempo (alguém muda de nacionalidade), põe-se o conflito móvel; a lei resolve-o muitas vezes fixando o momento relevante, como a lei da nacionalidade ao tempo do casamento para o regime de bens (art. 53.º do CC (n.º 1)).',
+      'As normas de aplicação imediata aplicam-se qualquer que seja a lei designada pela regra de conflitos, por protegerem interesses públicos fundamentais (art. 9.º do Regulamento Roma I).'
+    ]]
+  ],
+  contr: [
+    ['Regras de conflitos bilaterais ou unilaterais?', [
+      'As regras bilaterais podem designar a lei do foro ou uma lei estrangeira; as unilaterais apenas delimitam o âmbito da lei do foro. O sistema português é essencialmente bilateral, mas as normas de aplicação imediata introduzem uma lógica unilateral. Discute-se se o foro deve atender a normas imperativas de terceiros Estados.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'No art. 46.º do CC, qual é o conceito-quadro e qual a conexão?',
+      ['O conceito-quadro abrange a posse, a propriedade e os outros direitos sobre coisas; a conexão é o sítio onde a coisa se encontra.']],
+    ['Intermédio', 'Que tipo de conexão consagra o art. 52.º do CC?',
+      ['Uma conexão subsidiária, em cascata: nacionalidade comum, depois residência habitual comum, depois a lei mais estreitamente conexa com a vida familiar.']],
+    ['Exame', 'Bruno e Clara, ambos brasileiros, casaram no Brasil; depois naturalizaram-se portugueses. Discutem o regime de bens. Que lei se aplica?',
+      ['Para o regime de bens conta a nacionalidade que ambos tinham quando casaram (art. 53.º do CC (n.º 1)): a lei brasileira. A naturalização posterior não altera a lei aplicável, porque o legislador fixou o momento relevante, resolvendo o conflito móvel.',
+        'Deve, porém, verificar-se se o casamento é abrangido pelo Regulamento (UE) 2016/1103, que só abrange casamentos (ou escolhas de lei) posteriores a 29/1/2019.']]
+  ],
+  metodo: [
+    ['Identificar o conceito-quadro', 'Que matéria está em causa?'],
+    ['Identificar o elemento de conexão', 'Nacionalidade, residência, lugar.'],
+    ['Que tipo de conexão?', 'Simples, subsidiária, alternativa, cumulativa.'],
+    ['Há conflito móvel?', 'Momento relevante.'],
+    ['Há normas de aplicação imediata?', 'Art. 9.º do Regulamento Roma I.']
+  ],
+  sintese: [
+    'Conceito-quadro mais elemento de conexão.',
+    'Conexões pessoais, reais, factuais e voluntárias.',
+    'Conexões subsidiárias, alternativas e cumulativas.',
+    'Conflito móvel resolvido fixando o momento.',
+    'Normas de aplicação imediata.'
+  ]
+};
+
+if (GUIAS.dipr.qualif) GUIAS.dipr.qualif.aprof = {
+  enq: [
+    'A qualificação consiste em determinar em que conceito-quadro cabe uma questão, e portanto que regra de conflitos se aplica. O art. 15.º do CC dá a chave: a lei designada só é chamada quanto às regras que, atendendo ao que dispõem e ao papel que cumprem, pertencem ao instituto visado pela regra de conflitos.'
+  ],
+  sec: [
+    ['O método do art. 15.º do CC', [
+      'A qualificação faz-se em dois tempos: primeiro, interpreta-se o conceito-quadro da regra de conflitos portuguesa de forma autónoma; depois, procura-se na lei designada as normas que, pelo seu conteúdo e função, correspondem a esse conceito. Não basta a etiqueta que a lei estrangeira dá às suas normas.'
+    ]],
+    ['Conflitos de qualificações', [
+      'Pode acontecer que nenhuma lei chamada tenha normas que caibam no conceito (conflito negativo) ou que duas leis se considerem competentes para o mesmo problema (conflito positivo). A doutrina portuguesa resolve estes casos com critérios de hierarquia entre estatutos ou, em último caso, por adaptação.'
+    ]]
+  ],
+  contr: [
+    ['O direito do cônjuge sobrevivo é sucessório ou matrimonial?', [
+      'Exemplo clássico: um sistema protege o viúvo pelo regime de bens, outro pela sucessão. Aplicando lei diferente a cada matéria, o viúvo pode receber duas vezes ou nada. A doutrina discute se deve prevalecer o estatuto sucessório (art. 62.º do CC) ou o matrimonial (art. 53.º do CC), recorrendo muitas vezes à adaptação.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Que artigo do CC rege a qualificação?',
+      ['O art. 15.º do CC.']],
+    ['Intermédio', 'Uma lei estrangeira chama «processual» à regra que fixa o prazo de prescrição. O juiz português deve tratá-la como processual?',
+      ['Não necessariamente: atende-se ao conteúdo e função da norma (art. 15.º do CC). Uma regra de prescrição extingue o direito, integrando-se no regime da obrigação, e aplica-se se essa lei regular o contrato.']],
+    ['Exame', 'Daniel, nacional do país X, casado em regime de separação segundo a lei X, morre com última residência habitual no país Y. Pela lei X, o viúvo é protegido por meação; pela lei Y, só pela sucessão. Que problema surge?',
+      ['O regime de bens rege-se por uma lei e a sucessão por outra (pelo Regulamento das sucessões, a da última residência habitual, art. 21.º). Nenhuma confere ao viúvo proteção: X remete para a sucessão, Y para o regime de bens. É um conflito negativo de qualificações.',
+        'A solução passa pela adaptação: o juiz pode corrigir o resultado, por exemplo aplicando a norma de proteção de uma das leis, para respeitar o fim comum de ambas, que é proteger o cônjuge sobrevivo.']]
+  ],
+  metodo: [
+    ['Interpretar o conceito-quadro', 'Com autonomia.'],
+    ['Procurar as normas na lei designada', 'Conteúdo e função (art. 15.º do CC).'],
+    ['Há conflito de qualificações?', 'Positivo ou negativo.'],
+    ['Critério de solução', 'Hierarquia ou adaptação.'],
+    ['Verificar o resultado', 'Coerência material.']
+  ],
+  sintese: [
+    'Qualificação: encaixar a questão no conceito-quadro.',
+    'Art. 15.º do CC: conteúdo e função.',
+    'Irrelevância da etiqueta estrangeira.',
+    'Conflitos positivos e negativos.',
+    'Adaptação como remédio.'
+  ]
+};
+
+if (GUIAS.dipr.reenvio) GUIAS.dipr.reenvio.aprof = {
+  enq: [
+    'Em regra, a remissão para uma lei estrangeira abrange só o seu direito material (art. 16.º do CC). Mas pode acontecer que o DIP dessa lei remeta para outra; o CC admite, em certas condições, seguir essa remissão: é o reenvio.'
+  ],
+  sec: [
+    ['Transmissão e retorno', [
+      'Há transmissão quando a lei designada remete para uma terceira lei e esta se considera competente: aplica-se o direito interno desta (art. 17.º do CC (n.º 1)). Há retorno quando a lei designada devolve para o direito português: aplica-se o direito interno português (art. 18.º do CC (n.º 1)).',
+      'No estatuto pessoal há restrições: a transmissão cessa se o interessado residir em Portugal ou num país que considere competente a lei da nacionalidade (art. 17.º do CC (n.º 2)); o retorno só opera se o interessado residir em Portugal ou se a lei da residência também considerar competente a lei portuguesa (art. 18.º do CC (n.º 2)).'
+    ]],
+    ['Limites gerais', [
+      'O reenvio é afastado sempre que levaria a invalidar ou privar de efeitos um negócio que a remissão material manteria de pé, ou a tornar ilegítimo um estado que de outro modo o não seria (art. 19.º do CC (n.º 1)), nem quando a lei foi escolhida pelas partes (n.º 2). Os regulamentos europeus excluem, em regra, o reenvio; o das sucessões admite-o em casos limitados (art. 34.º do Regulamento das sucessões).'
+    ]]
+  ],
+  contr: [
+    ['O reenvio é uma técnica útil ou uma complicação?', [
+      'A favor, invoca-se a harmonia de decisões: decide-se como decidiria a lei designada. Contra, aponta-se a incerteza e o risco de remissões circulares. O CC adota uma posição intermédia, aceitando o reenvio só quando promove a harmonia e não prejudica a validade dos atos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual a regra geral sobre a referência à lei estrangeira?',
+      ['Remete apenas para o direito interno dessa lei, salvo preceito em contrário (art. 16.º do CC).']],
+    ['Intermédio', 'Um contrato submetido por escolha das partes à lei de um país cujo DIP remete para outra lei. Há reenvio?',
+      ['Não: o reenvio cessa quando a lei foi designada pelos interessados (art. 19.º do CC (n.º 2)).']],
+    ['Exame', 'Eva, nacional do país A, com residência habitual em Portugal, morreu antes de 2015 deixando bens em Portugal. O DIP de A manda aplicar à sucessão a lei do domicílio (portuguesa). Que lei se aplica?',
+      ['Sendo a sucessão anterior à aplicação do Regulamento das sucessões, aplica-se o CC: a lei pessoal ao tempo do óbito (art. 62.º do CC), ou seja, a lei de A. Como o DIP de A devolve para a lei portuguesa, há retorno (art. 18.º do CC (n.º 1)).',
+        'Tratando-se de estatuto pessoal, o retorno só opera se a interessada residir em Portugal (art. 18.º do CC (n.º 2)), o que se verifica. Aplica-se o direito sucessório interno português, salvo se daí resultar invalidade de um testamento que seria válido pela lei de A (art. 19.º do CC (n.º 1)).']]
+  ],
+  metodo: [
+    ['Qual a lei designada?', 'Art. 16.º do CC.'],
+    ['O DIP dessa lei remete para outra?', 'Transmissão ou retorno.'],
+    ['Requisitos do reenvio', 'Arts. 17.º e 18.º do CC.'],
+    ['Há limites?', 'Art. 19.º do CC.'],
+    ['Aplica-se um regulamento?', 'Em regra sem reenvio.']
+  ],
+  sintese: [
+    'Regra: referência material.',
+    'Transmissão: terceira lei que se aceita competente.',
+    'Retorno: devolução para a lei portuguesa.',
+    'Restrições no estatuto pessoal.',
+    'Favor negotii e lei escolhida excluem o reenvio.'
+  ]
+};
+
+if (GUIAS.dipr.limites) GUIAS.dipr.limites.aprof = {
+  enq: [
+    'Mesmo depois de determinada a lei aplicável, a sua aplicação pode ser afastada ou corrigida: pela ordem pública internacional, pela fraude à lei, ou por dificuldades práticas como os ordenamentos plurilegislativos e o desconhecimento do conteúdo da lei estrangeira.'
+  ],
+  sec: [
+    ['Ordem pública e fraude à lei', [
+      'Não se aplicam preceitos estrangeiros cuja aplicação ofenda os princípios fundamentais da ordem pública internacional portuguesa (art. 22.º do CC (n.º 1)); aplicam-se então as normas mais apropriadas dessa lei ou, subsidiariamente, o direito português (n.º 2). Os regulamentos exigem incompatibilidade manifesta (art. 21.º do Regulamento Roma I).',
+      'São irrelevantes as situações criadas com intuito fraudulento para fugir à lei normalmente competente (art. 21.º do CC), por exemplo uma mudança artificial de nacionalidade.'
+    ]],
+    ['Plurilegislação e prova da lei estrangeira', [
+      'Quando a lei chamada pertence a um Estado com vários sistemas jurídicos locais, cabe ao direito interno desse Estado indicar o sistema aplicável; na falta, o seu DIP e, em último caso, a residência habitual (art. 20.º do CC (n.os 1 e 2)). A lei estrangeira interpreta-se segundo o seu próprio sistema (art. 23.º do CC (n.º 1)); o tribunal deve procurar conhecê-la oficiosamente (art. 348.º do CC (n.º 1)) e, sendo impossível, recorre à lei subsidiariamente competente (art. 23.º do CC (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['A ordem pública atende ao resultado ou à norma?', [
+      'A doutrina dominante entende que a ordem pública controla o resultado concreto da aplicação da lei estrangeira, não a norma em abstrato. Uma lei que admite poligamia pode ser afastada quanto à celebração em Portugal, mas aceitar-se o direito a alimentos de uma segunda mulher. A intensidade varia com a ligação do caso a Portugal.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma lei estrangeira proíbe o casamento por diferença de religião. Aplica-se em Portugal?',
+      ['Não: viola os princípios fundamentais da ordem pública internacional, designadamente a liberdade religiosa e a igualdade (art. 22.º do CC (n.º 1)).']],
+    ['Intermédio', 'Um americano é chamado a título de lei pessoal. Qual dos direitos estaduais se aplica?',
+      ['O que for indicado pelo direito interlocal dos EUA; na falta, pelo seu DIP; em último caso, a lei da residência habitual (art. 20.º do CC).']],
+    ['Exame', 'Fábio, português, naturaliza-se num país que permite o divórcio por mero repúdio unilateral, só para se divorciar rapidamente da mulher, que vive em Portugal. Analise.',
+      ['A mudança de nacionalidade pode constituir fraude à lei, se feita com o intuito de evitar a lei normalmente competente (art. 21.º do CC), sendo então irrelevante.',
+        'Ainda que não se prove a fraude, o repúdio unilateral sem garantias para a mulher ofende a igualdade entre cônjuges, princípio fundamental da ordem pública internacional (art. 22.º do CC). Note-se que, em matéria de divórcio, Portugal aplica o Regulamento Roma III, que tem regra própria contra leis discriminatórias.']]
+  ],
+  metodo: [
+    ['A aplicação ofende a ordem pública?', 'Art. 22.º do CC.'],
+    ['Há fraude à lei?', 'Art. 21.º do CC.'],
+    ['Estado plurilegislativo?', 'Art. 20.º do CC.'],
+    ['Conteúdo da lei estrangeira', 'Arts. 23.º e 348.º do CC.'],
+    ['Lei subsidiária', 'Art. 23.º do CC (n.º 2).']
+  ],
+  sintese: [
+    'Ordem pública internacional afasta resultados intoleráveis.',
+    'Fraude à lei: manipulação da conexão.',
+    'Plurilegislação: direito interlocal decide.',
+    'Conhecimento oficioso da lei estrangeira.',
+    'Lei subsidiária se o conteúdo for desconhecido.'
+  ]
+};
+
+if (GUIAS.dipr.pessoal) GUIAS.dipr.pessoal.aprof = {
+  enq: [
+    'O estado das pessoas, a capacidade, as relações de família e as sucessões regem-se pela lei pessoal (art. 25.º do CC). No sistema português, a lei pessoal é a da nacionalidade, com correções. Os regulamentos europeus têm vindo a substituí-la pela residência habitual em várias matérias.'
+  ],
+  sec: [
+    ['Pessoas singulares e coletivas', [
+      'A lei pessoal é a da nacionalidade (art. 31.º do CC (n.º 1)), mas reconhecem-se os negócios celebrados no país da residência habitual segundo a lei desse país, se esta se considerar competente (n.º 2). Para os apátridas, vale a residência habitual (art. 32.º do CC (n.º 1)). Quem já era maior não deixa de o ser por mudar de lei pessoal (art. 29.º do CC).',
+      'Para a pessoa coletiva conta o Estado onde a administração está realmente sediada (art. 33.º do CC (n.º 1)), que regula a capacidade, os órgãos, a responsabilidade e a extinção (n.º 2).'
+    ]],
+    ['Casamento', [
+      'A capacidade para casar rege-se pela lei pessoal de cada nubente (art. 49.º do CC); a forma, pela lei do lugar da celebração (art. 50.º do CC), com alternativas consulares (art. 51.º do CC). As relações entre cônjuges regem-se pela lei nacional comum; na falta, pela residência habitual comum e, depois, pela lei mais estreitamente conexa (art. 52.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['Nacionalidade ou residência habitual?', [
+      'A nacionalidade dá estabilidade e liga a pessoa à sua cultura jurídica; a residência habitual reflete o meio onde a pessoa vive e favorece a integração. Os regulamentos europeus optaram pela residência, deixando a nacionalidade como possibilidade de escolha. Discute-se se o CC deveria seguir a mesma tendência.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual a lei pessoal de uma sociedade com sede estatutária em Malta mas administrada em Lisboa?',
+      ['A portuguesa, por ser cá que a administração funciona efetivamente (art. 33.º do CC (n.º 1)).']],
+    ['Intermédio', 'Gil, cuja lei nacional fixa a maioridade aos 21, adquiriu a maioridade aos 18 segundo a lei pessoal anterior. Perde-a?',
+      ['Não: a maioridade obtida ao abrigo da lei anterior mantém-se (art. 29.º do CC).']],
+    ['Exame', 'Hana, japonesa, e Igor, ucraniano, residem habitualmente no Porto. Discutem os deveres conjugais. Que lei se aplica?',
+      ['Não têm nacionalidade comum; aplica-se a lei da residência habitual comum (art. 52.º do CC (n.º 2)), que é a portuguesa.',
+        'Se mudassem de residência, a lei aplicável às relações pessoais poderia mudar também, porque o art. 52.º do CC não fixa um momento. Já quanto ao regime de bens, rege o art. 53.º do CC ou o Regulamento (UE) 2016/1103, conforme a data do casamento.']]
+  ],
+  metodo: [
+    ['A matéria pertence ao estatuto pessoal?', 'Art. 25.º do CC.'],
+    ['Qual a lei pessoal?', 'Arts. 31.º a 33.º do CC.'],
+    ['Há correção pela residência?', 'Art. 31.º do CC (n.º 2).'],
+    ['Casamento: capacidade e forma', 'Arts. 49.º a 51.º do CC.'],
+    ['Relações entre cônjuges', 'Art. 52.º do CC.']
+  ],
+  sintese: [
+    'Lei pessoal rege estado, capacidade, família e sucessões.',
+    'Nacionalidade, com correções.',
+    'Apátridas: residência habitual.',
+    'Pessoas coletivas: sede efetiva.',
+    'Casamento: lei pessoal para capacidade, lugar para forma.'
+  ]
+};
+
+if (GUIAS.dipr.romai) GUIAS.dipr.romai.aprof = {
+  enq: [
+    'O Regulamento Roma I indica que lei rege os contratos civis e comerciais com elementos internacionais. Tem aplicação universal, podendo designar a lei de um Estado terceiro, e afasta, no seu âmbito, os arts. 41.º e 42.º do CC.'
+  ],
+  sec: [
+    ['Escolha de lei', [
+      'Em primeiro lugar vale a lei que as partes tenham escolhido; essa escolha pode ser expressa ou resultar claramente do contrato ou das circunstâncias, e pode abranger todo o contrato ou só uma parte (art. 3.º do Regulamento Roma I (n.º 1)). As partes podem alterar a escolha a todo o tempo (n.º 2). Se todos os elementos estiverem num só país, a escolha não afasta as suas normas imperativas.'
+    ]],
+    ['Na falta de escolha', [
+      'O art. 4.º do Regulamento Roma I fixa critérios por tipo de contrato: na compra e venda de mercadorias, a residência habitual do vendedor; na prestação de serviços, a do prestador; nos contratos sobre imóveis, a lei da situação, entre outros. Nos restantes, vale a lei da parte que realiza a prestação característica, com cláusula de exceção a favor da lei manifestamente mais estreitamente conexa.',
+      'As normas de aplicação imediata do foro prevalecem sempre (art. 9.º do Regulamento Roma I); a lei designada só é afastada por ordem pública se for manifestamente incompatível (art. 21.º do Regulamento Roma I).'
+    ]]
+  ],
+  contr: [
+    ['As partes podem escolher a lex mercatoria?', [
+      'O Regulamento refere a escolha de uma «lei» estatal; a escolha de princípios não estatais (como os Princípios UNIDROIT) vale apenas como incorporação no contrato, dentro dos limites da lei aplicável. A arbitragem tem mais margem para aplicar regras não estatais.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma empresa espanhola vende vinho a uma portuguesa sem escolher lei. Que lei se aplica?',
+      ['A da residência habitual do vendedor, a espanhola (art. 4.º do Regulamento Roma I (n.º 1, alínea a))).']],
+    ['Intermédio', 'As partes escolheram a lei inglesa e, depois, durante o litígio, acordaram aplicar a lei portuguesa. Pode ser?',
+      ['Sim: a escolha pode ser alterada a todo o tempo (art. 3.º do Regulamento Roma I (n.º 2)), sem prejuízo de direitos de terceiros.']],
+    ['Exame', 'A Jota, Lda., de Braga, contrata uma consultora sediada em Paris para um estudo a realizar em Portugal. Não escolheram lei. Que lei se aplica?',
+      ['É uma prestação de serviços: aplica-se a lei da residência habitual do prestador, a francesa (art. 4.º do Regulamento Roma I (n.º 1, alínea b))).',
+        'Só a cláusula de exceção poderia afastá-la, se o contrato tivesse conexão manifestamente mais estreita com Portugal; o facto de o estudo se realizar cá não basta, em regra. Se alguma norma portuguesa for de aplicação imediata, aplica-se em qualquer caso (art. 9.º do Regulamento Roma I).']]
+  ],
+  metodo: [
+    ['O contrato cabe no âmbito do Regulamento?', 'Matéria civil e comercial.'],
+    ['Houve escolha de lei?', 'Art. 3.º do Regulamento Roma I.'],
+    ['Na falta, qual o tipo de contrato?', 'Art. 4.º do Regulamento Roma I.'],
+    ['É contrato com parte fraca?', 'Art. 6.º, art. 7.º e art. 8.º do Regulamento Roma I.'],
+    ['Normas imperativas e ordem pública', 'Arts. 9.º e 21.º do Regulamento Roma I.']
+  ],
+  sintese: [
+    'Roma I rege a lei dos contratos.',
+    'Liberdade de escolha expressa ou tácita.',
+    'Critérios supletivos por tipo de contrato.',
+    'Prestação característica e cláusula de exceção.',
+    'Normas de aplicação imediata e ordem pública.'
+  ]
+};
+
+if (GUIAS.dipr.romaii) GUIAS.dipr.romaii.aprof = {
+  enq: [
+    'O Regulamento Roma II determina a lei aplicável às obrigações extracontratuais: responsabilidade civil, enriquecimento sem causa, gestão de negócios e culpa na formação dos contratos. No seu âmbito afasta o art. 45.º do CC.'
+  ],
+  sec: [
+    ['Regra geral', [
+      'Vale a lei do Estado em que o dano se produz, independentemente de onde ocorreu o país do facto gerador e o das consequências indiretas (art. 4.º do Regulamento Roma II (n.º 1)). Se o responsável e o lesado tiverem residência habitual no mesmo país, aplica-se a lei desse país (n.º 2). Uma cláusula de exceção permite aplicar a lei manifestamente mais estreitamente conexa (n.º 3).'
+    ]],
+    ['Escolha e regimes especiais', [
+      'As partes podem escolher a lei por acordo posterior ao facto ou, se todas exercerem atividade económica, por acordo livremente negociado anterior ao facto (art. 14.º do Regulamento Roma II (n.º 1)). Há regras especiais para a responsabilidade por produtos (art. 5.º do Regulamento Roma II), concorrência desleal, danos ambientais e outras. As normas imperativas do foro prevalecem (art. 16.º do Regulamento Roma II).'
+    ]]
+  ],
+  contr: [
+    ['O CC continua a aplicar-se à responsabilidade extracontratual?', [
+      'Só fora do âmbito do Regulamento, por exemplo quanto à violação da privacidade e dos direitos de personalidade, expressamente excluída. Aí o art. 45.º do CC manda aplicar a lei do lugar da principal atividade causadora do prejuízo, com correção a favor da lei do lugar do efeito lesivo.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um acidente ocorre em Espanha entre um português e um francês. Que lei se aplica?',
+      ['A lei espanhola, do lugar do dano (art. 4.º do Regulamento Roma II (n.º 1)), salvo exceção.']],
+    ['Intermédio', 'E se ambos os envolvidos residirem habitualmente em Portugal?',
+      ['Aplica-se a lei portuguesa, da residência habitual comum (art. 4.º do Regulamento Roma II (n.º 2)).']],
+    ['Exame', 'Uma fábrica alemã produz um aparelho vendido em Portugal a Luísa, residente em Coimbra, que é ferida em Itália durante as férias. Que lei se aplica?',
+      ['Trata-se de dano causado por produto, com regra especial (art. 5.º do Regulamento Roma II): aplica-se a lei da residência habitual do lesado se o produto aí tiver sido comercializado. Sendo Portugal o país de residência e comercialização, aplica-se a lei portuguesa.',
+        'O fabricante pode afastar essa lei se não pudesse prever a comercialização do produto em Portugal. As partes podem ainda escolher a lei após o dano (art. 14.º do Regulamento Roma II).']]
+  ],
+  metodo: [
+    ['A obrigação é extracontratual?', 'Âmbito de Roma II.'],
+    ['Há escolha de lei?', 'Art. 14.º do Regulamento Roma II.'],
+    ['Há regime especial?', 'Produtos, concorrência, ambiente.'],
+    ['Regra geral', 'Art. 4.º do Regulamento Roma II.'],
+    ['Normas imperativas do foro', 'Art. 16.º do Regulamento Roma II.']
+  ],
+  sintese: [
+    'Roma II rege obrigações extracontratuais.',
+    'Lei do lugar do dano.',
+    'Residência habitual comum prevalece.',
+    'Escolha de lei limitada.',
+    'Regimes especiais, como produtos.'
+  ]
+};
+
+if (GUIAS.dipr.compet) GUIAS.dipr.compet.aprof = {
+  enq: [
+    'A competência internacional determina se os tribunais portugueses podem julgar um litígio internacional. Em matéria civil e comercial aplica-se o Regulamento Bruxelas I bis quando o réu tem domicílio num Estado-Membro; fora disso, as regras do CPC.'
+  ],
+  sec: [
+    ['Bruxelas I bis', [
+      'A regra geral é o domicílio do réu: quem está domiciliado num Estado-Membro deve ser demandado nos tribunais desse Estado, qualquer que seja a nacionalidade (art. 4.º do Regulamento Bruxelas I bis (n.º 1)). Há foros especiais alternativos, como, em matéria contratual, o lugar de cumprimento da obrigação, e, na extracontratual, o lugar do facto danoso (art. 7.º do Regulamento Bruxelas I bis).',
+      'Certas matérias são de competência exclusiva, como os direitos reais sobre imóveis, atribuídos aos tribunais do lugar do imóvel (art. 24.º do Regulamento Bruxelas I bis). As partes podem eleger o foro, com competência em regra exclusiva (art. 25.º do Regulamento Bruxelas I bis (n.º 1)).'
+    ]],
+    ['Regras internas', [
+      'Fora do Regulamento, os tribunais portugueses são competentes segundo critérios de coincidência com a competência territorial, de causalidade e de necessidade (art. 62.º do CPC). Há competência exclusiva, por exemplo, para direitos reais sobre imóveis situados em Portugal (art. 63.º do CPC). As partes podem celebrar pacto de jurisdição (art. 94.º do CPC).'
+    ]]
+  ],
+  contr: [
+    ['Como se determina o lugar de cumprimento?', [
+      'Para a compra e venda e a prestação de serviços, o Regulamento fixa autonomamente o lugar da entrega ou da prestação. Para os restantes contratos, atende-se ao lugar de cumprimento da obrigação em litígio segundo a lei aplicável, o que gera dificuldades e jurisprudência abundante do Tribunal de Justiça.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma empresa portuguesa quer demandar um devedor domiciliado em Itália. Onde?',
+      ['Em regra, em Itália (art. 4.º do Regulamento Bruxelas I bis (n.º 1)), salvo foro especial ou pacto.']],
+    ['Intermédio', 'O litígio diz respeito à propriedade de uma casa em Faro, entre dois alemães. Que tribunal?',
+      ['Os tribunais portugueses, com competência exclusiva (art. 24.º do Regulamento Bruxelas I bis, ponto 1)).']],
+    ['Exame', 'A Mar Alto, Lda., de Aveiro, vendeu peças a uma empresa belga, com entrega em Antuérpia. Não foram pagas. A Mar Alto quer demandar em Portugal. Pode?',
+      ['O réu está domiciliado na Bélgica, onde pode ser sempre demandado (art. 4.º do Regulamento Bruxelas I bis). Em alternativa, em matéria contratual, pode demandar no lugar onde os bens foram ou deviam ser entregues, Antuérpia (art. 7.º do Regulamento Bruxelas I bis, ponto 1)).',
+        'Não há, assim, foro em Portugal, salvo se as partes tiverem celebrado pacto de jurisdição a favor dos tribunais portugueses (art. 25.º do Regulamento Bruxelas I bis) ou se o réu comparecer sem arguir a incompetência.']]
+  ],
+  metodo: [
+    ['Aplica-se o Regulamento?', 'Matéria e domicílio do réu.'],
+    ['Há competência exclusiva?', 'Art. 24.º do Regulamento Bruxelas I bis.'],
+    ['Há pacto de jurisdição?', 'Art. 25.º do Regulamento Bruxelas I bis.'],
+    ['Foro geral e especiais', 'Arts. 4.º e 7.º do Regulamento Bruxelas I bis.'],
+    ['Fora do Regulamento', 'Arts. 62.º, 63.º e 94.º do CPC.']
+  ],
+  sintese: [
+    'Regra geral: domicílio do réu.',
+    'Foros especiais: contrato e facto danoso.',
+    'Competências exclusivas.',
+    'Pactos de jurisdição.',
+    'CPC fora do âmbito europeu.'
+  ]
+};
+
+if (GUIAS.dipr.reconh) GUIAS.dipr.reconh.aprof = {
+  enq: [
+    'Uma sentença estrangeira só produz efeitos em Portugal se for reconhecida. Entre Estados-Membros da UE, o reconhecimento é automático; fora deles, exige-se, em regra, revisão e confirmação pelo tribunal da Relação.'
+  ],
+  sec: [
+    ['Regime europeu', [
+      'Uma decisão de um Estado-Membro vale nos restantes sem necessidade de qualquer procedimento (art. 36.º do Regulamento Bruxelas I bis (n.º 1)) e têm força executiva sem necessidade de declaração de executoriedade. O interessado pode pedir a recusa com fundamentos limitados: ordem pública manifesta, falta de citação em tempo útil do réu revel, inconciliabilidade com outra decisão e violação de certas regras de competência protetivas ou exclusivas (art. 45.º do Regulamento Bruxelas I bis (n.º 1)).'
+    ]],
+    ['Revisão e confirmação no CPC', [
+      'O pedido corre na Relação do domicílio da pessoa contra quem se quer fazer valer a sentença (art. 979.º do CPC). A confirmação exige: autenticidade e inteligibilidade, trânsito em julgado, competência do tribunal estrangeiro não provocada em fraude e fora da competência exclusiva portuguesa, ausência de litispendência ou caso julgado, citação regular e contraditório, e compatibilidade com a ordem pública internacional (art. 980.º do CPC).',
+      'A revisão é formal: o tribunal não reaprecia o mérito. Mas a parte portuguesa vencida pode alegar que o resultado lhe seria mais favorável se aplicado o direito português, quando este fosse o competente (art. 983.º do CPC (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['A revisão formal é suficiente?', [
+      'A revisão formal favorece a circulação das decisões, mas pode deixar passar decisões injustas. O privilégio da nacionalidade do art. 983.º, n.º 2, do CPC é criticado por discriminar com base na nacionalidade e contrariar a confiança internacional.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma sentença francesa de condenação em dinheiro pode ser executada em Portugal sem revisão?',
+      ['Sim: no âmbito do Regulamento Bruxelas I bis é reconhecida sem formalidades e executória sem declaração prévia (art. 36.º do Regulamento Bruxelas I bis).']],
+    ['Intermédio', 'Que tribunal confirma uma sentença brasileira de divórcio?',
+      ['O tribunal da Relação da área do domicílio do requerido (art. 979.º do CPC).']],
+    ['Exame', 'Nuno obteve no país Z, fora da UE, uma sentença contra Olívia, portuguesa, sem que esta tivesse sido citada. Quer executá-la em Portugal. Analise.',
+      ['Tem de pedir a revisão e confirmação ao tribunal da Relação (art. 979.º do CPC). Falta um requisito essencial: a citação regular e o respeito do contraditório (art. 980.º do CPC). Olívia pode impugnar com esse fundamento (art. 983.º do CPC (n.º 1)).',
+        'Se o direito português fosse o competente, Olívia poderia ainda alegar que o resultado lhe seria mais favorável segundo a lei portuguesa (art. 983.º do CPC (n.º 2)). A confirmação deve ser recusada.']]
+  ],
+  metodo: [
+    ['A decisão vem de Estado-Membro?', 'Bruxelas I bis ou outro regulamento.'],
+    ['Se sim: reconhecimento automático', 'Art. 36.º do Regulamento Bruxelas I bis.'],
+    ['Fundamentos de recusa', 'Art. 45.º do Regulamento Bruxelas I bis.'],
+    ['Se não: revisão e confirmação', 'Arts. 979.º e 980.º do CPC.'],
+    ['Impugnação', 'Art. 983.º do CPC.']
+  ],
+  sintese: [
+    'Reconhecimento automático na UE.',
+    'Recusa por fundamentos limitados.',
+    'Revisão e confirmação na Relação.',
+    'Revisão formal, sem reapreciação do mérito.',
+    'Privilégio da nacionalidade.'
+  ]
+};
+
+/* Matéria aprofundada — Direito Internacional Privado (parte 2). Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.dipr = GUIAS.dipr || {};
+
+if (GUIAS.dipr.parte) GUIAS.dipr.parte.aprof = {
+  enq: [
+    'Nos contratos com uma parte estruturalmente mais fraca — consumidores, trabalhadores, tomadores de seguro — o DIP europeu corrige a autonomia da vontade, tanto na lei aplicável (Roma I) como no tribunal competente (Bruxelas I bis). A ideia é evitar que a parte forte imponha uma lei ou um foro que privem a outra da proteção com que conta.'
+  ],
+  sec: [
+    ['Lei aplicável', [
+      'O contrato de consumo rege-se pela lei da residência habitual do consumidor, desde que o profissional exerça ou dirija a sua atividade para esse país (art. 6.º do Regulamento Roma I (n.º 1)); as partes podem escolher outra lei, mas sem privar o consumidor da proteção das normas imperativas da lei da sua residência. O contrato de trabalho pode ter lei escolhida, sem afastar a proteção imperativa da lei que, sem escolha, se aplicaria — em regra a do país onde, ou a partir do qual, o trabalho é habitualmente prestado (art. 8.º do Regulamento Roma I (n.os 1 e 2)). Os seguros têm regime próprio (art. 7.º do Regulamento Roma I).'
+    ]],
+    ['Competência', [
+      'O consumidor pode demandar o profissional no domicílio deste ou no seu próprio domicílio, mas só pode ser demandado no Estado do seu domicílio (art. 18.º do Regulamento Bruxelas I bis (n.os 1 e 2)). O trabalhador pode acionar o empregador onde este tem domicílio ou no lugar onde habitualmente trabalha (art. 21.º do Regulamento Bruxelas I bis), e só pode ser demandado no seu domicílio. Os pactos de jurisdição só valem se posteriores ao litígio ou se alargarem as opções da parte fraca (art. 23.º do Regulamento Bruxelas I bis). O segurador pode ser demandado no domicílio do tomador (art. 11.º do Regulamento Bruxelas I bis (n.º 1, alínea b))).'
+    ]]
+  ],
+  contr: [
+    ['Quando é que um site «dirige» a atividade para um país?', [
+      'O Tribunal de Justiça tem atendido a indícios como a língua, a moeda, o domínio de internet, os contactos telefónicos com indicativo internacional e a menção de clientes de vários países. A mera acessibilidade do site não basta. A questão é decisiva no comércio eletrónico.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um consumidor português compra online a uma loja alemã que vende para Portugal em português. Onde pode demandar?',
+      ['Em Portugal, no seu domicílio, ou na Alemanha (art. 18.º do Regulamento Bruxelas I bis (n.º 1)).']],
+    ['Intermédio', 'O contrato de trabalho de um português que trabalha em Lisboa escolhe a lei inglesa. É válida a escolha?',
+      ['É válida, mas não pode privar o trabalhador da proteção das normas imperativas portuguesas, que seriam aplicáveis na falta de escolha (art. 8.º do Regulamento Roma I (n.º 1)).']],
+    ['Exame', 'Paula, residente em Setúbal, contratou online, a uma empresa irlandesa que publicita em Portugal, um serviço de streaming. As condições gerais escolhem a lei irlandesa e os tribunais de Dublin. Analise.',
+      ['Lei aplicável: o contrato é de consumo e a empresa dirige a atividade para Portugal; a escolha da lei irlandesa vale, mas Paula conserva a proteção das normas imperativas portuguesas (art. 6.º do Regulamento Roma I).',
+        'Competência: o pacto a favor de Dublin, anterior ao litígio e restritivo, não vale contra a consumidora (art. 19.º do Regulamento Bruxelas I bis). Paula pode demandar em Portugal (art. 18.º do Regulamento Bruxelas I bis (n.º 1)) e só pode ser demandada cá.']]
+  ],
+  metodo: [
+    ['Há parte fraca?', 'Consumidor, trabalhador, tomador de seguro.'],
+    ['Lei aplicável', 'Art. 6.º, art. 7.º e art. 8.º do Regulamento Roma I.'],
+    ['Limites à escolha', 'Normas imperativas protetoras.'],
+    ['Tribunal competente', 'Arts. 11.º, 18.º e 21.º do Regulamento Bruxelas I bis.'],
+    ['Pactos de jurisdição', 'Arts. 19.º e 23.º do Regulamento Bruxelas I bis.']
+  ],
+  sintese: [
+    'Proteção da parte fraca na lei e no foro.',
+    'Consumidor: lei e foro da sua residência.',
+    'Trabalhador: lei do lugar habitual de trabalho.',
+    'Escolha não priva de proteção imperativa.',
+    'Pactos de jurisdição restritos.'
+  ]
+};
+
+if (GUIAS.dipr.cip) GUIAS.dipr.cip.aprof = {
+  enq: [
+    'A responsabilidade por culpa na formação dos contratos situa-se entre o contrato e o delito. O Regulamento Roma II trata-a como obrigação extracontratual, mas liga-a, sempre que possível, à lei do contrato (art. 12.º do Regulamento Roma II).'
+  ],
+  sec: [
+    ['Lei aplicável à culpa in contrahendo', [
+      'Aplica-se a lei que rege o contrato, ou a que o regeria se tivesse sido celebrado (art. 12.º do Regulamento Roma II (n.º 1)). Se essa lei não puder ser determinada, recorre-se, em cascata, à lei do lugar do dano, à residência habitual comum ou à lei manifestamente mais estreitamente conexa (n.º 2). As partes podem ainda escolher a lei nos termos do art. 14.º do Regulamento Roma II.'
+    ]],
+    ['Responsabilidade extracontratual e competência', [
+      'O Regulamento abrange todas as consequências da responsabilidade, do enriquecimento sem causa, da gestão de negócios e da culpa na formação (art. 2.º do Regulamento Roma II (n.º 1)). Quanto ao tribunal, aplica-se a regra do domicílio do réu (art. 4.º do Regulamento Bruxelas I bis) e, em alternativa, o foro contratual ou o do facto danoso (art. 7.º do Regulamento Bruxelas I bis), conforme a qualificação.'
+    ]]
+  ],
+  contr: [
+    ['A rutura de negociações é matéria contratual ou extracontratual para efeitos de competência?', [
+      'O Tribunal de Justiça tem entendido que, não havendo compromisso livremente assumido, a rutura de negociações é matéria extracontratual. Mas se havia um acordo prévio (por exemplo, de exclusividade nas negociações), pode qualificar-se como contratual. A qualificação determina se se aplica o foro do lugar de cumprimento ou o do facto danoso.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Que lei rege a responsabilidade por informações falsas prestadas nas negociações de um contrato depois celebrado com lei escolhida?',
+      ['A lei do contrato (art. 12.º do Regulamento Roma II (n.º 1)).']],
+    ['Intermédio', 'As negociações foram rompidas e não se sabe que lei regeria o contrato. Que fazer?',
+      ['Recorrer aos critérios subsidiários: lugar do dano, residência habitual comum, conexão mais estreita (art. 12.º do Regulamento Roma II (n.º 2)).']],
+    ['Exame', 'A Quinta Norte, S.A., portuguesa, negociou durante meses com uma empresa holandesa a venda de cortiça; esta rompeu sem justificação. A minuta escolhia a lei portuguesa. A Quinta Norte quer indemnização.',
+      ['A culpa na formação rege-se pela lei que regeria o contrato (art. 12.º do Regulamento Roma II (n.º 1)). Havendo minuta com escolha da lei portuguesa, é a lei portuguesa (e mesmo sem escolha, numa venda de mercadorias, seria a do vendedor, também portuguesa).',
+        'Quanto ao tribunal, a regra é o domicílio da ré, nos Países Baixos (art. 4.º do Regulamento Bruxelas I bis); em alternativa, sendo a matéria extracontratual, o lugar do facto danoso (art. 7.º do Regulamento Bruxelas I bis, ponto 2)), que pode ser Portugal se o dano aí se verificou.']]
+  ],
+  metodo: [
+    ['Qualificar a responsabilidade', 'Pré-contratual, contratual ou delitual.'],
+    ['Lei do contrato (real ou hipotético)', 'Art. 12.º do Regulamento Roma II (n.º 1).'],
+    ['Critérios subsidiários', 'Art. 12.º do Regulamento Roma II (n.º 2).'],
+    ['Escolha de lei', 'Art. 14.º do Regulamento Roma II.'],
+    ['Tribunal competente', 'Arts. 4.º e 7.º do Regulamento Bruxelas I bis.']
+  ],
+  sintese: [
+    'Culpa in contrahendo como obrigação extracontratual.',
+    'Ligação à lei do contrato.',
+    'Critérios subsidiários em cascata.',
+    'Escolha de lei admitida.',
+    'Competência: domicílio ou foro especial.'
+  ]
+};
+
+if (GUIAS.dipr.capac) GUIAS.dipr.capac.aprof = {
+  enq: [
+    'A capacidade das pessoas singulares está excluída do Regulamento Roma I (art. 1.º do Regulamento Roma I (n.º 2, alínea a))) e rege-se pela lei pessoal (art. 25.º do CC). Mas, para proteger quem contrata de boa-fé, existem correções: o art. 28.º do CC e o art. 13.º do Regulamento Roma I.'
+  ],
+  sec: [
+    ['A proteção do comércio local', [
+      'Quem contrata em Portugal sendo incapaz perante a sua lei pessoal não consegue anular o negócio com essa base se, pela lei portuguesa, a pessoa fosse capaz (art. 28.º do CC (n.º 1)). A exceção não vale se a outra parte conhecia a incapacidade, nem para negócios unilaterais, de família ou de sucessões, ou de disposição de imóveis no estrangeiro (n.º 2).',
+      'No âmbito contratual europeu, quando as partes estão no mesmo país, quem é capaz pela lei desse país só pode invocar incapacidade resultante de outra lei se o outro contraente a conhecia ou a desconhecia por negligência (art. 13.º do Regulamento Roma I).'
+    ]],
+    ['Imóveis', [
+      'Para constituir ou transmitir direitos reais sobre imóveis, a capacidade segue a lei do lugar do imóvel, se esta assim o determinar; caso contrário, pela lei pessoal (art. 47.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['Qual das normas se aplica num contrato em Portugal?', [
+      'Para contratos abrangidos por Roma I, a doutrina entende que o art. 13.º do Regulamento prevalece sobre o art. 28.º do CC, que fica com âmbito residual (negócios não contratuais ou excluídos do Regulamento). As soluções diferem: o Regulamento protege também contra a negligência do contraente, enquanto o CC só exclui o conhecimento efetivo.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Que lei rege a capacidade de um estrangeiro para contratar?',
+      ['A sua lei pessoal (art. 25.º do CC; art. 31.º do CC (n.º 1)), com as correções de proteção da confiança.']],
+    ['Intermédio', 'Um jovem de 19 anos, menor segundo a sua lei nacional (maioridade aos 21), compra um carro em Lisboa. Pode anular?',
+      ['Em princípio não, se o vendedor não sabia nem devia saber da incapacidade e o contrato foi celebrado entre pessoas em Portugal (art. 13.º do Regulamento Roma I).']],
+    ['Exame', 'Rafael, nesse mesmo caso, vende em Lisboa a um amigo um imóvel que possui no seu país de origem. Depois invoca a menoridade para anular. Pode?',
+      ['O negócio de disposição de imóveis situados no estrangeiro está excluído da proteção do art. 28.º do CC (n.º 2). A capacidade rege-se pela lei da situação, se esta o determinar, ou pela lei pessoal (art. 47.º do CC), que considera Rafael menor.',
+        'Além disso, os contratos sobre direitos reais imobiliários são, quanto à capacidade, matéria fora de Roma I. Rafael pode, em princípio, invocar a incapacidade e anular, nos termos da lei aplicável.']]
+  ],
+  metodo: [
+    ['Qual a lei pessoal?', 'Arts. 25.º e 31.º do CC.'],
+    ['O contrato cabe em Roma I?', 'Art. 13.º do Regulamento Roma I.'],
+    ['Fora de Roma I', 'Art. 28.º do CC.'],
+    ['Há exceção à proteção?', 'Art. 28.º do CC (n.º 2).'],
+    ['Imóveis', 'Art. 47.º do CC.']
+  ],
+  sintese: [
+    'Capacidade pela lei pessoal.',
+    'Proteção do comércio jurídico local.',
+    'Art. 13.º do Regulamento Roma I: conhecimento ou negligência.',
+    'Art. 28.º do CC: exceções.',
+    'Imóveis: lei da situação, se o determinar.'
+  ]
+};
+
+if (GUIAS.dipr.conj) GUIAS.dipr.conj.aprof = {
+  enq: [
+    'Nas relações entre cônjuges distinguem-se as relações pessoais e o regime de bens. O CC regula ambas (arts. 52.º e 53.º do CC), mas o Regulamento (UE) 2016/1103 passou a reger o regime de bens dos casamentos (e escolhas de lei) posteriores a 29/1/2019.'
+  ],
+  sec: [
+    ['Regime do CC', [
+      'As relações pessoais regem-se pela lei nacional comum, depois pela residência habitual comum e, por fim, pela lei mais estreitamente conexa (art. 52.º do CC). O regime de bens rege-se pela lei nacional comum ao tempo do casamento; na falta, pela residência habitual comum nessa data e, depois, pela primeira residência conjugal (art. 53.º do CC (n.os 1 e 2)). Se a lei for estrangeira e um nubente residir em Portugal, podem convencionar um regime do CC (n.º 3).'
+    ]],
+    ['Regulamento (UE) 2016/1103', [
+      'Os cônjuges podem escolher a lei da residência habitual de um deles ou a lei da nacionalidade de um deles. Na falta de escolha, aplica-se a lei da primeira residência habitual comum após o casamento, depois a da nacionalidade comum e, por fim, a da conexão mais estreita. O Regulamento aplica-se apenas aos casamentos ou escolhas de lei posteriores a 29 de janeiro de 2019, mantendo-se o CC para os anteriores.'
+    ]]
+  ],
+  contr: [
+    ['Imutabilidade ou mutabilidade do estatuto patrimonial?', [
+      'O CC fixa a lei no momento do casamento, privilegiando a estabilidade. O Regulamento admite a alteração por escolha, em regra com efeitos para o futuro, e prevê, em certos casos, a aplicação da lei de uma residência posterior. Discute-se a proteção de terceiros perante estas mudanças.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Dois espanhóis casaram em 2010 em Madrid e vivem agora em Portugal. Que lei rege o regime de bens?',
+      ['A lei espanhola, nacional comum ao tempo do casamento (art. 53.º do CC (n.º 1)); o Regulamento não se aplica a casamentos anteriores a 2019.']],
+    ['Intermédio', 'Um português e uma francesa casaram em 2021 e fixaram a primeira residência em Paris, sem escolher lei. Que lei rege o regime de bens?',
+      ['Aplica-se o Regulamento (UE) 2016/1103: a lei da primeira residência habitual comum após o casamento, a francesa.']],
+    ['Exame', 'Sílvia, portuguesa, e Tom, inglês, casaram em 2015 em Londres, onde residiam. Mudaram-se para Lisboa em 2020. Querem saber que lei rege o regime de bens e os deveres conjugais.',
+      ['Regime de bens: casamento anterior a 2019, aplica-se o CC. Sem nacionalidade comum, vale a residência habitual comum à data do casamento, a lei inglesa (art. 53.º do CC (n.º 2)). Podem, porém, fazer uma escolha de lei nos termos do Regulamento, que então se aplicará.',
+        'Relações pessoais: sem nacionalidade comum, aplica-se a lei da residência habitual comum atual, a portuguesa (art. 52.º do CC (n.º 2)), que é móvel no tempo.']]
+  ],
+  metodo: [
+    ['Relações pessoais ou patrimoniais?', 'Art. 52.º ou art. 53.º do CC.'],
+    ['Data do casamento ou da escolha', 'Antes ou depois de 29/1/2019.'],
+    ['Houve escolha de lei?', 'Regulamento (UE) 2016/1103.'],
+    ['Conexões subsidiárias', 'Nacionalidade, residência, conexão estreita.'],
+    ['Possibilidade do n.º 3 do art. 53.º do CC', 'Regime do CC.']
+  ],
+  sintese: [
+    'Relações pessoais: art. 52.º do CC.',
+    'Regime de bens: art. 53.º do CC ou Regulamento.',
+    'Momento do casamento fixa a lei no CC.',
+    'Regulamento: escolha ou primeira residência comum.',
+    'Aplicação temporal a partir de 2019.'
+  ]
+};
+
+if (GUIAS.dipr.metodos) GUIAS.dipr.metodos.aprof = {
+  enq: [
+    'O método conflitual clássico, de matriz savignyana, procura para cada relação a sede onde ela se localiza. Ao seu lado convivem outros métodos: normas materiais de DIP, normas de aplicação imediata, o reconhecimento de situações e a autonomia da vontade.'
+  ],
+  sec: [
+    ['Método conflitual e alternativas', [
+      'A regra de conflitos bilateral é neutra quanto ao resultado: localiza a relação e aplica a lei designada, nacional ou estrangeira. As críticas americanas (a chamada «revolução» dos conflitos) propuseram métodos orientados para os interesses dos Estados ou para o melhor resultado material. O DIP europeu responde com cláusulas de exceção e regras protetoras.'
+    ]],
+    ['Tipos de normas', [
+      'Coexistem regras de conflitos, normas materiais especiais para situações internacionais, normas de aplicação imediata (art. 9.º do Regulamento Roma I; art. 16.º do Regulamento Roma II) e a ordem pública internacional (art. 22.º do CC). A autonomia da vontade ganhou espaço (art. 3.º do Regulamento Roma I). A lei pessoal pela nacionalidade (art. 31.º do CC) cede, nos regulamentos, à residência habitual.'
+    ]]
+  ],
+  contr: [
+    ['Reconhecimento de situações em vez de regras de conflitos?', [
+      'Alguma doutrina defende que, para situações já constituídas no estrangeiro (um nome, um casamento), deve bastar o seu reconhecimento, sem controlo da lei aplicável. O Tribunal de Justiça tem dado passos nesse sentido com base na liberdade de circulação. Os críticos temem a perda de controlo e o forum shopping.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O que caracteriza uma norma de aplicação imediata?',
+      ['Aplica-se qualquer que seja a lei designada, por proteger interesses públicos fundamentais do Estado (art. 9.º do Regulamento Roma I (n.º 1)).']],
+    ['Intermédio', 'Em que difere a ordem pública internacional de uma norma de aplicação imediata?',
+      ['A ordem pública atua depois, como limite à lei estrangeira designada (art. 22.º do CC); a norma de aplicação imediata intervém antes, impondo-se diretamente.']],
+    ['Exame', 'Um contrato de agência entre uma empresa portuguesa e um agente belga escolhe a lei suíça, que não prevê indemnização de clientela. O agente atua em Portugal. Analise os métodos em jogo.',
+      ['Pelo método conflitual, aplica-se a lei escolhida (art. 3.º do Regulamento Roma I). Porém, se as normas sobre indemnização de clientela forem consideradas de aplicação imediata, impõem-se independentemente da lei escolhida (art. 9.º do Regulamento Roma I).',
+        'Subsidiariamente, se o resultado fosse intolerável, a ordem pública manifesta poderia afastar a lei suíça (art. 21.º do Regulamento Roma I). O caso mostra a convivência entre a autonomia da vontade e as normas imperativas.']]
+  ],
+  metodo: [
+    ['Que método é pedido?', 'Conflitual ou material.'],
+    ['Há norma de aplicação imediata?', 'Art. 9.º do Regulamento Roma I.'],
+    ['Autonomia da vontade', 'Art. 3.º do Regulamento Roma I.'],
+    ['Ordem pública', 'Art. 22.º do CC.'],
+    ['Reconhecimento de situações', 'Liberdade de circulação.']
+  ],
+  sintese: [
+    'Método conflitual de localização.',
+    'Críticas e métodos alternativos.',
+    'Normas de aplicação imediata.',
+    'Autonomia da vontade em expansão.',
+    'Reconhecimento como novo método.'
+  ]
+};
+
+if (GUIAS.dipr.conexao) GUIAS.dipr.conexao.aprof = {
+  enq: [
+    'O elemento de conexão é o fator que liga a situação a uma lei. A sua concretização levanta problemas próprios: nacionalidade múltipla, conceito de residência habitual, mudança da conexão no tempo, sucessão de regras de conflitos e lacunas.'
+  ],
+  sec: [
+    ['Nacionalidade e residência habitual', [
+      'A nacionalidade é determinada pela lei do Estado em causa; em caso de dupla nacionalidade, a portuguesa prevalece, e entre estrangeiras atende-se à da residência habitual ou à mais estreitamente conexa, nos termos da Lei da Nacionalidade (art. 27.º e art. 28.º). A residência habitual é o centro efetivo da vida da pessoa, apreciado factualmente. Para apátridas, vale a residência habitual (art. 32.º do CC).'
+    ]],
+    ['Tempo, lacunas e exceção', [
+      'O conflito móvel resolve-se por fixação do momento relevante (art. 53.º do CC; art. 62.º do CC), com regras de proteção de situações adquiridas (art. 29.º do CC). A sucessão de regras de conflitos no tempo rege-se, por analogia, pelo art. 12.º do CC. Os regulamentos europeus preveem cláusulas de exceção, como a do art. 21.º do Regulamento das sucessões (n.º 2), que manda aplicar a lei manifestamente mais estreitamente conexa.'
+    ]]
+  ],
+  contr: [
+    ['A residência habitual exige intenção de permanência?', [
+      'O Tribunal de Justiça tem exigido uma integração com certa estabilidade, sem fixar um prazo mínimo, e atende à intenção apenas como um dos fatores. Em casos de pessoas com vida repartida entre países, a determinação é difícil e dá margem a litígios.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um luso-brasileiro casa em Portugal. Qual a sua lei pessoal?',
+      ['A portuguesa: em caso de concurso com a nacionalidade portuguesa, prevalece esta.']],
+    ['Intermédio', 'Um francês adquiriu a maioridade aos 18 e naturalizou-se num país em que a maioridade é aos 21. É maior?',
+      ['Sim: a maioridade obtida ao abrigo da lei anterior mantém-se (art. 29.º do CC).']],
+    ['Exame', 'Ulisses, alemão, viveu 40 anos em Munique e mudou-se para o Algarve seis meses antes de morrer, sem lá criar raízes. Que lei rege a sucessão?',
+      ['A regra é a lei da residência habitual no momento do óbito (art. 21.º do Regulamento das sucessões (n.º 1)). Seis meses podem ou não bastar para formar residência habitual, dependendo da integração.',
+        'Mesmo que a residência fosse em Portugal, a cláusula de exceção permite aplicar a lei alemã se, a título excecional, resultar claramente das circunstâncias uma relação manifestamente mais estreita com a Alemanha (art. 21.º do Regulamento das sucessões (n.º 2)).']]
+  ],
+  metodo: [
+    ['Identificar a conexão', 'Nacionalidade, residência, lugar.'],
+    ['Concretizá-la', 'Lei da Nacionalidade; residência factual.'],
+    ['Há mudança no tempo?', 'Conflito móvel.'],
+    ['Há sucessão de regras de conflitos?', 'Art. 12.º do CC.'],
+    ['Há cláusula de exceção?', 'Regulamentos europeus.']
+  ],
+  sintese: [
+    'Nacionalidade portuguesa prevalece na dupla nacionalidade.',
+    'Residência habitual como centro de vida.',
+    'Conflito móvel: momento relevante.',
+    'Proteção de situações adquiridas.',
+    'Cláusulas de exceção.'
+  ]
+};
+
+if (GUIAS.dipr.questprev) GUIAS.dipr.questprev.aprof = {
+  enq: [
+    'Muitas vezes a questão principal depende de outra (por exemplo, a sucessão do cônjuge depende da validade do casamento). Põe-se então o problema da questão prévia: que regra de conflitos a resolve? A ele juntam-se outras técnicas de articulação: adaptação, substituição e transposição.'
+  ],
+  sec: [
+    ['Questão prévia', [
+      'Há duas soluções: a conexão autónoma, que resolve a questão prévia pela regra de conflitos do foro (por exemplo, o casamento pelos arts. 49.º e 50.º do CC), e a conexão subordinada, que a resolve pelo DIP da lei que rege a questão principal. A doutrina portuguesa tende para a conexão autónoma, com exceções para garantir a harmonia internacional. Se houver sentença estrangeira sobre a questão prévia, importa o seu reconhecimento (art. 978.º do CPC).'
+    ]],
+    ['Adaptação, substituição e transposição', [
+      'A adaptação corrige contradições resultantes da aplicação de leis diferentes a aspetos de uma mesma situação (art. 15.º do CC). A substituição verifica se um ato praticado segundo uma lei pode cumprir a função exigida por outra (por exemplo, um testamento feito perante notário estrangeiro). A transposição converte um direito constituído segundo uma lei num direito equivalente noutra, como prevê o Regulamento das sucessões quanto aos direitos reais desconhecidos (art. 31.º do Regulamento das sucessões).'
+    ]]
+  ],
+  contr: [
+    ['Conexão autónoma ou subordinada?', [
+      'A conexão autónoma assegura coerência interna: o mesmo casamento é válido ou inválido para todos os efeitos. A subordinada assegura harmonia internacional com a lei que rege a questão principal. A doutrina admite desvios casuísticos, o que gera incerteza.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O que é uma questão prévia?',
+      ['Uma questão de cuja resposta depende a resolução da questão principal, como a validade de um casamento para efeitos sucessórios.']],
+    ['Intermédio', 'Um trust constituído segundo a lei inglesa sobre um imóvel em Portugal. Como tratá-lo?',
+      ['Por transposição, adaptando-o ao direito real português mais próximo, quando a lei do lugar não conhece a figura (art. 31.º do Regulamento das sucessões, em matéria sucessória).']],
+    ['Exame', 'Vasco morre com residência em França; a viúva reclama a herança. O casamento foi celebrado num país X com forma não admitida pela lei francesa. Que lei decide da validade do casamento?',
+      ['A sucessão rege-se pela lei francesa (art. 21.º do Regulamento das sucessões). A validade do casamento é questão prévia, excluída do Regulamento.',
+        'Pela conexão autónoma, um tribunal português apreciá-la-ia pelos arts. 49.º e 50.º do CC: a forma rege-se pela lei do lugar da celebração, X; sendo válido por essa lei, a viúva é cônjuge para efeitos sucessórios. Pela conexão subordinada, atender-se-ia ao DIP francês, com possível resultado diferente.']]
+  ],
+  metodo: [
+    ['Identificar a questão prévia', 'Dependência da principal.'],
+    ['Escolher a conexão', 'Autónoma ou subordinada.'],
+    ['Há sentença estrangeira?', 'Art. 978.º do CPC.'],
+    ['Há contradições entre leis?', 'Adaptação.'],
+    ['Há figuras desconhecidas?', 'Substituição e transposição.']
+  ],
+  sintese: [
+    'Questão prévia condiciona a principal.',
+    'Conexão autónoma como tendência.',
+    'Adaptação corrige contradições.',
+    'Substituição de atos equivalentes.',
+    'Transposição de direitos desconhecidos.'
+  ]
+};
+
+if (GUIAS.dipr.suces) GUIAS.dipr.suces.aprof = {
+  enq: [
+    'As sucessões internacionais regem-se pelo Regulamento (UE) n.º 650/2012, aplicável às pessoas falecidas a partir de 17 de agosto de 2015 (art. 83.º do Regulamento das sucessões (n.º 1)). O CC (arts. 62.º a 65.º do CC) mantém-se para as sucessões anteriores e para matérias excluídas.'
+  ],
+  sec: [
+    ['Lei aplicável e escolha', [
+      'A lei aplicável a toda a sucessão é a da residência habitual do falecido no momento do óbito (art. 21.º do Regulamento das sucessões (n.º 1)), com cláusula de exceção (n.º 2). A pessoa pode escolher a lei da nacionalidade que tenha ao fazer a escolha ou ao morrer, por declaração em forma de disposição por morte (art. 22.º do Regulamento das sucessões (n.os 1 e 2)). Essa lei regula a sucessão por inteiro, incluindo beneficiários, quotas e direitos do cônjuge (art. 23.º do Regulamento das sucessões).'
+    ]],
+    ['Testamentos, pactos, competência e certificado', [
+      'A validade material dos testamentos e pactos rege-se pela lei que seria aplicável se o autor morresse no dia da disposição (art. 24.º do Regulamento das sucessões (n.º 1); art. 25.º do Regulamento das sucessões (n.º 1)). A validade formal admite várias conexões alternativas (art. 27.º do Regulamento das sucessões).',
+      'São competentes os tribunais do Estado da última residência habitual (art. 4.º do Regulamento das sucessões), com competências subsidiárias pela situação dos bens (art. 10.º do Regulamento das sucessões). O certificado sucessório europeu prova a qualidade de herdeiro e produz efeitos em todos os Estados-Membros sem procedimento (art. 62.º e art. 69.º do Regulamento das sucessões).'
+    ]]
+  ],
+  contr: [
+    ['A escolha de lei pode defraudar a legítima?', [
+      'A escolha só pode recair na lei da nacionalidade, o que limita a manipulação. Ainda assim, um português com outra nacionalidade pode escolher uma lei sem legítima. A doutrina discute se a ordem pública internacional portuguesa protege a legítima; a posição dominante entende que, em princípio, não, salvo situações extremas de desproteção.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um português morre em 2022 com residência habitual em Paris. Que lei rege a sucessão?',
+      ['A francesa, da residência habitual no momento do óbito (art. 21.º do Regulamento das sucessões (n.º 1)), salvo escolha da lei portuguesa.']],
+    ['Intermédio', 'Pode um italiano residente em Lisboa escolher a lei portuguesa para a sua sucessão?',
+      ['Não: só pode escolher a lei da sua nacionalidade (art. 22.º do Regulamento das sucessões (n.º 1)). A lei portuguesa aplica-se, porém, se morrer com residência em Portugal.']],
+    ['Exame', 'Xénia, portuguesa residente em Londres, fez testamento em 2018 escolhendo a lei portuguesa e morreu em 2023, deixando bens em Portugal e Inglaterra. Analise lei, competência e prova da qualidade de herdeiro.',
+      ['A escolha da lei da nacionalidade é válida (art. 22.º do Regulamento das sucessões): aplica-se a lei portuguesa a toda a sucessão (art. 23.º do Regulamento das sucessões), incluindo a legítima.',
+        'Competência: a última residência é num Estado terceiro, pelo que os tribunais portugueses podem ser competentes para toda a sucessão por haver bens cá e ser Xénia nacional portuguesa (art. 10.º do Regulamento das sucessões (n.º 1, alínea a))). Os herdeiros podem obter o certificado sucessório europeu para provar a sua qualidade noutros Estados-Membros (art. 62.º do Regulamento das sucessões); perante Inglaterra, valerão as regras do direito inglês.']]
+  ],
+  metodo: [
+    ['Data do óbito', 'Regulamento ou CC (art. 83.º).'],
+    ['Houve escolha de lei?', 'Art. 22.º do Regulamento das sucessões.'],
+    ['Na falta, residência habitual', 'Art. 21.º do Regulamento das sucessões.'],
+    ['Validade de testamentos e pactos', 'Arts. 24.º a 27.º do Regulamento das sucessões.'],
+    ['Competência e certificado', 'Arts. 4.º, 10.º e 62.º do Regulamento das sucessões.']
+  ],
+  sintese: [
+    'Regulamento para óbitos desde 17/8/2015.',
+    'Lei da última residência habitual.',
+    'Escolha da lei da nacionalidade.',
+    'Unidade da sucessão.',
+    'Certificado sucessório europeu.'
+  ]
+};
+
+if (GUIAS.dipr.famint) GUIAS.dipr.famint.aprof = {
+  enq: [
+    'O direito da família internacional reparte-se por várias fontes: o CC (filiação, adoção, relações entre pais e filhos), o Regulamento Roma III (lei do divórcio), o Regulamento Bruxelas II ter (competência em divórcio e responsabilidades parentais), as Convenções da Haia e o Regulamento dos alimentos.'
+  ],
+  sec: [
+    ['Divórcio', [
+      'A competência para o divórcio determina-se pelo Regulamento Bruxelas II ter, com critérios alternativos ligados sobretudo à residência habitual dos cônjuges. A lei aplicável rege-se pelo Regulamento Roma III, em que Portugal participa: os cônjuges podem escolher, entre outras, a lei da residência habitual comum, a da nacionalidade de um deles ou a do foro; na falta, aplica-se a residência habitual comum, depois a última residência comum se um deles lá continuar, depois a nacionalidade comum e, por fim, a lei do foro. Se a lei designada não admitir o divórcio ou discriminar um dos cônjuges, aplica-se a lei do foro.'
+    ]],
+    ['Filiação, adoção, responsabilidades parentais e alimentos', [
+      'O estabelecimento da filiação segue a lei pessoal do progenitor no momento em que a relação se constitui (art. 56.º do CC (n.º 1)); as relações entre pais e filhos, pela lei nacional comum dos pais, depois pela residência habitual comum, depois pela lei pessoal do filho (art. 57.º do CC (n.º 1)). A adoção rege-se pela lei pessoal do adotante (art. 60.º do CC (n.º 1)).',
+      'Nas responsabilidades parentais, a competência pertence, em regra, aos tribunais da residência habitual da criança (Regulamento Bruxelas II ter), e a lei aplicável decorre da Convenção da Haia de 1996. Os alimentos regem-se, por remissão do Regulamento dos alimentos, pelo Protocolo da Haia de 2007, que aponta, em regra, para a lei da residência habitual do credor.'
+    ]]
+  ],
+  contr: [
+    ['O art. 57.º do CC ainda tem campo de aplicação?', [
+      'Como a Convenção da Haia de 1996 é universal e regula a lei aplicável às responsabilidades parentais, o art. 57.º do CC ficou com âmbito muito reduzido. A doutrina discute que matérias residuais lhe restam, como certos efeitos pessoais da filiação fora do conceito de responsabilidade parental.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Que lei rege a adoção feita por uma portuguesa solteira de uma criança estrangeira?',
+      ['A lei pessoal da adotante, a portuguesa (art. 60.º do CC (n.º 1)), sem prejuízo das exigências da lei do adotando quanto a consentimentos.']],
+    ['Intermédio', 'Uma criança vive em Lisboa com a mãe; o pai vive em Roma. Onde se decide a regulação das responsabilidades parentais?',
+      ['Em regra em Portugal, Estado da residência habitual da criança, segundo o Regulamento Bruxelas II ter.']],
+    ['Exame', 'Zara, marroquina, e Yuri, russo, residem em Braga e querem divorciar-se. Yuri pede ainda alimentos para o filho que vive com Zara. Analise.',
+      ['Competência: os tribunais portugueses são competentes pela residência habitual dos cônjuges (Regulamento Bruxelas II ter). Lei do divórcio: na falta de escolha, a da residência habitual comum, a portuguesa (Regulamento Roma III). Se a lei escolhida discriminasse um cônjuge, aplicar-se-ia a lei do foro.',
+        'Alimentos do filho: aplica-se a lei da residência habitual do credor, a criança, ou seja, a lei portuguesa (Protocolo da Haia de 2007, por remissão do Regulamento dos alimentos). As responsabilidades parentais decidem-se cá, pela residência da criança.']]
+  ],
+  metodo: [
+    ['Que matéria de família?', 'Divórcio, filiação, adoção, alimentos.'],
+    ['Competência', 'Bruxelas II ter ou Regulamento dos alimentos.'],
+    ['Lei do divórcio', 'Regulamento Roma III.'],
+    ['Filiação e adoção', 'Arts. 56.º, 57.º e 60.º do CC.'],
+    ['Responsabilidades parentais e alimentos', 'Convenção de 1996 e Protocolo de 2007.']
+  ],
+  sintese: [
+    'Divórcio: Bruxelas II ter e Roma III.',
+    'Escolha de lei no divórcio.',
+    'Filiação pela lei pessoal do progenitor.',
+    'Adoção pela lei pessoal do adotante.',
+    'Alimentos pela residência do credor.'
+  ]
+};
+
 /* Matéria explicada — Direito Processual Administrativo (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
 GUIAS.dpa = GUIAS.dpa || {};
@@ -22719,6 +23564,528 @@ GUIAS.fisc.exec = {
   artigos: ['art. 52.º da LGT', 'art. 103.º da LGT', 'art. 102.º do CPPT', 'art. 148.º do CPPT', 'art. 162.º do CPPT', 'art. 163.º do CPPT', 'art. 169.º do CPPT', 'art. 196.º do CPPT', 'art. 201.º do CPPT', 'art. 203.º do CPPT', 'art. 204.º do CPPT', 'art. 276.º do CPPT', 'art. 277.º do CPPT', 'art. 278.º do CPPT']
 };
 
+/* Matéria aprofundada — Direito Fiscal: princípios, relação tributária, procedimento, garantias, impostos, avaliação, reclamação, revisão, impugnação, arbitragem e execução. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.fisc = GUIAS.fisc || {};
+
+if (GUIAS.fisc.princ) GUIAS.fisc.princ.aprof = {
+  enq: [
+    'O Direito Fiscal regula a criação e a cobrança de tributos. Os tributos dividem-se em impostos, taxas e contribuições financeiras (art. 3.º da LGT (n.º 2)). O imposto assenta na capacidade contributiva, revelada pelo rendimento, pela sua utilização e pelo património; a taxa assenta numa contrapartida concreta: um serviço público, a utilização de bem do domínio público ou a remoção de um obstáculo jurídico (art. 4.º da LGT (n.os 1 e 2)).'
+  ],
+  sec: [
+    ['Fins da tributação', [
+      'A tributação serve as necessidades financeiras do Estado e de outras entidades públicas, mas também a justiça social, a igualdade de oportunidades e a correção das desigualdades de riqueza e rendimento (art. 5.º da LGT (n.º 1)). Rege-se pelos princípios da generalidade, igualdade, legalidade e justiça material (n.º 2).'
+    ]],
+    ['Legalidade tributária', [
+      'Os impostos são criados por lei, que determina a incidência, a taxa, os benefícios fiscais e as garantias dos contribuintes (art. 103.º da CRP (n.º 2)); a matéria está reservada à Assembleia da República, salvo autorização ao Governo (art. 165.º da CRP (n.º 1, alínea i))). A LGT estende a legalidade a outros elementos, como a definição dos crimes fiscais e das contraordenações, a liquidação e cobrança e a regulamentação das figuras da substituição e responsabilidade (art. 8.º da LGT).'
+    ]],
+    ['Proibição da retroatividade e capacidade contributiva', [
+      'Ninguém pode ser obrigado a pagar impostos de natureza retroativa (art. 103.º da CRP (n.º 3)); as normas tributárias aplicam-se aos factos posteriores à sua entrada em vigor e, nos factos de formação sucessiva, a lei nova só abrange o período decorrido após a vigência (art. 12.º da LGT (n.os 1 e 2)). A capacidade contributiva é o critério de igualdade tributária: quem tem mais capacidade deve contribuir mais, com respeito pelo mínimo de existência.'
+    ]]
+  ],
+  contr: [
+    ['As «taxas» locais podem ser verdadeiros impostos?', [
+      'Quando um tributo designado como taxa não tem contrapartida específica e efetiva, ou o seu montante é manifestamente desproporcionado ao custo do serviço, é materialmente um imposto e, como tal, sujeito à reserva de lei parlamentar. O Tribunal Constitucional tem declarado inconstitucionais «taxas» municipais por esse motivo. A dificuldade está em medir a proporcionalidade entre o valor e a contrapartida.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O valor pago para emitir um cartão de cidadão é imposto ou taxa?',
+      ['Taxa: corresponde à prestação concreta de um serviço público ao interessado (art. 4.º da LGT (n.º 2)).']],
+    ['Intermédio', 'Um decreto-lei do Governo, sem autorização legislativa, aumenta a taxa do IRS. É válido?',
+      ['Não: a fixação da taxa dos impostos está sujeita a reserva relativa da Assembleia da República (art. 165.º da CRP (n.º 1, alínea i)); art. 103.º da CRP (n.º 2)). O decreto-lei é organicamente inconstitucional.']],
+    ['Exame', 'Uma lei publicada em julho aumenta a taxa do IRS aplicável aos rendimentos de todo esse ano. Analise.',
+      ['O IRS é um imposto de formação sucessiva, cujo facto tributário se forma ao longo do ano. A LGT determina que, nesses casos, a lei nova só se aplica ao período decorrido a partir da sua entrada em vigor (art. 12.º da LGT (n.º 2)).',
+        'Aplicar a nova taxa aos rendimentos de janeiro a junho seria retroatividade proibida (art. 103.º da CRP (n.º 3)). O Tribunal Constitucional tem admitido certas formas de retroatividade imprópria quando não violam a confiança de forma intolerável, mas a regra da LGT impõe a aplicação apenas ao período posterior.']]
+  ],
+  metodo: [
+    ['Qualifique o tributo', 'Imposto, taxa, contribuição (art. 4.º da LGT).'],
+    ['Quem o pode criar?', 'Reserva de lei (art. 103.º e art. 165.º da CRP).'],
+    ['Há retroatividade?', 'Art. 103.º da CRP (n.º 3); art. 12.º da LGT.'],
+    ['Respeita a capacidade contributiva?', 'Igualdade tributária.'],
+    ['Que fins prossegue?', 'Art. 5.º da LGT.']
+  ],
+  sintese: [
+    'Impostos, taxas e contribuições financeiras.',
+    'Imposto: capacidade contributiva; taxa: contrapartida.',
+    'Legalidade: incidência, taxa, benefícios e garantias por lei.',
+    'Proibição de impostos retroativos.',
+    'Factos de formação sucessiva: lei nova só para o período posterior.'
+  ]
+};
+
+if (GUIAS.fisc.rel) GUIAS.fisc.rel.aprof = {
+  enq: [
+    'A relação jurídica tributária liga o sujeito ativo (o credor do tributo) ao sujeito passivo (o obrigado). Constitui-se com o facto tributário (art. 36.º da LGT (n.º 1)) e os seus elementos essenciais não podem ser alterados por vontade das partes (n.º 2). O tema abrange os sujeitos, a responsabilidade de terceiros e os prazos de caducidade e prescrição.'
+  ],
+  sec: [
+    ['Sujeitos e responsabilidade', [
+      'O sujeito ativo é a entidade pública com direito de exigir o cumprimento (art. 18.º da LGT (n.º 1)). Para além dos sujeitos passivos originários, a responsabilidade pode abranger, solidária ou subsidiariamente, outras pessoas (art. 22.º da LGT (n.º 2)). A responsabilidade subsidiária efetiva-se por reversão da execução fiscal e depende da fundada insuficiência dos bens do devedor principal e dos responsáveis solidários (art. 23.º da LGT (n.os 1 e 2)).',
+      'Os administradores e gerentes, mesmo de facto, são subsidiariamente responsáveis pelas dívidas tributárias da sociedade, nos termos e com as condições do art. 24.º da LGT, distinguindo-se as dívidas cujo facto constitutivo ocorreu no período do seu mandato e as cujo prazo de pagamento terminou nesse período.'
+    ]],
+    ['Caducidade e prescrição', [
+      'O direito de liquidar caduca se a liquidação não for validamente notificada no prazo de quatro anos, salvo outro prazo legal (art. 45.º da LGT (n.º 1)); o prazo é de três anos em caso de erro evidenciado na declaração (n.º 2), e suspende-se com a inspeção externa nos termos legais (art. 46.º da LGT).',
+      'As dívidas tributárias prescrevem, em regra, em oito anos, contados nos impostos periódicos a partir do termo do ano do facto tributário e, nos de obrigação única, a partir da data do facto (art. 48.º da LGT (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['Quem tem o ónus da prova da culpa do gerente na reversão?', [
+      'O art. 24.º da LGT distingue duas situações: para as dívidas cujo facto constitutivo ocorreu durante a gerência (com prazo de pagamento posterior), cabe à administração provar a culpa do gerente na insuficiência do património; para as dívidas cujo prazo de pagamento terminou durante a gerência, presume-se a culpa, cabendo ao gerente provar que a falta de pagamento não lhe é imputável. A jurisprudência exige ainda prova do exercício efetivo da gerência.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Pode o contribuinte acordar com a Autoridade Tributária pagar menos imposto do que o devido?',
+      ['Não: os elementos essenciais da relação tributária não podem ser alterados por vontade das partes (art. 36.º da LGT (n.º 2)).']],
+    ['Intermédio', 'A AT liquida IRS relativo a 2020 em junho de 2025. A liquidação é válida?',
+      ['Em regra, o prazo de caducidade é de quatro anos (art. 45.º da LGT (n.º 1)), contados a partir do termo do ano do facto tributário nos impostos periódicos; terminou no fim de 2024. Salvo suspensão ou prazo especial, a liquidação é tardia.']],
+    ['Exame', 'Uma sociedade deixou de pagar IVA de 2023. O gerente, Hugo, exerceu funções até março de 2024. A sociedade não tem bens. A AT reverte a execução contra Hugo. Analise.',
+      ['A reversão exige fundada insuficiência dos bens da devedora originária e dos responsáveis solidários (art. 23.º da LGT (n.º 2)) e audição prévia do responsável. Hugo é responsável subsidiário se exerceu efetivamente a gerência (art. 24.º da LGT (n.º 1)).',
+        'Se o prazo de pagamento do IVA terminou durante a sua gerência, presume-se a culpa, cabendo-lhe provar que a falta de pagamento não lhe é imputável. Pode deduzir oposição à execução, alegando ilegitimidade ou ausência de culpa, em trinta dias após a citação (art. 203.º e art. 204.º do CPPT).']]
+  ],
+  metodo: [
+    ['Qual o facto tributário?', 'Art. 36.º da LGT.'],
+    ['Quem são os sujeitos?', 'Art. 18.º da LGT.'],
+    ['Há responsáveis solidários ou subsidiários?', 'Arts. 22.º a 24.º da LGT.'],
+    ['O direito de liquidar caducou?', 'Arts. 45.º e 46.º da LGT.'],
+    ['A dívida prescreveu?', 'Art. 48.º da LGT.']
+  ],
+  sintese: [
+    'Relação nasce com o facto tributário e é indisponível.',
+    'Responsabilidade solidária e subsidiária de terceiros.',
+    'Reversão exige insuficiência dos bens do devedor.',
+    'Caducidade da liquidação em quatro anos.',
+    'Prescrição da dívida em oito anos.'
+  ]
+};
+
+if (GUIAS.fisc.proc) GUIAS.fisc.proc.aprof = {
+  enq: [
+    'O procedimento tributário compreende a sucessão de atos dirigida à declaração de direitos tributários: inspeção, liquidação, revisão, reclamação e recurso, entre outros (art. 54.º da LGT (n.º 1)). A administração tributária atua segundo os princípios da legalidade, igualdade, proporcionalidade, justiça, imparcialidade e celeridade, no respeito pelas garantias dos contribuintes (art. 55.º da LGT).'
+  ],
+  sec: [
+    ['Colaboração, participação e informação', [
+      'A administração e os contribuintes estão sujeitos a um dever de colaboração recíproco, presumindo-se a boa-fé de ambos (art. 59.º da LGT (n.os 1 e 2)). Os contribuintes participam nas decisões, nomeadamente através do direito de audição antes da liquidação e antes do indeferimento de pedidos e reclamações (art. 60.º da LGT (n.º 1)). Têm direito à informação sobre o procedimento e a sua situação tributária (art. 67.º da LGT) e podem pedir informações vinculativas, que vinculam a administração quanto aos factos descritos (art. 68.º da LGT).'
+    ]],
+    ['Prova e fundamentação', [
+      'O ónus da prova dos factos constitutivos dos direitos recai sobre quem os invoque (art. 74.º da LGT (n.º 1)). Presumem-se verdadeiras e de boa-fé as declarações dos contribuintes e a sua contabilidade organizada nos termos legais (art. 75.º da LGT (n.º 1)). As presunções das normas de incidência admitem sempre prova em contrário (art. 73.º da LGT). A decisão do procedimento é sempre fundamentada, podendo remeter para pareceres ou relatórios anteriores (art. 77.º da LGT (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A falta de audição prévia invalida sempre a liquidação?', [
+      'A preterição do direito de audição é, em regra, vício de forma gerador de anulabilidade. A jurisprudência admite o aproveitamento do ato quando a audição não pudesse alterar a decisão (atos vinculados ou situações em que o contribuinte nada de novo poderia trazer). Discute-se a amplitude deste aproveitamento, que alguns autores consideram excessivamente generosa para a administração.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'A AT pretende liquidar imposto adicional após inspeção. Deve ouvir o contribuinte?',
+      ['Sim: o contribuinte tem direito de audição antes da liquidação (art. 60.º da LGT (n.º 1, alínea a))), salvo dispensa legal.']],
+    ['Intermédio', 'Uma empresa pede informação vinculativa sobre o enquadramento de uma operação e a AT responde favoravelmente. Mais tarde, a AT liquida imposto em sentido contrário. Pode?',
+      ['Não, quanto aos factos descritos no pedido e nos termos da informação: esta vincula a administração (art. 68.º da LGT), salvo alteração dos factos ou da lei.']],
+    ['Exame', 'A AT corrige o lucro tributável de uma sociedade com a fundamentação «custos não aceites», sem identificar os custos nem as razões. Analise.',
+      ['A decisão deve ser fundamentada, com sucinta exposição das razões de facto e de direito (art. 77.º da LGT (n.º 1)). Uma fórmula genérica não permite ao contribuinte conhecer o percurso decisório.',
+        'Além disso, sendo as declarações e a contabilidade organizada presumidas verdadeiras (art. 75.º da LGT (n.º 1)), cabe à AT demonstrar os pressupostos da correção. A liquidação é anulável por vício de forma e, possivelmente, por erro nos pressupostos, podendo ser impugnada (art. 99.º do CPPT (alíneas a) e c))).']]
+  ],
+  metodo: [
+    ['Que procedimento?', 'Art. 54.º da LGT.'],
+    ['Respeitaram-se os princípios?', 'Art. 55.º da LGT.'],
+    ['Houve audição prévia?', 'Art. 60.º da LGT.'],
+    ['Quem tinha o ónus da prova?', 'Arts. 74.º e 75.º da LGT.'],
+    ['A decisão está fundamentada?', 'Art. 77.º da LGT.']
+  ],
+  sintese: [
+    'Procedimento: atos dirigidos à declaração de direitos tributários.',
+    'Colaboração recíproca e presunção de boa-fé.',
+    'Direito de audição antes da liquidação.',
+    'Informações vinculativas.',
+    'Fundamentação obrigatória.'
+  ]
+};
+
+if (GUIAS.fisc.garnimp) GUIAS.fisc.garnimp.aprof = {
+  enq: [
+    'Ao lado dos meios de impugnação, o contribuinte dispõe de garantias não impugnatórias: direitos que o protegem no relacionamento com a administração, sem atacar diretamente um ato. Destacam-se o direito à informação, as informações vinculativas, o direito de audição, a fundamentação e notificação, e o direito a juros indemnizatórios.'
+  ],
+  sec: [
+    ['Informação e participação', [
+      'O contribuinte tem direito à informação sobre a fase do procedimento e a data previsível da sua conclusão, sobre denúncias dolosas não confirmadas e sobre a sua situação tributária (art. 67.º da LGT (n.º 1)). As informações vinculativas são requeridas ao dirigente máximo do serviço, com descrição dos factos a qualificar (art. 68.º da LGT (n.º 1)). A participação faz-se pelo direito de audição e outras formas legais (art. 60.º da LGT).'
+    ]],
+    ['Juros indemnizatórios e reconstituição', [
+      'São devidos juros indemnizatórios quando se determine, em reclamação graciosa ou impugnação judicial, que houve erro imputável aos serviços de que resulte pagamento superior ao devido (art. 43.º da LGT (n.º 1)). Em caso de procedência de reclamação, recurso ou processo judicial, a administração deve reconstituir plenamente a situação que existiria sem a ilegalidade, incluindo o pagamento de juros indemnizatórios (art. 100.º da LGT (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A autoliquidação errada gera juros indemnizatórios?', [
+      'Na autoliquidação, o erro é, em princípio, do contribuinte. A lei considera haver erro imputável aos serviços quando o contribuinte seguiu orientações genéricas da administração (art. 43.º da LGT (n.º 2)). A jurisprudência tem também reconhecido juros a partir do momento em que a administração indefere ilegalmente a reclamação graciosa, por o erro passar a ser-lhe imputável.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um contribuinte quer saber em que fase está a sua reclamação. A AT tem de responder?',
+      ['Sim: tem direito à informação sobre a fase do procedimento e a data previsível da sua conclusão (art. 67.º da LGT (n.º 1, alínea a))).']],
+    ['Intermédio', 'Após impugnação procedente, a AT devolve o imposto pago, mas sem juros. Pode o contribuinte exigi-los?',
+      ['Sim, se houve erro imputável aos serviços: são devidos juros indemnizatórios (art. 43.º da LGT (n.º 1)) e a AT deve reconstituir plenamente a situação (art. 100.º da LGT (n.º 1)).']],
+    ['Exame', 'Inês foi alvo de denúncia anónima que originou inspeção, sem resultados. Quer saber quem a denunciou e se a AT lhe deve algo. Analise.',
+      ['Inês tem direito à informação sobre a existência e o teor de denúncias dolosas não confirmadas e sobre a identificação do autor (art. 67.º da LGT (n.º 1, alínea b))), desde que a denúncia seja dolosa e não confirmada.',
+        'Se a inspeção lhe causou prejuízos por atuação ilícita da administração, pode haver responsabilidade civil extracontratual do Estado. Os juros indemnizatórios só são devidos se tiver pago imposto indevido por erro imputável aos serviços (art. 43.º da LGT).']]
+  ],
+  metodo: [
+    ['Que direito está em causa?', 'Informação, audição, fundamentação, juros.'],
+    ['Base legal', 'Arts. 60.º, 67.º e 68.º da LGT.'],
+    ['Houve pagamento indevido?', 'Art. 43.º da LGT.'],
+    ['Reconstituição da situação', 'Art. 100.º da LGT.'],
+    ['Meio de reação', 'Reclamação, impugnação, ação.']
+  ],
+  sintese: [
+    'Direito à informação sobre o procedimento e a situação tributária.',
+    'Informações vinculativas.',
+    'Direito de audição.',
+    'Juros indemnizatórios por erro dos serviços.',
+    'Reconstituição plena após decisão favorável.'
+  ]
+};
+
+if (GUIAS.fisc.imp) GUIAS.fisc.imp.aprof = {
+  enq: [
+    'O sistema fiscal português assenta em impostos sobre o rendimento (IRS e IRC), sobre o consumo (IVA e impostos especiais) e sobre o património (IMI, IMT e imposto do selo). O aluno deve conhecer a estrutura de cada um: incidência, sujeitos, determinação da matéria coletável e funcionamento.'
+  ],
+  sec: [
+    ['IRS e IRC', [
+      'O IRS incide sobre o rendimento das pessoas singulares, organizado por categorias: trabalho dependente (A), rendimentos empresariais e profissionais (B), capitais (E), prediais (F), incrementos patrimoniais (G) e pensões (H). É um imposto pessoal e progressivo, que atende à situação do agregado familiar, com possibilidade de tributação conjunta.',
+      'O IRC incide sobre o rendimento das pessoas coletivas, em especial sobre o lucro tributável das empresas, determinado a partir do resultado contabilístico corrigido nos termos fiscais. É, em regra, um imposto de taxa proporcional, com derramas municipal e estadual.'
+    ]],
+    ['IVA e impostos sobre o património', [
+      'O IVA é um imposto geral sobre o consumo, plurifásico e não cumulativo: incide em cada fase da cadeia, mas cada sujeito passivo deduz o imposto suportado nas aquisições, pelo que o encargo recai, a final, sobre o consumidor. Existem operações isentas e taxas diferenciadas.',
+      'O IMI incide anualmente sobre o valor patrimonial tributário dos prédios; o IMT incide sobre as transmissões onerosas de imóveis; o imposto do selo incide sobre certos atos, contratos e transmissões gratuitas.'
+    ]]
+  ],
+  contr: [
+    ['A tributação separada dos rendimentos de capitais respeita a progressividade?', [
+      'Muitos rendimentos de capitais e mais-valias mobiliárias são tributados a taxas liberatórias ou especiais, sem englobamento obrigatório, o que reduz a progressividade do IRS e pode favorecer contribuintes de rendimentos elevados. Os defensores invocam a competitividade e a mobilidade do capital; os críticos, a igualdade e a capacidade contributiva (art. 104.º da CRP).'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em que categoria do IRS se integram as rendas recebidas de um apartamento arrendado?',
+      ['Na categoria F (rendimentos prediais).']],
+    ['Intermédio', 'Uma loja compra mercadoria com IVA de 230 euros e vende-a com IVA de 345 euros. Quanto entrega ao Estado?',
+      ['115 euros: o IVA liquidado na venda menos o IVA dedutível suportado na compra, pelo funcionamento do método subtrativo indireto.']],
+    ['Exame', 'Joana, trabalhadora por conta de outrem, arrenda um apartamento e vende ações com lucro. Identifique os impostos e categorias envolvidos.',
+      ['O salário integra a categoria A do IRS; as rendas, a categoria F; o ganho na venda das ações, a categoria G (incrementos patrimoniais, mais-valias mobiliárias). Para as rendas e mais-valias há taxas especiais, com opção de englobamento.',
+        'Sobre o apartamento incide ainda IMI anual, a cargo de Joana enquanto proprietária. O contrato de arrendamento está sujeito a imposto do selo nos termos legais. A venda das ações, se feita em bolsa, não está sujeita a IVA, por se tratar de operação financeira isenta.']]
+  ],
+  metodo: [
+    ['Que manifestação de capacidade?', 'Rendimento, consumo, património.'],
+    ['Que imposto?', 'IRS, IRC, IVA, IMI, IMT, selo.'],
+    ['Incidência e sujeitos', 'Código respetivo.'],
+    ['Matéria coletável', 'Categorias, lucro tributável, valor.'],
+    ['Liquidação e pagamento', 'Autoliquidação ou liquidação pela AT.']
+  ],
+  sintese: [
+    'IRS pessoal e progressivo, por categorias.',
+    'IRC sobre o lucro tributável.',
+    'IVA plurifásico com dedução do imposto suportado.',
+    'IMI sobre o valor patrimonial; IMT sobre transmissões onerosas.',
+    'Imposto do selo sobre atos e transmissões gratuitas.'
+  ]
+};
+
+if (GUIAS.fisc.aval) GUIAS.fisc.aval.aprof = {
+  enq: [
+    'A matéria tributável é, em regra, avaliada diretamente, segundo os critérios de cada imposto; a avaliação indireta só é admitida nos casos e condições expressamente previstos na lei (art. 81.º da LGT (n.º 1)). A avaliação indireta é subsidiária e excecional, e o contribuinte dispõe de um procedimento próprio de revisão.'
+  ],
+  sec: [
+    ['Pressupostos da avaliação indireta', [
+      'A avaliação indireta só pode efetuar-se em caso de regime simplificado, nos termos legais; quando não seja possível apurar com rigor e por via direta o valor a tributar; quando o declarado fique muito aquém, sem explicação, dos indicadores típicos do setor; e perante sinais exteriores de riqueza ou aumentos de património sem justificação, entre outras hipóteses (art. 87.º da LGT (n.º 1)).',
+      'A impossibilidade de determinação direta pode resultar, designadamente, da inexistência ou insuficiência de elementos de contabilidade, da recusa de exibição da escrita ou de atrasos significativos (art. 88.º da LGT). A AT pode ter em conta margens médias de lucro, taxas de rentabilidade, o custo de equipamentos e outros elementos (art. 90.º da LGT (n.º 1)).'
+    ]],
+    ['Pedido de revisão', [
+      'O sujeito passivo pode pedir a revisão da matéria tributável fixada por métodos indiretos, em requerimento fundamentado (art. 91.º da LGT (n.º 1)). O procedimento assenta num debate contraditório entre o perito do contribuinte e o perito da AT, com eventual perito independente, visando um acordo (art. 92.º da LGT (n.º 1)). O pedido de revisão é, em regra, condição de impugnação da liquidação baseada em métodos indiretos.'
+    ]]
+  ],
+  contr: [
+    ['Quem suporta o ónus da prova na avaliação indireta?', [
+      'Cabe à AT provar os pressupostos da avaliação indireta; uma vez verificados, cabe ao contribuinte provar o excesso na quantificação. A jurisprudência exige que a AT fundamente de forma clara os critérios usados, sob pena de vício de fundamentação. Discute-se o grau de prova exigível ao contribuinte quando a própria contabilidade é deficiente.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'A AT pode usar métodos indiretos porque o contribuinte declarou lucro baixo?',
+      ['Só se se verificar um pressuposto legal, como o afastamento significativo e injustificado dos indicadores objetivos da atividade (art. 87.º da LGT (n.º 1)); o lucro baixo, por si, não basta.']],
+    ['Intermédio', 'Um restaurante não tem contabilidade organizada nem faturas de compras. Que pode a AT fazer?',
+      ['Aplicar métodos indiretos, por impossibilidade de determinação direta da matéria tributável (art. 87.º e art. 88.º da LGT), recorrendo, por exemplo, a margens médias do setor (art. 90.º da LGT).']],
+    ['Exame', 'A AT fixa por métodos indiretos o lucro de uma empresa de construção, com base nas margens médias do setor. A empresa considera o valor excessivo. Que deve fazer?',
+      ['Deve apresentar pedido de revisão da matéria tributável, fundamentado, indicando perito (art. 91.º da LGT (n.º 1)). Segue-se o debate contraditório entre peritos (art. 92.º da LGT).',
+        'Só depois, em regra, poderá impugnar a liquidação, invocando erro na quantificação ou nos pressupostos da avaliação indireta. A AT tem o ónus de provar os pressupostos; a empresa deve provar o excesso, por exemplo com documentos de custos e contratos.']]
+  ],
+  metodo: [
+    ['Regra: avaliação direta', 'Art. 81.º da LGT.'],
+    ['Há pressuposto de avaliação indireta?', 'Arts. 87.º e 88.º da LGT.'],
+    ['Que critérios usou a AT?', 'Art. 90.º da LGT.'],
+    ['Pedido de revisão', 'Arts. 91.º e 92.º da LGT.'],
+    ['Impugnação posterior', 'Erro nos pressupostos ou na quantificação.']
+  ],
+  sintese: [
+    'Avaliação direta como regra.',
+    'Indireta só nos casos legais.',
+    'Impossibilidade de determinação direta, desvios, manifestações de fortuna.',
+    'Pedido de revisão com debate entre peritos.',
+    'Revisão como condição de impugnação.'
+  ]
+};
+
+if (GUIAS.fisc.recl) GUIAS.fisc.recl.aprof = {
+  enq: [
+    'A reclamação graciosa é o meio administrativo de reação contra atos tributários, visando a sua anulação total ou parcial por iniciativa do contribuinte (art. 68.º do CPPT (n.º 1)). É simples, gratuita e sem formalidades, sendo uma alternativa à impugnação judicial e, em certos casos, uma condição prévia desta.'
+  ],
+  sec: [
+    ['Regime', [
+      'A reclamação tem regras fundamentais próprias: simplicidade e brevidade, dispensa de formalidades, inexistência de caso decidido, isenção de custas e limitação da prova à forma documental e aos elementos oficiais (art. 69.º do CPPT). Pode ser deduzida com os mesmos fundamentos da impugnação judicial, no prazo de 120 dias contados dos factos previstos para a impugnação (art. 70.º do CPPT (n.º 1)). Não pode ser deduzida se já tiver sido apresentada impugnação com o mesmo fundamento (art. 68.º do CPPT (n.º 2)).'
+    ]],
+    ['Reclamação necessária', [
+      'Em caso de erro na autoliquidação, a impugnação é obrigatoriamente precedida de reclamação graciosa, no prazo de dois anos após a apresentação da declaração (art. 131.º do CPPT (n.º 1)), salvo quando esteja exclusivamente em causa matéria de direito e a autoliquidação tenha seguido orientações genéricas da AT. Regime semelhante vale para a retenção na fonte (art. 132.º do CPPT).'
+    ]],
+    ['Recurso hierárquico', [
+      'Do indeferimento da reclamação cabe recurso hierárquico (art. 76.º do CPPT (n.º 1)), cuja decisão é passível de recurso contencioso, salvo se já tiver sido deduzida impugnação com o mesmo objeto (n.º 2). O indeferimento da reclamação pode também ser impugnado judicialmente.'
+    ]]
+  ],
+  contr: [
+    ['A reclamação graciosa suspende a execução fiscal?', [
+      'Suspende, desde que prestada garantia ou dispensada esta (art. 169.º do CPPT). A jurisprudência admite a dispensa de garantia em situações de prejuízo irreparável ou de manifesta falta de meios, quando a insuficiência não seja imputável ao executado. Discute-se a amplitude desta dispensa e o momento em que deve ser pedida.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em que prazo se apresenta uma reclamação graciosa contra uma liquidação de IMI?',
+      ['Em 120 dias, contados, em regra, do termo do prazo de pagamento voluntário (art. 70.º do CPPT (n.º 1); art. 102.º do CPPT (n.º 1)).']],
+    ['Intermédio', 'Uma empresa errou na autoliquidação do IRC e pagou de mais. Pode impugnar diretamente?',
+      ['Em regra não: a impugnação de autoliquidação deve ser precedida de reclamação graciosa, no prazo de dois anos após a declaração (art. 131.º do CPPT (n.º 1)), salvo a exceção das orientações genéricas.']],
+    ['Exame', 'Kevin reclamou graciosamente de uma liquidação de IRS. A reclamação foi indeferida. Que meios tem e com que efeitos?',
+      ['Pode interpor recurso hierárquico (art. 76.º do CPPT (n.º 1)) ou impugnar judicialmente o indeferimento, nos termos e prazos do art. 102.º do CPPT. O recurso hierárquico interpõe-se em trinta dias a contar da notificação do indeferimento (art. 66.º do CPPT (n.º 2)).',
+        'Se a execução fiscal tiver sido instaurada, a impugnação suspende-a mediante garantia ou dispensa desta (art. 169.º do CPPT). Obtendo vencimento, Kevin tem direito à restituição com juros indemnizatórios, se houver erro imputável aos serviços (art. 43.º da LGT).']]
+  ],
+  metodo: [
+    ['Que ato se ataca?', 'Liquidação, autoliquidação, retenção.'],
+    ['A reclamação é necessária?', 'Arts. 131.º e 132.º do CPPT.'],
+    ['Prazo', 'Art. 70.º do CPPT.'],
+    ['Fundamentos e prova', 'Arts. 69.º e 99.º do CPPT.'],
+    ['Depois do indeferimento', 'Recurso hierárquico ou impugnação.']
+  ],
+  sintese: [
+    'Meio administrativo simples e gratuito.',
+    '120 dias, com os fundamentos da impugnação.',
+    'Necessária na autoliquidação (dois anos).',
+    'Recurso hierárquico do indeferimento.',
+    'Suspensão da execução com garantia.'
+  ]
+};
+
+if (GUIAS.fisc.rev) GUIAS.fisc.rev.aprof = {
+  enq: [
+    'A revisão dos atos tributários permite à própria entidade que os praticou corrigi-los, por iniciativa do contribuinte ou oficiosamente (art. 78.º da LGT). É um meio importante quando já passaram os prazos de reclamação e impugnação, sobretudo em caso de erro imputável aos serviços.'
+  ],
+  sec: [
+    ['Revisão a pedido e oficiosa', [
+      'O contribuinte pode pedi-la dentro do prazo da reclamação, invocando qualquer ilegalidade; a administração pode promovê-la nos quatro anos seguintes à liquidação — ou sem limite, se o imposto ainda não foi pago — quando o erro seja dos seus serviços (art. 78.º da LGT (n.º 1)).',
+      'A jurisprudência admite que o contribuinte peça a revisão oficiosa dentro do prazo de quatro anos, por a administração estar vinculada a rever atos ilegais por erro dos serviços. O indeferimento do pedido é impugnável.'
+    ]],
+    ['Erro imputável aos serviços e injustiça grave', [
+      'Considera-se erro dos serviços aquele, sobre factos ou sobre o direito, que não foi causado por algo que o contribuinte declarou ou informou. Existe ainda uma revisão excecional da matéria tributável, possível em três anos, quando a tributação seja grave ou notoriamente injusta e o erro não se deva a negligência do contribuinte.'
+    ]]
+  ],
+  contr: [
+    ['O contribuinte pode «provocar» a revisão oficiosa?', [
+      'A letra do art. 78.º da LGT reserva a revisão oficiosa à iniciativa da administração, mas a jurisprudência do Supremo Tribunal Administrativo tem admitido que o contribuinte a requeira, ficando a administração obrigada a decidir. A posição assenta no dever de legalidade da administração. Alguns autores criticam a solução por esvaziar os prazos curtos de reclamação e impugnação.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Passado o prazo de impugnação, um contribuinte descobre que a AT aplicou uma taxa de IMI errada. Ainda pode reagir?',
+      ['Sim: pode pedir a revisão oficiosa no prazo de quatro anos, por erro imputável aos serviços (art. 78.º da LGT (n.º 1)).']],
+    ['Intermédio', 'O erro resultou de o próprio contribuinte ter declarado mal a área do imóvel. É erro imputável aos serviços?',
+      ['Não: o erro resulta de declaração do contribuinte, pelo que não é imputável aos serviços.']],
+    ['Exame', 'Em 2022, a AT liquidou IRS a Lara aplicando mal uma dedução prevista na lei. Lara só reparou em 2025. Que pode fazer e que direitos tem?',
+      ['O erro é de direito e não resulta de declaração de Lara, sendo imputável aos serviços. Pode pedir a revisão oficiosa no prazo de quatro anos após a liquidação (art. 78.º da LGT (n.º 1)); em 2025 ainda está em tempo.',
+        'Procedente a revisão, tem direito à restituição do imposto pago a mais e a juros indemnizatórios, nos termos legais, aplicando-se o dever de reconstituição da situação (art. 100.º da LGT). Se o pedido for indeferido, pode impugnar a decisão.']]
+  ],
+  metodo: [
+    ['Passaram os prazos de reclamação e impugnação?', 'Revisão como alternativa.'],
+    ['A pedido ou oficiosa?', 'Art. 78.º da LGT.'],
+    ['Há erro imputável aos serviços?', 'Erro não causado pelo contribuinte.'],
+    ['Está no prazo de quatro anos?', 'Ou a todo o tempo se não pago.'],
+    ['Efeitos', 'Restituição e juros.']
+  ],
+  sintese: [
+    'Revisão pela entidade que praticou o ato.',
+    'A pedido: prazo da reclamação, qualquer ilegalidade.',
+    'Oficiosa: quatro anos, erro imputável aos serviços.',
+    'Contribuinte pode requerê-la, segundo a jurisprudência.',
+    'Revisão por injustiça grave ou notória.'
+  ]
+};
+
+if (GUIAS.fisc.impug) GUIAS.fisc.impug.aprof = {
+  enq: [
+    'A impugnação judicial é o principal meio contencioso contra atos tributários. O interessado tem direito de impugnar ou recorrer de todo o ato lesivo dos seus direitos e interesses (art. 95.º da LGT (n.º 1)), o que abrange, por exemplo, liquidações, autoliquidações, retenções na fonte e a fixação da matéria tributável que não conduza a liquidação (n.º 2).'
+  ],
+  sec: [
+    ['Fundamentos e prazo', [
+      'Constitui fundamento de impugnação qualquer ilegalidade, designadamente a errónea qualificação e quantificação dos rendimentos ou factos tributários, a incompetência, a ausência ou vício da fundamentação e a preterição de outras formalidades legais (art. 99.º do CPPT). A impugnação é apresentada no prazo de três meses, contados, entre outros, do termo do prazo de pagamento voluntário, da notificação dos atos que não deem origem a liquidação ou da citação dos responsáveis subsidiários (art. 102.º do CPPT (n.º 1)).'
+    ]],
+    ['Apresentação e efeitos', [
+      'A petição entra no tribunal tributário competente ou no serviço de finanças do local do ato (art. 103.º do CPPT (n.º 1)). A impugnação não suspende, por si, a execução fiscal: a suspensão depende de garantia ou da sua dispensa (art. 169.º do CPPT). O valor da causa é, em regra, a importância cuja anulação se pretende (art. 97.º-A do CPPT (n.º 1, alínea a))).'
+    ]]
+  ],
+  contr: [
+    ['Pode impugnar-se diretamente o indeferimento de uma reclamação?', [
+      'Sim: o indeferimento expresso ou tácito da reclamação graciosa pode ser impugnado judicialmente, em prazo próprio. A jurisprudência admite que o tribunal aprecie, nessa impugnação, a legalidade do ato de liquidação subjacente. Discute-se a articulação com o recurso hierárquico, quando ambos sejam usados.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual o prazo geral para impugnar uma liquidação de IRC?',
+      ['Três meses, contados do termo do prazo de pagamento voluntário (art. 102.º do CPPT (n.º 1, alínea a))).']],
+    ['Intermédio', 'Um gerente revertido quer impugnar a liquidação que deu origem à dívida da sociedade. Pode?',
+      ['Sim: o revertido pode atacar a liquidação dentro de três meses após ser citado na execução (art. 102.º do CPPT (n.º 1, alínea c)); art. 22.º da LGT).']],
+    ['Exame', 'A AT liquida a Mário IMT sobre a compra de um imóvel, entendendo que não se aplica uma isenção. Mário discorda e quer evitar a cobrança coerciva. Que deve fazer?',
+      ['Pode impugnar a liquidação no prazo de três meses após o termo do prazo de pagamento voluntário (art. 102.º do CPPT (n.º 1, alínea a))), invocando errónea qualificação dos factos tributários (art. 99.º do CPPT (alínea a))). Em alternativa, pode reclamar graciosamente em 120 dias.',
+        'Para evitar a cobrança coerciva, deve prestar garantia ou pedir a sua dispensa, suspendendo a execução fiscal (art. 169.º do CPPT). Obtendo vencimento, tem direito à restituição e a juros indemnizatórios, se o erro for imputável aos serviços (art. 43.º da LGT).']]
+  ],
+  metodo: [
+    ['Há ato lesivo impugnável?', 'Art. 95.º da LGT.'],
+    ['Fundamentos', 'Art. 99.º do CPPT.'],
+    ['Prazo de três meses', 'Art. 102.º do CPPT.'],
+    ['Onde apresentar', 'Art. 103.º do CPPT.'],
+    ['Suspensão da execução', 'Art. 169.º do CPPT.']
+  ],
+  sintese: [
+    'Impugnação contra qualquer ilegalidade.',
+    'Três meses a contar do termo do pagamento voluntário.',
+    'Responsáveis subsidiários contam desde a citação.',
+    'Sem efeito suspensivo automático.',
+    'Suspensão mediante garantia.'
+  ]
+};
+
+if (GUIAS.fisc.arb) GUIAS.fisc.arb.aprof = {
+  enq: [
+    'A arbitragem tributária é um meio alternativo à impugnação judicial, mais rápido, decidido por tribunais arbitrais que funcionam no Centro de Arbitragem Administrativa (art. 4.º do RJAT (n.º 2)). A vinculação da AT depende de portaria que fixa o tipo e o valor máximo dos litígios abrangidos (n.º 1).'
+  ],
+  sec: [
+    ['Competência e composição', [
+      'Cabe-lhes, entre outras matérias, declarar ilegais liquidações, autoliquidações, retenções na fonte e pagamentos por conta, bem como fixações da matéria tributável que não conduzam a liquidação (art. 2.º do RJAT (n.º 1)). Funcionam com árbitro singular ou coletivo de três árbitros (art. 5.º do RJAT (n.º 1)); há árbitro singular se o pedido não exceder o dobro da alçada do TCA e o contribuinte não quiser escolher árbitro (n.º 2).'
+    ]],
+    ['Prazos, efeitos e recursos', [
+      'O pedido de constituição do tribunal é apresentado no prazo de noventa dias contados dos factos previstos para a impugnação judicial ou da decisão do recurso hierárquico (art. 10.º do RJAT (n.º 1, alínea a))). A AT pode, em trinta dias, revogar ou alterar o ato impugnado (art. 13.º do RJAT (n.º 1)).',
+      'A decisão arbitral, sem recurso, vincula a AT nos exatos termos da procedência (art. 24.º do RJAT (n.º 1)). O recurso é muito limitado: para o Tribunal Constitucional, quando haja questão de constitucionalidade, e para o Supremo Tribunal Administrativo, por oposição com jurisprudência (art. 25.º do RJAT).'
+    ]]
+  ],
+  contr: [
+    ['A arbitragem tributária é compatível com a indisponibilidade do crédito tributário?', [
+      'Os críticos argumentam que a arbitragem em matéria fiscal põe em causa a indisponibilidade dos tributos e a reserva de jurisdição. Os defensores lembram que os árbitros aplicam a lei, sem julgar por equidade, e que é a própria lei que submete a AT a esta jurisdição. O Tribunal de Justiça da União Europeia reconheceu os tribunais arbitrais tributários portugueses como órgãos jurisdicionais para efeitos de reenvio prejudicial.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em que prazo se pede a constituição do tribunal arbitral contra uma liquidação de IRS?',
+      ['Em noventa dias, contados dos factos previstos para a impugnação judicial (art. 10.º do RJAT (n.º 1, alínea a))).']],
+    ['Intermédio', 'Um contribuinte com um litígio de 50 000 euros quer árbitro singular. Pode?',
+      ['Sim, se o pedido não exceder o dobro da alçada do TCA e não pretender escolher árbitro (art. 5.º do RJAT (n.º 2)).']],
+    ['Exame', 'Uma empresa obtém decisão arbitral favorável, mas a AT discorda da interpretação de uma norma europeia. Pode recorrer?',
+      ['O recurso da decisão arbitral é excecional: para o Tribunal Constitucional, só em questões de constitucionalidade, e para o STA, por oposição a jurisprudência (art. 25.º do RJAT). Discordar da interpretação não basta.',
+        'Se a AT entender haver contradição com acórdão do STA ou de tribunal central administrativo, pode recorrer por oposição de julgados. Caso contrário, a decisão vincula-a (art. 24.º do RJAT (n.º 1)). O próprio tribunal arbitral poderia ter suscitado reenvio prejudicial ao TJUE.']]
+  ],
+  metodo: [
+    ['O ato cabe na competência arbitral?', 'Art. 2.º do RJAT e portaria de vinculação.'],
+    ['Composição', 'Art. 5.º do RJAT.'],
+    ['Prazo', 'Art. 10.º do RJAT.'],
+    ['Efeitos do pedido', 'Art. 13.º do RJAT.'],
+    ['Decisão e recurso', 'Arts. 24.º e 25.º do RJAT.']
+  ],
+  sintese: [
+    'Alternativa à impugnação, no Centro de Arbitragem Administrativa.',
+    'Vinculação da AT por portaria.',
+    'Árbitro singular ou coletivo.',
+    'Pedido em noventa dias.',
+    'Recurso só constitucional ou por oposição de julgados.'
+  ]
+};
+
+if (GUIAS.fisc.cont) GUIAS.fisc.cont.aprof = {
+  enq: [
+    'O contencioso tributário reúne os meios de reação contra a administração tributária: impugnação judicial, ação para reconhecimento de direitos, oposição à execução fiscal, reclamação de atos do órgão de execução e recursos. Este tema oferece uma visão de conjunto e a escolha do meio certo, aprofundada nos temas próprios.'
+  ],
+  sec: [
+    ['Qual o meio adequado?', [
+      'Contra atos de liquidação ou de fixação da matéria tributável, a impugnação judicial (art. 99.º e art. 102.º do CPPT) ou, em alternativa, a arbitragem. Contra a execução fiscal, a oposição, com fundamentos limitados (art. 204.º do CPPT). Contra atos do órgão de execução que lesem o executado ou terceiro (penhoras, recusas de suspensão), a reclamação para o tribunal tributário (art. 276.º do CPPT). Contra atos administrativos em matéria tributária que não comportem apreciação da legalidade da liquidação, a ação administrativa.'
+    ]],
+    ['Juros indemnizatórios e execução de julgados', [
+      'São devidos juros indemnizatórios quando haja erro imputável aos serviços com pagamento superior ao devido (art. 43.º da LGT (n.º 1)). A administração deve executar as decisões favoráveis, reconstituindo plenamente a situação (art. 100.º da LGT (n.º 1)); o contribuinte pode requerer a execução do julgado se a administração não cumprir.'
+    ]]
+  ],
+  contr: [
+    ['Pode usar-se a oposição à execução para discutir a legalidade da liquidação?', [
+      'Em regra não: a legalidade concreta da liquidação discute-se em impugnação. Só a admite quando o contribuinte não disponha de outra via judicial para atacar a liquidação (art. 204.º do CPPT (n.º 1, alínea h))). A jurisprudência tem convolado oposições em impugnações quando estejam em prazo, por economia processual.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um contribuinte quer contestar uma penhora do seu salário na execução fiscal. Que meio usa?',
+      ['Reclamação para o tribunal tributário do ato do órgão de execução fiscal (art. 276.º do CPPT), em dez dias (art. 277.º do CPPT (n.º 1)).']],
+    ['Intermédio', 'Um contribuinte citado para execução invoca que a dívida já prescreveu. Que meio?',
+      ['Oposição à execução, com fundamento em prescrição (art. 204.º do CPPT (n.º 1, alínea d))), em trinta dias (art. 203.º do CPPT (n.º 1)).']],
+    ['Exame', 'Nuno discorda de uma liquidação adicional de IRS, foi citado para execução fiscal e viu a conta bancária penhorada. Organize a sua defesa.',
+      ['Contra a liquidação: impugnação judicial em três meses (art. 102.º do CPPT) ou reclamação graciosa em 120 dias, ou arbitragem em noventa dias. Para suspender a execução, garantia ou dispensa (art. 169.º do CPPT).',
+        'Contra a penhora, se for ilegal (por exemplo, excedendo os limites de impenhorabilidade): reclamação do ato do órgão de execução em dez dias (art. 276.º e art. 277.º do CPPT). A oposição à execução só seria adequada se houvesse fundamento do art. 204.º do CPPT, como a prescrição ou a ilegitimidade.']]
+  ],
+  metodo: [
+    ['Que ato se quer atacar?', 'Liquidação, execução, penhora, outro ato.'],
+    ['Que meio processual?', 'Impugnação, arbitragem, oposição, reclamação.'],
+    ['Prazos', '3 meses, 90 dias, 30 dias, 10 dias.'],
+    ['Suspensão da execução', 'Art. 169.º do CPPT.'],
+    ['Efeitos da procedência', 'Arts. 43.º e 100.º da LGT.']
+  ],
+  sintese: [
+    'Impugnação contra a liquidação.',
+    'Oposição contra a execução, com fundamentos limitados.',
+    'Reclamação contra atos do órgão de execução.',
+    'Arbitragem como alternativa.',
+    'Juros indemnizatórios e execução de julgados.'
+  ]
+};
+
+if (GUIAS.fisc.exec) GUIAS.fisc.exec.aprof = {
+  enq: [
+    'A execução fiscal é o processo de cobrança coerciva de tributos e outras dívidas públicas. Tem natureza judicial, embora a maior parte dos atos seja praticada pelos órgãos da administração tributária, garantindo-se a reclamação para o juiz dos atos materialmente administrativos (art. 103.º da LGT (n.os 1 e 2)).'
+  ],
+  sec: [
+    ['Âmbito e títulos', [
+      'A execução fiscal abrange a cobrança de tributos, juros e encargos, coimas e outras sanções e outras dívidas que a lei mande cobrar por este meio (art. 148.º do CPPT (n.º 1)). Servem de título executivo as certidões extraídas dos títulos de cobrança, as certidões de decisões de aplicação de coimas, as certidões de atos administrativos que determinem dívidas e outros títulos previstos em lei especial (art. 162.º do CPPT).'
+    ]],
+    ['Oposição e suspensão', [
+      'A oposição deve ser deduzida em trinta dias a contar da citação pessoal ou, na sua falta, da primeira penhora, ou do conhecimento de facto superveniente (art. 203.º do CPPT (n.º 1)). Os fundamentos são taxativos: inexistência do imposto, ilegitimidade do citado, falsidade do título, prescrição, falta de notificação da liquidação no prazo de caducidade, pagamento, ilegalidade da liquidação quando não haja meio de a impugnar, entre outros (art. 204.º do CPPT (n.º 1)).',
+      'A execução suspende-se em caso de reclamação, impugnação ou recurso sobre a legalidade da dívida, desde que prestada garantia ou dispensada esta (art. 169.º do CPPT). Os tribunais tributários decidem os incidentes, embargos, oposição e reclamações (art. 151.º do CPPT (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A falta de notificação da liquidação pode ser invocada na oposição?', [
+      'Sim, se a falta de notificação ocorrer dentro do prazo de caducidade, por constituir fundamento expresso de oposição. A jurisprudência distingue a falta de notificação (que torna a liquidação ineficaz e inexigível) da notificação irregular. O executado deve demonstrar que não recebeu, não bastando alegar.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em que prazo se deduz oposição à execução fiscal?',
+      ['Em trinta dias a contar da citação pessoal ou, na sua falta, da primeira penhora (art. 203.º do CPPT (n.º 1, alínea a))).']],
+    ['Intermédio', 'Uma coima por infração tributária pode ser cobrada em execução fiscal?',
+      ['Sim: a execução fiscal abrange coimas e sanções pecuniárias fixadas em processos de contraordenação (art. 148.º do CPPT (n.º 1, alínea b))).']],
+    ['Exame', 'Olga é citada para execução de IUC relativo a um carro que já tinha vendido e cuja venda constava do registo. Que pode fazer?',
+      ['Olga pode deduzir oposição à execução, em trinta dias, invocando ilegitimidade por não ser a devedora (art. 204.º do CPPT (n.º 1, alínea b))) ou, conforme o caso, inexistência do facto tributário na sua esfera.',
+        'Para evitar penhoras, deve requerer a suspensão com garantia ou a sua dispensa (art. 169.º do CPPT). Em alternativa, se a questão for de legalidade da liquidação e esta tiver sido notificada, poderia impugnar ou reclamar; a escolha depende de a matéria ser de ilegitimidade (oposição) ou de ilegalidade da liquidação (impugnação).']]
+  ],
+  metodo: [
+    ['A dívida é cobrável em execução fiscal?', 'Art. 148.º do CPPT.'],
+    ['Há título executivo?', 'Art. 162.º do CPPT.'],
+    ['Há fundamento de oposição?', 'Art. 204.º do CPPT.'],
+    ['Está no prazo de trinta dias?', 'Art. 203.º do CPPT.'],
+    ['Suspensão e reclamação', 'Arts. 169.º e 276.º do CPPT.']
+  ],
+  sintese: [
+    'Execução fiscal de natureza judicial, com atos administrativos.',
+    'Títulos executivos tipificados.',
+    'Oposição em trinta dias, com fundamentos taxativos.',
+    'Suspensão mediante garantia.',
+    'Reclamação para o juiz dos atos do órgão de execução.'
+  ]
+};
+
 /* Matéria explicada — Introdução ao Estudo do Direito (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
 GUIAS.ied = {
@@ -24135,6 +25502,499 @@ GUIAS.ins.plpag = {
     'Esquecer a declaração do art. 254.º.'
   ],
   artigos: ['art. 249.º do CIRE', 'art. 252.º do CIRE', 'art. 253.º do CIRE', 'art. 254.º do CIRE', 'art. 259.º do CIRE']
+};
+
+/* Matéria aprofundada — Direito da Insolvência (CIRE). Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.ins = GUIAS.ins || {};
+
+if (GUIAS.ins.pressup) GUIAS.ins.pressup.aprof = {
+  enq: [
+    'O processo de insolvência é uma execução universal: em vez de cada credor perseguir isoladamente o devedor, todo o património é reunido e repartido entre todos, através de um plano de insolvência ou, não sendo possível, da liquidação (art. 1.º do CIRE (n.º 1)). Para que seja declarada, é preciso um sujeito que possa ser declarado insolvente e uma situação de insolvência.'
+  ],
+  sec: [
+    ['Pressuposto subjetivo', [
+      'Podem ser declaradas insolventes as pessoas singulares e coletivas e ainda realidades sem personalidade, como a herança jacente, as associações sem personalidade, as sociedades civis e as sociedades comerciais antes do registo definitivo (art. 2.º do CIRE (n.º 1)). Ficam de fora certas entidades públicas e, com regime próprio, as instituições de crédito e seguradoras.'
+    ]],
+    ['Pressuposto objetivo', [
+      'O critério geral é o da impossibilidade de cumprir as obrigações vencidas (art. 3.º do CIRE (n.º 1)). Não basta uma dívida por pagar; é preciso que o devedor não consiga, em termos gerais, satisfazer os compromissos à medida que se vencem.',
+      'Para as pessoas coletivas e patrimónios autónomos sem qualquer pessoa singular que responda ilimitadamente pelas suas dívidas, há um critério adicional: o passivo manifestamente superior ao ativo (art. 3.º do CIRE (n.º 2)), afastável se, avaliados os elementos pelo justo valor, o ativo superar o passivo (n.º 3). A insolvência meramente iminente equipara-se à atual quando é o próprio devedor a apresentar-se.'
+    ]],
+    ['Alternativas pré-insolvenciais', [
+      'A empresa em situação económica difícil ou em insolvência iminente, mas recuperável, pode recorrer ao processo especial de revitalização (PER), negociando com os credores um acordo (art. 17.º-A do CIRE (n.º 1)). Para devedores que não sejam empresas existe processo análogo, o PEAP (art. 1.º do CIRE (n.º 3)).'
+    ]]
+  ],
+  contr: [
+    ['O balanço negativo basta para declarar insolvente uma sociedade?', [
+      'O critério do passivo manifestamente superior ao ativo é autónomo e pode fundar a declaração mesmo que a sociedade vá pagando. Porém, a lei manda reavaliar pelo justo valor, incluindo elementos fora do balanço, o que pode inverter o resultado. Discute-se até que ponto o tribunal deve atender a perspetivas de continuidade da empresa nessa avaliação.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma herança ainda não aceite tem dívidas que não consegue pagar. Pode ser declarada insolvente?',
+      ['Sim: a herança jacente pode ser objeto de processo de insolvência (art. 2.º do CIRE (n.º 1, alínea b))).']],
+    ['Intermédio', 'Rui deixou de pagar uma única fatura de 300 euros por discordar do valor. Está insolvente?',
+      ['Não necessariamente: o critério é a impossibilidade geral de cumprir obrigações vencidas (art. 3.º do CIRE (n.º 1)), não o incumprimento pontual ou litigioso.']],
+    ['Exame', 'A sociedade Vela Azul, Lda. paga pontualmente os fornecedores, mas o balanço revela passivo três vezes superior ao ativo, financiado por empréstimos dos sócios. Pode ser declarada insolvente?',
+      ['Sendo uma sociedade por quotas, a que se aplica o critério do balanço, pode estar insolvente por passivo manifestamente superior ao ativo (art. 3.º do CIRE (n.º 2)), mesmo cumprindo as obrigações vencidas.',
+        'Cabe, todavia, a contraprova do n.º 3: reavaliados ativo e passivo pelo justo valor, incluindo elementos não balanceados, o ativo pode superar o passivo. Os suprimentos dos sócios contam como passivo, embora venham a ser créditos subordinados (art. 48.º do CIRE). Se a sociedade estiver apenas em dificuldade, pode ainda recorrer ao PER.']]
+  ],
+  metodo: [
+    ['O devedor pode ser declarado insolvente?', 'Art. 2.º do CIRE.'],
+    ['Há impossibilidade de cumprir as obrigações vencidas?', 'Art. 3.º do CIRE (n.º 1).'],
+    ['Aplica-se o critério do balanço?', 'Art. 3.º do CIRE (n.os 2 e 3).'],
+    ['Insolvência atual ou iminente?', 'Relevante na apresentação.'],
+    ['Há via de recuperação prévia?', 'PER ou PEAP.']
+  ],
+  sintese: [
+    'Insolvência como execução universal.',
+    'Critério geral: impossibilidade de cumprir obrigações vencidas.',
+    'Critério do balanço para entes sem responsabilidade ilimitada.',
+    'Insolvência iminente na apresentação do devedor.',
+    'PER e PEAP como alternativas.'
+  ]
+};
+
+if (GUIAS.ins.decl) GUIAS.ins.decl.aprof = {
+  enq: [
+    'A declaração de insolvência pode resultar da apresentação do próprio devedor ou de pedido de terceiro. O regime distingue as duas vias quanto aos pressupostos, à prova e à rapidez da decisão.'
+  ],
+  sec: [
+    ['Apresentação do devedor', [
+      'O devedor tem o dever de se apresentar nos trinta dias seguintes ao conhecimento da insolvência, ou à data em que a devesse conhecer (art. 18.º do CIRE (n.º 1)). Ficam dispensados os particulares que não explorem uma empresa (n.º 2, alínea b)). Sendo o devedor titular de empresa, a lei presume, sem admitir prova em contrário, o conhecimento da insolvência ao fim de três meses de incumprimento generalizado de certas obrigações (n.º 3).',
+      'Nas pessoas coletivas, a iniciativa cabe ao órgão de administração (art. 19.º do CIRE). A apresentação equivale ao reconhecimento da insolvência, que é declarada até ao terceiro dia útil após a distribuição (art. 28.º do CIRE).'
+    ]],
+    ['Pedido de terceiro', [
+      'Podem requerer a insolvência quem responda legalmente pelas dívidas, qualquer credor, mesmo condicional, e o Ministério Público, desde que se verifique um dos factos-índice legais: suspensão generalizada de pagamentos, incumprimento revelador da impossibilidade de cumprir, fuga dos administradores, dissipação de bens, entre outros (art. 20.º do CIRE (n.º 1)).',
+      'O devedor é citado e pode opor-se em dez dias (art. 30.º do CIRE (n.º 1)), cabendo-lhe provar a sua solvência. O credor requerente beneficia, quanto a parte do seu crédito comum, de um privilégio mobiliário geral (art. 98.º do CIRE (n.º 1)).'
+    ]],
+    ['A sentença', [
+      'A sentença identifica o devedor e os administradores, nomeia o administrador da insolvência, decreta a apreensão dos bens, fixa prazo para a reclamação de créditos e designa ou dispensa a assembleia de apreciação do relatório, entre outras menções (art. 36.º do CIRE (n.º 1)). Se o património não chegar sequer para as custas e dívidas da massa, a sentença é simplificada (art. 39.º do CIRE).'
+    ]]
+  ],
+  contr: [
+    ['Os factos-índice são presunções de insolvência?', [
+      'A doutrina dominante entende que os factos do art. 20.º do CIRE funcionam como pressupostos de legitimidade do requerente e como indícios da insolvência; provado um deles, cabe ao devedor demonstrar que é solvente. Outros autores sublinham que o juiz deve sempre verificar a situação de insolvência real, não bastando o facto-índice isolado.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um particular sem empresa está insolvente. É obrigado a apresentar-se?',
+      ['Não: as pessoas singulares não titulares de empresa estão excluídas do dever de apresentação (art. 18.º do CIRE (n.º 2, alínea b))), embora possam fazê-lo.']],
+    ['Intermédio', 'Um fornecedor com uma fatura vencida pede a insolvência de uma empresa que suspendeu todos os pagamentos. Tem legitimidade?',
+      ['Sim: qualquer credor pode requerer, verificando-se um facto-índice, como a suspensão generalizada de pagamentos (art. 20.º do CIRE (n.º 1, alínea a))).']],
+    ['Exame', 'A sociedade Trevo, S.A. está há cinco meses sem pagar salários nem contribuições. Os administradores não requerem a insolvência. Um trabalhador requer-a. Analise.',
+      ['O trabalhador, como credor, tem legitimidade, havendo facto-índice de incumprimento generalizado (art. 20.º do CIRE (n.º 1)). A sociedade pode opor-se em dez dias, provando a solvência (art. 30.º do CIRE).',
+        'Os administradores violaram o dever de apresentação: sendo titular de empresa, presume-se de forma inilidível o conhecimento após três meses de incumprimento generalizado de obrigações dessa natureza (art. 18.º do CIRE (n.º 3)). Essa omissão faz presumir culpa grave quando, mais tarde, se decidir se a insolvência foi culposa (art. 186.º do CIRE (n.º 3)).']]
+  ],
+  metodo: [
+    ['Quem toma a iniciativa?', 'Devedor ou terceiro.'],
+    ['Apresentação: prazo e órgão', 'Arts. 18.º e 19.º do CIRE.'],
+    ['Pedido de terceiro: legitimidade e factos-índice', 'Art. 20.º do CIRE.'],
+    ['Oposição do devedor', 'Art. 30.º do CIRE.'],
+    ['Conteúdo da sentença', 'Arts. 36.º e 39.º do CIRE.']
+  ],
+  sintese: [
+    'Dever de apresentação em trinta dias.',
+    'Presunção inilidível para titulares de empresa.',
+    'Pedido de terceiro baseado em factos-índice.',
+    'Oposição do devedor em dez dias.',
+    'Sentença nomeia administrador e fixa prazo de reclamação.'
+  ]
+};
+
+if (GUIAS.ins.orgaos) GUIAS.ins.orgaos.aprof = {
+  enq: [
+    'O processo de insolvência envolve vários órgãos: o juiz, o administrador da insolvência, a comissão de credores e a assembleia de credores. Cada um tem funções próprias, e a sua articulação define quem decide o destino da massa.'
+  ],
+  sec: [
+    ['Administrador da insolvência', [
+      'É nomeado pelo juiz, que pode atender às indicações do devedor ou dos credores (art. 52.º do CIRE (n.os 1 e 2)). Com a declaração, passam para ele os poderes de administração e disposição dos bens da massa (art. 81.º do CIRE (n.º 1)). Cabe-lhe, sob fiscalização da comissão de credores, preparar o pagamento das dívidas, administrar a massa e, em regra, prosseguir a exploração da empresa até decisão dos credores (art. 55.º do CIRE (n.º 1)).'
+    ]],
+    ['Comissão e assembleia de credores', [
+      'A comissão de credores é nomeada pelo juiz, normalmente na sentença, com três ou cinco membros e dois suplentes, presidida de preferência pelo maior credor (art. 66.º do CIRE (n.º 1)); fiscaliza e coopera com o administrador.',
+      'A assembleia de credores é o órgão deliberativo em que todos os credores da insolvência podem participar (art. 72.º do CIRE (n.º 1)). Decide, entre outras coisas, o encerramento ou manutenção do estabelecimento e aprova o plano de insolvência.'
+    ]]
+  ],
+  contr: [
+    ['Quem decide entre recuperar e liquidar?', [
+      'A lógica do CIRE é a da soberania dos credores: são eles, em assembleia, que decidem se a empresa é recuperada ou liquidada, cabendo ao juiz sobretudo um controlo de legalidade. Críticos apontam que esta solução favorece os grandes credores e desconsidera interesses de trabalhadores e da economia local; defensores invocam que são os credores quem suporta o risco.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Depois da sentença, quem pode vender os bens do insolvente?',
+      ['O administrador da insolvência, para quem passam os poderes de disposição (art. 81.º do CIRE (n.º 1)).']],
+    ['Intermédio', 'O devedor quer indicar um administrador da sua confiança. O juiz está vinculado?',
+      ['Não: a nomeação é da competência do juiz, que pode ter em conta as indicações do devedor ou dos credores (art. 52.º do CIRE (n.os 1 e 2)), sem estar obrigado a segui-las.']],
+    ['Exame', 'Declarada a insolvência de uma fábrica, o administrador quer encerrá-la de imediato; a comissão de credores discorda. Quem decide?',
+      ['Até à assembleia de apreciação do relatório, o administrador deve, em regra, manter a exploração da empresa (art. 55.º do CIRE (n.º 1)), atuando sob fiscalização da comissão. O encerramento antecipado depende do regime legal, com intervenção da comissão de credores e eventual decisão judicial.',
+        'A decisão definitiva sobre o destino do estabelecimento cabe à assembleia de credores, onde todos os credores podem participar (art. 72.º do CIRE (n.º 1)). O administrador que atue contra os deveres legais pode ser destituído e responder pelos danos.']]
+  ],
+  metodo: [
+    ['Que órgão está em causa?', 'Juiz, administrador, comissão, assembleia.'],
+    ['Nomeação e estatuto', 'Arts. 52.º e 66.º do CIRE.'],
+    ['Funções do administrador', 'Arts. 55.º e 81.º do CIRE.'],
+    ['Competência da assembleia', 'Art. 72.º do CIRE.'],
+    ['Controlo e responsabilidade', 'Fiscalização e destituição.']
+  ],
+  sintese: [
+    'Administrador nomeado pelo juiz.',
+    'Transferência dos poderes de administração e disposição.',
+    'Comissão fiscaliza o administrador.',
+    'Assembleia decide o destino da massa.',
+    'Soberania dos credores.'
+  ]
+};
+
+if (GUIAS.ins.massa) GUIAS.ins.massa.aprof = {
+  enq: [
+    'A massa insolvente é o património que serve para pagar aos credores. É preciso distingui-la bem, porque determina o que se apreende e por que ordem se paga: primeiro as dívidas da própria massa, depois os credores da insolvência.'
+  ],
+  sec: [
+    ['Composição', [
+      'A massa compreende os bens que o devedor tinha quando foi declarado insolvente e ainda os bens e direitos que ele adquira durante o processo (art. 46.º do CIRE (n.º 1)). Os bens impenhoráveis só a integram se o devedor os apresentar voluntariamente e a impenhorabilidade não for absoluta (n.º 2).'
+    ]],
+    ['Credores da insolvência e classes', [
+      'São credores da insolvência os titulares de créditos patrimoniais sobre o insolvente, ou garantidos por bens da massa, cujo fundamento seja anterior à declaração (art. 47.º do CIRE (n.º 1)). Classificam-se em garantidos, privilegiados, comuns e subordinados (n.º 4). Os subordinados, como os de pessoas especialmente relacionadas com o devedor ou os juros posteriores à declaração, só recebem depois dos comuns (art. 48.º do CIRE).'
+    ]],
+    ['Dívidas da massa', [
+      'São dívidas da massa as que nascem do próprio processo: custas, remuneração do administrador, dívidas resultantes da administração e liquidação, e outras previstas (art. 51.º do CIRE (n.º 1)). Pagam-se antes dos créditos sobre a insolvência (art. 172.º do CIRE (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['Os rendimentos futuros do devedor singular entram na massa?', [
+      'A massa inclui os bens adquiridos na pendência do processo; quanto aos rendimentos do trabalho, só a parte penhorável. Se o devedor pedir a exoneração do passivo restante, o rendimento disponível dos anos seguintes é cedido a um fiduciário. Discute-se o critério de fixação do sustento minimamente digno, que os tribunais avaliam caso a caso.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O salário recebido pelo insolvente durante o processo integra a massa?',
+      ['Em princípio sim, na parte penhorável, por se tratar de bens adquiridos na pendência do processo (art. 46.º do CIRE (n.º 1)).']],
+    ['Intermédio', 'Os honorários do administrador da insolvência são créditos sobre a insolvência?',
+      ['Não: são dívidas da massa (art. 51.º do CIRE (n.º 1, alínea b))), pagas antes dos credores da insolvência.']],
+    ['Exame', 'Na insolvência da sociedade Pomar, Lda., reclamam: o banco com hipoteca, os trabalhadores, um fornecedor e o sócio-gerente, que emprestou dinheiro à sociedade. Classifique.',
+      ['O banco é credor garantido, pela hipoteca sobre bem da massa. Os trabalhadores beneficiam de privilégios creditórios: contam como garantidos na medida do privilégio imobiliário especial e como privilegiados quanto ao privilégio mobiliário geral (art. 47.º do CIRE (n.º 4, alínea a))). O fornecedor é credor comum (art. 47.º do CIRE (n.º 4)).',
+        'O sócio-gerente, como pessoa especialmente relacionada com a devedora, é titular de crédito subordinado (art. 48.º do CIRE), só pago depois de satisfeitos integralmente os comuns (art. 177.º do CIRE (n.º 1)). Antes de todos, saem da massa as dívidas da própria massa.']]
+  ],
+  metodo: [
+    ['Que bens integram a massa?', 'Art. 46.º do CIRE.'],
+    ['O crédito é da insolvência ou da massa?', 'Arts. 47.º e 51.º do CIRE.'],
+    ['Que classe de crédito?', 'Garantido, privilegiado, comum, subordinado.'],
+    ['Há subordinação?', 'Art. 48.º do CIRE.'],
+    ['Ordem de pagamento', 'Arts. 172.º a 177.º do CIRE.']
+  ],
+  sintese: [
+    'Massa: património à data e adquirido no processo.',
+    'Credores da insolvência: fundamento anterior à declaração.',
+    'Quatro classes de créditos.',
+    'Subordinados pagos depois dos comuns.',
+    'Dívidas da massa pagas primeiro.'
+  ]
+};
+
+if (GUIAS.ins.efeitos) GUIAS.ins.efeitos.aprof = {
+  enq: [
+    'A declaração de insolvência produz efeitos sobre o devedor, sobre os credores, sobre as ações pendentes e sobre os negócios em curso. O objetivo é concentrar tudo no processo e tratar os credores com igualdade.'
+  ],
+  sec: [
+    ['Sobre o devedor e os credores', [
+      'O devedor fica privado dos poderes de administração e disposição dos bens da massa, que passam ao administrador (art. 81.º do CIRE (n.º 1)). Os credores só podem exercer os seus direitos dentro do processo (art. 90.º do CIRE). Todas as obrigações do insolvente se vencem, salvo as sujeitas a condição suspensiva (art. 91.º do CIRE (n.º 1)). A compensação só é admitida em casos restritos (art. 99.º do CIRE).'
+    ]],
+    ['Sobre as ações', [
+      'As ações relativas a bens da massa, ou de natureza patrimonial intentadas pelo devedor, são apensas ao processo a requerimento do administrador (art. 85.º do CIRE (n.º 1)). As diligências executivas sobre bens da massa suspendem-se, e não podem ser instauradas novas execuções pelos credores da insolvência (art. 88.º do CIRE (n.º 1)). Extinguem-se ainda certos privilégios e garantias do Estado e da segurança social (art. 97.º do CIRE).'
+    ]],
+    ['Sobre os negócios em curso', [
+      'Nos contratos bilaterais ainda não cumpridos por nenhuma das partes, o cumprimento fica suspenso até o administrador optar entre executá-lo ou recusá-lo (art. 102.º do CIRE (n.º 1)). Há regras especiais para a compra e venda, a locação, o mandato e outros contratos.'
+    ]]
+  ],
+  contr: [
+    ['Os créditos laborais pós-declaração são da massa?', [
+      'Se o administrador mantiver a empresa a laborar, os salários vencidos após a declaração são dívidas da massa, resultantes de atos de administração. Os créditos anteriores são da insolvência, com privilégio. A fronteira levanta litígios, sobretudo quanto a compensações por despedimento decidido pelo administrador.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um credor tem uma execução pendente contra o insolvente. Que acontece?',
+      ['As diligências sobre bens da massa suspendem-se e o credor deve reclamar o crédito na insolvência (art. 88.º do CIRE (n.º 1); art. 90.º do CIRE).']],
+    ['Intermédio', 'Um empréstimo com vencimento em 2030 vence-se com a insolvência?',
+      ['Sim: a declaração determina o vencimento das obrigações não sujeitas a condição suspensiva (art. 91.º do CIRE (n.º 1)), com desconto dos juros nos termos legais.']],
+    ['Exame', 'A sociedade Rio Claro tinha encomendado máquinas, ainda não entregues nem pagas, quando foi declarada insolvente. O vendedor quer saber se tem de entregar.',
+      ['Trata-se de contrato bilateral não cumprido por nenhuma das partes: o cumprimento fica suspenso até o administrador optar pela execução ou pela recusa (art. 102.º do CIRE (n.º 1)).',
+        'Se optar pela execução, o preço é dívida da massa e deve ser pago. Se recusar, o vendedor fica com direito a indemnização como crédito sobre a insolvência, nos termos legais. O vendedor pode fixar prazo razoável ao administrador para se pronunciar.']]
+  ],
+  metodo: [
+    ['Efeitos sobre o devedor', 'Art. 81.º do CIRE.'],
+    ['Efeitos sobre os créditos', 'Arts. 90.º, 91.º e 99.º do CIRE.'],
+    ['Ações e execuções pendentes', 'Arts. 85.º e 88.º do CIRE.'],
+    ['Garantias extintas', 'Art. 97.º do CIRE.'],
+    ['Negócios em curso', 'Art. 102.º do CIRE.']
+  ],
+  sintese: [
+    'Devedor perde a administração da massa.',
+    'Credores só atuam no processo.',
+    'Vencimento antecipado das obrigações.',
+    'Suspensão das execuções.',
+    'Administrador escolhe cumprir ou recusar contratos.'
+  ]
+};
+
+if (GUIAS.ins.resol) GUIAS.ins.resol.aprof = {
+  enq: [
+    'A resolução em benefício da massa permite ao administrador destruir atos praticados pelo devedor antes da insolvência que prejudicaram os credores. É um instrumento poderoso, mais simples do que a impugnação pauliana, porque atua por declaração do administrador.'
+  ],
+  sec: [
+    ['Resolução condicional', [
+      'São resolúveis os atos prejudiciais à massa ocorridos no biénio que antecede a abertura do processo (art. 120.º do CIRE (n.º 1)). Prejudicial é o ato que diminua, frustre, dificulte, ponha em perigo ou atrase a satisfação dos credores (n.º 2). Exige-se ainda má-fé do terceiro, que se presume quando o ato envolva pessoa especialmente relacionada com o insolvente.'
+    ]],
+    ['Resolução incondicional', [
+      'Certos atos são resolúveis sem outros requisitos, por serem tipicamente prejudiciais: partilhas desequilibradas, doações e outros atos gratuitos, garantias constituídas para dívidas preexistentes, pagamentos antecipados, entre outros, dentro dos prazos indicados (art. 121.º do CIRE (n.º 1)).'
+    ]],
+    ['Exercício e efeitos', [
+      'O administrador resolve por carta registada com aviso de receção, nos seis meses após conhecer o ato e nunca depois de dois anos sobre a declaração (art. 123.º do CIRE (n.º 1)); se o negócio não estiver cumprido, pode invocá-la por exceção a todo o tempo (n.º 2). O terceiro pode impugnar a resolução em três meses (art. 125.º do CIRE). A resolução tem efeitos retroativos, devendo reconstituir-se a situação anterior ao ato (art. 126.º do CIRE (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['Resolução ou impugnação pauliana?', [
+      'Os credores mantêm a impugnação pauliana, mas, declarada a insolvência, a resolução prevalece e é mais eficaz por beneficiar toda a massa. A pauliana aproveita só ao credor que a propõe. Discute-se a coexistência das duas quando a pauliana estava pendente antes da declaração.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Seis meses antes da insolvência, o devedor doou um carro ao filho. Pode a doação ser destruída?',
+      ['Sim: os atos gratuitos estão entre os resolúveis incondicionalmente, dentro do prazo legal (art. 121.º do CIRE (n.º 1)).']],
+    ['Intermédio', 'O administrador descobre o ato em janeiro e envia a carta de resolução em setembro. É tempestiva?',
+      ['Não: o prazo é de seis meses após o conhecimento do ato (art. 123.º do CIRE (n.º 1)), salvo invocação por exceção de negócio não cumprido.']],
+    ['Exame', 'Um ano antes da insolvência, a sociedade Alfa vendeu um imóvel ao sócio-gerente por metade do valor de mercado. O administrador quer recuperar o imóvel. Analise.',
+      ['O ato está dentro dos dois anos e é prejudicial, pois diminuiu o património da massa (art. 120.º do CIRE (n.os 1 e 2)). Sendo o adquirente pessoa especialmente relacionada com a devedora, presume-se a sua má-fé.',
+        'O administrador resolve por carta registada nos seis meses após o conhecimento (art. 123.º do CIRE). O sócio pode impugnar em três meses (art. 125.º do CIRE). Mantendo-se a resolução, o imóvel regressa à massa, com efeitos retroativos (art. 126.º do CIRE (n.º 1)); o preço pago só é restituído nos termos legais.']]
+  ],
+  metodo: [
+    ['O ato foi praticado nos dois anos anteriores?', 'Art. 120.º do CIRE.'],
+    ['Cabe na resolução incondicional?', 'Art. 121.º do CIRE.'],
+    ['Se não: prejuízo e má-fé', 'Art. 120.º do CIRE.'],
+    ['Prazo e forma', 'Art. 123.º do CIRE.'],
+    ['Impugnação e efeitos', 'Arts. 125.º e 126.º do CIRE.']
+  ],
+  sintese: [
+    'Resolução de atos prejudiciais dos dois anos anteriores.',
+    'Condicional: exige má-fé do terceiro.',
+    'Incondicional: atos tipicamente prejudiciais.',
+    'Carta registada em seis meses.',
+    'Efeitos retroativos.'
+  ]
+};
+
+if (GUIAS.ins.verif) GUIAS.ins.verif.aprof = {
+  enq: [
+    'Para participarem no pagamento, os credores têm de ver os seus créditos verificados e graduados. O processo segue um percurso: reclamação, listas do administrador, impugnação, sentença de verificação e graduação, e pagamento.'
+  ],
+  sec: [
+    ['Reclamação e listas', [
+      'Os credores, incluindo o Ministério Público pelas entidades que representa, reclamam os créditos no prazo fixado na sentença, com os documentos probatórios (art. 128.º do CIRE (n.º 1)). Nos quinze dias seguintes, o administrador apresenta a lista dos credores reconhecidos e a dos não reconhecidos, abrangendo também créditos que conheça por outra via (art. 129.º do CIRE (n.º 1)).'
+    ]],
+    ['Impugnação e sentença', [
+      'Qualquer interessado pode impugnar a lista em dez dias, por indevida inclusão ou exclusão, ou por erro no montante ou na qualificação (art. 130.º do CIRE (n.º 1)); pode responder o administrador ou outro interessado (art. 131.º do CIRE). O juiz profere sentença de verificação e graduação, que é geral para a massa e especial para os bens onerados com garantias ou privilégios especiais (art. 140.º do CIRE (n.os 1 e 2)).',
+      'Depois do prazo, só por ação própria contra a massa, os credores e o devedor se podem reconhecer outros créditos (art. 146.º do CIRE (n.º 1)).'
+    ]],
+    ['Pagamento', [
+      'Primeiro saem as dívidas da massa (art. 172.º do CIRE (n.º 1)). Liquidados os bens onerados, pagam-se os credores garantidos (art. 174.º do CIRE (n.º 1)); depois os privilegiados, os comuns em rateio (art. 176.º do CIRE) e, por último, os subordinados (art. 177.º do CIRE (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['O credor que não reclama perde o crédito?', [
+      'Não necessariamente: se o administrador o incluir na lista por conhecê-lo, o crédito é reconhecido; caso contrário, o credor pode ainda recorrer à ação de verificação ulterior, com limites temporais. Se houver exoneração do passivo restante, os créditos não reclamados extinguem-se também, o que reforça a importância de reclamar.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em que prazo pode um credor impugnar a lista de credores reconhecidos?',
+      ['Em dez dias após o termo do prazo de apresentação das listas (art. 130.º do CIRE (n.º 1)).']],
+    ['Intermédio', 'A massa vale 100 000 euros e os credores comuns somam 400 000. Quanto recebe um credor comum de 40 000?',
+      ['Recebe em proporção: 10% do crédito, ou seja, 10 000 euros (art. 176.º do CIRE), admitindo que não restam outros pagamentos prioritários.']],
+    ['Exame', 'Na insolvência de Lúcia, o banco tem hipoteca sobre a casa vendida por 150 000 euros; o crédito é de 180 000. Como é pago?',
+      ['Vendida a casa e abatidas as despesas, o banco é pago imediatamente pelo produto, com respeito pela sua prioridade (art. 174.º do CIRE (n.º 1)), embora as dívidas da massa possam ser parcialmente imputadas a esse produto (art. 172.º do CIRE (n.º 2)).',
+        'A parte não coberta, cerca de 30 000 euros ou mais, passa a ser crédito comum, concorrendo em rateio com os demais comuns (art. 176.º do CIRE).']]
+  ],
+  metodo: [
+    ['Reclamação no prazo', 'Art. 128.º do CIRE.'],
+    ['Listas do administrador', 'Art. 129.º do CIRE.'],
+    ['Impugnação e resposta', 'Arts. 130.º e 131.º do CIRE.'],
+    ['Sentença de graduação', 'Art. 140.º do CIRE.'],
+    ['Ordem de pagamento', 'Arts. 172.º a 177.º do CIRE.']
+  ],
+  sintese: [
+    'Reclamação no prazo da sentença.',
+    'Listas de reconhecidos e não reconhecidos.',
+    'Impugnação em dez dias.',
+    'Graduação geral e especial.',
+    'Massa, garantidos, privilegiados, comuns, subordinados.'
+  ]
+};
+
+if (GUIAS.ins.qualif) GUIAS.ins.qualif.aprof = {
+  enq: [
+    'O incidente de qualificação decide se a insolvência é culposa ou fortuita (art. 185.º do CIRE). A qualificação como culposa acarreta sanções pessoais para os responsáveis, mas não vincula os tribunais penais.'
+  ],
+  sec: [
+    ['Insolvência culposa', [
+      'A insolvência é culposa quando foi criada ou agravada por atuação dolosa ou com culpa grave do devedor ou dos seus administradores, de direito ou de facto, nos três anos anteriores ao início do processo (art. 186.º do CIRE (n.º 1)).',
+      'Para pessoas coletivas, há casos em que se considera sempre culposa: destruição ou ocultação do património, criação artificial de passivos, negócios ruinosos em proveito próprio, disposição de bens em benefício pessoal, falta de contabilidade organizada, entre outros (art. 186.º do CIRE (n.º 2)). Presume-se ainda a culpa grave quando os administradores tenham incumprido o dever de apresentação ou o de elaborar e depositar as contas (n.º 3).'
+    ]],
+    ['Efeitos', [
+      'A sentença que qualifique a insolvência como culposa identifica as pessoas afetadas, declara-as inibidas para administrar patrimónios de terceiros e para exercer o comércio por um período de dois a dez anos, determina a perda dos seus créditos sobre a insolvência e condena-as a indemnizar os credores no montante dos créditos não satisfeitos, até às forças do seu património (art. 189.º do CIRE (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['As presunções do n.º 3 dispensam o nexo causal?', [
+      'O n.º 3 presume apenas a culpa grave; a maioria da jurisprudência entende que continua a ser necessário provar que a conduta criou ou agravou a insolvência. As situações do n.º 2 são presunções inilidíveis de insolvência culposa, dispensando essa prova. A distinção é decisiva na prática.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma empresa faliu por causa de uma crise do setor, sem culpa dos gerentes. Como se qualifica?',
+      ['Como fortuita: não houve atuação dolosa ou com culpa grave que criasse ou agravasse a insolvência (art. 185.º e art. 186.º do CIRE (n.º 1)).']],
+    ['Intermédio', 'A sociedade não tem contabilidade organizada. Que consequência?',
+      ['A insolvência considera-se sempre culposa quando os administradores incumpram em termos substanciais a obrigação de manter contabilidade organizada (art. 186.º do CIRE (n.º 2)).']],
+    ['Exame', 'Antes da insolvência, o gerente Paulo transferiu para uma conta pessoal 80 000 euros da sociedade e não depositou as contas dos últimos dois anos. Analise.',
+      ['A transferência de bens em proveito próprio integra uma das situações em que a insolvência se considera sempre culposa (art. 186.º do CIRE (n.º 2)). A falta de depósito das contas faz, além disso, presumir culpa grave (n.º 3).',
+        'Paulo será afetado pela qualificação: inibido para administrar patrimónios alheios e para o comércio por dois a dez anos, perderá os créditos que tenha sobre a insolvência e será condenado a indemnizar os credores pelos créditos não pagos (art. 189.º do CIRE (n.º 2)). A responsabilidade penal é apreciada autonomamente (art. 185.º do CIRE).']]
+  ],
+  metodo: [
+    ['Houve conduta dos administradores nos três anos anteriores?', 'Art. 186.º do CIRE (n.º 1).'],
+    ['Há situação de culpa automática?', 'Art. 186.º do CIRE (n.º 2).'],
+    ['Há presunção de culpa grave?', 'Art. 186.º do CIRE (n.º 3).'],
+    ['Nexo causal', 'Criação ou agravamento.'],
+    ['Efeitos sobre os afetados', 'Art. 189.º do CIRE.']
+  ],
+  sintese: [
+    'Insolvência culposa ou fortuita.',
+    'Culpa: dolo ou culpa grave nos três anos anteriores.',
+    'Situações de culpa automática para pessoas coletivas.',
+    'Presunção de culpa grave por falta de apresentação ou contas.',
+    'Inibições, perda de créditos e indemnização.'
+  ]
+};
+
+if (GUIAS.ins.plano) GUIAS.ins.plano.aprof = {
+  enq: [
+    'O plano de insolvência permite aos credores regular o pagamento, a liquidação e a repartição de forma diferente da prevista na lei (art. 192.º do CIRE (n.º 1)). Pode visar a recuperação da empresa, a liquidação em moldes próprios ou ambas.'
+  ],
+  sec: [
+    ['Conteúdo e igualdade', [
+      'O plano deve indicar com clareza as alterações que introduz nas posições dos credores, a sua finalidade e as medidas de execução (art. 195.º do CIRE (n.os 1 e 2)). Vale o princípio da igualdade dos credores, admitindo-se diferenças objetivamente justificadas; o tratamento menos favorável de um credor depende do seu consentimento, que se presume com o voto favorável (art. 194.º do CIRE (n.os 1 e 2)). São nulos os acordos que concedam vantagens fora do plano em troca do voto (n.º 3).'
+    ]],
+    ['Aprovação e homologação', [
+      'O plano aprova-se se estiverem presentes credores com pelo menos um terço dos créditos com direito de voto e obtiver mais de metade dos votos emitidos, incluindo mais de metade dos votos dos créditos não subordinados, sem contar abstenções (art. 212.º do CIRE (n.º 1)). Não votam os créditos que o plano não modifique (n.º 2).',
+      'A homologação judicial só ocorre passados pelo menos dez dias sobre a aprovação (art. 214.º do CIRE). O juiz recusa-a oficiosamente se houver violação não negligenciável de regras de procedimento ou de conteúdo (art. 215.º do CIRE).'
+    ]]
+  ],
+  contr: [
+    ['Pode o plano afetar créditos tributários?', [
+      'A legislação fiscal limita a possibilidade de reduzir ou perdoar créditos tributários sem a concordância da AT. A jurisprudência tem oscilado entre considerar ineficazes perante o Estado as cláusulas que os afetem e admitir a sua vinculação quando o plano é homologado. É uma das questões mais litigadas na prática.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Pode o plano prever que um credor receba menos do que outros da mesma classe?',
+      ['Só com o consentimento desse credor, presumido se votar favoravelmente (art. 194.º do CIRE (n.º 2)).']],
+    ['Intermédio', 'Um credor vota a favor em troca de um pagamento extra prometido pelo devedor fora do plano. É válido?',
+      ['Não: é nulo o acordo que confira vantagens não incluídas no plano em troca do voto (art. 194.º do CIRE (n.º 3)).']],
+    ['Exame', 'Na insolvência da sociedade Faro Verde, o plano prevê perdão de 40% dos créditos comuns e manutenção da atividade. Estão presentes credores com 50% dos créditos com voto; 60% dos votos emitidos são favoráveis, mas só 45% dos votos dos créditos não subordinados. Aprova-se?',
+      ['O quórum de um terço está preenchido e há mais de metade dos votos emitidos. Falta, porém, a maioria dos votos correspondentes a créditos não subordinados (art. 212.º do CIRE (n.º 1)): o plano não é aprovado.',
+        'Mesmo que fosse aprovado, só seria homologado decorridos dez dias (art. 214.º do CIRE) e se não houvesse violação relevante de regras (art. 215.º do CIRE).']]
+  ],
+  metodo: [
+    ['Finalidade do plano', 'Art. 192.º do CIRE.'],
+    ['Conteúdo obrigatório', 'Art. 195.º do CIRE.'],
+    ['Igualdade dos credores', 'Art. 194.º do CIRE.'],
+    ['Maiorias de aprovação', 'Art. 212.º do CIRE.'],
+    ['Homologação', 'Arts. 214.º e 215.º do CIRE.']
+  ],
+  sintese: [
+    'Plano derroga as regras supletivas do CIRE.',
+    'Igualdade com diferenças justificadas.',
+    'Quórum de um terço e dupla maioria.',
+    'Homologação após dez dias.',
+    'Recusa oficiosa por violação relevante.'
+  ]
+};
+
+if (GUIAS.ins.exon) GUIAS.ins.exon.aprof = {
+  enq: [
+    'A exoneração do passivo restante dá ao devedor pessoa singular uma segunda oportunidade: as dívidas não pagas no processo, ou nos três anos seguintes ao encerramento, podem ser perdoadas (art. 235.º do CIRE). Em contrapartida, o devedor cede o seu rendimento disponível durante esse período.'
+  ],
+  sec: [
+    ['Pedido e indeferimento liminar', [
+      'O pedido faz-se na apresentação à insolvência ou nos dez dias posteriores à citação, sendo sempre rejeitado se apresentado depois da assembleia de apreciação do relatório (art. 236.º do CIRE (n.º 1)). É liminarmente indeferido, entre outros casos, se for extemporâneo, se o devedor tiver prestado por escrito, com dolo ou culpa grave, informações falsas para obter crédito nos três anos anteriores, ou se tiver incumprido o dever de apresentação com prejuízo para os credores (art. 238.º do CIRE (n.º 1)).'
+    ]],
+    ['Período de cessão e decisão final', [
+      'No despacho inicial, o juiz determina que, durante três anos após o encerramento, o rendimento disponível seja cedido a um fiduciário, excluindo-se o necessário ao sustento minimamente digno (art. 239.º do CIRE). O devedor fica sujeito a deveres de conduta. No fim, ouvidos os interessados, o juiz decide conceder ou não a exoneração, ou prorrogar o período (art. 244.º do CIRE (n.º 1)).',
+      'A exoneração extingue todos os créditos sobre a insolvência ainda existentes, mesmo os não reclamados (art. 245.º do CIRE (n.º 1)). Excluem-se, porém, entre outros, os créditos por alimentos, as indemnizações por factos ilícitos dolosos, as multas e coimas e os créditos tributários e da segurança social (n.º 2).'
+    ]]
+  ],
+  contr: [
+    ['Como se fixa o «sustento minimamente digno»?', [
+      'A lei aponta um teto de referência ligado ao salário mínimo, mas o juiz atende à composição do agregado e às despesas concretas. Há decisões muito divergentes, umas mais protetoras do devedor, outras mais focadas na satisfação dos credores. A exclusão dos créditos fiscais é também criticada por esvaziar a segunda oportunidade.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma sociedade pode pedir a exoneração do passivo restante?',
+      ['Não: só o devedor pessoa singular (art. 235.º do CIRE).']],
+    ['Intermédio', 'Concedida a exoneração, o devedor fica livre de uma dívida de IRS?',
+      ['Não: os créditos tributários estão excluídos dos efeitos da exoneração (art. 245.º do CIRE (n.º 2)).']],
+    ['Exame', 'Tiago, desempregado, apresenta-se à insolvência e pede a exoneração. Dois anos antes, para obter um crédito ao consumo, declarou por escrito um salário que não tinha. Analise.',
+      ['O pedido foi feito no momento próprio (art. 236.º do CIRE (n.º 1)). Contudo, Tiago prestou por escrito informações falsas sobre a sua situação para obter crédito nos três anos anteriores; se agiu com dolo ou culpa grave, o pedido é liminarmente indeferido (art. 238.º do CIRE (n.º 1)).',
+        'Se não houver indeferimento, seguir-se-ia a cessão do rendimento disponível durante três anos (art. 239.º do CIRE) e a decisão final (art. 244.º do CIRE). Mesmo exonerado, manteria dívidas de alimentos, coimas e créditos tributários (art. 245.º do CIRE (n.º 2)).']]
+  ],
+  metodo: [
+    ['O devedor é pessoa singular?', 'Art. 235.º do CIRE.'],
+    ['O pedido é tempestivo?', 'Art. 236.º do CIRE.'],
+    ['Há causa de indeferimento liminar?', 'Art. 238.º do CIRE.'],
+    ['Cessão do rendimento disponível', 'Art. 239.º do CIRE.'],
+    ['Decisão final e efeitos', 'Arts. 244.º e 245.º do CIRE.']
+  ],
+  sintese: [
+    'Segunda oportunidade para pessoas singulares.',
+    'Pedido até à assembleia de apreciação do relatório.',
+    'Indeferimento liminar por conduta desonesta.',
+    'Três anos de cessão do rendimento disponível.',
+    'Créditos excluídos: alimentos, coimas, tributários.'
+  ]
+};
+
+if (GUIAS.ins.plpag) GUIAS.ins.plpag.aprof = {
+  enq: [
+    'O plano de pagamentos é uma via simplificada para pessoas singulares com pequenas situações de insolvência: o devedor propõe aos credores um acordo, evitando a liquidação e o processo completo (art. 251.º do CIRE).'
+  ],
+  sec: [
+    ['Âmbito', [
+      'Aplica-se a pessoas singulares que não tenham explorado empresa nos três anos anteriores ou que, à data do início do processo, não tenham dívidas laborais, não ultrapassem vinte credores nem 300 000 euros de passivo global (art. 249.º do CIRE (n.º 1)).'
+    ]],
+    ['Conteúdo e tramitação', [
+      'O devedor pode apresentar o plano com a petição inicial (art. 251.º do CIRE). O plano deve conter uma proposta que acautele devidamente os interesses dos credores, podendo prever moratórias, perdões, garantias e outras medidas (art. 252.º do CIRE (n.os 1 e 2)). Se a insolvência for requerida por terceiro, a citação deve informar o devedor da possibilidade de apresentar o plano em alternativa à contestação (art. 253.º do CIRE).',
+      'Enquanto o plano é apreciado, o processo de insolvência fica suspenso; aprovado e homologado, a insolvência é declarada mas sem liquidação nem os efeitos normais do processo.'
+    ]]
+  ],
+  contr: [
+    ['Plano de pagamentos ou exoneração?', [
+      'O plano exige o acordo dos credores e evita a liquidação do património, sendo útil para quem tem bens a preservar. A exoneração não depende do acordo dos credores, mas implica liquidação e cessão de rendimentos. A escolha depende do património e da relação com os credores; o devedor pode, em certos casos, pedir a exoneração subsidiariamente.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um empresário em nome individual com dívidas aos trabalhadores pode usar o plano de pagamentos?',
+      ['Não, em regra: se explorou empresa nos três anos anteriores, só pode usar o plano se cumprir os requisitos alternativos, entre os quais não ter dívidas laborais (art. 249.º do CIRE (n.º 1)).']],
+    ['Intermédio', 'Que medidas pode conter o plano?',
+      ['Moratórias, perdões, constituição de garantias e outras medidas que acautelem os interesses dos credores (art. 252.º do CIRE).']],
+    ['Exame', 'Sara, funcionária pública com três credores e uma casa onde vive, é alvo de pedido de insolvência de um banco. Que estratégia lhe recomenda?',
+      ['Preenchendo os requisitos do art. 249.º do CIRE, Sara pode apresentar, no prazo da contestação, um plano de pagamentos em alternativa (art. 253.º do CIRE), propondo, por exemplo, moratória e redução parcial (art. 252.º do CIRE).',
+        'A vantagem é preservar a casa, evitando a liquidação. Se os credores recusarem, o processo prossegue; Sara pode então pedir a exoneração do passivo restante, com cessão do rendimento disponível durante três anos.']]
+  ],
+  metodo: [
+    ['O devedor cabe no âmbito?', 'Art. 249.º do CIRE.'],
+    ['Momento da apresentação', 'Arts. 251.º e 253.º do CIRE.'],
+    ['Conteúdo do plano', 'Art. 252.º do CIRE.'],
+    ['Aceitação dos credores', 'Aprovação e homologação.'],
+    ['Alternativa', 'Exoneração do passivo restante.']
+  ],
+  sintese: [
+    'Via simplificada para pequenas insolvências de pessoas singulares.',
+    'Requisitos do art. 249.º do CIRE.',
+    'Apresentação com a petição ou na contestação.',
+    'Moratórias, perdões e garantias.',
+    'Evita a liquidação.'
+  ]
 };
 
 /* Matéria explicada — Direito das Obrigações */
@@ -46347,7 +48207,8 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-mat-com', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Comercial e Obrigações completas', txt: 'Os 19 temas de Direito Comercial e das Sociedades passam ao formato aprofundado: atos de comércio e comerciantes, firma e registo, estabelecimento e trespasse, títulos de crédito e letra, constituição, personalidade e tipos de sociedades, participação social, deliberações, cessão de quotas, exoneração e exclusão, capital e reservas, gerência e responsabilidade, e insolvência. Obrigações fica também completa, com os cinco temas de contratos em especial.' },
+  { id: 'n-mat-fid', data: '2026-12-10', tit: 'Matéria aprofundada: Fiscal, Insolvência e Direito Internacional Privado', txt: 'Os 12 temas de Direito Fiscal, os 11 de Insolvência e os 19 de Direito Internacional Privado têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método de resolução e síntese. Mais 24 perguntas de treino.' },
+    { id: 'n-mat-com', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Comercial e Obrigações completas', txt: 'Os 19 temas de Direito Comercial e das Sociedades passam ao formato aprofundado: atos de comércio e comerciantes, firma e registo, estabelecimento e trespasse, títulos de crédito e letra, constituição, personalidade e tipos de sociedades, participação social, deliberações, cessão de quotas, exoneração e exclusão, capital e reservas, gerência e responsabilidade, e insolvência. Obrigações fica também completa, com os cinco temas de contratos em especial.' },
   { id: 'n-rev-guias', data: '2026-12-10', tit: 'Revisão de redação em 10 disciplinas', txt: 'Revimos a redação dos guias de 1.º ano, Banca e Seguros, Consumo, Internacional Público, Fiscal, Insolvência, Processo do Trabalho, Registos e Notariado e União Europeia, uniformizando também a forma de citar os artigos.' },
   { id: 'n-mat-adm', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Administrativo', txt: 'Os 14 temas substantivos de Direito Administrativo passam ao formato aprofundado: organização, princípios, discricionariedade, relações jurídicas, hierarquia e delegação, procedimento, ato administrativo, eficácia e execução, invalidade e anulação, regulamentos, contratos, responsabilidade do Estado e contencioso administrativo.' },
   { id: 'n-mat-trab', data: '2026-12-10', tit: 'Matéria aprofundada: Direito do Trabalho', txt: 'Os 17 temas de Direito do Trabalho passam ao formato aprofundado: fontes e tratamento mais favorável, qualificação do contrato, período experimental, contrato a termo, modalidades especiais, personalidade e parentalidade, poderes do empregador, tempo de trabalho, horário, faltas, poder e procedimento disciplinar, justa causa, cessação, saída do trabalhador e direito coletivo.' },
@@ -48270,7 +50131,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='b67cde6ce76b';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='b1384b967a78';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
