@@ -3647,6 +3647,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   (function () { var ord = ['teoria', 'princ', 'dir', 'restr', 'social', 'org', 'sistgov', 'leg', 'refer', 'intue', 'fisc', 'rev']; TEMAS.con.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
   [['pcol', 'Pessoas coletivas'], ['interp', 'Interpretação e integração do negócio jurídico']].forEach(function (t) { if (!TEMAS.tgdc.some(function (x) { return x[0] === t[0]; })) TEMAS.tgdc.push(t); });
   (function () { var ord = ['pess', 'pcol', 'perso', 'acomp', 'patr', 'coisas', 'facto', 'aquis', 'neg', 'interp', 'contr', 'vic', 'vic2', 'obj', 'inval', 'repr', 'clau', 'tempo', 'exerc']; TEMAS.tgdc.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
+  [['transm', 'Transmissão de créditos e dívidas']].forEach(function (t) { if (!TEMAS.obr.some(function (x) { return x[0] === t[0]; })) TEMAS.obr.push(t); });
+  (function () { var ord = ['conceito', 'fontes', 'contratos', 'prefer', 'promessa', 'gestesc', 'rc', 'rc2', 'modal', 'modal2', 'transm', 'cumpr', 'inc', 'extin', 'garant', 'contr', 'compra', 'arrend', 'empreit', 'mandato']; TEMAS.obr.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -9628,6 +9630,14 @@ var CASOS_MODELO = {
   N('tgdc', 'interp', 'tga-6', 'Se o declaratário conhece a vontade real do declarante, a declaração vale:', ['De acordo com essa vontade real', 'Com o sentido literal das palavras usadas', 'Com o sentido mais favorável ao declaratário', 'Com o sentido fixado pelos usos do comércio'], 'Art. 236.º do CC (n.º 2).');
   N('tgdc', 'interp', 'tga-7', 'Num negócio gratuito, persistindo a dúvida sobre o sentido da declaração, prevalece:', ['O sentido menos gravoso para o disponente', 'O sentido que conduza ao maior equilíbrio das prestações', 'O sentido mais favorável ao beneficiário', 'O sentido literal do documento'], 'Art. 237.º do CC.');
   N('tgdc', 'interp', 'tga-8', 'Na integração de uma lacuna do negócio, o critério do art. 239.º do CC é:', ['A vontade hipotética das partes, corrigida pela boa-fé', 'A vontade do juiz segundo a equidade pura', 'A interpretação mais favorável ao devedor', 'A anulação do negócio por falta de acordo das partes sobre todos os pontos que deviam ser regulados no contrato'], 'Na falta de disposição especial, atende-se à vontade conjetural das partes, salvo se a boa-fé impuser outra solução.');
+})();
+
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('obr', 'transm', 'oba-1', 'A cessão de créditos depende do consentimento do devedor?', ['Não, mas só produz efeitos perante ele depois de notificado ou de a aceitar', 'Sim, sempre, sob pena de nulidade da cessão', 'Sim, salvo se o crédito for de valor inferior a 2 500 euros', 'Não, e produz efeitos perante o devedor desde a data do acordo entre cedente e cessionário'], 'Arts. 577.º e 583.º do CC.');
+  N('obr', 'transm', 'oba-2', 'Na assunção de dívida, o antigo devedor fica liberado:', ['Só se o credor o declarar expressamente', 'Sempre que o novo devedor aceite a dívida', 'Logo que o credor seja notificado', 'Apenas se a dívida for paga em seis meses pelo novo devedor'], 'Art. 595.º do CC (n.º 2): sem declaração expressa, respondem ambos solidariamente.');
+  N('obr', 'transm', 'oba-3', 'O fiador que paga a dívida do afiançado:', ['Passa a ocupar a posição do credor, até ao montante que pagou', 'Perde qualquer direito contra o devedor, por ter pago voluntariamente', 'Só pode exigir ao devedor metade do que pagou', 'Adquire um crédito novo, sem as garantias do credor original'], 'Arts. 592.º, 593.º e 644.º do CC.');
+  N('obr', 'transm', 'oba-4', 'A cessão da posição contratual exige:', ['O consentimento do outro contraente, antes ou depois da celebração', 'Apenas a notificação do outro contraente', 'Escritura pública em todos os casos', 'Autorização judicial'], 'Art. 424.º do CC.');
 })();
 
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
@@ -20128,19 +20138,19 @@ var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
 GUIAS.obr = {
   fontes: {
     sub: 'De onde nascem as obrigações: contratos, negócios unilaterais, gestão de negócios, enriquecimento sem causa e responsabilidade civil.',
-    ideia: 'Obrigação é o vínculo pelo qual uma pessoa (devedor) fica adstrita para com outra (credor) à realização de uma prestação (art. 397.º do CC). As obrigações não surgem do nada: o Código Civil identifica as suas fontes — o contrato, os negócios unilaterais, a gestão de negócios, o enriquecimento sem causa e a responsabilidade civil.',
+    ideia: 'Na obrigação, uma pessoa (o devedor) está juridicamente ligada a outra (o credor) pelo dever de lhe realizar uma prestação (art. 397.º do CC). Toda a obrigação tem uma origem, e o Código Civil indica cinco: o contrato, a declaração unilateral nos casos admitidos, a gestão de assunto alheio, a vantagem patrimonial injustificada e o dever de reparar danos.',
     conceitos: [
-      ['Obrigação', 'Relação jurídica em que o credor tem o direito de exigir do devedor uma prestação, e o devedor o dever de a realizar (art. 397.º do CC).'],
-      ['Prestação', 'A conduta devida: dar, fazer ou não fazer. Tem de ser física e legalmente possível, conforme à lei e determinável (arts. 398.º e 400.º do CC).'],
-      ['Obrigação natural', 'Funda-se num mero dever de ordem moral ou social; não é judicialmente exigível, mas o que se prestar espontaneamente não pode ser repetido (arts. 402.º e 403.º do CC). Exemplo: a dívida prescrita paga voluntariamente.'],
-      ['Liberdade contratual', 'As partes podem fixar livremente o conteúdo dos contratos, celebrar contratos diferentes dos previstos na lei e incluir neles as cláusulas que quiserem, dentro dos limites da lei (art. 405.º do CC).'],
-      ['Pontualidade', 'O contrato deve ser cumprido ponto por ponto e só pode modificar-se ou extinguir-se por mútuo consentimento ou nos casos previstos na lei (art. 406.º do CC).']
+      ['Obrigação', 'Ligação jurídica entre quem pode reclamar uma conduta (o credor) e quem a tem de realizar (o devedor) (art. 397.º do CC).'],
+      ['Prestação', 'A conduta devida: dar, fazer ou não fazer. Tem de poder realizar-se, ser lícita e ser suscetível de determinação (arts. 398.º e 400.º do CC).'],
+      ['Obrigação natural', 'Assenta num dever de consciência ou de convivência; ninguém a pode exigir em tribunal, mas quem cumprir voluntariamente não recupera o que deu (arts. 402.º e 403.º do CC). Exemplo: a dívida prescrita paga voluntariamente.'],
+      ['Liberdade contratual', 'Dentro da lei, as partes decidem o conteúdo, podem criar contratos não previstos e acrescentar as cláusulas que entenderem (art. 405.º do CC).'],
+      ['Pontualidade', 'O que se acordou cumpre-se integralmente; para alterar ou terminar o contrato é preciso novo acordo ou fundamento legal (art. 406.º do CC).']
     ],
     regime: [
-      ['1. Contratos', 'É a fonte mais importante. Destacam-se dois contratos preparatórios com regime próprio no capítulo das fontes:', 'Contrato-promessa: convenção pela qual alguém se obriga a celebrar certo contrato (art. 410.º do CC). Aplica-se-lhe o regime do contrato prometido, exceto quanto à forma e às disposições que, pela sua razão de ser, não se devam considerar extensivas. Se o contrato prometido exigir documento, a promessa tem de constar de documento assinado pela parte que se vincula, ou por ambas, se for bilateral (art. 410.º, n.º 2, do CC). Pode ter eficácia real se as partes o declararem e se cumprirem os requisitos do art. 413.º do CC.', 'Pacto de preferência: alguém assume a obrigação de dar preferência a outrem na venda de determinada coisa (art. 414.º do CC).'],
-      ['2. Negócios unilaterais', 'Regra da tipicidade: a promessa unilateral de uma prestação só obriga nos casos previstos na lei (art. 457.º do CC). Os casos típicos são a promessa de cumprimento e o reconhecimento de dívida (art. 458.º do CC), a promessa pública (art. 459.º do CC) e os concursos públicos (art. 463.º do CC).'],
-      ['3. Gestão de negócios', 'Há gestão quando uma pessoa assume a direção de negócio alheio no interesse e por conta do respetivo dono, sem para tal estar autorizada (art. 464.º do CC). O gestor deve conformar-se com o interesse e a vontade, real ou presumível, do dono (art. 465.º do CC). Se a gestão for regular, o dono deve reembolsar o gestor das despesas que fundadamente tenha considerado indispensáveis (art. 468.º do CC).'],
-      ['4. Enriquecimento sem causa', 'Quem, sem causa justificativa, enriquecer à custa de outrem é obrigado a restituir aquilo com que injustamente se locupletou (art. 473.º do CC). Requisitos: (i) enriquecimento; (ii) obtido à custa de outrem; (iii) falta de causa justificativa. É um instituto subsidiário: não há lugar à restituição quando a lei faculte ao empobrecido outro meio de ser indemnizado ou restituído (art. 474.º do CC). O direito prescreve no prazo de três anos (art. 482.º do CC).'],
+      ['1. Contratos', 'É a fonte mais importante. Destacam-se dois contratos preparatórios com regime próprio no capítulo das fontes:', 'Contrato-promessa: acordo em que alguém se compromete a celebrar, mais tarde, um outro contrato (art. 410.º do CC). Segue, em regra, o regime do contrato final, com exceção da forma e das normas cuja finalidade não se ajuste à promessa. Se o contrato final exigir documento, a promessa tem de ser escrita e assinada por quem se obriga (ou por ambos, se ambos se obrigarem) (art. 410.º, n.º 2, do CC). Pode ter eficácia real se as partes o declararem e se cumprirem os requisitos do art. 413.º do CC.', 'Pacto de preferência: compromisso de, vendendo certa coisa, dar prioridade a determinada pessoa (art. 414.º do CC).'],
+      ['2. Negócios unilaterais', 'Vigora a tipicidade: uma declaração unilateral só gera obrigação nos casos que a lei admite (art. 457.º do CC). Os casos típicos são a promessa de pagar e a confissão de dívida sem indicação de causa (art. 458.º do CC), a promessa pública (art. 459.º do CC) e os concursos públicos (art. 463.º do CC).'],
+      ['3. Gestão de negócios', 'Há gestão quando alguém trata de assunto de outrem, em benefício e por conta deste, sem ter autorização (art. 464.º do CC). O gestor tem de seguir o que convém ao dono e o que este quer ou quereria (art. 465.º do CC). Se a gestão for regular, o dono deve reembolsar o gestor das despesas que fundadamente tenha considerado indispensáveis (art. 468.º do CC).'],
+      ['4. Enriquecimento sem causa', 'Quem obtém uma vantagem à custa de outrem, sem razão jurídica que a sustente, tem de a devolver (art. 473.º do CC). Requisitos: (i) enriquecimento; (ii) obtido à custa de outrem; (iii) falta de causa justificativa. Funciona em último lugar: se a lei der ao empobrecido outro caminho para recuperar o que perdeu, é esse que se usa (art. 474.º do CC). O direito prescreve no prazo de três anos (art. 482.º do CC).'],
       ['5. Responsabilidade civil', 'Fonte de obrigações por excelência fora do contrato: quem viola ilicitamente e com culpa um direito de outrem fica obrigado a indemnizar (art. 483.º do CC). Tem guia próprio neste capítulo.']
     ],
     esquema: { tipo: 'tabela', cab: ['Fonte', 'Base legal', 'O que gera'], linhas: [
@@ -20165,21 +20175,21 @@ GUIAS.obr = {
 
   rc: {
     sub: 'Os cinco pressupostos da responsabilidade por factos ilícitos, a responsabilidade pelo risco e o cálculo da indemnização.',
-    ideia: 'Quem, com dolo ou mera culpa, violar ilicitamente o direito de outrem ou qualquer disposição legal destinada a proteger interesses alheios fica obrigado a indemnizar o lesado pelos danos resultantes da violação (art. 483.º do CC). Para haver responsabilidade por factos ilícitos têm de verificar-se cinco pressupostos cumulativos: facto voluntário, ilicitude, culpa, dano e nexo de causalidade.',
+    ideia: 'Quem, intencionalmente ou por descuido, lesar de forma ilícita um direito alheio ou desrespeitar uma norma que protege interesses de outrem tem de reparar os danos que daí resultem (art. 483.º do CC). Para haver responsabilidade por factos ilícitos têm de verificar-se cinco pressupostos cumulativos: facto voluntário, ilicitude, culpa, dano e nexo de causalidade.',
     conceitos: [
       ['Facto voluntário', 'Ação ou omissão dominável pela vontade humana. A omissão só gera responsabilidade quando havia o dever jurídico de praticar o ato omitido (art. 486.º do CC).'],
-      ['Ilicitude', 'Duas modalidades principais: violação de um direito de outrem (sobretudo direitos absolutos — vida, integridade, propriedade) e violação de normas de proteção de interesses alheios (art. 483.º, n.º 1, do CC). Há ainda casos especiais nos arts. 484.º e 485.º do CC.'],
-      ['Culpa', 'Juízo de censura ao agente. Pode ser dolo (intenção) ou negligência (mera culpa). Avalia-se em abstrato, pela diligência de um bom pai de família, em face das circunstâncias de cada caso (art. 487.º, n.º 2, do CC).'],
+      ['Ilicitude', 'Duas modalidades principais: violação de um direito de outrem (sobretudo direitos absolutos — vida, integridade, propriedade) e violação de normas de proteção de interesses alheios (art. 483.º do CC (n.º 1)). Há ainda casos especiais nos arts. 484.º e 485.º do CC.'],
+      ['Culpa', 'Juízo de censura ao agente. Pode ser dolo (intenção) ou negligência (mera culpa). Mede-se por um padrão abstrato: o que faria, naquelas circunstâncias, uma pessoa normalmente cuidadosa (art. 487.º, n.º 2, do CC).'],
       ['Dano', 'Prejuízo sofrido. Patrimonial (danos emergentes e lucros cessantes — art. 564.º do CC) ou não patrimonial, indemnizável quando, pela sua gravidade, mereça a tutela do direito (art. 496.º do CC).'],
-      ['Nexo de causalidade', 'O dano tem de resultar do facto. O CC acolhe a teoria da causalidade adequada: só há obrigação quanto aos danos que o lesado provavelmente não teria sofrido se não fosse a lesão (art. 563.º do CC).'],
+      ['Nexo de causalidade', 'O dano tem de resultar do facto. O Código segue a causalidade adequada: indemnizam-se os prejuízos que, com probabilidade, não teriam ocorrido sem o facto lesivo (art. 563.º do CC).'],
       ['Responsabilidade pelo risco', 'Responsabilidade objetiva, independente de culpa, só nos casos previstos na lei (art. 483.º, n.º 2, do CC) — por exemplo, comitente (art. 500.º do CC) e acidentes com veículos (art. 503.º do CC).']
     ],
     regime: [
-      ['Prova da culpa', 'Regra: é ao lesado que incumbe provar a culpa do autor da lesão, salvo havendo presunção legal (art. 487.º, n.º 1, do CC).', 'Presunções de culpa: pessoas obrigadas à vigilância de outrem (art. 491.º do CC), ruína de edifícios ou obras (art. 492.º do CC), danos causados por coisas, animais ou no exercício de atividades perigosas (art. 493.º do CC).'],
-      ['Imputabilidade', 'Não responde quem, no momento do facto, estava incapacitado de entender ou querer, salvo se se colocou culposamente nesse estado; presume-se a falta de imputabilidade nos menores de sete anos (art. 488.º do CC). Ainda assim, pode haver indemnização por motivo de equidade (art. 489.º do CC).'],
-      ['Pluralidade de responsáveis', 'Se forem várias as pessoas responsáveis pelos danos, é solidária a sua responsabilidade (art. 497.º do CC), havendo depois direito de regresso na medida das culpas.'],
-      ['Obrigação de indemnizar', 'Princípio da reconstituição natural: deve reconstituir-se a situação que existiria se não se tivesse verificado o evento (art. 562.º do CC). A indemnização é fixada em dinheiro quando a reconstituição natural não seja possível, não repare integralmente os danos ou seja excessivamente onerosa (art. 566.º do CC) — pela teoria da diferença (art. 566.º, n.º 2, do CC).', 'Mera culpa: a indemnização pode ser fixada equitativamente em montante inferior ao dano (art. 494.º do CC). Culpa do lesado: o tribunal pode reduzir ou excluir a indemnização (art. 570.º do CC).'],
-      ['Prescrição', 'O direito de indemnização prescreve no prazo de três anos a contar da data em que o lesado teve conhecimento do direito que lhe compete, sem prejuízo da prescrição ordinária; se o facto ilícito constituir crime com prazo mais longo, aplica-se este (art. 498.º do CC).']
+      ['Prova da culpa', 'Em regra, quem sofreu o dano tem de provar a culpa de quem o causou, exceto se houver presunção legal (art. 487.º, n.º 1, do CC).', 'Presunções de culpa: pessoas obrigadas à vigilância de outrem (art. 491.º do CC), ruína de edifícios ou obras (art. 492.º do CC), danos causados por coisas, animais ou no exercício de atividades perigosas (art. 493.º do CC).'],
+      ['Imputabilidade', 'Não responde quem, no momento do facto, estava incapacitado de entender ou querer, salvo se se colocou culposamente nesse estado; as crianças com menos de sete anos presumem-se inimputáveis (art. 488.º do CC). Ainda assim, pode haver indemnização por motivo de equidade (art. 489.º do CC).'],
+      ['Pluralidade de responsáveis', 'Havendo vários responsáveis, cada um responde pela totalidade perante o lesado (art. 497.º do CC), havendo depois direito de regresso na medida das culpas.'],
+      ['Obrigação de indemnizar', 'Reconstituição natural: repõe-se a situação que haveria se o facto danoso não tivesse ocorrido (art. 562.º do CC). Indemniza-se em dinheiro quando não for possível repor a situação, quando isso não cobrir todos os danos ou quando for desproporcionadamente caro (art. 566.º do CC) — pela teoria da diferença (art. 566.º, n.º 2, do CC).', 'Mera culpa: a indemnização pode ser fixada equitativamente em montante inferior ao dano (art. 494.º do CC). Culpa do lesado: o tribunal pode reduzir ou excluir a indemnização (art. 570.º do CC).'],
+      ['Prescrição', 'O lesado tem três anos, desde que soube do seu direito, para pedir a indemnização, sem prejuízo do prazo ordinário; se o facto for crime com prazo de prescrição maior, vale esse prazo (art. 498.º do CC).']
     ],
     esquema: { tipo: 'passos', itens: [
       ['Facto voluntário', 'Ação ou omissão (com dever de agir — art. 486.º do CC).'],
@@ -20208,17 +20218,17 @@ GUIAS.obr = {
     sub: 'Obrigações solidárias, genéricas, alternativas e pecuniárias; cessão de créditos, sub-rogação e assunção de dívida.',
     ideia: 'Nem todas as obrigações têm a mesma estrutura: podem ter vários devedores ou credores (solidárias ou conjuntas), objeto indeterminado (genéricas e alternativas) ou objeto em dinheiro (pecuniárias). Além disso, credor e devedor podem mudar sem que a obrigação se extinga: é a transmissão das obrigações.',
     conceitos: [
-      ['Obrigação solidária', 'Cada devedor responde pela prestação integral e esta a todos libera; ou cada credor tem a faculdade de exigir, por si só, a prestação integral (art. 512.º do CC). Só existe quando resulta da lei ou da vontade das partes (art. 513.º do CC); a regra nas obrigações civis é a conjunção.'],
-      ['Direito de regresso', 'O devedor solidário que satisfizer o direito do credor além da parte que lhe competia tem direito de regresso contra cada um dos condevedores, na parte que a estes compete (art. 524.º do CC).'],
+      ['Obrigação solidária', 'Qualquer devedor pode ser obrigado a pagar tudo, e esse pagamento liberta os restantes; ou qualquer credor pode, sozinho, exigir tudo (art. 512.º do CC). Só existe quando resulta da lei ou da vontade das partes (art. 513.º do CC); a regra nas obrigações civis é a conjunção.'],
+      ['Direito de regresso', 'O devedor solidário que pagou mais do que lhe cabia pode cobrar a cada um dos outros a respetiva quota (art. 524.º do CC).'],
       ['Obrigação genérica', 'O objeto está determinado apenas quanto ao género (ex.: 100 litros de azeite). Salvo estipulação em contrário, a escolha pertence ao devedor (art. 539.º do CC). Antes da concentração, o risco não passa para o credor (art. 540.º do CC).'],
       ['Obrigação alternativa', 'Compreende duas ou mais prestações, mas o devedor exonera-se com a que, por escolha, vier a ser designada (art. 543.º do CC). Na falta de estipulação, a escolha pertence ao devedor.'],
       ['Obrigação pecuniária', 'Tem por objeto uma quantia em dinheiro. Vigora o princípio nominalista: o cumprimento faz-se em moeda com curso legal pelo valor nominal (art. 550.º do CC).']
     ],
     regime: [
-      ['Cessão de créditos', 'O credor pode ceder a terceiro uma parte ou a totalidade do crédito, independentemente do consentimento do devedor, desde que a cessão não seja interdita por lei ou convenção e o crédito não esteja ligado à pessoa do credor (art. 577.º do CC).', 'A cessão produz efeitos em relação ao devedor desde que lhe seja notificada ou desde que ele a aceite (art. 583.º do CC). O cedente garante a existência e a exigibilidade do crédito, mas não a solvência do devedor, salvo convenção (art. 587.º do CC).'],
-      ['Sub-rogação', 'O terceiro que cumpre a obrigação fica sub-rogado nos direitos do credor nos casos previstos na lei: sub-rogação pelo credor (art. 589.º do CC), pelo devedor (art. 590.º do CC) ou legal, por exemplo quando o terceiro garantiu o cumprimento ou tinha interesse direto na satisfação do crédito (art. 592.º do CC).'],
-      ['Transmissão singular de dívidas', 'A transmissão a título singular de uma dívida pode verificar-se por contrato entre o antigo e o novo devedor, ratificado pelo credor, ou por contrato entre o novo devedor e o credor; em qualquer caso, só exonera o antigo devedor havendo declaração expressa do credor — caso contrário, fica responsável solidariamente com o novo obrigado (art. 595.º do CC).'],
-      ['Cessão da posição contratual', 'Num contrato com prestações recíprocas, qualquer das partes pode transmitir a terceiro a sua posição contratual, desde que o outro contraente consinta, antes ou depois da celebração do contrato (art. 424.º do CC).']
+      ['Cessão de créditos', 'O credor pode transmitir o crédito, no todo ou em parte, sem o devedor ter de concordar, salvo proibição legal ou convencional ou crédito de natureza pessoal (art. 577.º do CC).', 'Perante o devedor, a cessão só conta a partir da notificação ou da sua aceitação (art. 583.º do CC). O cedente garante a existência e a exigibilidade do crédito, mas não a solvência do devedor, salvo convenção (art. 587.º do CC).'],
+      ['Sub-rogação', 'Quem paga a dívida alheia pode, nos casos legais, ficar no lugar do credor: por vontade do credor (art. 589.º do CC), pelo devedor (art. 590.º do CC) ou por força da lei, por exemplo quando quem pagou era garante ou estava diretamente interessado no pagamento (art. 592.º do CC).'],
+      ['Transmissão singular de dívidas', 'A dívida passa para outra pessoa por acordo entre os dois devedores aprovado pelo credor, ou por acordo direto do novo devedor com o credor; o devedor inicial só fica livre se o credor o declarar expressamente, senão ambos respondem solidariamente (art. 595.º do CC).'],
+      ['Cessão da posição contratual', 'Nos contratos com obrigações recíprocas, cada parte pode passar a sua posição a outra pessoa, se o outro contraente concordar, antes ou depois de celebrado o contrato (art. 424.º do CC).']
     ],
     esquema: { tipo: 'tabela', cab: ['Figura', 'O que se transmite', 'Consentimento necessário'], linhas: [
       ['Cessão de créditos', 'O crédito (lado ativo)', 'Não é necessário o do devedor; basta notificá-lo (arts. 577.º e 583.º do CC)'],
@@ -20241,20 +20251,20 @@ GUIAS.obr = {
 
   cumpr: {
     sub: 'Como se cumpre (quem, a quem, onde e quando) e as outras causas de extinção: dação, consignação, compensação, novação, remissão e confusão.',
-    ideia: 'O cumprimento é a realização voluntária da prestação devida e é o modo normal de extinguir a obrigação. O devedor cumpre quando realiza a prestação a que está vinculado, devendo, tal como o credor, proceder de boa-fé (art. 762.º do CC). Além do cumprimento, a lei prevê outras causas de extinção, que permitem satisfazer o credor por outras vias ou libertar o devedor.',
+    ideia: 'O cumprimento é a realização voluntária da prestação devida e é o modo normal de extinguir a obrigação. Cumprir é realizar a prestação devida, com lealdade da parte de ambos, devedor e credor (art. 762.º do CC). Além do cumprimento, a lei prevê outras causas de extinção, que permitem satisfazer o credor por outras vias ou libertar o devedor.',
     conceitos: [
-      ['Integralidade', 'A prestação deve ser realizada integralmente e não por partes, exceto se outro for o regime convencionado ou imposto por lei ou pelos usos (art. 763.º do CC).'],
+      ['Integralidade', 'Presta-se tudo de uma vez, salvo se o acordo, a lei ou os usos permitirem frações (art. 763.º do CC).'],
       ['Quem pode cumprir', 'Pode cumprir o devedor ou um terceiro, interessado ou não no cumprimento, salvo se se tiver acordado expressamente que só o devedor pode prestar ou se a substituição prejudicar o credor (art. 767.º do CC).'],
-      ['Lugar', 'Regra supletiva: a prestação deve ser efetuada no lugar do domicílio do devedor (art. 772.º do CC). Nas obrigações pecuniárias, no lugar do domicílio que o credor tiver ao tempo do cumprimento (art. 774.º do CC).'],
-      ['Prazo', 'Na falta de estipulação, o credor tem o direito de exigir a todo o tempo o cumprimento, e o devedor pode a todo o tempo exonerar-se (art. 777.º do CC). O prazo presume-se estabelecido a favor do devedor (art. 779.º do CC).'],
+      ['Lugar', 'Na falta de acordo, cumpre-se onde o devedor tem domicílio (art. 772.º do CC). As dívidas em dinheiro pagam-se, em regra, onde o credor estiver domiciliado na data do pagamento (art. 774.º do CC).'],
+      ['Prazo', 'Sem prazo acordado, o credor pode exigir quando quiser, e o devedor pode pagar quando quiser (art. 777.º do CC). O prazo presume-se estabelecido a favor do devedor (art. 779.º do CC).'],
       ['Imputação', 'Se o devedor tiver várias dívidas do mesmo género ao mesmo credor e a prestação não chegar para todas, cabe-lhe designar a que pretende pagar (art. 783.º do CC).']
     ],
     regime: [
-      ['Dação em cumprimento', 'A prestação de coisa diversa da devida só exonera o devedor se o credor der o seu assentimento (art. 837.º do CC). Distingue-se da dação pro solvendo, em que o crédito só se extingue quando for satisfeito e na medida em que o for (art. 840.º do CC).'],
-      ['Consignação em depósito', 'O devedor pode livrar-se da obrigação mediante o depósito da coisa devida quando, sem culpa sua, não puder efetuar a prestação ou não o puder fazer com segurança, por motivo relativo à pessoa do credor, ou quando o credor estiver em mora (art. 841.º do CC).'],
-      ['Compensação', 'Quando duas pessoas sejam reciprocamente credor e devedor, qualquer delas pode livrar-se da sua obrigação por meio de compensação com a obrigação do seu credor, verificados os requisitos: crédito exigível judicialmente e não procedente de exceção; prestações de coisas fungíveis do mesmo género e qualidade (art. 847.º do CC). Torna-se efetiva mediante declaração de uma das partes à outra (art. 848.º do CC). Há créditos que não podem ser extintos por compensação (art. 853.º do CC).'],
-      ['Novação', 'A obrigação extingue-se quando o devedor contrai perante o credor uma nova obrigação em substituição da antiga (novação objetiva) ou quando um novo credor ou devedor é substituído ao antigo (novação subjetiva) — arts. 857.º e 858.º do CC. A vontade de novar tem de ser expressamente manifestada (art. 859.º do CC).'],
-      ['Remissão e confusão', 'Remissão: o credor pode remitir a dívida por contrato com o devedor (art. 863.º do CC) — é sempre um contrato, nunca um ato unilateral. Confusão: extingue-se o crédito e a dívida quando na mesma pessoa se reúnam as qualidades de credor e devedor da mesma obrigação (art. 868.º do CC).']
+      ['Dação em cumprimento', 'Entregar coisa diferente da devida só liberta o devedor com o acordo do credor (art. 837.º do CC). Na dação pro solvendo, pelo contrário, a dívida só desaparece quando e na medida em que o credor se pagar (art. 840.º do CC).'],
+      ['Consignação em depósito', 'O devedor liberta-se depositando a coisa devida quando, sem culpa, não consegue prestar em segurança por razões ligadas ao credor, ou quando este está em mora (art. 841.º do CC).'],
+      ['Compensação', 'Se duas pessoas forem credora e devedora uma da outra, qualquer delas pode extinguir a sua dívida descontando-a no crédito que tem, desde que este possa ser exigido em tribunal sem exceções e as prestações sejam coisas fungíveis do mesmo género e qualidade (art. 847.º do CC). Opera por comunicação de uma parte à outra (art. 848.º do CC). Há créditos que não podem ser extintos por compensação (art. 853.º do CC).'],
+      ['Novação', 'Há novação quando uma nova obrigação substitui a antiga, entre as mesmas partes (objetiva) ou com mudança de credor ou devedor (subjetiva) — arts. 857.º e 858.º do CC. A vontade de novar tem de ser expressamente manifestada (art. 859.º do CC).'],
+      ['Remissão e confusão', 'Remissão: perdão da dívida, por acordo entre credor e devedor (art. 863.º do CC) — é sempre um contrato, nunca um ato unilateral. Confusão: a obrigação acaba quando a mesma pessoa se torna credora e devedora dela (art. 868.º do CC).']
     ],
     esquema: { tipo: 'tabela', cab: ['Causa de extinção', 'O credor fica satisfeito?', 'Ideia-chave'], linhas: [
       ['Cumprimento', 'Sim', 'Realização da prestação devida (art. 762.º do CC)'],
@@ -20267,7 +20277,7 @@ GUIAS.obr = {
     ] },
     exemplo: ['H deve 2 000 € a I, por um empréstimo vencido. I deve 1 500 € a H pelo preço de um computador que H lhe vendeu, também já vencido. H quer «acertar as contas». Como?',
       'Estão reunidos os requisitos da compensação (art. 847.º do CC): H e I são reciprocamente credor e devedor; ambos os créditos são exigíveis judicialmente; as prestações são de dinheiro, coisa fungível do mesmo género.',
-      'H só tem de declarar a I que compensa (art. 848.º do CC). Os créditos extinguem-se na medida correspondente — 1 500 € — e H continua a dever apenas 500 € a I. A compensação opera retroativamente ao momento em que os créditos se tornaram compensáveis (art. 854.º do CC).']
+      'H só tem de declarar a I que compensa (art. 848.º do CC). Os créditos extinguem-se na medida correspondente — 1 500 € — e H continua a dever apenas 500 € a I. Os efeitos da compensação recuam à data em que os dois créditos passaram a ser compensáveis (art. 854.º do CC).']
     ,
     erros: [
       'Tratar a compensação como automática: depende de declaração de uma das partes (art. 848.º do CC).',
@@ -20282,18 +20292,18 @@ GUIAS.obr = {
     sub: 'Impossibilidade do cumprimento, mora do devedor e do credor, incumprimento definitivo, resolução, cláusula penal e execução específica.',
     ideia: 'Quando a prestação não é realizada como devido, é preciso perguntar: a culpa é do devedor? E a prestação ainda é possível e útil para o credor? Das respostas resulta uma de três situações — impossibilidade, mora ou incumprimento definitivo — cada uma com consequências próprias.',
     conceitos: [
-      ['Impossibilidade não imputável', 'Se a prestação se torna impossível por causa não imputável ao devedor, a obrigação extingue-se (art. 790.º do CC). Nos contratos bilaterais, o credor fica desobrigado da contraprestação e tem direito, se já a tiver realizado, a exigir a sua restituição (art. 795.º do CC).'],
-      ['Impossibilidade imputável', 'Se a prestação se torna impossível por causa imputável ao devedor, este é responsável como se faltasse culposamente ao cumprimento (art. 801.º do CC); o credor pode resolver o contrato e exigir indemnização.'],
-      ['Mora do devedor', 'Atraso: a prestação, ainda possível, não foi efetuada no tempo devido por causa imputável ao devedor (art. 804.º, n.º 2, do CC). O devedor fica obrigado a reparar os danos causados (art. 804.º, n.º 1, do CC).'],
-      ['Presunção de culpa', 'Incumbe ao devedor provar que a falta de cumprimento ou o cumprimento defeituoso não procede de culpa sua (art. 799.º do CC). É uma diferença fundamental face à responsabilidade extracontratual.'],
-      ['Mora do credor', 'O credor incorre em mora quando, sem motivo justificado, não aceita a prestação que lhe é oferecida nos termos legais ou não pratica os atos necessários ao cumprimento (art. 813.º do CC).']
+      ['Impossibilidade não imputável', 'Quando a prestação deixa de ser possível sem culpa do devedor, a obrigação acaba (art. 790.º do CC). Nos contratos com obrigações recíprocas, o credor deixa de ter de pagar a contrapartida e pode recuperar o que já pagou (art. 795.º do CC).'],
+      ['Impossibilidade imputável', 'Se a impossibilidade for culpa do devedor, este responde como se tivesse deixado culposamente de cumprir (art. 801.º do CC); o credor pode resolver o contrato e exigir indemnização.'],
+      ['Mora do devedor', 'Atraso culposo: a prestação ainda pode ser feita, mas não o foi a tempo por facto imputável ao devedor (art. 804.º, n.º 2, do CC). O devedor fica obrigado a reparar os danos causados (art. 804.º, n.º 1, do CC).'],
+      ['Presunção de culpa', 'Cabe ao devedor demonstrar que não teve culpa no incumprimento ou no cumprimento defeituoso (art. 799.º do CC). É uma diferença fundamental face à responsabilidade extracontratual.'],
+      ['Mora do credor', 'O credor fica em mora se, sem justificação, recusar a prestação corretamente oferecida ou não colaborar no que for necessário para o cumprimento (art. 813.º do CC).']
     ],
     regime: [
-      ['Quando começa a mora', 'O devedor só fica constituído em mora depois de ter sido judicial ou extrajudicialmente interpelado para cumprir (art. 805.º, n.º 1, do CC).', 'Há mora independentemente de interpelação: se a obrigação tiver prazo certo; se provier de facto ilícito; ou se o próprio devedor impedir a interpelação (art. 805.º, n.º 2, do CC).'],
-      ['Consequências da mora', 'Nas obrigações pecuniárias, a indemnização corresponde aos juros a contar do dia da constituição em mora (art. 806.º do CC). O devedor em mora passa a responder pelo risco de perda ou deterioração da coisa, ainda que não imputável (art. 807.º do CC).'],
-      ['Da mora ao incumprimento definitivo', 'A mora converte-se em incumprimento definitivo quando o credor perde, em consequência da mora, o interesse que tinha na prestação (apreciado objetivamente) ou quando a prestação não é realizada dentro do prazo que razoavelmente for fixado pelo credor — a interpelação admonitória (art. 808.º do CC).'],
-      ['Meios de reação do credor', 'Exceção de não cumprimento: nos contratos bilaterais, cada contraente pode recusar a sua prestação enquanto o outro não efetuar a que lhe cabe (art. 428.º do CC).', 'Resolução do contrato, perante incumprimento definitivo (arts. 432.º e 801.º, n.º 2, do CC).', 'Execução específica do contrato-promessa: obtenção de sentença que produza os efeitos da declaração negocial do faltoso (art. 830.º do CC).', 'Sinal: se quem constituiu o sinal deixar de cumprir, a outra parte pode fazer sua a coisa entregue; se o incumprimento for de quem o recebeu, pode exigir o dobro (art. 442.º, n.º 2, do CC).'],
-      ['Cláusula penal', 'As partes podem fixar por acordo o montante da indemnização exigível (art. 810.º do CC). O tribunal pode reduzi-la, de acordo com a equidade, quando for manifestamente excessiva (art. 812.º do CC).']
+      ['Quando começa a mora', 'Em regra, o devedor só entra em mora depois de lhe ser exigido o cumprimento, em tribunal ou fora dele (art. 805.º, n.º 1, do CC).', 'Há mora independentemente de interpelação: se a obrigação tiver prazo certo; se provier de facto ilícito; ou se o próprio devedor impedir a interpelação (art. 805.º, n.º 2, do CC).'],
+      ['Consequências da mora', 'Nas dívidas em dinheiro, a indemnização são os juros desde o início da mora (art. 806.º do CC). O devedor em mora passa a responder pelo risco de perda ou deterioração da coisa, ainda que não imputável (art. 807.º do CC).'],
+      ['Da mora ao incumprimento definitivo', 'O atraso passa a incumprimento definitivo se, por causa dele, o credor deixar objetivamente de ter interesse na prestação, ou se o devedor não cumprir no prazo razoável que o credor lhe conceder — a interpelação admonitória (art. 808.º do CC).'],
+      ['Meios de reação do credor', 'Exceção de não cumprimento: nos contratos com obrigações recíprocas, cada parte pode reter a sua prestação até a outra cumprir a dela (art. 428.º do CC).', 'Resolução do contrato, perante incumprimento definitivo (arts. 432.º e 801.º, n.º 2, do CC).', 'Execução específica do contrato-promessa: o tribunal profere uma sentença que vale como a declaração que o promitente faltoso não quis emitir (art. 830.º do CC).', 'Sinal: se quem constituiu o sinal deixar de cumprir, a outra parte pode fazer sua a coisa entregue; se o incumprimento for de quem o recebeu, pode exigir o dobro (art. 442.º, n.º 2, do CC).'],
+      ['Cláusula penal', 'As partes podem combinar antecipadamente quanto será pago em caso de incumprimento (art. 810.º do CC). Se for claramente desproporcionada, o juiz pode baixá-la por equidade (art. 812.º do CC).']
     ],
     esquema: { tipo: 'passos', itens: [
       ['A prestação foi realizada como devido?', 'Se sim, há cumprimento. Se não, continue.'],
@@ -20318,7 +20328,7 @@ GUIAS.obr = {
 
   garant: {
     sub: 'Garantia geral (o património do devedor), meios de conservação e garantias especiais: fiança, penhor, hipoteca, privilégios e direito de retenção.',
-    ideia: 'Pelo cumprimento da obrigação respondem todos os bens do devedor suscetíveis de penhora (art. 601.º do CC). É a garantia geral, comum a todos os credores. Para a proteger, a lei dá aos credores meios de conservação do património. E, para se protegerem melhor, os credores podem obter garantias especiais: pessoais (outra pessoa responde) ou reais (certos bens ficam afetos à dívida, com preferência).',
+    ideia: 'As dívidas pagam-se com todos os bens penhoráveis do devedor (art. 601.º do CC). É a garantia geral, comum a todos os credores. Para a proteger, a lei dá aos credores meios de conservação do património. E, para se protegerem melhor, os credores podem obter garantias especiais: pessoais (outra pessoa responde) ou reais (certos bens ficam afetos à dívida, com preferência).',
     conceitos: [
       ['Garantia geral', 'O património do devedor, no seu conjunto, responde pelas dívidas (art. 601.º do CC). Em regra, os credores concorrem em pé de igualdade (princípio da par conditio creditorum), salvo causas legítimas de preferência (art. 604.º do CC).'],
       ['Garantia pessoal', 'Um terceiro responde com o seu património pela dívida alheia. A figura típica é a fiança (art. 627.º do CC).'],
@@ -20326,10 +20336,10 @@ GUIAS.obr = {
       ['Acessoriedade', 'A garantia segue a sorte do crédito garantido: a fiança tem de ter forma igual à exigida para a obrigação principal e não pode exceder a dívida principal (arts. 628.º e 631.º do CC).']
     ],
     regime: [
-      ['Meios de conservação da garantia patrimonial', 'Declaração de nulidade: os credores têm legitimidade para invocar a nulidade dos atos praticados pelo devedor (art. 605.º do CC).', 'Sub-rogação do credor ao devedor: o credor pode exercer contra terceiro direitos de conteúdo patrimonial que competem ao devedor e que este não exerça, quando isso seja essencial à satisfação ou garantia do crédito (art. 606.º do CC).', 'Impugnação pauliana: permite reagir contra atos do devedor que diminuam a garantia patrimonial. Requisitos (art. 610.º do CC): crédito anterior ao ato (ou ato doloso para impedir a satisfação de crédito futuro) e impossibilidade, ou agravamento da impossibilidade, de o credor obter a satisfação integral. Se o ato for oneroso, exige-se ainda má-fé do devedor e do terceiro (art. 612.º do CC). Julgada procedente, o credor pode executar os bens no património do terceiro (art. 616.º do CC).', 'Arresto: apreensão judicial de bens do devedor, quando o credor tenha justificado receio de perder a garantia patrimonial do seu crédito (art. 619.º do CC).'],
-      ['Fiança', 'O fiador garante a satisfação do direito de crédito, ficando pessoalmente obrigado perante o credor (art. 627.º do CC). Goza do benefício da excussão: pode recusar o cumprimento enquanto o credor não tiver excutido todos os bens do devedor sem obter a satisfação do seu crédito (art. 638.º do CC). Este benefício não existe, por exemplo, se o fiador lhe tiver renunciado ou se tiver assumido a obrigação de principal pagador (art. 640.º do CC).'],
-      ['Penhor e hipoteca', 'Penhor: recai sobre coisas móveis ou créditos, e só produz efeitos pela entrega da coisa ou de documento que confira a exclusiva disponibilidade dela (arts. 666.º e 669.º do CC).', 'Hipoteca: confere ao credor o direito de ser pago pelo valor de certas coisas imóveis ou equiparadas, pertencentes ao devedor ou a terceiro, com preferência sobre os demais credores que não gozem de privilégio especial ou de prioridade de registo (art. 686.º do CC). Tem de ser registada, sob pena de não produzir efeitos, mesmo entre as partes (art. 687.º do CC). Pode ser legal, judicial ou voluntária (art. 703.º do CC).'],
-      ['Privilégios creditórios e direito de retenção', 'Privilégio creditório: faculdade que a lei concede a certos credores, em atenção à causa do crédito, de serem pagos com preferência, independentemente de registo (art. 733.º do CC).', 'Direito de retenção: o devedor que disponha de um crédito contra o seu credor goza do direito de reter a coisa que deva entregar-lhe, se o crédito resultar de despesas feitas por causa dela ou de danos por ela causados (art. 754.º do CC). O art. 755.º do CC prevê casos especiais, como o do promitente-comprador que obteve a tradição da coisa.']
+      ['Meios de conservação da garantia patrimonial', 'Nulidade: os credores podem arguir a nulidade dos negócios do devedor (art. 605.º do CC).', 'Sub-rogação do credor ao devedor: o credor pode exercer contra terceiro direitos de conteúdo patrimonial que competem ao devedor e que este não exerça, quando isso seja essencial à satisfação ou garantia do crédito (art. 606.º do CC).', 'Impugnação pauliana: permite reagir contra atos do devedor que diminuam a garantia patrimonial. Requisitos (art. 610.º do CC): crédito anterior ao ato (ou ato doloso para impedir a satisfação de crédito futuro) e impossibilidade, ou agravamento da impossibilidade, de o credor obter a satisfação integral. Se o ato for oneroso, exige-se ainda má-fé do devedor e do terceiro (art. 612.º do CC). Julgada procedente, o credor pode executar os bens no património do terceiro (art. 616.º do CC).', 'Arresto: o tribunal apreende bens do devedor quando o credor tem razões sérias para temer ficar sem garantia (art. 619.º do CC).'],
+      ['Fiança', 'O fiador assegura o pagamento da dívida, obrigando-se ele próprio perante o credor (art. 627.º do CC). Tem o benefício da excussão: pode recusar-se a pagar enquanto o credor não tiver esgotado, sem sucesso, o património do devedor (art. 638.º do CC). Perde este benefício, por exemplo, quem a ele renunciou ou se obrigou como principal pagador (art. 640.º do CC).'],
+      ['Penhor e hipoteca', 'Penhor: garantia sobre móveis ou créditos, que em regra exige a entrega da coisa ou de documento que dê ao credor o seu controlo exclusivo (arts. 666.º e 669.º do CC).', 'Hipoteca: dá ao credor prioridade no pagamento pelo valor de imóveis ou bens equiparados, do devedor ou de terceiro, à frente dos credores sem privilégio especial nem registo anterior (art. 686.º do CC). Sem registo, não produz efeitos, nem sequer entre credor e devedor (art. 687.º do CC). Pode ser legal, judicial ou voluntária (art. 703.º do CC).'],
+      ['Privilégios creditórios e direito de retenção', 'Privilégio creditório: faculdade que a lei concede a certos credores, em atenção à causa do crédito, de serem pagos com preferência, independentemente de registo (art. 733.º do CC).', 'Direito de retenção: quem deve entregar uma coisa pode guardá-la até ser pago, se o seu crédito vier de gastos com essa coisa ou de prejuízos que ela causou (art. 754.º do CC). O art. 755.º do CC acrescenta hipóteses especiais, entre as quais a do futuro comprador que já recebeu a coisa prometida.']
     ],
     esquema: { tipo: 'tabela', cab: ['Garantia', 'Tipo', 'Sobre o quê', 'Nota principal'], linhas: [
       ['Fiança', 'Pessoal', 'Património do fiador', 'Benefício da excussão (art. 638.º do CC)'],
@@ -20355,20 +20365,20 @@ GUIAS.obr = {
     sub: 'Compra e venda, doação, locação, mútuo, mandato e empreitada: noção, forma, efeitos e os problemas que mais saem em exame.',
     ideia: 'Os contratos em especial são os contratos típicos regulados no Código Civil. Para cada um, o método é sempre o mesmo: qual é a noção legal, que forma exige, que efeitos produz e o que acontece quando corre mal (vícios, defeitos, incumprimento). A compra e venda é o modelo: o seu regime aplica-se, com adaptações, aos outros contratos onerosos (art. 939.º do CC).',
     conceitos: [
-      ['Compra e venda', 'Contrato pelo qual se transmite a propriedade de uma coisa, ou outro direito, mediante um preço (art. 874.º do CC). Efeitos essenciais: transmissão do direito, obrigação de entregar a coisa e obrigação de pagar o preço (art. 879.º do CC).'],
-      ['Doação', 'Contrato pelo qual uma pessoa, por espírito de liberalidade e à custa do seu património, dispõe gratuitamente de uma coisa ou de um direito, ou assume uma obrigação, em benefício do outro contraente (art. 940.º do CC).'],
-      ['Locação', 'Contrato pelo qual uma das partes se obriga a proporcionar à outra o gozo temporário de uma coisa, mediante retribuição (art. 1022.º do CC). Diz-se arrendamento quando versa sobre coisa imóvel e aluguer quando incide sobre coisa móvel (art. 1023.º do CC).'],
-      ['Mútuo', 'Contrato pelo qual uma das partes empresta à outra dinheiro ou outra coisa fungível, ficando a segunda obrigada a restituir outro tanto do mesmo género e qualidade (art. 1142.º do CC).'],
-      ['Mandato', 'Contrato pelo qual uma das partes se obriga a praticar um ou mais atos jurídicos por conta da outra (art. 1157.º do CC).'],
-      ['Empreitada', 'Contrato pelo qual uma das partes se obriga em relação à outra a realizar certa obra, mediante um preço (art. 1207.º do CC).']
+      ['Compra e venda', 'Troca de uma coisa ou direito por um preço em dinheiro (art. 874.º do CC). Produz três efeitos essenciais: passa o direito para o comprador, o vendedor tem de entregar e o comprador tem de pagar (art. 879.º do CC).'],
+      ['Doação', 'Contrato em que alguém, por generosidade e empobrecendo-se, dá a outrem uma coisa ou um direito, ou se obriga a favor dele, sem contrapartida (art. 940.º do CC).'],
+      ['Locação', 'Contrato em que alguém cede a outrem, por um período e contra pagamento, o uso de uma coisa (art. 1022.º do CC). Se a coisa for imóvel, fala-se de arrendamento; se for móvel, de aluguer (art. 1023.º do CC).'],
+      ['Mútuo', 'Empréstimo de dinheiro ou de outra coisa fungível, em que quem recebe devolve quantidade igual do mesmo género e qualidade (art. 1142.º do CC).'],
+      ['Mandato', 'Contrato em que alguém se compromete a celebrar atos jurídicos por conta de outrem (art. 1157.º do CC).'],
+      ['Empreitada', 'Contrato em que alguém se compromete a executar uma obra para outrem, contra um preço (art. 1207.º do CC).']
     ],
     regime: [
-      ['Compra e venda: forma e efeito real', 'A venda de imóveis só é válida se for celebrada por escritura pública ou por documento particular autenticado (art. 875.º do CC). A propriedade transmite-se por mero efeito do contrato (art. 408.º do CC) — não é preciso a entrega.', 'Venda de bens alheios: é nula (art. 892.º do CC), mas o vendedor fica obrigado a convalidar o contrato, adquirindo a propriedade da coisa (art. 897.º do CC).'],
-      ['Compra e venda: coisa defeituosa', 'Se a coisa vendida sofrer de vício que a desvalorize ou impeça a realização do fim a que é destinada, ou não tiver as qualidades asseguradas pelo vendedor ou necessárias para esse fim, aplica-se o regime do erro e da anulação, com as adaptações dos artigos seguintes (art. 913.º do CC). O comprador pode exigir a reparação ou a substituição (art. 914.º do CC).', 'Prazos: o comprador deve denunciar o defeito até trinta dias depois de o conhecer e dentro de seis meses após a entrega; tratando-se de imóvel, os prazos são de um e de cinco anos (art. 916.º do CC); a ação caduca findo qualquer desses prazos sem denúncia ou passados seis meses sobre a denúncia (art. 917.º do CC).', 'Atenção: nas vendas de consumo (profissional a consumidor) aplica-se regime especial, mais favorável ao consumidor (Decreto-Lei n.º 84/2021).'],
+      ['Compra e venda: forma e efeito real', 'Vender um imóvel exige escritura ou documento autenticado (art. 875.º do CC). A propriedade passa com o próprio acordo (art. 408.º do CC) — não é preciso a entrega.', 'Venda de bens alheios: é nula (art. 892.º do CC), mas o vendedor fica obrigado a convalidar o contrato, adquirindo a propriedade da coisa (art. 897.º do CC).'],
+      ['Compra e venda: coisa defeituosa', 'Se a coisa vendida tiver um defeito que lhe tire valor ou utilidade, ou não tiver as qualidades prometidas ou necessárias ao seu uso, aplica-se, com adaptações, o regime da anulação por erro (art. 913.º do CC). O comprador pode exigir a reparação ou a substituição (art. 914.º do CC).', 'Prazos: o comprador tem de comunicar o defeito no mês seguinte a conhecê-lo e nos seis meses após a entrega; em imóveis, os prazos passam a um e cinco anos (art. 916.º do CC); a ação caduca findo qualquer desses prazos sem denúncia ou passados seis meses sobre a denúncia (art. 917.º do CC).', 'Atenção: nas vendas de consumo (profissional a consumidor) aplica-se regime especial, mais favorável ao consumidor (Decreto-Lei n.º 84/2021).'],
       ['Doação', 'A doação de móveis não depende de formalidade alguma se for acompanhada da tradição da coisa; caso contrário, só pode ser feita por escrito (art. 947.º, n.º 2, do CC). A de imóveis exige escritura pública ou documento particular autenticado (art. 947.º, n.º 1, do CC). Pode ser revogada por ingratidão do donatário (art. 970.º do CC).'],
-      ['Mútuo: forma', 'O mútuo de valor superior a 25 000 € só é válido se for celebrado por escritura pública ou por documento particular autenticado; o de valor superior a 2 500 € exige documento assinado pelo mutuário (art. 1143.º do CC). O mútuo civil presume-se oneroso em caso de dúvida (art. 1145.º do CC).'],
-      ['Empreitada: defeitos', 'O dono da obra deve denunciar os defeitos ao empreiteiro dentro dos trinta dias seguintes ao seu descobrimento (art. 1220.º do CC). Pode exigir a eliminação dos defeitos ou, não sendo possível, nova construção (art. 1221.º do CC); depois, a redução do preço ou a resolução (art. 1222.º do CC), e ainda indemnização (art. 1223.º do CC). Nos imóveis destinados a longa duração, o empreiteiro responde durante cinco anos (art. 1225.º do CC).'],
-      ['Mandato', 'O mandato presume-se gratuito, exceto se tiver por objeto atos que o mandatário pratique por profissão; neste caso presume-se oneroso (art. 1158.º do CC). É livremente revogável por qualquer das partes (art. 1170.º do CC), sem prejuízo da indemnização prevista no art. 1172.º do CC.']
+      ['Mútuo: forma', 'Empréstimos acima de 25 000 € exigem escritura ou documento autenticado; acima de 2 500 € basta documento assinado por quem recebe o dinheiro (art. 1143.º do CC). O mútuo civil presume-se oneroso em caso de dúvida (art. 1145.º do CC).'],
+      ['Empreitada: defeitos', 'O dono da obra tem um mês, a contar da descoberta, para comunicar os defeitos ao empreiteiro (art. 1220.º do CC). Pode exigir a eliminação dos defeitos ou, não sendo possível, nova construção (art. 1221.º do CC); depois, a redução do preço ou a resolução (art. 1222.º do CC), e ainda indemnização (art. 1223.º do CC). Nos imóveis destinados a longa duração, o empreiteiro responde durante cinco anos (art. 1225.º do CC).'],
+      ['Mandato', 'Presume-se que o mandato é gratuito, salvo quando o mandatário atua no âmbito da sua profissão, caso em que se presume remunerado (art. 1158.º do CC). É livremente revogável por qualquer das partes (art. 1170.º do CC), sem prejuízo da indemnização prevista no art. 1172.º do CC.']
     ],
     esquema: { tipo: 'tabela', cab: ['Contrato', 'Noção', 'Forma (regra)', 'Questão típica de exame'], linhas: [
       ['Compra e venda', 'art. 874.º do CC', 'Imóveis: escritura ou documento particular autenticado (art. 875.º do CC)', 'Coisa defeituosa e prazos (arts. 913.º e 916.º do CC)'],
@@ -20380,7 +20390,7 @@ GUIAS.obr = {
     ] },
     exemplo: ['N empresta a O, seu amigo, 30 000 €, por simples documento assinado por ambos. Um ano depois, O recusa pagar, alegando que o contrato é inválido. Tem razão? E N fica sem nada?',
       'O mútuo de valor superior a 25 000 € exige escritura pública ou documento particular autenticado (art. 1143.º do CC). Faltando a forma legal, o contrato é nulo (art. 220.º do CC). O tem razão quanto à invalidade.',
-      'Mas N não fica sem nada: a declaração de nulidade tem efeito retroativo e obriga à restituição de tudo o que tiver sido prestado (art. 289.º do CC). O tem de devolver os 30 000 €. Note-se que, sendo o contrato nulo, N não pode exigir os juros remuneratórios eventualmente acordados.']
+      'Mas N não fica sem nada: declarada a nulidade, tudo volta ao ponto de partida e cada um devolve o que recebeu (art. 289.º do CC). O tem de devolver os 30 000 €. Note-se que, sendo o contrato nulo, N não pode exigir os juros remuneratórios eventualmente acordados.']
     ,
     erros: [
       'Esquecer que, na compra e venda, a propriedade se transmite com o contrato e não com a entrega (art. 408.º do CC).',
@@ -20400,16 +20410,16 @@ GUIAS.obr.promessa = {
   sub: 'Contrato-promessa: forma, sinal, incumprimento, execução específica e eficácia real.',
   ideia: 'No contrato-promessa, as partes não celebram ainda o negócio que pretendem: obrigam-se a celebrá-lo mais tarde. É talvez o contrato mais testado em exame, porque cruza regras de forma, de incumprimento e de garantias. A grande questão é sempre a mesma: se uma das partes falha, o que pode a outra exigir? Ficar com o sinal ou recebê-lo em dobro, pedir o valor da coisa, ou obter do tribunal o próprio contrato prometido?',
   conceitos: [
-    ['Princípio da equiparação', 'Aplicam-se ao contrato-promessa as regras do contrato prometido, exceto as relativas à forma e as que, pela sua razão de ser, não lhe devam ser estendidas (art. 410.º, n.º 1, do CC).'],
+    ['Princípio da equiparação', 'A promessa segue o regime do contrato final, salvo quanto à forma e às normas cuja finalidade não se lhe ajuste (art. 410.º do CC (n.º 1)).'],
     ['Forma', 'Se o contrato prometido exigir documento, a promessa tem de constar de documento assinado pela parte ou partes que se vinculam (art. 410.º, n.º 2, do CC). Na promessa de compra e venda de edifício ou fração, exige-se ainda que as assinaturas sejam reconhecidas presencialmente e que se certifique a existência de licença de utilização (art. 410.º, n.º 3, do CC).'],
-    ['Sinal', 'Coisa entregue por um contraente ao outro como garantia do cumprimento. Na promessa de compra e venda, presume-se que tem caráter de sinal toda a quantia entregue pelo promitente-comprador (art. 441.º do CC).'],
-    ['Execução específica', 'Se uma parte não cumprir a promessa, a outra pode obter sentença que produza os efeitos da declaração negocial do faltoso, salvo convenção em contrário ou se a natureza da obrigação a isso se opuser (art. 830.º, n.º 1, do CC).'],
+    ['Sinal', 'Coisa entregue por um contraente ao outro como garantia do cumprimento. Na promessa de compra e venda, o dinheiro entregue pelo futuro comprador presume-se sinal (art. 441.º do CC).'],
+    ['Execução específica', 'Perante o incumprimento, o promitente fiel pode obter uma sentença que substitui a declaração do faltoso, salvo acordo em contrário ou incompatibilidade com a natureza da obrigação (art. 830.º, n.º 1, do CC).'],
     ['Eficácia real', 'Nas promessas sobre imóveis ou móveis sujeitos a registo, as partes podem atribuir eficácia real à promessa, por declaração expressa, forma adequada e registo; a promessa passa a ser oponível a terceiros (art. 413.º do CC).']
   ],
   regime: [
     ['Incumprimento com sinal', 'Se quem constituiu o sinal não cumprir, o outro pode fazer sua a coisa entregue; se não cumprir quem o recebeu, o outro pode exigir o dobro do que prestou (art. 442.º, n.º 2, do CC).', 'Havendo tradição da coisa, o promitente-comprador pode, em alternativa, exigir o valor da coisa à data do incumprimento, deduzido do preço convencionado e acrescido do sinal (art. 442.º, n.º 2, parte final, do CC). Salvo estipulação em contrário, não há outra indemnização (art. 442.º, n.º 4).'],
     ['Execução específica e sinal', 'A existência de sinal faz presumir uma convenção contra a execução específica (art. 830.º, n.º 2, do CC).', 'Esta presunção não vale nas promessas abrangidas pelo art. 410.º, n.º 3, do CC (edifícios e frações para habitação), em que a execução específica não pode ser afastada (art. 830.º, n.º 3, do CC).'],
-    ['Direito de retenção', 'Se a coisa já lhe foi entregue, o promitente-comprador goza de direito de retenção sobre ela pelo crédito resultante do incumprimento imputável à outra parte (art. 755.º, n.º 1, alínea f), do CC).', 'É uma garantia forte, que prevalece sobre a hipoteca, ainda que registada anteriormente (art. 759.º, n.º 2, do CC). A jurisprudência uniformizada limita-a, na insolvência, ao promitente-comprador consumidor.']
+    ['Direito de retenção', 'Tendo já recebido a coisa, o futuro comprador pode retê-la como garantia do que lhe é devido pelo incumprimento do outro (art. 755.º, n.º 1, alínea f), do CC).', 'É uma garantia forte, que prevalece sobre a hipoteca, ainda que registada anteriormente (art. 759.º, n.º 2, do CC). A jurisprudência uniformizada limita-a, na insolvência, ao promitente-comprador consumidor.']
   ],
   esquema: { tipo: 'passos', itens: [
     ['A promessa é válida?', 'Forma do art. 410.º, n.os 2 e 3, do CC.'],
@@ -20436,16 +20446,16 @@ GUIAS.obr.compra = {
   sub: 'Compra e venda: efeitos, venda de bens alheios, venda de coisa onerada e defeituosa, venda a prestações e reserva de propriedade.',
   ideia: 'A compra e venda transmite a propriedade por mero efeito do contrato e obriga o vendedor a entregar a coisa e o comprador a pagar o preço (arts. 874.º e 879.º do CC). Os problemas surgem quando a coisa não é do vendedor, quando tem ónus escondidos ou quando tem defeitos. Em cada caso, a lei dá ao comprador meios próprios e prazos curtos, que é essencial conhecer.',
   conceitos: [
-    ['Efeitos essenciais', 'Transmissão da propriedade ou do direito, obrigação de entregar a coisa e obrigação de pagar o preço (art. 879.º do CC).'],
+    ['Efeitos essenciais', 'Passa o direito para o comprador, o vendedor fica obrigado a entregar e o comprador a pagar (art. 879.º do CC).'],
     ['Forma', 'A venda de imóveis exige escritura pública ou documento particular autenticado, sob pena de nulidade (art. 875.º do CC).'],
     ['Venda de bens alheios', 'Quem vende o que não é seu, sem ter poderes para tal, celebra um negócio nulo; contudo, essa nulidade não pode ser invocada pelo vendedor contra um comprador que estava de boa-fé (art. 892.º do CC). O vendedor fica obrigado a convalidar o contrato, adquirindo o bem (art. 897.º do CC).'],
-    ['Venda de coisa defeituosa', 'Se a coisa sofrer de vício que a desvalorize ou impeça a realização do fim, ou não tiver as qualidades asseguradas, aplica-se o regime da venda de bens onerados, com as especialidades dos arts. 913.º e seguintes do CC: anulação, redução do preço, reparação ou substituição e indemnização.'],
+    ['Venda de coisa defeituosa', 'Se a coisa tiver defeito que lhe tire valor ou utilidade, ou faltar-lhe uma qualidade prometida, segue-se o regime da venda de bens onerados, com as especialidades dos arts. 913.º e seguintes do CC: anulação, redução do preço, reparação ou substituição e indemnização.'],
     ['Reserva de propriedade', 'Nos contratos de alienação, o alienante pode manter-se proprietário enquanto o adquirente não cumprir, no todo ou em parte, aquilo a que se obrigou (art. 409.º do CC).']
   ],
   regime: [
     ['Denúncia dos defeitos', 'O comprador tem de comunicar o vício ao vendedor nos 30 dias seguintes à descoberta, sem ultrapassar seis meses desde a entrega; nos imóveis, os prazos são de um e de cinco anos (art. 916.º do CC).', 'A ação caduca se a denúncia não for feita nestes prazos ou se decorrerem seis meses sobre ela (art. 917.º do CC). Se o vendedor tiver agido com dolo, não é necessária a denúncia.'],
     ['Vendas a consumidores', 'Quando o comprador é consumidor e o vendedor um profissional, aplica-se um regime especial de conformidade dos bens, com prazos de garantia mais longos (em regra, três anos para bens móveis) e direitos de reparação, substituição, redução do preço ou resolução.', 'Neste regime, presume-se que a falta de conformidade que se manifeste num certo período após a entrega já existia nessa data, cabendo ao profissional provar o contrário.'],
-    ['Venda a prestações', 'A falta de pagamento de uma só prestação que não exceda a oitava parte do preço não dá lugar à resolução, nem faz perder o benefício do prazo quanto às restantes, salvo convenção em contrário (art. 934.º do CC).', 'Resolvido o contrato, o vendedor tem de restituir as prestações recebidas, podendo reter uma indemnização, se tiver sido estipulada.']
+    ['Venda a prestações', 'Se o comprador falhar apenas uma prestação de valor não superior a um oitavo do preço, o vendedor não pode resolver nem exigir já as restantes, salvo acordo diferente (art. 934.º do CC).', 'Resolvido o contrato, o vendedor tem de restituir as prestações recebidas, podendo reter uma indemnização, se tiver sido estipulada.']
   ],
   esquema: { tipo: 'tabela', cab: ['Problema', 'Regime', 'Prazo-chave'], linhas: [
     ['Coisa alheia', 'Nulidade; convalidação; indemnização (arts. 892.º e seguintes do CC)', 'Nulidade invocável a todo o tempo'],
@@ -20470,16 +20480,16 @@ GUIAS.obr.arrend = {
   sub: 'Arrendamento urbano: forma, rendas e mora, duração e renovação, oposição à renovação, denúncia e resolução.',
   ideia: 'O arrendamento é a locação de um imóvel. Por estar em causa a habitação ou a atividade económica do arrendatário, a lei protege-o com regras imperativas: limita a liberdade do senhorio de pôr fim ao contrato e regula com precisão os prazos de comunicação. Saber distinguir oposição à renovação, denúncia e resolução é a chave para qualquer hipótese.',
   conceitos: [
-    ['Locação e arrendamento', 'Na locação, alguém compromete-se a deixar outrem usar e fruir temporariamente uma coisa, recebendo por isso uma retribuição; diz-se arrendamento quando versa sobre coisa imóvel (arts. 1022.º e 1023.º do CC).'],
-    ['Forma', 'O contrato de arrendamento urbano deve ser celebrado por escrito (art. 1069.º do CC).'],
-    ['Prazo certo', 'No arrendamento habitacional com prazo certo, o prazo não pode ser inferior a um nem superior a 30 anos, salvo contratos para fins especiais transitórios (art. 1095.º do CC). Salvo estipulação em contrário, renova-se automaticamente por períodos iguais ou de três anos, se aquele for inferior (art. 1096.º do CC).'],
+    ['Locação e arrendamento', 'Na locação, alguém compromete-se a deixar outrem usar e fruir temporariamente uma coisa, recebendo por isso uma retribuição; chama-se arrendamento quando incide sobre imóveis (arts. 1022.º e 1023.º do CC).'],
+    ['Forma', 'O arrendamento urbano exige forma escrita (art. 1069.º do CC).'],
+    ['Prazo certo', 'Para habitação com prazo certo, a duração vai de um a trinta anos, exceto nos contratos para fins especiais transitórios (art. 1095.º do CC). Salvo estipulação em contrário, renova-se automaticamente por períodos iguais ou de três anos, se aquele for inferior (art. 1096.º do CC).'],
     ['Mora do arrendatário', 'Em mora, o senhorio pode exigir, além das rendas em atraso, uma indemnização de 20% do que for devido, salvo se resolver o contrato; a mora cessa sem consequências se o arrendatário pagar no prazo de oito dias (art. 1041.º do CC).'],
-    ['Resolução', 'Qualquer das partes pode resolver o contrato com base em incumprimento que, pela sua gravidade ou consequências, torne inexigível à outra a manutenção do arrendamento (art. 1083.º do CC).']
+    ['Resolução', 'Cada parte pode resolver o contrato quando o incumprimento da outra seja tão grave que não se lhe possa exigir que o mantenha (art. 1083.º do CC).']
   ],
   regime: [
-    ['Falta de pagamento da renda', 'É inexigível ao senhorio a manutenção do contrato em caso de mora igual ou superior a três meses no pagamento da renda, ou de mora superior a oito dias por mais de quatro vezes, seguidas ou interpoladas, num período de 12 meses (art. 1083.º, n.os 3 e 4, do CC).', 'A resolução por falta de pagamento opera por comunicação ao arrendatário (art. 1084.º do CC), mas fica sem efeito se este pagar no prazo legal, uma única vez com referência a cada contrato.'],
+    ['Falta de pagamento da renda', 'O senhorio não tem de manter o contrato se a renda estiver em atraso há três meses ou mais, ou se, num ano, houver mais de quatro atrasos superiores a oito dias (art. 1083.º, n.os 3 e 4, do CC).', 'A resolução por falta de pagamento opera por comunicação ao arrendatário (art. 1084.º do CC), mas o inquilino pode neutralizá-la pagando dentro do prazo legal, faculdade que só pode usar uma vez em cada contrato.'],
     ['Oposição à renovação', 'O senhorio pode impedir a renovação mediante comunicação com antecedência mínima de 240 dias, 120 dias, 60 dias ou um terço da duração, consoante a duração do contrato (art. 1097.º do CC); o arrendatário, com prazos menores (art. 1098.º do CC).', 'A lei limita ainda a oposição do senhorio à primeira renovação em certos contratos, para garantir uma duração mínima efetiva ao arrendatário.'],
-    ['Denúncia de contratos de duração indeterminada', 'O senhorio só pode denunciar o contrato de duração indeterminada nos casos previstos: necessidade de habitação própria ou dos descendentes em 1.º grau, demolição ou obras profundas, ou mediante comunicação com antecedência não inferior a cinco anos (art. 1101.º do CC).', 'O arrendatário pode denunciar com aviso prévio, nos termos do art. 1100.º do CC.']
+    ['Denúncia de contratos de duração indeterminada', 'No contrato sem prazo, o senhorio só denuncia nos casos legais: precisar da casa para si ou para filhos, demolir ou fazer obras profundas, ou avisar com pelo menos cinco anos de antecedência (art. 1101.º do CC).', 'O arrendatário pode denunciar com aviso prévio, nos termos do art. 1100.º do CC.']
   ],
   esquema: { tipo: 'tabela', cab: ['Figura', 'Quem', 'Fundamento', 'Norma'], linhas: [
     ['Oposição à renovação', 'Senhorio ou arrendatário', 'Fim do prazo; sem justificação', 'arts. 1097.º e 1098.º do CC'],
@@ -20508,12 +20518,12 @@ GUIAS.obr.empreit = {
     ['Execução conforme', 'A obra tem de corresponder ao acordado e não pode ter vícios que lhe retirem ou diminuam o valor ou a tornem imprópria para o uso normal ou para o uso que as partes previram (art. 1208.º do CC).'],
     ['Verificação e aceitação', 'Antes de a aceitar, o dono da obra tem de a examinar, para confirmar que corresponde ao acordado e não tem vícios; a aceitação sem reserva, com conhecimento dos defeitos, exonera o empreiteiro (arts. 1218.º e 1219.º do CC).'],
     ['Direitos perante defeitos', 'Eliminação dos defeitos ou nova construção; não sendo eliminados, redução do preço ou resolução, se tornarem a obra inadequada ao fim; e indemnização nos termos gerais (arts. 1221.º a 1223.º do CC).'],
-    ['Desistência', 'O dono da obra pode desistir a todo o tempo, ainda que iniciada a execução, desde que indemnize o empreiteiro dos gastos, do trabalho e do proveito que poderia tirar da obra (art. 1229.º do CC).']
+    ['Desistência', 'O dono pode desistir da obra em qualquer momento, mesmo já começada, pagando ao empreiteiro os gastos, o trabalho e o lucro que este teria (art. 1229.º do CC).']
   ],
   regime: [
-    ['Prazos', 'O dono da obra deve denunciar os defeitos nos 30 dias seguintes ao seu descobrimento, sob pena de caducidade (art. 1220.º do CC). Os direitos caducam se não forem exercidos dentro de um ano a contar da recusa da aceitação ou da aceitação com reserva (art. 1224.º, n.º 1, do CC).', 'Se os defeitos eram desconhecidos e a obra foi aceite, o prazo de um ano conta-se da denúncia, não podendo ser exercidos depois de decorridos dois anos sobre a entrega (art. 1224.º, n.º 2, do CC).'],
+    ['Prazos', 'O dono da obra deve denunciar os defeitos nos 30 dias seguintes ao seu descobrimento, sob pena de caducidade (art. 1220.º do CC). Estes direitos perdem-se se não forem exercidos no ano seguinte à recusa da obra ou à sua aceitação com reservas (art. 1224.º, n.º 1, do CC).', 'Se os defeitos eram desconhecidos e a obra foi aceite, o prazo de um ano conta-se da denúncia, não podendo ser exercidos depois de decorridos dois anos sobre a entrega (art. 1224.º, n.º 2, do CC).'],
     ['Imóveis de longa duração', 'Nos imóveis destinados a longa duração, se, nos cinco anos seguintes à entrega, a obra ruir ou apresentar defeitos graves por vício do solo ou da construção, a responsabilidade do empreiteiro abrange tanto o dono da obra como quem lhe venha a adquirir o imóvel (art. 1225.º, n.º 1, do CC).', 'Neste caso, a denúncia deve ser feita no ano seguinte ao conhecimento do defeito e a indemnização pedida no ano seguinte à denúncia (art. 1225.º, n.os 2 e 3, do CC).'],
-    ['Alterações', 'O empreiteiro não pode, sem autorização do dono da obra, fazer alterações ao plano convencionado (art. 1214.º do CC).', 'As alterações necessárias, por exemplo por imposição legal, e as exigidas pelo dono da obra têm regimes próprios quanto ao preço e ao prazo (arts. 1215.º e 1216.º do CC).']
+    ['Alterações', 'Sem autorização do dono, o empreiteiro não pode alterar o projeto acordado (art. 1214.º do CC).', 'As alterações necessárias, por exemplo por imposição legal, e as exigidas pelo dono da obra têm regimes próprios quanto ao preço e ao prazo (arts. 1215.º e 1216.º do CC).']
   ],
   esquema: { tipo: 'passos', itens: [
     ['Há defeito?', 'Desconformidade com o convencionado ou vício (art. 1208.º do CC).'],
@@ -20546,9 +20556,9 @@ GUIAS.obr.mandato = {
     ['Mútuo', 'Empréstimo de dinheiro ou de outra coisa fungível, em que o beneficiário devolve não a mesma coisa, mas igual quantidade do mesmo género e qualidade (art. 1142.º do CC).']
   ],
   regime: [
-    ['Revogação do mandato', 'O mandato é livremente revogável por qualquer das partes, mesmo havendo convenção em contrário; quando o mandato serve igualmente o interesse do mandatário ou de um terceiro, o mandante só pode pôr-lhe fim com acordo do interessado ou com justa causa (art. 1170.º do CC).', 'Quem revogar deve indemnizar a outra parte nos casos do art. 1172.º do CC, por exemplo se tiver sido convencionada a irrevogabilidade ou se o mandato oneroso tiver sido conferido por certo tempo.'],
+    ['Revogação do mandato', 'Qualquer das partes pode revogar o mandato, mesmo que se tenha acordado o contrário; se, porém, também servir o interesse do mandatário ou de terceiro, o mandante só o termina com o acordo deste ou com justa causa (art. 1170.º do CC).', 'Quem revogar deve indemnizar a outra parte nos casos do art. 1172.º do CC, por exemplo se tiver sido convencionada a irrevogabilidade ou se o mandato oneroso tiver sido conferido por certo tempo.'],
     ['Forma do mútuo', 'Acima de 25.000 €, o empréstimo exige escritura pública ou documento particular autenticado; o de valor superior a 2.500 € exige documento assinado pelo mutuário (art. 1143.º do CC).', 'O mútuo presume-se oneroso em caso de dúvida (art. 1145.º do CC). A falta de forma gera nulidade, com restituição do que foi prestado (art. 289.º do CC).'],
-    ['Restituição no comodato', 'Se não tiver sido convencionado prazo, o comodatário deve restituir a coisa logo que lhe seja exigida, salvo se tiver sido emprestada para um uso determinado, caso em que a restituição se faz quando esse uso terminar (art. 1137.º do CC).', 'O comodatário deve guardar e conservar a coisa, não a podendo aplicar a fim diverso nem proporcionar o seu uso a terceiro sem autorização (art. 1135.º do CC).']
+    ['Restituição no comodato', 'Se não tiver sido convencionado prazo, o comodatário deve restituir a coisa logo que lhe seja exigida, salvo se tiver sido emprestada para um uso determinado, caso em que a restituição se faz quando esse uso terminar (art. 1137.º do CC).', 'Quem recebe a coisa emprestada tem de a guardar e conservar, sem a usar para outro fim nem a ceder a terceiros sem autorização (art. 1135.º do CC).']
   ],
   esquema: { tipo: 'tabela', cab: ['Contrato', 'Objeto', 'Gratuito ou oneroso', 'Nota-chave'], linhas: [
     ['Mandato', 'Prática de atos jurídicos por conta de outrem', 'Presume-se gratuito, salvo atos de profissão', 'Livremente revogável (art. 1170.º)'],
@@ -20858,6 +20868,897 @@ GUIAS.obr.extin = {
     'Invocar alteração das circunstâncias para riscos normais do negócio.'
   ],
   artigos: ['art. 432.º do CC', 'art. 433.º do CC', 'art. 434.º do CC', 'art. 435.º do CC', 'art. 436.º do CC', 'art. 437.º do CC', 'art. 438.º do CC', 'art. 801.º do CC', 'art. 802.º do CC', 'art. 808.º do CC', 'art. 837.º do CC', 'art. 847.º do CC', 'art. 857.º do CC', 'art. 863.º do CC', 'art. 868.º do CC']
+};
+
+/* Matéria aprofundada — Direito das Obrigações (1): conceito, fontes, contratos, figuras contratuais especiais, fontes não contratuais. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.obr = GUIAS.obr || {};
+
+if (GUIAS.obr.conceito) GUIAS.obr.conceito.aprof = {
+  enq: [
+    'O Direito das Obrigações estuda as relações em que uma pessoa (o devedor) está vinculada a realizar uma conduta (a prestação) em benefício de outra (o credor). O Código Civil define a obrigação no art. 397.º do CC e dedica-lhe todo o Livro II. Antes de estudar fontes, cumprimento e incumprimento, é preciso dominar a estrutura do vínculo e as suas características.',
+    'Em exame, as perguntas teóricas sobre este tema pedem, tipicamente, que se compare o crédito com o direito real, que se explique porque é que o crédito só vincula o devedor e que se analisem as obrigações naturais.'
+  ],
+  sec: [
+    ['Noção e elementos da obrigação', [
+      'A obrigação é uma relação jurídica em que o devedor fica adstrito a uma prestação a favor do credor. Os seus elementos são os sujeitos (credor e devedor, ativo e passivo), o objeto (a prestação, isto é, a conduta devida), o vínculo (o nexo jurídico entre o dever de prestar e o direito à prestação) e a garantia (a possibilidade de o credor recorrer aos tribunais e, em última análise, ao património do devedor).',
+      'A prestação pode consistir num comportamento positivo (dar, fazer) ou negativo (não fazer, tolerar). Não tem de ter valor económico, mas tem de corresponder a um interesse do credor merecedor de proteção legal (art. 398.º do CC (n.º 2)). Uma promessa de visitar alguém todas as semanas, sem qualquer relevância jurídica, não gera obrigação; a de dar aulas de piano, mesmo gratuitas, pode gerar.'
+    ]],
+    ['Direito de crédito e direito real', [
+      'O direito de crédito é um direito relativo: em princípio, só pode ser exercido contra o devedor, porque só ele está vinculado a prestar. O direito real é absoluto: o titular exerce-o diretamente sobre a coisa e pode opô-lo a todos (sequela e prevalência).',
+      'Daqui resultam diferenças práticas. Se Ana vende o carro a Bruno e depois o vende a Carla, entregando-o a esta, Bruno, como mero credor da entrega, não pode reivindicar o carro de Carla se a propriedade ainda não se tiver transmitido para ele; se já se tiver transmitido (art. 408.º do CC), pode reivindicar como proprietário. A distinção entre o plano obrigacional e o real é uma das chaves de muitas hipóteses.'
+    ]],
+    ['Figuras próximas', [
+      'O dever jurídico em sentido amplo (por exemplo, o dever geral de respeitar a propriedade alheia) não tem um credor determinado; a obrigação tem. A sujeição é a posição de quem tem de suportar o exercício de um direito potestativo (por exemplo, o arrendatário perante a denúncia lícita), sem que lhe seja exigida qualquer conduta. O ónus é uma necessidade de agir para obter uma vantagem ou evitar uma desvantagem (por exemplo, contestar para não sofrer a revelia), cujo não acatamento não constitui ilícito. O poder funcional (poder-dever) é exercido no interesse de outrem, como as responsabilidades parentais.'
+    ]],
+    ['Obrigações naturais', [
+      'Uma obrigação natural assenta num dever de consciência ou de convivência social, que ninguém pode exigir em tribunal mas que a ordem jurídica reconhece como justo (art. 402.º do CC). Exemplos: as dívidas prescritas, as dívidas de jogo lícito não exigíveis e certos deveres de assistência entre familiares não abrangidos pela obrigação de alimentos.',
+      'O efeito principal é a impossibilidade de repetir o que foi prestado espontaneamente (art. 403.º do CC): quem paga uma dívida prescrita não pode depois exigir a devolução. Fora da exigibilidade coativa, aplicam-se as regras das obrigações civis (art. 404.º do CC).'
+    ]],
+    ['Relatividade e eficácia externa', [
+      'Pela relatividade, o crédito só vincula o devedor. Discute-se se um terceiro que, conscientemente, contribui para o incumprimento (por exemplo, compra uma coisa que sabe estar prometida a outrem, para prejudicar o primeiro credor) responde perante o credor.',
+      'A tese da eficácia externa das obrigações admite essa responsabilidade com base no art. 483.º do CC. A tese clássica nega-a, por o crédito não ser um direito absoluto, admitindo apenas responsabilidade do terceiro por abuso do direito (art. 334.º do CC) quando a sua conduta seja particularmente censurável.'
+    ]]
+  ],
+  contr: [
+    ['As obrigações têm eficácia externa?', [
+      'Os defensores da eficácia externa argumentam que o crédito é um bem patrimonial, protegido pelo art. 483.º do CC como qualquer outro direito subjetivo, e que deixar impune o terceiro cúmplice do incumprimento estimula a deslealdade.',
+      'Os críticos respondem que a relatividade é a essência do crédito, que os terceiros não têm meio de conhecer os créditos alheios e que a solução comprometeria a liberdade de contratar. A posição maioritária em Portugal é intermédia: o terceiro só responde se atuar com abuso do direito, por exemplo em conluio com o devedor e com o intuito de prejudicar o credor.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Diana pagou ao antigo senhorio rendas de há sete anos, que já estavam prescritas, sem o saber. Pode pedir a devolução?',
+      ['Não. Com a prescrição, a dívida tornou-se uma obrigação natural; o pagamento espontâneo não pode ser repetido, ainda que feito na ignorância da prescrição (arts. 403.º e 304.º do CC (n.º 2)).']],
+    ['Intermédio', 'Eduardo comprometeu-se, por contrato, a não abrir uma padaria na mesma rua da padaria de Filipa durante cinco anos. Existe uma obrigação? Qual é a prestação?',
+      ['Sim. Trata-se de uma obrigação de prestação negativa (non facere), admitida pelo art. 398.º do CC (n.º 1). A prestação consiste na abstenção de abrir a padaria. Corresponde a um interesse sério e legítimo de Filipa, desde que a limitação seja razoável em tempo e espaço, de modo a não ofender a liberdade de iniciativa económica.']],
+    ['Exame', 'Gonçalo prometeu vender a Helena a sua quinta, por contrato-promessa sem eficácia real. Antes da escritura, Inês, sabendo da promessa e com o objetivo declarado de «tramar» Helena, ofereceu mais dinheiro e comprou a quinta. Que pode Helena fazer contra Inês?',
+      ['Helena tem um direito de crédito contra Gonçalo (à celebração do contrato prometido), não um direito real sobre a quinta. Pela relatividade, esse direito não é oponível a Inês, que adquiriu validamente a propriedade.',
+        'Helena pode exigir de Gonçalo a indemnização pelo incumprimento (incluindo o regime do sinal, se tiver havido, art. 442.º do CC). Quanto a Inês, a tese clássica nega responsabilidade; mas, tendo atuado com consciência do crédito e com o propósito de prejudicar Helena, pode responder por abuso do direito (art. 334.º do CC) ou, para os defensores da eficácia externa, nos termos do art. 483.º do CC.']]
+  ],
+  metodo: [
+    ['Identifique as partes e a prestação', 'Quem deve o quê a quem.'],
+    ['Verifique os requisitos da prestação', 'Possível, lícita, determinável, com interesse do credor (arts. 398.º e 280.º do CC).'],
+    ['Qualifique o direito', 'Crédito (relativo) ou direito real (absoluto).'],
+    ['Verifique se é civil ou natural', 'Arts. 402.º a 404.º do CC.'],
+    ['Considere terceiros', 'Relatividade, eficácia externa ou abuso do direito.']
+  ],
+  sintese: [
+    'Obrigação: vínculo pelo qual o devedor está adstrito a uma prestação a favor do credor (art. 397.º do CC).',
+    'Prestação pode ser positiva ou negativa e não tem de ter valor pecuniário (art. 398.º do CC).',
+    'Crédito é relativo; direito real é absoluto.',
+    'Obrigações naturais: não exigíveis, mas o pagamento espontâneo não se repete.',
+    'Eficácia externa: discutida; maioria admite responsabilidade do terceiro só em caso de abuso.'
+  ]
+};
+
+if (GUIAS.obr.fontes) GUIAS.obr.fontes.aprof = {
+  enq: [
+    'As fontes das obrigações são os factos que lhes dão origem. O Código Civil enumera cinco: contratos, negócios unilaterais, gestão de negócios, enriquecimento sem causa e responsabilidade civil (arts. 405.º a 510.º do CC). A lista não é fechada: há obrigações que nascem diretamente da lei (por exemplo, a obrigação de alimentos).',
+    'Este tema dá a visão de conjunto. Cada fonte é desenvolvida em temas próprios; aqui interessa saber identificar a fonte certa em cada situação e conhecer a relação entre elas, em especial o caráter subsidiário do enriquecimento sem causa.'
+  ],
+  sec: [
+    ['O contrato como fonte principal', [
+      'O contrato é a fonte mais importante de obrigações. Rege-se pelo princípio da liberdade contratual (art. 405.º do CC), que abrange a liberdade de celebração (contratar ou não, e com quem) e a liberdade de estipulação (fixar o conteúdo, celebrar contratos atípicos, combinar tipos).',
+      'Cada contrato tem de ser cumprido tal como foi acordado, e só o acordo de ambas as partes ou a lei permitem alterá-lo ou pôr-lhe fim (art. 406.º do CC (n.º 1)). Em relação a terceiros, só produzem efeitos nos casos e termos especialmente previstos (n.º 2).'
+    ]],
+    ['Negócios unilaterais', [
+      'Um negócio unilateral só gera obrigações nos casos que a lei admite (art. 457.º do CC). Os mais relevantes são a promessa de cumprimento e o reconhecimento de dívida sem indicação de causa, que dispensam o credor de provar a relação fundamental, presumindo-se a sua existência (art. 458.º do CC); a promessa pública, que vincula o promitente desde o anúncio (art. 459.º do CC); e os concursos públicos (art. 463.º do CC).'
+    ]],
+    ['Gestão de negócios', [
+      'Fala-se de gestão de negócios quando uma pessoa toma conta de um assunto de outra, em benefício e por conta desta, sem ter autorização para isso (art. 464.º do CC). Exemplo: o vizinho que, na ausência do dono, manda reparar o telhado que ameaça ruir.',
+      'O gestor tem de orientar-se pelo que convém ao dono e pelo que este quer, ou quereria (art. 465.º do CC). Se a gestão for regular, o dono deve reembolsá-lo das despesas que ele fundadamente considerou indispensáveis, com juros, e indemnizá-lo dos prejuízos (art. 468.º do CC (n.º 1)). Se for irregular, o dono só responde segundo as regras do enriquecimento sem causa, salvo se aprovar a gestão (arts. 468.º (n.º 2) e 469.º do CC).'
+    ]],
+    ['Enriquecimento sem causa', [
+      'Quem obtém uma vantagem patrimonial à custa de outra pessoa, sem razão jurídica que a justifique, tem de a devolver (art. 473.º do CC (n.º 1)). São três os requisitos: alguém ganha, esse ganho sai do património de outro, e não há fundamento jurídico que o sustente. Os casos mais comuns são pagar o que não se deve, prestar por um motivo que entretanto desapareceu e prestar à espera de um resultado que não chegou (n.º 2).',
+      'É um meio de último recurso: se a lei der ao empobrecido outra via para recuperar o que perdeu, é essa que deve usar (art. 474.º do CC). Abrange o que se obteve à custa do empobrecido, mas tem como limite o enriquecimento atual do enriquecido (art. 479.º do CC). Prescreve em três anos a contar do conhecimento do direito e da pessoa do responsável (art. 482.º do CC).'
+    ]],
+    ['Responsabilidade civil', [
+      'A responsabilidade civil obriga quem causou um dano a repará-lo. Pode resultar de factos ilícitos e culposos (art. 483.º do CC), do risco (arts. 499.º e seguintes do CC) ou, excecionalmente, de factos lícitos que sacrificam interesses alheios (por exemplo, no estado de necessidade, art. 339.º do CC). Distingue-se ainda a responsabilidade contratual (por incumprimento de obrigações) da extracontratual (por violação de direitos absolutos ou normas de proteção).'
+    ]]
+  ],
+  contr: [
+    ['Qual o alcance da subsidiariedade do enriquecimento sem causa?', [
+      'Uma leitura ampla afasta o enriquecimento sempre que exista, em abstrato, outro meio jurídico (por exemplo, uma ação de responsabilidade civil), mesmo que este já não possa ser exercido (por prescrição). Uma leitura restrita entende que a subsidiariedade só opera quando o outro meio está efetivamente disponível e é adequado; se a lei o afastou ou ele caducou, o enriquecimento pode funcionar. A jurisprudência tende para uma posição intermédia, recusando que o enriquecimento sirva para contornar prazos de prescrição de outras ações.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'João transferiu por engano 500 euros para a conta de Kátia, que nada lhe devia. Qual a fonte da obrigação de Kátia restituir?',
+      ['O enriquecimento sem causa, na modalidade de pagamento indevido (art. 473.º do CC (n.º 2) e art. 476.º do CC). Kátia enriqueceu à custa de João sem causa justificativa e deve restituir os 500 euros.']],
+    ['Intermédio', 'Durante uma tempestade, com o vizinho emigrado, Luís paga a um empreiteiro 800 euros para tapar o telhado do vizinho, que ameaçava cair. Pode exigir o reembolso?',
+      ['Sim. Luís tratou de um assunto do vizinho, em benefício e por conta deste, sem estar autorizado: é uma gestão de negócios (art. 464.º do CC). Atuou de acordo com o interesse e a vontade presumível do vizinho, que não quereria ver a casa destruída. A gestão é regular, e o vizinho deve reembolsar as despesas que Luís fundadamente considerou indispensáveis, com juros desde que foram feitas, e indemnizar eventuais prejuízos (art. 468.º do CC (n.º 1)).']],
+    ['Exame', 'Marta pagou a Nuno 10 000 euros como antecipação do preço de um terreno que Nuno prometeu vender-lhe por simples acordo verbal. Nuno recusa-se a celebrar o contrato e a devolver o dinheiro. Que fonte e que meio tem Marta?',
+      ['A promessa de vender um imóvel tem de constar de documento assinado pelos promitentes (art. 410.º do CC (n.º 2)); feito verbalmente, é nulo por falta de forma (art. 220.º do CC). Declarada a nulidade, deve ser restituído tudo o que foi prestado (art. 289.º do CC (n.º 1)).',
+        'O meio adequado é, portanto, a restituição fundada na nulidade, e não o enriquecimento sem causa, que é subsidiário (art. 474.º do CC). Marta pode ainda pedir indemnização por responsabilidade pré-contratual (art. 227.º do CC), se Nuno a tiver levado a confiar na validade do acordo.']]
+  ],
+  metodo: [
+    ['Identifique o facto gerador', 'Acordo, declaração unilateral, intervenção em negócio alheio, deslocação patrimonial, dano.'],
+    ['Qualifique a fonte', 'Contrato, negócio unilateral, gestão, enriquecimento, responsabilidade, lei.'],
+    ['Aplique os requisitos', 'Por exemplo, arts. 464.º ou 473.º do CC.'],
+    ['Verifique a subsidiariedade', 'O enriquecimento só funciona na falta de outro meio (art. 474.º do CC).'],
+    ['Determine o conteúdo da obrigação', 'Cumprimento, reembolso, restituição ou indemnização.']
+  ],
+  sintese: [
+    'Cinco fontes legais: o contrato, a declaração unilateral nos casos admitidos, a gestão de negócio alheio, o enriquecimento injustificado e o dever de indemnizar.',
+    'Contratos: liberdade contratual e pontualidade (arts. 405.º e 406.º do CC).',
+    'Negócios unilaterais só obrigam nos casos legais (art. 457.º do CC).',
+    'Gestão regular: reembolso e indemnização do gestor (art. 468.º do CC).',
+    'Enriquecimento sem causa: subsidiário, limitado ao enriquecimento, prescreve em três anos.'
+  ]
+};
+
+if (GUIAS.obr.contratos) GUIAS.obr.contratos.aprof = {
+  enq: [
+    'O contrato é o instrumento por excelência da autonomia privada. Este tema aprofunda os princípios que regem os contratos (liberdade, pontualidade, boa-fé, equilíbrio) e as classificações com consequências práticas, completando o estudo da formação feito na Teoria Geral.',
+    'As hipóteses típicas pedem para qualificar um contrato atípico ou misto, determinar o regime aplicável e decidir se uma das partes pode desvincular-se ou recusar a sua prestação.'
+  ],
+  sec: [
+    ['Liberdade contratual e os seus limites', [
+      'A liberdade contratual tem duas faces: liberdade de celebração e liberdade de estipulação (art. 405.º do CC). Os limites resultam da lei (normas imperativas, art. 294.º do CC), da ordem pública e dos bons costumes (art. 280.º do CC) e, em certas áreas, de deveres de contratar (por exemplo, serviços públicos essenciais, seguros obrigatórios) ou de proibições de discriminação.',
+      'Nos contratos de adesão, a liberdade de estipulação de uma das partes é praticamente nula, o que justifica o controlo das cláusulas contratuais gerais.'
+    ]],
+    ['Pontualidade e eficácia relativa', [
+      'O que foi acordado cumpre-se integralmente; mudar ou terminar o contrato exige novo acordo ou fundamento legal (art. 406.º do CC (n.º 1)). A palavra «pontualmente» não se refere apenas ao tempo, mas à correspondência integral entre o que se presta e o que se deve.',
+      'Os efeitos do contrato limitam-se, em regra, às partes (n.º 2). As exceções incluem o contrato a favor de terceiro e os contratos com eficácia real oponível a terceiros, como a promessa ou o pacto de preferência com eficácia real.'
+    ]],
+    ['Contratos típicos, atípicos e mistos', [
+      'São típicos os contratos regulados na lei (compra e venda, arrendamento, empreitada). Os atípicos são criados pelas partes ao abrigo da liberdade contratual (por exemplo, certos contratos de patrocínio). Os mistos reúnem elementos de vários tipos (art. 405.º do CC (n.º 2)), como o contrato de hospedagem, que combina arrendamento, prestação de serviços e fornecimento de alimentos.',
+      'Para determinar o regime dos contratos mistos, a doutrina propõe vários critérios: a absorção (aplica-se o regime do tipo dominante), a combinação (aplica-se a cada elemento o regime do respetivo tipo) e a aplicação analógica. Na prática, combina-se a absorção com a combinação, conforme a unidade económica do contrato.'
+    ]],
+    ['Contratos sinalagmáticos: exceção de não cumprimento', [
+      'Nos contratos bilaterais (sinalagmáticos), as obrigações estão ligadas por uma relação de reciprocidade. Daqui decorre a exceção de não cumprimento: não havendo prazos diferentes, cada parte pode recusar a sua prestação enquanto a outra não cumprir ou não oferecer o cumprimento simultâneo (art. 428.º do CC (n.º 1)). A exceção não é afastada pela prestação de garantias (n.º 2).',
+      'A exceção deve ser exercida de boa-fé e com proporcionalidade: um incumprimento insignificante não justifica a recusa total da contraprestação.'
+    ]],
+    ['Resolução do contrato', [
+      'A resolução extingue o contrato por iniciativa de uma das partes, com fundamento na lei (por exemplo, incumprimento definitivo, art. 801.º do CC (n.º 2)) ou em convenção (art. 432.º do CC (n.º 1)). Faz-se por declaração à outra parte (art. 436.º do CC (n.º 1)) e tem, em regra, efeito retroativo (art. 434.º do CC (n.º 1)), salvo nos contratos de execução continuada ou periódica, em que não abrange as prestações já efetuadas (n.º 2).',
+      'Perde o direito de resolver quem não consegue devolver o que recebeu, se isso não for culpa da contraparte (art. 432.º do CC (n.º 2)). A resolução é desenvolvida no tema sobre resolução, revogação e denúncia.'
+    ]]
+  ],
+  contr: [
+    ['Até onde vai o controlo judicial do equilíbrio contratual?', [
+      'O sistema português parte da autonomia: o juiz não corrige contratos só porque são desequilibrados. Mas há vários mecanismos de correção: usura (art. 282.º do CC), redução da cláusula penal (art. 812.º do CC), alteração das circunstâncias (art. 437.º do CC) e controlo das cláusulas abusivas. Discute-se se destes institutos se pode extrair um princípio geral de justiça contratual que permita ao juiz intervir noutros casos; a posição dominante responde negativamente, limitando a intervenção aos casos previstos e ao abuso do direito.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma loja vende um computador sem que se tenham fixado datas diferentes para entrega e pagamento, e recusa entregá-lo antes de receber o dinheiro. Pode?',
+      ['Sim. As obrigações de entregar e de pagar são recíprocas e simultâneas, pelo que a loja pode reter o computador até o cliente pagar ou se oferecer para pagar no ato (art. 428.º do CC (n.º 1)).']],
+    ['Intermédio', 'Olga contratou com uma academia um pacote que inclui alojamento, refeições e aulas de surf durante um mês. A academia não deu as aulas. Que regime se aplica e que pode Olga fazer?',
+      ['Trata-se de um contrato misto, com elementos de alojamento, fornecimento de alimentos e prestação de serviços (art. 405.º do CC (n.º 2)). Ao incumprimento das aulas aplica-se o regime da prestação de serviços. Olga pode exigir o cumprimento, reter a parte correspondente do preço (art. 428.º do CC) ou, se o incumprimento for definitivo e grave para o fim do contrato, resolvê-lo, com indemnização.']],
+    ['Exame', 'Paulo arrendou um espaço comercial com uma renda mensal. Após três anos de cumprimento, o senhorio deixou de reparar uma infiltração grave que impede o uso de metade da loja. Paulo deixa de pagar toda a renda. Analise.',
+      ['No arrendamento, que se executa ao longo do tempo, o senhorio deve proporcionar ao inquilino o uso do espaço para o fim acordado, em troca da renda. Ao não reparar a infiltração, está em incumprimento parcial.',
+        'Paulo pode recusar parte da sua prestação enquanto o senhorio não cumprir (art. 428.º do CC), mas deve fazê-lo com proporcionalidade e boa-fé: recusar a totalidade da renda quando metade da loja continua utilizável é desproporcionado. A solução adequada é suspender ou reduzir a renda na proporção da privação do gozo, exigir a reparação e indemnização e, se a situação persistir e for grave, resolver o contrato. Se a resolução ocorrer, não abrange as rendas já pagas pelos três anos anteriores (art. 434.º do CC (n.º 2)).']]
+  ],
+  metodo: [
+    ['Qualifique o contrato', 'Típico, atípico ou misto; sinalagmático ou não; execução instantânea ou continuada.'],
+    ['Determine o regime', 'Tipo legal, absorção ou combinação.'],
+    ['Verifique o cumprimento pontual', 'Art. 406.º do CC.'],
+    ['Escolha a reação', 'Cumprimento, exceção de não cumprimento (art. 428.º do CC), resolução (art. 432.º do CC), indemnização.'],
+    ['Teste a proporcionalidade e a boa-fé', 'Na exceção e na resolução.']
+  ],
+  sintese: [
+    'Liberdade de celebração e de estipulação (art. 405.º do CC), com limites legais.',
+    'Pontualidade e eficácia relativa (art. 406.º do CC).',
+    'Contratos mistos: absorção e combinação.',
+    'Exceção de não cumprimento nos contratos sinalagmáticos (art. 428.º do CC).',
+    'Resolução por lei ou convenção; retroativa, salvo execução continuada (arts. 432.º a 436.º do CC).'
+  ]
+};
+
+if (GUIAS.obr.prefer) GUIAS.obr.prefer.aprof = {
+  enq: [
+    'Três figuras contratuais têm regime próprio no Código Civil e aparecem com frequência em casos práticos: o pacto de preferência (art. 414.º do CC e seguintes), a estipulação a favor de terceiro (art. 443.º do CC e seguintes) e o contrato com reserva de nomeação (art. 452.º do CC e seguintes). Em todas, o contrato produz efeitos que vão além das partes originárias ou condiciona negócios futuros com terceiros.',
+    'A ação de preferência, a distinção entre eficácia obrigacional e real e a posição do terceiro beneficiário são os pontos mais testados.'
+  ],
+  sec: [
+    ['Pacto de preferência', [
+      'No pacto de preferência, uma pessoa compromete-se a, se vier a vender certa coisa, dar prioridade a outra (art. 414.º do CC): se decidir vender, terá de oferecer primeiro ao preferente, nas mesmas condições. Não há obrigação de vender; só a obrigação de, vendendo, preferir aquele contraente.',
+      'Quem quer vender tem de dar a conhecer ao preferente o negócio projetado e as suas condições; este tem oito dias para responder, ou o prazo que tiver sido acordado, sob pena de perder o direito (art. 416.º do CC). A forma do pacto segue a do contrato-promessa (art. 415.º do CC).'
+    ]],
+    ['Eficácia obrigacional e eficácia real', [
+      'Em regra, o pacto tem eficácia meramente obrigacional: se o obrigado vender a um terceiro sem dar preferência, o preferente só tem direito a indemnização contra o obrigado; não pode tirar a coisa ao terceiro.',
+      'Tratando-se de bens registáveis, as partes podem dar ao pacto eficácia real, cumprindo a forma e o registo próprios. Nesse caso, o preferente preterido pode intentar a ação de preferência do art. 1410.º do CC: dispõe de meio ano desde que soube das condições essenciais da venda e, depositando o preço, toma o lugar do comprador (art. 421.º do CC).'
+    ]],
+    ['Contrato a favor de terceiro', [
+      'Por contrato, uma das partes (promitente) obriga-se perante a outra (promissário), que tenha um interesse digno de proteção, a efetuar uma prestação a favor de um terceiro estranho ao negócio (art. 443.º do CC (n.º 1)). Exemplo típico: o seguro de vida em que o beneficiário é um familiar do segurado.',
+      'O terceiro adquire o direito à prestação independentemente de aceitação (art. 444.º do CC (n.º 1)), embora possa rejeitá-lo. Até o beneficiário declarar que adere, o promissário pode, em regra, voltar atrás (art. 448.º do CC). O promitente pode opor ao terceiro os meios de defesa derivados do contrato (art. 449.º do CC).'
+    ]],
+    ['Contrato para pessoa a nomear', [
+      'Um dos contraentes pode guardar para si a faculdade de indicar, mais tarde, quem ficará com a sua posição no contrato (art. 452.º do CC (n.º 1)). A figura é usada, por exemplo, por quem compra um imóvel para depois o colocar em nome de uma sociedade ou de um familiar.',
+      'A nomeação deve ser feita por escrito no prazo convencionado ou, na falta, em cinco dias, e acompanhada de ratificação ou de procuração anterior (arts. 453.º e 454.º do CC). Feita validamente, o nomeado adquire os direitos e obrigações desde a celebração do contrato (art. 455.º do CC (n.º 1)); não o sendo, o contrato produz efeitos entre os contraentes originários (art. 455.º do CC (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['Qual a natureza do direito de preferência com eficácia real?', [
+      'Uma corrente qualifica-o como direito real de aquisição, por ser oponível a terceiros e permitir a substituição do adquirente. Outra vê nele um direito de crédito dotado de eficácia real por efeito do registo, sem ser verdadeiro direito real. A discussão tem reflexos na aplicação de regras de direitos reais (por exemplo, quanto à transmissibilidade do direito); a lei limita-se a remeter, com adaptações, para o regime da preferência legal do art. 1410.º do CC.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quintino comprometeu-se, por documento assinado por ambos, a dar preferência a Rosa na venda do seu barco. Vendeu-o a Sérgio sem nada dizer a Rosa. Pode Rosa ficar com o barco?',
+      ['Não. O pacto de preferência tem, em regra, eficácia meramente obrigacional (art. 414.º do CC), e um barco de recreio não registado não permitiria a eficácia real. A Rosa resta pedir a Quintino que a indemnize pelo prejuízo de ter sido preterida.']],
+    ['Intermédio', 'Teresa fez um seguro de vida na seguradora X, indicando como beneficiário o filho Ulisses. Após a morte de Teresa, a seguradora recusa pagar a Ulisses, alegando que este nunca aceitou o benefício. Tem razão?',
+      ['Não. No contrato a favor de terceiro, o beneficiário adquire o direito à prestação independentemente de aceitação (art. 444.º do CC (n.º 1)). A seguradora (promitente) só pode opor a Ulisses os meios de defesa resultantes do próprio contrato (art. 449.º do CC), como a falta de pagamento de prémios, e não a falta de aceitação.']],
+    ['Exame', 'Vera tem um pacto de preferência com eficácia real, registado, sobre a casa do vizinho Xavier. Xavier vendeu a casa a Zélia por 200 000 euros, sem comunicar a Vera, que só soube da venda e das suas condições quatro meses depois. Que pode Vera fazer?',
+      ['Vera tinha direito a ser informada do projeto de venda e das suas cláusulas (art. 416.º do CC). Como a preferência tem eficácia real (art. 421.º do CC (n.º 1)), Vera dispõe da ação prevista no art. 1410.º do CC, aplicável por remissão (art. 421.º do CC (n.º 2)).',
+        'Tem meio ano, desde que soube das condições essenciais da venda, para intentar a ação, e deve depositar o preço nos termos legais. Ainda está dentro do prazo. Se a ação proceder, Vera substitui-se a Zélia como compradora, e Zélia recebe o preço depositado. Xavier pode ainda responder perante Vera por danos causados pela violação do dever de comunicação.']]
+  ],
+  metodo: [
+    ['Identifique a figura', 'Preferência, contrato a favor de terceiro, pessoa a nomear.'],
+    ['Verifique a forma', 'Art. 415.º do CC (preferência); art. 453.º do CC (nomeação).'],
+    ['Preferência: obrigacional ou real?', 'Registo e forma do art. 413.º do CC.'],
+    ['Determine os meios', 'Indemnização ou ação de preferência (art. 1410.º do CC).'],
+    ['Terceiro beneficiário', 'Aquisição sem aceitação; revogação; meios de defesa (arts. 444.º a 449.º do CC).']
+  ],
+  sintese: [
+    'Pacto de preferência: obrigação de preferir, não de vender.',
+    'Eficácia real só com forma e registo; permite a ação de preferência.',
+    'Prazo de oito dias para o preferente responder (art. 416.º do CC).',
+    'Contrato a favor de terceiro: direito do terceiro independente de aceitação.',
+    'Pessoa a nomear: nomeação escrita em cinco dias, com efeitos desde a celebração.'
+  ]
+};
+
+if (GUIAS.obr.gestesc) GUIAS.obr.gestesc.aprof = {
+  enq: [
+    'Nem todas as obrigações nascem de contratos. Os negócios unilaterais, a gestão de negócios e o enriquecimento sem causa são fontes que respondem a situações em que não houve acordo, mas o Direito entende que alguém deve prestar, reembolsar ou restituir.',
+    'Estas figuras são muito úteis para resolver hipóteses em que um contrato é nulo, alguém pagou o que não devia ou atuou em benefício de outrem sem ter sido autorizado.'
+  ],
+  sec: [
+    ['Reconhecimento de dívida e promessa de cumprimento', [
+      'Se alguém, sozinho e sem dizer porquê, promete pagar ou admite dever, o credor não precisa de demonstrar a origem da dívida, que se presume existir até prova em contrário (art. 458.º do CC (n.º 1)). Não se cria uma obrigação nova e abstrata: apenas se inverte o ónus da prova quanto à causa.',
+      'Essa declaração tem de ser escrita, ou seguir forma mais exigente se a relação de base a impuser (n.º 2). O devedor pode ilidir a presunção, provando que a dívida não existe ou é inválida.'
+    ]],
+    ['Promessa pública e concursos', [
+      'Quem promete publicamente uma prestação a quem esteja em certa situação ou pratique certo facto fica vinculado desde logo (art. 459.º do CC (n.º 1)), mesmo perante quem pratique o facto sem conhecer a promessa (n.º 2). É o caso do anúncio de recompensa por um animal perdido.',
+      'A promessa pública sem prazo pode ser revogada a todo o tempo, mas não depois de verificada a situação ou praticado o facto (art. 461.º do CC). Os concursos públicos, em que se promete um prémio a quem melhor realize certa tarefa, seguem regras próprias (art. 463.º do CC).'
+    ]],
+    ['Gestão de negócios: requisitos e deveres do gestor', [
+      'Exige-se que alguém trate de assunto de outrem, em benefício e por conta deste, sem estar autorizado (art. 464.º do CC). O gestor deve guiar-se pelo que interessa e agrada ao dono, informá-lo assim que puder, prestar-lhe contas e entregar-lhe o que tenha recebido (art. 465.º do CC).',
+      'O gestor responde perante o dono pelos danos que culposamente cause no exercício da gestão ou pela sua injustificada interrupção (art. 466.º do CC).'
+    ]],
+    ['Gestão regular, irregular e aprovação', [
+      'Numa gestão regular, o dono paga ao gestor as despesas que este, com fundamento, achou indispensáveis, acrescidas de juros, e ainda os prejuízos que tenha sofrido (art. 468.º do CC (n.º 1)). Caso contrário, o dono só devolve aquilo em que enriqueceu (n.º 2).',
+      'Se o dono aprovar a gestão, abdica de pedir indemnização ao gestor e reconhece-lhe os direitos de uma gestão regular (art. 469.º do CC). Se o gestor celebrar negócios em nome do dono, aplicam-se as regras da representação sem poderes (art. 471.º do CC).'
+    ]],
+    ['Enriquecimento sem causa: requisitos e medida', [
+      'Os requisitos são três: um enriquecimento (aumento do ativo, diminuição do passivo ou poupança de despesas); obtido à custa de outrem (o empobrecido, cujo património suporta a vantagem); e a falta de causa justificativa (art. 473.º do CC). A lei destaca o pagamento indevido, regulado em especial nos arts. 476.º a 478.º do CC, e as prestações feitas por causa que deixou de existir ou para um resultado que não se verificou.',
+      'A restituição compreende tudo o que se obteve à custa do empobrecido ou o seu valor, mas não pode exceder o enriquecimento à data da citação ou do conhecimento da falta de causa (arts. 479.º e 480.º do CC). Depois dessa data, o enriquecido passa a responder também pela perda culposa da coisa e por juros.',
+      'O enriquecimento é subsidiário (art. 474.º do CC) e o direito prescreve em três anos a contar do conhecimento do direito e do responsável (art. 482.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['Que categorias de enriquecimento sem causa existem?', [
+      'A doutrina mais recente distingue o enriquecimento por prestação (quando o empobrecido realizou uma prestação sem fundamento, como no pagamento indevido), o enriquecimento por intervenção (quando alguém usa ou consome bens alheios, por exemplo utilizando sem autorização a imagem de outrem em publicidade) e o enriquecimento por despesas (quando alguém faz despesas em coisa alheia). Esta tipologia ajuda a identificar o que é «obtido à custa de outrem» em cada caso, embora o Código Civil consagre uma cláusula geral única.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Albano afixou cartazes a prometer 200 euros a quem encontrasse o seu cão. Beatriz encontrou o cão sem ter visto os cartazes e entregou-o. Tem direito à recompensa?',
+      ['Sim. A promessa pública vincula o promitente desde o anúncio (art. 459.º do CC (n.º 1)) e, se nada se disser em contrário, mesmo perante quem preencha os requisitos sem conhecer o anúncio (n.º 2).']],
+    ['Intermédio', 'Carlos assinou uma declaração: «Devo a Dora 3 000 euros», sem mais. Dora exige o pagamento; Carlos alega que nunca recebeu dinheiro nenhum. Quem tem de provar o quê?',
+      ['Há um reconhecimento de dívida sem indicação de causa (art. 458.º do CC (n.º 1)). Dora fica dispensada de provar a relação fundamental, que se presume. Cabe a Carlos provar que a dívida não existe (por exemplo, que o empréstimo nunca chegou a ser feito). Se não o conseguir, é condenado a pagar.']],
+    ['Exame', 'Enquanto Fernanda estava hospitalizada, a sua vizinha Graça, sem lhe dizer nada, vendeu os móveis antigos de Fernanda por 5 000 euros e usou o dinheiro para pagar uma dívida de Fernanda ao banco de 4 000 euros, ficando com o resto. Fernanda, ao saber, ficou furiosa, porque os móveis tinham valor sentimental. Analise.',
+      ['Graça interveio em negócio alheio sem autorização, mas é duvidoso que tenha atuado conforme à vontade presumível de Fernanda: vender móveis de valor sentimental sem urgência não corresponde ao que esta quereria. Trata-se, pelo menos quanto à venda, de gestão irregular (art. 468.º do CC (n.º 2)), e Graça responde pelos danos culposamente causados (art. 466.º do CC).',
+        'Quanto à venda dos móveis em nome de Fernanda, aplicam-se as regras da representação sem poderes (art. 471.º do CC): sem ratificação, a venda é ineficaz em relação a Fernanda, que pode reivindicar os móveis do comprador.',
+        'Se Fernanda não ratificar a venda e recuperar os móveis, Graça terá de entregar os 1 000 euros que guardou e devolver ao comprador o preço. Quanto aos 4 000 euros pagos ao banco, Fernanda beneficiou da extinção da dívida; nessa medida, Graça poderá ter direito a ser reembolsada nos termos do enriquecimento sem causa (art. 468.º do CC (n.º 2)).']]
+  ],
+  metodo: [
+    ['Houve declaração unilateral?', 'Reconhecimento, promessa pública, concurso (arts. 458.º a 463.º do CC).'],
+    ['Houve intervenção em negócio alheio?', 'Requisitos da gestão (art. 464.º do CC); regular ou irregular (art. 468.º do CC).'],
+    ['Houve enriquecimento sem causa?', 'Três requisitos (art. 473.º do CC); subsidiariedade (art. 474.º do CC).'],
+    ['Determine o montante', 'Reembolso de despesas ou medida do enriquecimento (arts. 468.º e 479.º do CC).'],
+    ['Verifique a prescrição', 'Três anos (art. 482.º do CC).']
+  ],
+  sintese: [
+    'Reconhecimento de dívida inverte o ónus da prova da causa (art. 458.º do CC).',
+    'Promessa pública vincula desde o anúncio, mesmo perante quem a desconhecia.',
+    'Gestão regular: reembolso de despesas indispensáveis com juros e indemnização.',
+    'Gestão irregular: só enriquecimento sem causa, salvo aprovação.',
+    'Enriquecimento sem causa: enriquecimento, à custa de outrem, sem causa; subsidiário; três anos.'
+  ]
+};
+
+/* Matéria aprofundada — Direito das Obrigações (2): responsabilidade civil, modalidades das obrigações, transmissão de créditos e dívidas. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.obr = GUIAS.obr || {};
+
+if (GUIAS.obr.rc) GUIAS.obr.rc.aprof = {
+  enq: [
+    'A responsabilidade civil por factos ilícitos é o tema mais testado do Direito das Obrigações. O art. 483.º do CC contém a regra geral, de onde a doutrina extrai cinco pressupostos cumulativos: facto voluntário, ilicitude, culpa, dano e nexo de causalidade. Faltando um deles, não há obrigação de indemnizar com base nesta norma.',
+    'Uma boa resposta de exame percorre os cinco pressupostos pela ordem, com os artigos respetivos, e termina no cálculo da indemnização (arts. 562.º a 572.º do CC).'
+  ],
+  sec: [
+    ['O facto voluntário', [
+      'É o comportamento humano dominável pela vontade, por ação ou por omissão. Ficam de fora os atos reflexos ou praticados sob força irresistível. As omissões só geram responsabilidade quando havia o dever, imposto por lei ou por negócio jurídico, de praticar o ato omitido (art. 486.º do CC): por exemplo, o nadador-salvador que não socorre um banhista.'
+    ]],
+    ['A ilicitude', [
+      'O art. 483.º do CC (n.º 1) prevê duas formas principais de ilicitude: a violação de direitos de outrem, sobretudo direitos absolutos (vida, integridade, propriedade, direitos de personalidade); e a violação de normas destinadas a proteger interesses alheios (normas de proteção), como as regras de trânsito ou de segurança no trabalho. Nesta segunda modalidade, exige-se que o dano se produza no âmbito de interesses que a norma visava proteger.',
+      'Há também ilícitos especialmente previstos, como divulgar factos que prejudiquem a reputação ou a credibilidade financeira de alguém (art. 484.º do CC) e certos conselhos ou informações prestados com dever de cuidado (art. 485.º do CC). A ilicitude é excluída por causas de justificação: ação direta, legítima defesa, estado de necessidade, consentimento do lesado (arts. 336.º a 340.º do CC).'
+    ]],
+    ['A culpa', [
+      'Agir com culpa é merecer reprovação por não se ter evitado o resultado quando isso era possível e exigível. Pressupõe imputabilidade: não responde quem, no momento do facto, estava incapacitado de entender ou querer, salvo se se colocou culposamente nesse estado; as crianças com menos de sete anos presumem-se inimputáveis (art. 488.º do CC). Excecionalmente, o inimputável pode ser condenado por equidade (art. 489.º do CC).',
+      'Distinguem-se o dolo (intenção ou aceitação do resultado) e a negligência ou mera culpa (falta da diligência devida). O padrão de comparação é abstrato: o que faria, naquelas circunstâncias, uma pessoa normalmente cuidadosa e diligente (art. 487.º do CC (n.º 2)). Cabe ao lesado prová-la, salvo presunção legal (n.º 1), como as dos arts. 491.º a 493.º do CC (vigilância de incapazes, edifícios, coisas, animais e atividades perigosas).'
+    ]],
+    ['O dano', [
+      'Dano é a lesão de um interesse juridicamente protegido. Distinguem-se danos patrimoniais (avaliáveis em dinheiro), que incluem os danos emergentes (perdas efetivas) e os lucros cessantes (ganhos frustrados) (art. 564.º do CC (n.º 1)), e danos não patrimoniais (dor, sofrimento, perda de qualidade de vida), que se compensam quando forem suficientemente graves (art. 496.º do CC (n.º 1)).',
+      'São ainda indemnizáveis os danos futuros previsíveis (art. 564.º do CC (n.º 2)). Em caso de morte, o direito à compensação pelos danos não patrimoniais cabe aos familiares indicados no art. 496.º do CC (n.os 2 a 4), que incluem o dano da perda da vida, o sofrimento da vítima antes de morrer e o desgosto dos próprios familiares.'
+    ]],
+    ['O nexo de causalidade', [
+      'Indemnizam-se apenas os prejuízos que, com probabilidade, não teriam ocorrido se não fosse o facto lesivo (art. 563.º do CC). A doutrina e a jurisprudência dominantes adotam a teoria da causalidade adequada, na formulação negativa: o facto só deixa de ser causa do dano se, segundo a sua natureza geral, for indiferente para a sua produção e este só tiver ocorrido por circunstâncias extraordinárias.',
+      'Por exemplo, quem fere outra pessoa responde pelos danos resultantes de um erro médico comum no tratamento, mas não por um raio que atinja a ambulância.'
+    ]],
+    ['A obrigação de indemnizar', [
+      'A regra é a reconstituição natural: deve repor-se a situação que existiria se não fosse o evento lesivo (art. 562.º do CC). A indemnização em dinheiro aplica-se quando a reconstituição não é possível, não repara integralmente os danos ou é excessivamente onerosa (art. 566.º do CC (n.º 1)), e mede-se pela diferença entre a situação patrimonial atual do lesado e a que teria se não existissem danos (teoria da diferença, n.º 2).',
+      'Se o lesado contribuir culposamente para o dano, o tribunal pode reduzir ou excluir a indemnização (art. 570.º do CC). Na mera culpa, pode fixar-se equitativamente uma indemnização inferior aos danos (art. 494.º do CC). Havendo vários responsáveis, a responsabilidade é solidária (art. 497.º do CC). O direito prescreve em três anos a contar do conhecimento do direito (art. 498.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['Danos puramente patrimoniais: são indemnizáveis?', [
+      'Danos puramente patrimoniais são perdas económicas sem lesão de um direito absoluto (por exemplo, a fábrica que pára porque uma obra cortou o cabo elétrico de terceiro). A posição dominante entende que só são indemnizáveis por via extracontratual se houver violação de uma norma de proteção que vise exatamente esses interesses, ou abuso do direito, sob pena de uma responsabilidade ilimitada. Outros defendem uma abertura maior, baseada em deveres de tráfego.'
+    ]],
+    ['O dano da perda da vida é indemnizável e a quem cabe?', [
+      'A jurisprudência portuguesa reconhece há muito o dano da morte como dano autónomo, indemnizável. Discute-se se o direito nasce na esfera da vítima e se transmite por sucessão, ou se nasce diretamente na esfera dos familiares indicados no art. 496.º do CC. A orientação maioritária aponta para a aquisição direta pelos familiares, por direito próprio, segundo a ordem legal.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um ciclista, distraído com o telemóvel, atropelou um peão numa passadeira, partindo-lhe a perna. Verifique os pressupostos da responsabilidade.',
+      ['Facto voluntário: a condução da bicicleta. Ilicitude: violação do direito à integridade física do peão e de normas de trânsito que o protegem (art. 483.º do CC (n.º 1)). Culpa: negligência, porque um bom pai de família não conduziria a olhar para o telemóvel (art. 487.º do CC (n.º 2)). Dano: despesas médicas, perda de rendimentos (danos patrimoniais) e dor (danos não patrimoniais, art. 496.º do CC). Nexo de causalidade: a distração é causa adequada da lesão (art. 563.º do CC). O ciclista deve indemnizar.']],
+    ['Intermédio', 'Uma criança de seis anos, sozinha no parque porque a ama se distraiu, atirou uma pedra e partiu o vidro de um carro. Quem responde?',
+      ['A criança presume-se inimputável, por ter menos de sete anos (art. 488.º do CC (n.º 2)). Responde a ama, obrigada por contrato a vigiá-la, com culpa presumida: só se exonera provando que cumpriu o dever de vigilância ou que o dano se teria produzido mesmo assim (art. 491.º do CC). Se a ama não puder pagar, a criança pode, excecionalmente, ser condenada por equidade (art. 489.º do CC).']],
+    ['Exame', 'Durante obras num prédio, um tijolo mal fixado caiu e feriu Ana, que passava no passeio a falar ao telemóvel, fora da zona assinalada como perigosa. Ana esteve dois meses sem trabalhar e ficou com uma cicatriz no rosto. Analise a responsabilidade e o cálculo da indemnização.',
+      ['O dono da obra e o empreiteiro, que têm o dever de vigiar a coisa e exercem uma atividade com risco, respondem com culpa presumida (arts. 492.º e 493.º do CC): só se exoneram provando que não houve culpa ou que o dano se teria produzido mesmo com a diligência devida. A ilicitude consiste na violação da integridade física de Ana; o nexo causal é claro.',
+        'Quanto aos danos: os salários perdidos nos dois meses (lucros cessantes) e as despesas médicas (danos emergentes), indemnizados em dinheiro pela teoria da diferença (arts. 564.º e 566.º do CC); a cicatriz e o sofrimento, como danos não patrimoniais graves (art. 496.º do CC); e eventuais danos futuros previsíveis, como cirurgia estética.',
+        'Ana estava fora da zona assinalada e a distração com o telemóvel não parece ter contribuído para o dano, pelo que não há lugar a redução por culpa do lesado (art. 570.º do CC). Se houver vários responsáveis, respondem solidariamente (art. 497.º do CC). O prazo de prescrição é de três anos (art. 498.º do CC).']]
+  ],
+  metodo: [
+    ['Facto', 'Ação ou omissão com dever de agir (art. 486.º do CC).'],
+    ['Ilicitude', 'Direito subjetivo violado ou norma de proteção; causas de justificação.'],
+    ['Culpa', 'Imputabilidade, dolo ou negligência, critério do bom pai de família; presunções (arts. 491.º a 493.º do CC).'],
+    ['Dano', 'Patrimonial (emergente, lucro cessante) e não patrimonial (art. 496.º do CC).'],
+    ['Nexo causal', 'Causalidade adequada (art. 563.º do CC).'],
+    ['Indemnização', 'Reconstituição natural ou dinheiro; culpa do lesado; mera culpa; solidariedade; prescrição.']
+  ],
+  sintese: [
+    'Cinco pressupostos: facto, ilicitude, culpa, dano e nexo causal (art. 483.º do CC).',
+    'Ilicitude por violação de direitos ou de normas de proteção.',
+    'Culpa apreciada em abstrato; presunções nos arts. 491.º a 493.º do CC.',
+    'Causalidade adequada na formulação negativa.',
+    'Indemnização: reconstituição natural ou teoria da diferença; três anos para agir.'
+  ]
+};
+
+if (GUIAS.obr.rc2) GUIAS.obr.rc2.aprof = {
+  enq: [
+    'Ao lado da responsabilidade por factos ilícitos e culposos, o Código Civil prevê casos em que se responde independentemente de culpa (responsabilidade pelo risco) e casos em que se responde por factos lícitos. Distingue ainda a responsabilidade obrigacional (por incumprimento de obrigações) da extraobrigacional, com regimes diferentes de prova da culpa e de prescrição.',
+    'Na prática, este tema joga-se sobretudo nos acidentes rodoviários e na responsabilidade de quem encarrega outrem de uma tarefa.'
+  ],
+  sec: [
+    ['Responsabilidade obrigacional e extraobrigacional', [
+      'A responsabilidade obrigacional resulta do incumprimento de uma obrigação já existente (contratual ou de outra fonte). Nela, a culpa do devedor presume-se (art. 799.º do CC (n.º 1)), o devedor responde pelos atos dos auxiliares como se fossem próprios (art. 800.º do CC) e aplica-se a prescrição ordinária de vinte anos.',
+      'Na extraobrigacional, cabe ao lesado provar a culpa (art. 487.º do CC (n.º 1)), salvo presunção, a responsabilidade por auxiliares segue o art. 500.º do CC e a prescrição é de três anos (art. 498.º do CC). Quando o mesmo facto preenche ambas (por exemplo, o médico que lesa o paciente), discute-se se o lesado pode escolher o regime mais favorável; a posição dominante admite essa opção.'
+    ]],
+    ['Responsabilidade do comitente', [
+      'Quem confia a outra pessoa uma tarefa responde, mesmo sem culpa própria, pelos danos que esta cause, desde que ela própria seja responsável (art. 500.º do CC (n.º 1)). Exige-se uma relação de comissão (subordinação ou dependência), que o comissário seja ele próprio responsável e que o facto tenha sido praticado no exercício da função confiada, ainda que intencionalmente ou contra as instruções do comitente (n.º 2).',
+      'O comitente que pague tem direito de regresso contra o comissário pelo total, salvo se também tiver culpa (n.º 3). A regra aplica-se às pessoas coletivas pelos atos dos seus representantes e agentes (art. 165.º do CC).'
+    ]],
+    ['Acidentes de viação', [
+      'Quem controla de facto um veículo terrestre e o usa em seu proveito responde pelos danos que resultem dos perigos inerentes ao veículo, ainda que este esteja parado (art. 503.º do CC (n.º 1)). O condutor por conta de outrem responde por culpa, presumindo-se esta (n.º 3).',
+      'Esta responsabilidade só cai se o acidente se dever ao lesado, a um terceiro ou a uma força maior alheia ao funcionamento do veículo (art. 505.º do CC). Na colisão entre veículos sem culpa de nenhum condutor, a responsabilidade reparte-se na proporção do risco de cada um (art. 506.º do CC). Sem culpa, a indemnização tem como limite o capital mínimo do seguro obrigatório (art. 508.º do CC).'
+    ]],
+    ['Outros casos de responsabilidade pelo risco', [
+      'Responde pelo risco quem utiliza animais no seu interesse, pelos danos resultantes do perigo especial que a sua utilização envolve (art. 502.º do CC); e quem tem a direção efetiva de instalações de produção ou distribuição de energia elétrica ou gás, pelos danos resultantes da sua condução ou entrega (art. 509.º do CC). Legislação avulsa prevê muitos outros casos, como a responsabilidade do produtor por produtos defeituosos.',
+      'Às hipóteses de risco aplicam-se, na parte aplicável, as regras da responsabilidade por factos ilícitos (art. 499.º do CC), incluindo o cálculo da indemnização.'
+    ]],
+    ['Responsabilidade por factos lícitos', [
+      'Em casos excecionais, a lei impõe o dever de indemnizar a quem age licitamente, mas sacrifica interesses alheios: o estado de necessidade (art. 339.º do CC (n.º 2)), a passagem forçada por prédio alheio e certas servidões legais, as expropriações por utilidade pública. O fundamento é a ideia de que quem beneficia do sacrifício de outrem deve compensá-lo.'
+    ]]
+  ],
+  contr: [
+    ['Pode o lesado cumular ou optar entre responsabilidade contratual e extracontratual?', [
+      'A tese da opção permite ao lesado escolher o regime mais favorável quando o facto viola simultaneamente um contrato e um direito absoluto. A tese do cúmulo vai mais longe, permitindo combinar regras de ambos. A tese da exclusão (ou consunção) entende que, havendo contrato, se aplica apenas o regime contratual. A jurisprudência portuguesa tem admitido maioritariamente a opção, sobretudo em matéria de responsabilidade médica.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O motorista de uma empresa de entregas, durante o serviço, provocou um acidente por excesso de velocidade. O lesado pode exigir a indemnização à empresa?',
+      ['Sim. A empresa é comitente e responde objetivamente pelos danos causados pelo motorista no exercício das funções, sendo este responsável por culpa (art. 500.º do CC (n.os 1 e 2)). Responde ainda pelo risco, se tiver a direção efetiva do veículo e o utilizar no seu interesse (art. 503.º do CC (n.º 1)). Pagando, tem direito de regresso contra o motorista (art. 500.º do CC (n.º 3)).']],
+    ['Intermédio', 'Um carro estacionado e bem travado incendiou-se por um curto-circuito e as chamas danificaram o carro ao lado. O dono responde, apesar de não ter culpa?',
+      ['Sim. O dono, que controla o carro e o usa em seu proveito, responde pelos danos causados pelos perigos próprios do veículo, mesmo estando estacionado (art. 503.º do CC (n.º 1)). O curto-circuito é um risco próprio do veículo, não uma força maior estranha ao seu funcionamento (art. 505.º do CC). A indemnização tem o limite do art. 508.º do CC.']],
+    ['Exame', 'Um paciente sofreu danos numa cirurgia num hospital privado, por erro do cirurgião, contratado pelo hospital. O paciente propõe a ação quatro anos depois. Contra quem e com que regime?',
+      ['Entre o paciente e o hospital há um contrato de prestação de serviços médicos. O erro do cirurgião, auxiliar do hospital no cumprimento, é imputado a este como se fosse próprio (art. 800.º do CC). Aplica-se a responsabilidade contratual, com presunção de culpa (art. 799.º do CC) e prescrição de vinte anos (art. 309.º do CC): a ação, quatro anos depois, está em tempo.',
+        'Contra o cirurgião, sem contrato direto com o paciente, só há responsabilidade extracontratual (art. 483.º do CC), cujo prazo de três anos (art. 498.º do CC) já decorreu, salvo se o facto constituir crime com prazo de prescrição mais longo (art. 498.º do CC (n.º 3)). Além disso, o paciente teria de provar a culpa. A via contratual contra o hospital é claramente a mais favorável.']]
+  ],
+  metodo: [
+    ['Há obrigação anterior entre as partes?', 'Se sim, responsabilidade obrigacional (arts. 798.º a 800.º do CC).'],
+    ['Há relação de comissão?', 'Art. 500.º do CC: subordinação, responsabilidade do comissário, exercício da função.'],
+    ['Há risco legalmente previsto?', 'Veículos (art. 503.º do CC), animais (art. 502.º do CC), energia (art. 509.º do CC).'],
+    ['Verifique causas de exclusão e limites', 'Art. 505.º e art. 508.º do CC.'],
+    ['Compare regimes', 'Prova da culpa, auxiliares, prescrição.']
+  ],
+  sintese: [
+    'Obrigacional: culpa presumida, auxiliares (art. 800.º do CC), prescrição de 20 anos.',
+    'Extraobrigacional: culpa provada, comitente (art. 500.º do CC), prescrição de 3 anos.',
+    'Comitente responde objetivamente se o comissário for responsável e atuar no exercício da função.',
+    'Veículos: risco do detentor efetivo; exclusão só por facto do lesado, de terceiro ou força maior.',
+    'Factos lícitos danosos podem gerar indemnização nos casos legais.'
+  ]
+};
+
+if (GUIAS.obr.modal) GUIAS.obr.modal.aprof = {
+  enq: [
+    'As obrigações apresentam-se em várias modalidades, consoante os sujeitos (singulares ou plurais, conjuntas ou solidárias) e o objeto (genéricas, alternativas, pecuniárias). Cada modalidade tem regras próprias sobre quem pode exigir, a quem e como.',
+    'Na prática, a solidariedade é a modalidade mais relevante: aparece em fianças, em dívidas comerciais, em responsabilidade civil com vários autores e em contratos de crédito com vários mutuários.'
+  ],
+  sec: [
+    ['Obrigações conjuntas e solidárias', [
+      'Nas obrigações plurais conjuntas (ou parciárias), cada devedor só responde pela sua parte e cada credor só pode exigir a sua parte. É a regra no direito civil. Na solidariedade passiva, cada devedor responde pela prestação integral, e o cumprimento por um libera todos; na ativa, cada credor pode exigir a totalidade (art. 512.º do CC).',
+      'Não se presume a solidariedade: tem de vir da lei ou do acordo (art. 513.º do CC). No direito comercial, porém, presume-se a solidariedade entre os codevedores de obrigações comerciais. Na responsabilidade civil com vários autores, a lei impõe a solidariedade (art. 497.º do CC).'
+    ]],
+    ['Regime da solidariedade passiva', [
+      'O credor pode exigir de qualquer devedor a totalidade ou parte da prestação (art. 519.º do CC (n.º 1)), e o devedor demandado não pode invocar o benefício da divisão (art. 518.º do CC). Nas relações internas, presume-se que os devedores participam em partes iguais (art. 516.º do CC).',
+      'Quem pagou mais do que lhe cabia pode cobrar a cada um dos outros a respetiva quota (art. 524.º do CC). Se um dos condevedores for insolvente, a sua parte é repartida pelos restantes, na proporção das suas quotas (art. 526.º do CC).'
+    ]],
+    ['Obrigações divisíveis e indivisíveis', [
+      'A prestação é divisível quando pode ser fracionada sem alteração da sua substância ou valor (dinheiro, quantidades); é indivisível quando não pode (entregar um cavalo, pintar um retrato). Sendo a prestação indivisível e vários os devedores, o credor só pode exigi-la de todos, salvo se tiver sido estipulada solidariedade ou esta resultar da lei (art. 535.º do CC (n.º 1)).'
+    ]],
+    ['Obrigações genéricas e alternativas', [
+      'Na obrigação genérica, o objeto é determinado apenas quanto ao género (por exemplo, «100 litros de azeite extra virgem»); a escolha pertence, em regra, ao devedor (art. 539.º do CC), que deve escolher segundo juízos de equidade. Enquanto houver coisas do género, o devedor não se libera pelo perecimento das que tinha separado para cumprir (art. 540.º do CC): o género não perece. A obrigação concentra-se quando a coisa é escolhida e comunicada ou entregue nos termos do art. 541.º do CC.',
+      'Na obrigação alternativa, o devedor deve uma de duas ou mais prestações, liberando-se com a que vier a ser escolhida (art. 543.º do CC (n.º 1)). A escolha pertence ao devedor, salvo estipulação em contrário (n.º 2).'
+    ]],
+    ['Obrigações pecuniárias', [
+      'As obrigações pecuniárias cumprem-se em moeda com curso legal à data do cumprimento, pelo seu valor nominal, salvo estipulação em contrário (princípio nominalista, art. 550.º do CC). A inflação não altera, em regra, o montante devido, salvo nas dívidas de valor (como a indemnização) ou quando a lei preveja atualização.',
+      'Os juros legais são fixados por portaria (art. 559.º do CC (n.º 1)); juros acima da taxa legal só valem se acordados por escrito; sem isso, aplica-se a taxa legal (n.º 2). Os juros convencionais estão ainda sujeitos aos limites contra a usura (art. 1146.º do CC). Quando o atraso é num pagamento em dinheiro, a indemnização consiste nos juros contados desde que o devedor entrou em mora (art. 806.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A presunção de partes iguais pode prejudicar o fiador solidário?', [
+      'Quando um dos devedores solidários é, na realidade, mero garante (por exemplo, o pai que assina como codevedor o empréstimo do filho), discute-se se nas relações internas deve suportar parte da dívida. O art. 516.º do CC ressalva os casos em que da relação entre eles resulte que um só deve suportar o encargo; a jurisprudência tem aceitado que quem interveio apenas para garantir tem direito de regresso pela totalidade contra o devedor principal.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Três amigos compraram juntos um barco por 30 000 euros, sem nada estipularem sobre a solidariedade. O vendedor pode exigir os 30 000 euros a um só deles?',
+      ['Não. Numa obrigação civil com vários devedores, a solidariedade só existe por lei ou vontade das partes (art. 513.º do CC). Sem estipulação, a obrigação é conjunta: cada um deve 10 000 euros. Se a compra fosse um ato de comércio, presumir-se-ia a solidariedade.']],
+    ['Intermédio', 'Bruno, Carla e Diogo são devedores solidários de 9 000 euros. O credor exigiu tudo a Carla, que pagou. Diogo é insolvente. Quanto pode Carla exigir a Bruno?',
+      ['Nas relações internas, presume-se que cada um deve um terço (art. 516.º do CC), ou seja, 3 000 euros. Carla tem direito de regresso contra cada condevedor na parte que lhe compete (art. 524.º do CC). Sendo Diogo insolvente, a sua parte (3 000) é repartida entre Carla e Bruno (art. 526.º do CC). Bruno deve, assim, 3 000 + 1 500 = 4 500 euros a Carla.']],
+    ['Exame', 'Uma adega obrigou-se a fornecer a um restaurante «200 garrafas do vinho tinto reserva 2020 da casa». Antes da entrega, um incêndio destruiu as 200 garrafas que tinham sido separadas para o restaurante, mas a adega ainda tem 1 000 garrafas desse vinho. A adega pretende liberar-se. Pode?',
+      ['A obrigação é genérica: o objeto foi determinado quanto ao género (vinho tinto reserva 2020 da casa) e à quantidade (art. 539.º do CC). Enquanto a prestação for possível com coisas desse género, o devedor não se libera pelo perecimento das que separou (art. 540.º do CC).',
+        'Só haveria concentração se a escolha tivesse sido comunicada ao credor ou as garrafas entregues ao transportador, nos termos do art. 541.º do CC; a mera separação interna não basta. Como a adega ainda tem 1 000 garrafas, deve entregar 200 delas. Se todo o vinho tivesse ardido, haveria impossibilidade objetiva, com extinção da obrigação (art. 790.º do CC).']]
+  ],
+  metodo: [
+    ['Quantos credores e devedores há?', 'Singular ou plural.'],
+    ['Conjunta ou solidária?', 'Lei ou vontade (art. 513.º do CC); presunção comercial.'],
+    ['Relações externas e internas', 'Arts. 518.º, 519.º, 516.º, 524.º e 526.º do CC.'],
+    ['Qual o objeto?', 'Genérica, alternativa, pecuniária, divisível ou não.'],
+    ['Aplique as regras próprias', 'Escolha e concentração (arts. 539.º a 543.º do CC); nominalismo e juros (arts. 550.º e 559.º do CC).']
+  ],
+  sintese: [
+    'Solidariedade só por lei ou vontade (art. 513.º do CC); cada devedor responde pelo todo.',
+    'Relações internas: partes iguais e direito de regresso (arts. 516.º e 524.º do CC).',
+    'Prestação indivisível com vários devedores: exige-se de todos, salvo solidariedade.',
+    'Genéricas: o género não perece; escolha do devedor.',
+    'Pecuniárias: nominalismo; juros de mora desde a constituição em mora (art. 806.º do CC).'
+  ]
+};
+
+if (GUIAS.obr.modal2) GUIAS.obr.modal2.aprof = {
+  enq: [
+    'Este tema completa o anterior com as modalidades menos frequentes, mas que surgem regularmente em exames teóricos: obrigações civis e naturais, de sujeito indeterminado, de meios e de resultado, instantâneas e duradouras, e as dívidas de valor por oposição às de quantidade.',
+    'Estas classificações têm consequências: determinam se a prestação é exigível, quando há incumprimento, como se calcula o montante devido e como funciona a cessação das relações duradouras.'
+  ],
+  sec: [
+    ['Obrigações civis e naturais', [
+      'As obrigações civis são judicialmente exigíveis; as naturais não, mas o pagamento espontâneo não pode ser repetido (arts. 402.º a 404.º do CC). Também não podem ser objeto de compensação forçada contra o devedor natural, nem garantidas por fiança exigível, porque falta a exigibilidade judicial.'
+    ]],
+    ['Obrigações de sujeito indeterminado', [
+      'Em certas obrigações, o credor ou o devedor só fica determinado no futuro, por referência a uma situação. Exemplos: a promessa pública (o credor é quem vier a praticar o facto, art. 459.º do CC) e as obrigações propter rem, ligadas à titularidade de um direito real (por exemplo, o dever de contribuir para as despesas do condomínio, que acompanha a fração). O art. 511.º do CC exige que a pessoa do credor, se não for logo determinada, seja pelo menos determinável.'
+    ]],
+    ['Obrigações de meios e de resultado', [
+      'Nas obrigações de resultado, o devedor compromete-se a obter um resultado determinado (o empreiteiro entrega a obra concluída); não o atingindo, há incumprimento, salvo prova de causa não imputável. Nas obrigações de meios, compromete-se apenas a empregar a diligência adequada para tentar obter o resultado (o médico trata o doente, sem garantir a cura; o advogado defende, sem garantir a vitória).',
+      'A distinção influencia o ónus da prova: nas de meios, o credor tem de demonstrar que a conduta do devedor ficou aquém da diligência devida. Discute-se a compatibilidade com a presunção geral de culpa do art. 799.º do CC.'
+    ]],
+    ['Obrigações instantâneas e duradouras', [
+      'Nas obrigações instantâneas, a prestação realiza-se de uma vez (entregar o preço). Nas duradouras, prolonga-se no tempo, de forma continuada (fornecimento de eletricidade, gozo da coisa locada) ou periódica (prestações mensais de renda).',
+      'A distinção é importante na cessação: nas relações duradouras, a resolução não abrange, em regra, as prestações já efetuadas (art. 434.º do CC (n.º 2)) e admite-se a denúncia, por qualquer das partes, das relações por tempo indeterminado, com pré-aviso razoável, para evitar vinculações perpétuas.'
+    ]],
+    ['Dívidas de valor e dívidas de quantidade', [
+      'A dívida de quantidade (ou pecuniária em sentido estrito) tem por objeto uma soma de dinheiro fixa e segue o nominalismo (art. 550.º do CC). A dívida de valor tem por objeto um valor económico que é expresso em dinheiro apenas no momento do cumprimento ou da liquidação, como a indemnização (art. 566.º do CC (n.º 2), que manda considerar o momento mais próximo possível da decisão) ou a obrigação de alimentos.',
+      'Por isso, as dívidas de valor acompanham, em regra, a desvalorização da moeda até à sua liquidação; depois de liquidadas, convertem-se em dívidas de quantidade.'
+    ]]
+  ],
+  contr: [
+    ['A distinção entre obrigações de meios e de resultado ainda faz sentido?', [
+      'Os críticos sustentam que todas as obrigações visam um resultado (pelo menos o resultado da conduta diligente) e que a distinção complica o regime unitário de presunção de culpa do art. 799.º do CC. Os defensores mantêm-na como instrumento útil para determinar o conteúdo da prestação e o que o credor tem de provar. A jurisprudência continua a usá-la, sobretudo em responsabilidade médica e de advogados.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um advogado perdeu uma ação em que defendeu o cliente com toda a diligência. O cliente quer ser indemnizado por o advogado não ter ganho. Tem razão?',
+      ['Não. A obrigação do advogado é de meios: compromete-se a defender o cliente com a diligência e a competência devidas, não a garantir a vitória. Tendo agido com toda a diligência, cumpriu.']],
+    ['Intermédio', 'Em 2020, Eva foi condenada a pagar a Fábio uma indemnização por danos num muro, ainda não liquidada. A reparação custava 3 000 euros em 2020 e custa 4 000 em 2026, data da liquidação. Qual o valor?',
+      ['A indemnização é uma dívida de valor: mede-se pela diferença entre a situação do lesado e a que teria sem o dano, à data mais recente que o tribunal possa atender (art. 566.º do CC (n.º 2)). Liquidada em 2026, vale 4 000 euros. A partir da liquidação, passa a dívida de quantidade.']],
+    ['Exame', 'Gaspar contratou com uma empresa o fornecimento mensal de matéria-prima por tempo indeterminado. Passados dez anos, a empresa pretende terminar o contrato. Gaspar alega que o contrato não prevê forma de cessação. Analise.',
+      ['O contrato gera obrigações duradouras, de execução periódica, sem prazo. O ordenamento não admite vinculações perpétuas, contrárias à liberdade individual e à ordem pública (art. 280.º do CC).',
+        'Por isso, admite-se a denúncia das relações duradouras por tempo indeterminado, mediante declaração à outra parte, com um pré-aviso razoável, aferido segundo a boa-fé (por exemplo, o tempo necessário para Gaspar encontrar outro fornecedor). A cessação produz efeitos apenas para o futuro, mantendo-se as prestações já realizadas. Se a empresa não respeitar um pré-aviso adequado, responde pelos danos causados.']]
+  ],
+  metodo: [
+    ['Exigibilidade', 'Civil ou natural.'],
+    ['Determinação dos sujeitos', 'Determinados, determináveis, propter rem.'],
+    ['Conteúdo', 'Meios ou resultado: o que conta como cumprimento.'],
+    ['Duração', 'Instantânea ou duradoura: efeitos da cessação.'],
+    ['Montante', 'Dívida de quantidade (nominalismo) ou de valor (atualização até à liquidação).']
+  ],
+  sintese: [
+    'Obrigações naturais: não exigíveis; pagamento não repetível.',
+    'Credor pode ser apenas determinável (art. 511.º do CC); obrigações propter rem.',
+    'Meios vs. resultado: decide o que conta como incumprimento.',
+    'Relações duradouras: resolução sem retroatividade e denúncia com pré-aviso.',
+    'Dívidas de valor atualizam-se até à liquidação.'
+  ]
+};
+
+GUIAS.obr.transm = {
+  sub: 'Transmissão de créditos e dívidas: cessão de créditos, sub-rogação, assunção de dívida e cessão da posição contratual.',
+  ideia: 'Créditos e dívidas não ficam presos às pessoas que os criaram. O credor pode ceder o seu crédito, um terceiro que pague pode ficar no lugar do credor, um novo devedor pode assumir a dívida e uma parte pode transmitir toda a sua posição num contrato. Cada figura tem requisitos diferentes, sobretudo quanto à necessidade de consentimento do outro sujeito da relação.',
+  conceitos: [
+    ['Cessão de créditos', 'Transmissão do crédito pelo credor (cedente) a um terceiro (cessionário), independentemente do consentimento do devedor (art. 577.º do CC).'],
+    ['Sub-rogação', 'Substituição do credor por quem cumpre a obrigação, ou por quem empresta o dinheiro para o cumprimento, nos casos previstos na lei (arts. 589.º a 594.º do CC).'],
+    ['Assunção de dívida', 'Transmissão da dívida a um novo devedor, por contrato com o antigo devedor ratificado pelo credor, ou diretamente com o credor (art. 595.º do CC).'],
+    ['Cessão da posição contratual', 'Transmissão a terceiro do conjunto de direitos e deveres de uma parte num contrato com prestações recíprocas, com consentimento do outro contraente (art. 424.º do CC).'],
+    ['Notificação da cessão', 'Ato que torna a cessão eficaz perante o devedor (art. 583.º do CC).']
+  ],
+  regime: [
+    ['Cessão de créditos', 'Livre, salvo proibição legal, convencional ou crédito ligado à pessoa (art. 577.º do CC); eficaz perante o devedor com a notificação ou aceitação (art. 583.º do CC).'],
+    ['Defesas do devedor', 'Contra o novo credor, o devedor conserva as defesas que já tinha contra o antigo, exceto as que surjam depois de saber da cessão (art. 585.º do CC).'],
+    ['Sub-rogação', 'Pelo credor (art. 589.º do CC), pelo devedor (art. 590.º do CC), em caso de empréstimo (art. 591.º do CC) ou legal (art. 592.º do CC).'],
+    ['Assunção', 'Só exonera o antigo devedor se o credor declarar expressamente (art. 595.º do CC (n.º 2)); caso contrário, ambos respondem solidariamente.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Figura', 'O que se transmite', 'Consentimento necessário'], linhas: [['Cessão de créditos', 'Lado ativo (o crédito)', 'Não do devedor; basta notificá-lo'], ['Sub-rogação', 'Lado ativo, por efeito do cumprimento', 'Depende da modalidade'], ['Assunção de dívida', 'Lado passivo (a dívida)', 'Sempre do credor'], ['Cessão da posição contratual', 'Toda a posição de uma parte', 'Do outro contraente']] },
+  exemplo: ['Uma empresa de material de escritório cedeu a um banco os créditos que tinha sobre um cliente. O cliente, que não foi notificado, pagou à empresa. Tem de pagar de novo ao banco?', 'Não. Antes da notificação ou aceitação, a cessão não é eficaz perante o devedor, e o pagamento feito ao cedente libera-o (art. 583.º do CC). O banco terá de exigir à empresa o valor que esta recebeu.'],
+  erros: ['Exigir o consentimento do devedor para a cessão de créditos.', 'Pensar que a assunção de dívida exonera sempre o antigo devedor.', 'Confundir cessão de créditos com cessão da posição contratual.'],
+  artigos: ['art. 424.º do CC', 'art. 577.º do CC', 'art. 583.º do CC', 'art. 585.º do CC', 'art. 589.º do CC', 'art. 592.º do CC', 'art. 595.º do CC'],
+  aprof: {
+    enq: [
+      'A circulação de créditos e dívidas é essencial à vida económica: os bancos compram créditos de empresas (factoring), as empresas vendem carteiras de crédito malparado, as seguradoras ficam no lugar dos segurados que indemnizaram, os compradores de empresas assumem as dívidas destas.',
+      'Em exame, este tema aparece frequentemente em hipóteses com vários intervenientes, em que é preciso determinar quem pode exigir o quê a quem e com que defesas.'
+    ],
+    sec: [
+      ['Cessão de créditos: requisitos', [
+        'O credor pode ceder a terceiro o crédito, total ou parcialmente, sem consentimento do devedor, desde que a cessão não seja proibida por lei ou convenção e o crédito não esteja ligado à pessoa do credor (art. 577.º do CC (n.º 1)). A convenção que proíba a cessão só é oponível ao cessionário que a conhecesse (n.º 2).',
+        'A cessão não é um negócio autónomo: os seus requisitos e efeitos entre as partes dependem do negócio que lhe serve de base, como uma venda, uma doação ou uma dação em cumprimento (art. 578.º do CC (n.º 1)). As garantias e acessórios do crédito acompanham-no, salvo os que estejam ligados à pessoa do antigo credor (art. 582.º do CC).'
+      ]],
+      ['Cessão de créditos: eficácia perante o devedor e terceiros', [
+        'Perante o devedor, a cessão produz efeitos com a notificação, ainda que extrajudicial, ou com a sua aceitação (art. 583.º do CC (n.º 1)). Se o devedor pagar ao antigo credor antes de ser notificado, fica liberado, a menos que se prove que já sabia da cessão (n.º 2).',
+        'Havendo várias cessões do mesmo crédito, ganha a que chegou primeiro ao conhecimento do devedor por notificação ou aceitação (art. 584.º do CC). O devedor mantém, perante o cessionário, as defesas que tinha contra o cedente, exceto as que se baseiem em factos ocorridos depois de saber da cessão (art. 585.º do CC). O cedente garante a existência e exigibilidade do crédito, mas não a solvência do devedor, salvo convenção (art. 587.º do CC).'
+      ]],
+      ['Sub-rogação', [
+        'A sub-rogação é a transmissão do crédito a quem o satisfaz. Pode ser voluntária, quando o credor, ao receber de terceiro, declara expressamente sub-rogá-lo até ao momento do cumprimento (art. 589.º do CC), ou quando o devedor sub-roga o terceiro que cumpre (art. 590.º do CC); pode resultar de empréstimo, quando o devedor paga com dinheiro emprestado e declara no documento do empréstimo que se destina ao pagamento (art. 591.º do CC); ou ser legal, a favor do terceiro que cumpre e que tenha garantido o cumprimento ou esteja diretamente interessado na satisfação do crédito (art. 592.º do CC (n.º 1)), como o fiador.',
+        'O sub-rogado adquire os poderes do credor na medida da satisfação que lhe deu (art. 593.º do CC (n.º 1)). Ao contrário da cessão, a sub-rogação não serve para especular: o sub-rogado só pode exigir o que efetivamente pagou.'
+      ]],
+      ['Assunção de dívida', [
+        'Uma dívida pode passar para outra pessoa por acordo entre o devedor antigo e o novo, que o credor ratifica, ou por acordo direto entre o novo devedor e o credor, concorde ou não o antigo (art. 595.º do CC (n.º 1)). O consentimento do credor é sempre necessário, porque a solvência do devedor é essencial para ele.',
+        'A assunção só exonera o antigo devedor se houver declaração expressa do credor; sem isso, ambos ficam obrigados solidariamente (art. 595.º do CC (n.º 2)). O novo devedor pode invocar contra o credor as defesas que o antigo tinha, se anteriores à assunção, mas não as que resultem do acordo entre os dois devedores (art. 598.º do CC).'
+      ]],
+      ['Cessão da posição contratual', [
+        'Nos contratos com prestações recíprocas, qualquer parte pode transmitir a sua posição a terceiro, desde que o outro contraente consinta, antes ou depois da celebração (art. 424.º do CC (n.º 1)). Se o consentimento for anterior, a cessão só produz efeitos com a notificação ou reconhecimento (n.º 2). O cessionário fica com o complexo de direitos e deveres do cedente.',
+        'O cedente garante ao cessionário a existência da posição contratual, mas não o cumprimento das obrigações pelo outro contraente, salvo convenção (art. 426.º do CC). Exemplo: o promitente-comprador que cede a sua posição no contrato-promessa a um terceiro, com acordo do promitente-vendedor.'
+      ]]
+    ],
+    contr: [
+      ['A cessão de créditos futuros e de carteiras é válida?', [
+        'A lei não proíbe a cessão de créditos futuros, desde que determináveis. A dúvida está no momento da transmissão: uma corrente entende que o crédito se transmite logo que nasce, diretamente para o cessionário; outra que passa primeiro pela esfera do cedente, com riscos em caso de insolvência deste. A questão é relevante no factoring e na titularização de créditos, regulados também por legislação especial.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Hugo deve 5 000 euros a Inês. Inês cedeu o crédito a João por 4 000 euros e este notificou Hugo. Hugo tinha um crédito de 1 000 euros sobre Inês, anterior à notificação. Quanto pode João exigir?',
+        ['Hugo pode opor a João os meios de defesa que tinha contra Inês, salvo os posteriores ao conhecimento da cessão (art. 585.º do CC). A compensação com o crédito de 1 000 euros, existente antes da notificação, é oponível. João pode exigir 4 000 euros.']],
+      ['Intermédio', 'O fiador de Kátia pagou ao banco a dívida desta, de 20 000 euros. Que direitos tem contra Kátia?',
+        ['Ao pagar, o fiador passa a ocupar a posição do credor, até ao valor que pagou (arts. 592.º e 644.º do CC). Adquire o crédito de 20 000 euros contra Kátia, com as garantias que o banco tinha, como uma hipoteca (art. 593.º do CC (n.º 1)).']],
+      ['Exame', 'Luís vendeu a sua padaria a Marta, que, por acordo com Luís, assumiu a dívida de 30 000 euros que este tinha para com o fornecedor de farinha. O fornecedor foi informado e disse «está bem, desde que alguém me pague». Marta não pagou. O fornecedor quer cobrar a Luís. Pode?',
+        ['Luís e Marta acordaram entre si a transmissão da dívida, o que só vale perante o credor se este a ratificar (art. 595.º do CC (n.º 1, alínea a))). A resposta do fornecedor pode valer como ratificação, mas não contém a declaração expressa de exoneração do antigo devedor.',
+          'Assim, a assunção não liberta Luís: ele e Marta respondem solidariamente perante o fornecedor (art. 595.º do CC (n.º 2)). O fornecedor pode exigir os 30 000 euros a Luís, que, pagando, terá direito a exigir de Marta o montante pago, nos termos do acordo de transmissão da dívida.']]
+    ],
+    metodo: [
+      ['Que lado da relação se transmite?', 'Crédito, dívida ou toda a posição contratual.'],
+      ['Identifique a figura', 'Cessão (art. 577.º do CC), sub-rogação (arts. 589.º a 592.º do CC), assunção (art. 595.º do CC), cessão da posição (art. 424.º do CC).'],
+      ['Verifique o consentimento', 'Devedor não consente na cessão; credor consente na assunção; outro contraente na cessão da posição.'],
+      ['Verifique a eficácia perante terceiros', 'Notificação (arts. 583.º e 584.º do CC).'],
+      ['Determine as defesas', 'Arts. 585.º e 598.º do CC.']
+    ],
+    sintese: [
+      'Cessão de créditos sem consentimento do devedor, eficaz com notificação ou aceitação.',
+      'O devedor mantém as defesas anteriores ao conhecimento da cessão.',
+      'Sub-rogação: quem paga fica no lugar do credor, na medida do que pagou.',
+      'Assunção de dívida exige consentimento do credor; sem exoneração expressa, há solidariedade.',
+      'Cessão da posição contratual exige consentimento do outro contraente.'
+    ]
+  }
+};
+
+/* Matéria aprofundada — Direito das Obrigações (3): cumprimento e extinção, não cumprimento, cessação dos contratos, garantias, contrato-promessa. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.obr = GUIAS.obr || {};
+
+if (GUIAS.obr.cumpr) GUIAS.obr.cumpr.aprof = {
+  enq: [
+    'O cumprimento é o modo normal de extinção das obrigações: o devedor realiza a prestação devida e o credor vê satisfeito o seu interesse. O Código Civil regula quem pode cumprir, a quem, onde, quando e como (arts. 762.º a 789.º do CC), e prevê ainda outras causas de extinção, que permitem libertar o devedor sem cumprimento em sentido próprio.',
+    'As hipóteses de exame giram normalmente à volta de pagamentos feitos à pessoa errada, pagamentos parciais, imputação do que foi pago, compensação entre créditos recíprocos e dação em cumprimento.'
+  ],
+  sec: [
+    ['Princípios do cumprimento', [
+      'Cumprir é realizar a prestação devida, e tanto o devedor ao cumprir como o credor ao exigir devem atuar com lealdade (art. 762.º do CC). A boa-fé impõe deveres acessórios: informar, colaborar, proteger a pessoa e os bens da contraparte.',
+      'A prestação deve ser realizada por inteiro, salvo convenção, lei ou usos em contrário (art. 763.º do CC (n.º 1)). O credor pode, porém, exigir apenas uma parte, sem que isso impeça o devedor de oferecer a totalidade (n.º 2).'
+    ]],
+    ['Quem cumpre e a quem', [
+      'A prestação pode ser feita pelo devedor ou por um terceiro, interessado ou não (art. 767.º do CC (n.º 1)), salvo se se tiver acordado expressamente que seria o próprio devedor ou se a substituição prejudicar o credor, como nas prestações pessoais de um artista (n.º 2). O credor que recuse injustificadamente a prestação de terceiro entra em mora (art. 768.º do CC).',
+      'Paga-se ao credor ou a quem o represente. Pagar a outra pessoa, em regra, não liberta o devedor, a menos que o credor o autorize, o aprove depois, dele beneficie ou ocorra outra das hipóteses do art. 770.º do CC. O devedor que paga ao credor aparente (por exemplo, o portador de um recibo assinado pelo credor) pode ficar protegido nos termos gerais.'
+    ]],
+    ['Lugar e prazo', [
+      'Na falta de estipulação ou lei especial, a prestação realiza-se no domicílio do devedor (art. 772.º do CC (n.º 1)); as obrigações pecuniárias cumprem-se, em regra, no domicílio do credor (art. 774.º do CC). Quanto ao tempo, sem prazo, o credor pode exigir a todo o tempo e o devedor pode liberar-se a todo o tempo (art. 777.º do CC (n.º 1)); se for necessário um prazo, fixa-o o tribunal (n.º 2).',
+      'O prazo presume-se estabelecido a favor do devedor (art. 779.º do CC), que pode, por isso, cumprir antecipadamente. Quando a dívida se paga em frações, deixar de pagar uma permite ao credor exigir também as restantes (art. 781.º do CC), embora a jurisprudência exija interpelação para que o devedor fique em mora quanto às restantes.'
+    ]],
+    ['Imputação e quitação', [
+      'Se o devedor tiver várias dívidas ao mesmo credor e pagar quantia insuficiente para todas, pode escolher a que quer pagar; na falta de escolha, aplicam-se os critérios legais supletivos (arts. 783.º e 784.º do CC). Quando, além do capital, deva despesas, indemnização ou juros, o pagamento insuficiente imputa-se sucessivamente nas despesas, na indemnização, nos juros e só depois no capital (art. 785.º do CC (n.º 1)).',
+      'Quem cumpre tem direito a exigir quitação (recibo) e pode recusar a prestação enquanto esta não for dada (art. 787.º do CC).'
+    ]],
+    ['Outras causas de extinção', [
+      'A dação em cumprimento: o devedor entrega coisa diferente da devida, com o acordo do credor (art. 837.º do CC); diferente é a dação pro solvendo, em que a dívida só se extingue quando e na medida em que o credor se satisfizer pela realização do valor do que recebeu (art. 840.º do CC). A consignação em depósito: o devedor deposita a coisa devida quando não pode cumprir com segurança por razões relativas ao credor ou quando este está em mora (art. 841.º do CC).',
+      'A compensação: duas pessoas reciprocamente credoras e devedoras podem extinguir as dívidas até ao montante comum, por declaração de uma à outra, desde que o crédito do compensante seja judicialmente exigível e as prestações sejam fungíveis e do mesmo género (arts. 847.º e 848.º do CC). Não podem ser compensados créditos provenientes de factos ilícitos dolosos, créditos impenhoráveis (salvo da mesma natureza) e créditos do Estado, salvo lei (art. 853.º do CC).',
+      'A novação (substituição da obrigação antiga por uma nova, art. 857.º do CC), a remissão (perdão da dívida por contrato com o devedor, art. 863.º do CC) e a confusão (quando a mesma pessoa passa a ser credora e devedora da mesma dívida, art. 868.º do CC) completam o quadro.'
+    ]]
+  ],
+  contr: [
+    ['O vencimento antecipado das prestações é automático?', [
+      'O art. 781.º do CC diz que a falta de uma prestação «importa o vencimento de todas». Uma leitura literal entende que todas se vencem automaticamente. A leitura dominante, seguida pela jurisprudência uniformizada do Supremo Tribunal de Justiça, entende que o preceito apenas confere ao credor o direito de exigir antecipadamente as restantes prestações; o devedor só entra em mora quanto a elas depois de interpelado, e os juros remuneratórios incorporados nas prestações vincendas não são devidos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Bernardo deve 1 000 euros a Clara, com juros vencidos de 100 euros. Paga 600 euros sem dizer a que se destinam. Como se imputa o pagamento?',
+      ['Na falta de indicação, o pagamento insuficiente imputa-se primeiro nas despesas, depois na indemnização, nos juros e só por fim no capital (art. 785.º do CC (n.º 1)). Os 600 euros pagam os 100 euros de juros e 500 euros de capital, ficando em dívida 500 euros.']],
+    ['Intermédio', 'Daniel deve 3 000 euros a Ema por um empréstimo vencido. Ema deve 2 000 euros a Daniel por uma indemnização resultante de uma agressão dolosa que lhe fez. Ema declara compensar. Pode?',
+      ['Não. Os créditos provenientes de factos ilícitos dolosos não podem extinguir-se por compensação (art. 853.º do CC (n.º 1, alínea a))). A proibição visa impedir que quem agrediu dolosamente se «pague» com o crédito do lesado. Ema não pode compensar; Daniel, ao contrário, pode, porque o seu crédito resulta de um empréstimo.']],
+    ['Exame', 'Filipe deve 10 000 euros a um banco. Sem dinheiro, entrega ao banco um quadro, que o banco aceita «para vender e pagar-se pelo produto». O quadro é vendido por 7 000 euros. O banco exige a Filipe os restantes 3 000 euros. Filipe alega que a dívida se extinguiu com a entrega. Quem tem razão?',
+      ['É necessário qualificar o acordo. Se o banco aceitasse o quadro em substituição da prestação devida, haveria dação em cumprimento, que extingue a obrigação (art. 837.º do CC), independentemente do valor obtido.',
+        'A expressão «para vender e pagar-se pelo produto» indica, porém, uma dação pro solvendo: o devedor entrega o quadro para facilitar a satisfação do crédito, e a dívida só se extingue quando e na medida em que o credor for satisfeito (art. 840.º do CC (n.º 1)). Tendo obtido 7 000 euros, o banco pode exigir os 3 000 euros em falta. Tem razão o banco.']]
+  ],
+  metodo: [
+    ['Quem cumpriu e a quem?', 'Arts. 767.º a 771.º do CC.'],
+    ['O cumprimento foi integral, no lugar e no tempo devidos?', 'Arts. 763.º, 772.º e 777.º do CC.'],
+    ['Como se imputa o que foi pago?', 'Arts. 783.º a 785.º do CC.'],
+    ['Há outra causa de extinção?', 'Dação, consignação, compensação, novação, remissão, confusão.'],
+    ['Verifique requisitos e exclusões', 'Por exemplo, art. 853.º do CC na compensação.']
+  ],
+  sintese: [
+    'Cumprimento integral e segundo a boa-fé (arts. 762.º e 763.º do CC).',
+    'Terceiro pode cumprir, salvo prestação pessoal; pagamento a terceiro, em regra, não libera.',
+    'Domicílio do devedor como regra; prazo a favor do devedor.',
+    'Imputação legal: despesas, indemnização, juros, capital.',
+    'Compensação por declaração, com exclusões do art. 853.º do CC.'
+  ]
+};
+
+if (GUIAS.obr.inc) GUIAS.obr.inc.aprof = {
+  enq: [
+    'Quando a obrigação não é cumprida, o Direito tem de responder a várias perguntas: a falta é imputável ao devedor? A prestação ainda é possível e útil para o credor? Que pode o credor exigir: o cumprimento, uma indemnização, a resolução do contrato? O Código Civil distingue impossibilidade, mora e incumprimento definitivo, cada um com consequências próprias (arts. 790.º a 816.º do CC).',
+    'Este é, a par da responsabilidade civil extracontratual, o tema mais testado em Obrigações. A chave está em qualificar corretamente a perturbação antes de escolher os remédios.'
+  ],
+  sec: [
+    ['Impossibilidade não imputável ao devedor', [
+      'A obrigação acaba se a prestação deixar de ser possível sem culpa do devedor (art. 790.º do CC (n.º 1)). A impossibilidade tem de ser objetiva (ninguém pode realizar a prestação) ou, nas prestações infungíveis, subjetiva (art. 791.º do CC). Uma maior dificuldade ou onerosidade não equivale a impossibilidade; pode, quando muito, relevar como alteração das circunstâncias.',
+      'Nos contratos bilaterais, o credor fica desobrigado da contraprestação e pode exigir a restituição do que já tiver prestado (art. 795.º do CC (n.º 1)). Nos contratos de alienação de coisa certa, o risco do perecimento corre, em regra, por conta do adquirente, porque a propriedade se transmitiu com o contrato (art. 796.º do CC (n.º 1)), salvo se a coisa tiver ficado em poder do alienante por termo constituído a seu favor (n.º 2).'
+    ]],
+    ['Mora do devedor', [
+      'Há mora quando, por causa imputável ao devedor, a prestação, ainda possível, não é realizada no tempo devido (art. 804.º do CC (n.º 2)). Em regra, o devedor só fica em mora depois de interpelado, judicial ou extrajudicialmente (art. 805.º do CC (n.º 1)); mas a mora é automática se a obrigação tiver prazo certo, se provier de facto ilícito ou se o devedor impedir a interpelação (n.º 2).',
+      'A mora obriga a reparar os danos causados (art. 804.º do CC (n.º 1)); se a dívida for em dinheiro, indemniza-se com juros desde o início da mora (art. 806.º do CC). O devedor em mora suporta ainda o risco de perda ou deterioração da coisa, mesmo sem culpa, salvo se provar que o dano se teria produzido de igual modo (art. 807.º do CC).'
+    ]],
+    ['Conversão da mora em incumprimento definitivo', [
+      'A mora converte-se em incumprimento definitivo em dois casos (art. 808.º do CC (n.º 1)): se o credor perder, em consequência da mora, o interesse que tinha na prestação, perda apreciada objetivamente (n.º 2); ou se o devedor não cumprir dentro do prazo razoável que o credor lhe fixar (interpelação admonitória).',
+      'A interpelação admonitória deve conter a intimação para cumprir, um prazo razoável e a advertência de que, findo o prazo, a obrigação se terá por definitivamente não cumprida. É o instrumento que o credor deve usar para poder resolver o contrato quando o devedor se limita a atrasar-se.'
+    ]],
+    ['Incumprimento definitivo e impossibilidade imputável', [
+      'O devedor que falta culposamente ao cumprimento responde pelo prejuízo que causa (art. 798.º do CC), presumindo-se a sua culpa (art. 799.º do CC (n.º 1)). A impossibilidade por causa imputável ao devedor equivale ao incumprimento culposo (art. 801.º do CC (n.º 1)).',
+      'Sendo o contrato bilateral, o credor pode, além da indemnização, resolver o contrato e exigir a restituição da sua prestação (art. 801.º do CC (n.º 2)). Na impossibilidade parcial, pode resolver ou exigir o que for possível, com redução da contraprestação, salvo se o incumprimento parcial tiver escassa importância (art. 802.º do CC). Constitui também incumprimento definitivo a declaração inequívoca e definitiva do devedor de que não vai cumprir.'
+    ]],
+    ['Mora do credor e cumprimento defeituoso', [
+      'Também o credor pode estar em mora: quando recusa sem razão a prestação corretamente oferecida ou não colabora no que é preciso para o cumprimento (art. 813.º do CC). A mora do credor alivia a responsabilidade do devedor, que passa a responder apenas por dolo, e transfere para o credor o risco da impossibilidade superveniente (arts. 814.º e 815.º do CC).',
+      'No cumprimento defeituoso, o devedor presta, mas mal: entrega coisa com defeito ou executa mal o serviço. Aplicam-se as regras gerais (indemnização, exceção de não cumprimento, resolução se o defeito for grave) e os regimes especiais da compra e venda, da empreitada e das garantias de bens de consumo.'
+    ]],
+    ['Execução específica e realização coativa', [
+      'Se o devedor não cumprir de livre vontade, o credor pode recorrer a tribunal para obter o cumprimento e penhorar os bens do devedor (art. 817.º do CC). Nas obrigações de entrega de coisa determinada, pode obter a entrega judicial (art. 827.º do CC); nas de facto fungível, a prestação por terceiro à custa do devedor (art. 828.º do CC); e, nas promessas de contratar, a execução específica, por sentença que produz os efeitos da declaração do faltoso (art. 830.º do CC).',
+      'Quando só o devedor pode realizar a prestação, o juiz pode fixar uma quantia a pagar por cada dia de atraso, para o pressionar (art. 829.º-A do CC).'
+    ]]
+  ],
+  contr: [
+    ['A recusa antecipada de cumprir equivale a incumprimento definitivo?', [
+      'Quando o devedor declara, antes do vencimento, que não vai cumprir, discute-se se o credor tem de esperar pelo prazo ou se pode, desde logo, resolver o contrato. A posição largamente maioritária admite que uma declaração séria, categórica e definitiva de não cumprir equivale a incumprimento definitivo, dispensando a interpelação admonitória e permitindo a resolução imediata, por ser contrário à boa-fé exigir ao credor que aguarde um cumprimento que sabe que não virá.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Gabriela devia pagar uma fatura de 2 000 euros até 31 de março. Não pagou. A partir de quando deve juros?',
+      ['A obrigação tinha prazo certo, pelo que a mora se constitui independentemente de interpelação (art. 805.º do CC (n.º 2, alínea a))). Tratando-se de dinheiro, Gabriela deve juros desde 1 de abril (art. 806.º do CC (n.º 1)).']],
+    ['Intermédio', 'Um fotógrafo comprometeu-se a fotografar um casamento a 10 de junho e não apareceu, sem justificação. Os noivos podem exigir que fotografe noutra data?',
+      ['Não faz sentido. O casamento é um evento único, e os noivos perderam objetivamente o interesse na prestação depois da data (art. 808.º do CC (n.os 1 e 2)): há incumprimento definitivo, imputável ao fotógrafo. Os noivos podem resolver o contrato, exigir a restituição do que pagaram (art. 801.º do CC (n.º 2)) e ser indemnizados pelos danos patrimoniais e não patrimoniais sofridos.']],
+    ['Exame', 'Henrique comprou um carro usado a um stand, que se comprometeu a entregá-lo a 1 de maio. A 10 de maio, o carro ainda não fora entregue, e o stand dizia «para a semana». A 15 de maio, Henrique enviou uma carta: «Entreguem o carro até 31 de maio, ou considero o contrato sem efeito». Nada aconteceu. A 2 de junho, um incêndio no stand destruiu o carro. Analise.',
+      ['A 1 de maio, o stand entrou em mora, por se tratar de prazo certo (art. 805.º do CC (n.º 2, alínea a))). A carta de 15 de maio é uma interpelação admonitória: fixa prazo razoável e adverte para as consequências. Não tendo o stand cumprido até 31 de maio, a mora converteu-se em incumprimento definitivo (art. 808.º do CC (n.º 1)).',
+        'Henrique pode resolver o contrato, exigir a restituição do preço e indemnização (art. 801.º do CC (n.º 2)). O incêndio de 2 de junho não liberta o stand: já havia incumprimento definitivo e, de todo o modo, o devedor em mora suporta o risco do perecimento da coisa (art. 807.º do CC). Como a propriedade se transmitiu com o contrato, Henrique poderia, em teoria, sofrer o risco (art. 796.º do CC (n.º 1)), mas a regra é afastada pela mora do vendedor.']]
+  ],
+  metodo: [
+    ['A prestação ainda é possível?', 'Se não: impossibilidade imputável ou não (arts. 790.º e 801.º do CC).'],
+    ['Se é possível, houve atraso?', 'Mora: interpelação ou mora automática (arts. 804.º e 805.º do CC).'],
+    ['A mora converteu-se?', 'Perda objetiva de interesse ou interpelação admonitória (art. 808.º do CC).'],
+    ['Escolha os remédios', 'Cumprimento, execução específica, indemnização, exceção, resolução.'],
+    ['Verifique o risco', 'Arts. 796.º e 807.º do CC; mora do credor (art. 815.º do CC).']
+  ],
+  sintese: [
+    'Impossibilidade não imputável extingue a obrigação; no contrato bilateral, extingue a contraprestação.',
+    'Mora exige interpelação, salvo prazo certo, facto ilícito ou impedimento do devedor.',
+    'Mora converte-se em incumprimento por perda objetiva de interesse ou interpelação admonitória.',
+    'Incumprimento definitivo: indemnização e resolução nos contratos bilaterais.',
+    'Devedor em mora suporta o risco (art. 807.º do CC).'
+  ]
+};
+
+if (GUIAS.obr.extin) GUIAS.obr.extin.aprof = {
+  enq: [
+    'Os contratos não duram para sempre. Além do cumprimento, as relações contratuais podem terminar por resolução, revogação, denúncia ou caducidade. Cada figura tem pressupostos, forma e efeitos próprios, e a confusão entre elas é um erro muito comum em exame. A alteração anormal das circunstâncias completa o tema, como fundamento de resolução ou modificação.',
+    'Na prática, estas figuras surgem em arrendamentos, contratos de fornecimento, prestações de serviços e contratos de trabalho, onde existem também regimes especiais.'
+  ],
+  sec: [
+    ['Resolução', [
+      'A resolução é a extinção do contrato por declaração unilateral de uma das partes, com fundamento na lei ou em convenção (art. 432.º do CC (n.º 1)). O fundamento legal típico é o incumprimento definitivo da outra parte (art. 801.º do CC (n.º 2)); o convencional é uma cláusula resolutiva expressa, que identifica as obrigações cujo incumprimento permite resolver.',
+      'Faz-se por declaração à outra parte (art. 436.º do CC (n.º 1)), e a outra parte pode fixar ao titular um prazo razoável para resolver, sob pena de caducidade (n.º 2). Em princípio, apaga os efeitos desde o início, salvo se isso contrariar o que as partes quiseram ou o fim da resolução; nos contratos que se executam ao longo do tempo, deixa intocado o que já foi prestado (art. 434.º do CC). Entre as partes, aplica-se à restituição o regime da nulidade (art. 433.º do CC); perante terceiros, a resolução não prejudica os direitos já adquiridos, salvo registo da ação ou convenção registada (art. 435.º do CC).'
+    ]],
+    ['Revogação', [
+      'A revogação é a extinção do contrato por acordo das partes (distrate) ou, em certos casos, por vontade de uma delas permitida pela lei (por exemplo, a revogação do mandato, art. 1170.º do CC). A revogação por acordo opera, em regra, para o futuro e não precisa de fundamento: basta que ambas as partes queiram pôr fim ao vínculo.'
+    ]],
+    ['Denúncia', [
+      'A denúncia é a declaração unilateral pela qual uma das partes impede a continuação de um contrato de duração indeterminada ou a sua renovação. Não exige fundamento, mas deve respeitar o pré-aviso legal ou convencional ou, na falta, um prazo razoável segundo a boa-fé. Produz efeitos apenas para o futuro.',
+      'Funda-se na proibição de vínculos perpétuos: ninguém pode ficar preso para sempre a um contrato. Nos contratos com prazo, a denúncia antecipada sem fundamento pode constituir incumprimento, salvo se a lei ou o contrato a admitirem.'
+    ]],
+    ['Caducidade', [
+      'O contrato caduca quando ocorre um facto que, por lei ou convenção, determina a sua extinção automática, sem necessidade de declaração: o decurso do prazo nos contratos sem renovação, a morte de uma das partes nos contratos pessoais, a perda da coisa. Diferentemente das outras figuras, não resulta de uma declaração de vontade.'
+    ]],
+    ['Alteração das circunstâncias', [
+      'Se as circunstâncias em que as partes basearam a decisão de contratar se alterarem de forma anormal, a parte lesada pode resolver o contrato ou pedir a sua modificação segundo a equidade, desde que manter as obrigações seja gravemente contrário à boa-fé e o risco não esteja coberto pelo contrato (art. 437.º do CC (n.º 1)). A outra parte pode evitar a resolução aceitando a modificação (n.º 2), e a parte em mora não pode invocar o regime (art. 438.º do CC).',
+      'A figura, estudada também na Teoria Geral, tem especial importância nos contratos de longa duração. Deve distinguir-se da impossibilidade (que extingue a obrigação) e do erro sobre a base do negócio, que respeita a circunstâncias já existentes no momento da celebração (art. 252.º do CC (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['A resolução infundada produz efeitos?', [
+      'Quando uma parte declara resolver o contrato sem fundamento, discute-se se o contrato se extingue na mesma (com obrigação de indemnizar) ou se a declaração é ineficaz e o contrato continua. A posição dominante entende que a resolução ilícita não extingue o contrato e pode, ela própria, ser tratada como recusa de cumprir, permitindo à contraparte resolver com fundamento. Nos contratos de trabalho e de arrendamento existem regras especiais.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um contrato de fornecimento de água engarrafada a um escritório foi celebrado por tempo indeterminado. O escritório quer terminá-lo. Que figura usa?',
+      ['A denúncia: declaração unilateral que põe fim a um contrato de duração indeterminada, sem necessidade de fundamento, mas com um pré-aviso razoável ou o fixado no contrato. Produz efeitos para o futuro.']],
+    ['Intermédio', 'Ivo contratou Joana como contabilista por dois anos. Ao fim de um ano, ambos acordam terminá-lo. Qual a figura e os efeitos?',
+      ['Trata-se de revogação por mútuo acordo (distrate). Não precisa de fundamento e produz efeitos para o futuro: os serviços prestados e os honorários pagos no primeiro ano mantêm-se.']],
+    ['Exame', 'Uma empresa arrendou um armazém por cinco anos para atividade industrial. No terceiro ano, o senhorio não fez obras urgentes de reparação da cobertura, apesar de interpelado, e as chuvas destruíram mercadoria. A empresa enviou carta a resolver o contrato e exige a devolução de todas as rendas pagas. Analise.',
+      ['A falta de realização das obras urgentes pelo senhorio, após interpelação, constitui incumprimento grave da obrigação de assegurar o gozo da coisa. A empresa tem fundamento para resolver o contrato por declaração ao senhorio (arts. 432.º e 436.º do CC), observadas as regras especiais do arrendamento.',
+        'Contudo, como o arrendamento se executa ao longo do tempo, a resolução não toca nas rendas relativas ao período já decorrido (art. 434.º do CC (n.º 2)). As rendas correspondentes ao período em que a empresa gozou o armazém não são devolvidas. A empresa tem direito à indemnização pelos danos, incluindo a mercadoria destruída (art. 801.º do CC (n.º 2)).']]
+  ],
+  metodo: [
+    ['Há acordo das partes?', 'Revogação.'],
+    ['Há declaração unilateral com fundamento?', 'Resolução (lei ou convenção).'],
+    ['Há declaração unilateral sem fundamento num contrato sem prazo?', 'Denúncia com pré-aviso.'],
+    ['O contrato terminou por um facto?', 'Caducidade.'],
+    ['Houve alteração anormal das circunstâncias?', 'Art. 437.º do CC.'],
+    ['Determine os efeitos', 'Retroatividade (art. 434.º do CC), restituições, indemnização, terceiros.']
+  ],
+  sintese: [
+    'Resolução: unilateral, com fundamento, em regra retroativa, salvo execução continuada.',
+    'Revogação: por acordo, para o futuro.',
+    'Denúncia: unilateral, sem fundamento, em contratos sem prazo, com pré-aviso.',
+    'Caducidade: extinção automática por um facto.',
+    'Alteração das circunstâncias: resolução ou modificação equitativa.'
+  ]
+};
+
+if (GUIAS.obr.garant) GUIAS.obr.garant.aprof = {
+  enq: [
+    'O credor confia, antes de mais, no património do devedor: é a garantia geral. Mas esse património pode diminuir ou ser disputado por outros credores. Por isso, a lei dá ao credor meios para conservar a garantia geral e permite que se constituam garantias especiais, pessoais (fiança) ou reais (penhor, hipoteca, privilégios, direito de retenção).',
+    'Nos exames, as questões mais frequentes são a impugnação pauliana, o benefício da excussão do fiador e a graduação de créditos entre hipoteca, privilégios e direito de retenção.'
+  ],
+  sec: [
+    ['Garantia geral e meios de conservação', [
+      'Pelo cumprimento respondem todos os bens penhoráveis do devedor (art. 601.º do CC). Para proteger esta garantia, a lei prevê: a declaração de nulidade dos atos do devedor (art. 605.º do CC); a sub-rogação do credor ao devedor, quando este não exerce direitos de conteúdo patrimonial (art. 606.º do CC); a impugnação pauliana; e o arresto, para quem tenha justo receio de perder a garantia (art. 619.º do CC).'
+    ]],
+    ['Impugnação pauliana', [
+      'O credor pode impugnar atos do devedor que diminuam a garantia patrimonial e não sejam de natureza pessoal, se o crédito for anterior ao ato (ou, sendo posterior, o ato tiver sido praticado dolosamente para impedir a satisfação do futuro credor) e do ato resultar a impossibilidade, ou o agravamento da impossibilidade, de o credor obter a satisfação integral do crédito (art. 610.º do CC).',
+      'Nos atos onerosos, exige-se má-fé do devedor e do terceiro, entendida como consciência do prejuízo causado ao credor; nos gratuitos, a impugnação procede mesmo com boa-fé de ambos (art. 612.º do CC). Julgada procedente, o credor pode executar os bens no património do adquirente, na medida do seu interesse (art. 616.º do CC (n.º 1)): o ato não é anulado, mas torna-se ineficaz perante aquele credor.'
+    ]],
+    ['Fiança', [
+      'O fiador garante a satisfação do crédito, ficando pessoalmente obrigado perante o credor (art. 627.º do CC (n.º 1)). A fiança depende da dívida que garante (n.º 2): acompanha a sua validade, extensão e forma, e abrange também os encargos resultantes do atraso ou da culpa do devedor (art. 634.º do CC).',
+      'O fiador tem o benefício da excussão: pode recusar-se a pagar enquanto o credor não tiver esgotado, sem sucesso, os bens do devedor (art. 638.º do CC (n.º 1)). Não pode invocá-lo se tiver renunciado a ele, nomeadamente se se tiver obrigado como principal pagador (art. 640.º do CC). Se pagar, passa a ocupar a posição do credor (art. 644.º do CC).'
+    ]],
+    ['Penhor e hipoteca', [
+      'O penhor confere ao credor o direito de se pagar pelo valor de coisa móvel ou de créditos, com preferência sobre os demais credores (art. 666.º do CC); em regra, exige a entrega da coisa (art. 669.º do CC). A hipoteca dá ao credor prioridade no pagamento pelo valor de imóveis ou bens equiparados (como automóveis), à frente dos credores sem privilégio especial nem registo anterior (art. 686.º do CC (n.º 1)); está sujeita a registo, sem o qual não produz efeitos, nem sequer entre as partes (art. 687.º do CC).',
+      'É nula a convenção que proíba o dono de alienar ou onerar os bens hipotecados, embora possa estipular-se o vencimento imediato do crédito em caso de alienação (art. 695.º do CC). É também nulo o pacto comissório, pelo qual o credor faria sua a coisa em caso de incumprimento (art. 694.º do CC).'
+    ]],
+    ['Privilégios e direito de retenção', [
+      'Os privilégios creditórios são preferências atribuídas pela lei a certos créditos em atenção à sua causa, independentemente de registo (art. 733.º do CC): por exemplo, créditos do Estado por impostos ou créditos dos trabalhadores. Podem ser gerais (sobre todos os bens móveis ou imóveis) ou especiais (sobre bens determinados).',
+      'Pelo direito de retenção, quem deve entregar uma coisa pode guardá-la até ser pago, se o seu crédito vier de gastos com essa coisa ou de prejuízos que ela lhe causou (art. 754.º do CC); a lei prevê ainda casos especiais, como o do promitente-comprador com tradição da coisa (art. 755.º do CC). Quando incide sobre imóveis, a retenção passa à frente da hipoteca, mesmo que esta tenha registo anterior (art. 759.º do CC (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['O direito de retenção do promitente-comprador deve prevalecer sobre a hipoteca do banco?', [
+      'A solução legal (arts. 755.º e 759.º do CC) dá prevalência ao promitente-comprador que recebeu a coisa e tem crédito resultante do incumprimento do promitente-vendedor. Os críticos apontam que isso desvaloriza a hipoteca, encarece o crédito e permite conluios entre promitentes. Os defensores invocam a proteção de quem adquire habitação. A jurisprudência uniformizada restringiu o benefício ao promitente-comprador que seja consumidor, em situações de insolvência do promitente-vendedor.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Lara é fiadora de Mário num empréstimo. Mário deixou de pagar e o banco exige o pagamento diretamente a Lara, sem ter tentado cobrar a Mário. Lara pode recusar?',
+      ['Sim, se não tiver renunciado ao benefício da excussão: pode recusar o cumprimento enquanto o banco não tiver executado todos os bens de Mário sem satisfazer o crédito (art. 638.º do CC (n.º 1)). Se se tiver obrigado como principal pagadora, como é habitual nos contratos bancários, perde esse benefício (art. 640.º do CC (alínea a))).']],
+    ['Intermédio', 'Nuno, com dívidas de 50 000 euros, doou a sua única casa à filha. Um credor anterior quer reagir. Tem de provar a má-fé de Nuno e da filha?',
+      ['Não. A doação é um ato gratuito, e a impugnação pauliana de atos gratuitos procede mesmo que ambos estivessem de boa-fé (art. 612.º do CC (n.º 1)). Basta que o crédito seja anterior e que da doação resulte a impossibilidade, ou o seu agravamento, de o credor obter a satisfação integral do crédito (art. 610.º do CC). Procedendo, o credor pode executar a casa no património da filha (art. 616.º do CC).']],
+    ['Exame', 'Uma construtora hipotecou ao banco um apartamento e depois prometeu vendê-lo a Olga, que pagou sinal de 40 000 euros e passou a viver lá. A construtora não celebrou a escritura e foi declarada insolvente. O banco pretende vender o apartamento e ser pago com prioridade. Quem prevalece?',
+      ['Olga, promitente-compradora com tradição da coisa, tem crédito contra a construtora pelo incumprimento (o dobro do sinal, art. 442.º do CC (n.º 2)) e goza de direito de retenção sobre o apartamento (art. 755.º do CC (n.º 1, alínea f))).',
+        'Em imóveis, a retenção é graduada antes da hipoteca, ainda que esta tenha sido registada primeiro (art. 759.º do CC (n.º 2)). Na insolvência, porém, a jurisprudência uniformizada só reconhece este direito ao promitente-comprador que seja consumidor, como parece ser o caso de Olga, que vive no apartamento. Assim, Olga é paga com prioridade sobre o banco, pelo produto da venda.']]
+  ],
+  metodo: [
+    ['O devedor diminuiu o património?', 'Impugnação pauliana (arts. 610.º a 618.º do CC) ou outros meios de conservação.'],
+    ['Há garantia pessoal?', 'Fiança: acessoriedade, benefício da excussão, sub-rogação.'],
+    ['Há garantias reais?', 'Penhor, hipoteca, privilégios, retenção.'],
+    ['Gradue os créditos', 'Privilégios especiais, retenção, hipoteca por ordem de registo (art. 759.º do CC).'],
+    ['Verifique pactos proibidos', 'Pacto comissório (art. 694.º do CC); cláusula de inalienabilidade (art. 695.º do CC).']
+  ],
+  sintese: [
+    'Garantia geral: os bens penhoráveis do devedor (art. 601.º do CC).',
+    'Pauliana: atos gratuitos impugnáveis sem má-fé; onerosos exigem má-fé de ambos.',
+    'Fiança acessória; benefício da excussão salvo renúncia ou principal pagador.',
+    'Hipoteca só existe com registo; pacto comissório é nulo.',
+    'Retenção sobre imóveis prevalece sobre hipoteca anterior (art. 759.º do CC).'
+  ]
+};
+
+if (GUIAS.obr.promessa) GUIAS.obr.promessa.aprof = {
+  enq: [
+    'O contrato-promessa é aquele em que uma ou ambas as partes se obrigam a celebrar no futuro um outro contrato (o contrato prometido). É extremamente frequente na compra de habitação e gera uma litigância enorme, sobretudo em torno do sinal, da execução específica e da tradição da coisa.',
+    'Num exame, quase sempre se pergunta: o contrato-promessa é válido quanto à forma? Houve incumprimento definitivo? O que pode o promitente fiel exigir: o sinal em dobro, o valor da coisa, a execução específica?'
+  ],
+  sec: [
+    ['Noção e princípio da equiparação', [
+      'A promessa segue, em regra, o regime do contrato que se promete celebrar, exceto quanto à forma e às normas cuja finalidade não se ajuste à promessa (art. 410.º do CC (n.º 1)). Por exemplo, a capacidade e os requisitos de objeto do contrato prometido aplicam-se à promessa; a exigência de escritura não.',
+      'A promessa pode ser bilateral (ambas as partes se obrigam) ou unilateral (só uma). Na unilateral sem prazo, o tribunal pode fixar à parte não vinculada um prazo para exercer o seu direito (art. 411.º do CC). Os direitos e obrigações transmitem-se aos sucessores (art. 412.º do CC).'
+    ]],
+    ['Forma', [
+      'Se o contrato final exigir documento, a promessa tem de ser escrita e assinada por quem se obriga (ou por ambos, se ambos se obrigarem) (art. 410.º do CC (n.º 2)).',
+      'Quando se promete vender, a título oneroso, um edifício ou uma fração (pronta, em obra ou por construir), acrescem duas exigências: assinaturas reconhecidas presencialmente e certificação da licença de utilização ou de construção (art. 410.º do CC (n.º 3)). A falta destes requisitos só pode ser invocada pelo promitente-adquirente, salvo se tiver sido este a provocá-la culposamente.'
+    ]],
+    ['Sinal', [
+      'Na promessa de compra e venda, o dinheiro que o futuro comprador entrega ao futuro vendedor presume-se sinal, ainda que lhe chamem adiantamento do preço (art. 441.º do CC).',
+      'Se quem constituiu o sinal não cumprir por causa que lhe seja imputável, o outro pode fazê-lo seu; se o incumprimento for de quem o recebeu, o outro pode exigir o dobro (art. 442.º do CC (n.º 2)). Se tiver havido tradição da coisa, o promitente-comprador pode, em alternativa ao dobro do sinal, exigir o valor da coisa à data do incumprimento, deduzido do preço convencionado, acrescido do sinal e da parte do preço que tenha pago. Em regra, o sinal fixa a indemnização, não havendo lugar a outra, salvo estipulação em contrário (n.º 4).'
+    ]],
+    ['Execução específica', [
+      'Perante o incumprimento, o promitente fiel pode pedir ao tribunal uma sentença que substitua a declaração que o outro se recusa a emitir, salvo acordo em contrário ou incompatibilidade com a natureza da obrigação (art. 830.º do CC (n.º 1)). Entende-se haver convenção em contrário quando exista sinal ou cláusula penal para o incumprimento (n.º 2).',
+      'Contudo, nas promessas abrangidas pelo art. 410.º do CC (n.º 3) (edifícios e frações), as partes não podem excluir a execução específica (art. 830.º do CC (n.º 3)). A execução específica pressupõe que o cumprimento ainda é possível: se o bem já foi vendido a terceiro, ela não procede, salvo eficácia real da promessa.'
+    ]],
+    ['Eficácia real', [
+      'As partes podem atribuir eficácia real à promessa relativa a imóveis ou móveis sujeitos a registo, mediante declaração expressa e inscrição no registo (art. 413.º do CC (n.º 1)), com escritura pública ou documento particular autenticado (n.º 2). Com eficácia real, a promessa é oponível a terceiros: se o promitente vender a outrem, o promitente-adquirente pode obter a execução específica contra o terceiro adquirente.'
+    ]]
+  ],
+  contr: [
+    ['O sinal em dobro exige incumprimento definitivo ou basta a mora?', [
+      'A jurisprudência uniformizada e a doutrina maioritária entendem que as sanções do sinal (perda ou restituição em dobro) só funcionam perante incumprimento definitivo, e não perante simples mora. Por isso, o promitente fiel deve, em regra, converter a mora em incumprimento definitivo (por interpelação admonitória ou perda objetiva de interesse, art. 808.º do CC) antes de exigir o dobro do sinal. Há quem defenda uma leitura mais ampla, mas é minoritária.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Paulo prometeu, só de palavra, vender um terreno a Rita. É válido?',
+      ['Não. A compra e venda de imóveis exige escritura ou documento particular autenticado (art. 875.º do CC), pelo que a promessa tem de constar de documento assinado por ambos os promitentes (art. 410.º do CC (n.º 2)). Feita verbalmente, é nula por falta de forma (art. 220.º do CC).']],
+    ['Intermédio', 'Sara prometeu comprar a Tiago uma moradia, entregando 30 000 euros como sinal. Tiago, interpelado admonitoriamente, recusou-se a celebrar a escritura. Sara não recebeu as chaves. Que pode exigir?',
+      ['Com a recusa após interpelação admonitória, há incumprimento definitivo imputável a Tiago (art. 808.º do CC). Sara pode resolver o contrato e exigir o dobro do sinal, 60 000 euros (art. 442.º do CC (n.º 2)). Não tendo havido tradição da coisa, não pode optar pelo valor da coisa. Em alternativa, se a promessa respeitar a edifício nos termos do art. 410.º do CC (n.º 3), pode pedir a execução específica (art. 830.º do CC (n.º 3)), pois esse direito não pode ser afastado.']],
+    ['Exame', 'Ulisses prometeu vender a Vânia um apartamento por 200 000 euros, recebendo 20 000 de sinal e entregando-lhe as chaves. A promessa não tinha eficácia real. Antes da escritura, quando o apartamento já valia 260 000 euros, Ulisses vendeu-o a Xavier, que registou. Que pode Vânia fazer?',
+      ['Com a venda a Xavier, a execução específica tornou-se impossível, porque a promessa não tinha eficácia real (art. 413.º do CC) e Xavier adquiriu e registou validamente. Há incumprimento definitivo imputável a Ulisses.',
+        'Tendo havido tradição da coisa, Vânia pode escolher entre: o dobro do sinal (40 000 euros); ou o valor da coisa à data do incumprimento, deduzido do preço, acrescido do sinal pago: (260 000 - 200 000) + 20 000 = 80 000 euros (art. 442.º do CC (n.º 2)). A segunda opção é mais favorável.',
+        'Vânia tem ainda direito de retenção sobre o apartamento pelo seu crédito (art. 755.º do CC (n.º 1, alínea f))), mas só o pode opor enquanto o detiver; perante Xavier, terceiro registado, discute-se a sua eficácia, embora o direito de retenção seja, em regra, oponível a terceiros adquirentes.']]
+  ],
+  metodo: [
+    ['Verifique a forma', 'Art. 410.º do CC (n.os 2 e 3).'],
+    ['Há sinal?', 'Presunção do art. 441.º do CC.'],
+    ['Houve incumprimento definitivo?', 'Mora, interpelação admonitória, recusa, impossibilidade.'],
+    ['Escolha o remédio', 'Sinal em dobro, valor da coisa (com tradição), execução específica (art. 830.º do CC).'],
+    ['Considere terceiros', 'Eficácia real (art. 413.º do CC); direito de retenção (art. 755.º do CC).']
+  ],
+  sintese: [
+    'Equiparação ao contrato prometido, salvo forma (art. 410.º do CC (n.º 1)).',
+    'Promessa de imóvel: documento assinado; edifícios: reconhecimento presencial e licença.',
+    'Sinal presumido; perda ou dobro em caso de incumprimento definitivo (art. 442.º do CC).',
+    'Com tradição: opção pelo valor da coisa.',
+    'Execução específica afastada por sinal, salvo nas promessas sobre edifícios (art. 830.º do CC (n.º 3)).'
+  ]
 };
 
 /* Matéria explicada — Direito Processual Civil */
@@ -35747,6 +36648,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mat-obr', data: '2026-12-10', tit: 'Matéria aprofundada: Direito das Obrigações', txt: 'Os temas de parte geral das Obrigações passam ao formato aprofundado: conceito e fontes, contratos, preferência e contratos a favor de terceiro, contrato-promessa, gestão de negócios e enriquecimento sem causa, responsabilidade civil (incluindo risco e acidentes de viação), modalidades, cumprimento, não cumprimento, cessação dos contratos e garantias. Junta-se um tema novo sobre transmissão de créditos e dívidas.' },
   { id: 'n-mat-tgdc', data: '2026-12-10', tit: 'Matéria aprofundada: Teoria Geral do Direito Civil', txt: 'Os 17 temas de Teoria Geral do Direito Civil passam ao formato aprofundado, com desenvolvimento por subtemas, questões controversas, três exemplos resolvidos, método de resposta e síntese, e juntam-se dois temas novos: pessoas coletivas e interpretação e integração do negócio jurídico. Foram também atualizadas as referências ao fim da emancipação e ao regime do maior acompanhado.' },
   { id: 'n-mat-con', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Constitucional', txt: 'Estreia o novo formato da Matéria explicada, com desenvolvimento por subtemas, questões controversas, três exemplos resolvidos de dificuldade crescente, um método para responder no exame e uma síntese final. Direito Constitucional passa a ter 12 temas aprofundados, seis deles novos: Constituição e poder constituinte, restrições e suspensão de direitos, direitos sociais, sistema de governo, direito internacional e da União na Constituição e referendo. Cada tema pode agora ser marcado como estudado.' },
   { id: 'n-ref-c', data: '2026-12-07', tit: 'Reforço: História do Direito, Romano, Economia e Ciência Política', txt: 'Cada uma das quatro disciplinas do 1.º ano ganha 16 questões desenvolvidas (passa a ter 12 no nível Intermédio e 12 no Avançado), dois casos práticos com resolução e dois novos temas na Matéria explicada: forais e direito local medieval e o século XX português; sucessões e delitos em Roma; moeda, banco central e inflação e comércio internacional; ideologias políticas e autonomias regionais e poder local.' },
@@ -37656,7 +38558,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='2477d9f48d0e';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='72c4feab9133';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
