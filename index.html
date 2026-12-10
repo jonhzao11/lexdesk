@@ -3662,6 +3662,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   [['phoriz', 'Propriedade horizontal'], ['garant', 'Direitos reais de garantia']].forEach(function (t) { if (!TEMAS.reais.some(function (x) { return x[0] === t[0]; })) TEMAS.reais.push(t); });
   TEMAS.reais.forEach(function (t) { if (t[0] === 'compr') t[1] = 'Compropriedade'; });
   (function () { var ord = ['geral', 'princ', 'coisas', 'posse', 'posse2', 'aquis', 'transm', 'prop', 'viz', 'compr', 'phoriz', 'menores', 'fiduc', 'garant', 'reg', 'terc']; TEMAS.reais.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
+  TEMAS.pex.forEach(function (t) { if (t[0] === 'opos') t[1] = 'Embargos de executado'; if (t[0] === 'defesa') t[1] = 'Oposição à penhora e embargos de terceiro'; if (t[0] === 'venda') t[1] = 'Venda, pagamento e extinção'; });
+  (function () { var ord = ['geral', 'titulo', 'obrig', 'comp', 'legit', 'formas', 'conj', 'penh', 'impenh', 'opos', 'defesa', 'concurso', 'venda', 'outras']; TEMAS.pex.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -9723,6 +9725,18 @@ var CASOS_MODELO = {
   N('reais', 'posse2', 'rea-6', 'Não havendo nada registado, quanto tempo de posse de má-fé é necessário para usucapir um imóvel?', ['20 anos', '15 anos, contados da aquisição', '10 anos, contados do início', '30 anos, por ser imóvel'], 'Art. 1296.º do CC.');
   N('reais', 'menores', 'rea-7', 'As servidões não aparentes:', ['Não podem ser constituídas por usucapião', 'Só se constituem por usucapião, nunca por contrato', 'Extinguem-se ao fim de cinco anos de não uso', 'Dispensam qualquer título, valendo pela simples tolerância'], 'Art. 1548.º do CC (n.º 1).');
   N('reais', 'compr', 'rea-8', 'O comproprietário preterido na venda de uma quota a estranho pode exercer a preferência no prazo de:', ['Seis meses após conhecer os elementos essenciais', 'Um ano após a celebração da escritura de venda', 'Trinta dias após o registo da aquisição do terceiro', 'Dois anos, sem necessidade de depositar o preço'], 'Art. 1410.º do CC (n.º 1).');
+})();
+
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('pex', 'titulo', 'pxa-1', 'Um contrato de mútuo celebrado em 2024 por documento particular simples, sem reconhecimento de assinaturas:', ['Não é título executivo', 'É título executivo, se o valor não exceder a alçada da Relação', 'É título executivo, desde que assinado pelo devedor', 'Só é título se tiver sido registado'], 'Art. 703.º do CPC (n.º 1).');
+  N('pex', 'formas', 'pxa-2', 'A execução de uma injunção à qual foi aposta fórmula executória segue:', ['A forma sumária', 'A forma ordinária, com despacho liminar obrigatório', 'Uma forma especial regulada só por lei avulsa', 'A forma única das execuções para entrega de coisa'], 'Art. 550.º do CPC (n.º 2, alínea b)).');
+  N('pex', 'opos', 'pxa-3', 'O prazo para deduzir embargos de executado no processo ordinário é de:', ['20 dias a contar da citação', '10 dias a contar da notificação da penhora', '30 dias a contar da citação, prorrogáveis', '15 dias a contar da venda dos bens'], 'Art. 728.º do CPC (n.º 1).');
+  N('pex', 'defesa', 'pxa-4', 'A oposição à penhora no processo ordinário deve ser deduzida em:', ['10 dias a contar da notificação da penhora', '20 dias a contar da citação para a execução', '30 dias a contar do conhecimento da diligência', '15 dias depois de citados os credores'], 'Art. 785.º do CPC (n.º 1).');
+  N('pex', 'defesa', 'pxa-5', 'Os embargos de terceiro não podem ser deduzidos:', ['Depois da venda ou adjudicação dos bens', 'Antes de decorridos trinta dias sobre a data da penhora', 'Por quem seja apenas possuidor e não proprietário', 'Em execuções que sigam a forma sumária'], 'Art. 344.º do CPC (n.º 2).');
+  N('pex', 'impenh', 'pxa-6', 'Fora das dívidas de alimentos, a parte impenhorável de um salário corresponde a:', ['Dois terços da parte líquida', 'Metade da parte líquida', 'Um terço da parte bruta', 'A totalidade até dois salários mínimos'], 'Art. 738.º do CPC (n.º 1).');
+  N('pex', 'concurso', 'pxa-7', 'Na execução, podem reclamar créditos pelo produto dos bens penhorados:', ['Só credores com garantia real sobre eles', 'Todos os credores do executado com título executivo', 'Quaisquer credores, mesmo sem título, até ao momento da venda', 'Apenas a Fazenda Pública e a Segurança Social'], 'Art. 788.º do CPC (n.º 1).');
+  N('pex', 'venda', 'pxa-8', 'Na venda de imóvel por propostas em carta fechada, o valor a anunciar é:', ['85 % do valor base', '70 % do valor patrimonial tributário', 'O valor de mercado fixado por perito', '50 % do valor base, na primeira praça'], 'Art. 816.º do CPC (n.º 2).');
 })();
 
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
@@ -26466,14 +26480,14 @@ GUIAS.pex.formas = {
   sub: 'Processo ordinário e sumário na execução para pagamento de quantia certa, requerimento executivo, despacho liminar, citação prévia ou posterior à penhora e papel do agente de execução.',
   ideia: 'A execução para pagamento de quantia certa pode seguir duas formas. A diferença essencial está no momento da penhora: no processo ordinário, o executado é em regra citado antes de lhe penhorarem bens; no sumário, primeiro penhora-se e só depois se cita, porque o título dá maior segurança ao credor.',
   conceitos: [
-    ['Formas do processo comum', 'O processo comum para pagamento de quantia certa é ordinário ou sumário (art. 550.º, n.º 1, do CPC). O sumário aplica-se, entre outros casos, às execuções baseadas em sentença que não deva ser executada no próprio processo, em injunção com fórmula executória e em título extrajudicial de obrigação vencida garantida por hipoteca ou penhor (art. 550.º, n.º 2, do CPC).'],
+    ['Formas do processo comum', 'Para cobrar dinheiro, o processo comum tem duas variantes: ordinária e sumária (art. 550.º do CPC (n.º 1)). A sumária vale, entre outras hipóteses, para sentenças não executadas nos próprios autos, injunções com fórmula executória e títulos extrajudiciais de dívida vencida com hipoteca ou penhor (art. 550.º do CPC (n.º 2)).'],
     ['Requerimento executivo', 'É o ato com que o exequente inicia a execução, dirigido ao tribunal de execução, identificando as partes, o título, a obrigação e, sempre que possível, os bens a penhorar (art. 724.º do CPC).'],
-    ['Despacho liminar', 'No processo ordinário, o processo é concluso ao juiz, que indefere liminarmente o requerimento, por exemplo, quando seja manifesta a falta ou insuficiência do título ou ocorram exceções dilatórias insupríveis de conhecimento oficioso (art. 726.º do CPC). Se não indeferir, ordena a citação do executado.'],
-    ['Processo sumário', 'O requerimento executivo é enviado eletronicamente ao agente de execução sem despacho judicial prévio (art. 855.º do CPC). Feita a penhora, o executado é citado e, em simultâneo, notificado da penhora, podendo deduzir no mesmo prazo de 20 dias embargos de executado e oposição à penhora (art. 856.º do CPC).'],
+    ['Despacho liminar', 'Na variante ordinária, o juiz vê o processo antes de tudo e rejeita-o à partida, por exemplo, se o título faltar ou for claramente insuficiente, ou se houver exceção dilatória insanável que deva conhecer oficiosamente (art. 726.º do CPC). Não havendo rejeição, manda citar o executado.'],
+    ['Processo sumário', 'Na variante sumária, o requerimento chega por via eletrónica ao agente de execução sem passar pelo juiz (art. 855.º do CPC). Só depois da penhora o executado é citado e informado dela, tendo vinte dias para embargar e para se opor à penhora (art. 856.º do CPC).'],
     ['Agente de execução', 'Profissional que realiza as diligências da execução (citações, penhoras, vendas e pagamentos) sob controlo do juiz, a quem cabem as decisões de natureza jurisdicional.']
   ],
   regime: [
-    ['Diligências antes da penhora', 'A secretaria notifica o agente de execução para iniciar as diligências de penhora depois de dispensada a citação prévia, de decorrido o prazo de oposição sem que esta seja deduzida, de apresentada oposição que não suspenda a execução ou de julgada improcedente a oposição suspensiva (art. 748.º, n.º 1, do CPC).'],
+    ['Diligências antes da penhora', 'O agente de execução só avança para a penhora quando a secretaria o avisa, o que acontece se a citação prévia tiver sido dispensada, se o prazo de oposição correr sem resposta, se a oposição deduzida não tiver efeito suspensivo ou se a oposição suspensiva improceder (art. 748.º do CPC (n.º 1)).'],
     ['Requisitos da obrigação', 'Se a obrigação não for certa, exigível e líquida face ao título, a execução começa pelas diligências necessárias para o ser (art. 713.º do CPC).']
   ],
   esquema: { tipo: 'tabela', cab: ['', 'Ordinário', 'Sumário'], linhas: [
@@ -26482,7 +26496,7 @@ GUIAS.pex.formas = {
     ['Prazo para embargos', '20 dias após a citação (art. 728.º)', '20 dias, em simultâneo com a oposição à penhora (art. 856.º)'],
     ['Títulos típicos', 'Documentos particulares, títulos de crédito sem garantia', 'Sentença, injunção, título com hipoteca ou penhor']
   ] },
-  exemplo: ['O Banco Atlântico tem uma escritura de mútuo com hipoteca sobre a casa de Vítor, que deixou de pagar. Que forma de processo segue a execução e quando é Vítor citado?', 'Trata-se de título extrajudicial de obrigação pecuniária vencida garantida por hipoteca, pelo que se emprega o processo sumário (art. 550.º, n.º 2, al. c), do CPC). O requerimento segue diretamente para o agente de execução (art. 855.º do CPC), que penhora começando pelo bem hipotecado (art. 752.º, n.º 1, do CPC). Só depois Vítor é citado e notificado da penhora, podendo deduzir embargos e oposição à penhora em 20 dias (art. 856.º, n.º 1, do CPC).'],
+  exemplo: ['O Banco Atlântico tem uma escritura de mútuo com hipoteca sobre a casa de Vítor, que deixou de pagar. Que forma de processo segue a execução e quando é Vítor citado?', 'A escritura é título extrajudicial de dívida em dinheiro, vencida e coberta por hipoteca: aplica-se a via sumária (art. 550.º do CPC (n.º 2, alínea c))). O requerimento vai diretamente ao agente de execução (art. 855.º do CPC), que começa por penhorar o imóvel hipotecado (art. 752.º do CPC). Vítor só é citado depois, juntamente com a notícia da penhora, e tem vinte dias para embargar e para se opor à penhora (art. 856.º do CPC (n.º 1)).'],
   erros: ['Pensar que no processo sumário há sempre despacho liminar do juiz.', 'Esquecer que no sumário os embargos e a oposição à penhora se deduzem em simultâneo.', 'Confundir o papel do agente de execução (diligências) com o do juiz (decisões jurisdicionais).'],
   artigos: ['art. 550.º do CPC', 'art. 713.º do CPC', 'art. 724.º do CPC', 'art. 726.º do CPC', 'art. 748.º do CPC', 'art. 752.º do CPC', 'art. 855.º do CPC', 'art. 856.º do CPC']
 };
@@ -26490,15 +26504,15 @@ GUIAS.pex.opos = {
   sub: 'Embargos de executado (prazo, fundamentos consoante o título, efeito suspensivo), oposição à penhora e embargos de terceiro.',
   ideia: 'O executado não pode discutir tudo na execução: os meios de defesa estão tipificados. Os embargos de executado atacam a própria execução (o título, a dívida); a oposição à penhora ataca a escolha dos bens penhorados; os embargos de terceiro protegem quem não é parte e vê os seus bens atingidos.',
   conceitos: [
-    ['Embargos de executado', 'O executado pode opor-se à execução por embargos em 20 dias após a citação; se o fundamento for superveniente, o prazo conta-se do facto ou do seu conhecimento (art. 728.º do CPC). Os embargos correm por apenso e seguem, depois da contestação do exequente em 20 dias, os termos do processo declarativo (art. 732.º do CPC).'],
+    ['Embargos de executado', 'Os embargos são deduzidos em vinte dias após a citação ou, quando o fundamento surja depois, desde o facto ou desde que o executado o conheceu (art. 728.º do CPC). Correm por apenso e, após contestação do exequente em vinte dias, seguem a tramitação declarativa (art. 732.º do CPC).'],
     ['Fundamentos quando o título é sentença', 'São taxativos: inexistência ou inexequibilidade do título, falsidade do processo, falta de pressupostos processuais, falta de intervenção do réu na ação declarativa, caso julgado anterior, factos extintivos ou modificativos posteriores ao encerramento da discussão, entre outros (art. 729.º do CPC). Não se pode voltar a discutir o que foi decidido.'],
-    ['Fundamentos quando o título não é sentença', 'Além dos do art. 729.º, podem ser alegados quaisquer outros que pudessem ser invocados como defesa no processo de declaração (art. 731.º do CPC), porque nunca houve um julgamento anterior.'],
+    ['Fundamentos quando o título não é sentença', 'Para além dos previstos no art. 729.º, o executado pode usar qualquer defesa que teria numa ação declarativa (art. 731.º do CPC), dado que a dívida nunca foi apreciada por um tribunal.'],
     ['Efeito suspensivo', 'O recebimento dos embargos só suspende a execução em certos casos, nomeadamente se o embargante prestar caução ou, sendo o título um documento particular, impugnar a genuinidade da assinatura com princípio de prova (art. 733.º do CPC).'],
-    ['Oposição à penhora', 'O executado pode opor-se à penhora por inadmissibilidade ou excesso da penhora, por terem sido penhorados bens que só respondem subsidiariamente ou bens que não respondem pela dívida (art. 784.º do CPC). O prazo é de 10 dias após a notificação da penhora (art. 785.º, n.º 1, do CPC).'],
-    ['Embargos de terceiro', 'Quem não é parte na causa e vê a penhora ofender a sua posse ou um direito incompatível pode deduzir embargos de terceiro (art. 342.º do CPC), nos 30 dias seguintes à diligência ou ao seu conhecimento, mas nunca depois da venda dos bens (art. 344.º, n.º 2, do CPC).']
+    ['Oposição à penhora', 'O executado pode opor-se à penhora por inadmissibilidade ou excesso da penhora, por terem sido penhorados bens que só respondem subsidiariamente ou bens que não respondem pela dívida (art. 784.º do CPC). O prazo é de 10 dias após a notificação da penhora (art. 785.º do CPC (n.º 1)).'],
+    ['Embargos de terceiro', 'Quem não é parte na causa e vê a penhora ofender a sua posse ou um direito incompatível pode deduzir embargos de terceiro (art. 342.º do CPC), nos 30 dias seguintes à diligência ou ao seu conhecimento, mas nunca depois da venda dos bens (art. 344.º do CPC (n.º 2)).']
   ],
   regime: [
-    ['Indeferimento liminar dos embargos', 'São rejeitados liminarmente se forem deduzidos fora de prazo, se o fundamento não se ajustar aos arts. 729.º a 731.º ou se forem manifestamente improcedentes (art. 732.º, n.º 1, do CPC).'],
+    ['Indeferimento liminar dos embargos', 'São rejeitados liminarmente se forem deduzidos fora de prazo, se o fundamento não se ajustar aos arts. 729.º a 731.º ou se forem manifestamente improcedentes (art. 732.º do CPC (n.º 1)).'],
     ['Responsabilidade do exequente', 'No processo sumário, se a oposição proceder, o exequente que não atuou com a prudência normal responde pelos danos culposamente causados e incorre em multa (art. 858.º do CPC).']
   ],
   esquema: { tipo: 'tabela', cab: ['Meio', 'Quem', 'Objeto', 'Prazo'], linhas: [
@@ -26514,16 +26528,16 @@ GUIAS.pex.penh = {
   sub: 'Objeto da execução, bens absoluta, relativa e parcialmente impenhoráveis, ordem e proporcionalidade da penhora, penhora de imóveis, móveis e bens comuns do casal.',
   ideia: 'A penhora é a apreensão judicial dos bens do executado que vão servir para pagar ao credor. Responde todo o património do devedor, mas a lei protege certos bens essenciais à dignidade e subsistência do executado, e exige que a penhora seja proporcional à dívida.',
   conceitos: [
-    ['Objeto da execução', 'Estão sujeitos à execução todos os bens do devedor suscetíveis de penhora que respondem pela dívida segundo a lei substantiva; a penhora limita-se aos bens necessários ao pagamento da dívida e das despesas da execução (art. 735.º do CPC).'],
+    ['Objeto da execução', 'Respondem pela dívida os bens penhoráveis do devedor que a lei civil sujeita a essa responsabilidade, e a apreensão não deve ir além do necessário para pagar a dívida e as despesas (art. 735.º do CPC).'],
     ['Impenhorabilidade absoluta', 'Não podem ser penhorados, entre outros, as coisas inalienáveis, os bens do domínio público, os objetos de diminuto valor cuja apreensão ofenda os bons costumes ou careça de justificação económica e os objetos destinados ao culto público (art. 736.º do CPC).'],
     ['Impenhorabilidade relativa', 'Estão isentos de penhora, em certas condições, os bens públicos afetos a fins de utilidade pública e os instrumentos de trabalho indispensáveis ao exercício da profissão do executado, salvo nos casos previstos (art. 737.º do CPC).'],
-    ['Impenhorabilidade parcial', 'São impenhoráveis dois terços da parte líquida dos vencimentos, salários, pensões e outras prestações que assegurem a subsistência do executado (art. 738.º, n.º 1, do CPC), com limites mínimo e máximo previstos na mesma norma. O dinheiro depositado que resulte de um crédito impenhorável mantém a mesma proteção (art. 739.º do CPC).'],
-    ['Ordem da penhora', 'A penhora começa pelos bens de mais fácil realização e adequados ao montante do crédito; o agente de execução respeita as indicações do exequente, salvo se violarem norma imperativa ou a proporcionalidade (art. 751.º do CPC). Havendo garantia real, começa pelos bens onerados (art. 752.º, n.º 1, do CPC).'],
+    ['Impenhorabilidade parcial', 'Ficam protegidos dois terços do valor líquido de salários, pensões e outras prestações de que o executado vive (art. 738.º do CPC (n.º 1)), dentro dos limites mínimo e máximo ali fixados. O dinheiro depositado que provenha de crédito impenhorável conserva essa proteção (art. 739.º do CPC).'],
+    ['Ordem da penhora', 'A penhora começa pelos bens de mais fácil realização e adequados ao montante do crédito; o agente de execução respeita as indicações do exequente, salvo se violarem norma imperativa ou a proporcionalidade (art. 751.º do CPC). Havendo garantia real, começa pelos bens onerados (art. 752.º do CPC (n.º 1)).'],
     ['Formas de penhora', 'A penhora de imóveis faz-se por comunicação eletrónica ao registo predial, que vale como pedido de registo (art. 755.º do CPC); a de móveis não sujeitos a registo faz-se pela efetiva apreensão e remoção para depósito (art. 764.º do CPC).']
   ],
   regime: [
-    ['Bens comuns do casal', 'Se, numa execução movida só contra um dos cônjuges, forem penhorados bens comuns por falta de bens próprios suficientes, o outro cônjuge é citado para, em 20 dias, requerer a separação de bens, sob pena de a execução continuar sobre os bens comuns (art. 740.º, n.º 1, do CPC).'],
-    ['Citação de cônjuge e credores', 'Concluída a penhora, são citados o cônjuge do executado (quando penhorados imóveis ou estabelecimento que o executado não possa alienar livremente) e os credores com garantia real sobre os bens penhorados (art. 786.º do CPC).']
+    ['Bens comuns do casal', 'Executado só um dos cônjuges e apreendidos bens comuns por falta de bens próprios bastantes, o outro é chamado a, em vinte dias, pedir a separação; se nada fizer, a execução continua sobre esses bens (art. 740.º do CPC (n.º 1)).'],
+    ['Citação de cônjuge e credores', 'Terminada a penhora, chamam-se ao processo o cônjuge do executado (se estiverem em causa imóveis ou estabelecimento que este não pode alienar sozinho) e quem disponha de garantia real incidente sobre o que foi apreendido (art. 786.º do CPC).']
   ],
   esquema: { tipo: 'tabela', cab: ['Tipo', 'Exemplos', 'Base'], linhas: [
     ['Absolutamente impenhoráveis', 'Domínio público, objetos de culto, bens de valor ínfimo', 'art. 736.º do CPC'],
@@ -26531,7 +26545,7 @@ GUIAS.pex.penh = {
     ['Parcialmente impenhoráveis', '2/3 do salário ou pensão líquidos', 'art. 738.º do CPC'],
     ['Penhoráveis sem limite', 'Imóveis, saldos bancários, veículos, créditos', 'arts. 735.º, 755.º e 764.º do CPC']
   ] },
-  exemplo: ['Numa execução de 3000 euros contra Tiago, eletricista, o agente de execução penhora a carrinha e as ferramentas com que trabalha, um terço do salário que recebe como empregado a tempo parcial e um apartamento de 200 000 euros. Que problemas existem?', 'As ferramentas indispensáveis à profissão são, em princípio, relativamente impenhoráveis (art. 737.º, n.º 2, do CPC). A penhora de um terço do salário respeita o limite dos dois terços impenhoráveis (art. 738.º, n.º 1, do CPC). A penhora do apartamento, perante uma dívida de 3000 euros já coberta por outros bens, viola a proporcionalidade (arts. 735.º, n.º 3, e 751.º do CPC). Tiago pode deduzir oposição à penhora em 10 dias (arts. 784.º, n.º 1, al. a), e 785.º do CPC).'],
+  exemplo: ['Numa execução de 3000 euros contra Tiago, eletricista, o agente de execução penhora a carrinha e as ferramentas com que trabalha, um terço do salário que recebe como empregado a tempo parcial e um apartamento de 200 000 euros. Que problemas existem?', 'As ferramentas indispensáveis à profissão são, em princípio, relativamente impenhoráveis (art. 737.º do CPC (n.º 2)). A penhora de um terço do salário respeita o limite dos dois terços impenhoráveis (art. 738.º do CPC (n.º 1)). A penhora do apartamento, perante uma dívida de 3000 euros já coberta por outros bens, viola a proporcionalidade (arts. 735.º, n.º 3, e 751.º do CPC). Tiago pode deduzir oposição à penhora em 10 dias (arts. 784.º, n.º 1, al. a), e 785.º do CPC).'],
   erros: ['Pensar que todo o salário pode ser penhorado: dois terços da parte líquida são impenhoráveis.', 'Ignorar a proporcionalidade da penhora face ao valor da dívida.', 'Esquecer a citação do cônjuge quando são penhorados bens comuns.'],
   artigos: ['art. 735.º do CPC', 'art. 736.º do CPC', 'art. 737.º do CPC', 'art. 738.º do CPC', 'art. 739.º do CPC', 'art. 740.º do CPC', 'art. 751.º do CPC', 'art. 752.º do CPC', 'art. 755.º do CPC', 'art. 764.º do CPC', 'art. 786.º do CPC']
 };
@@ -26539,16 +26553,16 @@ GUIAS.pex.venda = {
   sub: 'Concurso de credores (reclamação, verificação e graduação), modalidades de venda, valor base, propostas em carta fechada, pagamento e extinção da execução.',
   ideia: 'Penhorados os bens, é preciso transformá-los em dinheiro e pagar aos credores. Os credores com garantia real sobre esses bens são chamados a reclamar os seus créditos, e o produto da venda é repartido segundo a graduação, que dá prioridade às garantias mais fortes.',
   conceitos: [
-    ['Reclamação de créditos', 'Só o credor com garantia real sobre os bens penhorados pode reclamar, pelo produto destes, o pagamento do seu crédito. A reclamação baseia-se num título exequível e é deduzida em 15 dias após a citação do credor (art. 788.º, n.ºs 1 e 2, do CPC).'],
-    ['Verificação e graduação', 'Os créditos reclamados podem ser impugnados; se a verificação depender de prova, seguem-se os termos do processo declarativo, e a sentença final gradua todos os créditos (art. 791.º do CPC), segundo a ordem das garantias fixada pela lei civil.'],
-    ['Modalidades de venda', 'Propostas em carta fechada, venda em mercados regulamentados, venda direta, negociação particular, estabelecimento de leilões, depósito público e leilão eletrónico (art. 811.º, n.º 1, do CPC). Em regra, decide o agente de execução, ouvidos o exequente, o executado e os credores com garantia (art. 812.º do CPC).'],
-    ['Propostas em carta fechada', 'É a modalidade-regra para imóveis; o valor a anunciar é de 85% do valor base (art. 816.º, n.ºs 1 e 2, do CPC). As propostas são abertas na presença do juiz (art. 820.º do CPC) e os proponentes prestam caução de 5% do valor anunciado (art. 824.º do CPC).'],
-    ['Prazo para o pagamento', 'As diligências de pagamento devem fazer-se em três meses após a penhora, mas só depois de findo o prazo de reclamação de créditos (art. 796.º, n.º 1, do CPC).'],
+    ['Reclamação de créditos', 'A reclamação está reservada a quem tenha garantia real sobre o que foi penhorado. Exige título executivo e deve ser apresentada nos quinze dias seguintes à citação do credor (art. 788.º do CPC).'],
+    ['Verificação e graduação', 'Os créditos reclamados podem ser contestados; havendo factos a provar, segue-se a tramitação declarativa, e a sentença final estabelece a ordem de todos (art. 791.º do CPC), segundo as garantias definidas pela lei civil.'],
+    ['Modalidades de venda', 'Carta fechada, mercados regulamentados, venda direta, negociação particular, leiloeira, depósito público e leilão eletrónico (art. 811.º do CPC (n.º 1)). Na falta de regra especial, decide o agente de execução depois de ouvir exequente, executado e credores garantidos (art. 812.º do CPC).'],
+    ['Propostas em carta fechada', 'É a modalidade-regra para imóveis; o valor a anunciar é de 85% do valor base (art. 816.º do CPC). As propostas são abertas na presença do juiz (art. 820.º do CPC) e os proponentes prestam caução de 5% do valor anunciado (art. 824.º do CPC).'],
+    ['Prazo para o pagamento', 'As diligências de pagamento devem fazer-se em três meses após a penhora, mas só depois de findo o prazo de reclamação de créditos (art. 796.º do CPC (n.º 1)).'],
     ['Extinção da execução', 'Em qualquer momento, o executado ou outra pessoa pode fazer cessar a execução pagando a dívida e as custas (art. 846.º do CPC). A execução extingue-se também depois dos pagamentos ou noutras situações previstas (art. 849.º do CPC).']
   ],
   regime: [
     ['Credores sem garantia real', 'Credores comuns não podem reclamar no concurso; devem propor a sua própria execução.'],
-    ['Reclamação espontânea', 'Os titulares de garantias reais que não tenham sido citados podem reclamar espontaneamente até à transmissão dos bens penhorados (art. 788.º, n.º 3, do CPC).']
+    ['Reclamação espontânea', 'Credores com garantia real que não tenham sido citados podem apresentar-se por iniciativa própria enquanto os bens não forem transmitidos (art. 788.º do CPC (n.º 3)).']
   ],
   esquema: { tipo: 'passos', itens: [
     ['Penhora', 'Arts. 735.º e seguintes do CPC.'],
@@ -26558,7 +26572,7 @@ GUIAS.pex.venda = {
     ['Graduação e pagamento', 'Arts. 791.º e 796.º do CPC.'],
     ['Extinção', 'Art. 849.º do CPC.']
   ] },
-  exemplo: ['Na execução movida por um fornecedor contra Joana, foi penhorado o apartamento dela, sobre o qual o Banco Lusitano tem uma hipoteca registada. O banco é citado. O que deve fazer e em que posição fica?', 'Como titular de garantia real sobre o bem penhorado, o banco pode reclamar o seu crédito em 15 dias após a citação, com base num título exequível (art. 788.º, n.ºs 1 e 2, do CPC). Na graduação, a hipoteca registada antes da penhora dá-lhe preferência sobre o exequente, que é um credor comum: o banco é pago primeiro pelo produto da venda.'],
+  exemplo: ['Na execução movida por um fornecedor contra Joana, foi penhorado o apartamento dela, sobre o qual o Banco Lusitano tem uma hipoteca registada. O banco é citado. O que deve fazer e em que posição fica?', 'Como titular de garantia real sobre o bem penhorado, o banco pode reclamar o seu crédito em 15 dias após a citação, com base num título exequível (art. 788.º do CPC (n.ºs 1 e 2)). Na graduação, a hipoteca registada antes da penhora dá-lhe preferência sobre o exequente, que é um credor comum: o banco é pago primeiro pelo produto da venda.'],
   erros: ['Admitir a reclamação de créditos por credores sem garantia real.', 'Esquecer que o valor anunciado na venda por propostas em carta fechada é 85% do valor base.', 'Pensar que o executado já não pode pôr fim à execução depois da penhora (art. 846.º do CPC).'],
   artigos: ['art. 786.º do CPC', 'art. 788.º do CPC', 'art. 791.º do CPC', 'art. 796.º do CPC', 'art. 811.º do CPC', 'art. 812.º do CPC', 'art. 816.º do CPC', 'art. 820.º do CPC', 'art. 824.º do CPC', 'art. 846.º do CPC', 'art. 849.º do CPC']
 };
@@ -26568,12 +26582,12 @@ GUIAS.pex.outras = {
   conceitos: [
     ['Entrega de coisa certa', 'O executado é citado para, em 20 dias, fazer a entrega ou deduzir embargos (art. 859.º do CPC). Pode opor-se pelos fundamentos dos arts. 729.º a 731.º e também com base em benfeitorias a que tenha direito (art. 860.º do CPC).'],
     ['Efetivação da entrega', 'Se o executado não entregar voluntariamente, aplicam-se as regras da penhora, com buscas e outras diligências necessárias (art. 861.º do CPC).'],
-    ['Prestação de facto positivo', 'Se o devedor não cumprir, o credor pode pedir que o facto seja prestado por terceiro, se o facto for fungível, e a indemnização moratória, ou a indemnização pelo dano sofrido, bem como a sanção pecuniária compulsória fixada (art. 868.º, n.º 1, do CPC).'],
+    ['Prestação de facto positivo', 'Se o devedor não cumprir, o credor pode pedir que o facto seja prestado por terceiro, se o facto for fungível, e a indemnização moratória, ou a indemnização pelo dano sofrido, bem como a sanção pecuniária compulsória fixada (art. 868.º do CPC (n.º 1)).'],
     ['Prestação de facto negativo', 'Se o devedor violar a obrigação de não fazer, o credor pode pedir que a violação seja verificada por perícia e que o juiz ordene a demolição da obra, a indemnização e o pagamento da sanção pecuniária compulsória (art. 876.º do CPC).'],
-    ['Injunção', 'Procedimento simplificado para obter um título executivo para dívidas pecuniárias emergentes de contratos. Se o requerido não se opuser, é aposta fórmula executória ao requerimento, que passa a ser título executivo e segue o processo sumário (art. 550.º, n.º 2, al. b), do CPC). Nos embargos, só podem invocar-se os meios de defesa não precludidos (art. 857.º do CPC).']
+    ['Injunção', 'Procedimento simplificado para obter um título executivo para dívidas pecuniárias emergentes de contratos. Se o requerido não se opuser, é aposta fórmula executória ao requerimento, que passa a ser título executivo e segue o processo sumário (art. 550.º do CPC (n.º 2, al. b))). Nos embargos, só podem invocar-se os meios de defesa não precludidos (art. 857.º do CPC).']
   ],
   regime: [
-    ['Benfeitorias', 'Se o exequente caucionar a quantia pedida a título de benfeitorias, o recebimento da oposição não suspende a execução (art. 860.º, n.º 2, do CPC).'],
+    ['Benfeitorias', 'Caucionando o exequente o valor reclamado a título de benfeitorias, a oposição recebida não paralisa a execução (art. 860.º do CPC (n.º 2)).'],
     ['Factos infungíveis', 'Quando o facto só pode ser prestado pelo devedor (por exemplo, um retrato por um pintor concreto), não há execução por terceiro: resta a indemnização e a sanção pecuniária compulsória.']
   ],
   esquema: { tipo: 'tabela', cab: ['Execução', 'Fim', 'Citação/prazo', 'Base'], linhas: [
@@ -26582,7 +26596,7 @@ GUIAS.pex.outras = {
     ['Prestação de facto positivo', 'Obter a realização de um facto', 'Prestação por outrem ou indemnização', 'art. 868.º do CPC'],
     ['Prestação de facto negativo', 'Desfazer o que não devia ser feito', 'Perícia, demolição e indemnização', 'art. 876.º do CPC']
   ] },
-  exemplo: ['Por sentença, Fábio foi condenado a demolir um muro que construiu no terreno do vizinho, em violação de uma servidão, e a pagar 50 euros por cada dia de atraso. Passados três meses, nada fez. O que pode o vizinho requerer?', 'Trata-se da violação de uma obrigação de não fazer (não construir sobre a servidão). O vizinho pode requerer que a violação seja verificada por perícia e que o juiz ordene a demolição do muro, a indemnização pelos prejuízos e o pagamento da sanção pecuniária compulsória já fixada (art. 876.º, n.º 1, do CPC). A demolição pode ser feita por terceiro, à custa de Fábio.'],
+  exemplo: ['Por sentença, Fábio foi condenado a demolir um muro que construiu no terreno do vizinho, em violação de uma servidão, e a pagar 50 euros por cada dia de atraso. Passados três meses, nada fez. O que pode o vizinho requerer?', 'Trata-se da violação de uma obrigação de não fazer (não construir sobre a servidão). O vizinho pode requerer que a violação seja verificada por perícia e que o juiz ordene a demolição do muro, a indemnização pelos prejuízos e o pagamento da sanção pecuniária compulsória já fixada (art. 876.º do CPC (n.º 1)). A demolição pode ser feita por terceiro, à custa de Fábio.'],
   erros: ['Aplicar à entrega de coisa certa as regras do concurso de credores.', 'Pedir a prestação por terceiro de um facto infungível.', 'Esquecer que a injunção com fórmula executória segue o processo sumário.'],
   artigos: ['art. 550.º do CPC', 'art. 857.º do CPC', 'art. 859.º do CPC', 'art. 860.º do CPC', 'art. 861.º do CPC', 'art. 868.º do CPC', 'art. 876.º do CPC']
 };
@@ -26596,7 +26610,7 @@ GUIAS.pex.titulo = {
   ideia: 'Sem título executivo não há execução: é o documento que dá ao credor a certeza bastante para avançar diretamente para a agressão do património do devedor, sem nova discussão sobre a existência do direito. A lista do art. 703.º do CPC é fechada. A primeira tarefa em qualquer caso prático é, por isso, identificar o título, verificar se é exequível naquele momento e perceber o que ele abrange. Do tipo de título dependem a forma do processo, os fundamentos dos embargos e até quem pode ser executado.',
   conceitos: [
     ['Espécies de título', 'Sentenças de condenação; documentos lavrados ou autenticados por notário (ou outra entidade habilitada) que constituam ou reconheçam obrigações, ou seja, que importem constituição ou reconhecimento de obrigação; títulos de crédito, mesmo meros quirógrafos; e documentos a que lei especial atribua força executiva (art. 703.º do CPC, n.º 1). O título abrange os juros de mora à taxa legal (n.º 2).'],
-    ['Sentença e recurso', 'A sentença só é título depois do trânsito em julgado, salvo se o recurso tiver efeito meramente devolutivo (art. 704.º, n.º 1). Na pendência do recurso, nem o exequente nem outro credor pode ser pago sem prestar caução (n.º 3); se a penhora atingir a casa onde o executado efetivamente vive, o juiz pode mandar aguardar a decisão definitiva antes da venda (n.º 4).'],
+    ['Sentença e recurso', 'A sentença só serve de título depois de transitar, a menos que o recurso tenha apenas efeito devolutivo (art. 704.º do CPC (n.º 1)). Enquanto o recurso pende, nenhum credor recebe sem prestar caução (n.º 3); e, se a penhora atingir a casa onde o executado efetivamente vive, o juiz pode ordenar que a venda espere pela decisão final (n.º 4).'],
     ['Condenação genérica', 'Se a liquidação não depender de simples cálculo aritmético, a sentença só é título depois de liquidada no processo declarativo (art. 704.º, n.º 6, e arts. 358.º a 360.º do CPC).'],
     ['Prestações futuras', 'Documentos autênticos ou autenticados em que se convencionem prestações futuras (como o mútuo bancário) só servem de título se se provar, por documento, que alguma prestação foi realizada em execução do negócio (art. 707.º).'],
     ['Quirógrafos', 'Título de crédito prescrito (por exemplo, um cheque cuja ação cambiária prescreveu) continua a valer como título se os factos da relação subjacente constarem do documento ou forem alegados no requerimento executivo (art. 703.º, n.º 1, alínea c)).'],
@@ -26661,7 +26675,7 @@ GUIAS.pex.comp = {
   ideia: 'A competência é o pressuposto mais testado nos exames de Processo Executivo, porque combina várias regras. A ordem de análise é sempre a mesma: primeiro, os tribunais portugueses podem executar? Depois, que juízo é materialmente competente (havendo juízo de execução na comarca, é esse)? Por fim, que comarca é territorialmente competente, consoante o título seja uma sentença portuguesa, uma dívida com garantia real ou outro título.',
   conceitos: [
     ['Competência material', 'Onde existam juízos de execução, são eles os competentes para as execuções cíveis, qualquer que seja o valor (Lei de Organização do Sistema Judiciário). Só na sua falta é competente o juízo local ou central cível, consoante o valor.'],
-    ['Execução de sentença portuguesa', 'O requerimento executivo é apresentado no processo em que a decisão foi proferida, correndo a execução nos próprios autos (art. 85.º do CPC, n.º 1). Se for competente um juízo de execução, é-lhe remetida cópia da sentença, do requerimento e dos documentos (n.º 2).'],
+    ['Execução de sentença portuguesa', 'O requerimento é apresentado no processo onde foi proferida a decisão, e a execução corre nesses autos (art. 85.º do CPC (n.º 1)). Havendo juízo de execução competente, envia-se-lhe cópia da sentença, do requerimento e dos documentos (n.º 2).'],
     ['Regra territorial geral', 'Em princípio, executa-se onde o executado tem domicílio; o exequente pode escolher o lugar do cumprimento se o executado for pessoa coletiva, ou se exequente e executado tiverem domicílio na mesma área metropolitana de Lisboa ou do Porto (art. 89.º, n.º 1).'],
     ['Garantia real e entrega de coisa', 'Na execução por dívida com garantia real é competente o tribunal da situação dos bens onerados; na entrega de coisa certa, o do lugar onde a coisa se encontra (art. 89.º, n.º 2).'],
     ['Executado sem domicílio em Portugal', 'É competente o tribunal da situação dos bens (art. 89.º, n.º 3). Os tribunais portugueses são exclusivamente competentes para execuções sobre imóveis situados em Portugal (art. 63.º, alínea d), do CPC).']
@@ -26710,7 +26724,7 @@ GUIAS.pex.legit = {
   ] },
   exemplo: ['Pedro deve 45.000 € ao Banco Sigma por mútuo em escritura pública. Os pais de Pedro hipotecaram, na mesma escritura, um apartamento seu em garantia. O banco executa Pedro, a mulher deste (que não interveio no contrato) e os pais, com requerimento assinado por solicitador. Avalie a legitimidade e o patrocínio.',
     'Pedro, como devedor no título, é parte legítima (art. 53.º do CPC, n.º 1). Os pais, como terceiros donos do bem hipotecado, também o são, porque o banco quer executar a garantia (art. 54.º, n.º 2). A mulher de Pedro não figura no título: é parte ilegítima, podendo a comunicabilidade da dívida ser discutida apenas pelo incidente do art. 741.º, que pressupõe a execução movida só contra Pedro.',
-    'Sendo o valor superior à alçada da Relação (30.000 €), o patrocínio de advogado é obrigatório (art. 58.º, n.º 1). O requerimento subscrito por solicitador não cumpre esta exigência; o vício é sanável, devendo o exequente ser convidado a constituir advogado.'],
+    'Ultrapassando a alçada da Relação (30 000 euros), a causa exige advogado (art. 58.º do CPC (n.º 1)). O requerimento assinado por solicitador não satisfaz essa exigência; a falha é sanável, devendo o exequente ser convidado a constituir advogado.'],
   erros: [
     'Demandar o cônjuge que não figura no título, em vez de usar o art. 741.º.',
     'Esquecer que o terceiro dono do bem hipotecado pode ser executado diretamente.',
@@ -26723,11 +26737,11 @@ GUIAS.pex.conj = {
   sub: 'Execução e cônjuges: penhora de bens comuns e separação de bens, comunicabilidade da dívida invocada pelo exequente ou pelo executado, e o caso das sentenças.',
   ideia: 'Quando só um dos cônjuges é executado, a pergunta é: que bens podem ser penhorados? Primeiro, os bens próprios do executado e a sua meação nos bens comuns. Se se penhorarem bens comuns, o cônjuge é citado para pedir a separação de bens. E se a dívida for, na realidade, comum? O CPC permite discuti-lo na própria execução, mas só se o título não for uma sentença: aí, quem quisesse vincular o outro cônjuge devia tê-lo trazido à ação declarativa.',
   conceitos: [
-    ['Penhora de bens comuns', 'Em execução contra um só cônjuge, se forem penhorados bens comuns por falta de bens próprios suficientes, o outro cônjuge é citado para, em 20 dias, requerer a separação de bens ou provar que ela já foi pedida; caso contrário, a execução prossegue sobre os bens comuns (art. 740.º do CPC, n.º 1). Requerida a separação, a execução suspende-se até à partilha (n.º 2).'],
-    ['Comunicabilidade alegada pelo exequente', 'Se o título não for uma sentença, o exequente pode sustentar, com fundamentos, que a dívida é comum, no requerimento executivo ou até ao início das diligências de venda (art. 741.º, n.º 1). O cônjuge é citado para, em 20 dias, declarar se aceita a comunicabilidade; se nada disser, a dívida considera-se comum (n.º 2).'],
-    ['Comunicabilidade alegada pelo executado', 'Penhorados bens próprios do executado, pode este, na oposição à penhora, alegar que a dívida (de título diverso de sentença) é comum e indicar os bens comuns penhoráveis (art. 742.º, n.º 1).'],
-    ['Dívidas comuns', 'São da responsabilidade de ambos as dívidas previstas no art. 1691.º do CC, como as contraídas por um dos cônjuges para ocorrer aos encargos normais da vida familiar ou em proveito comum do casal, nos limites dos seus poderes de administração.'],
-    ['Citação do cônjuge após a penhora', 'O cônjuge é citado se a penhora recair sobre imóveis ou estabelecimento que o executado não possa alienar livremente, ou no caso do art. 740.º (art. 786.º, n.º 1, alínea a)).']
+    ['Penhora de bens comuns', 'Executado só um dos cônjuges e apreendidos bens comuns por falta de bens próprios bastantes, o outro é chamado a, em vinte dias, pedir a separação ou mostrar que já a pediu; se nada fizer, a execução continua sobre esses bens (art. 740.º do CPC (n.º 1)). Pedida a separação, tudo fica parado até à partilha (n.º 2).'],
+    ['Comunicabilidade alegada pelo exequente', 'Quando o título não seja sentença, o exequente pode afirmar, com fundamentação, que a dívida é de ambos, fazendo-o no requerimento executivo ou até começarem as diligências de venda (art. 741.º do CPC (n.º 1)). O cônjuge tem vinte dias para dizer se aceita; o silêncio vale como aceitação (n.º 2).'],
+    ['Comunicabilidade alegada pelo executado', 'Se forem apreendidos bens próprios, o executado pode, ao opor-se à penhora, sustentar que a dívida (titulada por documento que não seja sentença) é do casal, indicando os bens comuns a penhorar (art. 742.º do CPC (n.º 1)).'],
+    ['Dívidas comuns', 'O art. 1691.º do CC indica as dívidas que vinculam ambos os cônjuges — por exemplo, as assumidas por um deles para as despesas correntes da família ou em benefício do casal, dentro dos seus poderes de administração.'],
+    ['Citação do cônjuge após a penhora', 'O cônjuge é chamado se a penhora incidir sobre imóveis ou estabelecimento que o executado não possa alienar sozinho, ou na situação do art. 740.º (art. 786.º do CPC (n.º 1, alínea a))).']
   ],
   regime: [
     ['Título judicial', 'Se o título for uma sentença condenatória só contra um dos cônjuges, não é possível usar os arts. 741.º e 742.º: a comunicabilidade devia ter sido discutida na ação declarativa, chamando o outro cônjuge, por exemplo por intervenção principal, para ficar abrangido pelo caso julgado.', ''],
@@ -26741,7 +26755,7 @@ GUIAS.pex.conj = {
   ] },
   exemplo: ['Raquel, casada com Saul em comunhão de adquiridos, emitiu um cheque de 4.000 € para pagar eletrodomésticos para a casa de família. O cheque não teve provisão. A loja quer, desde o início da execução, que respondam os bens comuns e, se preciso, os de Saul. Como deve proceder?',
     'O título é extrajudicial (o cheque), e a dívida foi contraída para os encargos normais da vida familiar, o que a torna comum (art. 1691.º do CC, n.º 1, alínea b)).',
-    'A loja pode executar só Raquel, alegando fundamentadamente no requerimento executivo que a dívida é comum (art. 741.º do CPC, n.º 1). Saul é citado para, em 20 dias, aceitar ou não a comunicabilidade; se nada disser, a dívida é considerada comum (n.º 2) e a execução pode prosseguir sobre os bens comuns e, subsidiariamente, sobre os bens próprios de Saul (art. 1695.º do CC, n.º 1).'],
+    'A loja pode executar só Raquel, sustentando com fundamentos, no requerimento executivo, que a dívida é do casal (art. 741.º do CPC (n.º 1)). Saul terá vinte dias para aceitar ou recusar essa qualificação; calando-se, a dívida tem-se por comum (n.º 2), e a execução pode atingir os bens comuns e, em falta deles, os bens próprios de Saul (art. 1695.º do CC (n.º 1)).'],
   erros: [
     'Usar o art. 741.º quando o título é uma sentença.',
     'Pensar que a falta de resposta do cônjuge torna a dívida própria do executado.',
@@ -26800,7 +26814,7 @@ GUIAS.pex.defesa = {
   regime: [
     ['Preclusão', 'Contra sentença, não podem invocar-se em embargos factos que já existiam e podiam ter sido alegados na ação declarativa: o caso julgado preclude-os. Só os factos posteriores ao encerramento da discussão são admitidos (art. 729.º, alínea g)).', ''],
     ['Procedência dos embargos e venda', 'Se os embargos ou a oposição à penhora forem julgados procedentes depois da venda, esta fica sem efeito, salvo se a procedência for parcial e compatível com a subsistência da venda (art. 839.º, n.º 1, alínea a)).', ''],
-    ['Compra não registada contra penhora registada', 'Quem comprou o bem ao executado antes da penhora, sem registar, pode embargar de terceiro. Segundo o conceito restrito de terceiros para efeitos de registo, fixado em jurisprudência uniformizada do STJ, o exequente que penhora não é terceiro em relação ao comprador, porque a transmissão já se dera por mero efeito do contrato (art. 408.º do CC, n.º 1); os embargos procedem.', 'A posição contrária, que tem em vista a oponibilidade decorrente do registo (art. 5.º do Código do Registo Predial), deve ser referida e discutida.']
+    ['Compra não registada contra penhora registada', 'Quem comprou o bem ao executado antes da penhora, sem registar, pode embargar de terceiro. Segundo o conceito restrito de terceiros para efeitos de registo, fixado em jurisprudência uniformizada do STJ, o exequente que penhora não é terceiro em relação ao comprador, porque o domínio já tinha passado para o comprador com o simples acordo (art. 408.º do CC (n.º 1)); os embargos procedem.', 'A posição contrária, que tem em vista a oponibilidade decorrente do registo (art. 5.º do CRPred), deve ser referida e discutida.']
   ],
   esquema: { tipo: 'tabela', cab: ['Meio', 'Quem', 'Prazo', 'Ataca'], linhas: [
     ['Embargos de executado', 'Executado', '20 dias após a citação (art. 728.º)', 'A execução (título, obrigação, pressupostos)'],
@@ -26823,7 +26837,7 @@ GUIAS.pex.concurso = {
   sub: 'Citações após a penhora, reclamação de créditos (garantia real e título), credor sem título, graduação (incluindo créditos do Estado e direito de retenção), extinção e renovação da execução.',
   ideia: 'A execução portuguesa é um concurso limitado: não entram todos os credores do executado, mas apenas os que têm garantia real sobre os bens penhorados e título executivo. Concluída a penhora, são citados o cônjuge (quando necessário), os credores com garantia real e as entidades públicas, que podem reclamar os seus créditos. Os créditos são depois verificados e graduados segundo as regras do direito substantivo.',
   conceitos: [
-    ['Citações', 'Concluída a penhora, são citados o cônjuge do executado (nos casos do art. 786.º, n.º 1, alínea a)), os credores com direito real de garantia registado ou conhecido sobre os bens penhorados (alínea b)), e ainda a Fazenda Nacional e a Segurança Social (n.º 2).'],
+    ['Citações', 'Depois da penhora, chamam-se o cônjuge (nas situações do art. 786.º do CPC (n.º 1, alínea a))), os credores com garantia real inscrita ou conhecida sobre os bens (alínea b)) e ainda o Fisco e a Segurança Social (n.º 2).'],
     ['Requisitos da reclamação', 'Só pode reclamar o credor com garantia real sobre os bens penhorados (art. 788.º, n.º 1), munido de título exequível, em 15 dias a contar da citação (n.º 2). O crédito não precisa de estar vencido.'],
     ['Credor sem título', 'Pode pedir que a graduação aguarde a obtenção do título; o executado é notificado para, em 10 dias, se pronunciar sobre o crédito; se o reconhecer (ou nada disser, nos termos legais), forma-se o título; se o negar, o credor tem de propor ação declarativa (art. 792.º).'],
     ['Direito de retenção', 'Quem detém a coisa e tem um crédito resultante de despesas com ela (por exemplo, o mecânico que a reparou) goza de direito de retenção (art. 754.º do CC), que é uma garantia real: a penhora pode fazer-se, mas o retentor é citado e reclama com preferência.'],
@@ -26850,6 +26864,665 @@ GUIAS.pex.concurso = {
     'Graduar a hipoteca antes do privilégio imobiliário especial do IMI.'
   ],
   artigos: ['art. 744.º do CC', 'art. 751.º do CC', 'art. 754.º do CC', 'art. 786.º do CPC', 'art. 788.º do CPC', 'art. 792.º do CPC', 'art. 850.º do CPC']
+};
+
+/* Matéria aprofundada — Processo Executivo (1): pressupostos, título, obrigação exequenda, competência, legitimidade, formas e tramitação, cônjuges. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.pex = GUIAS.pex || {};
+
+if (GUIAS.pex.geral) GUIAS.pex.geral.aprof = {
+  enq: [
+    'A ação executiva não serve para discutir quem tem razão: parte de um direito já documentado e procura obter, com a força do tribunal, aquilo que o devedor não fez voluntariamente. Por isso, a sua porta de entrada é o título executivo, e o seu objeto é uma obrigação que tem de estar em condições de ser cobrada já.',
+    'Ao estudar a execução, convém ter presentes três ideias: só há execução com título; a obrigação tem de ser certa, exigível e líquida; e o processo é conduzido, em grande parte, pelo agente de execução, ficando o juiz com funções de controlo e de decisão dos litígios que surjam (embargos, oposição à penhora, reclamações).'
+  ],
+  sec: [
+    ['Pressupostos específicos', [
+      'Além dos pressupostos processuais gerais (personalidade, capacidade, legitimidade, competência, patrocínio), a execução exige dois pressupostos próprios. O formal é o título: o documento a que a lei reconhece força para fundar a execução (art. 703.º do CPC). O material é a própria obrigação, que deve apresentar-se certa, exigível e líquida; se o título não a mostra assim, a execução começa pelas diligências destinadas a completá-la (art. 713.º do CPC).',
+      'O título fixa o fim e os limites da execução: determina quem pode executar e contra quem (art. 53.º do CPC), o que se pode pedir e até onde vai a responsabilidade do executado. Estende-se, ainda, aos juros moratórios à taxa legal sobre a quantia nele inscrita (art. 703.º do CPC (n.º 2)).'
+    ]],
+    ['Fins da execução', [
+      'O objetivo varia com a obrigação em dívida: cobrar dinheiro, obter uma coisa determinada ou conseguir que algo seja feito (ou desfeito). A primeira é a mais estudada e serve de modelo às restantes, às quais se aplicam supletivamente as suas regras (art. 551.º do CPC).',
+      'Ao processo executivo aplicam-se subsidiariamente as normas do processo declarativo compatíveis com a sua natureza (art. 551.º do CPC (n.º 1)). O raciocínio do aluno deve, por isso, partir sempre das normas específicas da execução e só depois recorrer ao regime geral.'
+    ]],
+    ['Agente de execução e juiz', [
+      'O agente de execução é escolhido pelo exequente a partir de uma lista oficial; na falta de escolha, é designado pela secretaria (art. 720.º do CPC). Cabe-lhe praticar a generalidade das diligências: citações, penhoras, vendas, pagamentos. O juiz intervém no despacho liminar, quando haja lugar a ele, nos apensos declarativos e na resolução de reclamações contra atos do agente de execução.'
+    ]]
+  ],
+  contr: [
+    ['O título é condição necessária e suficiente da execução?', [
+      'É necessária: sem título não há execução. Mas não é suficiente: o título faz presumir a existência da obrigação, sem a provar de forma definitiva, e o executado pode demonstrar, nos embargos, que ela não existe ou se extinguiu. A doutrina fala, por isso, de uma presunção de existência do direito, mais forte nos títulos judiciais (em que a discussão já ocorreu) do que nos extrajudiciais.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Ana tem um contrato de mútuo celebrado por simples documento particular, sem reconhecimento de assinaturas. Pode executar o devedor?',
+      ['Em princípio não. O documento particular simples deixou de ser título executivo; só valem os documentos exarados ou autenticados por entidade competente (art. 703.º do CPC (n.º 1, alínea b))). Ana terá de propor ação declarativa ou, sendo o caso, recorrer à injunção.']],
+    ['Intermédio', 'Uma sentença condena Bruno a pagar 10 000 euros. Pode o credor pedir também juros de mora?',
+      ['Sim: o título abrange os juros moratórios à taxa legal da obrigação nele inscrita (art. 703.º do CPC (n.º 2)). Se continuarem a vencer-se, são liquidados a final pelo agente de execução (art. 716.º do CPC (n.º 2)).']],
+    ['Exame', 'Carla executa um contrato de compra e venda autenticado em que Diogo se obrigou a pagar o preço «após a entrega do imóvel». Que deve Carla fazer no requerimento executivo?',
+      ['A obrigação depende de uma prestação da credora (a entrega). Carla tem de alegar e provar documentalmente, no próprio requerimento, que entregou ou ofereceu a entrega do imóvel (art. 715.º do CPC (n.º 1)); não sendo possível a prova documental, produz-se prova sumária antes de seguir a execução.',
+        'Nesta hipótese, não é aplicável a forma sumária (art. 550.º do CPC (n.º 3, alínea a))). O juiz apreciará a questão no despacho liminar, podendo indeferir se faltar a prova da contraprestação.']]
+  ],
+  metodo: [
+    ['Há título?', 'Art. 703.º do CPC.'],
+    ['A obrigação é certa, exigível e líquida?', 'Arts. 713.º a 716.º do CPC.'],
+    ['Quem são as partes?', 'Art. 53.º do CPC.'],
+    ['Que fim tem a execução?', 'Quantia certa, entrega de coisa ou prestação de facto.'],
+    ['Quem pratica cada ato?', 'Agente de execução ou juiz.']
+  ],
+  sintese: [
+    'Sem título não há execução.',
+    'Obrigação certa, exigível e líquida.',
+    'O título define partes, objeto e limites.',
+    'Juros de mora à taxa legal abrangidos.',
+    'Agente de execução conduz; juiz controla.'
+  ]
+};
+
+if (GUIAS.pex.titulo) GUIAS.pex.titulo.aprof = {
+  enq: [
+    'O elenco dos títulos executivos é taxativo: só há os que a lei prevê (art. 703.º do CPC). São quatro as categorias: sentenças condenatórias; documentos exarados ou autenticados por entidade competente que importem constituição ou reconhecimento de obrigação; títulos de crédito, mesmo como meros quirógrafos; e documentos a que lei especial confira força executiva.'
+  ],
+  sec: [
+    ['Sentenças', [
+      'É título a sentença condenatória, entendida em sentido amplo, abrangendo despachos e decisões arbitrais que condenem em prestação. A sentença só pode ser executada após o trânsito em julgado, salvo se o recurso tiver efeito meramente devolutivo (art. 704.º do CPC (n.º 1)). Executada na pendência de recurso, a execução ajusta-se ao que vier a ser decidido a final (n.º 2).',
+      'A sentença proferida por tribunal português executa-se, em regra, no próprio processo em que foi proferida, com tramitação autónoma (art. 85.º do CPC; art. 626.º do CPC).'
+    ]],
+    ['Documentos autênticos e autenticados', [
+      'Valem como título os documentos lavrados ou autenticados por notário ou outra entidade com competência para tal, que constituam ou reconheçam obrigações (art. 703.º do CPC (n.º 1, alínea b))). Se o documento previr prestações ou obrigações futuras, a execução exige prova documental, conforme as cláusulas do próprio título, de que alguma prestação foi realizada em cumprimento do negócio (art. 707.º do CPC). É o caso típico da abertura de crédito garantida por hipoteca.'
+    ]],
+    ['Títulos de crédito e documentos com força executiva especial', [
+      'Letras, livranças e cheques são títulos executivos. Mesmo prescrita a obrigação cambiária, podem valer como quirógrafos (simples documentos da dívida), desde que a relação subjacente conste do próprio documento ou seja alegada no requerimento executivo (art. 703.º do CPC (n.º 1, alínea c))).',
+      'Por disposição especial, têm força executiva, entre outros, o requerimento de injunção ao qual foi aposta fórmula executória, as atas de assembleia de condóminos que fixem contribuições devidas e certos documentos emitidos por entidades públicas (art. 703.º do CPC (n.º 1, alínea d))).'
+    ]]
+  ],
+  contr: [
+    ['A eliminação do documento particular como título violou a confiança dos credores?', [
+      'A reforma de 2013 retirou força executiva aos documentos particulares assinados pelo devedor. O Tribunal Constitucional julgou inconstitucional a aplicação dessa regra a documentos anteriores à entrada em vigor do novo Código, por ofensa da confiança legítima de quem os tinha celebrado contando com a sua exequibilidade. Para documentos posteriores, a solução é pacífica.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um cheque sem provisão foi apresentado a pagamento fora do prazo. Ainda serve de título?',
+      ['Sim, como quirógrafo, se a causa da dívida constar do cheque ou for alegada no requerimento executivo (art. 703.º do CPC (n.º 1, alínea c))).']],
+    ['Intermédio', 'Um banco abre a Eva um crédito até 100 000 euros, por escritura com hipoteca. Para executar, basta a escritura?',
+      ['Não. A escritura prevê obrigações futuras; o banco tem de provar por documento, em conformidade com o título, que entregou quantias a Eva (art. 707.º do CPC), por exemplo com os extratos de movimentação da conta.']],
+    ['Exame', 'Fábio foi condenado em primeira instância a pagar 50 000 euros e recorreu. O recurso tem efeito meramente devolutivo. O credor executa, e a Relação revoga depois a sentença. Analise.',
+      ['A sentença podia ser executada, porque o recurso tinha efeito meramente devolutivo (art. 704.º do CPC (n.º 1)). Contudo, a execução fica dependente do resultado final.',
+        'Caindo a sentença em recurso, a execução cessa ou ajusta-se ao que ficou decidido em definitivo, mediante junção de certidão (art. 704.º do CPC (n.º 2)). O credor deve restituir o que eventualmente recebeu, podendo responder pelos danos causados, e o executado deve acautelar-se, se possível, requerendo a prestação de caução.']]
+  ],
+  metodo: [
+    ['Que categoria de título?', 'Art. 703.º do CPC.'],
+    ['Sentença: transitou ou o recurso é devolutivo?', 'Art. 704.º do CPC.'],
+    ['Documento: prevê obrigações futuras?', 'Art. 707.º do CPC.'],
+    ['Título de crédito prescrito?', 'Quirógrafo com causa alegada.'],
+    ['Há lei especial?', 'Injunção, atas de condomínio, etc.']
+  ],
+  sintese: [
+    'Elenco taxativo de títulos.',
+    'Sentença: trânsito ou recurso devolutivo.',
+    'Documento particular simples já não é título.',
+    'Obrigações futuras exigem prova documental da prestação.',
+    'Títulos de crédito valem como quirógrafos.'
+  ]
+};
+
+if (GUIAS.pex.obrig) GUIAS.pex.obrig.aprof = {
+  enq: [
+    'A execução só pode avançar sobre uma obrigação pronta a ser cobrada. A lei exige que seja certa (determinada quanto ao objeto), exigível (vencida e não dependente de condição ou contraprestação por cumprir) e líquida (determinada quanto ao montante). Se o título não o demonstrar, a execução começa por diligências destinadas a completar esses requisitos (art. 713.º do CPC).'
+  ],
+  sec: [
+    ['Certeza', [
+      'A obrigação é incerta quando a prestação ainda não está concretizada, como nas obrigações alternativas ou genéricas de escolha não feita. Cabendo a escolha ao devedor, este é notificado para a fazer; se não a fizer, a escolha passa ao credor (art. 714.º do CPC).'
+    ]],
+    ['Exigibilidade', [
+      'A obrigação não é exigível se não estiver vencida, se depender de condição suspensiva ainda não verificada ou de uma prestação do credor ou de terceiro. Nestes últimos casos, o exequente deve alegar e provar documentalmente, logo no requerimento executivo, a verificação da condição ou a realização ou oferta da prestação (art. 715.º do CPC (n.º 1)).',
+      'Nas obrigações sem prazo, o vencimento depende de interpelação (art. 805.º do CC (n.º 1)). Nesse caso, a citação do executado vale como interpelação, pelo que a falta de interpelação anterior não impede a execução, embora possa ter consequências quanto aos juros e às custas.'
+    ]],
+    ['Liquidez', [
+      'Sendo ilíquida a quantia, o exequente discrimina no requerimento as parcelas que entende devidas e termina com um montante determinado (art. 716.º do CPC (n.º 1)). Quando bastam contas, o cálculo vai no próprio requerimento; os juros que se continuem a vencer são apurados no fim pelo agente de execução (n.º 2).',
+      'Quando a liquidação exigir mais do que contas, o executado é citado para a contestar, seguindo-se um incidente com prova; e, se a sentença for ilíquida e a liquidação não depender de simples cálculo, ela deve, em regra, ser feita no processo declarativo, através do incidente próprio, antes da execução.'
+    ]]
+  ],
+  contr: [
+    ['A citação vale como interpelação nas obrigações puras?', [
+      'A posição dominante admite que a citação para a execução equivale à interpelação, pelo que a execução de obrigação sem prazo não é rejeitada por falta de interpelação prévia; os juros moratórios só contam desde a citação. Outra leitura exige a interpelação antes da execução, sob pena de inexigibilidade. A primeira solução tem sido a mais aceite, por economia processual.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O contrato prevê que o devedor entregue «um carro ou 15 000 euros, à sua escolha». Como se torna certa a obrigação?',
+      ['O executado é notificado para escolher; se não o fizer no prazo, a escolha passa ao exequente (art. 714.º do CPC).']],
+    ['Intermédio', 'Gil executa uma dívida de capital acrescida de juros que continuam a vencer-se. Como se liquidam os juros?',
+      ['Gil indica no requerimento os juros vencidos até à data; os vincendos são liquidados a final pelo agente de execução (art. 716.º do CPC (n.º 2)).']],
+    ['Exame', 'Helena executa uma escritura em que Ivo se obrigou a pagar 20 000 euros «se for aprovado o loteamento». Helena junta apenas a escritura. Que decisão deve o juiz tomar?',
+      ['A obrigação está sujeita a condição suspensiva. Helena tinha de alegar e provar documentalmente, no requerimento executivo, a verificação da condição (art. 715.º do CPC (n.º 1)).',
+        'Não o tendo feito, a obrigação não se mostra exigível em face do título. O juiz deve convidar a exequente a suprir a falta, juntando o documento da aprovação; não sendo suprida, indefere o requerimento executivo (art. 726.º do CPC). A forma sumária nunca seria aplicável (art. 550.º do CPC (n.º 3, alínea a))).']]
+  ],
+  metodo: [
+    ['É certa?', 'Art. 714.º do CPC.'],
+    ['É exigível?', 'Prazo, condição, contraprestação (art. 715.º do CPC).'],
+    ['É líquida?', 'Art. 716.º do CPC.'],
+    ['O título mostra os três requisitos?', 'Senão, fase introdutória.'],
+    ['Que consequência para a forma?', 'Art. 550.º do CPC (n.º 3).']
+  ],
+  sintese: [
+    'Certeza, exigibilidade e liquidez.',
+    'Escolha pelo devedor; omissa, passa ao credor.',
+    'Condição e contraprestação provadas no requerimento.',
+    'Liquidação por cálculo no requerimento; juros vincendos a final.',
+    'Sem estes requisitos, não há forma sumária.'
+  ]
+};
+
+if (GUIAS.pex.comp) GUIAS.pex.comp.aprof = {
+  enq: [
+    'A competência para a execução segue regras próprias. A pergunta decisiva é: a execução funda-se em sentença de tribunal português ou noutro título? No primeiro caso, corre no próprio processo; no segundo, aplicam-se as regras gerais de competência territorial da execução e as normas de organização judiciária quanto aos juízos de execução.'
+  ],
+  sec: [
+    ['Execução de sentença', [
+      'A decisão proferida por tribunal português executa-se no processo em que foi proferida: o requerimento executivo é apresentado nesse processo e a execução corre nos próprios autos, com tramitação autónoma, salvo se o processo tiver subido em recurso, caso em que corre no traslado (art. 85.º do CPC (n.º 1)). Se existir juízo de execução competente, os autos podem ser remetidos para lá.',
+      'A execução fundada em sentença estrangeira, depois de revista e confirmada, segue as regras do art. 86.º do CPC (art. 90.º do CPC).'
+    ]],
+    ['Execução de outros títulos', [
+      'Regra geral, a execução corre onde o executado tem domicílio (art. 89.º do CPC (n.º 1)). Há opção pelo lugar onde a obrigação devia ser cumprida em duas situações: executado pessoa coletiva, ou exequente e executado ambos domiciliados na mesma área metropolitana (Lisboa ou Porto).',
+      'Se se pretende a entrega de uma coisa, ou se a dívida tem garantia real, o foro é o do local da coisa ou dos bens dados em garantia (art. 89.º do CPC (n.º 2)).'
+    ]],
+    ['Competência material', [
+      'Nas comarcas onde existam juízos de execução, cabe-lhes a tramitação das execuções cíveis, salvo as que a lei atribua a outros juízos (por exemplo, juízos de família e menores ou do trabalho, quanto às decisões que proferem). Onde não existam, a competência cabe aos juízos locais ou centrais cíveis, consoante o valor.'
+    ]]
+  ],
+  contr: [
+    ['A incompetência territorial na execução é de conhecimento oficioso?', [
+      'A lei manda o tribunal conhecer oficiosamente da incompetência territorial nas execuções abrangidas pelo art. 85.º do CPC (n.º 1) e pela regra do domicílio e pela dos bens onerados do art. 89.º do CPC, sempre que os autos o revelem (art. 104.º do CPC (n.º 1, alínea a))). A razão está na proteção do executado, que muitas vezes só é ouvido depois da penhora. Discute-se o alcance de pactos de foro celebrados pelas partes e a situação da opção do exequente pelo lugar do cumprimento, que não consta daquela enumeração.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'João, residente em Braga, assinou uma escritura de dívida a favor de um banco de Lisboa. Onde se instaura a execução?',
+      ['Em regra, no tribunal do domicílio do executado, em Braga (art. 89.º do CPC (n.º 1)).']],
+    ['Intermédio', 'A dívida está garantida por hipoteca sobre um imóvel em Faro, e o devedor vive em Coimbra. Que tribunal é competente?',
+      ['O do lugar onde se situam os bens onerados, Faro (art. 89.º do CPC (n.º 2)).']],
+    ['Exame', 'Kátia obteve sentença do juízo central cível do Porto contra Luís, que vive em Viseu. Onde deve executar?',
+      ['A sentença de tribunal português executa-se no processo em que foi proferida, correndo nos próprios autos com tramitação autónoma (art. 85.º do CPC (n.º 1)). O domicílio do executado é irrelevante.',
+        'Se existir juízo de execução com competência na área, o processo é remetido a esse juízo, nos termos da lei de organização judiciária. Kátia apresenta o requerimento executivo no processo declarativo, nos termos do art. 626.º do CPC.']]
+  ],
+  metodo: [
+    ['O título é sentença portuguesa?', 'Art. 85.º do CPC.'],
+    ['Outro título: domicílio do executado', 'Art. 89.º do CPC (n.º 1).'],
+    ['Há garantia real ou entrega de coisa?', 'Art. 89.º do CPC (n.º 2).'],
+    ['Há juízo de execução?', 'Organização judiciária.'],
+    ['Sentença estrangeira?', 'Art. 90.º do CPC.']
+  ],
+  sintese: [
+    'Sentença portuguesa: execução nos próprios autos.',
+    'Outros títulos: domicílio do executado.',
+    'Opção pelo lugar do cumprimento em certos casos.',
+    'Garantia real: lugar dos bens.',
+    'Juízos de execução onde existam.'
+  ]
+};
+
+if (GUIAS.pex.legit) GUIAS.pex.legit.aprof = {
+  enq: [
+    'Na execução, a legitimidade afere-se pelo título: é parte legítima como exequente quem nele figura como credor, e como executado quem nele surge como devedor (art. 53.º do CPC (n.º 1)). Esta regra formal tem desvios importantes: a sucessão, a dívida com garantia real sobre bens de terceiro e os títulos ao portador.'
+  ],
+  sec: [
+    ['Regra e desvios', [
+      'Se o título for ao portador, executa quem o detiver (art. 53.º do CPC (n.º 2)). Havendo sucessão no direito ou na obrigação, a execução corre entre os sucessores, devendo o exequente alegar no requerimento os factos constitutivos da sucessão (art. 54.º do CPC (n.º 1)).',
+      'Quando a garantia real incide sobre bens de outra pessoa, o credor que a queira acionar executa diretamente esse terceiro, podendo juntar logo o devedor (art. 54.º do CPC (n.º 2)); se só o terceiro tiver sido executado e os bens onerados não chegarem, a execução pode prosseguir, no mesmo processo, contra o devedor (n.º 3). O terceiro dono do bem onerado responde apenas com esse bem.'
+    ]],
+    ['Litisconsórcio e coligação', [
+      'Podem ser demandados conjuntamente vários devedores no mesmo título, e o exequente pode cumular execuções contra o mesmo devedor ou coligar-se com outros credores, desde que se verifiquem os requisitos legais (identidade de fim, compatibilidade das formas, competência).'
+    ]],
+    ['Patrocínio obrigatório', [
+      'Advogado é indispensável quando a execução ultrapassa a alçada da Relação, e ainda quando ultrapassa a da primeira instância e surja nela algum procedimento com tramitação declarativa (art. 58.º do CPC (n.º 1)). Nos apensos declarativos (embargos, reclamação de créditos), vale a regra do processo declarativo segundo o respetivo valor.'
+    ]]
+  ],
+  contr: [
+    ['O fiador que não assinou o título pode ser executado?', [
+      'Não. A legitimidade executiva depende de o executado figurar no título como devedor; o fiador que não subscreveu o documento não pode ser executado com base nele, ainda que a fiança resulte de outro documento sem força executiva. O credor teria de obter título contra ele, por exemplo através de ação declarativa.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O credor de uma escritura de dívida morreu. Quem pode executar?',
+      ['Os seus herdeiros, alegando no requerimento executivo os factos da sucessão (art. 54.º do CPC (n.º 1)).']],
+    ['Intermédio', 'Marco hipotecou a sua casa para garantir uma dívida do irmão. A dívida não é paga. Contra quem segue a execução?',
+      ['O credor pode executar diretamente Marco, enquanto dono do bem onerado, para fazer valer a hipoteca; Marco responde só com a casa. Pode também demandar desde logo o irmão devedor (art. 54.º do CPC (n.º 2)).']],
+    ['Exame', 'Numa execução de 40 000 euros fundada em escritura, o executado deduz embargos sem advogado. Analise.',
+      ['Com 40 000 euros, a causa ultrapassa a alçada da Relação (30 000 euros), o que torna o advogado indispensável (art. 58.º do CPC (n.º 1)).',
+        'Os embargos são um apenso declarativo do mesmo valor, sendo também obrigatória a constituição de advogado. A falta de patrocínio deve ser suprida mediante notificação para constituir mandatário; não o fazendo, os embargos ficam sem efeito, prosseguindo a execução.']]
+  ],
+  metodo: [
+    ['Quem consta do título?', 'Art. 53.º do CPC.'],
+    ['Houve sucessão?', 'Art. 54.º do CPC (n.º 1).'],
+    ['Há bens de terceiro onerados?', 'Art. 54.º do CPC (n.os 2 e 3).'],
+    ['Pluralidade de partes?', 'Litisconsórcio e coligação.'],
+    ['É obrigatório advogado?', 'Art. 58.º do CPC.']
+  ],
+  sintese: [
+    'Legitimidade pelo título.',
+    'Título ao portador: o portador executa.',
+    'Sucessores alegam a sucessão.',
+    'Terceiro dono do bem onerado responde só com ele.',
+    'Patrocínio obrigatório acima da alçada da Relação.'
+  ]
+};
+
+if (GUIAS.pex.formas) GUIAS.pex.formas.aprof = {
+  enq: [
+    'A execução para pagamento de quantia certa segue o processo ordinário ou o sumário (art. 550.º do CPC (n.º 1)). A diferença essencial está na ordem dos atos: no ordinário, em regra, há despacho liminar e citação antes da penhora; no sumário, penhora-se primeiro e cita-se depois. Já a entrega de coisa e a prestação de facto têm uma só forma (n.º 4).'
+  ],
+  sec: [
+    ['Quando se aplica a forma sumária', [
+      'A via sumária cabe em quatro hipóteses: decisões judiciais ou arbitrais não executadas nos próprios autos; injunções com fórmula executória; títulos extrajudiciais de dívida em dinheiro já vencida e garantida por hipoteca ou penhor; e títulos extrajudiciais de dívida em dinheiro vencida cujo montante não passe do dobro da alçada da primeira instância (art. 550.º do CPC (n.º 2)).',
+      'Fica excluída, porém, se houver escolha por fazer, condição ou contraprestação a provar, liquidação que vá além do cálculo, alegação de dívida comum do casal logo no requerimento, ou execução dirigida apenas ao devedor subsidiário que mantém o benefício da excussão (art. 550.º do CPC (n.º 3)).'
+    ]],
+    ['Processo ordinário', [
+      'O requerimento executivo, dirigido ao tribunal, identifica as partes, o título, a obrigação e, se possível, os bens a penhorar (art. 724.º do CPC). O processo vai ao juiz para despacho liminar, que pode indeferir, convidar ao aperfeiçoamento ou mandar citar (art. 726.º do CPC). O juiz indefere, por exemplo, quando falte manifestamente o título ou ocorram exceções dilatórias insupríveis.',
+      'Se temer que o devedor dissipe o património, o exequente pode pedir que se penhore antes de citar, alegando os factos e apresentando logo a prova (art. 727.º do CPC). Citado, o executado pode deduzir embargos no prazo de vinte dias (art. 728.º do CPC (n.º 1)).'
+    ]],
+    ['Processo sumário', [
+      'No sumário, o requerimento é enviado eletronicamente ao agente de execução, sem despacho judicial prévio (art. 855.º do CPC (n.º 1)). O agente de execução pode recusá-lo ou suscitar a intervenção do juiz, quando tenha dúvidas sobre a suficiência do título ou a regularidade da execução; caso contrário, procede à penhora.',
+      'Realizada a apreensão, o executado recebe num só ato a citação e a notícia da penhora, dispondo de vinte dias para embargar e para se opor à penhora (art. 856.º do CPC (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A penhora antes da citação viola o contraditório?', [
+      'Os críticos apontam que o executado vê os bens apreendidos sem ter sido ouvido. A posição dominante entende que o contraditório é apenas diferido: o executado pode embargar e opor-se à penhora logo após a citação, e a forma sumária só é usada quando o título oferece maior segurança (sentença, injunção, garantia real, valores reduzidos). A eficácia da execução justifica o diferimento.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um credor executa uma injunção com fórmula executória de 3 000 euros. Que forma segue?',
+      ['A sumária (art. 550.º do CPC (n.º 2, alínea b))): penhora-se primeiro e cita-se depois.']],
+    ['Intermédio', 'Um banco executa uma escritura de mútuo de 200 000 euros, vencido, garantido por hipoteca. Há despacho liminar?',
+      ['Não. Segue a via sumária: a escritura é título extrajudicial e a dívida, em dinheiro e já vencida, está coberta por hipoteca (art. 550.º do CPC (n.º 2, alínea c))). O requerimento segue logo para o agente de execução (art. 855.º do CPC).']],
+    ['Exame', 'Nuno executa uma escritura de dívida de 15 000 euros, sem garantia, apenas contra Olga, casada, alegando que a dívida é comum. Que forma segue e com que tramitação?',
+      ['Pelo valor (inferior ao dobro da alçada da primeira instância), seria aplicável a forma sumária (art. 550.º do CPC (n.º 2, alínea d))). Mas, alegando o exequente a comunicabilidade no requerimento executivo, a forma sumária é afastada (art. 550.º do CPC (n.º 3, alínea c))).',
+        'Segue a forma ordinária: despacho liminar (art. 726.º do CPC), citação do executado e do cônjuge para se pronunciarem sobre a comunicabilidade (art. 741.º do CPC), e só depois a penhora, salvo dispensa de citação prévia (art. 727.º do CPC).']]
+  ],
+  metodo: [
+    ['Que fim tem a execução?', 'Pagamento, entrega ou facto.'],
+    ['Cabe em alguma alínea do art. 550.º do CPC (n.º 2)?', 'Forma sumária.'],
+    ['Há exclusão do n.º 3?', 'Volta-se à ordinária.'],
+    ['Ordinária: despacho liminar e citação prévia', 'Arts. 726.º e 727.º do CPC.'],
+    ['Sumária: penhora e citação simultânea', 'Arts. 855.º e 856.º do CPC.']
+  ],
+  sintese: [
+    'Ordinário: despacho liminar e citação antes da penhora.',
+    'Sumário: penhora antes da citação.',
+    'Sumário para sentenças, injunções, garantias reais e valores baixos.',
+    'Exclusões no art. 550.º do CPC (n.º 3).',
+    'Embargos em vinte dias.'
+  ]
+};
+
+if (GUIAS.pex.conj) GUIAS.pex.conj.aprof = {
+  enq: [
+    'A execução contra pessoa casada coloca problemas próprios: que bens respondem pela dívida (próprios do devedor, bens comuns, bens do outro cônjuge) e como se protege o cônjuge que não é executado. A resposta depende do Direito da Família (quem responde por que dívidas, arts. 1691.º a 1696.º do CC) e das regras processuais dos arts. 740.º a 742.º do CPC.'
+  ],
+  sec: [
+    ['Dívida própria e bens comuns', [
+      'Quando só um cônjuge é responsável, a dívida paga-se primeiro com os bens próprios dele e, em falta, com a sua metade no património comum (art. 1696.º do CC). Executado só um dos cônjuges e apreendidos bens comuns por falta de bens próprios bastantes, o outro é chamado a, em vinte dias, pedir a separação ou mostrar que já a pediu; se nada fizer, a execução continua sobre esses bens (art. 740.º do CPC (n.º 1)).',
+      'Pedida a separação, tudo fica parado até à partilha; se os bens apreendidos forem atribuídos ao outro cônjuge, penhoram-se em substituição os que couberam ao executado (art. 740.º do CPC (n.º 2)).'
+    ]],
+    ['Comunicabilidade invocada pelo exequente', [
+      'Movida a execução só contra um cônjuge, com título que não seja sentença, o exequente pode alegar fundamentadamente que a dívida é comum, no requerimento executivo ou, em requerimento autónomo, até ao início das diligências de venda (art. 741.º do CPC (n.º 1)). O cônjuge não executado é citado para declarar se aceita a comunicabilidade; se não a impugnar, a dívida considera-se comum e a execução prossegue também contra ele, podendo penhorar-se bens comuns.'
+    ]],
+    ['Comunicabilidade invocada pelo executado', [
+      'Penhorados bens próprios do executado, este pode, na oposição à penhora, alegar fundamentadamente que a dívida é comum e indicar os bens comuns penhoráveis (art. 742.º do CPC (n.º 1)). O cônjuge é citado; aceite a comunicabilidade, a execução prossegue sobre os bens comuns, levantando-se a penhora dos bens próprios que não sejam necessários.'
+    ]]
+  ],
+  contr: [
+    ['Pode o exequente invocar a comunicabilidade se o título for sentença?', [
+      'A lei restringe o incidente aos títulos diversos de sentença. Sendo o título judicial, a questão da comunicabilidade deveria ter sido discutida na ação declarativa, demandando ambos os cônjuges; não o tendo sido, a sentença só vincula o condenado. A doutrina justifica a restrição com o respeito pelo caso julgado e pelo contraditório do cônjuge que não foi parte.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Penhoram-se bens comuns numa execução por dívida de jogo contraída só pelo marido. Que pode fazer a mulher?',
+      ['Será citada e terá vinte dias para pedir a separação (ou provar que já a pediu); feito o pedido, a execução fica parada até à partilha (art. 740.º do CPC).']],
+    ['Intermédio', 'Paulo deve 20 000 euros por compras para a casa de família, mas só ele assinou a escritura. Pode o credor atingir bens comuns?',
+      ['Sim, se sustentar que a dívida é de ambos — por se destinar às despesas correntes da família (art. 1691.º do CC (n.º 1, alínea b))) — no requerimento executivo ou até ao início das diligências de venda (art. 741.º do CPC). Citado, o cônjuge pode aceitar ou impugnar.']],
+    ['Exame', 'Quitéria, executada por dívida assinada só por si, vê penhorado o seu automóvel próprio. Entende que a dívida foi contraída em proveito comum, na administração de um negócio do casal. Que pode fazer?',
+      ['Pode deduzir oposição à penhora e alegar, fundamentadamente, que a dívida é comum (art. 1691.º do CC (n.º 1, alínea c))), indicando os bens comuns que podem ser penhorados (art. 742.º do CPC (n.º 1)).',
+        'O cônjuge é citado para se pronunciar. Se aceitar a comunicabilidade, a execução prossegue contra ambos e sobre os bens comuns; os bens próprios de Quitéria respondem apenas subsidiariamente (art. 1695.º do CC). Se impugnar, o juiz decide o incidente.']]
+  ],
+  metodo: [
+    ['A dívida é própria ou comum?', 'Arts. 1691.º a 1694.º do CC.'],
+    ['Que bens foram penhorados?', 'Próprios ou comuns.'],
+    ['Bens comuns por dívida própria?', 'Art. 740.º do CPC.'],
+    ['Exequente alega comunicabilidade?', 'Art. 741.º do CPC (título diverso de sentença).'],
+    ['Executado alega comunicabilidade?', 'Art. 742.º do CPC.']
+  ],
+  sintese: [
+    'Dívida própria: bens próprios e meação subsidiariamente.',
+    'Bens comuns penhorados: cônjuge pode pedir separação.',
+    'Comunicabilidade pelo exequente até à venda.',
+    'Comunicabilidade pelo executado na oposição à penhora.',
+    'Só para títulos diversos de sentença.'
+  ]
+};
+
+/* Matéria aprofundada — Processo Executivo (2): penhora, impenhorabilidades, embargos de executado, oposição à penhora e embargos de terceiro, concurso de credores, venda e pagamento, outras execuções. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.pex = GUIAS.pex || {};
+
+if (GUIAS.pex.penh) GUIAS.pex.penh.aprof = {
+  enq: [
+    'A penhora é o ato pelo qual certos bens do executado ficam apreendidos e afetos à satisfação do crédito exequendo. É o coração da execução para pagamento de quantia certa: sem penhora não há venda, e sem venda não há pagamento. Para o credor, gera ainda uma preferência sobre os bens penhorados face aos credores comuns.'
+  ],
+  sec: [
+    ['Objeto e limites', [
+      'Respondem todos os bens do devedor que possam ser penhorados e que, segundo a lei substantiva, respondam pela dívida (art. 735.º do CPC (n.º 1); art. 601.º do CC). Bens de terceiro só podem ser penhorados nos casos especialmente previstos e se a execução tiver sido movida contra ele (n.º 2). A penhora deve limitar-se ao necessário para pagar a dívida e as despesas previsíveis (n.º 3), o que traduz o princípio da proporcionalidade.'
+    ]],
+    ['Ordem e escolha dos bens', [
+      'A penhora começa pelos bens de realização mais fácil e adequados ao valor do crédito (art. 751.º do CPC (n.º 1)). O agente de execução segue as indicações do exequente, salvo se violarem norma imperativa, a proporcionalidade ou aquela regra de preferência (n.º 2).',
+      'Imóveis que não sejam a habitação própria permanente do executado, ou um estabelecimento comercial, podem ser penhorados mesmo excedendo o crédito, se os outros bens não permitirem presumivelmente pagar tudo em seis meses (art. 751.º do CPC (n.º 3)). A habitação própria permanente tem proteção reforçada: em execuções de valor até ao dobro da alçada da primeira instância, só pode ser penhorada se os restantes bens não permitirem a satisfação em trinta meses; acima desse valor, aplica-se um prazo mais curto (n.º 4).'
+    ]],
+    ['Modos de realizar a penhora', [
+      'Imóveis: o agente de execução comunica a penhora por via eletrónica à conservatória, valendo isso como pedido de inscrição (art. 755.º do CPC (n.º 1)). Móveis não registáveis: pela apreensão efetiva e remoção para depósito, sendo o agente de execução fiel depositário (art. 764.º do CPC (n.º 1)). Créditos: notifica-se quem deve ao executado de que deverá pagar ao agente de execução (art. 773.º do CPC (n.º 1)). Depósitos bancários: por comunicação eletrónica às instituições onde o executado tenha conta (art. 780.º do CPC).',
+      'Sem prejuízo das regras do registo, a alienação, oneração ou arrendamento dos bens penhorados não pode ser oposta à execução (art. 819.º do CC), e o exequente adquire preferência sobre os bens penhorados face a qualquer credor sem garantia real anterior (art. 822.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A preferência resultante da penhora é uma verdadeira garantia real?', [
+      'Uma parte da doutrina qualifica-a como direito real de garantia, por conferir preferência e sequela. Outra vê nela apenas um efeito processual da apreensão, que desaparece em caso de insolvência do executado (em que a penhora deixa de conferir preferência). A segunda leitura apoia-se precisamente no regime da insolvência, que a trata como garantia frágil.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Numa execução de 3 000 euros, o exequente indica a penhora da casa de férias do executado, que vale 300 000, existindo também uma conta bancária com 5 000. Que deve penhorar o agente de execução?',
+      ['O saldo bancário: é de realização mais fácil e adequado ao crédito (art. 751.º do CPC (n.º 1)). A indicação do exequente desrespeita a proporcionalidade, pelo que o agente de execução não deve segui-la (n.º 2).']],
+    ['Intermédio', 'Após a penhora de um terreno, o executado vende-o a um amigo. A venda prejudica o exequente?',
+      ['Não. A venda é inoponível à execução (art. 819.º do CC), e o terreno pode ser vendido na execução como se a alienação não tivesse ocorrido.']],
+    ['Exame', 'Rita é executada por 8 000 euros. Não tem salário nem conta com saldo relevante; tem apenas a casa onde vive com os filhos. Pode a casa ser penhorada?',
+      ['A casa é a habitação própria permanente da executada. Sendo o valor da execução inferior ao dobro da alçada da primeira instância, a casa só pode ser penhorada se a penhora de outros bens não permitir presumivelmente a satisfação integral do credor em trinta meses (art. 751.º do CPC (n.º 4, alínea a))).',
+        'Não havendo outros bens, o requisito pode estar preenchido, e a penhora será admissível. Ainda assim, deve ponderar-se a proporcionalidade (art. 735.º do CPC (n.º 3)) e as regras especiais que protegem a casa de habitação efetiva na pendência de embargos (art. 733.º do CPC (n.º 5)). Rita pode opor-se à penhora alegando a sua inadmissibilidade, se os pressupostos não se verificarem (art. 784.º do CPC).']]
+  ],
+  metodo: [
+    ['Que bens respondem?', 'Art. 735.º do CPC; lei substantiva.'],
+    ['São penhoráveis?', 'Art. 736.º do CPC e seguintes.'],
+    ['Respeita-se a ordem e a proporcionalidade?', 'Art. 751.º do CPC.'],
+    ['Habitação própria permanente?', 'Art. 751.º do CPC (n.º 4).'],
+    ['Como se realiza e que efeitos tem?', 'Arts. 755.º a 780.º do CPC; arts. 819.º e 822.º do CC.']
+  ],
+  sintese: [
+    'Penhora: apreensão e afetação dos bens à execução.',
+    'Proporcionalidade e bens de mais fácil realização.',
+    'Habitação própria permanente com proteção reforçada.',
+    'Atos posteriores de disposição inoponíveis à execução.',
+    'Preferência do exequente sobre credores comuns.'
+  ]
+};
+
+if (GUIAS.pex.impenh) GUIAS.pex.impenh.aprof = {
+  enq: [
+    'Nem todos os bens do devedor podem ser penhorados. A lei protege certos bens por razões de interesse público, de dignidade humana e de subsistência do executado. Distinguem-se bens absolutamente impenhoráveis (nunca podem ser penhorados), relativamente impenhoráveis (só em certas execuções) e parcialmente penhoráveis (apenas uma fração).'
+  ],
+  sec: [
+    ['Impenhorabilidade absoluta', [
+      'Não podem ser penhorados, além dos isentos por lei especial: os bens e direitos inalienáveis; os bens do domínio público; os objetos cuja apreensão ofenda os bons costumes ou não se justifique economicamente pelo seu escasso valor; os objetos de culto; os túmulos; os bens indispensáveis a uma pessoa com deficiência ou ao tratamento de doentes; e os bens imprescindíveis a qualquer economia doméstica que estejam na casa de habitação efetiva do executado, entre outros (art. 736.º do CPC).'
+    ]],
+    ['Impenhorabilidade relativa', [
+      'Os bens de entidades públicas, de concessionárias e de pessoas coletivas de utilidade pública afetos a fins de utilidade pública só podem ser penhorados em execução por dívida com garantia real (art. 737.º do CPC (n.º 1)). Os instrumentos de trabalho indispensáveis ao exercício da profissão do executado também gozam de proteção, salvo se forem eles próprios o objeto da dívida ou se o executado os indicar para penhora.'
+    ]],
+    ['Impenhorabilidade parcial', [
+      'São impenhoráveis dois terços da parte líquida de salários, pensões e outras prestações periódicas que assegurem a subsistência do executado (art. 738.º do CPC (n.º 1)); para calcular a parte líquida, só se descontam os encargos legalmente obrigatórios (n.º 2). A parte protegida tem como teto o equivalente a três salários mínimos e, se o executado não tiver outro rendimento, como piso um salário mínimo (n.º 3).',
+      'Quando se cobram alimentos, só fica a salvo um montante igual à pensão social não contributiva (n.º 4). Na penhora de dinheiro ou saldo bancário, fica livre o equivalente a um salário mínimo (n.º 5). O juiz pode ainda, ponderada a situação, reduzir ou isentar temporariamente a penhora (n.º 6). O dinheiro que resulte de crédito impenhorável mantém essa proteção depois de depositado (art. 739.º do CPC).'
+    ]]
+  ],
+  contr: [
+    ['A proteção do salário mínimo é imposição constitucional?', [
+      'O Tribunal Constitucional tem entendido que a penhora de rendimentos que deixe o executado com menos do que o salário mínimo nacional, quando não tem outros meios, viola o princípio da dignidade da pessoa humana. O legislador incorporou esta jurisprudência no limite mínimo do art. 738.º do CPC (n.º 3). Discute-se ainda a aplicação deste limite quando o executado vive em economia comum com outras pessoas que têm rendimentos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Pode ser penhorado o frigorífico da casa onde vive o executado?',
+      ['Em regra não: é bem imprescindível a qualquer economia doméstica e está na casa de habitação efetiva (art. 736.º do CPC).']],
+    ['Intermédio', 'Sara ganha 1 800 euros líquidos por mês e não tem outro rendimento. Quanto pode ser penhorado?',
+      ['Um terço (600 euros), ficando dois terços impenhoráveis (art. 738.º do CPC (n.º 1)). Deve confirmar-se que a parte protegida (1 200 euros) fica entre o piso de um salário mínimo e o teto de três salários mínimos (n.º 3); estando dentro desses limites, penhoram-se 600 euros.']],
+    ['Exame', 'Tiago é executado pela ex-mulher por pensões de alimentos em atraso aos filhos. Ganha 1 100 euros líquidos. O agente de execução penhora apenas um terço. A exequente quer mais. Tem razão?',
+      ['Sim. Sendo o crédito de alimentos, não se aplica a regra dos dois terços nem os limites gerais (art. 738.º do CPC (n.º 4)): é impenhorável apenas o valor equivalente à pensão social do regime não contributivo.',
+        'O agente de execução deve, assim, penhorar a parte do salário que exceda esse valor. A solução justifica-se pela natureza do crédito, que visa também a subsistência de terceiros (os filhos), equilibrando os interesses em presença. Tiago pode pedir ao juiz a redução ponderando a sua situação (n.º 6), mas sem garantia de êxito.']]
+  ],
+  metodo: [
+    ['O bem é absolutamente impenhorável?', 'Art. 736.º do CPC.'],
+    ['É relativamente impenhorável?', 'Art. 737.º do CPC.'],
+    ['É rendimento periódico ou saldo?', 'Art. 738.º do CPC.'],
+    ['O crédito é de alimentos?', 'Art. 738.º do CPC (n.º 4).'],
+    ['Dinheiro proveniente de crédito impenhorável?', 'Art. 739.º do CPC.']
+  ],
+  sintese: [
+    'Absoluta: domínio público, inalienáveis, bens domésticos essenciais.',
+    'Relativa: bens afetos a fins públicos, salvo garantia real.',
+    'Parcial: dois terços dos rendimentos, entre um e três salários mínimos.',
+    'Alimentos: só a pensão social fica protegida.',
+    'Saldo bancário: um salário mínimo livre.'
+  ]
+};
+
+if (GUIAS.pex.opos) GUIAS.pex.opos.aprof = {
+  enq: [
+    'Os embargos de executado são o meio de defesa do executado contra a própria execução: com eles, ataca o título, a obrigação ou os pressupostos processuais. Funcionam como uma ação declarativa enxertada na execução, autuada por apenso, em que o executado é autor (embargante) e o exequente réu (embargado).'
+  ],
+  sec: [
+    ['Prazo', [
+      'O executado pode embargar em vinte dias a contar da citação (art. 728.º do CPC (n.º 1)). Se o fundamento for superveniente, o prazo conta-se do dia em que ocorreu o facto ou em que o executado dele teve conhecimento (n.º 2). Não se aplica a prorrogação de prazo prevista para a contestação (n.º 3).'
+    ]],
+    ['Fundamentos', [
+      'Nas execuções baseadas em sentença, os fundamentos são limitados, por respeito ao caso julgado: inexistência ou inexequibilidade do título, falsidade do processo, falta de pressupostos processuais, falta de intervenção do réu no processo declarativo em certos casos, incerteza, inexigibilidade ou iliquidez não supridas, caso julgado anterior, factos extintivos ou modificativos posteriores ao encerramento da discussão provados por documento (a prescrição prova-se por qualquer meio), contracrédito para compensação e, nas sentenças homologatórias, vícios da confissão ou transação (art. 729.º do CPC).',
+      'Nas execuções baseadas noutro título (que não sentença nem injunção com fórmula executória), o executado pode alegar, além dos fundamentos aplicáveis do art. 729.º, tudo o que poderia invocar como defesa numa ação declarativa (art. 731.º do CPC). A injunção com fórmula executória tem um regime próprio, mais restrito, para evitar a rediscussão do que o devedor poderia ter alegado na oposição à injunção.'
+    ]],
+    ['Tramitação e efeitos', [
+      'Os embargos são liminarmente indeferidos se forem extemporâneos, se o fundamento não se ajustar à lei ou se forem manifestamente improcedentes (art. 732.º do CPC (n.º 1)). Recebidos, o exequente é notificado para contestar, seguindo-se os termos do processo declarativo.',
+      'O recebimento dos embargos só suspende a execução nos casos legais: prestação de caução; impugnação da assinatura de documento particular com princípio de prova; impugnação da exigibilidade ou liquidação, se o juiz o considerar justificado; e invocação de falta de intervenção do réu no processo declarativo (art. 733.º do CPC (n.º 1)). Se a execução prosseguir, nenhum credor pode ser pago na pendência dos embargos sem prestar caução (n.º 4).'
+    ]]
+  ],
+  contr: [
+    ['Que defesas pode o executado opor a uma injunção com fórmula executória?', [
+      'O Tribunal Constitucional considerou inconstitucional a limitação severa dos fundamentos de oposição à execução de injunção, por o procedimento de injunção não oferecer as garantias de um processo judicial. O legislador alterou o regime, permitindo ao executado invocar certos fundamentos materiais, em especial quando não pôde deduzir oposição no procedimento ou se trate de cláusulas abusivas. A extensão exata destes fundamentos continua debatida.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um executado com base em sentença quer embargar alegando que a sentença está errada. Pode?',
+      ['Não. A discussão do mérito está coberta pelo caso julgado; os fundamentos de oposição a execução de sentença são apenas os do art. 729.º do CPC. O erro de julgamento deveria ter sido atacado por recurso.']],
+    ['Intermédio', 'Executado com base numa escritura de mútuo, Vasco alega nos embargos que o contrato é nulo por usura. Pode?',
+      ['Sim. Não se tratando de sentença nem de injunção, pode invocar qualquer defesa que seria admissível no processo declarativo (art. 731.º do CPC), incluindo a invalidade do negócio.']],
+    ['Exame', 'Xavier foi condenado por sentença a pagar 30 000 euros. Depois do encerramento da discussão, pagou 10 000 euros, mas não tem recibo; tem testemunhas. Executado pelos 30 000, embarga. Analise.',
+      ['O pagamento é facto extintivo posterior ao encerramento da discussão, invocável na execução de sentença (art. 729.º do CPC (alínea g))). Mas a lei exige prova documental desses factos (salvo a prescrição); a prova testemunhal não basta.',
+        'Sem documento, os embargos devem ser indeferidos ou julgados improcedentes quanto a esse fundamento (art. 732.º do CPC (n.º 1, alínea b))). Xavier pode tentar obter documento (por exemplo, extrato bancário da transferência); se o pagamento foi em numerário, terá de recorrer a outros meios, como a repetição do indevido em ação própria após a execução.']]
+  ],
+  metodo: [
+    ['Está em prazo?', 'Art. 728.º do CPC.'],
+    ['Qual o título?', 'Sentença, injunção ou outro.'],
+    ['O fundamento é admissível?', 'Arts. 729.º a 731.º do CPC.'],
+    ['Que prova se exige?', 'Documental para factos posteriores à sentença.'],
+    ['Há suspensão da execução?', 'Art. 733.º do CPC.']
+  ],
+  sintese: [
+    'Embargos: ação declarativa por apenso.',
+    'Vinte dias após a citação, ou após o facto superveniente.',
+    'Sentença: fundamentos taxativos (art. 729.º do CPC).',
+    'Outros títulos: qualquer defesa declarativa (art. 731.º do CPC).',
+    'Suspensão só nos casos do art. 733.º do CPC.'
+  ]
+};
+
+if (GUIAS.pex.defesa) GUIAS.pex.defesa.aprof = {
+  enq: [
+    'Além dos embargos de executado (que atacam a execução), existem meios de defesa dirigidos à penhora: a oposição à penhora, ao dispor do executado, e os embargos de terceiro, ao dispor de quem não é parte e vê o seu direito atingido. A escolha do meio certo é um erro frequente nas hipóteses práticas.'
+  ],
+  sec: [
+    ['Oposição à penhora', [
+      'Penhorados bens do executado, este pode opor-se invocando a inadmissibilidade da penhora dos bens apreendidos ou da extensão com que foi feita, a penhora imediata de bens que só subsidiariamente respondem e a incidência sobre bens que, nos termos da lei substantiva, não deviam responder pela dívida (art. 784.º do CPC (n.º 1)).',
+      'O prazo é de dez dias a contar da notificação da penhora (art. 785.º do CPC (n.º 1)); na forma sumária, o executado deduz embargos e oposição à penhora em simultâneo, em vinte dias (art. 856.º do CPC). O incidente segue as regras gerais dos incidentes (n.º 2), e a execução só se suspende quanto aos bens em causa se o executado prestar caução (n.º 3).'
+    ]],
+    ['Embargos de terceiro', [
+      'Quem não é parte e vê uma penhora (ou outra apreensão ou entrega judicial) atingir a sua posse ou um direito que com ela não se compatibiliza reage por embargos de terceiro (art. 342.º do CPC (n.º 1)). São processados por apenso e deduzidos em trinta dias desde a diligência ou o conhecimento da ofensa, mas nunca depois da venda ou adjudicação dos bens (art. 344.º do CPC).',
+      'Numa fase inicial, o juiz ouve a prova e admite ou rejeita os embargos consoante o direito alegado se mostre, ou não, seriamente provável (art. 345.º do CPC). Recebidos, suspendem-se as diligências quanto aos bens embargados.'
+    ]]
+  ],
+  contr: [
+    ['O cônjuge do executado pode deduzir embargos de terceiro?', [
+      'Pode, quando defenda bens próprios ou bens comuns indevidamente atingidos por dívida da exclusiva responsabilidade do outro, desde que não tenha sido citado na execução. Se foi citado nos termos do art. 740.º ou 741.º do CPC, assume posição de parte e deve usar os meios próprios do executado. A fronteira entre ser terceiro e ser parte é a questão decisiva.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O executado vê penhorado o carro de um amigo, que estava estacionado na sua garagem. Quem reage e como?',
+      ['O amigo, por embargos de terceiro, alegando a propriedade e a posse do carro (art. 342.º do CPC), em trinta dias a contar da penhora ou do seu conhecimento (art. 344.º do CPC).']],
+    ['Intermédio', 'Numa execução de 2 000 euros, penhora-se um prédio de 250 000 euros, apesar de o executado ter conta com 4 000 euros. Que meio deve usar?',
+      ['Oposição à penhora, por excesso (inadmissibilidade da extensão da penhora), em dez dias após a notificação (art. 784.º do CPC (n.º 1, alínea a)); art. 785.º do CPC (n.º 1)).']],
+    ['Exame', 'Zé comprou um apartamento por escritura mas não registou. Meses depois, o apartamento é penhorado numa execução contra o vendedor. Zé reage dois meses após saber da penhora. Analise.',
+      ['O meio adequado são os embargos de terceiro: Zé não é parte e invoca um direito incompatível com a penhora (art. 342.º do CPC). Mas o prazo é de trinta dias desde o conhecimento (art. 344.º do CPC (n.º 2)); dois meses depois, os embargos são extemporâneos.',
+        'Quanto ao mérito, Zé teria boas hipóteses: segundo o conceito restrito de terceiro fixado em jurisprudência uniformizada (art. 5.º do CRPred (n.º 4)), o exequente que penhora não adquire do autor comum, pelo que a falta de registo da compra não lhe é oponível como seria a um segundo comprador. Perdido o prazo dos embargos, Zé pode ainda recorrer à ação de reivindicação, enquanto o bem não for vendido.']]
+  ],
+  metodo: [
+    ['Quem reage: executado ou terceiro?', 'Oposição à penhora ou embargos de terceiro.'],
+    ['Que fundamento?', 'Art. 784.º ou art. 342.º do CPC.'],
+    ['Que prazo?', 'Dez dias ou trinta dias, antes da venda.'],
+    ['Forma sumária?', 'Art. 856.º do CPC: vinte dias.'],
+    ['Há efeito suspensivo?', 'Caução ou recebimento dos embargos.']
+  ],
+  sintese: [
+    'Embargos de executado atacam a execução.',
+    'Oposição à penhora ataca a apreensão concreta.',
+    'Embargos de terceiro defendem quem não é parte.',
+    'Prazos: dez dias (penhora) e trinta dias (terceiro).',
+    'Embargos de terceiro nunca após a venda.'
+  ]
+};
+
+if (GUIAS.pex.concurso) GUIAS.pex.concurso.aprof = {
+  enq: [
+    'Penhorados os bens, outros credores com garantia real sobre eles podem vir à execução para serem pagos pelo seu produto. É a fase do concurso de credores: citação dos credores, reclamação, verificação e graduação dos créditos. Esta fase decide quem recebe primeiro, e é por isso decisiva para o exequente, que pode ver o produto absorvido por credores mais bem colocados.'
+  ],
+  sec: [
+    ['Citações', [
+      'Terminada a penhora e consultado o registo, chamam-se ao processo o cônjuge do executado (se estiverem em causa imóveis ou estabelecimento que este não pode alienar sozinho, ou bens comuns), os credores com garantia real conhecida sobre os bens e, por regra, o Fisco e a Segurança Social (art. 786.º do CPC (n.º 1)).'
+    ]],
+    ['Reclamação', [
+      'A porta da reclamação está aberta apenas a quem tenha garantia real sobre o que foi penhorado (art. 788.º do CPC (n.º 1)). A reclamação baseia-se em título exequível e é apresentada em quinze dias a contar da citação (n.º 2). O credor sem título pode requerer, no mesmo prazo, que a graduação aguarde a obtenção do título, propondo a ação ou requerendo a injunção para o efeito (art. 792.º do CPC).',
+      'As reclamações são notificadas às partes e aos demais credores, que podem impugná-las (art. 789.º do CPC). Havendo factos a provar, o apenso segue a tramitação declarativa, e é a sentença que, a final, estabelece a ordem de todos os créditos (art. 791.º do CPC).'
+    ]],
+    ['Graduação', [
+      'A ordem segue o Direito substantivo. Em geral: créditos por custas da execução; privilégios imobiliários especiais (que preferem à hipoteca e à retenção, art. 751.º do CC); direito de retenção sobre imóveis (que prefere à hipoteca, ainda que anterior, art. 759.º do CC); hipotecas e penhoras pela ordem dos registos; e só no fim, entre si, os credores comuns (que não podem reclamar). O exequente, se não tiver garantia real anterior, é pago pela preferência da penhora (art. 822.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['Os credores comuns devem poder reclamar?', [
+      'A reforma processual limitou a reclamação aos credores com garantia real, para simplificar a execução e evitar que esta se transforme numa insolvência informal. Os críticos apontam que isso favorece o exequente mais rápido, em prejuízo dos restantes credores comuns, que só podem reagir pedindo a insolvência do devedor. O sistema confia, assim, ao processo de insolvência a tutela da igualdade entre credores.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um fornecedor do executado, sem garantia, quer ser pago pelo produto da casa penhorada. Pode reclamar?',
+      ['Não. Falta-lhe garantia real sobre o bem, requisito indispensável para reclamar (art. 788.º do CPC (n.º 1)).']],
+    ['Intermédio', 'Um banco com hipoteca registada sobre o imóvel penhorado não tem título executivo. Que pode fazer?',
+      ['Requerer, no prazo da reclamação, que a graduação aguarde a obtenção do título (art. 792.º do CPC (n.º 1)), promovendo a ação ou a injunção necessária.']],
+    ['Exame', 'Na execução de Ana contra Bento, é penhorado um imóvel. Reclamam: um banco com hipoteca registada em 2018; um promitente-comprador consumidor com direito de retenção por tradição do imóvel; e a Fazenda Pública por IMI do próprio imóvel. Gradue.',
+      ['O IMI goza de privilégio imobiliário especial sobre o prédio, que prefere à hipoteca e à retenção (art. 751.º do CC). Segue-se o direito de retenção, que prefere à hipoteca ainda que registada antes (art. 759.º do CC (n.º 2)). Depois, o banco credor hipotecário.',
+        'Ana, exequente sem garantia anterior, só é paga após estes, pela preferência da penhora (art. 822.º do CC). As custas da execução saem precípuas do produto da venda. A ordem é: custas, Fazenda (IMI), promitente-comprador, banco, Ana.']]
+  ],
+  metodo: [
+    ['Quem foi citado?', 'Art. 786.º do CPC.'],
+    ['Quem pode reclamar?', 'Credores com garantia real (art. 788.º do CPC).'],
+    ['Há título?', 'Senão, art. 792.º do CPC.'],
+    ['Houve impugnação?', 'Arts. 789.º e 791.º do CPC.'],
+    ['Gradue segundo a lei substantiva', 'Privilégios, retenção, hipotecas, penhora.']
+  ],
+  sintese: [
+    'Citação de cônjuge, credores com garantia e entidades públicas.',
+    'Reclamação em quinze dias, com título.',
+    'Só credores com garantia real reclamam.',
+    'Graduação pela lei substantiva.',
+    'Exequente sem garantia: preferência da penhora.'
+  ]
+};
+
+if (GUIAS.pex.venda) GUIAS.pex.venda.aprof = {
+  enq: [
+    'A fase do pagamento transforma os bens penhorados em dinheiro (ou entrega-os diretamente ao credor) e satisfaz os créditos. O pagamento pode fazer-se por entrega de dinheiro, adjudicação dos bens, consignação de rendimentos ou produto da venda. A venda executiva é a forma mais comum e tem regras próprias quanto à modalidade, ao valor e à publicidade.'
+  ],
+  sec: [
+    ['Prazo e modos de pagamento', [
+      'Os atos destinados a pagar devem ocorrer nos três meses seguintes à penhora; não esperam pela graduação, mas só começam terminado o prazo de reclamação (art. 796.º do CPC (n.º 1)). O executado ou qualquer outra pessoa pode, em qualquer momento, fazer cessar a execução pagando a dívida e as custas (art. 846.º do CPC).'
+    ]],
+    ['Venda executiva', [
+      'As modalidades de venda são: propostas em carta fechada, venda em mercados regulamentados, venda direta a quem tenha direito a adquirir, negociação particular, venda em estabelecimento de leilões, venda em depósito público ou equiparado e leilão eletrónico (art. 811.º do CPC). Na falta de regra especial, é o agente de execução quem escolhe a modalidade e fixa o valor base, depois de ouvir exequente, executado e credores garantidos (art. 812.º do CPC).',
+      'Os imóveis são, em princípio, vendidos por propostas em carta fechada, sendo o valor anunciado igual a 85 % do valor base (art. 816.º do CPC). As propostas são abertas perante o juiz (art. 820.º do CPC), e os proponentes prestam caução de 5 % do valor anunciado (art. 824.º do CPC). Os titulares de preferência são notificados para a exercer no próprio ato (art. 819.º do CPC).'
+    ]],
+    ['Efeitos da venda e extinção', [
+      'O adquirente recebe os bens livres dos direitos de garantia que os oneravam e dos direitos reais sem registo anterior a qualquer arresto, penhora ou garantia, que caducam e se transferem para o produto da venda (art. 824.º do CC). A execução extingue-se, nomeadamente, com o pagamento voluntário ou com a liquidação e pagamentos feitos pelo agente de execução (art. 849.º do CPC); se o título for de trato sucessivo, pode renovar-se para prestações que se vençam depois (art. 850.º do CPC).'
+    ]]
+  ],
+  contr: [
+    ['O arrendamento caduca com a venda executiva?', [
+      'O art. 824.º do CC (n.º 2) faz caducar os direitos reais sem registo anterior à penhora ou garantia. Sendo o arrendamento um direito pessoal de gozo, discute-se se lhe é aplicável. Uma corrente aplica-lhe a norma por analogia quando o arrendamento foi celebrado depois de hipoteca registada, para proteger o valor da garantia; outra recusa a caducidade, invocando a regra de que o adquirente sucede na posição do senhorio (art. 1057.º do CC) e a tutela do arrendatário. A jurisprudência tem oscilado, e o aluno deve conhecer ambos os argumentos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um imóvel com valor base de 200 000 euros vai à venda por propostas em carta fechada. Qual o valor anunciado?',
+      ['170 000 euros, isto é, 85 % do valor base (art. 816.º do CPC (n.º 2)).']],
+    ['Intermédio', 'Na venda executiva de um prédio, o comproprietário do executado não foi notificado. Que consequência?',
+      ['Os preferentes devem ser notificados para exercer a preferência no ato (art. 819.º do CPC (n.º 1)); a falta de notificação tem as consequências da falta de comunicação na venda particular (n.º 2): o comproprietário pode intentar ação de preferência.']],
+    ['Exame', 'Carlos arrematou um apartamento numa execução. Estava hipotecado a um banco e tinha um usufruto registado depois da hipoteca. Que direitos subsistem?',
+      ['A venda executiva transmite os bens livres dos direitos de garantia, incluindo a hipoteca, que se transfere para o produto da venda (art. 824.º do CC (n.os 2 e 3)).',
+        'O usufruto, registado depois da hipoteca, caduca igualmente, por não ter registo anterior à garantia; o usufrutuário pode fazer valer os seus direitos sobre o produto da venda. Carlos adquire a propriedade plena e livre.']]
+  ],
+  metodo: [
+    ['Que modo de pagamento?', 'Dinheiro, adjudicação, consignação, venda.'],
+    ['Que modalidade de venda e valor?', 'Arts. 811.º, 812.º e 816.º do CPC.'],
+    ['Preferentes notificados?', 'Art. 819.º do CPC.'],
+    ['Que direitos caducam?', 'Art. 824.º do CC.'],
+    ['Extinção ou renovação?', 'Arts. 849.º e 850.º do CPC.']
+  ],
+  sintese: [
+    'Pagamento em três meses após a penhora.',
+    'Imóveis: propostas em carta fechada a 85 % do valor base.',
+    'Caução de 5 % do valor anunciado.',
+    'Venda livre de garantias e direitos sem registo anterior.',
+    'Extinção ou renovação nos títulos de trato sucessivo.'
+  ]
+};
+
+if (GUIAS.pex.outras) GUIAS.pex.outras.aprof = {
+  enq: [
+    'Nem toda a execução visa dinheiro. Existem também execuções destinadas a obter uma coisa ou um comportamento, que seguem uma só forma (art. 550.º do CPC (n.º 4)). A ideia comum é que, não sendo possível obter a prestação em espécie, a execução converte-se em execução para pagamento do valor ou da indemnização.'
+  ],
+  sec: [
+    ['Entrega de coisa certa', [
+      'O executado é citado para, em vinte dias, entregar a coisa ou deduzir embargos (art. 859.º do CPC). Não entregando voluntariamente, o agente de execução apreende-a, aplicando-se subsidiariamente as regras da penhora, com buscas se necessário (art. 861.º do CPC). Se a coisa não for encontrada, o exequente pode, no mesmo processo, liquidar o seu valor e o prejuízo, seguindo-se a execução para pagamento de quantia certa (art. 867.º do CPC).'
+    ]],
+    ['Prestação de facto positivo', [
+      'Esgotado o prazo sem cumprimento, o credor escolhe entre mandar fazer por terceiro (sendo o facto fungível), com indemnização pela mora, e pedir a indemnização por o facto não ter sido realizado; pode ainda reclamar sanção pecuniária compulsória (art. 868.º do CPC (n.º 1)). O devedor é citado para embargar em vinte dias (n.º 2). Optando pela prestação por terceiro, nomeia-se perito para avaliar o custo e penhoram-se bens para o pagar (art. 870.º do CPC).',
+      'Nos factos infungíveis (só o devedor os pode prestar), não há execução específica: resta a indemnização e a sanção pecuniária compulsória, que pressiona o devedor com uma quantia por cada dia de atraso (art. 829.º-A do CC).'
+    ]],
+    ['Prestação de facto negativo', [
+      'Se a obrigação for de não fazer e o devedor a violar, o credor pode requerer a verificação da violação por perícia e que o juiz ordene a demolição da obra feita, a indemnização do prejuízo e o pagamento da sanção pecuniária compulsória (art. 876.º do CPC (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A sanção pecuniária compulsória pode ser fixada só na execução?', [
+      'A lei admite que o credor peça na execução a fixação da sanção, mesmo que não tenha sido decretada na sentença (art. 868.º do CPC (n.º 1)). Alguma doutrina critica esta solução por permitir agravar a condenação sem contraditório pleno. A posição dominante aceita-a, desde que respeitados os pressupostos substantivos: obrigação de prestação de facto infungível e não uma obrigação pecuniária.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Diana obteve sentença que condena o vendedor a entregar-lhe um quadro. O quadro desapareceu. Que pode fazer?',
+      ['Liquidar no mesmo processo o valor do quadro e o prejuízo, prosseguindo como execução para pagamento de quantia certa (art. 867.º do CPC).']],
+    ['Intermédio', 'Um empreiteiro condenado a reparar o telhado não o faz. Que alternativas tem o credor?',
+      ['Sendo facto fungível, pode pedir a prestação por outrem, à custa do devedor, com avaliação pericial do custo e penhora de bens para o pagar (art. 868.º do CPC; art. 870.º do CPC), além da indemnização moratória.']],
+    ['Exame', 'Uma sentença proibiu Elias de construir acima de dois pisos. Elias construiu um terceiro. Que pode o vizinho requerer na execução?',
+      ['Trata-se de obrigação de facto negativo violada. O vizinho pode requerer a verificação da violação por perícia e que o juiz ordene a demolição do terceiro piso, a indemnização dos prejuízos e o pagamento de sanção pecuniária compulsória (art. 876.º do CPC (n.º 1)).',
+        'Se Elias não demolir, a demolição é feita por terceiro à sua custa, penhorando-se bens para pagar a despesa. Elias pode embargar em vinte dias após a citação, com os fundamentos admissíveis contra execução de sentença.']]
+  ],
+  metodo: [
+    ['Que prestação?', 'Entrega de coisa, facto positivo ou facto negativo.'],
+    ['Fase de cumprimento voluntário', 'Citação para entregar ou embargar em vinte dias.'],
+    ['Facto fungível ou infungível?', 'Prestação por terceiro ou sanção compulsória.'],
+    ['Conversão em pagamento de quantia certa', 'Arts. 867.º e 870.º do CPC.'],
+    ['Facto negativo: demolição', 'Art. 876.º do CPC.']
+  ],
+  sintese: [
+    'Forma única para entrega de coisa e prestação de facto.',
+    'Coisa não encontrada: liquidação e execução para pagamento.',
+    'Facto fungível: prestação por outrem à custa do devedor.',
+    'Facto infungível: sanção pecuniária compulsória.',
+    'Facto negativo: demolição e indemnização.'
+  ]
 };
 
 /* Matéria explicada — Prática Judiciária: peças processuais cíveis e penais (texto original do LEXDESK) */
@@ -41868,6 +42541,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mat-pex', data: '2026-12-10', tit: 'Matéria aprofundada: Processo Executivo', txt: 'Os 14 temas de Processo Executivo passam ao formato aprofundado: título e obrigação exequenda, competência, legitimidade, formas do processo, cônjuges, penhora e impenhorabilidades, embargos de executado, oposição à penhora, embargos de terceiro, concurso de credores, venda e execuções para entrega de coisa e prestação de facto.' },
   { id: 'n-mat-reais', data: '2026-12-10', tit: 'Matéria aprofundada: Direitos Reais', txt: 'Os 14 temas de Direitos Reais passam ao formato aprofundado, dos princípios e da posse à usucapião, propriedade, vizinhança, compropriedade, direitos reais menores, registo e proteção de terceiros. Juntam-se dois temas novos: propriedade horizontal e direitos reais de garantia.' },
   { id: 'n-mat-fam', data: '2026-12-10', tit: 'Matéria aprofundada: Família e Sucessões', txt: 'Os 19 temas de Família e Sucessões passam ao formato aprofundado, da promessa de casamento à partilha da herança, incluindo regimes de bens, dívidas, divórcio, filiação, legítima, colação, testamento e aceitação da herança. Juntam-se dois temas novos: união de facto e responsabilidades parentais.' },
   { id: 'n-mat-ce', data: '2026-12-10', tit: 'Matéria aprofundada: Contratos em especial', txt: 'Todos os temas de Contratos em especial passam ao formato aprofundado: compra e venda (efeitos, risco e reserva de propriedade), proibições, modalidades, venda de bens alheios, bens onerados e defeituosos, empreitada, mútuo, mandato, depósito e comodato. Juntam-se dois temas novos: doação e locação e arrendamento urbano.' },
@@ -43784,7 +44458,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='95afcc283984';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='82c4fdfdd78f';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
