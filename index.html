@@ -3664,6 +3664,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   (function () { var ord = ['geral', 'princ', 'coisas', 'posse', 'posse2', 'aquis', 'transm', 'prop', 'viz', 'compr', 'phoriz', 'menores', 'fiduc', 'garant', 'reg', 'terc']; TEMAS.reais.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
   TEMAS.pex.forEach(function (t) { if (t[0] === 'opos') t[1] = 'Embargos de executado'; if (t[0] === 'defesa') t[1] = 'Oposição à penhora e embargos de terceiro'; if (t[0] === 'venda') t[1] = 'Venda, pagamento e extinção'; });
   (function () { var ord = ['geral', 'titulo', 'obrig', 'comp', 'legit', 'formas', 'conj', 'penh', 'impenh', 'opos', 'defesa', 'concurso', 'venda', 'outras']; TEMAS.pex.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
+  [['artsup', 'Factos supervenientes e articulado superveniente'], ['queixa', 'Queixa, denúncia e constituição de assistente'], ['rai', 'Requerimento de abertura de instrução'], ['contpen', 'Contestação em processo penal']].forEach(function (t) { if (!TEMAS.pj.some(function (x) { return x[0] === t[0]; })) TEMAS.pj.push(t); });
+  (function () { var ord = ['pi', 'contest', 'resp', 'artsup', 'queixa', 'acmp', 'acass', 'acpart', 'rai', 'contpen', 'pic']; TEMAS.pj.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -9737,6 +9739,18 @@ var CASOS_MODELO = {
   N('pex', 'impenh', 'pxa-6', 'Fora das dívidas de alimentos, a parte impenhorável de um salário corresponde a:', ['Dois terços da parte líquida', 'Metade da parte líquida', 'Um terço da parte bruta', 'A totalidade até dois salários mínimos'], 'Art. 738.º do CPC (n.º 1).');
   N('pex', 'concurso', 'pxa-7', 'Na execução, podem reclamar créditos pelo produto dos bens penhorados:', ['Só credores com garantia real sobre eles', 'Todos os credores do executado com título executivo', 'Quaisquer credores, mesmo sem título, até ao momento da venda', 'Apenas a Fazenda Pública e a Segurança Social'], 'Art. 788.º do CPC (n.º 1).');
   N('pex', 'venda', 'pxa-8', 'Na venda de imóvel por propostas em carta fechada, o valor a anunciar é:', ['85 % do valor base', '70 % do valor patrimonial tributário', 'O valor de mercado fixado por perito', '50 % do valor base, na primeira praça'], 'Art. 816.º do CPC (n.º 2).');
+})();
+
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('pj', 'contest', 'pja-1', 'Na contestação, o réu que declara não saber se um facto pessoal seu é verdadeiro:', ['Tem esse facto por confessado', 'Impugna-o validamente', 'Fica dispensado de qualquer prova sobre ele', 'Obriga o autor a juntar documento'], 'Art. 574.º do CPC (n.º 3).');
+  N('pj', 'resp', 'pja-2', 'Contestada a ação com invocação da prescrição, mas sem reconvenção, o autor responde à exceção:', ['Oralmente, na audiência prévia ou final', 'Em réplica, no prazo de 30 dias', 'Em tréplica escrita, no prazo de 15 dias após a réplica', 'Por requerimento autónomo, em 10 dias'], 'Art. 3.º do CPC (n.º 4); art. 584.º do CPC.');
+  N('pj', 'artsup', 'pja-3', 'Não tendo havido audiência prévia, o articulado superveniente com factos já ocorridos é apresentado:', ['Em 10 dias após saber a data do julgamento', 'Até 30 dias depois da contestação, em qualquer caso', 'Apenas nas alegações orais da audiência final', 'Em qualquer momento até ao trânsito da sentença'], 'Art. 588.º do CPC (n.º 3, alínea b)).');
+  N('pj', 'queixa', 'pja-4', 'Num crime particular, o ofendido que apresenta queixa deve requerer a constituição de assistente:', ['Em 10 dias após ser advertido', 'Até cinco dias antes da audiência de julgamento', 'Em 20 dias após a notificação do arquivamento', 'Apenas quando for notificado pelo MP para deduzir acusação'], 'Art. 68.º do CPP (n.º 2).');
+  N('pj', 'acass', 'pja-5', 'O assistente pode deduzir acusação, num crime público, no prazo de:', ['10 dias após notificado da acusação', '20 dias após a notificação do arquivamento', '30 dias após o termo do inquérito', '5 dias antes do início da audiência de julgamento'], 'Art. 284.º do CPP (n.º 1).');
+  N('pj', 'rai', 'pja-6', 'O requerimento de abertura de instrução só pode ser rejeitado por:', ['Atraso, incompetência ou inadmissibilidade', 'Falta de constituição de advogado pelo arguido', 'Discordância do Ministério Público com o pedido formulado', 'Excesso de testemunhas indicadas no requerimento'], 'Art. 287.º do CPP (n.º 3).');
+  N('pj', 'contpen', 'pja-7', 'A falta de contestação do arguido em processo penal:', ['Não implica a confissão dos factos', 'Implica a confissão dos factos da acusação', 'Impede-o de prestar declarações em julgamento', 'Determina o julgamento na sua ausência'], 'Art. 32.º da CRP (n.º 2); art. 311.º-B do CPP.');
+  N('pj', 'pic', 'pja-8', 'O lesado que manifestou o propósito de pedir indemnização deduz o pedido, após notificação da acusação, em:', ['20 dias', '10 dias úteis', '30 dias seguidos', '15 dias após o despacho'], 'Art. 77.º do CPP (n.º 2).');
 })();
 
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
@@ -27534,15 +27548,15 @@ GUIAS.pj.pi = {
   minuta: 'pi',
   ideia: 'A petição inicial é o primeiro articulado do processo e fixa o que o tribunal vai julgar: quem litiga, com base em que factos e para obter que efeito. Tudo o que não estiver na petição dificilmente entra depois, porque o juiz só conhece, em regra, dos factos essenciais alegados pelas partes. Uma boa petição conta uma história clara, por artigos curtos, e termina num pedido que decorre logicamente dela.',
   conceitos: [
-    ['Causa de pedir', 'O facto jurídico concreto de que nasce a pretensão do autor: o contrato celebrado e incumprido, o acidente, a ocupação do imóvel. Não é a norma invocada, mas os acontecimentos da vida que a norma valora (art. 581.º, n.º 4, do CPC).'],
+    ['Causa de pedir', 'O facto jurídico concreto de que nasce a pretensão do autor: o contrato celebrado e incumprido, o acidente, a ocupação do imóvel. Não é a norma invocada, mas os acontecimentos da vida que a norma valora (art. 581.º do CPC (n.º 4)).'],
     ['Pedido', 'O efeito jurídico que o autor quer obter do tribunal: a condenação no pagamento, a declaração de um direito, a resolução de um contrato. Determina a espécie de ação — de simples apreciação, de condenação ou constitutiva (art. 10.º do CPC).'],
     ['Factos essenciais e instrumentais', 'Os essenciais constituem a causa de pedir e têm de ser alegados pelo autor; os instrumentais servem apenas para os provar e podem surgir durante a instrução (art. 5.º do CPC).'],
     ['Valor da causa', 'Representa a utilidade económica do pedido e decide a competência, a forma de execução e a recorribilidade (art. 296.º do CPC). Nas ações de despejo, corresponde a dois anos e meio de renda, mais as rendas em dívida ou a indemnização pedida, consoante o que for maior (art. 298.º, n.º 1).'],
     ['Ineptidão', 'Vício que torna nulo todo o processo: falta ou ininteligibilidade do pedido ou da causa de pedir, contradição entre ambos ou cumulação de pedidos incompatíveis (art. 186.º do CPC).']
   ],
   regime: [
-    ['Requisitos', 'A petição designa o tribunal e o juízo, identifica as partes (nome, domicílio, números de identificação civil e fiscal e, quanto ao autor, o local de trabalho), indica o domicílio profissional do mandatário e a forma do processo, expõe os factos e as razões de direito, formula o pedido, declara o valor e designa quem promove a citação (art. 552.º, n.º 1, do CPC).'],
-    ['Prova', 'No fim da petição o autor apresenta o rol de testemunhas e requer os outros meios de prova; se o réu contestar, pode alterar esse requerimento na réplica ou nos 10 dias seguintes à notificação da contestação (art. 552.º, n.º 6, do CPC).'],
+    ['Requisitos', 'A petição designa o tribunal e o juízo, identifica as partes (nome, domicílio, números de identificação civil e fiscal e, quanto ao autor, o local de trabalho), indica o domicílio profissional do mandatário e a forma do processo, expõe os factos e as razões de direito, formula o pedido, declara o valor e designa quem promove a citação (art. 552.º do CPC (n.º 1)).'],
+    ['Prova', 'No fim da petição o autor apresenta o rol de testemunhas e requer os outros meios de prova; se o réu contestar, pode alterar esse requerimento na réplica ou nos 10 dias seguintes à notificação da contestação (art. 552.º do CPC (n.º 6)).'],
     ['Recusa pela secretaria', 'A secretaria recusa a petição, por exemplo, sem prova do pagamento da taxa de justiça ou do apoio judiciário, sem assinatura ou não redigida em português (art. 558.º do CPC).'],
     ['Competência', 'Escolha primeiro o tribunal competente em razão do território (por exemplo, o da situação do imóvel nas ações de despejo, art. 70.º do CPC) e depois o juízo em razão do valor: acima de 50 000 € no processo comum, o juízo central cível (art. 117.º da LOSJ).']
   ],
@@ -27575,15 +27589,15 @@ GUIAS.pj.contest = {
   minuta: 'contestacao',
   ideia: 'A contestação é o momento único da defesa: tudo o que o réu tem para opor deve ser dito aqui, sob pena de não o poder dizer mais tarde (art. 573.º do CPC). O réu pode negar os factos (impugnação), invocar factos que impedem o tribunal de conhecer do mérito (exceções dilatórias) ou que destroem o direito do autor (exceções perentórias) e, verificados certos requisitos, contra-atacar com um pedido próprio (reconvenção).',
   conceitos: [
-    ['Defesa por impugnação', 'O réu contradiz os factos alegados pelo autor ou afirma que deles não resulta o efeito pretendido. Deve tomar posição definida sobre cada facto: os que não forem impugnados consideram-se, em regra, admitidos (art. 574.º do CPC).'],
+    ['Defesa por impugnação', 'O réu nega os factos do autor ou sustenta que eles não produzem o efeito pretendido. Tem de se pronunciar sobre cada um: os que deixar sem resposta tendem a ficar admitidos (art. 574.º do CPC).'],
     ['Exceção dilatória', 'Obsta a que o tribunal conheça do mérito e leva à absolvição da instância ou à remessa para outro tribunal: incompetência, ilegitimidade, falta de personalidade judiciária, entre outras (arts. 576.º, n.º 2, e 577.º do CPC).'],
-    ['Exceção perentória', 'Factos que impedem, modificam ou extinguem o efeito pretendido pelo autor — pagamento, prescrição, mora do credor, anulabilidade — e levam à absolvição total ou parcial do pedido (art. 576.º, n.º 3, do CPC).'],
+    ['Exceção perentória', 'Factos que travam, alteram ou fazem cessar o efeito pedido pelo autor — pagamento, prescrição, mora do credor, anulabilidade — levando a que o réu seja absolvido, no todo ou em parte (art. 576.º do CPC (n.º 3)).'],
     ['Litisconsórcio necessário', 'Situação em que a ação tem de ser proposta por ou contra várias pessoas. É o caso das ações que tenham por objeto a casa de morada de família, que devem envolver ambos os cônjuges (art. 34.º do CPC); a sua falta gera ilegitimidade, sanável com o chamamento do cônjuge (art. 6.º, n.º 2).'],
-    ['Reconvenção', 'Pedido autónomo do réu contra o autor, admissível nos casos do art. 266.º, n.º 2, do CPC (por exemplo, quando emerge do facto jurídico que serve de fundamento à ação ou à defesa).']
+    ['Reconvenção', 'Pedido próprio do réu contra o autor, admitido nas situações do art. 266.º do CPC (n.º 2) — por exemplo, quando nasce do mesmo facto em que se baseia a ação ou a defesa.']
   ],
   regime: [
-    ['Prazo', '30 dias a contar da citação, acrescidos da dilação quando a haja (art. 569.º, n.º 1, do CPC). Sem contestação, consideram-se confessados os factos articulados pelo autor (art. 567.º).'],
-    ['Elementos', 'Individualizar a ação, expor as razões de facto e de direito da oposição, especificar separadamente as exceções e apresentar a prova (art. 572.º do CPC).'],
+    ['Prazo', 'Trinta dias após a citação, somando a dilação quando exista (art. 569.º do CPC (n.º 1)). Se o réu nada disser, os factos da petição têm-se por confessados (art. 567.º do CPC).'],
+    ['Elementos', 'Identificar a ação, explicar os fundamentos de facto e de direito da oposição, autonomizar cada exceção e indicar a prova (art. 572.º do CPC).'],
     ['Reconvenção', 'Deve ser expressamente identificada e deduzida em separado, com fundamentos, pedido e valor próprio (art. 583.º do CPC). Só há taxa de justiça suplementar se o pedido do réu for distinto do do autor (art. 530.º, n.º 2).'],
     ['Ordem das conclusões', 'Primeiro as exceções dilatórias (absolvição da instância); depois, «caso assim não se entenda», as perentórias e a impugnação (absolvição do pedido); por fim, a reconvenção (condenação do autor).']
   ],
@@ -27599,7 +27613,7 @@ GUIAS.pj.contest = {
   ] },
   exemplo: ['Rui comprou a Tiago um automóvel clássico por 28 000 €, pagou 8 000 € e recusou pagar o resto ao descobrir que o conta-quilómetros tinha sido adulterado pelo vendedor para mostrar metade dos quilómetros reais. Tiago pede o restante preço. Como se organiza a contestação?',
     'Por exceção perentória, invoca-se a anulabilidade do contrato por dolo (art. 253.º do CC): o vendedor induziu o comprador em erro sobre uma qualidade determinante. Como o negócio não está cumprido, a anulabilidade pode ser arguida por via de exceção sem dependência de prazo (art. 287.º, n.º 2). Em reconvenção, pede-se a restituição dos 8 000 € pagos (art. 289.º, n.º 1), contra a devolução do automóvel, e indemnização pelos danos sofridos.',
-    'A reconvenção é admissível porque emerge do facto jurídico que serve de fundamento à defesa (art. 266.º, n.º 2, al. a), do CPC) e deve indicar o seu valor (art. 583.º, n.º 2).'],
+    'Cabe reconvenção, porque o pedido nasce do mesmo facto em que assenta a defesa (art. 266.º do CPC (n.º 2, alínea a))), devendo o réu atribuir-lhe valor (art. 583.º do CPC (n.º 2)).'],
   erros: [
     'Impugnar de forma genérica («impugna-se tudo o que foi alegado»), deixando factos sem posição definida.',
     'Misturar exceções e impugnação sem as especificar separadamente (art. 572.º, al. c), do CPC).',
@@ -27613,16 +27627,16 @@ GUIAS.pj.contest = {
 GUIAS.pj.resp = {
   sub: 'O que o autor pode dizer depois da contestação: réplica, resposta às exceções e alteração da prova.',
   minuta: 'resposta',
-  ideia: 'No processo comum, a réplica deixou de ser a regra: só existe para o autor se defender da reconvenção ou, nas ações de simples apreciação negativa, para contrariar os factos constitutivos alegados pelo réu (art. 584.º do CPC). Às exceções deduzidas no último articulado o autor responde, em princípio, na audiência prévia ou no início da audiência final (art. 3.º, n.º 4); o juiz pode, porém, no âmbito da gestão processual, convidá-lo a fazê-lo por escrito.',
+  ideia: 'No processo comum, a réplica é hoje excecional: o autor só a apresenta para se defender da reconvenção ou, em ação de simples apreciação negativa, para contrariar os factos constitutivos que o réu trouxe (art. 584.º do CPC). Às exceções do último articulado responde, em princípio, oralmente, na audiência prévia ou no arranque da audiência final (art. 3.º do CPC (n.º 4)); o juiz pode, ao gerir o processo, pedir-lhe que o faça por escrito.',
   conceitos: [
-    ['Réplica', 'Articulado do autor destinado à defesa contra a reconvenção (ou, nas ações de simples apreciação negativa, à impugnação dos factos constitutivos do réu). Apresenta-se em 30 dias a contar da notificação da contestação (art. 585.º do CPC).'],
-    ['Resposta às exceções', 'Tomada de posição do autor sobre as exceções deduzidas pelo réu, em cumprimento do contraditório (art. 3.º, n.os 3 e 4, do CPC).'],
-    ['Ónus de impugnação do autor', 'A falta de impugnação dos novos factos alegados pelo réu tem o mesmo efeito de admissão previsto para a contestação (art. 587.º, n.º 1, do CPC).'],
-    ['Depoimento de parte', 'Meio de prova destinado a obter a confissão da parte contrária; quem o requer indica logo, de forma discriminada, os factos sobre que deve recair (art. 452.º, n.º 2, do CPC).']
+    ['Réplica', 'Peça do autor para se defender da reconvenção (ou, quando a ação é de simples apreciação negativa, para negar os factos constitutivos do réu). Prazo: trinta dias desde a notificação da contestação (art. 585.º do CPC).'],
+    ['Resposta às exceções', 'Tomada de posição do autor sobre as exceções deduzidas pelo réu, em cumprimento do contraditório (art. 3.º do CPC (n.os 3 e 4)).'],
+    ['Ónus de impugnação do autor', 'Os factos novos que o autor não contrarie ficam admitidos, tal como sucede ao réu na contestação (art. 587.º do CPC (n.º 1)).'],
+    ['Depoimento de parte', 'Prova que visa arrancar a confissão da contraparte; quem a pede tem de enumerar logo, um a um, os factos a que respeita (art. 452.º do CPC (n.º 2)).']
   ],
   regime: [
-    ['Alteração do requerimento probatório', 'Se o réu contestar, o autor pode alterar o requerimento probatório na réplica ou nos 10 dias seguintes à notificação da contestação (art. 552.º, n.º 6, do CPC).'],
-    ['Aditamento do rol', 'O rol de testemunhas pode ainda ser aditado ou alterado até 20 dias antes da audiência final (art. 598.º, n.º 2, do CPC).'],
+    ['Alteração do requerimento probatório', 'Se o réu contestar, o autor pode alterar o requerimento probatório na réplica ou nos 10 dias seguintes à notificação da contestação (art. 552.º do CPC (n.º 6)).'],
+    ['Aditamento do rol', 'As testemunhas podem ainda ser acrescentadas ou substituídas até vinte dias antes do julgamento (art. 598.º do CPC (n.º 2)).'],
     ['Gestão processual', 'O juiz dirige o processo e pode adaptar a tramitação às especificidades da causa (arts. 6.º e 547.º do CPC), designadamente fixando prazo para resposta escrita às exceções.']
   ],
   esquema: { tipo: 'passos', itens: [
@@ -27634,11 +27648,11 @@ GUIAS.pj.resp = {
     ['Alteração do requerimento probatório', 'Novas testemunhas, depoimento de parte com indicação dos factos, documentos.']
   ] },
   exemplo: ['Numa ação de cobrança de três faturas, o réu alega, por exceção, que pagou 5 000 €. O autor reconhece ter recebido essa quantia, mas afirma que o próprio réu a destinou a uma quarta fatura, mais antiga e não reclamada. Como responder?',
-    'Na resposta, o autor admite o recebimento mas impugna o efeito extintivo invocado: o pagamento foi expressamente imputado pelo devedor a outra dívida (art. 783.º, n.º 1, do CC), pelo que as faturas pedidas continuam em dívida. Junta o recibo com a menção da fatura paga e requer o depoimento de parte do réu sobre essa imputação, indicando os factos.',
+    'Na resposta, o autor admite o recebimento mas impugna o efeito extintivo invocado: o pagamento foi expressamente imputado pelo devedor a outra dívida (art. 783.º do CC (n.º 1)), pelo que as faturas pedidas continuam em dívida. Junta o recibo com a menção da fatura paga e requer o depoimento de parte do réu sobre essa imputação, indicando os factos.',
     'Conclui pela improcedência da exceção perentória de pagamento.'],
   erros: [
     'Apresentar «réplica» para responder a meras exceções quando não houve reconvenção nem convite do juiz.',
-    'Requerer o depoimento de parte sem indicar os factos sobre que deve recair (art. 452.º, n.º 2, do CPC).',
+    'Requerer o depoimento de parte sem indicar os factos sobre que deve recair (art. 452.º do CPC (n.º 2)).',
     'Deixar sem resposta os factos novos alegados pelo réu, que se podem considerar admitidos (art. 587.º do CPC).',
     'Perder o prazo de 10 dias para alterar o requerimento probatório depois da contestação.'
   ],
@@ -27648,16 +27662,16 @@ GUIAS.pj.resp = {
 GUIAS.pj.acmp = {
   sub: 'O despacho que encerra o inquérito e leva o arguido a julgamento: requisitos, estrutura e tribunal competente.',
   minuta: 'acusacao_mp',
-  ideia: 'Findo o inquérito, o Ministério Público acusa quando há indícios suficientes, isto é, uma possibilidade razoável de vir a ser aplicada uma pena ao arguido em julgamento (art. 283.º, n.os 1 e 2, do CPP). A acusação fixa o objeto do processo: o arguido só pode ser condenado pelos factos nela descritos, salvo as alterações que a lei admite. Por isso tem de narrar os factos com tempo, lugar e modo, incluindo o elemento subjetivo.',
+  ideia: 'Findo o inquérito, o Ministério Público acusa quando há indícios suficientes, isto é, uma possibilidade razoável de vir a ser aplicada uma pena ao arguido em julgamento (art. 283.º do CPP (n.os 1 e 2)). A acusação fixa o objeto do processo: o arguido só pode ser condenado pelos factos nela descritos, salvo as alterações que a lei admite. Por isso tem de narrar os factos com tempo, lugar e modo, incluindo o elemento subjetivo.',
   conceitos: [
-    ['Indícios suficientes', 'Os que permitem concluir que é mais provável a condenação do que a absolvição (art. 283.º, n.º 2, do CPP).'],
+    ['Indícios suficientes', 'Os que permitem concluir que é mais provável a condenação do que a absolvição (art. 283.º do CPP (n.º 2)).'],
     ['Elemento subjetivo', 'Os factos que descrevem o dolo: o arguido conhecia os elementos do crime, quis realizá-los e sabia que a conduta era proibida (art. 14.º do CP).'],
     ['Tribunal singular e coletivo', 'Em regra, o tribunal singular julga crimes com pena máxima até 5 anos (art. 16.º do CPP); acima disso, o coletivo (art. 14.º, n.º 2, al. b)).'],
     ['Acusação manifestamente infundada', 'Pode ser rejeitada pelo juiz, por exemplo quando não narra os factos ou não indica as disposições legais aplicáveis (art. 311.º do CPP).']
   ],
   regime: [
     ['Prazo do inquérito', 'Oito meses sem arguidos presos ou em obrigação de permanência na habitação; seis meses com eles, com os alargamentos legais (art. 276.º do CPP).'],
-    ['Conteúdo obrigatório', 'Sob pena de nulidade: identificação do arguido; narração por artigos dos factos, com lugar, tempo, motivação e grau de participação; circunstâncias relevantes para a pena; disposições legais aplicáveis; provas, com o rol até 20 testemunhas (art. 283.º, n.º 3, do CPP).'],
+    ['Conteúdo obrigatório', 'Sob pena de nulidade: identificação do arguido; narração por artigos dos factos, com lugar, tempo, motivação e grau de participação; circunstâncias relevantes para a pena; disposições legais aplicáveis; provas, com o rol até 20 testemunhas (art. 283.º do CPP (n.º 3)).'],
     ['Depois da acusação', 'O assistente pode acusar em 10 dias (art. 284.º do CPP) e o arguido ou o assistente podem requerer a abertura da instrução em 20 dias (art. 287.º).']
   ],
   esquema: { tipo: 'passos', itens: [
@@ -27671,8 +27685,8 @@ GUIAS.pj.acmp = {
     ['Notificações', 'Arguido, defensor, assistente e lesados (para o pedido de indemnização civil).']
   ] },
   exemplo: ['Numa operação de fiscalização rodoviária, Marco exibe uma carta de condução estrangeira cujo selo de segurança é uma impressão a jato de tinta. A perícia confirma a contrafação. Como se qualificam os factos na acusação?',
-    'A carta de condução é um documento autêntico. Ao usá-la sabendo que era falsa, para se fazer passar por condutor habilitado, Marco comete um crime de falsificação de documento na modalidade de uso (art. 256.º, n.º 1, al. e), do CP), agravado por se tratar de documento autêntico (n.º 3). A acusação deve descrever a exibição, a falsidade, o conhecimento dela e a intenção de obter um benefício ilegítimo.',
-    'A pena do n.º 3 (até 5 anos) aponta para o tribunal singular (art. 16.º, n.º 2, al. b), do CPP).'],
+    'A carta de condução é um documento autêntico. Ao usá-la sabendo que era falsa, para se fazer passar por condutor habilitado, Marco comete um crime de falsificação de documento na modalidade de uso (art. 256.º do CP (n.º 1, al. e))), agravado por se tratar de documento autêntico (n.º 3). A acusação deve descrever a exibição, a falsidade, o conhecimento dela e a intenção de obter um benefício ilegítimo.',
+    'A pena do n.º 3 (até 5 anos) aponta para o tribunal singular (art. 16.º do CPP (n.º 2, al. b))).'],
   erros: [
     'Descrever conclusões jurídicas («o arguido falsificou») sem os factos concretos que as preenchem.',
     'Esquecer o elemento subjetivo ou a consciência da ilicitude no fim da narração.',
@@ -27683,19 +27697,19 @@ GUIAS.pj.acmp = {
 };
 
 GUIAS.pj.acass = {
-  sub: 'Quando e como o assistente acusa ao lado do Ministério Público nos crimes públicos e semipúblicos.',
+  sub: 'Em que casos e de que forma o assistente acusa a par do Ministério Público, nos crimes que não são particulares.',
   minuta: 'acusacao_assistente',
-  ideia: 'Nos crimes públicos e semipúblicos é o Ministério Público quem acusa. O assistente pode, nos 10 dias seguintes à notificação dessa acusação, deduzir a sua: pelos mesmos factos, por parte deles ou por outros que não importem alteração substancial (art. 284.º, n.º 1, do CPP). Pode limitar-se a aderir à acusação pública e só indica as provas que nela não constem.',
+  ideia: 'Quando o crime não é particular, a acusação cabe ao Ministério Público. Nos dez dias seguintes a ser notificado dela, o assistente pode acusar também: pelos mesmos factos, por alguns deles ou por factos adicionais que não representem alteração substancial (art. 284.º do CPP (n.º 1)). Pode ainda limitar-se a aderir, indicando apenas as provas que faltem na acusação pública.',
   conceitos: [
-    ['Assistente', 'Sujeito processual que colabora com o Ministério Público. Podem constituir-se, entre outros, os ofendidos maiores de 16 anos (art. 68.º, n.º 1, al. a), do CPP); é sempre representado por advogado (art. 70.º).'],
+    ['Assistente', 'Sujeito processual que colabora com o Ministério Público. Podem constituir-se, entre outros, os ofendidos maiores de 16 anos (art. 68.º do CPP (n.º 1, al. a))); é sempre representado por advogado (art. 70.º).'],
     ['Alteração substancial dos factos', 'A que tenha por efeito imputar ao arguido um crime diverso ou agravar os limites máximos das sanções (art. 1.º, al. f), do CPP). O assistente não a pode introduzir na sua acusação.'],
-    ['Mera adesão', 'A acusação do assistente pode limitar-se a aderir à do Ministério Público (art. 284.º, n.º 2, al. a), do CPP).'],
-    ['Instrução a requerimento do assistente', 'Se o Ministério Público arquivar ou não acusar por certos factos, o caminho do assistente não é acusar, mas requerer a abertura da instrução em 20 dias (art. 287.º, n.º 1, al. b), do CPP).']
+    ['Mera adesão', 'A acusação do assistente pode limitar-se a aderir à do Ministério Público (art. 284.º do CPP (n.º 2, al. a))).'],
+    ['Instrução a requerimento do assistente', 'Se o Ministério Público arquivar ou não acusar por certos factos, o caminho do assistente não é acusar, mas requerer a abertura da instrução em 20 dias (art. 287.º do CPP (n.º 1, al. b))).']
   ],
   regime: [
-    ['Prazo', '10 dias após a notificação da acusação do Ministério Público (art. 284.º, n.º 1, do CPP).'],
+    ['Prazo', '10 dias após a notificação da acusação do Ministério Público (art. 284.º do CPP (n.º 1)).'],
     ['Conteúdo', 'Aplicam-se os requisitos do art. 283.º, n.º 3 (identificação, factos, normas, prova), com as modificações do art. 284.º, n.º 2.'],
-    ['Pedido de indemnização civil', 'O assistente formula o pedido na própria acusação ou em requerimento articulado no mesmo prazo (art. 77.º, n.º 1, do CPP).']
+    ['Pedido de indemnização civil', 'O assistente formula o pedido na própria acusação ou em requerimento articulado no mesmo prazo (art. 77.º do CPP (n.º 1)).']
   ],
   esquema: { tipo: 'passos', itens: [
     ['Endereço', 'Juiz ou Procurador do processo, consoante a fase; n.º do processo.'],
@@ -27707,7 +27721,7 @@ GUIAS.pj.acass = {
     ['Pedido de indemnização civil', 'No mesmo articulado ou em anexo.']
   ] },
   exemplo: ['O Ministério Público acusou Sílvia de furto de um portátil no escritório onde trabalhava. A ofendida, assistente, sabe que Sílvia usou para entrar uma chave que lhe tinha sido confiada e quer acrescentar esse pormenor e duas testemunhas novas. Pode fazê-lo?',
-    'Pode, desde que o facto acrescentado não implique crime diverso nem agrave o limite máximo da pena. Se a forma de entrada não altera a qualificação jurídica, a assistente deduz acusação nos 10 dias, desenvolve os factos e indica apenas as testemunhas novas (art. 284.º do CPP). Se o pormenor conduzisse a um crime mais grave, estaríamos perante alteração substancial, que o juiz não aceitaria na acusação do assistente (art. 311.º, n.º 2, al. b), do CPP).',
+    'Pode, desde que o facto acrescentado não implique crime diverso nem agrave o limite máximo da pena. Se a forma de entrada não altera a qualificação jurídica, a assistente deduz acusação nos 10 dias, desenvolve os factos e indica apenas as testemunhas novas (art. 284.º do CPP). Se o pormenor conduzisse a um crime mais grave, estaríamos perante alteração substancial, que o juiz não aceitaria na acusação do assistente (art. 311.º do CPP (n.º 2, al. b))).',
     'O pedido de indemnização pelo valor do portátil pode ser deduzido no mesmo articulado.'],
   erros: [
     'Usar a acusação do assistente para acrescentar crimes que o Ministério Público não acusou.',
@@ -27721,28 +27735,28 @@ GUIAS.pj.acass = {
 GUIAS.pj.acpart = {
   sub: 'Crimes particulares (injúria, difamação): queixa, assistente, acusação em 10 dias e estrutura da peça.',
   minuta: 'acusacao_particular',
-  ideia: 'Nos crimes particulares, como a injúria e a difamação (art. 188.º do CP), o Ministério Público não pode avançar sozinho: o ofendido tem de apresentar queixa, constituir-se assistente e, findo o inquérito, deduzir acusação particular (art. 50.º, n.º 1, do CPP). Notificado pelo Ministério Público, que indica se há indícios suficientes, o assistente tem 10 dias para acusar (art. 285.º, n.os 1 e 2).',
+  ideia: 'Nos crimes particulares, como a injúria e a difamação (art. 188.º do CP), o Ministério Público não pode avançar sozinho: o ofendido tem de apresentar queixa, constituir-se assistente e, findo o inquérito, deduzir acusação particular (art. 50.º do CPP (n.º 1)). Notificado pelo Ministério Público, que indica se há indícios suficientes, o assistente tem 10 dias para acusar (art. 285.º, n.os 1 e 2).',
   conceitos: [
     ['Injúria e difamação', 'Na injúria, o agente dirige-se ao próprio ofendido (art. 181.º do CP); na difamação, dirige-se a terceiros, imputando factos ou formulando juízos ofensivos da honra (art. 180.º).'],
-    ['Publicidade e calúnia', 'As penas sobem um terço quando a ofensa é praticada por meios que facilitem a divulgação ou quando o agente conhecia a falsidade dos factos imputados (art. 183.º, n.º 1, do CP).'],
-    ['Prova da verdade', 'Na difamação, a conduta não é punível se a imputação servir interesses legítimos e o agente provar a verdade ou tiver fundamento sério para a julgar verdadeira (art. 180.º, n.º 2, do CP).'],
-    ['Prazo de queixa', 'Seis meses a contar do conhecimento do facto e dos seus autores (art. 115.º, n.º 1, do CP).']
+    ['Publicidade e calúnia', 'As penas sobem um terço quando a ofensa é praticada por meios que facilitem a divulgação ou quando o agente conhecia a falsidade dos factos imputados (art. 183.º do CP (n.º 1)).'],
+    ['Prova da verdade', 'Na difamação, a conduta não é punível se a imputação servir interesses legítimos e o agente provar a verdade ou tiver fundamento sério para a julgar verdadeira (art. 180.º do CP (n.º 2)).'],
+    ['Prazo de queixa', 'Meio ano desde que o titular sabe do crime e de quem o praticou (art. 115.º do CP (n.º 1)).']
   ],
   regime: [
     ['Legitimidade', 'Queixa, constituição de assistente e acusação particular (art. 50.º do CPP; art. 68.º, n.º 1, al. b)). O assistente é representado por advogado (art. 70.º).'],
-    ['Conteúdo', 'Aplicam-se os requisitos da acusação pública (art. 283.º, n.º 3, por remissão do art. 285.º, n.º 3, do CPP).'],
-    ['Intervenção do Ministério Público', 'Nos cinco dias seguintes, pode acusar pelos mesmos factos ou por outros sem alteração substancial (art. 285.º, n.º 4, do CPP).'],
+    ['Conteúdo', 'Aplicam-se os requisitos da acusação pública (art. 283.º, n.º 3, por remissão do art. 285.º do CPP (n.º 3)).'],
+    ['Intervenção do Ministério Público', 'Nos cinco dias seguintes, pode acusar pelos mesmos factos ou por outros sem alteração substancial (art. 285.º do CPP (n.º 4)).'],
     ['Fora de prazo', 'O ato pode ainda ser praticado nos três dias úteis seguintes ao termo do prazo, mediante pagamento de multa (art. 107.º-A do CPP).']
   ],
   esquema: { tipo: 'passos', itens: [
     ['Endereço', 'Procurador da República do DIAP onde corre o inquérito; n.º do processo.'],
-    ['Fórmula', '«…, assistente, tendo sido notificado ao abrigo do n.º 1 do art. 285.º do CPP, deduz acusação particular contra…»'],
+    ['Fórmula', '«…, assistente, tendo sido notificado nos termos do art. 285.º do CPP, deduz acusação particular contra…»'],
     ['Factos', 'Data, hora, local, quem estava presente e as palavras exatas, entre aspas; depois o efeito na honra.'],
     ['Elemento subjetivo', 'Atuação livre, voluntária e consciente, com conhecimento da proibição.'],
     ['Direito', 'Crime(s), autoria, consumação e agravação (art. 183.º do CP), se for o caso.'],
     ['Requerimento final', 'Que a acusação seja recebida e o arguido julgado e condenado, em processo comum e tribunal singular.'],
     ['Prova', 'Declarações do assistente, testemunhas presentes, documentos (mensagens, cartas).'],
-    ['Pedido de indemnização civil', 'No mesmo articulado ou em anexo (art. 77.º, n.º 1, do CPP).']
+    ['Pedido de indemnização civil', 'No mesmo articulado ou em anexo (art. 77.º do CPP (n.º 1)).']
   ] },
   exemplo: ['Numa assembleia de condóminos, Abel chamou «ladra» e «incompetente» à administradora, Clara, perante doze condóminos. No dia seguinte, escreveu no grupo de mensagens do prédio que Clara «desvia o dinheiro das obras». Que crimes devem constar da acusação particular?',
     'As palavras dirigidas diretamente a Clara na assembleia integram um crime de injúria (art. 181.º do CP). A mensagem no grupo, dirigida aos restantes condóminos e imputando um facto desonroso, integra um crime de difamação (art. 180.º), e o meio usado facilita a divulgação, o que justifica pedir a agravação do art. 183.º, n.º 1, al. a). Ambos dependem de acusação particular (art. 188.º).',
@@ -27761,15 +27775,15 @@ GUIAS.pj.pic = {
   minuta: 'pic',
   ideia: 'O pedido de indemnização fundado num crime é deduzido, em regra, no processo penal (princípio de adesão, art. 71.º do CPP); só pode correr em separado nos casos do art. 72.º. Substancialmente aplica-se a lei civil: responsabilidade por factos ilícitos, danos patrimoniais e não patrimoniais (arts. 483.º e 496.º do CC). Processualmente, é uma peça articulada como uma petição inicial.',
   conceitos: [
-    ['Lesado', 'Quem sofreu danos causados pelo crime, mesmo que não seja ou não possa ser assistente (art. 74.º, n.º 1, do CPP).'],
+    ['Lesado', 'Quem sofreu danos causados pelo crime, mesmo que não seja ou não possa ser assistente (art. 74.º do CPP (n.º 1)).'],
     ['Pedido em separado', 'Admitido, entre outros casos, quando o procedimento depende de queixa ou de acusação particular ou quando o processo penal não chega à acusação em oito meses (art. 72.º do CPP).'],
-    ['Danos não patrimoniais', 'Indemnizáveis quando, pela sua gravidade, mereçam a tutela do direito (art. 496.º, n.º 1, do CC).'],
-    ['Demandante e demandado', 'Designações das partes no pedido civil; os demandados são representados por advogado (art. 76.º, n.º 2, do CPP).']
+    ['Danos não patrimoniais', 'Ressarcíveis quando sejam suficientemente graves para merecer proteção jurídica (art. 496.º do CC (n.º 1)).'],
+    ['Demandante e demandado', 'Designações das partes no pedido civil; os demandados são representados por advogado (art. 76.º do CPP (n.º 2)).']
   ],
   regime: [
     ['Prazo', 'Pelo Ministério Público ou pelo assistente, na acusação ou em requerimento articulado no prazo desta; pelo lesado notificado, em 20 dias após a notificação da acusação ou da pronúncia (art. 77.º do CPP).'],
     ['Provas', 'Requeridas com o articulado; até 10 testemunhas, ou 5 se o pedido não exceder a alçada da Relação (art. 79.º do CPP).'],
-    ['Juros', 'Nas obrigações de indemnização ilíquidas, a mora conta-se, em regra, da citação ou notificação do pedido (art. 805.º, n.º 3, do CC).']
+    ['Juros', 'Nas obrigações de indemnização ilíquidas, a mora conta-se, em regra, da citação ou notificação do pedido (art. 805.º do CC (n.º 3)).']
   ],
   esquema: { tipo: 'passos', itens: [
     ['Identificação', 'Demandante (lesado) e demandado (arguido e eventuais responsáveis civis).'],
@@ -27781,8 +27795,8 @@ GUIAS.pj.pic = {
     ['Valor, prova e anexos', 'Valor do pedido, rol de testemunhas, documentos.']
   ] },
   exemplo: ['Joana foi agredida e partiu os óculos (350 €), pagou 120 € de consultas e esteve dez dias sem trabalhar, perdendo 600 € de salário. Sente vergonha por ter sido agredida em público. Como se estrutura o pedido?',
-    'Pede-se 1 070 € de danos patrimoniais (350 + 120 + 600), discriminados com documentos, e uma quantia pelos danos não patrimoniais, descrevendo factos concretos que mostrem a sua gravidade (art. 496.º do CC). Ao total acrescem juros desde a notificação do pedido. Se Joana for assistente, o pedido é deduzido na acusação ou no prazo desta (art. 77.º, n.º 1, do CPP).',
-    'Como o pedido não excede a alçada da Relação, podem arrolar-se até cinco testemunhas (art. 79.º, n.º 2, do CPP).'],
+    'Pede-se 1 070 € de danos patrimoniais (350 + 120 + 600), discriminados com documentos, e uma quantia pelos danos não patrimoniais, descrevendo factos concretos que mostrem a sua gravidade (art. 496.º do CC). Ao total acrescem juros desde a notificação do pedido. Se Joana for assistente, o pedido é deduzido na acusação ou no prazo desta (art. 77.º do CPP (n.º 1)).',
+    'Como o pedido não excede a alçada da Relação, podem arrolar-se até cinco testemunhas (art. 79.º do CPP (n.º 2)).'],
   erros: [
     'Pedir danos não patrimoniais sem descrever factos que os demonstrem.',
     'Não discriminar os danos patrimoniais nem juntar os documentos que os provam.',
@@ -27790,6 +27804,599 @@ GUIAS.pj.pic = {
     'Pedir juros desde a data do crime em danos ainda ilíquidos, sem fundamentar.'
   ],
   artigos: ['art. 71.º do CPP', 'art. 72.º do CPP', 'art. 74.º do CPP', 'art. 76.º do CPP', 'art. 77.º do CPP', 'art. 79.º do CPP', 'art. 483.º do CC', 'art. 496.º do CC', 'art. 805.º do CC']
+};
+
+/* Matéria aprofundada — Prática Judiciária (1): peças do processo civil. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.pj = GUIAS.pj || {};
+
+if (GUIAS.pj.pi) GUIAS.pj.pi.aprof = {
+  enq: [
+    'A petição inicial é a peça que dá início à ação e delimita tudo o que se segue: as partes, o objeto do processo (causa de pedir e pedido) e o valor. Um erro aqui contamina o processo inteiro: um facto essencial que não é alegado dificilmente pode ser provado; um pedido mal formulado limita o que o juiz pode conceder (o juiz não pode condenar em mais nem em objeto diverso do pedido).',
+    'Em exame de Prática Judiciária, avalia-se tanto o conteúdo jurídico como a técnica: estrutura correta, factos articulados um a um, direito bem identificado, pedido claro e completo, valor e prova.'
+  ],
+  sec: [
+    ['Estrutura e requisitos legais', [
+      'Cabe ao autor designar tribunal e juízo, identificar cada parte, dar o domicílio profissional do advogado, indicar a forma processual, alegar os factos essenciais e os fundamentos jurídicos, formular o pedido, atribuir valor à causa e dizer quem tratará da citação (art. 552.º do CPC (n.º 1)). Na prática forense, a peça organiza-se em quatro partes: endereço (tribunal), introito (identificação das partes e da ação), narração (factos e direito, por artigos) e conclusão (pedido), seguidas do valor, da prova e dos documentos.',
+      'Se faltarem certos elementos obrigatórios, o próprio sistema informático impede a submissão; depois de submetida, a secretaria recusa-a se não estiver comprovado o pagamento da taxa de justiça (ou o apoio judiciário), se não estiver assinada ou se não estiver redigida em português (art. 558.º do CPC). Da recusa cabe reclamação para o juiz.'
+    ]],
+    ['Narração: factos e direito', [
+      'Os factos são alegados por artigos numerados, cada um com uma ideia, de modo a permitir que o réu tome posição sobre cada um (o que facilita a aplicação do ónus de impugnação). O autor deve alegar os factos essenciais, ou seja, os que integram a previsão da norma que fundamenta o seu pedido; os factos instrumentais e complementares podem surgir depois, nos termos do art. 5.º do CPC.',
+      'Na parte de direito, identifica-se a norma ou o instituto aplicável e explica-se, em poucas palavras, por que razão os factos alegados preenchem a respetiva previsão. Não se deve transcrever a lei nem fazer dissertações doutrinárias: o juiz conhece o direito.'
+    ]],
+    ['Pedido, valor e prova', [
+      'O pedido é a conclusão lógica da narração: deve ser claro, determinado e corresponder ao efeito jurídico pretendido (condenação, constituição, simples apreciação). Podem formular-se pedidos cumulativos, alternativos ou subsidiários, nos limites legais.',
+      'O valor da causa corresponde, em regra, à quantia pedida ou ao equivalente económico do benefício pretendido, somando-se os pedidos cumulados (art. 297.º do CPC). Atende-se ao valor que a causa tinha quando foi instaurada (art. 299.º do CPC), cabendo ao juiz fixá-lo (art. 306.º do CPC). No final, apresenta-se o rol de testemunhas e requerem-se as demais provas, juntando os documentos.'
+    ]]
+  ],
+  contr: [
+    ['Até onde vai o dever de alegar factos na petição?', [
+      'O Código de 2013 reduziu o ónus de alegação aos factos essenciais, permitindo que os instrumentais e os complementares ou concretizadores surjam na instrução (art. 5.º do CPC (n.º 2)). Alguns autores receiam que isto incentive petições vagas; outros entendem que melhora a justiça material. Na prática, o advogado prudente continua a alegar com pormenor, porque a omissão de um facto essencial não é suprível pelo juiz.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Na petição de uma ação de dívida, o autor escreveu apenas: «o réu deve ao autor 5 000 euros». É suficiente?',
+      ['Não. É uma conclusão, não um facto. O autor deve alegar os factos que fundam a dívida (o contrato, a data, a prestação realizada, o vencimento, a falta de pagamento), sob pena de a petição ser inepta por falta de causa de pedir ou, pelo menos, de os factos não poderem ser provados.']],
+    ['Intermédio', 'O autor pede a condenação do réu a pagar 10 000 euros de capital e juros vencidos de 1 200 euros, e ainda a reconhecer a resolução do contrato. Qual o valor da causa?',
+      ['A soma dos pedidos cumulados (art. 297.º do CPC (n.º 2)): 11 200 euros, a que acresce o valor do pedido de reconhecimento da resolução, se tiver expressão económica autónoma. Os juros que se vençam depois não entram no valor.']],
+    ['Exame', 'Prepare o esqueleto da petição de uma ação em que Lara pretende a condenação de Mauro a pagar o preço de um automóvel que lhe vendeu.',
+      ['Endereço: o tribunal e o juízo competentes (normalmente o juízo local cível do domicílio do réu, dado o valor). Introito: identificação completa de Lara e Mauro, declaração de que propõe ação declarativa sob a forma de processo comum.',
+        'Narração, por artigos: a celebração da compra e venda (data, objeto, preço), a entrega do automóvel, o vencimento do preço, a interpelação e a falta de pagamento; em direito, o dever do comprador de entregar o preço (art. 879.º do CC (alínea c))) e a mora com juros (art. 804.º e art. 806.º do CC). Conclusão: condenação de Mauro a pagar o preço e juros. Valor, prova (contrato, registo, testemunhas), documentos e assinatura do mandatário.']]
+  ],
+  metodo: [
+    ['Qual é o pedido?', 'Comece pelo fim: o que se quer obter.'],
+    ['Que norma fundamenta o pedido?', 'Os factos essenciais são os da sua previsão.'],
+    ['Articule os factos', 'Um facto por artigo.'],
+    ['Direito, pedido e valor', 'Arts. 552.º e 297.º do CPC.'],
+    ['Prova e documentos', 'Rol de testemunhas e requerimentos.']
+  ],
+  sintese: [
+    'Endereço, introito, narração e conclusão.',
+    'Factos essenciais por artigos, um por artigo.',
+    'Direito sucinto, sem transcrições.',
+    'Pedido claro e completo; valor pela soma dos pedidos.',
+    'Prova no final, com documentos juntos.'
+  ]
+};
+
+if (GUIAS.pj.contest) GUIAS.pj.contest.aprof = {
+  enq: [
+    'A contestação é a resposta do réu e concentra toda a sua defesa: tudo o que não for alegado nesse momento fica, em regra, precludido (art. 573.º do CPC). É também, se o réu o quiser, o lugar para deduzir pedidos próprios contra o autor (reconvenção). A técnica é tão importante como o conteúdo: impugnações genéricas e exceções mal identificadas custam processos.'
+  ],
+  sec: [
+    ['Prazo, elementos e ónus de impugnação', [
+      'O réu contesta em trinta dias a contar da citação, acrescido da dilação quando a esta haja lugar (art. 569.º do CPC (n.º 1)). A peça identifica a ação, explica por que razões de facto e de direito o réu se opõe, autonomiza os factos de cada exceção e fecha com as testemunhas e os pedidos de prova (art. 572.º do CPC).',
+      'Perante cada facto do autor, o réu tem de dizer claramente o que aceita e o que nega (art. 574.º do CPC (n.º 1)). O silêncio vale como admissão, exceto se o facto contrariar a defesa globalmente considerada, não puder ser confessado ou exigir prova documental (n.º 2). Responder «desconheço» equivale a admitir, se o facto for pessoal do réu ou de que este tenha obrigação de saber, e a negar nos restantes casos (n.º 3).'
+    ]],
+    ['Modalidades de defesa', [
+      'A defesa por impugnação nega os factos alegados ou afirma que não produzem o efeito pretendido. A defesa por exceção traz factos novos: dilatórios, que impedem o conhecimento do mérito e levam à absolvição da instância (incompetência, ilegitimidade, litispendência, entre outras, art. 576.º e art. 577.º do CPC); ou perentórios, que impedem, modificam ou extinguem o direito do autor e levam à absolvição do pedido (pagamento, prescrição, nulidade do contrato).',
+      'As exceções devem ser deduzidas separadamente e com os respetivos factos, sob pena de estes não se considerarem admitidos por falta de impugnação (art. 572.º do CPC (alínea c))). A técnica habitual é organizar a contestação em capítulos: por exceção (dilatória e perentória) e por impugnação.'
+    ]],
+    ['Reconvenção', [
+      'A reconvenção é um pedido do réu contra o autor, deduzido na contestação, desde que verificada alguma das conexões legais (pedido emergente do mesmo facto, compensação, benfeitorias, entre outras, art. 266.º do CPC). Deve ser expressamente identificada e deduzida em separado, com fundamentos e pedido próprios, indicando o valor (art. 583.º do CPC).'
+    ]]
+  ],
+  contr: [
+    ['A compensação exige reconvenção?', [
+      'Após o Código de 2013, a lei prevê que o réu que pretenda o reconhecimento de um crédito para obter a compensação o faça por reconvenção (art. 266.º do CPC (n.º 2, alínea c))). Parte da doutrina entende que só é necessária reconvenção quando o contracrédito excede o crédito do autor; quando é igual ou inferior, bastaria a exceção perentória. A jurisprudência tem oscilado, e por prudência o advogado deduz reconvenção.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O réu escreve: «impugna-se tudo o que é alegado na petição». Que efeito tem?',
+      ['Pouco ou nenhum. A impugnação genérica não cumpre o ónus de tomar posição definida sobre os factos (art. 574.º do CPC (n.º 1)); os factos podem ser tidos por admitidos se não estiverem em oposição com a defesa no seu conjunto.']],
+    ['Intermédio', 'O réu, demandado pelo preço, alega que pagou metade e que a ação devia ter sido proposta noutra comarca. Como organiza a contestação?',
+      ['Primeiro, a exceção dilatória da incompetência territorial (art. 577.º do CPC (alínea a))); depois, a exceção perentória do pagamento parcial, com os respetivos factos (art. 576.º do CPC (n.º 3)); por fim, a impugnação dos restantes factos. Conclui pedindo a absolvição da instância e, subsidiariamente, a absolvição parcial do pedido.']],
+    ['Exame', 'Nádia é demandada por Otávio pela renda de seis meses. Pretende alegar que fez obras urgentes no locado, pagas por si, cujo valor excede as rendas. Que peça e com que estrutura?',
+      ['Contestação com reconvenção. Na defesa, Nádia pode impugnar factos e invocar a compensação; quanto ao crédito pelas obras, que excede as rendas, deve deduzir reconvenção (art. 266.º do CPC (n.º 2, alínea c))), pedindo o reconhecimento e a condenação de Otávio no excesso.',
+        'Estrutura: individualização da ação; defesa por exceção (compensação) e por impugnação; depois, em capítulo separado e identificado, a reconvenção com fundamentos, pedido e valor (art. 583.º do CPC); por fim, o rol de testemunhas e os documentos (faturas das obras, comunicações ao senhorio).']]
+  ],
+  metodo: [
+    ['Verifique o prazo', 'Art. 569.º do CPC.'],
+    ['Exceções dilatórias', 'Art. 577.º do CPC.'],
+    ['Exceções perentórias', 'Art. 576.º do CPC (n.º 3).'],
+    ['Impugnação especificada', 'Art. 574.º do CPC.'],
+    ['Reconvenção e prova', 'Arts. 266.º, 572.º e 583.º do CPC.']
+  ],
+  sintese: [
+    'Trinta dias para contestar.',
+    'Toda a defesa na contestação (preclusão).',
+    'Impugnação especificada; genérica é ineficaz.',
+    'Exceções separadas e com os seus factos.',
+    'Reconvenção identificada, com pedido e valor.'
+  ]
+};
+
+if (GUIAS.pj.resp) GUIAS.pj.resp.aprof = {
+  enq: [
+    'Depois da contestação, o autor nem sempre pode responder por escrito. Desde 2013 há menos articulados: o autor só replica se houver reconvenção ou, em ação de simples apreciação negativa, para contrariar os factos constitutivos trazidos pelo réu (art. 584.º do CPC). Às exceções, o autor responde, em regra, oralmente, na audiência prévia ou no início da audiência final (art. 3.º do CPC (n.º 4)).'
+  ],
+  sec: [
+    ['Réplica', [
+      'Na réplica, o autor concentra toda a defesa contra a reconvenção, mas não pode contra-atacar com um pedido novo (art. 584.º do CPC (n.º 1)). Nas ações de simples apreciação negativa, serve para impugnar os factos constitutivos alegados pelo réu e invocar factos impeditivos ou extintivos (n.º 2). Dispõe para isso de trinta dias desde que é notificado da contestação (art. 585.º do CPC).',
+      'Na réplica, aplica-se ao autor o mesmo ónus de impugnação do réu: a falta de réplica, ou de impugnação dos factos novos, tem o efeito de admissão (art. 587.º do CPC (n.º 1)).'
+    ]],
+    ['Resposta às exceções', [
+      'Fora da réplica, o autor responde às exceções deduzidas no último articulado admissível na audiência prévia ou, não havendo, no início da audiência final (art. 3.º do CPC (n.º 4)). O juiz pode, porém, convidar a parte a responder por escrito, ao abrigo dos poderes de gestão processual, quando a complexidade o justifique.'
+    ]],
+    ['Alteração da prova', [
+      'Apresentada a contestação, o autor pode alterar o requerimento probatório inicial na réplica, se houver lugar a ela, ou na audiência prévia. As testemunhas podem ser acrescentadas ou substituídas até vinte dias antes do julgamento, com notificação da contraparte, que pode fazer o mesmo (art. 598.º do CPC (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['A resposta oral às exceções assegura um contraditório efetivo?', [
+      'Alguns autores criticam a solução, por obrigar o autor a responder de improviso a exceções complexas. Outros notam que o juiz pode, ao abrigo da gestão processual e da adequação formal, admitir uma resposta escrita. A prática forense revela que muitos juízes convidam as partes a pronunciar-se por escrito antes da audiência prévia.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O réu contestou invocando a prescrição, sem reconvenção. Pode o autor apresentar réplica?',
+      ['Não. A réplica só é admitida para responder à reconvenção (art. 584.º do CPC (n.º 1)). O autor responde à prescrição na audiência prévia ou no início da audiência final (art. 3.º do CPC (n.º 4)).']],
+    ['Intermédio', 'O réu deduziu reconvenção. O autor não replicou. Que consequência?',
+      ['Os factos alegados na reconvenção têm-se por admitidos, nos termos do ónus de impugnação (art. 587.º do CPC (n.º 1); art. 574.º do CPC).']],
+    ['Exame', 'Paulo propõe ação de simples apreciação negativa para que se declare que nada deve a Quintino. Quintino contesta alegando um empréstimo. Que peça cabe a Paulo e com que conteúdo?',
+      ['Réplica, no prazo de trinta dias (art. 585.º do CPC). Nas ações de simples apreciação negativa, o réu alega os factos constitutivos do direito, e a réplica serve para o autor os impugnar e invocar factos impeditivos ou extintivos (art. 584.º do CPC (n.º 2)).',
+        'Paulo deve impugnar especificadamente o empréstimo (por exemplo, negando a entrega do dinheiro) e alegar, se for o caso, o pagamento ou a prescrição, separando as exceções (art. 587.º do CPC (n.º 2)). Pode ainda alterar o requerimento probatório.']]
+  ],
+  metodo: [
+    ['Houve reconvenção ou ação de simples apreciação negativa?', 'Art. 584.º do CPC.'],
+    ['Se sim, réplica em trinta dias', 'Art. 585.º do CPC.'],
+    ['Se não, resposta oral às exceções', 'Art. 3.º do CPC (n.º 4).'],
+    ['Impugne especificadamente', 'Art. 587.º do CPC.'],
+    ['Altere a prova', 'Art. 598.º do CPC.']
+  ],
+  sintese: [
+    'Réplica só para reconvenção ou simples apreciação negativa.',
+    'Prazo de trinta dias.',
+    'Exceções: resposta na audiência prévia ou final.',
+    'Ónus de impugnação também na réplica.',
+    'Rol alterável até vinte dias antes da audiência final.'
+  ]
+};
+
+GUIAS.pj.artsup = {
+  sub: 'Factos supervenientes e articulado superveniente: noção, superveniência objetiva e subjetiva, momentos de apresentação, tramitação e limites.',
+  ideia: 'Os articulados fixam os factos do processo, mas a realidade não para: um pagamento posterior, um novo dano, um documento descoberto depois. O articulado superveniente permite trazer ao processo, até ao encerramento da discussão, factos constitutivos, modificativos ou extintivos ocorridos ou conhecidos depois dos prazos normais.',
+  conceitos: [
+    ['Superveniência objetiva', 'O facto ocorreu depois do termo do prazo do articulado em que devia ser alegado (art. 588.º do CPC (n.º 2)).'],
+    ['Superveniência subjetiva', 'O facto é anterior, mas a parte só dele teve conhecimento depois, devendo provar essa superveniência (art. 588.º do CPC (n.º 2)).'],
+    ['Articulado superveniente', 'Novo articulado, ou articulado posterior, em que a parte alega esses factos (art. 588.º do CPC (n.º 1)).']
+  ],
+  regime: [
+    ['Quem e que factos', 'A parte a quem aproveitem; factos constitutivos, modificativos ou extintivos do direito.'],
+    ['Até quando', 'Até ao encerramento da discussão (art. 588.º do CPC (n.º 1)).'],
+    ['Momentos', 'Audiência prévia; dez dias após a notificação da data da audiência final, se não houve audiência prévia; ou na própria audiência final (art. 588.º do CPC (n.º 3)).'],
+    ['Efeitos', 'Não suspende nem adia a audiência já marcada (art. 589.º do CPC).']
+  ],
+  esquema: { tipo: 'passos', itens: ['Identificar o facto e verificar que é essencial (constitutivo, modificativo ou extintivo).', 'Demonstrar a superveniência (objetiva ou subjetiva, com prova desta).', 'Apresentar no momento próprio (art. 588.º do CPC (n.º 3)).', 'O juiz admite ou rejeita (rejeição por extemporaneidade ou culpa).', 'Notificação da parte contrária para responder.', 'Os factos admitidos são incluídos nos temas da prova.'] },
+  exemplo: ['Em ação de indemnização por acidente, depois da contestação, a vítima é submetida a nova cirurgia com novas despesas. Pode alegá-las?', 'Sim, por articulado superveniente: são factos constitutivos (novos danos) ocorridos depois do prazo dos articulados (superveniência objetiva, art. 588.º do CPC (n.os 1 e 2)). Apresenta-o na audiência prévia ou, não a havendo, nos dez dias posteriores à notificação da data da audiência final (n.º 3), podendo ampliar o pedido em conformidade.'],
+  erros: ['Usar o articulado superveniente para alegar factos que a parte conhecia e simplesmente esqueceu.', 'Esquecer a prova da superveniência subjetiva.', 'Apresentar fora dos momentos do art. 588.º do CPC (n.º 3).'],
+  artigos: ['art. 5.º do CPC', 'art. 588.º do CPC', 'art. 589.º do CPC', 'art. 611.º do CPC'],
+  aprof: {
+    enq: [
+      'O articulado superveniente é uma exceção ao princípio da preclusão: em regra, os factos têm de ser alegados nos articulados normais, sob pena de não poderem ser considerados. A lei admite que factos novos (ou conhecidos de novo) entrem no processo, para que a sentença corresponda à situação existente no encerramento da discussão (art. 611.º do CPC).'
+    ],
+    sec: [
+      ['Pressupostos', [
+        'Exige-se, primeiro, que se trate de factos essenciais: constitutivos, modificativos ou extintivos do direito (art. 588.º do CPC (n.º 1)). Factos instrumentais ou complementares podem entrar por outras vias, nos termos do art. 5.º do CPC.',
+        'Exige-se, depois, a superveniência: o facto ocorreu depois do termo dos prazos dos articulados (objetiva) ou, sendo anterior, a parte só o conheceu depois desses prazos (subjetiva), caso em que tem de a provar (art. 588.º do CPC (n.º 2)). A parte que conhecia o facto e não o alegou por descuido não beneficia do regime.'
+      ]],
+      ['Momento e tramitação', [
+        'O novo articulado é apresentado na audiência prévia, se os factos ocorreram ou foram conhecidos até ao seu encerramento; nos dez dias seguintes à notificação da data da audiência final, quando não houve audiência prévia; ou na audiência final, se os factos surgirem ou forem conhecidos depois daqueles momentos (art. 588.º do CPC (n.º 3)).',
+        'O juiz recusa-o se o atraso for imputável à parte ou se os factos forem irrelevantes para decidir; aceitando-o, notifica a parte contrária para responder. A apresentação depois de marcada a audiência final não suspende nem adia as diligências (art. 589.º do CPC).'
+      ]]
+    ],
+    contr: [
+      ['O articulado superveniente pode alterar a causa de pedir?', [
+        'O articulado superveniente serve para trazer factos que se inserem na causa de pedir já invocada ou a modificam, mas não para substituir a ação por outra completamente diferente. A alteração da causa de pedir sem acordo das partes tem limites próprios (art. 265.º do CPC). A doutrina admite que os factos supervenientes possam ampliar ou modificar a causa de pedir, desde que mantenham ligação com a relação jurídica em litígio.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Depois da contestação, o réu pagou parte da dívida. Como o alega?',
+        ['Por articulado superveniente: o pagamento é facto extintivo ocorrido depois dos articulados (art. 588.º do CPC (n.os 1 e 2)).']],
+      ['Intermédio', 'O autor encontra, depois da réplica, um documento que prova um facto anterior de que não tinha conhecimento. Que deve fazer?',
+        ['Pode apresentar articulado superveniente, alegando o facto e provando a superveniência subjetiva, isto é, que só dele teve conhecimento depois do prazo (art. 588.º do CPC (n.º 2)).']],
+      ['Exame', 'Rui, réu numa ação de despejo por falta de pagamento, deposita as rendas em atraso depois da contestação e antes da audiência prévia. Que peça deve apresentar e quando?',
+        ['O depósito é facto extintivo (ou modificativo) ocorrido depois do prazo da contestação (superveniência objetiva). Deve ser alegado em articulado superveniente (art. 588.º do CPC (n.os 1 e 2)).',
+          'Como o facto ocorreu antes da audiência prévia, o articulado deve ser apresentado nessa audiência (art. 588.º do CPC (n.º 3, alínea a))), com o documento comprovativo do depósito. O senhorio será notificado para responder. A sentença atenderá ao facto, por dever refletir a situação existente no encerramento da discussão (art. 611.º do CPC).']]
+    ],
+    metodo: [
+      ['O facto é essencial?', 'Constitutivo, modificativo ou extintivo.'],
+      ['É superveniente?', 'Objetiva ou subjetivamente (prova).'],
+      ['Qual o momento próprio?', 'Art. 588.º do CPC (n.º 3).'],
+      ['Admissão e contraditório', 'Notificação da contraparte.'],
+      ['Efeitos na sentença', 'Art. 611.º do CPC.']
+    ],
+    sintese: [
+      'Exceção à preclusão dos articulados.',
+      'Factos essenciais supervenientes.',
+      'Superveniência subjetiva carece de prova.',
+      'Momentos: audiência prévia, dez dias, audiência final.',
+      'A sentença atende aos factos até ao fim da discussão.'
+    ]
+  }
+};
+
+/* Matéria aprofundada — Prática Judiciária (2): peças do processo penal. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.pj = GUIAS.pj || {};
+
+GUIAS.pj.queixa = {
+  sub: 'Queixa, denúncia e participação: natureza do crime, legitimidade, prazo, forma, conteúdo e constituição de assistente.',
+  ideia: 'A primeira peça do processo penal é, muitas vezes, a que leva a notícia do crime ao Ministério Público. Antes de a redigir, é decisivo saber se o crime é público, semipúblico ou particular, porque disso dependem a necessidade de queixa, o prazo para a apresentar e a obrigação de constituição de assistente.',
+  conceitos: [
+    ['Denúncia', 'Comunicação da notícia de um crime público por qualquer pessoa (facultativa) ou por certas entidades (obrigatória) (art. 242.º e art. 244.º do CPP).'],
+    ['Queixa', 'Manifestação de vontade do titular do direito de que haja procedimento, condição de procedibilidade nos crimes semipúblicos e particulares (art. 49.º do CPP; art. 113.º do CP).'],
+    ['Participação', 'Designação usual da comunicação feita por entidades policiais ou funcionários, frequentemente sob a forma de auto de notícia (art. 243.º do CPP).'],
+    ['Assistente', 'Sujeito processual que colabora com o Ministério Público; obrigatório nos crimes particulares (art. 68.º e art. 50.º do CPP).']
+  ],
+  regime: [
+    ['Prazo da queixa', 'Meio ano desde que o titular sabe do crime e de quem o praticou (art. 115.º do CP (n.º 1)).'],
+    ['Forma', 'Verbal ou escrita, sem formalidades especiais; a verbal é reduzida a escrito (art. 246.º do CPP).'],
+    ['Crimes particulares', 'Declaração obrigatória de constituição de assistente, a requerer em dez dias após a advertência (art. 246.º do CPP (n.º 4); art. 68.º do CPP (n.º 2)).'],
+    ['Desistência', 'Possível até à publicação da sentença de primeira instância, sem oposição do arguido (art. 116.º do CP (n.º 2)).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Natureza do crime', 'Queixa', 'Assistente', 'Acusação'], linhas: [['Público', 'Não é necessária', 'Facultativo', 'Ministério Público'], ['Semipúblico', 'Necessária', 'Facultativo', 'Ministério Público'], ['Particular', 'Necessária', 'Obrigatório', 'Assistente (acusação particular)']] },
+  exemplo: ['Sónia foi insultada por um vizinho em público há três meses. Que peça deve apresentar?', 'A injúria é, em regra, crime particular. Sónia deve apresentar queixa no prazo de seis meses (art. 115.º do CP (n.º 1)), declarando que pretende constituir-se assistente (art. 246.º do CPP (n.º 4)), e requerer a constituição de assistente em dez dias após a advertência (art. 68.º do CPP (n.º 2)). Sem isso, o Ministério Público não pode prosseguir.'],
+  erros: ['Apresentar queixa por crime público, julgando-a necessária.', 'Esquecer a declaração de constituição de assistente nos crimes particulares.', 'Deixar passar os seis meses do direito de queixa.'],
+  artigos: ['art. 49.º do CPP', 'art. 50.º do CPP', 'art. 68.º do CPP', 'art. 241.º do CPP', 'art. 242.º do CPP', 'art. 243.º do CPP', 'art. 244.º do CPP', 'art. 246.º do CPP', 'art. 113.º do CP', 'art. 115.º do CP', 'art. 116.º do CP'],
+  aprof: {
+    enq: [
+      'A notícia do crime chega ao Ministério Público por três vias: o que ele próprio apura, o que as polícias lhe transmitem e as denúncias que recebe (art. 241.º do CPP). Nos crimes públicos, basta essa notícia para que o processo se inicie; nos semipúblicos e particulares, é necessário que o titular do direito apresente queixa, e, nos particulares, que se constitua assistente e venha a acusar (art. 49.º e art. 50.º do CPP).'
+    ],
+    sec: [
+      ['Legitimidade e prazo', [
+        'Quem se queixa é, normalmente, o ofendido — o titular do bem jurídico que a norma penal visa tutelar (art. 113.º do CP (n.º 1)); morrendo sem a ter apresentado nem renunciado, o direito passa a familiares próximos, segundo a ordem legal (n.º 2).',
+        'O titular perde o direito se não o exercer em seis meses, contados desde que sabe do crime e de quem o cometeu (ou da morte ou incapacidade do ofendido) (art. 115.º do CP (n.º 1)). A queixa feita a qualquer entidade obrigada a transmiti-la ao Ministério Público vale como feita a este (art. 49.º do CPP (n.º 2)).'
+      ]],
+      ['Forma e conteúdo', [
+        'A queixa e a denúncia podem ser verbais ou escritas, sem formalidades especiais; quando verbais, são reduzidas a escrito e assinadas (art. 246.º do CPP (n.os 1 e 2)). Devem indicar, na medida do possível, os factos, o dia, a hora, o local e as circunstâncias, bem como os elementos de identificação dos agentes, dos ofendidos e das testemunhas (art. 246.º do CPP (n.º 3); art. 243.º do CPP (n.º 1)).',
+        'Na peça escrita, recomenda-se: destinatário (Ministério Público do DIAP ou dos serviços competentes), identificação do queixoso, narração dos factos por artigos, qualificação jurídica sumária, manifestação expressa da vontade de procedimento criminal, declaração de constituição de assistente quando necessária ou desejada, indicação de prova e, sendo o caso, intenção de deduzir pedido de indemnização civil.'
+      ]],
+      ['Assistente', [
+        'Podem constituir-se assistentes, entre outros, os ofendidos maiores de dezasseis anos e as pessoas de cuja queixa ou acusação particular dependa o procedimento (art. 68.º do CPP (n.º 1)). Nos crimes particulares, o requerimento é feito em dez dias após a advertência da sua obrigatoriedade (n.º 2); nos outros crimes, o pedido cabe até ao quinto dia anterior ao debate instrutório ou ao julgamento, ou dentro do prazo para acusar ou para requerer instrução (n.º 3).'
+      ]]
+    ],
+    contr: [
+      ['A queixa pode ser condicional ou limitada a alguns agentes?', [
+        'A queixa contra um dos comparticipantes estende-se, em regra, aos restantes, pelo princípio da indivisibilidade (art. 114.º do CP). A doutrina discute os casos de queixa apresentada apenas por alguns factos ou com condições: a posição dominante não admite condições, por a queixa ser uma manifestação de vontade de procedimento que não pode ficar dependente de eventos futuros.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Tomás teve a bicicleta furtada à porta de casa, sem qualquer circunstância qualificativa. Precisa de apresentar queixa?',
+        ['Sim. O furto simples é crime semipúblico: o procedimento depende de queixa (art. 203.º do CP (n.º 3)), que tem de chegar ao Ministério Público nos seis meses seguintes a Tomás saber do furto e de quem o fez (art. 115.º do CP (n.º 1)). Se houvesse circunstância qualificativa (art. 204.º do CP), o crime seria público e bastaria a denúncia.']],
+      ['Intermédio', 'Úrsula foi vítima de ofensa à integridade física simples e quer apenas «pedir uma indemnização». Precisa de apresentar queixa?',
+        ['Sim, para que haja processo penal: a ofensa à integridade física simples é, em regra, crime semipúblico (art. 143.º do CP (n.º 3)). Pode depois deduzir pedido de indemnização civil no processo penal (art. 71.º do CPP), sem necessidade de se constituir assistente (art. 74.º do CPP (n.º 1)).']],
+      ['Exame', 'Redija o esqueleto de uma queixa-crime de Vasco contra Xavier, que o difamou numa rede social, e indique os cuidados processuais a ter.',
+        ['Destinatário: Ministério Público (DIAP competente). Introito: identificação completa de Vasco, que apresenta queixa contra Xavier, identificado. Narração por artigos: os factos (data, meio, conteúdo das publicações, quem as viu), a sua falsidade e o dano à honra; qualificação: difamação, eventualmente agravada pela publicidade (art. 180.º e art. 183.º do CP).',
+          'Cuidados: sendo crime particular, Vasco deve declarar que pretende constituir-se assistente (art. 246.º do CPP (n.º 4)) e requerê-lo em dez dias após a advertência (art. 68.º do CPP (n.º 2)), pagando a taxa de justiça; deve respeitar o prazo de seis meses (art. 115.º do CP); indica a prova (capturas de ecrã, testemunhas) e manifesta a intenção de deduzir pedido de indemnização civil.']]
+    ],
+    metodo: [
+      ['Qualifique o crime', 'Público, semipúblico ou particular.'],
+      ['Quem tem legitimidade e em que prazo?', 'Arts. 113.º e 115.º do CP.'],
+      ['Que forma e conteúdo?', 'Art. 246.º do CPP.'],
+      ['É necessário assistente?', 'Arts. 50.º e 68.º do CPP.'],
+      ['Indique prova e pedido civil', 'Arts. 71.º e 75.º do CPP.']
+    ],
+    sintese: [
+      'Crimes públicos: denúncia basta.',
+      'Semipúblicos e particulares: queixa em seis meses.',
+      'Particulares: assistente obrigatório.',
+      'Sem formalidades especiais; verbal reduzida a escrito.',
+      'Desistência até à sentença de primeira instância.'
+    ]
+  }
+};
+
+if (GUIAS.pj.acmp) GUIAS.pj.acmp.aprof = {
+  enq: [
+    'A acusação do Ministério Público encerra o inquérito quando há indícios suficientes do crime e do seu agente. Delimita o objeto do processo: o arguido só pode ser julgado pelos factos nela descritos, salvo as alterações admitidas por lei. Por isso, a precisão da narração factual é a qualidade mais importante da peça.'
+  ],
+  sec: [
+    ['Pressupostos e prazo', [
+      'O Ministério Público acusa, no prazo de dez dias, se a investigação reuniu indícios bastantes de que o crime ocorreu e de quem o cometeu (art. 283.º do CPP (n.º 1)). Os indícios são suficientes quando permitem antever uma possibilidade razoável de, em julgamento, ser aplicada ao arguido uma pena ou medida de segurança (n.º 2).'
+    ]],
+    ['Conteúdo obrigatório', [
+      'Para não ser nula, a peça tem de: identificar o arguido; descrever, artigo a artigo, os factos que justificam a sanção (com local, momento, motivos, forma de participação e circunstâncias relevantes para medir a pena, quando apurados); mencionar o que possa levar a atenuação especial ou dispensa de pena; citar as normas aplicáveis; e indicar a prova, até vinte testemunhas (art. 283.º do CPP (n.º 3)).',
+      'A descrição tem de cobrir o tipo objetivo (conduta, resultado, causalidade) e o subjetivo (dolo ou negligência), bem como a consciência da ilicitude; por isso, as acusações terminam tradicionalmente afirmando que o arguido atuou de forma voluntária e consciente, conhecendo o caráter criminoso do que fazia. Sem a descrição do elemento subjetivo, a acusação é deficiente e pode conduzir à absolvição.'
+    ]],
+    ['Estrutura e destino', [
+      'Estrutura usual: cabeçalho (processo, serviço), identificação do arguido, fórmula de acusação para julgamento em processo comum perante tribunal singular ou coletivo, narração dos factos por artigos, imputação jurídica, medidas de coação (manutenção ou alteração), prova, pedido de indemnização civil quando o Ministério Público o deduza, e a indicação do tribunal competente.'
+    ]]
+  ],
+  contr: [
+    ['O tribunal pode suprir a falta de descrição do dolo na acusação?', [
+      'Em jurisprudência uniformizada, o Supremo recusou que o tribunal de julgamento complete uma acusação omissa quanto ao elemento subjetivo através da figura da alteração não substancial dos factos. A solução sublinha a função de garantia da acusação e é invocada para recusar a «correção» judicial de acusações deficientes.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma acusação descreve o arguido como tendo «furtado uma carteira». É suficiente?',
+      ['Não. «Furtar» é conclusão jurídica. A acusação deve descrever os factos: que o arguido retirou a carteira, onde, quando, de quem, com que valor, com intenção de a fazer sua, sabendo que não lhe pertencia (art. 283.º do CPP (n.º 3, alínea b))).']],
+    ['Intermédio', 'O Ministério Público acusa com base em três testemunhas, mas não indica as disposições legais violadas. Que consequência?',
+      ['A acusação é nula, por falta de um requisito obrigatório (art. 283.º do CPP (n.º 3, alínea d))). A nulidade deve ser arguida nos termos gerais, e pode levar à rejeição da acusação como manifestamente infundada no despacho de recebimento.']],
+    ['Exame', 'Estruture a acusação contra Zélia, que, na madrugada de 2 de março, entrou numa loja partindo a montra e retirou telemóveis no valor de 4 000 euros.',
+      ['Identificação de Zélia; declaração de que se acusa para julgamento em processo comum, perante juiz singular. Narração: no dia, hora e local, partiu a montra, entrou na loja, retirou os telemóveis (descrição e valor), levou-os consigo, com intenção de os fazer seus, sabendo que pertenciam a outrem e que agia contra a vontade do dono; agiu livre, deliberada e conscientemente, sabendo a conduta proibida.',
+        'Imputação: furto qualificado, pela penetração em estabelecimento comercial por arrombamento (art. 204.º do CP (n.º 2, alínea e))), sendo o dano da montra consumido pela qualificação. Prova: auto de notícia, imagens de videovigilância, testemunhas, relatório de exame ao local. Medidas de coação: termo de identidade e residência. Indicação de que o lesado pode deduzir pedido civil.']]
+  ],
+  metodo: [
+    ['Há indícios suficientes?', 'Art. 283.º do CPP (n.º 2).'],
+    ['Identifique o arguido', 'Alínea a).'],
+    ['Narre factos objetivos e subjetivos', 'Alínea b), sem conclusões.'],
+    ['Qualifique juridicamente', 'Alínea d).'],
+    ['Indique a prova', 'Alínea e), máximo de vinte testemunhas.']
+  ],
+  sintese: [
+    'Acusação em dez dias perante indícios suficientes.',
+    'Requisitos sob pena de nulidade.',
+    'Factos, não conclusões; elemento subjetivo sempre.',
+    'Disposições legais e prova.',
+    'Delimita o objeto do julgamento.'
+  ]
+};
+
+if (GUIAS.pj.acass) GUIAS.pj.acass.aprof = {
+  enq: [
+    'Quando o crime não é particular, o assistente pode juntar a sua própria acusação à do Ministério Público. Não é obrigado a fazê-lo, mas a sua acusação permite-lhe reforçar ou completar a posição acusatória, dentro de limites apertados que protegem o arguido de surpresas.'
+  ],
+  sec: [
+    ['Prazo e objeto', [
+      'Nos dez dias que se seguem à notificação da acusação pública, o assistente pode acusar pelos mesmos factos, por uma parte deles ou por factos adicionais, desde que estes não representem alteração substancial (art. 284.º do CPP (n.º 1)). Não pode, portanto, imputar um crime diverso nem agravar os limites das sanções através de factos novos.'
+    ]],
+    ['Forma', [
+      'A acusação do assistente pode limitar-se a aderir à acusação do Ministério Público, sendo então uma peça muito simples (art. 284.º do CPP (n.º 2, alínea a))). Se acrescentar factos, deve narrá-los por artigos e indicar as disposições legais e a prova, aplicando-se as regras da acusação pública.',
+      'O assistente que ainda não se tenha constituído pode fazê-lo no prazo da acusação (art. 68.º do CPP (n.º 3, alínea b))).'
+    ]],
+    ['Quando o Ministério Público arquiva', [
+      'Se o Ministério Público arquivar o inquérito num crime público ou semipúblico, o assistente não pode acusar autonomamente: deve requerer a abertura de instrução, no prazo de vinte dias (art. 287.º do CPP (n.º 1, alínea b))), apresentando um requerimento que funciona como acusação alternativa.'
+    ]]
+  ],
+  contr: [
+    ['O assistente pode acusar por factos novos que constituam alteração substancial?', [
+      'Não. A lei limita a acusação do assistente aos factos que não importem alteração substancial. Se o assistente entender que o Ministério Público deveria ter acusado por factos substancialmente diferentes, deve requerer a abertura de instrução quanto a esses factos, por equivaler a um arquivamento parcial. A doutrina discute os casos fronteiriços, em que a qualificação jurídica muda sem mudança de factos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O assistente concorda integralmente com a acusação pública. Que peça apresenta?',
+      ['Uma acusação de adesão, declarando aderir à acusação do Ministério Público (art. 284.º do CPP (n.º 2, alínea a))), no prazo de dez dias.']],
+    ['Intermédio', 'O Ministério Público acusou por ofensa à integridade física simples. O assistente entende que houve meio particularmente perigoso, o que qualifica o crime. Pode acusar por isso?',
+      ['Não através da acusação do assistente, se a agravação resultar de factos novos que impliquem crime mais grave (alteração substancial). Deve requerer abertura de instrução quanto a esses factos (art. 287.º do CPP (n.º 1, alínea b))).']],
+    ['Exame', 'Yara, assistente num processo por burla, quer acrescentar à acusação pública que o arguido repetiu o esquema com mais duas vítimas, aumentando o prejuízo. Analise.',
+      ['O acrescento de novos atos com outras vítimas traduz factos novos, que podem constituir crimes autónomos ou agravar a burla pelo valor do prejuízo, implicando alteração substancial (crime diverso ou agravação dos limites máximos).',
+        'A acusação do assistente não pode incluí-los (art. 284.º do CPP (n.º 1)). Yara deve requerer a abertura de instrução quanto a esses factos, no prazo de vinte dias (art. 287.º do CPP), ou apresentar nova denúncia, se se tratar de crimes distintos ainda não investigados.']]
+  ],
+  metodo: [
+    ['Houve acusação do Ministério Público?', 'Se não, instrução.'],
+    ['Prazo de dez dias', 'Art. 284.º do CPP (n.º 1).'],
+    ['Adere ou acrescenta?', 'Art. 284.º do CPP (n.º 2).'],
+    ['Os factos novos alteram substancialmente?', 'Se sim, não cabem.'],
+    ['Constitua-se assistente', 'Art. 68.º do CPP (n.º 3).']
+  ],
+  sintese: [
+    'Acusação facultativa do assistente em dez dias.',
+    'Adesão simples ou acusação autónoma limitada.',
+    'Sem alteração substancial dos factos.',
+    'Arquivamento: requerer instrução.',
+    'Constituição de assistente no prazo da acusação.'
+  ]
+};
+
+if (GUIAS.pj.acpart) GUIAS.pj.acpart.aprof = {
+  enq: [
+    'Nos crimes particulares, como a injúria e a difamação, a acusação cabe ao assistente. O Ministério Público dirige o inquérito, mas a decisão de acusar não é sua: terminada a investigação, avisa o assistente de que pode acusar e diz-lhe se, na sua opinião, os indícios bastam (art. 285.º do CPP (n.os 1 e 2)).'
+  ],
+  sec: [
+    ['Prazo e posição do Ministério Público', [
+      'O assistente tem dez dias para acusar (art. 285.º do CPP (n.º 1)). Se não o fizer, o processo é arquivado. Havendo acusação particular, o Ministério Público pode acompanhá-la dentro dos mesmos limites factuais; sem ela, nada pode fazer.',
+      'O assistente pode acusar mesmo que o Ministério Público entenda não haver indícios suficientes; nesse caso, o arguido pode requerer abertura de instrução para que um juiz aprecie a suficiência dos indícios (art. 287.º do CPP (n.º 1, alínea a))).'
+    ]],
+    ['Conteúdo', [
+      'Aplicam-se à acusação particular os requisitos da acusação pública (art. 285.º do CPP (n.º 3); art. 283.º do CPP (n.º 3)): identificação do arguido, narração dos factos por artigos, incluindo os elementos subjetivos, disposições legais, prova. O assistente pode deduzir, na mesma peça, o pedido de indemnização civil (art. 77.º do CPP (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['O assistente pode acusar contra o parecer do Ministério Público?', [
+      'Sim: a lei não condiciona a acusação particular à concordância do Ministério Público, cuja indicação tem valor informativo. A doutrina sublinha que esta solução confere ao ofendido o domínio do processo nos crimes particulares, mas abre caminho a acusações temerárias, controladas pela instrução e pela rejeição de acusações manifestamente infundadas no saneamento.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Notificada para deduzir acusação particular, a assistente nada faz em dez dias. Que sucede?',
+      ['O processo é arquivado, por falta de acusação particular (art. 285.º do CPP (n.º 1); art. 50.º do CPP (n.º 1)).']],
+    ['Intermédio', 'O assistente acusa por injúria, mas a narração não refere a intenção do arguido nem a consciência da ilicitude. Que risco corre?',
+      ['A acusação é deficiente quanto ao elemento subjetivo do crime, que não pode ser suprido em julgamento por via da alteração não substancial dos factos. O arguido corre o risco de ser absolvido, ou a acusação pode ser rejeitada como manifestamente infundada.']],
+    ['Exame', 'Estruture a acusação particular de Alberto contra Beatriz, que, numa reunião de condomínio, o chamou «ladrão» perante vários condóminos.',
+      ['Identificação de Beatriz; fórmula: Alberto, assistente, vem deduzir acusação particular, para julgamento em processo comum perante tribunal singular. Narração: data, local e circunstâncias da reunião; a expressão proferida; a presença de condóminos que a ouviram; a falsidade da imputação; a intenção de ofender a honra e consideração; a atuação livre, deliberada e consciente.',
+        'Qualificação: perante terceiros e com imputação de facto, difamação (art. 180.º do CP), e não injúria (que pressupõe dirigir-se ao próprio). Prova: testemunhas presentes, ata da reunião. Pedido de indemnização civil por danos não patrimoniais (art. 77.º do CPP (n.º 1)). Prazo: dez dias após a notificação (art. 285.º do CPP).']]
+  ],
+  metodo: [
+    ['O crime é particular?', 'Art. 50.º do CPP.'],
+    ['Há assistente constituído?', 'Art. 68.º do CPP.'],
+    ['Prazo de dez dias', 'Art. 285.º do CPP.'],
+    ['Requisitos da acusação', 'Art. 283.º do CPP (n.º 3).'],
+    ['Pedido civil', 'Art. 77.º do CPP.']
+  ],
+  sintese: [
+    'Nos crimes particulares, acusa o assistente.',
+    'Dez dias após a notificação do Ministério Público.',
+    'Sem acusação, arquivamento.',
+    'Mesmos requisitos da acusação pública.',
+    'Pedido civil na própria acusação.'
+  ]
+};
+
+GUIAS.pj.rai = {
+  sub: 'Requerimento de abertura de instrução: legitimidade, prazo, finalidade, conteúdo do arguido e do assistente e fundamentos de rejeição.',
+  ideia: 'A instrução é uma fase facultativa, dirigida por um juiz, para comprovar judicialmente a decisão de acusar ou de arquivar. O requerimento de abertura de instrução é a peça que a desencadeia: para o arguido, uma defesa contra a acusação; para o assistente, uma verdadeira acusação alternativa ao arquivamento.',
+  conceitos: [
+    ['Instrução', 'Fase em que um juiz controla a decisão de acusar ou de arquivar, determinando se o caso segue para julgamento (art. 286.º do CPP (n.º 1)).'],
+    ['Requerimento do arguido', 'Ataca a acusação, apresentando razões de discordância e, sendo o caso, atos de instrução.'],
+    ['Requerimento do assistente', 'Reage ao arquivamento e deve conter a narração dos factos e as disposições legais, como uma acusação.'],
+    ['Decisão instrutória', 'Pronúncia ou não pronúncia do arguido.']
+  ],
+  regime: [
+    ['Prazo', 'Vinte dias, contados da notificação da decisão final do inquérito (art. 287.º do CPP (n.º 1)).'],
+    ['Forma', 'Articulado, com os motivos de discordância, as diligências pretendidas e a prova (art. 287.º do CPP (n.º 2)).'],
+    ['Assistente', 'Aplicam-se as alíneas b) e d) do art. 283.º do CPP (n.º 3): factos e disposições legais.'],
+    ['Rejeição', 'Só por extemporaneidade, incompetência do juiz ou inadmissibilidade legal (art. 287.º do CPP (n.º 3)).']
+  ],
+  esquema: { tipo: 'passos', itens: ['Identificar o requerente e a sua legitimidade (arguido ou assistente).', 'Verificar o prazo de vinte dias.', 'Expor as razões de discordância (factos e direito).', 'Assistente: narrar os factos e indicar as normas, como numa acusação.', 'Indicar os atos de instrução e a prova nova (máximo de vinte testemunhas).', 'Concluir pedindo a pronúncia (assistente) ou a não pronúncia (arguido).'] },
+  exemplo: ['O Ministério Público arquivou um inquérito por burla, entendendo não haver indícios. A ofendida, assistente, discorda. Que peça e com que conteúdo?', 'Requerimento de abertura de instrução, em vinte dias após a notificação do arquivamento (art. 287.º do CPP (n.º 1, alínea b))). Deve expor as razões de discordância e, como assistente, narrar os factos que imputa ao arguido e indicar as disposições legais (art. 287.º do CPP (n.º 2); art. 283.º do CPP (n.º 3, alíneas b) e d))), indicando os atos de instrução e as provas não consideradas. Conclui pedindo a pronúncia.'],
+  erros: ['Assistente que se limita a criticar o arquivamento sem narrar os factos imputados.', 'Requerer instrução em processo especial (sumário, abreviado).', 'Ultrapassar o prazo de vinte dias.'],
+  artigos: ['art. 286.º do CPP', 'art. 287.º do CPP', 'art. 283.º do CPP', 'art. 68.º do CPP', 'art. 307.º do CPP', 'art. 308.º do CPP'],
+  aprof: {
+    enq: [
+      'A instrução tem caráter facultativo e não existe nas formas de processo especiais (art. 286.º do CPP (n.os 2 e 3)). Não é um segundo inquérito: o juiz de instrução não investiga livremente, antes verifica se a decisão do Ministério Público (acusar ou arquivar) se justifica, dentro dos limites que o requerimento traçou.'
+    ],
+    sec: [
+      ['Legitimidade', [
+        'Pode requerer instrução o arguido, quanto aos factos pelos quais o Ministério Público ou, nos crimes particulares, o assistente tenham acusado (art. 287.º do CPP (n.º 1, alínea a))). Pode requerê-la o assistente, nos crimes que não dependam de acusação particular, quanto aos factos pelos quais o Ministério Público não acusou (alínea b)). O ofendido que ainda não seja assistente pode constituir-se no prazo da instrução (art. 68.º do CPP (n.º 3, alínea b))).'
+      ]],
+      ['Conteúdo', [
+        'A peça é articulada e expõe, de forma resumida, por que motivos de facto e de direito o requerente discorda da decisão do Ministério Público; quando for o caso, acrescenta as diligências que pede ao juiz, as provas ainda não apreciadas e os factos que espera demonstrar com elas (art. 287.º do CPP (n.º 2)).',
+        'Ao requerimento do assistente aplicam-se ainda as exigências da acusação quanto à narração dos factos e às disposições legais (art. 283.º do CPP (n.º 3, alíneas b) e d))). A razão é simples: este requerimento define o que se discute na instrução e o que pode constar da pronúncia, e o juiz fica impedido de ir além dele.'
+      ]],
+      ['Rejeição e tramitação', [
+        'O requerimento só pode ser rejeitado por extemporaneidade, incompetência do juiz ou inadmissibilidade legal da instrução (art. 287.º do CPP (n.º 3)). Admitido, realizam-se os atos de instrução que o juiz considere úteis e, a final, o debate instrutório, seguido da decisão de pronúncia ou de não pronúncia (art. 307.º e art. 308.º do CPP).'
+      ]]
+    ],
+    contr: [
+      ['O requerimento do assistente sem narração de factos pode ser aperfeiçoado?', [
+        'O Supremo fixou jurisprudência no sentido de que não há lugar a convite ao aperfeiçoamento do requerimento de abertura de instrução do assistente que omita a narração dos factos: a omissão equivale a inadmissibilidade legal da instrução, conduzindo à rejeição. Parte da doutrina critica a solução por excesso de formalismo; outra justifica-a com a função acusatória do requerimento e com a proteção do arguido.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'O arguido foi acusado em processo sumário. Pode requerer instrução?',
+        ['Não. Não há instrução nas formas de processo especiais (art. 286.º do CPP (n.º 3)).']],
+      ['Intermédio', 'O arguido acusado de abuso de confiança entende que as testemunhas não foram ouvidas e que os factos não se provam. Que deve constar do requerimento?',
+        ['As razões de discordância com a acusação, os atos de instrução pretendidos (inquirição das testemunhas indicadas) e os factos que pretende demonstrar (art. 287.º do CPP (n.º 2)), concluindo pela não pronúncia.']],
+      ['Exame', 'Caetano, ofendido numa ofensa à integridade física grave, viu o inquérito arquivado. Apresenta um requerimento em que se limita a afirmar que «o Ministério Público errou na apreciação da prova» e pede a pronúncia. Analise.',
+        ['Caetano, se for assistente (ou se se constituir no prazo, art. 68.º do CPP (n.º 3, alínea b))), tem legitimidade, por se tratar de crime público (art. 287.º do CPP (n.º 1, alínea b))).',
+          'Mas o requerimento é deficiente: não narra os factos que imputa ao arguido nem indica as disposições legais (art. 287.º do CPP (n.º 2); art. 283.º do CPP (n.º 3, alíneas b) e d))). Segundo a jurisprudência uniformizada, não há convite ao aperfeiçoamento e o requerimento é rejeitado por inadmissibilidade legal da instrução (art. 287.º do CPP (n.º 3)). Caetano deveria ter redigido uma verdadeira acusação alternativa.']]
+    ],
+    metodo: [
+      ['Há instrução nesta forma de processo?', 'Art. 286.º do CPP.'],
+      ['Quem requer e com que legitimidade?', 'Art. 287.º do CPP (n.º 1).'],
+      ['Está em prazo?', 'Vinte dias.'],
+      ['Conteúdo', 'Arguido: discordância e prova; assistente: acusação alternativa.'],
+      ['Riscos de rejeição', 'Art. 287.º do CPP (n.º 3).']
+    ],
+    sintese: [
+      'Instrução facultativa e inexistente nos processos especiais.',
+      'Vinte dias após acusação ou arquivamento.',
+      'Arguido contra a acusação; assistente contra o arquivamento.',
+      'Assistente narra factos e indica normas.',
+      'Rejeição só por extemporaneidade, incompetência ou inadmissibilidade.'
+    ]
+  }
+};
+
+GUIAS.pj.contpen = {
+  sub: 'Contestação em processo penal: prazo, conteúdo, rol de testemunhas, estratégia de defesa e articulação com o pedido civil.',
+  ideia: 'Recebida a acusação e marcado o julgamento, o arguido pode apresentar contestação. Diversamente do que sucede no cível, não contestar não equivale a confessar, por força da presunção de inocência. Mas a contestação é o momento de indicar a prova da defesa e de expor a sua versão dos factos.',
+  conceitos: [
+    ['Contestação', 'Peça facultativa do arguido, por artigos, com indicação da prova (art. 311.º-B do CPP).'],
+    ['Contestação ao pedido civil', 'Defesa do demandado quanto ao pedido de indemnização civil, em prazo próprio.'],
+    ['Presunção de inocência', 'Garantia constitucional de que o silêncio do arguido não o desfavorece (art. 32.º da CRP (n.º 2)).']
+  ],
+  regime: [
+    ['Prazo', 'Vinte dias após ser notificado da data do julgamento (art. 311.º-B do CPP (n.º 1)).'],
+    ['Forma', 'Por artigos, com indicação da prova a produzir ou a requerer.'],
+    ['Prova', 'Rol de testemunhas com os limites aplicáveis à acusação.'],
+    ['Efeito da omissão', 'Não há efeito cominatório; o arguido pode defender-se em julgamento.']
+  ],
+  esquema: { tipo: 'passos', itens: ['Verificar o prazo de vinte dias.', 'Identificar o processo e o arguido.', 'Expor a versão da defesa ou impugnar os factos da acusação.', 'Invocar questões prévias (nulidades, prescrição).', 'Indicar a prova (testemunhas, documentos, perícias).', 'Contestar autonomamente o pedido civil, se houver.'] },
+  exemplo: ['Daniel, acusado de condução perigosa, quer provar que conduzia dentro dos limites e que foi o outro veículo a invadir a faixa. O que deve fazer antes do julgamento?', 'Apresentar contestação no prazo de vinte dias após a notificação do despacho que marca o julgamento (art. 311.º-B do CPP (n.º 1)), expondo por artigos a sua versão e indicando a prova (testemunhas, perícia ao veículo, imagens). Não contestar não o prejudicaria juridicamente, mas perderia a oportunidade de indicar prova em tempo.'],
+  erros: ['Pensar que a falta de contestação equivale a confissão.', 'Não indicar a prova da defesa no prazo.', 'Esquecer a contestação ao pedido de indemnização civil.'],
+  artigos: ['art. 311.º-B do CPP', 'art. 283.º do CPP', 'art. 78.º do CPP', 'art. 32.º da CRP'],
+  aprof: {
+    enq: [
+      'A contestação penal é uma peça de defesa sem ónus cominatório: o arguido não tem de impugnar os factos para que eles não se considerem provados, porque o ónus da prova recai sobre a acusação, e o silêncio não pode desfavorecê-lo. Mesmo assim, é estrategicamente importante para fixar a linha de defesa e garantir a produção de prova.'
+    ],
+    sec: [
+      ['Prazo e forma', [
+        'Notificado da data da audiência, o arguido tem vinte dias para, se quiser, contestar em peça articulada, com a prova que pretende produzir; quanto ao número de testemunhas e à indicação das provas, seguem-se as regras da acusação (art. 311.º-B do CPP (n.º 1)).'
+      ]],
+      ['Conteúdo e estratégia', [
+        'A contestação pode limitar-se a oferecer o merecimento dos autos e a indicar testemunhas, ou expor uma versão alternativa dos factos (por exemplo, legítima defesa, erro, falta de dolo). Pode ainda suscitar questões prévias ou incidentais, como nulidades, prescrição do procedimento ou ilegitimidade do Ministério Público por falta de queixa.',
+        'Quando a defesa assente em causas de justificação ou de exclusão da culpa, convém alegar os factos correspondentes, porque, embora o tribunal deva investigar a verdade, a alegação orienta a produção de prova. É útil indicar também testemunhas abonatórias sobre a personalidade e as condições de vida do arguido, relevantes para a medida da pena.'
+      ]],
+      ['Pedido de indemnização civil', [
+        'Se tiver sido deduzido pedido de indemnização civil, o arguido (e outros demandados) pode contestá-lo, por artigos, em vinte dias após a notificação; também aqui o silêncio não vale como confissão (art. 78.º do CPP). A contestação civil deve ser autónoma ou, se feita na mesma peça, claramente separada.'
+      ]]
+    ],
+    contr: [
+      ['O silêncio do arguido em julgamento pode ser valorado contra ele?', [
+        'Não pode ser valorado como prova da culpa, por força do direito ao silêncio e da presunção de inocência. A jurisprudência admite, contudo, que o silêncio impeça o arguido de beneficiar de circunstâncias atenuantes que só ele poderia revelar (por exemplo, o arrependimento). A fronteira entre estas duas ideias é discutida.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'O arguido não apresentou contestação. Pode ser condenado só por isso?',
+        ['Não. Não contestar não gera qualquer cominação; continua a caber à acusação provar os factos em audiência (art. 32.º da CRP (n.º 2)).']],
+      ['Intermédio', 'Emília, arguida por ofensas à integridade física, sustenta que agiu em legítima defesa. Deve alegá-lo na contestação?',
+        ['Convém fazê-lo, narrando os factos da agressão atual e ilícita e do meio necessário usado (art. 32.º do CP), e indicando a prova. Embora o tribunal deva apurar a verdade, a alegação orienta a instrução da causa em julgamento.']],
+      ['Exame', 'Fausto é acusado de burla e demandado civilmente pelo lesado em 15 000 euros. Pretende defender-se dizendo que o negócio foi lícito e que o lesado sabia dos riscos. Que peças deve apresentar e com que cuidados?',
+        ['Contestação penal, em vinte dias após a notificação do despacho que designa a audiência (art. 311.º-B do CPP (n.º 1)), expondo a falta de engano e de intenção de enriquecimento ilegítimo (elementos do art. 217.º do CP) e indicando testemunhas e documentos.',
+          'Contestação ao pedido de indemnização civil, em vinte dias após a notificação deste (art. 78.º do CPP (n.º 1)), impugnando os danos e a sua imputação ao comportamento de Fausto e alegando o conhecimento do risco pelo lesado (eventual culpa do lesado, art. 570.º do CC). A falta desta contestação não implicaria confissão (art. 78.º do CPP), mas a prova da defesa deve ser indicada a tempo.']]
+    ],
+    metodo: [
+      ['Prazo de vinte dias', 'Art. 311.º-B do CPP.'],
+      ['Questões prévias', 'Nulidades, prescrição, legitimidade.'],
+      ['Versão da defesa', 'Factos justificativos ou exculpantes.'],
+      ['Prova', 'Testemunhas, documentos, perícias.'],
+      ['Pedido civil', 'Contestação autónoma (art. 78.º do CPP).']
+    ],
+    sintese: [
+      'Contestação penal facultativa e sem efeito cominatório.',
+      'Vinte dias após o despacho que marca o julgamento.',
+      'Por artigos, com indicação da prova.',
+      'Alegar causas de justificação ou exculpação.',
+      'Contestar separadamente o pedido civil.'
+    ]
+  }
+};
+
+if (GUIAS.pj.pic) GUIAS.pj.pic.aprof = {
+  enq: [
+    'Por regra, quem quer ser indemnizado pelos danos de um crime fá-lo no próprio processo criminal — é o chamado princípio da adesão (art. 71.º do CPP). Só pode sê-lo em separado, nos tribunais civis, nos casos previstos na lei (art. 72.º do CPP). É uma ação civil enxertada no processo penal, regida pela lei civil quanto ao direito e pela lei penal quanto ao processo.'
+  ],
+  sec: [
+    ['Legitimidade e prazos', [
+      'O pedido é deduzido pelo lesado, isto é, a pessoa que sofreu danos causados pelo crime, ainda que não seja ou não possa ser assistente (art. 74.º do CPP (n.º 1)). A sua intervenção limita-se à sustentação e prova do pedido (n.º 2).',
+      'Quando deduzido pelo Ministério Público ou pelo assistente, o pedido é apresentado na acusação ou em requerimento articulado no prazo desta (art. 77.º do CPP (n.º 1)). O lesado que manifestou o propósito de o deduzir é notificado da acusação (ou da pronúncia) para o apresentar em vinte dias (n.º 2); não o tendo manifestado, pode deduzi-lo até vinte dias depois da notificação da acusação ou pronúncia ao arguido (n.º 3).'
+    ]],
+    ['Forma e conteúdo', [
+      'O pedido é deduzido em requerimento articulado, com identificação do demandante e dos demandados (arguido e, se for o caso, responsáveis civis, como seguradoras ou comitentes), narração dos factos geradores da responsabilidade, danos e nexo causal, fundamentos jurídicos (art. 483.º e seguintes do CC) e pedido de condenação, com juros. Junta-se a prova e duplicados para os demandados (art. 77.º do CPP (n.º 5)).',
+      'Se o valor do pedido, deduzido em separado, não exigisse advogado, o lesado pode simplesmente requerer que lhe seja arbitrada indemnização, sem formalidades, indicando o prejuízo e as provas (art. 77.º do CPP (n.º 4)).'
+    ]],
+    ['Pedido em separado', [
+      'O pedido pode ser deduzido nos tribunais civis, entre outros casos, quando o processo penal não conduzir à acusação em oito meses ou estiver parado esse tempo, quando for arquivado ou suspenso provisoriamente, ou quando o procedimento depender de queixa ou acusação particular (art. 72.º do CPP (n.º 1)). Neste último caso, a dedução em separado pelo titular da queixa vale como renúncia a esta.'
+    ]]
+  ],
+  contr: [
+    ['O tribunal pode condenar no pedido civil se absolver do crime?', [
+      'Sim. Mesmo absolvendo do crime, o tribunal condena no pedido civil quando este se mostre procedente (art. 377.º do CPP (n.º 1)). A jurisprudência tem admitido a condenação com base na responsabilidade pelo risco quando os factos provados o permitam; já a condenação com fundamento em responsabilidade contratual, quando o pedido assentava em facto ilícito extracontratual, foi recusada pelo Supremo em jurisprudência uniformizada. A doutrina discute os limites destas soluções quando os factos provados se afastam do crime acusado.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O lesado num crime de dano não se constituiu assistente. Pode pedir indemnização no processo penal?',
+      ['Sim. O lesado pode deduzir pedido de indemnização civil ainda que não seja assistente (art. 74.º do CPP (n.º 1)).']],
+    ['Intermédio', 'O lesado num acidente com ofensas à integridade física negligentes quer demandar também a seguradora do arguido. Pode fazê-lo no processo penal?',
+      ['Sim. Podem ser demandados no processo penal os responsáveis meramente civis, como a seguradora, que intervém como demandada (art. 73.º do CPP). O pedido deve identificar a seguradora e o contrato de seguro.']],
+    ['Exame', 'Gabriela, vítima de um furto qualificado, declarou no inquérito que pretendia ser indemnizada. Foi notificada da acusação em 5 de maio. Até quando e em que termos deve deduzir o pedido?',
+      ['Tendo manifestado o propósito de deduzir pedido, Gabriela é notificada da acusação para o apresentar em vinte dias (art. 77.º do CPP (n.º 2)), contados dessa notificação (até 25 de maio, com as regras de contagem dos prazos).',
+        'O pedido é deduzido em requerimento articulado: identificação das partes, factos (o furto, os bens, o seu valor, outros danos), fundamento jurídico (responsabilidade por facto ilícito, art. 483.º do CC), pedido de condenação com juros, prova e duplicados (art. 77.º do CPP (n.º 5)). Se o valor não exigir advogado, pode limitar-se a requerer o arbitramento da indemnização (n.º 4).']]
+  ],
+  metodo: [
+    ['Princípio da adesão ou separação?', 'Arts. 71.º e 72.º do CPP.'],
+    ['Quem pede e contra quem?', 'Arts. 73.º e 74.º do CPP.'],
+    ['Que prazo?', 'Art. 77.º do CPP.'],
+    ['Que conteúdo?', 'Factos, danos, nexo, direito, pedido.'],
+    ['Condenação mesmo com absolvição penal', 'Art. 377.º do CPP.']
+  ],
+  sintese: [
+    'Adesão: pedido civil no processo penal.',
+    'Lesado pode pedir sem ser assistente.',
+    'Vinte dias após a notificação da acusação.',
+    'Requerimento articulado com duplicados.',
+    'Condenação civil possível mesmo com absolvição penal.'
+  ]
 };
 
 /* Matéria explicada — Direito Processual Penal (texto original do LEXDESK) */
@@ -42541,6 +43148,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mat-pj', data: '2026-12-10', tit: 'Matéria aprofundada: Prática Judiciária', txt: 'Os temas de Prática Judiciária passam ao formato aprofundado, com estrutura das peças, erros frequentes e hipóteses resolvidas: petição inicial, contestação, réplica, acusações do Ministério Público, do assistente e particular, e pedido de indemnização civil. Juntam-se quatro temas novos: articulado superveniente, queixa e constituição de assistente, requerimento de abertura de instrução e contestação em processo penal.' },
   { id: 'n-mat-pex', data: '2026-12-10', tit: 'Matéria aprofundada: Processo Executivo', txt: 'Os 14 temas de Processo Executivo passam ao formato aprofundado: título e obrigação exequenda, competência, legitimidade, formas do processo, cônjuges, penhora e impenhorabilidades, embargos de executado, oposição à penhora, embargos de terceiro, concurso de credores, venda e execuções para entrega de coisa e prestação de facto.' },
   { id: 'n-mat-reais', data: '2026-12-10', tit: 'Matéria aprofundada: Direitos Reais', txt: 'Os 14 temas de Direitos Reais passam ao formato aprofundado, dos princípios e da posse à usucapião, propriedade, vizinhança, compropriedade, direitos reais menores, registo e proteção de terceiros. Juntam-se dois temas novos: propriedade horizontal e direitos reais de garantia.' },
   { id: 'n-mat-fam', data: '2026-12-10', tit: 'Matéria aprofundada: Família e Sucessões', txt: 'Os 19 temas de Família e Sucessões passam ao formato aprofundado, da promessa de casamento à partilha da herança, incluindo regimes de bens, dívidas, divórcio, filiação, legítima, colação, testamento e aceitação da herança. Juntam-se dois temas novos: união de facto e responsabilidades parentais.' },
@@ -44458,7 +45066,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='82c4fdfdd78f';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='a7767ec13a4c';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
