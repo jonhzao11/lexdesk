@@ -3655,6 +3655,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   (function () { var ord = ['princ', 'pressup', 'comp', 'valor', 'prazos', 'nulid', 'inst', 'artic', 'saneam', 'incid', 'prova', 'aud', 'sent', 'rec', 'caut', 'custas']; TEMAS.pc.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
   [['obtprova', 'Meios de obtenção de prova'], ['pic', 'Pedido de indemnização civil']].forEach(function (t) { if (!TEMAS.pp.some(function (x) { return x[0] === t[0]; })) TEMAS.pp.push(t); });
   (function () { var ord = ['geral', 'suj', 'comp', 'queixa', 'inq', 'coac', 'prova', 'obtprova', 'instr', 'julg', 'pic', 'esp', 'rec', 'nul']; TEMAS.pp.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
+  [['doacao', 'Doação'], ['arrend', 'Locação e arrendamento urbano']].forEach(function (t) { if (!TEMAS.ce.some(function (x) { return x[0] === t[0]; })) TEMAS.ce.push(t); });
+  (function () { var ord = ['cv', 'proib', 'modal', 'alheios', 'defeit', 'doacao', 'arrend', 'empr', 'mutuo', 'mandato', 'depcom']; TEMAS.ce.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -9682,6 +9684,18 @@ var CASOS_MODELO = {
   N('pp', 'pic', 'ppa-8', 'O lesado que manifestou a intenção de pedir indemnização é notificado da acusação para deduzir o pedido em:', ['20 dias', '10 dias', '30 dias', '5 dias'], 'Art. 77.º do CPP (n.º 2).');
 })();
 
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('ce', 'doacao', 'cea-1', 'A doação de uma coisa móvel acompanhada da sua entrega:', ['Não depende de forma especial', 'Exige sempre escritura pública, qualquer que seja o valor', 'Exige documento particular autenticado', 'É nula se não houver registo prévio'], 'Art. 947.º do CC (n.º 2).');
+  N('ce', 'doacao', 'cea-2', 'A proposta de doação que não seja aceite em vida do doador:', ['Caduca', 'Transmite-se automaticamente aos herdeiros do doador', 'Converte-se em legado testamentário', 'Mantém-se válida por mais um ano após a morte'], 'Art. 945.º do CC (n.º 1).');
+  N('ce', 'doacao', 'cea-3', 'A ação de revogação da doação por ingratidão caduca:', ['Um ano após o facto ou o seu conhecimento pelo doador', 'Cinco anos após a doação, qualquer que seja o facto', 'Nunca, por se tratar de um direito potestativo e perpétuo do doador', 'Com a morte do doador, mesmo que já proposta'], 'Art. 976.º do CC (n.º 1).');
+  N('ce', 'doacao', 'cea-4', 'Pode ser objeto de doação:', ['Um bem presente do doador', 'Um bem que o doador espera herdar', 'A colheita que um terreno alheio venha a produzir', 'Qualquer bem futuro, desde que haja escritura'], 'Art. 942.º do CC (n.º 1): proibição de bens futuros.');
+  N('ce', 'arrend', 'cea-5', 'No silêncio das partes, o arrendamento para habitação considera-se celebrado:', ['Por prazo certo de cinco anos', 'Por duração indeterminada, sem possibilidade de denúncia', 'Por prazo certo de um ano, sem renovação', 'Por prazo certo de trinta anos'], 'Art. 1094.º do CC (n.º 3).');
+  N('ce', 'arrend', 'cea-6', 'A mora do arrendatário que permite ao senhorio resolver o contrato por simples comunicação é de:', ['Três meses ou mais', 'Oito dias', 'Um mês de atraso numa única renda', 'Um ano'], 'Art. 1083.º do CC (n.º 3); art. 1084.º do CC.');
+  N('ce', 'arrend', 'cea-7', 'Se o arrendatário pagar a renda em atraso nos oito dias seguintes ao começo da mora:', ['Não há indemnização de 20 % nem resolução por esse motivo', 'Paga sempre a indemnização de 20 %', 'O senhorio pode, ainda assim, resolver o contrato', 'Perde o direito à renovação do contrato no termo do prazo inicial'], 'Art. 1041.º do CC (n.º 2).');
+  N('ce', 'arrend', 'cea-8', 'Morrendo o arrendatário, o arrendamento habitacional mantém-se se lhe sobreviver:', ['Quem com ele mantinha união de facto havia mais de um ano', 'Qualquer amigo que o visitasse com regularidade', 'Um sobrinho que vivia noutra cidade e o visitava aos fins de semana', 'Apenas um filho menor, e mais ninguém'], 'Art. 1106.º do CC (n.º 1).');
+})();
+
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
 (function () {
   function X(id, d, titulo, dur, enunciado, perguntas, grelha, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, ex: { dur: dur }, enunciado: enunciado, perguntas: perguntas, topicos: grelha }); CASOS_MODELO[id] = modelo; }
@@ -14358,17 +14372,17 @@ GUIAS.ce = GUIAS.ce || {};
 
 GUIAS.ce.cv = {
   sub: 'Noção de compra e venda, forma, efeitos reais e obrigacionais, momento da transferência do risco, reserva de propriedade e falta de pagamento do preço.',
-  ideia: 'A compra e venda é o contrato típico de troca de uma coisa (ou de outro direito) por dinheiro (art. 874.º do CC). No direito português vigora o princípio da consensualidade: a propriedade passa para o comprador por mero efeito do contrato, sem necessidade de entrega (art. 408.º, n.º 1, e art. 879.º do CC, alínea a)). Ao lado deste efeito real nascem duas obrigações: entregar a coisa e pagar o preço. Perceber esta dupla natureza é a chave para resolver quase todos os casos práticos da disciplina.',
+  ideia: 'A compra e venda é o contrato típico em que uma coisa (ou outro direito) se troca por dinheiro (art. 874.º do CC). Vigora em Portugal o princípio da consensualidade: o comprador torna-se dono com o simples acordo, dispensando-se a entrega (art. 408.º do CC (n.º 1); art. 879.º do CC (alínea a))). A par deste efeito real surgem duas obrigações: a de entregar a coisa e a de pagar o preço. Compreender esta dupla natureza é a chave para resolver quase todos os casos práticos da disciplina.',
   conceitos: [
     ['Noção', 'Contrato em que alguém transfere para outrem o domínio sobre uma coisa, ou outro direito, em troca de um preço em dinheiro (art. 874.º do CC). Se a contrapartida não for dinheiro, estamos perante uma troca ou permuta.'],
-    ['Efeitos essenciais', 'Transmissão do direito, obrigação de entrega e obrigação de pagar o preço (art. 879.º do CC). O primeiro é real e imediato; os outros dois são obrigacionais.'],
+    ['Efeitos essenciais', 'Passagem do direito, dever de entregar e dever de pagar (art. 879.º do CC). O primeiro é real e imediato; os outros dois são obrigacionais.'],
     ['Forma', 'A venda de imóveis exige escritura pública ou documento particular autenticado (art. 875.º do CC); a sua falta gera nulidade (art. 220.º do CC). A venda de móveis é, em regra, consensual.'],
-    ['Risco', 'Nos contratos com eficácia real, o perecimento casual da coisa corre por conta do adquirente a partir da transmissão, ainda que a coisa não tenha sido entregue (art. 796.º do CC, n.º 1), com as exceções do n.º 2 e n.º 3.'],
+    ['Risco', 'Nos contratos com eficácia real, o perecimento casual da coisa corre por conta do adquirente a partir da transmissão, ainda que a coisa não tenha sido entregue (art. 796.º do CC (n.º 1)), com as exceções do n.º 2 e n.º 3.'],
     ['Reserva de propriedade', 'Cláusula pela qual o vendedor conserva a propriedade até ao pagamento ou a outro evento (art. 409.º do CC). Em imóveis e móveis registáveis só é oponível a terceiros se constar do registo.']
   ],
   regime: [
     ['Falta de pagamento do preço', 'Se a propriedade já passou e a coisa já foi entregue, o vendedor deixa de poder resolver o contrato por falta de pagamento, salvo convenção em contrário (art. 886.º do CC). Fica com a ação de cumprimento.', 'A reserva de propriedade é a forma clássica de afastar esta limitação.'],
-    ['Termo a favor do alienante', 'Se a coisa ficou em poder do vendedor por causa de um termo constituído a seu favor, o risco só passa com o vencimento ou com a entrega (art. 796.º do CC, n.º 2).', ''],
+    ['Termo a favor do alienante', 'Se o vendedor conservar a coisa por força de um prazo estabelecido em seu benefício, o risco só muda de lado quando esse prazo acaba ou quando há entrega (art. 796.º do CC (n.º 2)).', ''],
     ['Venda a prestações', 'Com reserva de propriedade e entrega, o atraso numa única prestação de valor não superior a um oitavo do preço não autoriza a resolução nem faz perder o benefício do prazo (art. 934.º do CC).', '']
   ],
   esquema: { tipo: 'passos', itens: [
@@ -14393,15 +14407,15 @@ GUIAS.ce.proib = {
   sub: 'Limitações à liberdade de comprar e vender: venda a filhos ou netos, compra de coisas litigiosas, aquisição de bens de filhos menores e negócio consigo mesmo.',
   ideia: 'A lei afasta, em certos casos, a liberdade de escolher o comprador. A razão é sempre a mesma: evitar que uma relação de proximidade ou de poder sirva para prejudicar terceiros (os outros descendentes, as partes num processo, o filho menor). O estudante deve identificar, em cada hipótese, qual é o interesse protegido, porque é isso que explica a sanção escolhida pela lei — anulabilidade ou nulidade.',
   conceitos: [
-    ['Venda a filhos ou netos', 'Pais e avós só podem vender a um filho ou neto se os restantes descendentes concordarem; a recusa ou impossibilidade de consentir pode ser suprida pelo tribunal (art. 877.º do CC, n.º 1).'],
-    ['Sanção', 'A venda feita sem consentimento é anulável; a anulação pode ser pedida pelos descendentes que não consentiram, dentro de um ano depois de saberem da venda (ou de cessar a sua incapacidade) (art. 877.º do CC, n.º 2).'],
-    ['Coisa litigiosa', 'Não podem comprar coisa ou direito litigioso as pessoas a quem é vedada a cessão de direitos litigiosos — juízes, magistrados do Ministério Público, funcionários de justiça e mandatários judiciais da área do processo (arts. 876.º e 579.º do CC).'],
+    ['Venda a filhos ou netos', 'Pais e avós só podem vender a um filho ou neto se os restantes descendentes concordarem; a recusa ou impossibilidade de consentir pode ser suprida pelo tribunal (art. 877.º do CC (n.º 1)).'],
+    ['Sanção', 'Sem esse acordo, a venda é anulável, podendo os descendentes que não concordaram pedir a anulação no ano seguinte a terem sabido dela (ou ao fim da sua incapacidade) (art. 877.º do CC (n.º 2)).'],
+    ['Coisa litigiosa', 'Estão impedidos de adquirir bens ou direitos em litígio aqueles a quem é vedado receber a cessão desses direitos: juízes, procuradores, oficiais de justiça e advogados da área do processo (art. 876.º do CC; art. 579.º do CC).'],
     ['Bens do filho', 'Os pais não podem, sem autorização do tribunal, adquirir bens do filho sujeito às responsabilidades parentais (art. 1892.º do CC).'],
-    ['Negócio consigo mesmo', 'É anulável o negócio celebrado pelo representante consigo mesmo, salvo consentimento específico do representado ou ausência de conflito de interesses (art. 261.º do CC).']
+    ['Negócio consigo mesmo', 'O representante que contrata consigo próprio celebra um negócio anulável, salvo autorização específica do representado ou impossibilidade de conflito de interesses (art. 261.º do CC).']
   ],
   regime: [
-    ['Âmbito do art. 877.º', 'A proibição não abrange a dação em cumprimento feita pelo ascendente (art. 877.º do CC, n.º 3). A doação também fica fora: tem o seu próprio regime de colação e de redução por inoficiosidade.', 'Discute-se se outros negócios onerosos ficam abrangidos por analogia.'],
-    ['Venda de litigiosos', 'A violação do art. 876.º gera nulidade e obriga o comprador a reparar os danos (art. 876.º do CC, n.º 2); o comprador não pode invocar essa nulidade (n.º 3).', ''],
+    ['Âmbito do art. 877.º', 'A regra não se aplica à dação em cumprimento feita pelo ascendente (art. 877.º do CC (n.º 3)). Também a doação fica de fora, por ter regras próprias de colação e de redução por inoficiosidade.', 'Discute-se se outros negócios onerosos ficam abrangidos por analogia.'],
+    ['Venda de litigiosos', 'A violação do art. 876.º gera nulidade e obriga o comprador a reparar os danos (art. 876.º do CC (n.º 2)); o comprador não pode invocar essa nulidade (n.º 3).', ''],
     ['Interposta pessoa', 'As proibições valem também para compras feitas por interposta pessoa, para impedir a fraude à lei.', '']
   ],
   esquema: { tipo: 'tabela', cab: ['Situação', 'Sanção', 'Base'], linhas: [
@@ -14411,7 +14425,7 @@ GUIAS.ce.proib = {
     ['Procurador compra para si o bem do representado', 'Anulabilidade', 'art. 261.º']
   ] },
   exemplo: ['O Sr. Armando vende ao filho Tiago um apartamento por um preço justo, sem perguntar nada à filha Marta. Três anos depois, a Marta descobre a venda. Pode reagir?',
-    'Trata-se de uma venda de pai a filho sem o consentimento dos restantes descendentes (art. 877.º do CC, n.º 1). A lei não exige prova de prejuízo: a falta de consentimento basta para a anulabilidade.',
+    'Trata-se de uma venda de pai a filho sem o consentimento dos restantes descendentes (art. 877.º do CC (n.º 1)). A lei não exige prova de prejuízo: a falta de consentimento basta para a anulabilidade.',
     'A Marta pode pedir a anulação dentro de um ano depois de ter sabido da venda (art. 877.º, n.º 2). O facto de o preço ser justo não sana o vício, embora possa pesar numa eventual discussão sobre abuso do direito.'],
   erros: [
     'Exigir que o preço seja baixo para aplicar o art. 877.º.',
@@ -14425,15 +14439,15 @@ GUIAS.ce.modal = {
   sub: 'Venda de bens futuros e de existência incerta, venda a contento, venda sujeita a prova, venda a retro e venda a prestações.',
   ideia: 'O Código prevê várias modalidades de compra e venda que adaptam o regime-regra a necessidades práticas: vender o que ainda não existe, deixar o comprador experimentar, reservar ao vendedor a possibilidade de recuperar a coisa, ou dividir o preço no tempo. Cada modalidade mexe num ponto concreto — momento da transmissão, condição, faculdade de resolução — e é esse ponto que o caso prático costuma testar.',
   conceitos: [
-    ['Bens futuros', 'O vendedor tem de fazer o que for preciso para que o comprador chegue a adquirir os bens (art. 880.º do CC, n.º 1); a propriedade só passa quando os bens existirem ou forem adquiridos (art. 408.º, n.º 2). Se as partes atribuírem ao contrato natureza aleatória, o preço é devido mesmo que os bens não cheguem a existir (n.º 2).'],
-    ['Existência ou titularidade incerta', 'Feita menção da incerteza no contrato, o preço é devido ainda que os bens não existam ou não pertençam ao vendedor, salvo se as partes recusarem a natureza aleatória (art. 881.º do CC).'],
-    ['Venda a contento', 'Se a venda fica dependente de a coisa agradar ao comprador, vale como simples proposta; considera-se aceite se o comprador não se pronunciar no prazo (art. 923.º do CC). A segunda modalidade funciona como condição resolutiva (art. 924.º).'],
+    ['Bens futuros', 'O vendedor tem de fazer o que for preciso para que o comprador chegue a adquirir os bens (art. 880.º do CC (n.º 1)); a propriedade só passa quando os bens existirem ou forem adquiridos (art. 408.º (n.º 2)). Tendo as partes dado ao contrato natureza aleatória, o preço é devido mesmo que os bens não cheguem a existir (n.º 2).'],
+    ['Existência ou titularidade incerta', 'Se o contrato referir essa incerteza, o comprador paga mesmo que a coisa afinal não exista ou não seja do vendedor, a menos que as partes tenham afastado o caráter aleatório (art. 881.º do CC).'],
+    ['Venda a contento', 'Quando a venda depende de a coisa agradar ao comprador, funciona como mera proposta, que se tem por aceite se ele nada disser no prazo (art. 923.º do CC). Na segunda modalidade, o desagrado funciona como causa de resolução (art. 924.º do CC).'],
     ['Venda sujeita a prova', 'Presume-se feita sob condição suspensiva de a coisa ser idónea e ter as qualidades asseguradas (art. 925.º do CC).'],
     ['Venda a retro', 'Venda em que o vendedor conserva o direito de a desfazer por resolução (art. 927.º do CC), no prazo de dois anos (móveis) ou cinco anos (imóveis) (art. 929.º).']
   ],
   regime: [
     ['Oponibilidade da cláusula a retro', 'Só é oponível a terceiros em imóveis ou móveis registáveis, e se estiver registada (art. 932.º do CC).', ''],
-    ['Prazo excessivo', 'Prazo convencionado superior ao legal reduz-se automaticamente aos dois ou cinco anos (art. 929.º do CC, n.º 2).', ''],
+    ['Prazo excessivo', 'Prazo convencionado superior ao legal reduz-se automaticamente aos dois ou cinco anos (art. 929.º do CC (n.º 2)).', ''],
     ['Venda a prestações', 'Limite à resolução e à perda do benefício do prazo quando a prestação em falta não exceda um oitavo do preço (art. 934.º do CC).', '']
   ],
   esquema: { tipo: 'tabela', cab: ['Modalidade', 'Mecanismo', 'Artigo'], linhas: [
@@ -14444,7 +14458,7 @@ GUIAS.ce.modal = {
     ['A prestações', 'Limite à resolução', 'art. 934.º']
   ] },
   exemplo: ['A Quinta do Vale vende a uma cooperativa toda a colheita de uva do próximo ano por 20.000 €. Uma tempestade destrói a vinha. A cooperativa tem de pagar?',
-    'Trata-se de venda de bens futuros (frutos pendentes ou ainda não produzidos). A vendedora só estava obrigada a fazer as diligências para que a compradora adquirisse a uva (art. 880.º do CC, n.º 1).',
+    'Trata-se de venda de bens futuros (frutos pendentes ou ainda não produzidos). A vendedora só estava obrigada a fazer as diligências para que a compradora adquirisse a uva (art. 880.º do CC (n.º 1)).',
     'Em regra, sem colheita não há preço. A solução inverte-se se as partes tiverem atribuído ao contrato caráter aleatório, assumindo a cooperativa o risco da colheita (art. 880.º, n.º 2): nesse caso o preço seria devido.'],
   erros: [
     'Confundir venda a contento com venda sujeita a prova.',
@@ -14460,13 +14474,13 @@ GUIAS.ce.alheios = {
   conceitos: [
     ['Nulidade', 'A venda de coisa alheia feita por quem não tem legitimidade para dela dispor é nula (art. 892.º do CC).'],
     ['Limites à invocação', 'O vendedor não se pode prevalecer da nulidade contra um comprador de boa-fé, e o comprador que agiu com dolo também não a pode invocar contra um vendedor de boa-fé (art. 892.º, parte final).'],
-    ['Bens alheios como futuros', 'Se as partes considerarem os bens como futuros, aplica-se o regime da venda de bens futuros (art. 893.º do CC).'],
+    ['Bens alheios como futuros', 'Se as partes tratarem os bens como futuros, seguem-se as regras da venda de bens futuros (art. 893.º do CC).'],
     ['Convalidação', 'Logo que o vendedor adquira a coisa, o contrato torna-se válido e a propriedade passa para o comprador (art. 895.º do CC); o vendedor está obrigado a fazê-lo (art. 897.º).'],
     ['Restituição do preço', 'O comprador de boa-fé tem direito à restituição integral do preço, mesmo que a coisa se tenha perdido ou desvalorizado (art. 894.º do CC).']
   ],
   regime: [
     ['Indemnização com dolo', 'Se um contraente agiu de boa-fé e o outro com dolo, o primeiro é indemnizado de todos os prejuízos (art. 898.º do CC).', ''],
-    ['Indemnização sem culpa', 'Mesmo sem dolo nem culpa, o vendedor indemniza o comprador de boa-fé, mas apenas pelos danos emergentes que não resultem de despesas voluptuárias (art. 899.º do CC).', ''],
+    ['Indemnização sem culpa', 'Ainda que não tenha agido com dolo nem culpa, o vendedor indemniza o comprador de boa-fé, mas só pelos prejuízos diretos que não correspondam a despesas de mero luxo (art. 899.º do CC).', ''],
     ['Venda comercial', 'Entre comerciantes a venda de coisa alheia é válida, ficando o vendedor obrigado a adquiri-la (art. 467.º do Código Comercial).', 'Nota de enquadramento — confirme no programa se é matéria do exame.']
   ],
   esquema: { tipo: 'passos', itens: [
@@ -14492,7 +14506,7 @@ GUIAS.ce.defeit = {
   conceitos: [
     ['Bens onerados', 'Se o direito vendido estiver onerado ou limitado para lá do que é normal em direitos do mesmo tipo, o comprador pode anular o contrato por erro ou dolo, verificados os requisitos gerais (art. 905.º do CC).'],
     ['Convalescença', 'O vendedor deve expurgar os ónus (art. 907.º); desaparecidos estes, a anulabilidade fica sanada, salvo prejuízo já causado (art. 906.º).'],
-    ['Coisa defeituosa', 'Vício que desvaloriza a coisa ou impede o fim a que se destina, ou falta das qualidades asseguradas ou necessárias (art. 913.º do CC, n.º 1).'],
+    ['Coisa defeituosa', 'Vício que desvaloriza a coisa ou impede o fim a que se destina, ou falta das qualidades asseguradas ou necessárias (art. 913.º do CC (n.º 1)).'],
     ['Reparação ou substituição', 'O comprador pode exigir a reparação ou, sendo necessário e a coisa fungível, a substituição, salvo se o vendedor desconhecia sem culpa o defeito (art. 914.º do CC).'],
     ['Denúncia', 'Tem de ocorrer nos 30 dias seguintes à descoberta do defeito, sem ultrapassar 6 meses desde a entrega; para imóveis, 1 ano e 5 anos (art. 916.º do CC).']
   ],
@@ -14544,7 +14558,7 @@ GUIAS.ce.empr = {
     ['Que direitos, por que ordem e em que prazo?', 'Arts. 1221.º a 1225.º.']
   ] },
   exemplo: ['O Henrique contrata a «Obras Norte, Lda.» para remodelar a cozinha. Na entrega nota que os azulejos estão tortos, mas assina o auto sem qualquer observação. Um mês depois exige a reparação. Tem razão?',
-    'Os azulejos tortos são um defeito aparente, que se presume conhecido (art. 1219.º do CC, n.º 2). Tendo aceitado a obra sem reserva, o Henrique perde, em regra, os direitos quanto a esse defeito (n.º 1).',
+    'Os azulejos tortos são um defeito aparente, que se presume conhecido (art. 1219.º do CC (n.º 2)). Tendo aceitado a obra sem reserva, o Henrique perde, em regra, os direitos quanto a esse defeito (n.º 1).',
     'Só poderia reagir se provasse que o defeito não era percetível no momento da aceitação. Quanto a outros defeitos ocultos que venha a descobrir, deve denunciá-los em 30 dias (art. 1220.º) e exigir a eliminação (art. 1221.º).'],
   erros: [
     'Saltar diretamente para a resolução sem passar pela eliminação dos defeitos.',
@@ -14556,9 +14570,9 @@ GUIAS.ce.empr = {
 
 GUIAS.ce.mutuo = {
   sub: 'Noção de mútuo, natureza real quanto à constituição, forma em função do valor, juros e usura, prazo e restituição.',
-  ideia: 'O mútuo é o empréstimo de coisas fungíveis — sobretudo dinheiro — em que o mutuário fica dono do que recebe e se obriga a restituir outro tanto do mesmo género e qualidade (arts. 1142.º e 1144.º do CC). Os pontos de exame repetem-se: a forma exigida em função do valor, a consequência da sua falta, os limites aos juros e o regime do prazo.',
+  ideia: 'O mútuo é o empréstimo de coisas fungíveis, sobretudo dinheiro: quem recebe torna-se dono e fica a dever quantidade igual, do mesmo género e qualidade (art. 1142.º do CC; art. 1144.º do CC). As perguntas de exame repetem-se: forma exigida consoante o valor, consequência da sua falta, limites aos juros e regime do prazo.',
   conceitos: [
-    ['Noção', 'Contrato pelo qual uma parte empresta à outra dinheiro ou coisa fungível, ficando esta obrigada a restituir outro tanto do mesmo género e qualidade (art. 1142.º do CC).'],
+    ['Noção', 'Contrato em que alguém cede a outrem dinheiro ou outra coisa fungível, devendo este devolver quantidade igual, do mesmo género e qualidade (art. 1142.º do CC).'],
     ['Propriedade', 'Com a entrega, o mutuário passa a ser dono das coisas emprestadas (art. 1144.º do CC).'],
     ['Forma', 'Acima de 25.000 €: escritura pública ou documento particular autenticado; acima de 2.500 €: documento assinado pelo mutuário (art. 1143.º do CC).'],
     ['Onerosidade', 'As partes podem convencionar juros; em caso de dúvida, o mútuo presume-se oneroso (art. 1145.º do CC).'],
@@ -14603,7 +14617,7 @@ GUIAS.ce.mandato = {
     ['Caducidade', 'Por morte ou acompanhamento de qualquer das partes (art. 1174.º do CC); a morte do mandante não o faz caducar se o mandato servir igualmente o interesse do mandatário ou de um terceiro, e só produz efeitos quando conhecida (art. 1175.º).', '']
   ],
   esquema: { tipo: 'passos', itens: [
-    ['Há obrigação de praticar atos jurídicos por conta de outrem?', 'Art. 1157.º.'],
+    ['Há o compromisso de realizar atos jurídicos em nome ou por conta alheia?', 'Art. 1157.º.'],
     ['Com ou sem poderes de representação?', 'Arts. 1178.º e 1180.º.'],
     ['O mandatário cumpriu as suas obrigações?', 'Arts. 1161.º e 1162.º.'],
     ['Como cessou o contrato?', 'Revogação (arts. 1170.º a 1172.º) ou caducidade (arts. 1174.º e 1175.º).']
@@ -14623,14 +14637,14 @@ GUIAS.ce.depcom = {
   sub: 'Contratos de guarda e empréstimo de uso: depósito (regular e irregular) e comodato — obrigações, uso da coisa, restituição, risco e extinção.',
   ideia: 'Depósito e comodato envolvem a entrega de uma coisa que terá de ser devolvida, mas com finalidades opostas. No depósito a coisa é entregue para ser guardada, no interesse do depositante (art. 1185.º do CC). No comodato é entregue para ser usada, no interesse do comodatário, e gratuitamente (art. 1129.º). Daí que o depositário não possa usar a coisa e que o comodatário a possa usar dentro do fim acordado.',
   conceitos: [
-    ['Depósito', 'Contrato pelo qual uma parte entrega à outra uma coisa para que a guarde e a restitua quando exigida (art. 1185.º do CC). Aplica-se-lhe a presunção de gratuitidade do mandato (art. 1186.º).'],
+    ['Depósito', 'Contrato em que alguém entrega uma coisa a outrem para que a guarde e a devolva quando pedida (art. 1185.º do CC). Presume-se gratuito, tal como o mandato (art. 1186.º do CC).'],
     ['Obrigações do depositário', 'Guardar, avisar o depositante de perigos ou pretensões de terceiros e restituir a coisa com os frutos (art. 1187.º do CC). Não pode usar nem subdepositar sem autorização (art. 1189.º).'],
     ['Depósito irregular', 'Tem por objeto coisas fungíveis e rege-se, na medida do possível, pelas normas do mútuo (arts. 1205.º e 1206.º do CC).'],
     ['Comodato', 'Contrato gratuito pelo qual uma parte entrega à outra uma coisa para que se sirva dela, com obrigação de a restituir (art. 1129.º do CC).'],
     ['Obrigações do comodatário', 'Guardar e conservar, não aplicar a fim diverso, não fazer uso imprudente, não proporcionar o uso a terceiro sem autorização e restituir (art. 1135.º do CC).']
   ],
   regime: [
-    ['Restituição no depósito', 'O prazo tem-se por estabelecido a favor do depositante, que pode exigir a coisa a todo o tempo (art. 1194.º do CC).', ''],
+    ['Restituição no depósito', 'Entende-se que o prazo beneficia o depositante, que pode reclamar a coisa a qualquer momento (art. 1194.º do CC).', ''],
     ['Restituição no comodato', 'Sem prazo mas com uso determinado, restitui quando o uso findar; sem prazo nem uso, quando lhe for exigida (art. 1137.º do CC). Com justa causa, o comodante pode resolver mesmo havendo prazo (art. 1140.º).', ''],
     ['Risco no comodato', 'O comodatário responde pela perda casual se a podia ter evitado, ainda que à custa de sacrificar um bem seu de valor igual ou inferior (art. 1136.º do CC).', ''],
     ['Caducidade', 'O comodato caduca pela morte do comodatário (art. 1141.º do CC).', '']
@@ -14651,6 +14665,620 @@ GUIAS.ce.depcom = {
     'Esquecer que o comodato com uso determinado limita a exigência de restituição.'
   ],
   artigos: ['art. 1129.º do CC', 'art. 1131.º do CC', 'art. 1135.º do CC', 'art. 1136.º do CC', 'art. 1137.º do CC', 'art. 1140.º do CC', 'art. 1141.º do CC', 'art. 1185.º do CC', 'art. 1187.º do CC', 'art. 1189.º do CC', 'art. 1194.º do CC', 'art. 1205.º do CC']
+};
+
+/* Matéria aprofundada — Contratos em especial (1): compra e venda. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.ce = GUIAS.ce || {};
+
+if (GUIAS.ce.cv) GUIAS.ce.cv.aprof = {
+  enq: [
+    'A compra e venda é o contrato-modelo do direito das obrigações: as suas regras aplicam-se, com adaptações, a outros contratos onerosos de alienação (art. 939.º do CC). Por ela, alguém transfere para outrem um direito (em regra, a propriedade de uma coisa), recebendo em troca um preço (art. 874.º do CC).',
+    'O traço mais importante do sistema português é o princípio da consensualidade: a propriedade passa logo com o acordo, dispensando a entrega (art. 408.º do CC (n.º 1)). Daí decorrem as regras sobre o risco, que são das mais perguntadas em exame.'
+  ],
+  sec: [
+    ['Elementos e forma', [
+      'São elementos essenciais a coisa (ou o direito) e o preço em dinheiro; se a contrapartida for outra coisa, há troca, à qual se aplicam as regras da compra e venda. Na falta de fixação do preço pelas partes, atende-se ao preço que o vendedor normalmente pratica, ao de mercado ou, subsidiariamente, ao que o tribunal fixar segundo juízos de equidade (art. 883.º do CC).',
+      'A compra e venda de imóveis exige, para ser válida, escritura pública ou documento particular autenticado (art. 875.º do CC). A de móveis não está, em regra, sujeita a forma especial (art. 219.º do CC).'
+    ]],
+    ['Efeitos essenciais', [
+      'A compra e venda produz três efeitos essenciais: a passagem do direito para o comprador, o dever de entregar a coisa e o dever de pagar o preço (art. 879.º do CC). O primeiro é um efeito real, imediato; os outros dois são obrigacionais.',
+      'Salvo acordo ou uso diferente, paga-se o preço quando e onde a coisa é entregue (art. 885.º do CC). Depois de a propriedade ter passado e a coisa ter sido entregue, a falta de pagamento já não permite ao vendedor resolver, a não ser que o contrato o preveja (art. 886.º do CC): resta-lhe exigir o preço e a indemnização moratória. A regra protege a estabilidade das aquisições e explica a importância prática da reserva de propriedade.'
+    ]],
+    ['Risco', [
+      'Quando o contrato transfere a propriedade de coisa certa, a perda ou estrago da coisa sem culpa do alienante fica a cargo do adquirente (art. 796.º do CC (n.º 1)). Como a propriedade passa com o contrato, o comprador suporta o risco mesmo antes da entrega: se a coisa perecer, continua obrigado a pagar o preço.',
+      'Há exceções: se o alienante conservar a coisa por força de um prazo estabelecido em seu benefício, o risco só se transfere quando esse prazo acaba ou a coisa é entregue (n.º 2); e, havendo condição suspensiva, o risco corre pelo alienante enquanto a condição estiver pendente (n.º 3). Nas coisas genéricas, a propriedade e o risco só se transferem com a concentração (art. 408.º do CC (n.º 2); art. 541.º do CC).'
+    ]],
+    ['Reserva de propriedade', [
+      'Nos contratos de alienação, quem aliena pode manter a propriedade até a outra parte cumprir, no todo ou em parte, ou até ocorrer outro acontecimento (art. 409.º do CC (n.º 1)). Nos imóveis e nos móveis registáveis, a cláusula só vale perante terceiros depois de registada (n.º 2).',
+      'A reserva é uma garantia: se o comprador não pagar, o vendedor, por continuar proprietário, pode resolver o contrato e reaver a coisa, afastando a regra do art. 886.º do CC. Discute-se se o risco, com a reserva, fica com o vendedor (proprietário) ou passa para o comprador (que já tem a coisa); a tese maioritária atribui-o ao comprador a partir da entrega, por analogia com o art. 796.º do CC (n.º 3).'
+    ]]
+  ],
+  contr: [
+    ['Pode um terceiro financiador (que não é o vendedor) reservar a propriedade?', [
+      'Na prática bancária, o financiador do crédito ao consumo pedia que a reserva fosse registada a seu favor. A letra do art. 409.º do CC refere o alienante, e o Supremo uniformizou jurisprudência no sentido de que a reserva a favor do financiador que não é alienante é nula. Parte da doutrina critica a solução, invocando a autonomia privada e a função de garantia; a jurisprudência maioritária segue o acórdão uniformizador.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'António vende a Beatriz um quadro concreto, ficando combinado que o entregará na semana seguinte. Antes da entrega, o quadro arde num incêndio provocado por um raio. Beatriz tem de pagar?',
+      ['Sim. A propriedade transferiu-se com o contrato (art. 408.º do CC (n.º 1)) e o risco corre por conta do adquirente (art. 796.º do CC (n.º 1)). Não havendo termo a favor do vendedor nem culpa sua, Beatriz suporta a perda e continua obrigada ao preço.']],
+    ['Intermédio', 'Carlos vende um carro a Diana e entrega-lho logo, ficando o preço para pagar em 30 dias. Diana não paga. Carlos quer o carro de volta. Pode?',
+      ['Não, em princípio. Com a propriedade transmitida e a coisa entregue, a falta de pagamento não permite ao vendedor resolver, salvo convenção em contrário (art. 886.º do CC). Carlos pode exigir o preço e juros de mora. Se tivesse reservado a propriedade (art. 409.º do CC), poderia resolver e reaver o carro, tendo a reserva sido registada para ser oponível a terceiros.']],
+    ['Exame', 'Eduardo vende a Filipa 100 garrafas de vinho de uma adega com 1 000 garrafas iguais. Antes da separação das garrafas, uma inundação destrói metade da adega. Quem suporta a perda?',
+      ['Trata-se de venda de coisa genérica: a propriedade só se transfere com a concentração, isto é, quando as garrafas forem especificadas (art. 408.º do CC (n.º 2); art. 541.º do CC). Até lá, o risco não passou para Filipa.',
+        'Contudo, sendo um género limitado (as garrafas daquela adega), Eduardo só fica exonerado se o género perecer totalmente. Restando 500 garrafas, continua obrigado a entregar 100 (art. 540.º do CC). Filipa não suporta qualquer perda e mantém o direito às garrafas mediante o pagamento do preço.']]
+  ],
+  metodo: [
+    ['Qualifique o contrato', 'Coisa, preço, transmissão (art. 874.º do CC).'],
+    ['Verifique a forma', 'Imóveis: escritura ou documento autenticado (art. 875.º do CC).'],
+    ['Quando passou a propriedade?', 'Contrato, concentração, termo, condição ou reserva.'],
+    ['Quem suporta o risco?', 'Art. 796.º do CC.'],
+    ['Falta de pagamento', 'Art. 886.º do CC; reserva de propriedade (art. 409.º do CC).']
+  ],
+  sintese: [
+    'Efeitos: transmissão da propriedade, entrega e pagamento do preço.',
+    'Propriedade transfere-se por mero efeito do contrato.',
+    'Risco corre pelo adquirente, salvo termo a favor do vendedor ou condição suspensiva.',
+    'Após transmissão e entrega, não há resolução por falta de pagamento, salvo convenção.',
+    'Reserva de propriedade como garantia; registo para oponibilidade.'
+  ]
+};
+
+if (GUIAS.ce.proib) GUIAS.ce.proib.aprof = {
+  enq: [
+    'A liberdade de comprar e vender tem limites destinados a proteger interesses específicos: a igualdade entre herdeiros, a imparcialidade de quem exerce funções na justiça, os interesses dos incapazes e a lealdade de quem atua por conta de outrem. A sanção varia entre nulidade e anulabilidade, consoante o interesse protegido.'
+  ],
+  sec: [
+    ['Venda a filhos ou netos', [
+      'A venda de ascendente a descendente (pais ou avós a filhos ou netos) precisa da concordância dos restantes descendentes; o consentimento recusado ou impossível pode ser judicialmente suprido (art. 877.º do CC (n.º 1)). A finalidade é evitar que, sob a aparência de venda, se façam doações encobertas que prejudiquem a igualdade das legítimas.',
+      'A venda feita sem consentimento é anulável a pedido dos descendentes que não consentiram, no ano seguinte a terem sabido do contrato, ou ao fim da sua incapacidade (art. 877.º do CC (n.º 2)). A regra não se aplica à dação em cumprimento a favor do descendente (n.º 3).'
+    ]],
+    ['Coisas e direitos litigiosos', [
+      'Estão impedidos de adquirir, por si ou através de outrem, bens ou direitos em litígio os juízes, procuradores, oficiais de justiça, advogados e peritos, quando o processo decorra na área em que exercem habitualmente funções (art. 876.º do CC, por remissão para o art. 579.º do CC). A sanção é a nulidade, com obrigação de reparar danos; a finalidade é a imparcialidade e a dignidade da justiça.'
+    ]],
+    ['Bens de filhos menores e negócio consigo mesmo', [
+      'Os pais não podem, sem autorização do tribunal, alienar ou onerar bens imóveis dos filhos menores, nem tomar de arrendamento ou adquirir bens destes, direta ou indiretamente (art. 1889.º e art. 1892.º do CC). A sanção é a anulabilidade, a pedir pelo filho no ano subsequente à maioridade ou, se ele falecer, pelos seus herdeiros (art. 1893.º do CC).',
+      'Em termos gerais, o representante que contrata consigo próprio celebra um negócio anulável, em nome próprio ou como representante de terceiro, salvo se o representado tiver especificadamente consentido ou se o negócio excluir, pela sua natureza, a possibilidade de conflito de interesses (art. 261.º do CC (n.º 1)).'
+    ]],
+    ['Venda entre cônjuges', [
+      'O Código proibia a compra e venda entre cônjuges, salvo quando estivessem separados judicialmente de pessoas e bens. A norma foi revogada, sendo hoje válida a venda entre cônjuges, sem prejuízo das regras sobre a administração e disposição de bens comuns e da eventual simulação.'
+    ]]
+  ],
+  contr: [
+    ['A venda a um neto, quando o filho do vendedor ainda é vivo, exige o consentimento desse filho?', [
+      'A letra fala de «outros filhos ou netos». A doutrina entende que devem consentir os descendentes que, no momento da venda, sejam herdeiros legitimários presumidos: estando vivo o filho, este deve consentir na venda ao neto, porque é ele quem pode ver afetada a sua legítima. Os netos filhos do comprador não precisam de consentir, por não estarem em posição de herdeiros. A questão concreta pode ser discutida, mas a ratio da igualdade das legítimas orienta a resposta.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Graça vende a casa a um dos seus três filhos sem pedir o consentimento dos outros dois. Que consequência?',
+      ['A venda é anulável (art. 877.º do CC (n.º 2)). Os dois filhos que não consentiram podem pedir a anulação no ano seguinte a terem conhecido a venda.']],
+    ['Intermédio', 'Um advogado compra, a uma das partes de um processo que está a patrocinar na mesma comarca, o direito litigioso discutido nesse processo. Que vício?',
+      ['A compra é nula, por se tratar de aquisição de direito litigioso por mandatário judicial na área em que exerce funções (art. 876.º do CC; art. 579.º do CC (n.º 1)). Pode, ainda, haver responsabilidade disciplinar.']],
+    ['Exame', 'Hélio, pai de Inês (15 anos), compra-lhe por um bom preço um terreno que a menor herdara da avó, sem autorização judicial. Quatro anos depois, Inês, já maior, quer desfazer o negócio. Analise.',
+      ['Os pais não podem adquirir bens dos filhos menores sem autorização do tribunal (art. 1892.º do CC (n.º 1)). Há também negócio consigo mesmo, pois Hélio atuou como representante da filha e como comprador (art. 261.º do CC).',
+        'A sanção é a anulabilidade, que pode ser pedida pelo filho no ano seguinte à maioridade (art. 1893.º do CC (n.º 1)). Inês, maior há menos de um ano, pode pedir a anulação; o facto de o preço ter sido justo não afasta a anulabilidade, porque a lei protege o menor de forma abstrata contra o conflito de interesses.']]
+  ],
+  metodo: [
+    ['Identifique a relação entre as partes', 'Ascendente e descendente, pais e menores, juiz ou advogado, representante.'],
+    ['Encontre a norma restritiva', 'art. 876.º do CC; art. 877.º do CC; art. 1892.º do CC; art. 261.º do CC.'],
+    ['Determine a sanção', 'Nulidade ou anulabilidade.'],
+    ['Quem pode invocar e em que prazo', 'Legitimidade e prazos especiais.'],
+    ['Verifique as exceções', 'Consentimento, autorização judicial, dação em cumprimento.']
+  ],
+  sintese: [
+    'Venda a filhos ou netos: consentimento dos outros; anulável em 1 ano.',
+    'Coisas litigiosas: proibida a juízes, magistrados, advogados e peritos; nula.',
+    'Bens de menores: autorização judicial; anulável.',
+    'Negócio consigo mesmo: anulável, salvo consentimento ou ausência de conflito.',
+    'Venda entre cônjuges hoje permitida.'
+  ]
+};
+
+if (GUIAS.ce.modal) GUIAS.ce.modal.aprof = {
+  enq: [
+    'A compra e venda admite várias modalidades, que adaptam o contrato a situações específicas: coisas que ainda não existem, coisas cuja existência é incerta, vendas em que o comprador quer experimentar a coisa, vendas com possibilidade de desfazer o negócio e vendas a crédito. Cada uma tem regras próprias quanto à transmissão da propriedade, ao risco e à resolução.'
+  ],
+  sec: [
+    ['Bens futuros e de existência incerta', [
+      'Quando se vendem coisas que ainda não existem ou não estão separadas (bens futuros, frutos pendentes, partes de uma coisa), o vendedor tem de fazer o que for preciso para que o comprador as venha a adquirir, conforme o acordado ou as circunstâncias (art. 880.º do CC (n.º 1)). A propriedade só passa quando o alienante adquirir a coisa (art. 408.º do CC (n.º 2)). Tendo as partes dado ao contrato natureza aleatória, o preço é devido ainda que a transmissão não chegue a verificar-se (art. 880.º do CC (n.º 2)).',
+      'Se se vender algo cuja existência ou pertença é duvidosa, e o contrato o disser, o comprador paga mesmo que a coisa afinal não exista ou não seja do vendedor, exceto se as partes tiverem afastado o caráter aleatório (art. 881.º do CC).'
+    ]],
+    ['Venda a contento e sujeita a prova', [
+      'Na venda a contento, a coisa é vendida com a cláusula de o comprador a aprovar. Na primeira modalidade, o contrato vale como proposta de venda, que se considera aceite se o comprador não se pronunciar dentro do prazo (art. 923.º do CC); na segunda, a venda pode ser resolvida se o comprador não gostar da coisa (art. 924.º do CC).',
+      'Na venda sujeita a prova, a eficácia da venda depende de a coisa servir para o fim previsto e ter as qualidades prometidas pelo vendedor, salvo se as partes a tiverem subordinado a condição resolutiva (art. 925.º do CC).'
+    ]],
+    ['Venda a retro', [
+      'Nela, o vendedor guarda o direito de desfazer a venda (art. 927.º do CC). O vendedor tem dois anos (móveis) ou cinco anos (imóveis), contados da venda, para resolver, salvo prazo mais curto; prazos convencionados mais longos reduzem-se a estes limites (art. 929.º do CC). São nulas as cláusulas que atribuam ao comprador uma vantagem como contrapartida da resolução e, quanto ao excesso, as que obriguem o vendedor a restituir mais do que o preço, para evitar que a figura sirva de mútuo usurário encoberto (art. 928.º do CC).'
+    ]],
+    ['Venda a prestações', [
+      'Na venda a prestações com reserva de propriedade e coisa já entregue, se o comprador falhar uma única prestação não superior a um oitavo do preço, o vendedor não pode resolver nem, com ou sem reserva, exigir de imediato as prestações futuras (art. 934.º do CC). A norma afasta, assim, o regime geral do art. 781.º do CC para proteger o comprador a prestações. O regime estende-se aos contratos que visem um resultado equivalente ao da venda a prestações, como a locação com cláusula de transferência da propriedade no fim (art. 936.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A venda a contento da primeira modalidade é um verdadeiro contrato?', [
+      'Para uns, enquanto o comprador não aprova, não há contrato, mas apenas uma proposta irrevogável do vendedor; para outros, há um contrato sujeito a condição suspensiva potestativa (a aprovação). A diferença tem consequências quanto ao risco: na primeira tese, a coisa continua a pertencer ao vendedor e o risco é seu; na segunda, o risco também fica com o vendedor por força do art. 796.º do CC (n.º 3). Na prática, o resultado coincide.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'João compra a Lúcia toda a colheita de uvas do próximo ano por 5 000 euros. Uma tempestade destrói a vinha e não há colheita. Tem de pagar?',
+      ['Depende de o contrato ter caráter aleatório. Na venda de bens futuros, o vendedor tem de se esforçar para que o comprador venha a ter os bens (art. 880.º do CC (n.º 1)). Não havendo colheita sem culpa de Lúcia, o preço não é devido, salvo se as partes atribuíram natureza aleatória ao contrato (n.º 2), caso em que João paga mesmo sem receber.']],
+    ['Intermédio', 'Marta vende a casa a Nuno com cláusula de poder resolver o contrato no prazo de oito anos, restituindo o preço acrescido de 20 %. É válido?',
+      ['É uma venda a retro (art. 927.º do CC). O prazo de oito anos reduz-se ao máximo legal de cinco anos para imóveis (art. 929.º do CC (n.º 2)). A cláusula que obriga a restituir mais do que o preço é nula quanto ao excesso (art. 928.º do CC (n.º 2)), pelo que Marta, se resolver, restitui apenas o preço.']],
+    ['Exame', 'Óscar comprou um carro a prestações com reserva de propriedade, por 24 000 euros em 24 prestações de 1 000 euros. Pagou 10 prestações e falhou a 11.ª. O vendedor resolve o contrato e exige a restituição do carro e todas as prestações vincendas. Analise.',
+      ['A prestação em falta (1 000 euros) não excede a oitava parte do preço (3 000 euros). Por isso, a sua falta isolada não autoriza a resolução nem o vencimento antecipado das prestações futuras (art. 934.º do CC).',
+        'A resolução é ilegítima e o vendedor só pode exigir a prestação em atraso com juros de mora. Se Óscar viesse a falhar uma segunda prestação, o requisito «uma só prestação» deixaria de se verificar, podendo então haver resolução, com restituição recíproca do que foi prestado (art. 433.º do CC; art. 434.º do CC), ou vencimento antecipado das restantes prestações.']]
+  ],
+  metodo: [
+    ['Identifique a modalidade', 'Futuros, incertos, contento, prova, retro, prestações.'],
+    ['Quando se transfere a propriedade?', 'Art. 408.º do CC (n.º 2) e cláusulas.'],
+    ['O contrato é aleatório?', 'art. 880.º do CC; art. 881.º do CC.'],
+    ['Limites legais', 'Prazos e cláusulas do art. 928.º e do art. 929.º do CC.'],
+    ['Incumprimento nas prestações', 'Art. 934.º do CC.']
+  ],
+  sintese: [
+    'Bens futuros: dever de diligência; preço só é devido se aleatório.',
+    'Venda a contento: proposta ou venda resolúvel.',
+    'Venda sujeita a prova: condição suspensiva, em regra.',
+    'A retro: 2 anos (móveis), 5 anos (imóveis); sem acréscimo ao preço.',
+    'Prestações: uma prestação até 1/8 do preço não permite resolver.'
+  ]
+};
+
+if (GUIAS.ce.alheios) GUIAS.ce.alheios.aprof = {
+  enq: [
+    'A venda de bens alheios é um caso típico de conflito entre a regra da consensualidade e a realidade de quem vende o que não é seu. O Código Civil considera-a nula, mas com um regime próprio, muito diferente da nulidade comum: o vendedor não pode invocá-la contra um comprador de boa-fé, o contrato convalida-se se o vendedor vier a adquirir a coisa e o comprador tem direito a indemnização reforçada.'
+  ],
+  sec: [
+    ['Nulidade e legitimidade para a invocar', [
+      'Vender o que não se pode vender é nulo; porém, o vendedor não pode invocar a nulidade contra o comprador de boa-fé, nem o comprador que agiu com dolo contra o vendedor de boa-fé (art. 892.º do CC). A restrição à invocação da nulidade afasta-se do regime geral (art. 286.º do CC), protegendo a parte de boa-fé.',
+      'O verdadeiro proprietário é terceiro em relação ao contrato: este é-lhe inoponível, podendo reivindicar a coisa de quem a tenha (art. 1311.º do CC), salvo as regras do registo e da usucapião que protejam o adquirente.',
+      'A venda de bens alheios como futuros, isto é, com consciência das partes de que a coisa ainda não pertence ao vendedor, não é nula: segue as regras da venda de bens futuros (art. 893.º do CC; art. 880.º do CC).'
+    ]],
+    ['Convalidação', [
+      'Assim que o vendedor adquira, por qualquer via, a coisa ou o direito vendido, o contrato passa a ser válido e o comprador torna-se dono (art. 895.º do CC). O vendedor tem o dever de corrigir a situação, adquirindo a coisa, salvo se o comprador sabia que ela era alheia (art. 897.º do CC). A convalidação fica, porém, excluída se antes disso um dos contraentes tiver pedido judicialmente a declaração de nulidade, se o preço ou a indemnização tiverem sido restituídos com aceitação do credor, se as partes tiverem reconhecido a nulidade em transação ou se um deles tiver declarado por escrito ao outro que não quer manter o contrato (art. 896.º do CC).'
+    ]],
+    ['Restituição e indemnização', [
+      'Declarada a nulidade, o comprador de boa-fé recebe todo o preço de volta, mesmo que a coisa se tenha perdido ou estragado por acaso (art. 894.º do CC (n.º 1)).',
+      'O vendedor que tenha agido com dolo ou culpa responde por todos os danos (interesse contratual negativo, ou seja, repõe-se o comprador na posição que teria sem o contrato) (art. 898.º do CC); mesmo sem dolo ou culpa, deve reparar os prejuízos diretos, com exceção das despesas de mero luxo (art. 899.º do CC). Se o vendedor faltar à obrigação de convalidar, responde também pelos prejuízos daí resultantes (art. 900.º do CC).'
+    ]],
+    ['Bens parcialmente alheios e bens comuns', [
+      'Sendo a coisa apenas parcialmente alheia, o contrato é válido quanto à parte própria, com redução do preço, aplicando-se à parte alheia o regime da nulidade (art. 902.º do CC). A venda de bem comum do casal por um só cônjuge, sem o consentimento do outro quando exigido, segue o regime da anulabilidade das disposições sem consentimento (art. 1687.º do CC), e não o dos bens alheios, salvo quanto a bens próprios do outro cônjuge.'
+    ]]
+  ],
+  contr: [
+    ['A nulidade da venda de bens alheios é uma verdadeira nulidade?', [
+      'Pelas especialidades do regime (restrição da legitimidade, convalidação, obrigação de sanar), parte da doutrina vê nela uma invalidade atípica, mais próxima da ineficácia em relação ao dono e de um incumprimento da obrigação de transmitir. Outra parte mantém a qualificação legal, sublinhando que o legislador quis apenas modelar os efeitos da nulidade. Para o exame, interessa sobretudo aplicar as regras especiais.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Paulo vende a Quitéria um relógio que lhe tinha sido emprestado por Rui. Quitéria desconhecia a situação. Paulo quer agora invocar a nulidade. Pode?',
+      ['Não. A venda é nula (art. 892.º do CC), mas essa nulidade não pode ser invocada pelo vendedor contra uma compradora de boa-fé. Rui, como proprietário, pode reivindicar o relógio (art. 1311.º do CC); Quitéria, perdendo-o, tem direito à restituição do preço e a indemnização.']],
+    ['Intermédio', 'Sara vende a Tiago um terreno que pertence à mãe dela, esperando herdá-lo em breve. Um mês depois, a mãe morre e Sara herda o terreno. Que sucede?',
+      ['O contrato convalida-se: logo que o vendedor adquire a propriedade da coisa vendida, o contrato torna-se válido e a propriedade passa para o comprador (art. 895.º do CC), desde que antes disso não se tenha verificado nenhum dos factos impeditivos do art. 896.º do CC, como um pedido judicial de declaração de nulidade.']],
+    ['Exame', 'Ulisses vende a Vera, que estava de boa-fé, um carro que pertencia a Xavier, sabendo que não era seu. Vera paga 15 000 euros e gasta 1 000 em reparações. Xavier reivindica o carro. Que direitos tem Vera e contra quem?',
+      ['Xavier pode reivindicar o carro (art. 1311.º do CC), salvo se Vera beneficiar de regras de proteção do registo automóvel, o que exigiria aquisição registada antes do registo da ação, nos termos das regras registais.',
+        'Contra Ulisses, Vera tem direito à restituição integral do preço (art. 894.º do CC (n.º 1)) e, como Ulisses agiu com dolo, a indemnização de todos os danos, incluindo as despesas de reparação e outros prejuízos sofridos por ter contratado (art. 898.º do CC). Ulisses não pode invocar contra ela a nulidade (art. 892.º do CC).']]
+  ],
+  metodo: [
+    ['O bem era alheio e o vendedor sem legitimidade?', 'Art. 892.º do CC.'],
+    ['Foi vendido como alheio ou como futuro?', 'Art. 893.º do CC.'],
+    ['Quem pode invocar a nulidade?', 'Proteção da boa-fé.'],
+    ['Houve ou pode haver convalidação?', 'Arts. 895.º a 897.º do CC.'],
+    ['Restituição e indemnização', 'Arts. 894.º, 898.º a 900.º do CC; reivindicação do dono.']
+  ],
+  sintese: [
+    'Venda de bens alheios é nula, com regime especial.',
+    'Vendedor não opõe a nulidade ao comprador de boa-fé.',
+    'Convalida-se se o vendedor adquirir a coisa.',
+    'Comprador de boa-fé recebe todo o preço, mesmo com perda fortuita.',
+    'Indemnização reforçada em caso de dolo ou culpa.'
+  ]
+};
+
+if (GUIAS.ce.defeit) GUIAS.ce.defeit.aprof = {
+  enq: [
+    'Quando a coisa vendida tem ónus não declarados ou defeitos, o comprador não recebe aquilo com que contava. O Código Civil regula a venda de bens onerados (a partir do art. 905.º) e a de coisas com defeito (a partir do art. 913.º), com remissão desta para aquela. Nas vendas de consumo (profissional a consumidor), aplica-se um regime especial, mais protetor, hoje constante do Decreto-Lei n.º 84/2021.',
+    'Em exame, a dificuldade está em articular os vários direitos do comprador (anulação, reparação ou substituição, redução do preço, indemnização) e os curtos prazos de denúncia e caducidade.'
+  ],
+  sec: [
+    ['Venda de bens onerados', [
+      'Se o direito vendido tiver encargos ou restrições fora do normal para direitos desse tipo, o comprador pode anular o contrato por erro ou dolo, verificados os requisitos gerais (art. 905.º do CC). O comprador pode, em alternativa, exigir que o vendedor faça convalescer o contrato, expurgando os ónus (art. 907.º do CC), ou pedir a redução do preço, se mostrar que teria comprado por preço inferior (art. 911.º do CC). Tem ainda direito a indemnização, que varia consoante haja dolo ou simples erro (art. 908.º do CC; art. 909.º do CC).'
+    ]],
+    ['Venda de coisas defeituosas', [
+      'Quando a coisa tem um vício que lhe tira valor ou a torna inapta para o seu fim, ou lhe faltam as qualidades prometidas ou necessárias a esse fim, aplica-se o regime dos bens onerados, com as adaptações dos artigos seguintes (art. 913.º do CC (n.º 1)).',
+      'O comprador pode exigir que o vendedor repare a coisa ou, se for preciso e a coisa for fungível, que a troque; este dever não existe se o vendedor ignorava o vício sem culpa (art. 914.º do CC). Tem também direito à redução do preço e a anular o contrato por erro ou dolo, verificados os respetivos requisitos, e a indemnização.'
+    ]],
+    ['Denúncia e caducidade', [
+      'O comprador deve denunciar o defeito ao vendedor, exceto se este tiver usado de dolo (art. 916.º do CC (n.º 1)). O comprador tem 30 dias desde que conhece o defeito, e no máximo seis meses desde a entrega, para o denunciar; nos imóveis, os prazos são de um e de cinco anos (n.os 2 e 3).',
+      'O direito de anular por simples erro extingue-se se, findo qualquer daqueles prazos, o comprador não tiver feito a denúncia, ou se decorrerem seis meses sobre a denúncia sem que proponha a ação (art. 917.º do CC). A jurisprudência estende este prazo de caducidade às restantes pretensões (reparação, substituição, redução, indemnização).'
+    ]],
+    ['Vendas de consumo', [
+      'Quando o vendedor é profissional e o comprador consumidor, o regime especial presume a falta de conformidade dos bens que se manifeste dentro de certo prazo após a entrega e confere ao consumidor uma garantia legal de três anos para bens móveis, com direitos à reposição da conformidade (reparação ou substituição), à redução do preço e à resolução do contrato, numa hierarquia definida na lei. Para imóveis, a garantia é mais longa, sendo de dez anos quanto a faltas de conformidade relativas a elementos construtivos estruturais. Este regime prevalece sobre o do Código Civil e não pode ser afastado em prejuízo do consumidor.'
+    ]]
+  ],
+  contr: [
+    ['Que regime se aplica: venda de coisa defeituosa ou cumprimento defeituoso?', [
+      'A tese da anulabilidade, apoiada na letra do art. 913.º do CC (remissão para o erro), trata o defeito como um vício na formação da vontade. A tese do cumprimento defeituoso, hoje dominante na doutrina e muito seguida na jurisprudência, vê no defeito uma violação da obrigação de entregar coisa conforme, aplicando os meios gerais do incumprimento (arts. 798.º e seguintes do CC), compatibilizados com os prazos especiais dos art. 916.º do CC; art. 917.º do CC. Para coisas específicas presentes, há quem mantenha a solução do erro.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Yolanda compra um terreno e descobre depois que está onerado com uma servidão de passagem não declarada pelo vendedor. Que pode fazer?',
+      ['Pode pedir a anulação por erro ou dolo, verificados os requisitos (art. 905.º do CC), exigir que o vendedor faça desaparecer o ónus (art. 907.º do CC) ou pedir a redução do preço, se mostrar que compraria por menos (art. 911.º do CC), além de indemnização (art. 908.º do CC; art. 909.º do CC).']],
+    ['Intermédio', 'Zeferino, particular, comprou a outro particular uma máquina usada que avariou três meses depois, por defeito oculto. Só denunciou o defeito 50 dias depois de o descobrir. Ainda tem direitos?',
+      ['Não. A denúncia devia ter sido feita nos 30 dias seguintes ao conhecimento do defeito (art. 916.º do CC (n.º 2)). Não o tendo feito, caducam os seus direitos (art. 917.º do CC), salvo se o vendedor tiver usado de dolo, caso em que a denúncia é dispensada (art. 916.º do CC (n.º 1)).']],
+    ['Exame', 'Ana comprou a um construtor-vendedor um apartamento novo. Quatro anos depois, surgem fissuras graves por defeito estrutural. Ana denunciou no próprio mês. Que direitos tem e contra quem?',
+      ['Sendo o vendedor um profissional e Ana consumidora, aplica-se o regime especial de conformidade das vendas de consumo, que, para imóveis, prevê uma garantia de dez anos quanto a faltas de conformidade de elementos construtivos estruturais. Ana pode exigir a reposição da conformidade, a redução do preço ou a resolução, nos termos e pela ordem fixados na lei, e indemnização.',
+        'Mesmo pelo Código Civil, os prazos de denúncia para imóveis seriam de um ano após o conhecimento e cinco anos após a entrega (art. 916.º do CC (n.º 3)), cumpridos no caso. Sendo o vendedor também construtor, aplica-se ainda o regime do art. 1225.º do CC, que responsabiliza quem construiu imóveis de longa duração por defeitos graves nos cinco anos após a entrega.']]
+  ],
+  metodo: [
+    ['Ónus ou defeito?', 'Art. 905.º ou art. 913.º do CC.'],
+    ['Venda de consumo ou entre particulares?', 'Regime especial ou Código Civil.'],
+    ['Que direitos tem o comprador?', 'Anulação, reparação ou substituição, redução, indemnização.'],
+    ['Prazos de denúncia e caducidade', 'art. 916.º do CC; art. 917.º do CC.'],
+    ['Houve dolo do vendedor?', 'Dispensa a denúncia e agrava a indemnização.']
+  ],
+  sintese: [
+    'Bens onerados: anulação, convalescença, redução do preço, indemnização.',
+    'Coisas defeituosas: reparação ou substituição, redução, anulação, indemnização.',
+    'Denúncia: 30 dias após conhecimento e 6 meses após entrega (imóveis: 1 e 5 anos).',
+    'Ação caduca seis meses após a denúncia.',
+    'Consumo: regime especial mais protetor (garantia de 3 anos para móveis).'
+  ]
+};
+
+/* Matéria aprofundada — Contratos em especial (2): empreitada, mútuo, mandato, depósito e comodato, doação, locação e arrendamento urbano. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.ce = GUIAS.ce || {};
+
+if (GUIAS.ce.empr) GUIAS.ce.empr.aprof = {
+  enq: [
+    'Na empreitada, alguém compromete-se perante outrem a executar uma obra, recebendo um preço (art. 1207.º do CC). É uma modalidade de prestação de serviço caracterizada pela obrigação de resultado e pela autonomia do empreiteiro, que não está sob as ordens do dono da obra.',
+    'O regime gira em torno de três momentos: a execução (com possíveis alterações), a verificação e aceitação da obra e a responsabilidade por defeitos, com prazos curtos de denúncia e caducidade. Acrescem as regras sobre o risco e a faculdade de desistência do dono da obra.'
+  ],
+  sec: [
+    ['Execução e alterações', [
+      'O empreiteiro tem de fazer a obra como foi acordado e sem defeitos que lhe tirem valor ou utilidade para o uso normal ou combinado (art. 1208.º do CC). O dono da obra pode fiscalizá-la à sua custa, sem perturbar o andamento normal (art. 1209.º do CC).',
+      'O empreiteiro não pode alterar o plano sem autorização do dono da obra (art. 1214.º do CC); se o fizer sem autorização, a obra é havida como defeituosa. Se forem necessárias alterações por direitos de terceiro ou regras técnicas, e as partes não se entenderem, decide o tribunal, ajustando o preço e o prazo (art. 1215.º do CC). O dono pode exigir alterações, desde que não custem mais de um quinto do preço nem mudem a natureza da obra, tendo o empreiteiro direito a aumento do preço e do prazo (art. 1216.º do CC).'
+    ]],
+    ['Verificação, aceitação e risco', [
+      'Antes de aceitar, o dono tem de examinar a obra para ver se corresponde ao combinado e não tem defeitos, informando o empreiteiro do resultado; a falta de verificação ou de comunicação importa aceitação da obra (art. 1218.º do CC). O empreiteiro não responde pelos defeitos aparentes da obra aceite sem reserva, nem pelos que o dono conhecia (art. 1219.º do CC).',
+      'Perdendo-se ou estragando-se a coisa sem culpa de ninguém, suporta o prejuízo quem for o seu proprietário; mas, se o dono se atrasou a verificar ou a aceitar a obra, o risco é dele (art. 1228.º do CC). Na empreitada de construção de imóvel em terreno do dono, este é proprietário à medida que a obra se incorpora (art. 1212.º do CC (n.º 2)).'
+    ]],
+    ['Defeitos', [
+      'O dono deve denunciar os defeitos ao empreiteiro nos 30 dias seguintes ao seu descobrimento, sob pena de caducidade; o reconhecimento do defeito pelo empreiteiro equivale à denúncia (art. 1220.º do CC). Os direitos seguem uma ordem: primeiro, a eliminação dos defeitos ou, não sendo possível, nova construção (art. 1221.º do CC); não sendo eliminados, baixar o preço ou desfazer o contrato, este último apenas se os defeitos tornarem a obra imprestável para o seu fim (art. 1222.º do CC); e, cumulativamente, a indemnização nos termos gerais (art. 1223.º do CC).',
+      'Estes direitos extinguem-se se não forem exercidos no ano seguinte à recusa da obra ou à sua aceitação com reservas; sendo os defeitos desconhecidos e a obra aceite, o prazo conta-se da denúncia, não podendo os direitos ser exercidos depois de dois anos sobre a entrega (art. 1224.º do CC).',
+      'Nas empreitadas de imóveis destinados por natureza a longa duração, se, nos cinco anos seguintes à entrega (ou no prazo de garantia convencionado), a obra ruir total ou parcialmente, ou mostrar defeitos sérios ou risco de desabar, o empreiteiro é responsável perante o dono e terceiros adquirentes; a denúncia faz-se no ano seguinte ao conhecimento e a ação no ano seguinte à denúncia (art. 1225.º do CC).'
+    ]],
+    ['Desistência', [
+      'O dono pode abandonar a empreitada em qualquer momento, mesmo com a obra em curso, pagando ao empreiteiro as despesas, o trabalho feito e o lucro que este perde (art. 1229.º do CC). É uma faculdade discricionária, que não exige fundamento.'
+    ]]
+  ],
+  contr: [
+    ['O dono da obra pode logo pedir indemnização pelo custo de reparação por terceiro, sem passar pela eliminação dos defeitos?', [
+      'A jurisprudência maioritária exige que se respeite a ordem legal: primeiro dá-se ao empreiteiro a oportunidade de eliminar os defeitos; só perante a sua recusa ou incumprimento definitivo pode o dono mandar reparar por terceiro e exigir o custo como indemnização. Admite-se o desvio quando haja urgência ou perda de confiança justificada no empreiteiro. A doutrina sublinha a lógica do direito à segunda oportunidade.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Bruno contratou a construção de uma piscina. A meio da obra, decide desistir. Pode?',
+      ['Sim. O dono da obra pode desistir a todo o tempo (art. 1229.º do CC), mas tem de indemnizar o empreiteiro dos gastos, do trabalho e do lucro que este teria com a obra.']],
+    ['Intermédio', 'Carla aceitou sem reservas a remodelação da cozinha. Dois meses depois, descobre infiltrações ocultas e só denuncia 45 dias depois. Ainda pode reagir?',
+      ['Não. A denúncia devia ter sido feita nos 30 dias seguintes ao descobrimento (art. 1220.º do CC (n.º 1)). Passado esse prazo, os direitos caducam, salvo se o empreiteiro tiver reconhecido o defeito, o que equivale à denúncia (n.º 2).']],
+    ['Exame', 'Uma empresa construiu um prédio, vendido em frações a vários compradores. Quatro anos após a entrega, surgem fissuras estruturais graves. Os condóminos querem reagir contra o empreiteiro, com quem não contrataram. Analise.',
+      ['Os compradores são terceiros adquirentes de imóvel destinado a longa duração. O art. 1225.º do CC atribui-lhes direitos diretamente contra o empreiteiro quando, nos cinco anos após a entrega, a obra apresente defeitos graves ou perigo de ruína.',
+        'Devem denunciar os defeitos no ano seguinte ao conhecimento e propor a ação no ano seguinte à denúncia (art. 1225.º do CC (n.º 2)). Podem exigir a eliminação dos defeitos, a redução do preço ou a indemnização. Se o vendedor for também o construtor, há ainda o regime das vendas de consumo, mais favorável.']]
+  ],
+  metodo: [
+    ['Qualifique a empreitada', 'Obra, preço, autonomia (art. 1207.º do CC).'],
+    ['Houve alterações ao plano?', 'Arts. 1214.º a 1216.º do CC.'],
+    ['Verificação e aceitação', 'art. 1218.º do CC; art. 1219.º do CC.'],
+    ['Defeitos: denúncia, direitos, caducidade', 'Arts. 1220.º a 1225.º do CC.'],
+    ['Risco e desistência', 'art. 1228.º do CC; art. 1229.º do CC.']
+  ],
+  sintese: [
+    'Obrigação de resultado e autonomia do empreiteiro.',
+    'Alterações exigidas pelo dono até 1/5 do preço, com ajuste.',
+    'Denúncia de defeitos em 30 dias; caducidade em 1 ano.',
+    'Ordem: eliminação, redução ou resolução, indemnização.',
+    'Imóveis de longa duração: 5 anos de responsabilidade; desistência livre com indemnização.'
+  ]
+};
+
+if (GUIAS.ce.mutuo) GUIAS.ce.mutuo.aprof = {
+  enq: [
+    'No mútuo, uma pessoa cede a outra uma quantia em dinheiro ou outra coisa fungível, e esta fica obrigada a devolver a mesma quantidade, do mesmo género e qualidade (art. 1142.º do CC). Distingue-se do comodato por incidir sobre coisas fungíveis, cuja propriedade passa para o mutuário (art. 1144.º do CC).'
+  ],
+  sec: [
+    ['Natureza real e forma', [
+      'A doutrina tradicional qualifica o mútuo como contrato real quanto à constituição: só fica perfeito com a entrega da coisa. A promessa de mútuo é válida como contrato-promessa, mas o mútuo propriamente dito exige a entrega. Parte da doutrina admite o mútuo consensual por força da autonomia privada.',
+      'Acima de 25 000 euros, o mútuo exige escritura pública ou documento particular autenticado; acima de 2 500 euros, basta um documento assinado por quem recebe o empréstimo (art. 1143.º do CC). A falta de forma gera nulidade, com obrigação de restituir o que foi prestado (art. 289.º do CC).'
+    ]],
+    ['Juros e usura', [
+      'O mútuo presume-se oneroso em caso de dúvida (art. 1145.º do CC (n.º 1)). Considera-se usurário o mútuo com juros anuais acima da taxa legal mais 3 % (havendo garantia real) ou mais 5 % (não havendo) (art. 1146.º do CC (n.º 1)). A estipulação usurária não é nula: os juros consideram-se reduzidos ao máximo legal (n.º 3). Ao lado deste limite, há o regime geral dos negócios usurários (art. 282.º do CC).'
+    ]],
+    ['Prazo e restituição', [
+      'Se não for fixado prazo, a obrigação do mutuário, sendo o mútuo gratuito, só se vence 30 dias após a exigência do cumprimento (art. 1148.º do CC (n.º 1)). Sendo oneroso e não havendo prazo, qualquer das partes pode terminá-lo, avisando com pelo menos 30 dias (n.º 2). Sendo oneroso, entende-se que o prazo beneficia ambos, mas quem pediu emprestado pode pagar antes, desde que pague todos os juros (art. 1147.º do CC).',
+      'Se os juros não forem pagos quando vencem, o mutuante pode resolver (art. 1150.º do CC). Nos contratos de crédito ao consumo e à habitação, aplicam-se regimes especiais, mais protetores do consumidor.'
+    ]]
+  ],
+  contr: [
+    ['O mútuo nulo por falta de forma obriga a restituir com juros?', [
+      'Declarada a nulidade, deve ser restituído o capital (art. 289.º do CC). Quanto aos juros, discute-se: uns entendem que, por o contrato ser nulo, não são devidos juros convencionais, mas apenas juros de mora a partir da interpelação para restituir; outros admitem uma compensação pelo uso do dinheiro com base no enriquecimento sem causa. O Supremo fixou jurisprudência no sentido de que, declarada oficiosamente a nulidade, o tribunal deve logo condenar na restituição do que foi prestado (art. 289.º do CC); quanto aos juros, a orientação mais seguida admite juros de mora a partir da citação.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Diogo empresta 3 000 euros a Elsa, por simples acordo verbal. Elsa recusa devolver, alegando a nulidade do contrato. Diogo perde o dinheiro?',
+      ['Não. O mútuo de valor superior a 2 500 euros exige documento assinado pelo mutuário (art. 1143.º do CC), pelo que é nulo. Mas a nulidade obriga a restituir tudo o que foi prestado (art. 289.º do CC): Elsa tem de devolver os 3 000 euros.']],
+    ['Intermédio', 'Um mútuo sem garantia real prevê juros anuais de 15 %. A taxa de juros legal civil é de 4 %. São devidos?',
+      ['Não na totalidade. Sem garantia real, o limite é o juro legal acrescido de 5 %, isto é, 9 % (art. 1146.º do CC (n.º 1)). A estipulação considera-se reduzida a esse máximo (n.º 3).']],
+    ['Exame', 'Fausto empresta gratuitamente 1 000 euros a Gil, sem fixar prazo. Um ano depois, exige a devolução imediata. Gil diz que só paga quando puder. Analise.',
+      ['No mútuo gratuito sem prazo, a obrigação de restituir vence-se 30 dias após a exigência do mutuante (art. 1148.º do CC (n.º 1)). Gil não pode adiar indefinidamente; a cláusula «paga quando puder» não foi estipulada.',
+        'Se tivesse sido convencionado que Gil pagaria quando pudesse, aplicar-se-ia o regime das obrigações cujo prazo depende das possibilidades do devedor, podendo o credor pedir ao tribunal a fixação do prazo (art. 778.º do CC). Ultrapassados os 30 dias após a exigência, Gil entra em mora e deve juros legais (art. 806.º do CC).']]
+  ],
+  metodo: [
+    ['Qualifique', 'Coisa fungível, transferência da propriedade, restituição do género.'],
+    ['Verifique a forma', 'Art. 1143.º do CC.'],
+    ['Juros e usura', 'art. 1145.º do CC; art. 1146.º do CC.'],
+    ['Prazo e vencimento', 'Art. 1148.º do CC.'],
+    ['Consequências da nulidade', 'Art. 289.º do CC.']
+  ],
+  sintese: [
+    'Coisa fungível; propriedade passa para o mutuário.',
+    'Forma: documento assinado acima de 2 500 euros; escritura ou documento autenticado acima de 25 000 euros.',
+    'Usura: juro legal + 3 % (com garantia real) ou + 5 % (sem).',
+    'Gratuito sem prazo: vence 30 dias após a exigência.',
+    'Nulidade obriga à restituição do capital.'
+  ]
+};
+
+if (GUIAS.ce.mandato) GUIAS.ce.mandato.aprof = {
+  enq: [
+    'No mandato, alguém compromete-se a realizar, por conta de outra pessoa, um ou vários atos jurídicos (art. 1157.º do CC). Distingue-se da procuração: o mandato é um contrato que cria obrigações entre as partes; a procuração é um ato unilateral que confere poderes de representação. Pode haver mandato com representação (mandatário age em nome do mandante) ou sem representação (age em nome próprio, mas por conta do mandante).'
+  ],
+  sec: [
+    ['Gratuitidade e obrigações', [
+      'Em princípio o mandato é gratuito; mas, se os atos fizerem parte da profissão do mandatário, presume-se remunerado (art. 1158.º do CC (n.º 1)).',
+      'O mandatário tem de executar os atos do mandato seguindo as instruções recebidas, prestar as informações que este lhe peça, comunicar-lhe a execução, prestar contas e entregar-lhe o que recebeu em execução do mandato (art. 1161.º do CC). O mandante deve fornecer os meios necessários, pagar a retribuição, reembolsar despesas e indemnizar prejuízos sofridos em consequência do mandato (art. 1167.º do CC).'
+    ]],
+    ['Com e sem representação', [
+      'Se o mandatário tiver poderes de representação, os atos que pratique em nome do mandante produzem efeitos diretamente na esfera deste (art. 1178.º do CC; art. 258.º do CC).',
+      'Agindo em nome próprio, é ele quem fica com os direitos e as obrigações dos atos que pratica, mesmo que os terceiros saibam do mandato (art. 1180.º do CC). Depois, tem de passar esses direitos para o mandante (art. 1181.º do CC), e o mandante deve assumir as obrigações contraídas ou fornecer os meios para as cumprir (art. 1182.º do CC). É o mecanismo de duas transmissões, típico da comissão mercantil.'
+    ]],
+    ['Revogação e caducidade', [
+      'Qualquer das partes pode revogar o mandato quando quiser, mesmo que tenha acordado o contrário ou renunciado a esse direito (art. 1170.º do CC (n.º 1)). Se o mandato servir também o interesse do mandatário ou de um terceiro, o mandante só o revoga com o acordo deste, a não ser que haja justa causa (n.º 2).',
+      'A parte que revogar deve indemnizar a outra quando assim tenha sido convencionado, quando se tenha estipulado a irrevogabilidade ou renunciado à revogação, quando o mandante revoga um mandato remunerado dado por tempo ou para assunto determinado, ou sem aviso razoável, e quando a revogação proceda do mandatário sem antecedência conveniente (art. 1172.º do CC).',
+      'O mandato caduca, entre outros casos, pela morte ou interdição de qualquer das partes, exceto quando sirva também o interesse do mandatário ou de terceiro (art. 1174.º e art. 1175.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A cláusula de irrevogabilidade é válida?', [
+      'Em princípio não impede a revogação, mas obriga a indemnizar (art. 1170.º do CC (n.º 1); art. 1172.º do CC (alínea b))). Já no mandato de interesse comum, a irrevogabilidade é real: o mandante não pode revogar sem acordo do interessado, salvo justa causa. A dificuldade está em determinar quando o mandato é conferido também no interesse do mandatário; a jurisprudência exige um interesse jurídico próprio, como o de um credor que recebe poderes para vender um bem e se pagar pelo produto.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Hugo pede a um amigo que lhe compre um livro numa feira, sem combinarem pagamento. O amigo cobra 20 euros pelo serviço. É devido?',
+      ['Não. Na dúvida, o mandato é gratuito, salvo quando os atos fazem parte da profissão do mandatário (art. 1158.º do CC (n.º 1)). Hugo deve apenas reembolsar o preço do livro e as despesas (art. 1167.º do CC).']],
+    ['Intermédio', 'Inês encarrega Jorge de vender o seu carro, sem lhe dar procuração. Jorge vende-o em nome próprio a Luís. Quem fica vinculado perante Luís?',
+      ['Jorge, que agiu em nome próprio: é ele o titular dos direitos e obrigações do contrato (art. 1180.º do CC). Fica depois obrigado a entregar a Inês o preço recebido (art. 1181.º do CC), e Inês deve assegurar a transmissão do carro.']],
+    ['Exame', 'Marco, credor de Nádia, recebe dela um mandato irrevogável para vender um apartamento e se pagar pelo preço. Antes da venda, Nádia revoga o mandato. Analise.',
+      ['O mandato foi conferido também no interesse do mandatário, pois serve para satisfazer o seu crédito. Nesse caso, o mandante não pode revogá-lo sem acordo do interessado, salvo justa causa (art. 1170.º do CC (n.º 2)).',
+        'Não havendo justa causa, a revogação é ineficaz e Marco pode prosseguir com a venda. O mandato também não caduca pela morte de Nádia (art. 1175.º do CC). Se a revogação fosse eficaz, haveria lugar a indemnização (art. 1172.º do CC).']]
+  ],
+  metodo: [
+    ['Qualifique', 'Atos jurídicos por conta de outrem (art. 1157.º do CC).'],
+    ['Gratuito ou oneroso?', 'Art. 1158.º do CC.'],
+    ['Com ou sem representação?', 'Arts. 1178.º a 1182.º do CC.'],
+    ['Obrigações das partes', 'art. 1161.º do CC; art. 1167.º do CC.'],
+    ['Revogação, indemnização, caducidade', 'Arts. 1170.º a 1175.º do CC.']
+  ],
+  sintese: [
+    'Mandato é contrato; procuração é ato unilateral.',
+    'Presume-se gratuito, salvo atos profissionais.',
+    'Sem representação: o mandatário vincula-se e transfere depois para o mandante.',
+    'Livremente revogável, com indemnização nos casos do art. 1172.º do CC.',
+    'Mandato de interesse comum: só revogável com acordo ou justa causa.'
+  ]
+};
+
+if (GUIAS.ce.depcom) GUIAS.ce.depcom.aprof = {
+  enq: [
+    'O depósito e o comodato são contratos de entrega de coisa com obrigação de restituição. No depósito, o fim é a guarda da coisa no interesse do depositante; no comodato, o fim é o uso da coisa pelo comodatário, gratuitamente. Ambos são tradicionalmente qualificados como contratos reais quanto à constituição.'
+  ],
+  sec: [
+    ['Depósito', [
+      'No depósito, alguém entrega a outrem uma coisa, móvel ou imóvel, para que este a guarde e a devolva quando lha pedirem (art. 1185.º do CC). Presume-se gratuito, salvo se o depositário fizer da guarda profissão (art. 1186.º do CC; art. 1158.º do CC por remissão).',
+      'O depositário deve guardar a coisa, informar o depositante de perigos, e restituí-la com os frutos, não podendo usá-la nem dá-la em depósito a outrem sem autorização (art. 1187.º e art. 1189.º do CC). A coisa deve ser restituída logo que exigida, mesmo antes do prazo convencionado, se o prazo for a favor do depositante (art. 1194.º do CC).',
+      'O depósito de coisas fungíveis diz-se irregular (art. 1205.º do CC) e rege-se, na medida do possível, pelas normas do mútuo (art. 1206.º do CC): o depositário torna-se proprietário e restitui o equivalente. O depósito bancário de dinheiro é o exemplo clássico.'
+    ]],
+    ['Comodato', [
+      'No comodato, alguém cede gratuitamente a outrem, para seu uso, uma coisa móvel ou imóvel, que este depois devolverá (art. 1129.º do CC). A gratuitidade é essencial: havendo retribuição, o contrato é locação.',
+      'O comodatário tem de cuidar da coisa e mantê-la, facultar ao comodante o seu exame, não a aplicar a fim diverso, não fazer dela uso imprudente, não a emprestar a terceiro sem autorização e restituí-la findo o contrato (art. 1135.º do CC).',
+      'Sem prazo convencionado mas com uso determinado, a coisa deve ser restituída logo que esse uso termine, sem necessidade de interpelação; não havendo prazo nem uso determinado, o comodatário deve restituí-la logo que lhe seja exigida (art. 1137.º do CC). O comodante pode, mesmo com prazo, exigir a restituição antes, se tiver justa causa (n.º 2). O contrato caduca pela morte do comodatário (art. 1141.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['O empréstimo de casa a um filho para habitação familiar, sem prazo, permite ao pai pedir a restituição a todo o tempo?', [
+      'A questão é frequente após o divórcio do filho. Uma corrente entende que o «uso determinado» (habitação da família) cria um prazo implícito, enquanto essa necessidade durar, impedindo a restituição a pedido (art. 1137.º do CC (n.º 1)). Outra, hoje maioritária no Supremo, entende que a habitação é um uso genérico e não determinado, pelo que o comodante pode exigir a restituição a todo o tempo (n.º 2). A solução depende da interpretação do contrato e das circunstâncias.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Olga empresta gratuitamente o carro a Pedro durante as férias. Pedro empresta-o ao irmão, que tem um acidente. Quem responde?',
+      ['Pedro emprestou a outra pessoa, sem autorização, uma coisa que lhe fora confiada (art. 1135.º do CC). Responde perante Olga pelos danos, nos termos da responsabilidade contratual, ainda que o acidente tenha sido causado pelo irmão.']],
+    ['Intermédio', 'Rita deposita no banco 10 000 euros. O banco usa o dinheiro para conceder crédito. É ilícito?',
+      ['Não. Trata-se de depósito irregular, de coisas fungíveis (art. 1205.º do CC), a que se aplicam as regras do mútuo (art. 1206.º do CC). O banco torna-se proprietário do dinheiro e fica obrigado a restituir quantia equivalente.']],
+    ['Exame', 'Simão emprestou gratuitamente uma loja a Teresa para esta instalar o seu negócio, sem fixar prazo. Três anos depois, Simão quer a loja de volta. Teresa invoca que o uso (o negócio) ainda decorre. Analise.',
+      ['O contrato é comodato (art. 1129.º do CC), por ser gratuito. Não foi convencionado prazo, mas a coisa foi emprestada para um uso: a instalação do negócio. A questão é se este uso é «determinado», caso em que a restituição só é devida quando terminar (art. 1137.º do CC (n.º 1)), ou genérico, caso em que pode ser exigida a todo o tempo (n.º 2).',
+        'Um uso ligado a uma atividade sem duração previsível tende a ser considerado genérico pela jurisprudência maioritária, permitindo a Simão exigir a restituição. Ainda que se entendesse haver uso determinado, Simão poderia pedir a restituição antecipada se tivesse justa causa (art. 1137.º do CC (n.º 2)).']]
+  ],
+  metodo: [
+    ['Guarda ou uso?', 'Depósito (art. 1185.º do CC) ou comodato (art. 1129.º do CC).'],
+    ['Coisa fungível?', 'Depósito irregular, regras do mútuo.'],
+    ['Obrigações do depositário ou comodatário', 'art. 1187.º do CC; art. 1135.º do CC.'],
+    ['Quando restituir?', 'art. 1194.º do CC; art. 1137.º do CC.'],
+    ['Extinção', 'Caducidade por morte do comodatário (art. 1141.º do CC).']
+  ],
+  sintese: [
+    'Depósito: guarda e restituição a pedido; presume-se gratuito.',
+    'Depósito irregular de fungíveis segue o mútuo.',
+    'Comodato: empréstimo gratuito para uso.',
+    'Uso determinado: restituição quando termina; sem prazo nem uso: a pedido.',
+    'Comodato caduca com a morte do comodatário.'
+  ]
+};
+
+GUIAS.ce.doacao = {
+  sub: 'Doação: noção e espírito de liberalidade, aceitação, forma, bens futuros, doações com encargos, efeitos e revogação por ingratidão.',
+  ideia: 'Na doação, alguém empobrece voluntariamente para enriquecer outro, por espírito de liberalidade. Por ser um ato gratuito com efeitos patrimoniais importantes, a lei rodeia-o de cautelas: exige aceitação, forma em certos casos, proíbe a doação de bens futuros e permite revogá-la por ingratidão.',
+  conceitos: [
+    ['Doação', 'Contrato em que alguém, querendo beneficiar o outro e à custa do seu próprio património, lhe atribui gratuitamente uma coisa, um direito ou uma obrigação a seu cargo (art. 940.º do CC (n.º 1)).'],
+    ['Aceitação', 'A proposta perde efeito se o donatário não a aceitar enquanto o doador for vivo; a tradição da coisa móvel vale como aceitação (art. 945.º do CC).'],
+    ['Bens futuros', 'A doação não pode abranger bens futuros (art. 942.º do CC).'],
+    ['Doação modal', 'Doação com encargos impostos ao donatário, que só responde até ao valor da coisa doada (art. 963.º do CC).'],
+    ['Revogação por ingratidão', 'Quando o donatário se torne incapaz de suceder por indignidade ou pratique facto que justifique deserdação (art. 970.º e art. 974.º do CC).']
+  ],
+  regime: [
+    ['Forma de imóveis', 'Escritura pública ou documento particular autenticado (art. 947.º do CC (n.º 1)).'],
+    ['Forma de móveis', 'Sem forma se houver tradição; sem tradição, exige documento escrito (art. 947.º do CC (n.º 2)).'],
+    ['Efeitos', 'Transmissão da propriedade, obrigação de entregar, assunção da obrigação (art. 954.º do CC).'],
+    ['Prazo da revogação', 'A ação caduca um ano após o facto ou o seu conhecimento (art. 976.º do CC).']
+  ],
+  esquema: { tipo: 'passos', itens: [
+    ['Proposta do doador', 'Revogável enquanto não aceite (art. 969.º do CC).'],
+    ['Aceitação', 'Em vida do doador; tradição vale como aceitação (art. 945.º do CC).'],
+    ['Forma', 'Art. 947.º do CC.'],
+    ['Efeitos', 'Art. 954.º do CC.'],
+    ['Eventual revogação', 'Por ingratidão, no prazo de um ano (arts. 970.º a 979.º do CC).']
+  ] },
+  exemplo: ['Ulisses promete por escrito doar à sobrinha a casa que vier a herdar dos pais. É válido?', 'Não. A doação não pode abranger bens futuros (art. 942.º do CC (n.º 1)), e a casa ainda não pertence a Ulisses. Além disso, a doação de imóvel exige escritura pública ou documento particular autenticado (art. 947.º do CC (n.º 1)). O documento escrito simples não basta.'],
+  erros: ['Esquecer que a doação exige aceitação em vida do doador.', 'Admitir doação de bens futuros.', 'Confundir revogação por ingratidão com arrependimento livre.'],
+  artigos: ['art. 940.º do CC', 'art. 942.º do CC', 'art. 945.º do CC', 'art. 947.º do CC', 'art. 954.º do CC', 'art. 963.º do CC', 'art. 969.º do CC', 'art. 970.º do CC', 'art. 974.º do CC', 'art. 976.º do CC'],
+  aprof: {
+    enq: [
+      'A doação está na fronteira entre o direito dos contratos e o direito das sucessões: os bens doados podem ter de ser tidos em conta para calcular a legítima dos herdeiros, e as doações que a excedam são inoficiosas e redutíveis. Por isso, o tema aparece também em hipóteses de partilha.',
+      'Em exame, as questões típicas são a aceitação, a forma, a proibição de bens futuros, as doações com encargos e a revogação por ingratidão.'
+    ],
+    sec: [
+      ['Noção e elementos', [
+        'A doação exige uma atribuição patrimonial gratuita (o donatário nada dá em troca), um empobrecimento do doador e o espírito de liberalidade, isto é, a intenção de beneficiar (art. 940.º do CC (n.º 1)). Não há doação na renúncia a direitos, no repúdio de herança ou legado, nem nos donativos conformes aos usos sociais (n.º 2).',
+        'O objeto pode ser a transferência de uma coisa ou direito, ou a assunção de uma dívida. Não pode abranger bens futuros, exceto quando se doa um conjunto de coisas que o doador continua a usar e fruir, caso em que abrange as coisas que venham a integrá-la (art. 942.º do CC).'
+      ]],
+      ['Aceitação e capacidade', [
+        'A doação é um contrato: exige aceitação. A proposta caduca se não for aceite em vida do doador; a tradição para o donatário da coisa móvel ou do seu título representativo vale como aceitação; não sendo aceite no ato nem havendo tradição, a aceitação deve observar a forma da doação e ser declarada ao doador (art. 945.º do CC). Enquanto não for aceite, o doador pode revogar livremente a proposta (art. 969.º do CC (n.º 1)).',
+        'Doações com encargos só podem ser aceites por incapazes através dos seus representantes; as doações puras produzem efeitos independentemente de aceitação naquilo que os beneficie (art. 951.º do CC).'
+      ]],
+      ['Forma e efeitos', [
+        'Doar um imóvel exige escritura pública ou documento particular autenticado (art. 947.º do CC (n.º 1)). A de móveis não depende de forma se acompanhada de tradição; não havendo tradição, só pode ser feita por escrito (n.º 2).',
+        'Os efeitos essenciais são a passagem do direito para o donatário, o dever de entregar a coisa e, se for o caso, a assunção da dívida (art. 954.º do CC). O doador não responde, em regra, pelos vícios do direito ou da coisa, salvo se se tiver expressamente responsabilizado ou tiver procedido com dolo (art. 957.º do CC).'
+      ]],
+      ['Encargos e revogação', [
+        'A doação pode ser onerada com encargos (doação modal); o donatário só tem de os cumprir até ao valor do que recebeu (art. 963.º do CC (n.º 2)). O doador ou os seus herdeiros podem pedir a resolução da doação por incumprimento dos encargos, se esse direito lhes for conferido pelo contrato (art. 966.º do CC).',
+        'A ingratidão do donatário permite revogar a doação (art. 970.º do CC), quando este se torne incapaz de suceder ao doador por indignidade ou pratique facto que justifique a deserdação (art. 974.º do CC). A ação caduca um ano após o facto ou o seu conhecimento e, em regra, não pode ser proposta pelos herdeiros do doador nem depois da morte do donatário (art. 976.º do CC). A revogação não afeta terceiros que tenham adquirido direitos reais sobre os bens antes da ação, devendo o donatário indemnizar o doador (art. 979.º do CC).',
+        'Não são revogáveis por ingratidão, entre outras, as doações puramente remuneratórias e as feitas para casamento, se este se celebrar (art. 975.º do CC).'
+      ]]
+    ],
+    contr: [
+      ['A doação por ocasião de casamento ou a doação a filho é «inoficiosa»?', [
+        'Aquilo que o falecido doou em vida entra no cálculo da legítima. Se ofenderem a legítima dos herdeiros legitimários, são inoficiosas e redutíveis (art. 2168.º do CC). As doações a descendentes estão, além disso, sujeitas a colação, para igualação da partilha, salvo dispensa (art. 2104.º do CC). A questão de saber se a doação imputa na quota disponível ou na legítima depende da vontade do doador e das regras da colação, sendo das mais discutidas no direito sucessório.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Vasco entrega ao neto um relógio valioso, dizendo «é teu». Não há documento escrito. A doação é válida?',
+        ['Sim. A doação de coisa móvel acompanhada de tradição não depende de forma (art. 947.º do CC (n.º 2)), e a entrega vale como aceitação (art. 945.º do CC (n.º 2)).']],
+      ['Intermédio', 'Xénia doa uma casa ao sobrinho por escritura, com o encargo de este lhe pagar 500 euros mensais enquanto viver. A casa vale 100 000 euros. Passados anos, os pagamentos já atingem esse valor. O sobrinho tem de continuar a pagar?',
+        ['Não. O donatário só é obrigado a cumprir os encargos até ao valor da coisa doada (art. 963.º do CC (n.º 2)). Atingido esse valor, cessa a obrigação, salvo se a doação tiver outra natureza (por exemplo, se a renda vitalícia for o verdadeiro objeto do contrato, que então seria oneroso).']],
+      ['Exame', 'Zita doou um terreno ao filho. Anos depois, o filho agrediu-a gravemente e foi condenado por isso. Zita só soube da extensão das lesões e decidiu agir 18 meses após a agressão. Pode revogar a doação?',
+        ['A agressão grave contra o doador pode constituir causa de deserdação e, por isso, fundamento de revogação por ingratidão (art. 974.º do CC; art. 2166.º do CC). A ação caduca, porém, ao fim de um ano contado desde o facto ou desde que o doador teve conhecimento dele (art. 976.º do CC (n.º 1)).',
+          'Zita conheceu a agressão quando ocorreu; o conhecimento posterior da extensão das lesões não reinicia o prazo, em princípio. A ação seria, assim, extemporânea. Se o filho tivesse vendido o terreno a terceiro antes da ação, a revogação não afetaria o adquirente (art. 979.º do CC).']]
+    ],
+    metodo: [
+      ['Há liberalidade e empobrecimento?', 'Art. 940.º do CC.'],
+      ['Houve aceitação válida?', 'art. 945.º do CC; art. 951.º do CC; art. 969.º do CC.'],
+      ['Forma e objeto', 'art. 942.º do CC; art. 947.º do CC.'],
+      ['Encargos', 'art. 963.º do CC; art. 966.º do CC.'],
+      ['Revogação por ingratidão', 'Arts. 970.º a 979.º do CC; reflexos sucessórios.']
+    ],
+    sintese: [
+      'Contrato gratuito, com espírito de liberalidade.',
+      'Aceitação em vida do doador; tradição vale como aceitação.',
+      'Imóveis: escritura ou documento autenticado; móveis sem tradição: escrito.',
+      'Proibição de bens futuros; encargos limitados ao valor doado.',
+      'Revogação por ingratidão em um ano; protege terceiros.'
+    ]
+  }
+};
+
+GUIAS.ce.arrend = {
+  sub: 'Locação e arrendamento urbano: obrigações das partes, mora e resolução, prazo certo e duração indeterminada, renovação e oposição, denúncia e transmissão por morte.',
+  ideia: 'A locação dá a alguém o uso e fruição de uma coisa por certo tempo, a troco de pagamento; chama-se arrendamento quando incide sobre imóvel e aluguer quando incide sobre móvel. O arrendamento urbano, em especial para habitação, tem regras imperativas que protegem o arrendatário, mas que o legislador alterou várias vezes para equilibrar a posição do senhorio.',
+  conceitos: [
+    ['Locação', 'Contrato em que alguém se compromete a deixar outrem usar e fruir uma coisa por algum tempo, a troco de pagamento (art. 1022.º do CC).'],
+    ['Arrendamento e aluguer', 'Arrendamento, se a coisa for imóvel; aluguer, se for móvel (art. 1023.º do CC).'],
+    ['Prazo certo', 'Arrendamento habitacional com duração fixada, entre 1 e 30 anos (art. 1095.º do CC).'],
+    ['Oposição à renovação', 'Comunicação que impede a renovação automática no termo do prazo (art. 1097.º do CC; art. 1098.º do CC).'],
+    ['Denúncia', 'Forma de cessação dos contratos de duração indeterminada e, pelo arrendatário, também dos de prazo certo (art. 1100.º do CC; art. 1101.º do CC).']
+  ],
+  regime: [
+    ['Forma', 'O arrendamento urbano deve ser celebrado por escrito (art. 1069.º do CC).'],
+    ['Mora do arrendatário', 'Indemnização de 20 % do devido, salvo resolução (art. 1041.º do CC).'],
+    ['Resolução pelo senhorio', 'Incumprimento grave; mora igual ou superior a três meses (art. 1083.º do CC).'],
+    ['Transmissão por morte', 'Para o cônjuge, o unido de facto ou quem partilhasse a casa há mais de um ano (art. 1106.º do CC).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Forma de cessação', 'Quem', 'Requisitos essenciais'], linhas: [['Revogação', 'Ambas as partes', 'Acordo, escrito se não executado de imediato (art. 1082.º do CC)'], ['Resolução', 'Qualquer parte', 'Incumprimento grave (art. 1083.º do CC)'], ['Oposição à renovação', 'Senhorio ou arrendatário', 'Antecedência legal (art. 1097.º do CC; art. 1098.º do CC)'], ['Denúncia', 'Arrendatário; senhorio só na duração indeterminada', 'art. 1100.º do CC; art. 1101.º do CC; art. 1103.º do CC'], ['Caducidade', 'Por lei', 'Por exemplo, morte sem transmissão (art. 1106.º do CC)']] },
+  exemplo: ['Ana arrendou um apartamento por dois anos, sem nada dizer sobre renovação. No fim do prazo, o senhorio quer o apartamento de volta. Como?', 'O contrato renova-se automaticamente por três anos, por ter duração inferior (art. 1096.º do CC (n.º 1)). O senhorio pode opor-se à renovação com a antecedência legal (art. 1097.º do CC), mas a oposição à primeira renovação só produz efeitos decorridos três anos da celebração (n.º 3), salvo necessidade de habitação própria ou de descendentes em 1.º grau (n.º 4). Ana pode, assim, ficar até ao fim do terceiro ano.'],
+  erros: ['Esquecer que a oposição do senhorio à primeira renovação só produz efeitos três anos após a celebração.', 'Admitir que o senhorio pode denunciar livremente um contrato de prazo certo.', 'Resolver o contrato por mora inferior a três meses sem outro fundamento.'],
+  artigos: ['art. 1022.º do CC', 'art. 1031.º do CC', 'art. 1038.º do CC', 'art. 1041.º do CC', 'art. 1069.º do CC', 'art. 1083.º do CC', 'art. 1094.º do CC', 'art. 1095.º do CC', 'art. 1096.º do CC', 'art. 1097.º do CC', 'art. 1101.º do CC', 'art. 1106.º do CC'],
+  aprof: {
+    enq: [
+      'O arrendamento urbano é dos temas mais práticos do direito civil e mais sujeitos a alterações legislativas. O regime geral da locação (arts. 1022.º a 1063.º do CC) aplica-se ao arrendamento urbano, completado pelas normas especiais dos arts. 1064.º e seguintes, que distinguem o arrendamento para habitação e para fins não habitacionais.',
+      'Em exame, as hipóteses típicas envolvem a mora no pagamento das rendas, a resolução pelo senhorio, a duração do contrato e as formas de pôr-lhe termo.'
+    ],
+    sec: [
+      ['Obrigações das partes', [
+        'O locador deve entregar a coisa e assegurar o seu gozo para os fins a que se destina (art. 1031.º do CC). O locatário deve, entre outras obrigações, pagar a renda, facultar o exame da coisa, não a aplicar a fim diverso, não fazer dela uso imprudente, tolerar reparações urgentes e não proporcionar a outrem o seu gozo sem autorização (art. 1038.º do CC).',
+        'Se o locatário se atrasar, o locador pode reclamar, além das rendas em atraso, uma indemnização igual a 20 % do que for devido, a não ser que opte por resolver o contrato por esse atraso (art. 1041.º do CC (n.º 1)). Se o locatário pagar nos oito dias seguintes ao início do atraso, deixa de haver indemnização ou resolução (n.º 2).'
+      ]],
+      ['Resolução', [
+        'Cada parte pode resolver o contrato se a outra não cumprir (art. 1083.º do CC (n.º 1)). Justifica a resolução o incumprimento tão grave, em si ou nos efeitos, que não seja razoável manter o arrendamento, designadamente, quanto ao senhorio, a violação de regras de higiene, sossego ou boa vizinhança, o uso contrário à lei, o uso para fim diverso, deixar o locado sem uso durante mais de um ano e a cessão ilícita do gozo do prédio (n.º 2).',
+        'O senhorio não tem de manter o contrato se o arrendatário estiver três meses ou mais atrasado na renda ou nos encargos, ou se se opuser a obras impostas pela autoridade (art. 1083.º do CC (n.º 3)). Nestes casos, a resolução opera por comunicação ao arrendatário; nos do n.º 2, é decretada judicialmente (art. 1084.º do CC). Quando exercida judicialmente, a resolução por rendas em atraso fica sem efeito se o arrendatário, até ao termo do prazo da contestação, pagar ou depositar as quantias devidas e a indemnização de 20 %, faculdade que só pode usar uma vez por contrato (art. 1048.º do CC).'
+      ]],
+      ['Duração e renovação', [
+        'O arrendamento para habitação pode ser celebrado com prazo certo ou por duração indeterminada; no silêncio das partes, considera-se celebrado por prazo certo de cinco anos (art. 1094.º do CC). O prazo certo não pode ser inferior a um ano nem superior a 30 anos, ajustando-se automaticamente a esses limites (art. 1095.º do CC (n.º 2)).',
+        'Salvo estipulação em contrário, o contrato de prazo certo renova-se automaticamente por períodos iguais ou de três anos, se aqueles forem inferiores (art. 1096.º do CC (n.º 1)). O senhorio pode opor-se à renovação com antecedência que varia entre 240 dias e um terço do prazo, consoante a duração (art. 1097.º do CC (n.º 1)); mas a oposição à primeira renovação só produz efeitos decorridos três anos da celebração, salvo necessidade de habitação do próprio ou de descendentes em 1.º grau (n.os 3 e 4). O arrendatário pode opor-se com antecedências menores (art. 1098.º do CC).'
+      ]],
+      ['Denúncia e transmissão', [
+        'Após seis meses de duração efetiva, o arrendatário pode pôr-lhe fim sem dar razões, com antecedência de 120 dias (contrato com um ano ou mais) ou de 60 dias (até um ano) (art. 1100.º do CC (n.º 1)).',
+        'O senhorio só pode denunciar o contrato de duração indeterminada por necessidade de habitação própria ou de descendentes em 1.º grau, para demolição ou obras profundas que obriguem à desocupação, ou mediante comunicação com antecedência não inferior a cinco anos (art. 1101.º do CC). Nos dois primeiros casos, a comunicação deve ser feita com pelo menos seis meses de antecedência e indicar o fundamento (art. 1103.º do CC (n.º 1)).',
+        'A morte do arrendatário não extingue o arrendamento habitacional se lhe sobreviver o cônjuge que reside no locado, quem com ele mantinha união de facto havia mais de um ano, ou quem partilhasse com ele a casa e as despesas há mais de um ano (art. 1106.º do CC (n.º 1)).'
+      ]]
+    ],
+    contr: [
+      ['A proteção do arrendatário justifica limitar a liberdade contratual do senhorio?', [
+        'O arrendamento habitacional oscila entre dois polos: a proteção da habitação como direito fundamental (art. 65.º da CRP) e a liberdade de iniciativa e propriedade do senhorio (art. 62.º da CRP). As reformas recentes reforçaram a estabilidade (prazo mínimo de um ano, oposição à primeira renovação só após três anos), após um período de liberalização. Os defensores da proteção apontam a escassez de habitação; os críticos sustentam que regras rígidas retraem a oferta de casas para arrendar.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'O arrendatário pagou a renda de março com dez dias de atraso. O senhorio exige 20 % de indemnização. Tem razão?',
+        ['Sim. Ultrapassados os oito dias seguintes ao começo da mora sem pagamento, o senhorio pode exigir uma indemnização de 20 % do que era devido (art. 1041.º do CC (n.os 1 e 2)). Se tivesse pago nos oito dias, não haveria lugar a indemnização.']],
+      ['Intermédio', 'Bento, arrendatário, deve quatro meses de renda. O senhorio quer pôr termo ao contrato rapidamente. Como?',
+        ['A mora igual ou superior a três meses torna inexigível a manutenção do arrendamento (art. 1083.º do CC (n.º 3)). A resolução opera por comunicação ao arrendatário, onde se invoque fundamentadamente a obrigação incumprida (art. 1084.º do CC (n.º 2)). O arrendatário pode ainda pôr fim à mora no prazo legal após a comunicação, fazendo caducar a resolução, faculdade que só pode usar uma vez.']],
+      ['Exame', 'Celeste arrendou um apartamento por contrato sem prazo, celebrado em 2015. O senhorio quer recuperar o imóvel porque o filho vai casar e precisa de casa. Que pode fazer e com que antecedência?',
+        ['Sendo contrato de duração indeterminada, o senhorio pode denunciá-lo por necessidade de habitação de descendente em 1.º grau (art. 1101.º do CC (alínea a))). A comunicação deve ser feita com antecedência não inferior a seis meses e indicar expressamente o fundamento, sob pena de ineficácia (art. 1103.º do CC (n.º 1)).',
+          'A lei exige requisitos adicionais para esta denúncia (por exemplo, que o descendente não tenha casa própria na mesma área e que o imóvel seja efetivamente ocupado num prazo fixado), sob pena de indemnização ao arrendatário (art. 1102.º e art. 1103.º do CC). Alternativamente, o senhorio poderia denunciar sem fundamento com cinco anos de antecedência (art. 1101.º do CC (alínea c))).']]
+    ],
+    metodo: [
+      ['Qualifique', 'Locação, arrendamento ou aluguer; habitação ou não habitação.'],
+      ['Verifique a forma e a duração', 'art. 1069.º do CC; art. 1094.º do CC; art. 1095.º do CC.'],
+      ['Houve incumprimento?', 'Mora (art. 1041.º do CC); resolução (art. 1083.º do CC; art. 1084.º do CC).'],
+      ['Termo do prazo', 'Renovação e oposição (arts. 1096.º a 1098.º do CC).'],
+      ['Denúncia e transmissão', 'art. 1100.º do CC; art. 1101.º do CC; art. 1103.º do CC; art. 1106.º do CC.']
+    ],
+    sintese: [
+      'Arrendamento urbano exige forma escrita.',
+      'Mora: indemnização de 20 %, salvo pagamento em oito dias.',
+      'Mora de três meses ou mais permite resolução por comunicação.',
+      'Prazo certo entre 1 e 30 anos; silêncio vale cinco anos; renovação por 3 anos.',
+      'Senhorio só denuncia contratos indeterminados, com fundamento ou cinco anos de antecedência.'
+    ]
+  }
 };
 
 /* Matéria explicada — Direito Comercial e das Sociedades (texto original do LEXDESK) */
@@ -39313,6 +39941,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mat-ce', data: '2026-12-10', tit: 'Matéria aprofundada: Contratos em especial', txt: 'Todos os temas de Contratos em especial passam ao formato aprofundado: compra e venda (efeitos, risco e reserva de propriedade), proibições, modalidades, venda de bens alheios, bens onerados e defeituosos, empreitada, mútuo, mandato, depósito e comodato. Juntam-se dois temas novos: doação e locação e arrendamento urbano.' },
   { id: 'n-mat-pp', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Processual Penal', txt: 'Todos os temas de Processo Penal passam ao formato aprofundado: princípios, sujeitos processuais, competência, queixa e acusação particular, inquérito, medidas de coação, prova, instrução, julgamento, processos especiais, recursos e nulidades. Juntam-se dois temas novos: meios de obtenção de prova e pedido de indemnização civil. Fica assim concluída a revisão das seis disciplinas nucleares.' },
   { id: 'n-mat-pc', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Processual Civil', txt: 'Todos os temas de Processo Civil passam ao formato aprofundado: princípios, competência, valor e alçadas, prazos, instância, articulados, saneamento e audiência prévia, intervenção de terceiros, prova, audiência final, sentença e caso julgado, recursos, procedimentos cautelares e custas. Juntam-se dois temas novos: pressupostos processuais e atos processuais e nulidades.' },
   { id: 'n-mat-pen', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Penal', txt: 'Todos os temas de Direito Penal passam ao formato aprofundado: lei penal, tipicidade e imputação, omissão, causas de justificação, culpa e erro, tentativa, comparticipação, concurso, penas e penas de substituição, extinção da responsabilidade e crimes contra as pessoas. Juntam-se dois temas novos: crimes contra o património e medidas de segurança.' },
@@ -41226,7 +41855,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='818aa70ab094';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='80876b35b407';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
