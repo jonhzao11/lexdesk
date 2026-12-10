@@ -2518,6 +2518,17 @@ html.dark .lei-nota{background:rgba(255,176,32,.09);color:#E6E9F0}html.dark .lei
 @media print{.mm-bar,.mm-out,.mm-rv,.mm-gu,.mm-dica{display:none!important}.mm-teste .mm-x{display:block!important}.mm-r{break-inside:avoid;box-shadow:none}.mm-rs{grid-template-columns:1fr 1fr}.mm-c{background:#fff!important;color:#000;border:2px solid #0F1B3D}.mm-c h2,.mm-c p{color:#000}}
 .mm-gu{white-space:nowrap}
 
+.gu-ap{font-style:normal;font:700 10.5px var(--sans);letter-spacing:.03em;text-transform:uppercase;color:#8A6A1F;background:#FBF3E0;border:1px solid #EAD7A6;border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.gu-dt{border-top:1px solid var(--line);padding:10px 0}.gu-dt:first-of-type{border-top:0}
+.gu-dt>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;font:700 16px var(--sans);color:var(--navy,#14213D);padding:4px 0}
+.gu-dt>summary::-webkit-details-marker{display:none}.gu-dt>summary::after{content:'▾';margin-left:auto;color:#8A93A6;transition:transform .15s}.gu-dt:not([open])>summary::after{transform:rotate(-90deg)}
+.gu-sn{flex:none;width:24px;height:24px;border-radius:50%;background:#14213D;color:#fff;display:grid;place-items:center;font:800 12px var(--sans)}
+.gu-dt p,.gu-cq p{line-height:1.7}
+.gu-cq{border-left:3px solid #C9A45C;padding:2px 0 2px 14px;margin:12px 0}.gu-cq h3{margin:0 0 6px;font-size:15px}
+.gu-exi{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}.gu-exi>.chip{margin-bottom:8px}
+.gu-sin ul{margin:0;padding-left:20px}.gu-sin li{margin:6px 0;line-height:1.6}
+.gu-estw{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.gu-estb.ok{background:#E8F5EE;color:#17663A;border-color:#B9DFC8}
+
 </style>
 </head>
 <body>
@@ -3632,6 +3643,8 @@ function discsAtivas() { return Object.keys(DISC).filter(function (k) { return !
   [['suc', 'Sucessões: herança, testamento e legítima'], ['deli', 'Delitos e quase-delitos']].forEach(function (t) { if (!TEMAS.rom.some(function (x) { return x[0] === t[0]; })) TEMAS.rom.push(t); });
   [['moeda', 'Moeda, banco central e inflação'], ['comint', 'Comércio internacional e integração económica']].forEach(function (t) { if (!TEMAS.econ.some(function (x) { return x[0] === t[0]; })) TEMAS.econ.push(t); });
   [['ideol', 'Ideologias políticas'], ['local', 'Autonomias regionais e poder local']].forEach(function (t) { if (!TEMAS.cp.some(function (x) { return x[0] === t[0]; })) TEMAS.cp.push(t); });
+  [['teoria', 'Constituição, poder constituinte e interpretação'], ['restr', 'Restrições e suspensão de direitos fundamentais'], ['social', 'Direitos económicos, sociais e culturais'], ['sistgov', 'Sistema de governo semipresidencial'], ['intue', 'Direito internacional e da União na Constituição'], ['refer', 'Referendo e participação política']].forEach(function (t) { if (!TEMAS.con.some(function (x) { return x[0] === t[0]; })) TEMAS.con.push(t); });
+  (function () { var ord = ['teoria', 'princ', 'dir', 'restr', 'social', 'org', 'sistgov', 'leg', 'refer', 'intue', 'fisc', 'rev']; TEMAS.con.sort(function (a, b) { var x = ord.indexOf(a[0]), y = ord.indexOf(b[0]); return (x < 0 ? 99 : x) - (y < 0 ? 99 : y); }); })();
 })();
 
 /* Primeira carga de atualizações (verificadas em 16-11-2026). A partir daqui, são atualizadas diariamente na base de dados do LEXDESK. */
@@ -9568,6 +9581,41 @@ var CASOS_MODELO = {
      ['Não. As regiões administrativas são criadas simultaneamente por lei (art. 255.º da CRP), e a instituição em concreto de cada uma depende ainda do voto favorável dos cidadãos em consulta direta (art. 256.º da CRP). Um decreto-lei do Governo não basta. Recorde-se que a proposta de regionalização submetida a referendo em 1998 não foi aprovada.']]);
 })();
 
+/* ---------- QUESTÕES — Direito Constitucional, temas novos da Matéria aprofundada (texto original do LEXDESK) ---------- */
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+
+  N('con', 'teoria', 'cna-1', 'O poder de rever a Constituição exercido pela Assembleia da República é:', ['Um poder constituído, limitado pela própria Constituição', 'Um poder constituinte originário, sem quaisquer limites', 'Um poder legislativo comum, exercido por maioria absoluta', 'Um poder do Presidente da República, exercido por decreto'], 'O poder de revisão é criado pela Constituição e sujeito aos limites dos arts. 284.º a 289.º da CRP.');
+  N('con', 'teoria', 'cna-2', 'Uma lei de 1965, nunca revogada, contraria a Constituição de 1976. Qual a sua situação?', ['Deixou de vigorar, por o direito anterior só se manter se for compatível com a Constituição', 'Continua em vigor até ser expressamente revogada pela Assembleia da República, por força do princípio da continuidade da ordem jurídica', 'Prevalece sobre a Constituição, por ser anterior a ela e ter sido aprovada segundo as regras então vigentes', 'Só deixa de vigorar se o Presidente o declarar'], 'Art. 290.º da CRP (n.º 2): o direito anterior mantém-se desde que não seja contrário à Constituição.');
+  N('con', 'teoria', 'cna-3', 'Quando uma lei admite dois sentidos, um conforme e outro contrário à Constituição, o intérprete deve:', ['Escolher o sentido conforme, se couber na letra e no fim da lei', 'Declarar sempre a lei inconstitucional, porque uma norma ambígua viola o princípio da determinabilidade das leis', 'Escolher o sentido literal, mesmo que seja inconstitucional', 'Aguardar uma lei interpretativa'], 'É a interpretação conforme à Constituição, que tem como limites a letra e o fim claros da lei.');
+  N('con', 'teoria', 'cna-4', 'A validade das leis e dos atos do Estado depende da sua conformidade com:', ['A Constituição', 'Os regulamentos do Governo', 'A vontade do Presidente da República', 'As decisões dos tribunais judiciais'], 'Art. 3.º da CRP (n.º 3): princípio da supremacia constitucional.');
+
+  N('con', 'restr', 'cna-5', 'Uma restrição de direitos, liberdades e garantias pode constar de:', ['Lei da Assembleia ou decreto-lei autorizado', 'Qualquer decreto-lei do Governo, desde que aprovado em Conselho de Ministros e promulgado', 'Portaria ministerial', 'Regulamento municipal'], 'É matéria de reserva relativa da Assembleia (art. 165.º da CRP (n.º 1, alínea b))).');
+  N('con', 'restr', 'cna-6', 'O teste da necessidade, no princípio da proporcionalidade, exige que:', ['Entre os meios igualmente eficazes se escolha o menos lesivo', 'A medida seja apta a atingir o fim', 'Os benefícios para o interesse público compensem o sacrifício imposto ao titular do direito', 'A medida esteja prevista numa lei geral e abstrata, aprovada pela Assembleia da República'], 'A adequação, a necessidade e a proporcionalidade em sentido estrito são os três testes sucessivos (art. 18.º da CRP (n.º 2)).');
+  N('con', 'restr', 'cna-7', 'Em estado de sítio, qual destes direitos nunca pode ser suspenso?', ['A liberdade de consciência e de religião', 'A liberdade de deslocação no território nacional e de saída do país', 'O direito de reunião', 'A inviolabilidade do domicílio'], 'Art. 19.º da CRP (n.º 6).');
+  N('con', 'restr', 'cna-8', 'Quanto tempo pode durar, no máximo, cada declaração de estado de emergência (fora do caso de guerra)?', ['Quinze dias, sem prejuízo de renovações', 'Trinta dias, não renováveis em caso algum, mesmo que a situação se mantenha', 'Seis meses, renováveis por igual período mediante autorização da Assembleia da República', 'O tempo que o Governo entender'], 'Art. 19.º da CRP (n.º 5).');
+
+  N('con', 'social', 'cna-9', 'Os direitos económicos, sociais e culturais caracterizam-se sobretudo por serem:', ['Direitos a prestações do Estado, dependentes de lei e recursos', 'Direitos diretamente aplicáveis, nos termos do art. 18.º da CRP', 'Meras declarações políticas sem valor jurídico', 'Direitos exclusivos dos trabalhadores'], 'Vinculam o legislador, mas a sua realização depende de políticas públicas e meios financeiros.');
+  N('con', 'social', 'cna-10', 'O serviço nacional de saúde deve ser, segundo a Constituição:', ['Universal, geral e tendencialmente gratuito', 'Totalmente gratuito em todos os casos', 'Reservado a quem desconta para a segurança social', 'Gerido exclusivamente por entidades privadas'], 'Art. 64.º da CRP (n.º 2, alínea a)).');
+  N('con', 'social', 'cna-11', 'Na versão que tem prevalecido, a proibição do retrocesso social:', ['Admite reduções, mas não a eliminação arbitrária do conteúdo mínimo já concretizado', 'Impede qualquer redução de prestações já atribuídas, por constituírem direitos adquiridos dos beneficiários e garantia da confiança', 'Não tem qualquer relevância constitucional', 'Só se aplica a direitos, liberdades e garantias'], 'As reduções são controladas pela igualdade, proteção da confiança e proporcionalidade.');
+  N('con', 'social', 'cna-12', 'A falta das leis necessárias para tornar exequível um direito social pode dar lugar a:', ['Inconstitucionalidade por omissão', 'Inconstitucionalidade orgânica', 'Revisão constitucional automática', 'Responsabilidade criminal dos deputados'], 'Art. 283.º da CRP.');
+
+  N('con', 'sistgov', 'cna-13', 'A rejeição do programa do Governo exige:', ['Maioria absoluta dos deputados em efetividade de funções', 'Maioria simples dos deputados presentes na sessão em que o programa é debatido', 'Maioria de dois terços dos deputados, por se tratar de uma decisão que provoca a queda do Governo', 'Unanimidade dos grupos parlamentares'], 'Art. 192.º da CRP (n.º 4).');
+  N('con', 'sistgov', 'cna-14', 'Se uma moção de confiança apresentada pelo Governo não for aprovada:', ['O Governo é demitido', 'A Assembleia é dissolvida automaticamente', 'Nada acontece, salvo nova moção', 'O Presidente da República assume a chefia do Governo'], 'Art. 195.º da CRP (n.º 1, alínea e)).');
+  N('con', 'sistgov', 'cna-15', 'O Presidente da República só pode demitir o Governo:', ['Para assegurar o regular funcionamento das instituições, ouvido o Conselho de Estado', 'Sempre que discorde da sua política, por ser eleito diretamente pelo povo e ter legitimidade própria', 'Com autorização da Assembleia', 'No último semestre do seu mandato'], 'Art. 195.º da CRP (n.º 2).');
+  N('con', 'sistgov', 'cna-16', 'A Assembleia da República não pode ser dissolvida:', ['Nos seis meses posteriores à sua eleição', 'No primeiro ano do mandato do Presidente da República, para evitar crises sucessivas', 'Enquanto houver um Governo minoritário em funções que não tenha visto o seu programa rejeitado', 'Durante a discussão do Orçamento'], 'Art. 172.º da CRP (n.º 1), sob pena de inexistência (n.º 2).');
+
+  N('con', 'intue', 'cna-17', 'O costume internacional vigora em Portugal:', ['Automaticamente, sem necessidade de ato interno', 'Apenas depois de aprovado por lei', 'Só se for publicado no Diário da República', 'Apenas quando o Tribunal Constitucional o reconheça'], 'Art. 8.º da CRP (n.º 1): receção automática.');
+  N('con', 'intue', 'cna-18', 'As convenções internacionais ratificadas ocupam, segundo a posição dominante, uma posição:', ['Abaixo da Constituição e acima da lei ordinária', 'Acima da Constituição, por resultarem de compromissos assumidos perante outros Estados', 'Igual à da lei ordinária', 'Abaixo dos regulamentos'], 'Fundamento no art. 8.º da CRP (n.º 2) e na sujeição à fiscalização da constitucionalidade (art. 277.º da CRP).');
+  N('con', 'intue', 'cna-19', 'A transposição de uma diretiva da União para o direito português faz-se por:', ['Lei, decreto-lei ou decreto legislativo regional', 'Portaria do ministro competente para a matéria, publicada no Diário da República', 'Despacho do Primeiro-Ministro', 'Simples publicação da diretiva no Diário da República, sem necessidade de qualquer ato interno'], 'Art. 112.º da CRP (n.º 8).');
+  N('con', 'intue', 'cna-20', 'Quem ratifica os tratados internacionais?', ['O Presidente da República', 'O Primeiro-Ministro', 'O Presidente da Assembleia da República', 'O Ministro dos Negócios Estrangeiros'], 'Art. 135.º da CRP (alínea b)).');
+
+  N('con', 'refer', 'cna-21', 'Quem decide convocar um referendo nacional?', ['O Presidente da República, sob proposta da Assembleia ou do Governo', 'A Assembleia da República, por maioria absoluta dos deputados em efetividade de funções', 'O Governo, em Conselho de Ministros', 'Um grupo de 75 000 cidadãos eleitores, através de iniciativa popular entregue diretamente ao Presidente'], 'Arts. 115.º (n.º 1) e 134.º (alínea c)) da CRP.');
+  N('con', 'refer', 'cna-22', 'Qual destas matérias está excluída do referendo?', ['Uma alteração à Constituição', 'As bases do sistema de ensino', 'A legalização de uma prática social', 'A aprovação de um tratado de cooperação cultural'], 'Art. 115.º da CRP (n.º 4, alínea a)).');
+  N('con', 'refer', 'cna-23', 'O referendo nacional tem efeito vinculativo quando:', ['O número de votantes for superior a metade dos eleitores inscritos', 'O «sim» obtiver mais de dois terços dos votos validamente expressos', 'O Presidente o declarar vinculativo', 'Houver qualquer número de votantes'], 'Art. 115.º da CRP (n.º 11).');
+  N('con', 'refer', 'cna-24', 'Antes de convocar um referendo, o Presidente da República:', ['Tem de submeter a proposta à fiscalização preventiva do Tribunal Constitucional', 'Pode convocá-lo sem qualquer controlo prévio, por ser uma decisão política da sua exclusiva responsabilidade', 'Tem de ouvir previamente todos os municípios e as Assembleias Legislativas das regiões autónomas', 'Tem de pedir autorização à Comissão Europeia'], 'Art. 115.º da CRP (n.º 8): fiscalização preventiva obrigatória.');
+})();
+
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
 (function () {
   function X(id, d, titulo, dur, enunciado, perguntas, grelha, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, ex: { dur: dur }, enunciado: enunciado, perguntas: perguntas, topicos: grelha }); CASOS_MODELO[id] = modelo; }
@@ -15432,6 +15480,945 @@ GUIAS.con = {
       'Tratar como limites materiais matérias que não constam do art. 288.º da CRP.'
     ],
     artigos: ['art. 284.º da CRP', 'art. 285.º da CRP', 'art. 286.º da CRP', 'art. 287.º da CRP', 'art. 288.º da CRP', 'art. 289.º da CRP']
+  }
+};
+
+/* Matéria aprofundada — Direito Constitucional (1): princípios, direitos fundamentais, órgãos de soberania. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.con = GUIAS.con || {};
+
+if (GUIAS.con.princ) GUIAS.con.princ.aprof = {
+  enq: [
+    'Os princípios fundamentais são a «parte genética» da Constituição: dizem que tipo de Estado é a República Portuguesa e funcionam como critério de leitura de todas as outras normas. Estão concentrados nos arts. 1.º a 11.º da CRP, mas reaparecem ao longo do texto, por exemplo no art. 13.º (igualdade), no art. 18.º (proporcionalidade) e no art. 266.º (princípios da atividade administrativa).',
+    'Num exame, os princípios raramente aparecem sozinhos. São usados como fundamento para decidir se uma lei é inconstitucional, para interpretar uma norma duvidosa ou para resolver uma colisão entre direitos. Por isso, mais do que decorar a lista, é preciso saber o que cada princípio exige em concreto e que subprincípios contém.'
+  ],
+  sec: [
+    ['Dignidade da pessoa humana', [
+      'O art. 1.º da CRP coloca a dignidade da pessoa humana na base da República. A dignidade não é um direito ao lado dos outros, mas o fundamento de todos: impede que a pessoa seja tratada como simples objeto ou instrumento do poder público, e justifica a proibição da pena de morte (art. 24.º da CRP), da tortura e de tratos cruéis (art. 25.º da CRP) e das penas perpétuas (art. 30.º da CRP).',
+      'Na prática, o princípio funciona de duas formas: como limite absoluto (há coisas que o Estado nunca pode fazer, mesmo para proteger outros bens) e como critério interpretativo, que leva a escolher, entre vários sentidos possíveis de uma norma, o que melhor respeita a autonomia e a integridade da pessoa. Dele decorre ainda a garantia de um mínimo de existência condigna, que a jurisprudência constitucional tem invocado, por exemplo, para impedir penhoras que deixem o devedor sem meios de subsistência.'
+    ]],
+    ['Estado de direito democrático', [
+      'O art. 2.º da CRP define a República como Estado de direito democrático. A expressão junta duas ideias. A dimensão de «Estado de direito» exige que o poder esteja submetido ao Direito: legalidade da Administração, separação de poderes, garantia dos direitos fundamentais, acesso aos tribunais e responsabilidade do Estado (art. 22.º da CRP). A dimensão «democrática» exige que o poder tenha origem na vontade popular, expressa em eleições livres e periódicas.',
+      'Do princípio do Estado de direito retiram-se vários subprincípios que caem com frequência em exame. O princípio da segurança jurídica e da proteção da confiança protege os cidadãos contra alterações legislativas inesperadas e desproporcionadas que frustrem expectativas legítimas. O princípio da proporcionalidade, em sentido amplo, impõe que qualquer medida restritiva seja adequada, necessária e equilibrada. O princípio da determinabilidade das leis exige normas suficientemente claras para que os destinatários possam conhecer o que lhes é exigido.',
+      'A proteção da confiança não proíbe toda a lei retroativa fora do campo penal e fiscal. O teste habitualmente aplicado pergunta: o Estado criou expectativas de continuidade? Essas expectativas eram legítimas e fundadas em boas razões? O cidadão fez planos de vida com base nelas? E há um interesse público que justifique sacrificá-las? Só quando as três primeiras respostas são positivas e o interesse público não prevalece é que a lei viola o princípio.'
+    ]],
+    ['Soberania popular e princípio democrático', [
+      'A soberania reside no povo, que a exerce segundo as formas previstas na Constituição (art. 3.º da CRP). O poder político pertence ao povo (art. 108.º da CRP) e é exercido através do sufrágio universal, igual, direto, secreto e periódico, do referendo e das demais formas constitucionais (art. 10.º da CRP).',
+      'A democracia portuguesa é essencialmente representativa, mas tem elementos de democracia participativa e semidireta: o referendo nacional, regional e local, a iniciativa legislativa de cidadãos, o direito de petição e a participação de associações na elaboração da legislação que lhes diz respeito. Os partidos políticos têm um papel constitucionalmente reconhecido na formação da vontade popular (art. 10.º da CRP (n.º 2) e art. 51.º da CRP).'
+    ]],
+    ['Separação e interdependência de poderes', [
+      'O art. 111.º da CRP afirma que os órgãos de soberania devem observar a separação e a interdependência estabelecidas na Constituição. A separação não é rígida: o Governo legisla através de decretos-leis, a Assembleia fiscaliza o Governo, o Presidente veta diplomas e os tribunais recusam aplicar normas inconstitucionais. O que o princípio proíbe é que um órgão invada o núcleo essencial da função de outro.',
+      'Um exemplo clássico de violação seria uma lei que decidisse diretamente um litígio concreto entre particulares, substituindo-se aos tribunais, ou uma lei que esvaziasse a reserva de competência própria do Governo sobre a sua organização (art. 198.º da CRP (n.º 2)). Outro exemplo é a delegação de poderes fora dos casos previstos: nenhum órgão pode delegar os seus poderes noutros órgãos, salvo nos casos expressamente previstos na Constituição e na lei (art. 111.º da CRP (n.º 2)).'
+    ]],
+    ['Princípio da igualdade', [
+      'O art. 13.º da CRP proíbe privilégios e discriminações. A igualdade tem duas dimensões. A igualdade formal (perante a lei) exige que a lei seja aplicada a todos da mesma maneira. A igualdade material (na lei) exige que o próprio legislador trate igualmente o que é igual e de forma diferente o que é diferente, na medida da diferença.',
+      'O teste que o Tribunal Constitucional tem usado é o da proibição do arbítrio: uma diferenciação só é inconstitucional se não tiver fundamento material bastante, isto é, se for irrazoável ou sem justificação objetiva. Quando a diferença assenta num dos fatores enumerados no n.º 2 do art. 13.º (ascendência, sexo, raça, língua, território de origem, crença religiosa, opções políticas, grau de instrução, recursos económicos, posição social ou orientação sexual), presume-se suspeita e exige uma justificação particularmente forte.',
+      'A igualdade não impede medidas de discriminação positiva, destinadas a corrigir desigualdades de facto, como as quotas de representação equilibrada ou os benefícios para pessoas com deficiência (art. 71.º da CRP), desde que sejam proporcionadas e temporalmente ajustadas ao fim que prosseguem.'
+    ]],
+    ['Estado unitário, descentralização e abertura internacional', [
+      'O Estado é unitário, mas respeita a autonomia insular e local (art. 6.º da CRP). Isto distingue Portugal de um Estado federal: as regiões autónomas têm poderes legislativos, mas não têm poder constituinte próprio, e os seus estatutos são aprovados pela Assembleia da República.',
+      'A Constituição é também aberta ao direito internacional e europeu (arts. 7.º e 8.º da CRP): as normas de direito internacional geral integram diretamente o direito português, os tratados vigoram após ratificação e publicação, e o direito da União aplica-se nos termos por ele definidos, com o limite dos princípios fundamentais do Estado de direito democrático. Este ponto é desenvolvido no tema sobre direito internacional e da União na Constituição.'
+    ]]
+  ],
+  contr: [
+    ['A dignidade da pessoa humana pode ser ponderada com outros valores?', [
+      'Uma corrente entende que a dignidade é um valor absoluto, que não admite ponderação: qualquer medida que a atinja é inconstitucional, sem necessidade de avaliar os interesses do outro lado.',
+      'Outra corrente sustenta que a dignidade, sendo fundamento, só funciona como limite absoluto no seu núcleo (tratar a pessoa como mero objeto); fora desse núcleo, as suas concretizações podem ser ponderadas com outros bens constitucionais. Num exame, é prudente identificar se o caso toca o núcleo (por exemplo, tortura para obter informações) ou apenas uma concretização (por exemplo, limites ao rendimento penhorável), e argumentar em conformidade.'
+    ]],
+    ['Até onde vai a proteção da confiança perante leis que cortam prestações?', [
+      'Perante cortes salariais e de pensões, discute-se se o legislador tem liberdade quase total para reduzir prestações em situação de crise financeira ou se as expectativas dos beneficiários merecem proteção reforçada.',
+      'A jurisprudência constitucional tem seguido uma via intermédia: admite reduções justificadas por razões de interesse público, mas exige que sejam transitórias, proporcionadas e equitativamente repartidas, tendo considerado inconstitucionais medidas que impunham sacrifícios a um grupo (por exemplo, apenas aos trabalhadores do setor público) muito superiores aos exigidos aos restantes cidadãos, por violação conjugada da igualdade e da proporcionalidade.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma lei reserva o acesso a determinado concurso público a candidatos do sexo masculino, sem qualquer justificação relacionada com as funções. É constitucional?',
+      ['Não. A lei estabelece uma diferenciação com base no sexo, fator expressamente enumerado no art. 13.º da CRP (n.º 2). Não havendo qualquer fundamento material ligado à natureza das funções, a diferenciação é arbitrária e viola o princípio da igualdade, além do direito de acesso à função pública em condições de igualdade (art. 47.º da CRP (n.º 2)).']],
+    ['Intermédio', 'Em 2024, uma lei garantiu aos jovens agricultores um subsídio anual durante dez anos, para incentivar o investimento. Em 2026, sem qualquer alteração da situação económica, nova lei extingue o subsídio com efeitos imediatos para quem já investiu. Que princípio pode estar violado?',
+      ['O princípio da proteção da confiança, que decorre do art. 2.º da CRP. Aplicando o teste: o Estado criou expectativas de continuidade (prometeu o subsídio por dez anos); as expectativas eram legítimas (resultavam da própria lei); os agricultores fizeram investimentos com base nelas.',
+        'Falta saber se existe um interesse público que justifique o sacrifício. Não tendo havido alteração da situação económica nem outra razão invocada, o interesse público não prevalece, pelo que a lei é inconstitucional, pelo menos na parte em que se aplica a quem já tinha investido. Uma solução conforme seria um regime transitório.']],
+    ['Exame', 'Para combater o terrorismo, uma lei permite às forças de segurança, «em situações de perigo iminente», sujeitar suspeitos a privação de sono e ameaças graves para obter informações. Aprecie a constitucionalidade.',
+      ['A medida atinge a integridade moral e física dos suspeitos, protegida pelo art. 25.º da CRP, que proíbe a tortura e os tratos cruéis, degradantes ou desumanos. Este direito não pode ser suspenso nem sequer em estado de sítio (art. 19.º da CRP (n.º 6)).',
+        'Mais do que uma restrição, a medida trata a pessoa como mero instrumento de obtenção de informação, atingindo o núcleo da dignidade da pessoa humana (art. 1.º da CRP). Nesse núcleo não há ponderação possível com a segurança coletiva, por mais relevante que esta seja.',
+        'Acresce que as provas assim obtidas seriam nulas (art. 32.º da CRP (n.º 8)). A lei é materialmente inconstitucional e qualquer tribunal deve recusar a sua aplicação (art. 204.º da CRP).']]
+  ],
+  metodo: [
+    ['Identifique o princípio em causa', 'Não basta dizer «viola o Estado de direito»: diga qual o subprincípio (confiança, proporcionalidade, determinabilidade, igualdade).'],
+    ['Indique a base constitucional', 'Artigo e, se possível, número (por exemplo, art. 2.º ou art. 13.º da CRP).'],
+    ['Aplique o teste próprio', 'Igualdade: há diferenciação? tem fundamento material? usa fator suspeito? Confiança: expectativas criadas, legítimas, planos de vida, interesse público.'],
+    ['Pondere o interesse público', 'Mostre que considerou o outro lado antes de concluir.'],
+    ['Conclua sobre a consequência', 'Inconstitucionalidade material da norma e o meio de a fazer valer (tribunais, fiscalização abstrata).']
+  ],
+  sintese: [
+    'A dignidade da pessoa humana (art. 1.º da CRP) é o fundamento de todo o sistema e tem um núcleo insuscetível de ponderação.',
+    'O princípio do art. 2.º da CRP abrange os subprincípios da segurança jurídica, proteção da confiança, proporcionalidade e determinabilidade.',
+    'A igualdade (art. 13.º da CRP) proíbe o arbítrio e torna suspeitas as diferenciações baseadas nos fatores do n.º 2.',
+    'A separação de poderes é flexível (interdependência), mas protege o núcleo essencial de cada função (art. 111.º da CRP).',
+    'O Estado é unitário com autonomias (art. 6.º da CRP) e aberto ao direito internacional e europeu (art. 8.º da CRP).'
+  ]
+};
+
+if (GUIAS.con.dir) GUIAS.con.dir.aprof = {
+  enq: [
+    'A Parte I da Constituição (arts. 12.º a 79.º da CRP) é dedicada aos direitos e deveres fundamentais. Divide-se em princípios gerais, direitos, liberdades e garantias (Título II) e direitos e deveres económicos, sociais e culturais (Título III). Esta divisão não é apenas arrumação: o regime jurídico de proteção é diferente consoante a categoria.',
+    'Para o exame, há três perguntas centrais: que direito está em causa e em que categoria se insere; que regime lhe é aplicável; e se a intervenção do Estado (ou de um particular) é uma restrição legítima. As restrições e a suspensão são desenvolvidas num tema próprio; aqui trata-se da estrutura geral dos direitos.'
+  ],
+  sec: [
+    ['Princípios gerais: universalidade, igualdade e cláusula aberta', [
+      'Os direitos e deveres constitucionais abrangem todos os cidadãos (art. 12.º da CRP), e as pessoas coletivas gozam dos direitos compatíveis com a sua natureza (n.º 2). Os estrangeiros e apátridas que residam ou se encontrem em Portugal gozam dos direitos dos cidadãos portugueses, com exceção dos direitos políticos, do exercício de funções públicas que não tenham caráter predominantemente técnico e dos direitos reservados por lei a portugueses (art. 15.º da CRP).',
+      'O catálogo constitucional não é fechado: o art. 16.º da CRP admite direitos fundamentais constantes das leis e das regras de direito internacional (cláusula aberta) e manda interpretar e integrar os preceitos sobre direitos fundamentais de harmonia com a Declaração Universal dos Direitos Humanos.'
+    ]],
+    ['Direitos, liberdades e garantias', [
+      'Os direitos, liberdades e garantias protegem sobretudo esferas de liberdade contra o Estado: a vida e a integridade (arts. 24.º e 25.º da CRP), a liberdade e segurança (art. 27.º da CRP), as garantias de processo criminal (art. 32.º da CRP), a proteção da casa e das comunicações privadas (art. 34.º da CRP), a liberdade de expressão (art. 37.º da CRP), de consciência e religião (art. 41.º da CRP), de associação (art. 46.º da CRP), entre outros. Incluem ainda os direitos de participação política (arts. 48.º a 52.º da CRP) e os direitos dos trabalhadores do capítulo III (arts. 53.º a 57.º da CRP), como a segurança no emprego e a greve.',
+      'O seu regime específico consta do art. 18.º da CRP: são diretamente aplicáveis, sem necessidade de lei que os concretize; vinculam entidades públicas e privadas; e só podem ser restringidos nos termos apertados dos n.os 2 e 3. Além disso, a sua regulação é matéria de reserva relativa da Assembleia da República (art. 165.º da CRP (n.º 1, alínea b))) e integram os limites materiais da revisão (art. 288.º da CRP (alínea d))).'
+    ]],
+    ['Direitos de natureza análoga', [
+      'O art. 17.º da CRP estende o regime dos direitos, liberdades e garantias aos «direitos fundamentais de natureza análoga», onde quer que se encontrem na Constituição ou fora dela. São direitos que, embora situados noutro local, têm a mesma estrutura: conteúdo determinável a nível constitucional e aplicabilidade sem dependência de opções políticas ou financeiras.',
+      'Exemplos frequentemente apontados: o direito à retribuição do trabalho (art. 59.º da CRP (n.º 1, alínea a))), na parte em que garante o pagamento do salário devido; o direito de propriedade privada (art. 62.º da CRP), na sua dimensão de garantia contra privações arbitrárias; e o direito de acesso aos tribunais e à tutela jurisdicional efetiva (art. 20.º da CRP), que está nos princípios gerais. A qualificação como direito análogo é decisiva, porque traz consigo todo o regime do art. 18.º.'
+    ]],
+    ['Direitos económicos, sociais e culturais', [
+      'São direitos a prestações do Estado: trabalho, segurança social, saúde, habitação, ambiente, educação, cultura (arts. 58.º a 79.º da CRP). A sua realização depende de políticas públicas e de recursos financeiros, pelo que o legislador tem uma ampla margem de conformação.',
+      'Não são, porém, meras proclamações: vinculam o legislador a agir, podem fundar inconstitucionalidade por omissão (art. 283.º da CRP) e protegem um conteúdo mínimo. O seu regime e a discussão sobre a «proibição do retrocesso» são aprofundados no tema próprio.'
+    ]],
+    ['Eficácia entre particulares', [
+      'O art. 18.º da CRP (n.º 1) afirma que os direitos, liberdades e garantias vinculam também as entidades privadas. A forma como essa vinculação opera é discutida (ver Questões controversas), mas há consenso quanto a casos em que a própria Constituição se dirige a particulares: a garantia contra o despedimento sem motivo justo (art. 53.º da CRP), a proteção de dados pessoais contra tratamentos por empresas (art. 35.º da CRP) e o direito de resposta nos meios de comunicação social (art. 37.º da CRP (n.º 4)).',
+      'Nos restantes casos, os tribunais protegem os direitos fundamentais nas relações privadas sobretudo através das cláusulas gerais do direito civil: ordem pública, bons costumes, boa-fé e abuso do direito (arts. 280.º e 334.º do CC), interpretadas à luz da Constituição.'
+    ]],
+    ['Garantias de proteção', [
+      'Os direitos fundamentais dispõem de várias garantias: o acesso ao direito e aos tribunais, incluindo procedimentos céleres e prioritários para a defesa de direitos, liberdades e garantias pessoais (art. 20.º da CRP (n.º 5)); o direito de resistência a ordens que ofendam direitos (art. 21.º da CRP); a responsabilidade civil do Estado por ações ou omissões que violem direitos (art. 22.º da CRP); o Provedor de Justiça (art. 23.º da CRP); e, no limite, a fiscalização da constitucionalidade das normas que os violem.',
+      'Note-se que, em Portugal, não existe um recurso de amparo para o Tribunal Constitucional contra atos concretos: este só aprecia normas. A proteção contra atos administrativos e decisões judiciais faz-se nos tribunais comuns e administrativos.'
+    ]]
+  ],
+  contr: [
+    ['Como vinculam os direitos fundamentais os particulares?', [
+      'A tese da eficácia direta (ou imediata) defende que os direitos, liberdades e garantias se aplicam diretamente às relações entre particulares, tal como às relações com o Estado, por força da letra do art. 18.º da CRP (n.º 1).',
+      'A tese da eficácia indireta (ou mediata) sustenta que, entre particulares, ambos são titulares de direitos e de autonomia privada; por isso, a vinculação opera sobretudo através do legislador e das cláusulas gerais do direito privado, interpretadas em conformidade com a Constituição.',
+      'Uma posição intermédia, hoje muito difundida, admite eficácia direta quando há uma relação de poder desigual (empregador e trabalhador, grandes empresas e consumidores) ou quando está em causa a dignidade da pessoa, e eficácia mediada nas relações entre particulares em posição de igualdade. Num exame, deve apresentar as teses e aplicar a que melhor se ajusta ao caso.'
+    ]],
+    ['Os direitos sociais são verdadeiros direitos subjetivos?', [
+      'Uns entendem que só são exigíveis em tribunal depois de concretizados pela lei, sendo até lá normas programáticas dirigidas ao legislador. Outros defendem que, pelo menos no seu conteúdo mínimo ligado à dignidade, podem ser invocados diretamente, por exemplo para impedir que o Estado retire o mínimo de subsistência.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um cidadão norte-americano residente em Lisboa há três anos pretende candidatar-se a deputado à Assembleia da República. Pode fazê-lo?',
+      ['Não. Os estrangeiros residentes gozam dos direitos dos portugueses, mas com exceção dos direitos políticos (art. 15.º da CRP (n.º 2)). A Constituição só admite exceções limitadas: a lei pode conceder a estrangeiros residentes, em condições de reciprocidade, capacidade eleitoral nas eleições locais (art. 15.º da CRP (n.º 4)), e os nacionais de países lusófonos que residam permanentemente em Portugal podem beneficiar de um estatuto especial (n.º 3). Nenhuma destas exceções abrange um cidadão norte-americano numa eleição para a Assembleia da República.']],
+    ['Intermédio', 'Uma empresa proíbe os seus trabalhadores de publicar nas redes sociais pessoais qualquer opinião política, mesmo fora do horário de trabalho, sob pena de despedimento. Os trabalhadores invocam a liberdade de expressão. Pode fazê-lo contra uma entidade privada?',
+      ['Sim. O art. 18.º da CRP (n.º 1) afirma que os direitos, liberdades e garantias vinculam as entidades privadas. Na relação laboral existe uma clara desigualdade de poder, o que reforça a eficácia direta da liberdade de expressão (art. 37.º da CRP).',
+        'A proibição geral e absoluta, fora do tempo e local de trabalho e sem relação com a atividade da empresa, é desproporcionada. Seria nula a cláusula ou ordem que a impusesse, e um despedimento fundado na sua violação seria ilícito, por falta de justa causa (art. 53.º da CRP).']],
+    ['Exame', 'Uma lei aprovada pela Assembleia da República obriga todos os hospitais a recusar a prestação de cuidados não urgentes a imigrantes em situação irregular. Identifique os direitos em causa, a sua categoria e o regime aplicável.',
+      ['Estão em causa o direito à proteção da saúde (art. 64.º da CRP), direito social, e o princípio da igualdade (art. 13.º da CRP). O art. 15.º da CRP estende aos estrangeiros os direitos dos portugueses, sem excluir os direitos sociais, e a situação migratória irregular não afasta a titularidade de direitos ligados à dignidade.',
+        'Quanto à saúde, o legislador tem margem para definir o modo de acesso e eventuais taxas, mas uma exclusão total de um grupo de pessoas de cuidados não urgentes atinge o conteúdo mínimo do direito e cria uma diferenciação sem fundamento material bastante.',
+        'Na medida em que a recusa possa pôr em risco a vida ou a integridade (por exemplo, tratamentos contínuos), estão ainda em causa direitos, liberdades e garantias (arts. 24.º e 25.º da CRP), com o regime reforçado do art. 18.º. Conclusão: a lei é materialmente inconstitucional.']]
+  ],
+  metodo: [
+    ['Identifique o direito', 'Com o artigo da CRP onde está consagrado.'],
+    ['Classifique-o', 'Direito, liberdade e garantia; direito de natureza análoga (art. 17.º da CRP); ou direito económico, social ou cultural.'],
+    ['Determine o regime', 'Aplicabilidade direta, vinculação de privados, reserva de lei da Assembleia, limites materiais de revisão.'],
+    ['Verifique o titular', 'Cidadão, estrangeiro (art. 15.º da CRP), pessoa coletiva (art. 12.º da CRP (n.º 2)).'],
+    ['Analise a intervenção', 'Há restrição? Passe ao teste do art. 18.º da CRP (n.os 2 e 3), desenvolvido no tema das restrições.'],
+    ['Indique os meios de tutela', 'Tribunais, responsabilidade do Estado, fiscalização da constitucionalidade.']
+  ],
+  sintese: [
+    'Os direitos fundamentais dividem-se em direitos, liberdades e garantias e direitos económicos, sociais e culturais, com regimes diferentes.',
+    'O regime reforçado do art. 18.º da CRP aplica-se também aos direitos de natureza análoga (art. 17.º da CRP).',
+    'Estrangeiros e apátridas gozam, em regra, dos mesmos direitos, salvo os políticos e outros reservados (art. 15.º da CRP).',
+    'O catálogo é aberto (art. 16.º da CRP) e interpreta-se de harmonia com a Declaração Universal.',
+    'A vinculação dos particulares é afirmada no art. 18.º da CRP, mas o seu modo de operar é discutido.',
+    'Não há recurso de amparo: o Tribunal Constitucional aprecia normas, não atos concretos.'
+  ]
+};
+
+if (GUIAS.con.org) GUIAS.con.org.aprof = {
+  enq: [
+    'São órgãos de soberania o Presidente da República, a Assembleia da República, o Governo e os Tribunais (art. 110.º da CRP). A Parte III da Constituição regula a sua formação, composição, competência e funcionamento. Este tema dá a visão de conjunto e aprofunda o estatuto de cada órgão; o modo como se relacionam politicamente é tratado no tema do sistema de governo.',
+    'Em exame, as perguntas sobre órgãos de soberania são quase sempre de competência: pode este órgão praticar este ato? Com que forma? Depende de algum outro órgão? E qual a consequência se o fizer sem respeitar as regras? Convém ter presente que a Constituição sanciona alguns vícios com a inexistência jurídica, a forma mais grave de invalidade.'
+  ],
+  sec: [
+    ['Presidente da República: estatuto', [
+      'O Presidente representa a República, garante a independência nacional, a unidade do Estado e o regular funcionamento das instituições democráticas, e é por inerência Comandante Supremo das Forças Armadas (art. 120.º da CRP). É eleito por sufrágio universal e direto (art. 121.º da CRP), sendo elegíveis os cidadãos portugueses de origem maiores de 35 anos (art. 122.º da CRP).',
+      'É eleito o candidato com mais de metade dos votos validamente expressos, sem contar os brancos; se ninguém a obtiver, há segundo sufrágio entre os dois mais votados (art. 126.º da CRP). O mandato é de cinco anos (art. 128.º da CRP) e não é admitida a reeleição para um terceiro mandato consecutivo (art. 123.º da CRP).'
+    ]],
+    ['Presidente da República: competências e referenda', [
+      'As competências presidenciais estão organizadas em três artigos: quanto a outros órgãos (art. 133.º da CRP), como dissolver a Assembleia, nomear o Primeiro-Ministro ou demitir o Governo; para a prática de atos próprios (art. 134.º da CRP), como promulgar, vetar, submeter a referendo, declarar o estado de sítio ou de emergência, indultar e requerer a fiscalização da constitucionalidade; e nas relações internacionais (art. 135.º da CRP).',
+      'Alguns atos presidenciais carecem de referenda do Governo, ou seja, da assinatura do Primeiro-Ministro, que assume a respetiva responsabilidade política. A falta de referenda determina a inexistência jurídica do ato (art. 140.º da CRP). Atos fundamentais de poder próprio, como a dissolução da Assembleia ou o veto, não dependem de referenda, o que revela a autonomia política do Presidente.',
+      'O Presidente é assistido pelo Conselho de Estado, órgão político de consulta (art. 141.º da CRP), que deve ser ouvido, por exemplo, antes da dissolução da Assembleia e da demissão do Governo, mas cujos pareceres não são vinculativos.'
+    ]],
+    ['Assembleia da República', [
+      'A Assembleia é a assembleia representativa de todos os cidadãos portugueses (art. 147.º da CRP), com um mínimo de 180 e um máximo de 230 deputados (art. 148.º da CRP), eleitos por círculos plurinominais segundo o método de Hondt. Os deputados representam todo o país e não os círculos por que são eleitos (art. 152.º da CRP).',
+      'É simultaneamente órgão legislativo central, órgão de fiscalização política do Governo e da Administração (art. 162.º da CRP) e órgão com competências políticas relevantes (art. 161.º da CRP): aprovar alterações à Constituição, o Orçamento do Estado, tratados em certas matérias, autorizar o estado de sítio, entre outras.',
+      'A legislatura tem quatro sessões legislativas (art. 171.º da CRP). Fora do funcionamento normal, funciona a Comissão Permanente (art. 179.º da CRP). Os deputados gozam de irresponsabilidade pelos votos e opiniões emitidos no exercício das funções e de imunidades nos termos do art. 157.º da CRP.'
+    ]],
+    ['Governo', [
+      'Cabe ao Governo conduzir a política geral e o órgão superior da Administração Pública (art. 182.º da CRP). É constituído pelo Primeiro-Ministro, pelos Ministros e pelos Secretários e Subsecretários de Estado (art. 183.º da CRP), funcionando colegialmente em Conselho de Ministros para os atos mais importantes (art. 200.º da CRP).',
+      'Tem três tipos de competência: política (art. 197.º da CRP), como negociar tratados e apresentar propostas de lei; legislativa (art. 198.º da CRP), através de decretos-leis; e administrativa (art. 199.º da CRP), como elaborar regulamentos e dirigir a Administração direta do Estado. É politicamente responsável perante o Presidente e a Assembleia (art. 190.º da CRP).'
+    ]],
+    ['Tribunais e Tribunal Constitucional', [
+      'A função jurisdicional é exercida pelos tribunais, em nome do povo (art. 202.º da CRP), e são independentes, apenas sujeitos à lei (art. 203.º da CRP). Têm competência para recusar a aplicação de normas inconstitucionais (art. 204.º da CRP), o que torna cada juiz um primeiro guardião da Constituição.',
+      'A Constituição prevê várias ordens de tribunais (art. 209.º da CRP): os judiciais, encabeçados pelo Supremo Tribunal de Justiça; os administrativos e fiscais, encabeçados pelo Supremo Tribunal Administrativo; e o Tribunal de Contas. O Tribunal Constitucional, a quem cabe julgar as questões jurídico-constitucionais (art. 221.º da CRP), tem treze juízes, dez designados pela Assembleia e três cooptados, com mandato de nove anos não renovável (art. 222.º da CRP).'
+    ]],
+    ['Princípios comuns aos órgãos de soberania', [
+      'Além da separação e interdependência (art. 111.º da CRP), aplicam-se a todos os titulares de cargos políticos os princípios da renovação (proibição de cargos vitalícios, art. 118.º da CRP), da responsabilidade política, civil e criminal (art. 117.º da CRP) e da publicidade dos atos: a falta de publicação no Diário da República de leis, decretos e outros atos previstos implica a sua ineficácia jurídica (art. 119.º da CRP).',
+      'Os órgãos colegiais deliberam com a presença da maioria do número legal dos seus membros e, salvo disposição em contrário, por maioria simples (art. 116.º da CRP).'
+    ]]
+  ],
+  contr: [
+    ['Que natureza tem o poder de veto do Presidente?', [
+      'Há quem veja no veto um instrumento essencialmente de controlo jurídico e de moderação, a usar com parcimónia para não transformar o Presidente num colegislador. Outros sublinham que o veto político pode ter qualquer fundamento de oportunidade, e que a legitimidade democrática direta do Presidente justifica o seu uso como verdadeiro contrapoder.',
+      'Do ponto de vista jurídico, a resposta está no regime: o veto sobre decretos da Assembleia é suspensivo (pode ser superado por confirmação, art. 136.º da CRP (n.º 2)), mas sobre decretos do Governo é absoluto, porque o Governo não pode confirmar (art. 136.º da CRP (n.º 4)).'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma cidadã naturalizada portuguesa há quinze anos, com 50 anos, pretende candidatar-se a Presidente da República. É elegível?',
+      ['Não. São elegíveis apenas os cidadãos eleitores portugueses de origem, maiores de 35 anos (art. 122.º da CRP). A naturalização não confere a qualidade de português de origem, pelo que a candidata não é elegível.']],
+    ['Intermédio', 'O Presidente da República nomeou um embaixador sem que o decreto tivesse sido assinado pelo Primeiro-Ministro. Qual o valor do ato?',
+      ['A nomeação de embaixadores é um ato do Presidente nas relações internacionais, sob proposta do Governo (art. 135.º da CRP (alínea a))), e carece de referenda ministerial (art. 140.º da CRP (n.º 1)). A falta de referenda determina a inexistência jurídica do ato (n.º 2), que não produz quaisquer efeitos.']],
+    ['Exame', 'O Governo aprovou um decreto-lei sobre o regime das associações de estudantes. O Presidente da República vetou-o, alegando discordância política. O Governo pretende reaprová-lo e enviá-lo de novo, exigindo a promulgação. Pode fazê-lo?',
+      ['Em primeiro lugar, convém verificar a competência: se o decreto-lei regular aspetos dos direitos de associação, pode estar em causa a reserva relativa da Assembleia quanto a direitos, liberdades e garantias (art. 165.º da CRP (n.º 1, alínea b))), caso em que o Governo precisaria de autorização legislativa.',
+        'Quanto ao veto: os decretos do Governo vetados pelo Presidente não podem ser confirmados; o Presidente deve comunicar por escrito ao Governo o sentido do veto (art. 136.º da CRP (n.º 4)). O veto é, por isso, absoluto. O Governo pode alterar o diploma e reenviá-lo, ou apresentar uma proposta de lei à Assembleia, cujo decreto estaria sujeito ao regime de confirmação parlamentar; não pode exigir a promulgação do mesmo texto.']]
+  ],
+  metodo: [
+    ['Identifique o órgão e o ato', 'Quem atua e que tipo de ato pratica.'],
+    ['Encontre a norma de competência', 'Por exemplo, arts. 133.º a 135.º da CRP (Presidente), 161.º a 165.º (Assembleia), 197.º a 199.º (Governo).'],
+    ['Verifique requisitos de procedimento', 'Audições obrigatórias (Conselho de Estado, partidos), referenda, prazos, maiorias.'],
+    ['Verifique limites', 'Temporais (por exemplo, art. 172.º da CRP para a dissolução) e materiais.'],
+    ['Determine a consequência do vício', 'Inexistência (falta de referenda, art. 140.º; falta de promulgação, art. 137.º), ineficácia (falta de publicação, art. 119.º) ou inconstitucionalidade.']
+  ],
+  sintese: [
+    'Órgãos de soberania: Presidente, Assembleia, Governo e Tribunais (art. 110.º da CRP).',
+    'O Presidente é eleito por sufrágio direto, por cinco anos, e tem poderes próprios relevantes, nem todos sujeitos a referenda.',
+    'A falta de referenda e de promulgação geram inexistência jurídica; a falta de publicação gera ineficácia.',
+    'A Assembleia legisla, fiscaliza e tem competências políticas; o Governo dirige a política geral e a Administração.',
+    'O veto é suspensivo para a Assembleia e absoluto para o Governo (art. 136.º da CRP).',
+    'Todos os tribunais podem recusar aplicar normas inconstitucionais (art. 204.º da CRP); o Tribunal Constitucional tem a última palavra.'
+  ]
+};
+
+/* Matéria aprofundada — Direito Constitucional (2): competência legislativa, fiscalização da constitucionalidade, revisão. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.con = GUIAS.con || {};
+
+if (GUIAS.con.leg) GUIAS.con.leg.aprof = {
+  enq: [
+    'Em Portugal, legislar é uma função partilhada: a Assembleia da República faz leis, o Governo faz decretos-leis e as Assembleias Legislativas das regiões autónomas fazem decretos legislativos regionais (art. 112.º da CRP (n.º 1)). A pergunta essencial é sempre a mesma: quem pode legislar sobre esta matéria e em que condições?',
+    'A resposta passa por um esquema de reservas. Há matérias que só a Assembleia pode regular (reserva absoluta), matérias que a Assembleia pode autorizar o Governo a regular (reserva relativa), matérias exclusivas do Governo e uma vasta área de competência concorrente. É o tema que mais hipóteses práticas gera em Direito Constitucional, porque a violação destas regras dá origem a inconstitucionalidade orgânica.'
+  ],
+  sec: [
+    ['Os atos legislativos e a sua relação', [
+      'Leis e decretos-leis têm, em princípio, igual valor (art. 112.º da CRP (n.º 2)): um pode revogar o outro, aplicando-se a regra da lei posterior. Há, porém, duas exceções: o decreto-lei autorizado está subordinado à lei de autorização, e o decreto-lei de desenvolvimento está subordinado à lei de bases que desenvolve.',
+      'Algumas leis têm valor reforçado (art. 112.º da CRP (n.º 3)): as leis orgânicas, as que exigem maioria de dois terços e as que são pressuposto normativo necessário de outras leis ou que por outras devam ser respeitadas (por exemplo, a lei de enquadramento orçamental ou as leis de autorização). A violação de uma lei de valor reforçado gera ilegalidade, que também pode ser apreciada pelo Tribunal Constitucional.',
+      'Nenhuma lei pode criar novas categorias de atos legislativos nem permitir que atos de outra natureza, como regulamentos, interpretem, integrem, modifiquem, suspendam ou revoguem leis com eficácia externa (art. 112.º da CRP (n.º 5)). É a proibição dos chamados regulamentos delegados e das deslegalizações encapotadas.'
+    ]],
+    ['Reserva absoluta da Assembleia da República', [
+      'O art. 164.º da CRP enumera matérias em que só a Assembleia pode legislar: eleições dos titulares dos órgãos de soberania, regime dos referendos, organização do Tribunal Constitucional, estado de sítio e de emergência, cidadania, partidos e associações políticas, bases do sistema de ensino, entre outras. Aqui não há autorizações legislativas possíveis: um decreto-lei do Governo nestas matérias é sempre organicamente inconstitucional.',
+      'Várias destas leis revestem a forma de lei orgânica (art. 166.º da CRP (n.º 2)), o que implica votação na especialidade em Plenário e aprovação na votação final global por maioria absoluta dos deputados em efetividade de funções (art. 168.º da CRP (n.º 5)), além de um regime próprio de fiscalização preventiva (art. 278.º da CRP (n.º 4)).'
+    ]],
+    ['Reserva relativa e autorizações legislativas', [
+      'O art. 165.º da CRP contém a reserva relativa: matérias da competência da Assembleia, salvo autorização ao Governo. Entre as mais frequentes em exame contam-se o estado e capacidade das pessoas, os direitos, liberdades e garantias, a definição de crimes e penas e o processo criminal, o regime geral das contraordenações, a criação de impostos e o sistema fiscal, o arrendamento, a organização dos tribunais e o estatuto das autarquias locais.',
+      'A lei de autorização legislativa tem de definir o objeto, o sentido, a extensão e a duração da autorização (art. 165.º da CRP (n.º 2)). As autorizações não podem ser usadas mais de uma vez, embora possam ser executadas por partes (n.º 3), e caducam com a demissão do Governo, o termo da legislatura ou a dissolução da Assembleia (n.º 4). O decreto-lei autorizado deve invocar expressamente a lei de autorização (art. 198.º da CRP (n.º 3)).',
+      'Se o Governo legislar em reserva relativa sem autorização, fora do seu prazo, depois da sua caducidade ou contra o seu sentido, o decreto-lei é inconstitucional: no primeiro caso por inconstitucionalidade orgânica; nos restantes, a violação da lei de autorização gera também ilegalidade por violação de lei de valor reforçado.'
+    ]],
+    ['Competência legislativa do Governo', [
+      'O Governo pode fazer decretos-leis em três situações (art. 198.º da CRP (n.º 1)): em matérias não reservadas à Assembleia (competência concorrente); em matérias de reserva relativa, mediante autorização; e para desenvolver os princípios ou bases gerais contidos em leis de bases.',
+      'Tem ainda uma reserva própria: a sua organização e funcionamento (art. 198.º da CRP (n.º 2)). Nesta matéria, nem a Assembleia pode legislar, e os decretos-leis respetivos não estão sujeitos a apreciação parlamentar (art. 169.º da CRP (n.º 1)).'
+    ]],
+    ['Controlo parlamentar dos decretos-leis', [
+      'Os decretos-leis, salvo os da competência exclusiva do Governo, podem ser submetidos a apreciação parlamentar para cessação de vigência ou alteração, a requerimento de dez deputados, nos trinta dias seguintes à publicação (art. 169.º da CRP (n.º 1)).',
+      'Se a Assembleia aprovar a cessação de vigência, o diploma deixa de vigorar desde a publicação da resolução e não pode voltar a ser publicado na mesma sessão legislativa (n.º 4). Tratando-se de decreto-lei autorizado com propostas de alteração, a Assembleia pode suspender a sua vigência até à publicação da lei que o alterar (n.º 2). É o principal instrumento de controlo da Assembleia sobre a atividade legislativa do Governo.'
+    ]],
+    ['Iniciativa legislativa e a «lei-travão»', [
+      'A iniciativa da lei compete aos deputados, aos grupos parlamentares, ao Governo, a grupos de cidadãos eleitores e, nas matérias respeitantes às regiões, às Assembleias Legislativas regionais (art. 167.º da CRP (n.º 1)). As iniciativas dos deputados chamam-se projetos de lei; as do Governo, propostas de lei.',
+      'A chamada lei-travão impede os deputados, grupos parlamentares, Assembleias regionais e cidadãos de apresentar iniciativas que, no ano económico em curso, aumentem as despesas ou diminuam as receitas previstas no Orçamento (art. 167.º da CRP (n.º 2)). O Governo não está sujeito a esta limitação, por ser responsável pela execução orçamental.'
+    ]]
+  ],
+  contr: [
+    ['Até onde vai a reserva sobre «direitos, liberdades e garantias»?', [
+      'Uma leitura ampla sustenta que qualquer norma que toque um direito, liberdade e garantia cai na reserva relativa da Assembleia (art. 165.º da CRP (n.º 1, alínea b))), obrigando sempre a lei ou decreto-lei autorizado.',
+      'A leitura que tem prevalecido distingue entre restrições e regulação inovadora, por um lado, e simples regulamentação técnica ou condicionamento do exercício que não afete o conteúdo do direito, por outro. Só as primeiras estão reservadas. Na resolução de hipóteses, é útil perguntar se a norma do Governo inova, restringe ou cria condições significativas ao exercício do direito: se sim, precisa de autorização.'
+    ]],
+    ['O decreto-lei autorizado pode ser alterado por outro decreto-lei não autorizado?', [
+      'Uma vez esgotada a autorização, o Governo não pode, sem nova autorização, alterar a matéria reservada regulada pelo decreto-lei autorizado. Discute-se apenas se pode alterar as partes desse diploma que não respeitam à reserva; a resposta dominante é afirmativa, porque nessa parte a competência é concorrente.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O Governo aprovou, sem qualquer autorização, um decreto-lei que altera o regime de aquisição da cidadania portuguesa. Que vício tem?',
+      ['A aquisição, perda e reaquisição da cidadania é matéria de reserva absoluta da Assembleia (art. 164.º da CRP (alínea f))). O decreto-lei é organicamente inconstitucional, e nem uma autorização legislativa o poderia salvar.']],
+    ['Intermédio', 'Em março, a Assembleia autorizou o Governo, por 90 dias, a rever o regime geral das contraordenações. Em maio, a Assembleia foi dissolvida. Em junho, o Governo, ainda em funções, aprova o decreto-lei autorizado. Pronuncie-se.',
+      ['A matéria é de reserva relativa (art. 165.º da CRP (n.º 1, alínea d))), pelo que o Governo precisava de autorização. Porém, as autorizações caducam com a dissolução da Assembleia (art. 165.º da CRP (n.º 4)).',
+        'Em junho a autorização já tinha caducado, embora o prazo de 90 dias ainda não tivesse decorrido. O decreto-lei foi aprovado sem autorização válida em matéria reservada, sendo organicamente inconstitucional.']],
+    ['Exame', 'A Assembleia aprovou uma lei de autorização que permite ao Governo «legislar sobre o arrendamento urbano» durante um ano, sem mais indicações. Com base nela, o Governo aprovou um decreto-lei que, entre outras matérias, altera a orgânica interna do Ministério da Habitação e cria um novo crime de despejo ilegal. Analise.',
+      ['A lei de autorização é ela própria inconstitucional: indica o objeto e a duração, mas não define o sentido nem a extensão da autorização, violando o art. 165.º da CRP (n.º 2). Sendo inválida, não pode servir de suporte ao decreto-lei, pelo que todas as normas deste que incidam sobre matéria reservada (arrendamento, art. 165.º da CRP (n.º 1, alínea h))) ficam organicamente inconstitucionais.',
+        'Quanto à orgânica do Ministério, trata-se de matéria de reserva exclusiva do Governo (art. 198.º da CRP (n.º 2)); nessa parte o decreto-lei é válido, independentemente da autorização.',
+        'Quanto ao novo crime, a definição de crimes e penas é reserva relativa (alínea c)), e não estava abrangida pelo objeto da autorização, que era o arrendamento. Mesmo que a lei de autorização fosse válida, esta norma excederia o seu objeto e seria organicamente inconstitucional e ilegal.']]
+  ],
+  metodo: [
+    ['Identifique o órgão e o ato', 'Lei, decreto-lei, decreto legislativo regional.'],
+    ['Qualifique a matéria', 'Reserva absoluta (art. 164.º), relativa (art. 165.º), do Governo (art. 198.º, n.º 2) ou concorrente.'],
+    ['Se for reserva relativa, analise a autorização', 'Existe? Define objeto, sentido, extensão e duração? Está em vigor ou caducou? O decreto-lei respeita-a e invoca-a?'],
+    ['Verifique a forma e o procedimento', 'Lei orgânica? Maiorias exigidas? Lei-travão?'],
+    ['Qualifique o vício', 'Inconstitucionalidade orgânica, formal ou material; ilegalidade por violação de lei de valor reforçado.'],
+    ['Indique os meios de reação', 'Apreciação parlamentar (art. 169.º) e fiscalização da constitucionalidade.']
+  ],
+  sintese: [
+    'Leis e decretos-leis têm igual valor, salvo decretos-leis autorizados e de desenvolvimento (art. 112.º da CRP).',
+    'Reserva absoluta (art. 164.º da CRP): só a Assembleia, sem autorizações.',
+    'Reserva relativa (art. 165.º da CRP): a Assembleia ou o Governo autorizado.',
+    'Autorização: objeto, sentido, extensão e duração; uso único; caduca com demissão do Governo, fim da legislatura ou dissolução.',
+    'O Governo tem reserva sobre a sua organização (art. 198.º da CRP (n.º 2)).',
+    'Decretos-leis podem ser apreciados pela Assembleia (art. 169.º da CRP).'
+  ]
+};
+
+if (GUIAS.con.fisc) GUIAS.con.fisc.aprof = {
+  enq: [
+    'A fiscalização da constitucionalidade garante que a Constituição não é apenas um texto solene, mas uma norma suprema efetivamente aplicada. O sistema português é misto: todos os tribunais podem recusar a aplicação de normas inconstitucionais (controlo difuso, art. 204.º da CRP), e o Tribunal Constitucional concentra a última palavra e a possibilidade de eliminar normas do ordenamento com força obrigatória geral.',
+    'O tema divide-se em quatro processos: fiscalização preventiva, sucessiva abstrata, sucessiva concreta e por omissão. Para cada um, um exame pergunta normalmente quem pode desencadear o processo, em que prazo, sobre que normas e com que efeitos.'
+  ],
+  sec: [
+    ['O que se fiscaliza: normas e tipos de inconstitucionalidade', [
+      'Só se fiscalizam normas, não atos concretos ou decisões judiciais em si mesmas (art. 277.º da CRP (n.º 1)). O conceito de norma tem sido entendido de forma ampla, abrangendo também a interpretação normativa que o tribunal deu a um preceito.',
+      'A inconstitucionalidade pode ser material (o conteúdo da norma contraria a Constituição), orgânica (a norma foi emitida por órgão incompetente) ou formal (não se respeitou a forma ou o procedimento exigidos). Há ainda a ilegalidade qualificada: violação de lei de valor reforçado ou de estatuto regional, também apreciada pelo Tribunal Constitucional.',
+      'Os tratados regularmente ratificados beneficiam de um regime especial: a sua inconstitucionalidade orgânica ou formal não impede a aplicação na ordem interna, desde que sejam aplicados pela outra parte, salvo violação de disposição fundamental (art. 277.º da CRP (n.º 2)).'
+    ]],
+    ['Fiscalização preventiva', [
+      'Incide sobre diplomas ainda não promulgados ou assinados. O Presidente da República pode requerê-la quanto a tratados, decretos da Assembleia ou do Governo e acordos internacionais (art. 278.º da CRP (n.º 1)); os Representantes da República quanto a decretos legislativos regionais (n.º 2). Nos decretos que devam ser promulgados como lei orgânica, também a podem pedir o Primeiro-Ministro ou um quinto dos deputados (n.º 4).',
+      'O pedido tem de dar entrada em oito dias e o Tribunal decide em 25 dias, prazo que o Presidente pode encurtar por urgência (art. 278.º da CRP (n.os 3 e 8)). Se o Tribunal se pronunciar pela inconstitucionalidade, o diploma tem de ser vetado e devolvido ao órgão que o aprovou (art. 279.º da CRP (n.º 1)). A Assembleia pode expurgar a norma ou confirmar o decreto por dois terços dos deputados presentes, superior à maioria absoluta; o Governo não pode confirmar.',
+      'A pronúncia de não inconstitucionalidade não impede uma futura fiscalização sucessiva da mesma norma.'
+    ]],
+    ['Fiscalização sucessiva abstrata', [
+      'Incide sobre normas em vigor, independentemente de qualquer caso concreto. Têm legitimidade o Chefe de Estado, o Presidente do Parlamento, o chefe do Governo, o Provedor de Justiça, o Procurador-Geral da República, um décimo dos deputados e, quanto a direitos das regiões, certos órgãos regionais (art. 281.º da CRP (n.º 2)). Não há prazo.',
+      'Existe ainda a generalização: o Tribunal declara a inconstitucionalidade com força obrigatória geral de uma norma que já tenha julgado inconstitucional em três casos concretos (art. 281.º da CRP (n.º 3)).'
+    ]],
+    ['Efeitos da declaração com força obrigatória geral', [
+      'A declaração tem eficácia retroativa, reportando-se ao momento em que a norma começou a vigorar e repristina as normas que ela tenha revogado (art. 282.º da CRP (n.º 1)). Se a inconstitucionalidade resultar de norma constitucional posterior, os efeitos contam-se apenas desde a entrada em vigor desta (n.º 2).',
+      'Ficam ressalvados os casos julgados, salvo decisão em contrário do Tribunal quando a norma for penal, disciplinar ou contraordenacional e menos favorável ao arguido (n.º 3). O Tribunal pode ainda restringir os efeitos, por segurança jurídica, equidade ou interesse público de excecional relevo, devidamente fundamentado (n.º 4), como fez em decisões sobre cortes remuneratórios, limitando os efeitos para o futuro.'
+    ]],
+    ['Fiscalização concreta', [
+      'Nasce num processo em qualquer tribunal. Pode recorrer-se para o Tribunal Constitucional de duas espécies de decisões (art. 280.º da CRP (n.º 1)): as que se recusam a aplicar uma norma por a considerarem inconstitucional e as que aplicam uma norma cuja inconstitucionalidade uma das partes invocou no processo.',
+      'No primeiro caso, o Ministério Público tem o dever de recorrer se a norma afastada vier de um tratado, de um ato legislativo ou de um decreto regulamentar (n.º 3). No segundo, só pode recorrer a parte que suscitou a questão (n.º 4), o que obriga o advogado a levantá-la de forma processualmente adequada e atempada, perante o tribunal recorrido. Os recursos são restritos à questão de constitucionalidade (n.º 6).',
+      'A decisão do Tribunal Constitucional vale apenas para aquele processo (efeito inter partes), mas, ao fim de três julgamentos no mesmo sentido, abre caminho à generalização.'
+    ]],
+    ['Inconstitucionalidade por omissão', [
+      'Verifica-se quando o legislador não adota as medidas necessárias para tornar exequíveis normas constitucionais. Só o Presidente da República, o Provedor de Justiça e, quanto a direitos regionais, os presidentes das Assembleias Legislativas regionais podem pedir a sua verificação (art. 283.º da CRP (n.º 1)).',
+      'A consequência é fraca: o Tribunal limita-se a dar conhecimento da omissão ao órgão legislativo competente (n.º 2). Não pode legislar em seu lugar nem fixar prazos.'
+    ]]
+  ],
+  contr: [
+    ['Pode o Tribunal Constitucional controlar a interpretação que os tribunais fazem da lei?', [
+      'Formalmente, o Tribunal só aprecia normas. Mas admite-se que aprecie uma norma «na interpretação» que lhe foi dada pela decisão recorrida, desde que essa interpretação seja enunciada de forma geral e abstrata. A fronteira entre controlar uma interpretação normativa e controlar a própria decisão judicial é discutida: uns criticam a abertura excessiva, que aproximaria o sistema de um recurso de amparo; outros defendem-na como necessária para a tutela efetiva dos direitos.'
+    ]],
+    ['A restrição de efeitos (art. 282.º, n.º 4) é compatível com a supremacia da Constituição?', [
+      'Uns consideram que permitir que uma norma inconstitucional continue a produzir efeitos é uma cedência perigosa, que deve ser usada com extrema parcimónia. Outros veem nela um instrumento indispensável para evitar consequências mais graves do que a própria inconstitucionalidade, como o colapso orçamental ou situações de grave injustiça.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O Presidente da República recebeu um decreto do Governo para promulgação há doze dias e só agora decide pedir a fiscalização preventiva. Pode fazê-lo?',
+      ['Não. A apreciação preventiva tem de ser pedida nos oito dias seguintes à chegada do diploma a Belém (art. 278.º da CRP (n.º 3)). Esgotado o prazo, o Presidente pode ainda vetar politicamente, e a norma poderá vir a ser objeto de fiscalização sucessiva depois de entrar em vigor.']],
+    ['Intermédio', 'Num processo de despejo, o advogado do inquilino só invoca a inconstitucionalidade da norma aplicada no requerimento de recurso para o Tribunal Constitucional, depois de proferida a decisão. O recurso é admissível?',
+      ['Em princípio, não. O recurso previsto no art. 280.º da CRP (n.º 1, alínea b)) exige que a inconstitucionalidade tenha sido suscitada durante o processo, de modo que o tribunal recorrido estivesse obrigado a conhecê-la, e só pode ser interposto pela parte que a suscitou (n.º 4). Invocá-la apenas depois da decisão não preenche este requisito, salvo situações excecionais em que a parte não teve oportunidade processual de o fazer antes.']],
+    ['Exame', 'Uma lei de 2018 agravou retroativamente as coimas por infrações ambientais. Vários arguidos foram condenados com base nela, com decisões já transitadas. Em 2026, a requerimento do Provedor de Justiça, o Tribunal Constitucional declara a norma inconstitucional com força obrigatória geral. Que efeitos tem a decisão para os condenados?',
+      ['O Provedor tem legitimidade (art. 281.º da CRP (n.º 2, alínea d))). A declaração retroage ao início de vigência da norma e repristina a lei anterior (art. 282.º da CRP (n.º 1)).',
+        'Em regra, os casos julgados ficam ressalvados (n.º 3). Porém, tratando-se de norma contraordenacional de conteúdo menos favorável ao arguido, o Tribunal pode decidir afastar essa ressalva. Se o fizer, as condenações transitadas podem ser revistas, aplicando-se o regime anterior, mais favorável. Se nada disser, as decisões transitadas mantêm-se.',
+        'Quanto aos processos pendentes, a norma não pode ser aplicada, devendo aplicar-se a lei repristinada.']]
+  ],
+  metodo: [
+    ['Identifique o momento', 'Diploma ainda não promulgado (preventiva), norma em vigor (sucessiva) ou falta de lei (omissão).'],
+    ['Escolha o processo', 'Preventiva (arts. 278.º e 279.º), abstrata (arts. 281.º e 282.º), concreta (art. 280.º), omissão (art. 283.º).'],
+    ['Verifique a legitimidade', 'Quem pode pedir e com que fundamento.'],
+    ['Verifique prazos e pressupostos', 'Oito dias na preventiva; suscitação durante o processo na concreta.'],
+    ['Indique os efeitos', 'Veto obrigatório; força obrigatória geral e retroatividade; caso julgado; efeito no processo.']
+  ],
+  sintese: [
+    'Sistema misto: todos os tribunais recusam normas inconstitucionais; o Tribunal Constitucional tem a última palavra.',
+    'Preventiva: oito dias para pedir, 25 dias para decidir; veto obrigatório se houver inconstitucionalidade.',
+    'Abstrata: legitimidade restrita (art. 281.º da CRP), sem prazo; generalização após três julgamentos concretos.',
+    'Efeitos: retroativos e repristinatórios, ressalva do caso julgado, possibilidade de restrição (art. 282.º da CRP).',
+    'Concreta: recurso só sobre a questão de constitucionalidade; obrigatório para o Ministério Público em certos casos.',
+    'Omissão: apenas comunicação ao legislador.'
+  ]
+};
+
+if (GUIAS.con.rev) GUIAS.con.rev.aprof = {
+  enq: [
+    'A Constituição de 1976 é uma constituição rígida: só pode ser alterada através de um procedimento especial, mais exigente do que o das leis comuns, e dentro de certos limites. A revisão constitucional permite adaptar o texto à evolução da sociedade sem romper com a ordem constitucional, como sucedeu nas sete revisões já realizadas.',
+    'Os limites da revisão estão nos arts. 284.º a 289.º da CRP: limites temporais, formais, materiais e circunstanciais. A questão mais difícil, frequente em exame, é saber se os limites materiais podem ser eles próprios revistos.'
+  ],
+  sec: [
+    ['Quem revê e quando: limites temporais', [
+      'Só a Assembleia da República pode rever a Constituição (art. 284.º da CRP), e a iniciativa compete apenas aos deputados (art. 285.º da CRP (n.º 1)), não ao Governo, ao Presidente ou aos cidadãos. Apresentado um projeto, quaisquer outros têm de ser apresentados no prazo de trinta dias (n.º 2).',
+      'A revisão ordinária pode ocorrer decorridos cinco anos sobre a publicação da última lei de revisão ordinária (art. 284.º da CRP (n.º 1)). Antes disso, a Assembleia pode assumir poderes de revisão extraordinária por maioria de quatro quintos dos deputados em efetividade de funções (n.º 2), como sucedeu em 1992 (para o Tratado de Maastricht), em 2001 e em 2005.'
+    ]],
+    ['Como se revê: limites formais', [
+      'As alterações são aprovadas por maioria de dois terços dos deputados em efetividade de funções (art. 286.º da CRP (n.º 1)) e reunidas numa única lei de revisão (n.º 2). O Presidente da República não pode recusar a promulgação da lei de revisão (n.º 3): não tem direito de veto, nem pode pedir a sua fiscalização preventiva.',
+      'As alterações são inseridas no lugar próprio do texto, que é publicado na íntegra com a lei de revisão (art. 287.º da CRP). A revisão não pode ser feita por referendo, que exclui expressamente as alterações à Constituição (art. 115.º da CRP (n.º 4, alínea a))).'
+    ]],
+    ['O que não se pode rever: limites materiais', [
+      'O art. 288.º da CRP enumera os princípios que as leis de revisão têm de respeitar: independência nacional e unidade do Estado; forma republicana de governo; separação das Igrejas do Estado; direitos, liberdades e garantias; direitos dos trabalhadores; coexistência dos setores público, privado e cooperativo; sufrágio universal e representação proporcional; pluralismo e oposição democrática; separação e interdependência dos órgãos de soberania; fiscalização da constitucionalidade; independência dos tribunais; autonomia das autarquias e das regiões autónomas.',
+      'Estes limites não impedem qualquer alteração dos preceitos que os concretizam; impedem a supressão ou desfiguração do seu núcleo essencial. Por exemplo, a revisão pode reorganizar o sistema de fiscalização da constitucionalidade, mas não pode eliminá-lo.'
+    ]],
+    ['Quando não se pode rever: limites circunstanciais', [
+      'Não pode ser praticado qualquer ato de revisão durante a vigência do estado de sítio ou de emergência (art. 289.º da CRP). A razão é evitar que alterações profundas sejam feitas em ambiente de exceção, sem condições de debate livre.'
+    ]],
+    ['Consequências da violação dos limites', [
+      'Uma lei de revisão que viole os limites é inconstitucional. Como o Presidente não a pode vetar nem pedir a sua fiscalização preventiva, o controlo faz-se por via sucessiva (abstrata ou concreta). Fala-se, neste caso, de inconstitucionalidade de normas constitucionais, figura teoricamente admitida mas sem aplicação prática até hoje.',
+      'Se a violação for tão grave que equivalha a substituir a Constituição por outra, já não estamos perante revisão, mas perante o exercício de um novo poder constituinte, que se coloca fora da Constituição vigente.'
+    ]]
+  ],
+  contr: [
+    ['Os limites materiais podem ser revistos?', [
+      'A tese da dupla revisão sustenta que o art. 288.º da CRP, sendo ele próprio uma norma constitucional, pode ser alterado numa primeira revisão, abrindo caminho, numa segunda, à alteração dos princípios antes protegidos. Os seus defensores invocam que nenhuma geração pode vincular definitivamente as seguintes.',
+      'A tese contrária entende que os limites materiais exprimem a identidade da Constituição e que a dupla revisão seria uma fraude: o que não se pode fazer diretamente não se pode fazer em dois passos.',
+      'Uma posição intermédia distingue: os limites que correspondem ao núcleo de identidade (dignidade, Estado de direito democrático, direitos fundamentais) seriam intocáveis; os ligados a opções históricas (por exemplo, a existência de planos económicos) poderiam ser revistos. A experiência da revisão de 1989, que alterou a própria redação dos limites materiais, é frequentemente citada neste debate.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Três anos depois da última revisão ordinária, 150 deputados pretendem iniciar um novo processo de revisão. Podem fazê-lo?',
+      ['Não ainda por via ordinária, porque não decorreram cinco anos (art. 284.º da CRP (n.º 1)). Só por revisão extraordinária, que exige que a Assembleia assuma esses poderes por maioria de quatro quintos dos deputados em efetividade de funções (n.º 2), ou seja, 184 deputados numa Assembleia de 230. Com 150, não é possível.']],
+    ['Intermédio', 'Aprovada uma lei de revisão, o Presidente da República discorda politicamente de uma alteração e pretende vetá-la ou pedir a fiscalização preventiva. Que pode fazer?',
+      ['Nada disso. O Presidente não pode recusar a promulgação da lei de revisão (art. 286.º da CRP (n.º 3)), o que afasta o veto, e a fiscalização preventiva não está prevista para leis de revisão. Restará a fiscalização sucessiva, se a alteração violar os limites materiais.']],
+    ['Exame', 'Durante um estado de emergência declarado por causa de uma pandemia, a Assembleia aprova por dois terços uma lei de revisão que suprime a autonomia político-administrativa da Madeira, alegando a necessidade de uma gestão centralizada da crise. Analise.',
+      ['Há dois vícios. Em primeiro lugar, a revisão foi praticada durante o estado de emergência, o que viola o limite circunstancial do art. 289.º da CRP.',
+        'Em segundo lugar, a supressão da autonomia regional viola o limite material do art. 288.º da CRP (alínea o)). Mesmo que se admitisse a dupla revisão, ela não foi feita: o art. 288.º não foi previamente alterado.',
+        'A lei de revisão é inconstitucional e pode ser objeto de fiscalização sucessiva abstrata ou concreta. A justificação de urgência não afasta os limites, uma vez que a Constituição oferece instrumentos próprios para crises (art. 19.º da CRP) sem necessidade de a rever.']]
+  ],
+  metodo: [
+    ['Limite temporal', 'Cinco anos ou revisão extraordinária por quatro quintos (art. 284.º).'],
+    ['Limite orgânico e de iniciativa', 'Só a Assembleia; iniciativa dos deputados (art. 285.º).'],
+    ['Limite formal', 'Dois terços; lei única; sem veto (art. 286.º).'],
+    ['Limite circunstancial', 'Sem revisão em estado de sítio ou de emergência (art. 289.º).'],
+    ['Limite material', 'Confronte a alteração com cada alínea do art. 288.º e pergunte se afeta o núcleo.'],
+    ['Consequência', 'Inconstitucionalidade da lei de revisão e fiscalização sucessiva.']
+  ],
+  sintese: [
+    'A revisão compete exclusivamente à Assembleia, por iniciativa dos deputados.',
+    'Revisão ordinária de cinco em cinco anos; extraordinária com quatro quintos.',
+    'Aprovação por dois terços dos deputados em efetividade de funções; o Presidente não pode vetar.',
+    'Limites materiais no art. 288.º da CRP; limites circunstanciais no art. 289.º da CRP.',
+    'A dupla revisão é discutida; o núcleo de identidade da Constituição é, para a maioria, intocável.'
+  ]
+};
+
+/* Matéria aprofundada — Direito Constitucional (3): Constituição e poder constituinte; restrições e suspensão de direitos; direitos sociais. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.con = GUIAS.con || {};
+
+GUIAS.con.teoria = {
+  sub: 'Conceito e funções da Constituição, tipos de constituição, poder constituinte originário e derivado, supremacia constitucional e interpretação da Constituição.',
+  ideia: 'A Constituição é a lei fundamental do Estado: organiza o poder político, garante os direitos das pessoas e está acima de todas as outras normas. Foi criada por um poder constituinte que não estava sujeito a regras jurídicas anteriores, mas, uma vez aprovada, vincula todos os poderes, incluindo o legislador e o próprio poder de revisão.',
+  conceitos: [
+    ['Constituição em sentido material', 'Conjunto das normas que regulam a organização do poder político e os direitos fundamentais, estejam ou não num documento formal.'],
+    ['Constituição em sentido formal', 'Documento solene, aprovado por um procedimento especial e dotado de força jurídica superior, que só pode ser alterado por um processo agravado.'],
+    ['Poder constituinte originário', 'Poder de criar uma Constituição nova, sem subordinação a normas jurídicas anteriores. Em Portugal, foi exercido pela Assembleia Constituinte eleita em 1975.'],
+    ['Poder constituinte derivado', 'Poder de rever a Constituição, criado e limitado pela própria Constituição (arts. 284.º a 289.º da CRP).'],
+    ['Supremacia constitucional', 'A validade das leis e dos demais atos do Estado depende da sua conformidade com a Constituição (art. 3.º da CRP (n.º 3)).']
+  ],
+  regime: [
+    ['Subordinação do Estado', 'O Estado subordina-se à Constituição e funda-se na legalidade democrática (art. 3.º da CRP (n.º 2)).'],
+    ['Direito anterior', 'O direito ordinário anterior à Constituição mantém-se, desde que não seja contrário a ela ou aos seus princípios (art. 290.º da CRP (n.º 2)).'],
+    ['Garantia', 'A supremacia é assegurada pela fiscalização da constitucionalidade (arts. 277.º e seguintes da CRP) e pelo poder de cada tribunal de recusar normas inconstitucionais (art. 204.º da CRP).'],
+    ['Rigidez', 'A Constituição só pode ser alterada pela Assembleia, por dois terços, dentro dos limites dos arts. 284.º a 289.º da CRP.']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Classificação', 'Tipos', 'A Constituição de 1976'], linhas: [['Forma', 'Escrita ou consuetudinária', 'Escrita'], ['Alterabilidade', 'Rígida ou flexível', 'Rígida'], ['Extensão', 'Sintética ou analítica', 'Analítica (longa e detalhada)'], ['Origem', 'Outorgada, pactuada ou democrática', 'Democrática (Assembleia Constituinte eleita)'], ['Conteúdo', 'Estatutária ou programática', 'Com forte componente programática']] },
+  exemplo: ['Uma lei de 1960, ainda não revogada, permite à polícia deter pessoas sem controlo judicial por tempo indeterminado. Continua a vigorar?', 'Não. O direito anterior só se mantém se não contrariar a Constituição (art. 290.º da CRP (n.º 2)); esta norma viola as garantias da liberdade (arts. 27.º e 28.º da CRP), pelo que caducou com a entrada em vigor da Constituição e os tribunais não a podem aplicar (art. 204.º da CRP).'],
+  erros: ['Confundir poder constituinte originário (sem limites jurídicos prévios) com poder de revisão (limitado).', 'Pensar que o direito anterior a 1976 foi todo revogado.', 'Esquecer que a supremacia da Constituição vincula também os particulares no domínio dos direitos fundamentais (art. 18.º da CRP).'],
+  artigos: ['art. 3.º da CRP', 'art. 204.º da CRP', 'art. 277.º da CRP', 'art. 290.º da CRP'],
+  aprof: {
+    enq: [
+      'Antes de estudar o conteúdo da Constituição, é preciso saber o que ela é e porque vale. Este tema dá os instrumentos teóricos usados em todo o curso: o conceito de Constituição, o poder que a cria, a sua posição no ordenamento e o modo de a interpretar.',
+      'As perguntas de exame sobre esta matéria são frequentemente de desenvolvimento («distinga poder constituinte originário e derivado», «explique a supremacia da Constituição»), mas também aparecem em hipóteses sobre direito anterior a 1976 ou sobre a interpretação conforme à Constituição.'
+    ],
+    sec: [
+      ['Conceito e funções da Constituição', [
+        'A Constituição moderna nasce com as revoluções liberais do final do século XVIII, como documento que limita o poder e garante direitos. A ideia central era a de que um poder sem limites escritos tende ao abuso, e que os governados devem poder conhecer previamente as regras do jogo político.',
+        'Hoje atribuem-se à Constituição várias funções: função de ordenação (organiza o poder e distribui competências), função de garantia (protege os direitos fundamentais), função de legitimação (fundamenta o exercício do poder na vontade popular) e função de integração (exprime os valores comuns da comunidade política). A Constituição de 1976 acrescenta uma função programática, ao fixar tarefas para o Estado (art. 9.º da CRP).'
+      ]],
+      ['Sentido material e sentido formal', [
+        'Em sentido material, a Constituição é o conjunto das normas fundamentais sobre o poder e os direitos, onde quer que se encontrem. O Reino Unido é o exemplo clássico de um Estado com Constituição material sem Constituição formal num único documento.',
+        'Em sentido formal, é o documento aprovado por procedimento solene e dotado de força superior. Os dois sentidos não coincidem totalmente: há normas materialmente constitucionais fora do texto (por exemplo, as leis eleitorais) e normas formalmente constitucionais sem natureza fundamental (por exemplo, regras de detalhe sobre a organização de certos serviços).'
+      ]],
+      ['O poder constituinte', [
+        'O poder constituinte originário é o poder de criar uma nova ordem constitucional. Manifesta-se normalmente após uma rutura (revolução, independência, queda de um regime), não está sujeito a normas jurídicas positivas anteriores, mas não é totalmente livre: a doutrina dominante entende que está vinculado a princípios de justiça e de direito internacional, como o respeito da dignidade humana.',
+        'Em Portugal, depois de 25 de Abril de 1974, o poder constituinte foi exercido pela Assembleia Constituinte eleita por sufrágio universal a 25 de abril de 1975, que aprovou a Constituição a 2 de abril de 1976. O processo foi condicionado por acordos entre o Movimento das Forças Armadas e os partidos (as Plataformas de Acordo Constitucional), o que explica algumas soluções iniciais, como o Conselho da Revolução.',
+        'O poder de revisão (constituinte derivado) é criado pela própria Constituição e só pode ser exercido nos termos e dentro dos limites por ela fixados. É, por isso, um poder constituído, ainda que de grau superior ao legislativo.'
+      ]],
+      ['Supremacia e rigidez', [
+        'A supremacia significa que a Constituição está no topo da hierarquia normativa: as normas que a contrariem são inválidas (art. 3.º da CRP (n.º 3) e art. 277.º da CRP). A rigidez é o seu instrumento: se a Constituição pudesse ser alterada por lei comum, não estaria verdadeiramente acima dela.',
+        'A supremacia só é efetiva se houver um mecanismo para a garantir. Em Portugal, esse mecanismo é a fiscalização jurisdicional da constitucionalidade, exercida por todos os tribunais e, em última instância, pelo Tribunal Constitucional.'
+      ]],
+      ['Interpretação da Constituição', [
+        'A Constituição interpreta-se com os elementos gerais da interpretação jurídica (letra, sistema, história e finalidade), mas com princípios próprios. O princípio da unidade da Constituição manda ler cada norma em harmonia com as restantes, evitando contradições. O princípio da concordância prática impõe que, em caso de conflito entre bens constitucionais, se procure uma solução que preserve o máximo de cada um, sem sacrificar totalmente nenhum.',
+        'O princípio da máxima efetividade orienta para o sentido que dê maior eficácia às normas constitucionais, sobretudo de direitos fundamentais. E a interpretação conforme à Constituição obriga, quando uma lei admita vários sentidos, a escolher o que seja compatível com a Constituição, em vez de declarar a lei inconstitucional; tem, porém, limites: não pode contrariar a letra e o fim claros da lei.'
+      ]],
+      ['Direito anterior e sucessão de constituições', [
+        'Com a entrada em vigor de uma nova Constituição, o direito ordinário anterior não desaparece automaticamente. O art. 290.º da CRP (n.º 2) mantém-no, desde que não seja contrário à nova Constituição. Trata-se de uma novação: as normas anteriores passam a valer com fundamento na nova ordem.',
+        'As normas anteriores incompatíveis deixam de vigorar. Discute-se se se trata de revogação (pelo que qualquer juiz pode constatá-la) ou de inconstitucionalidade superveniente (apreciável pelo Tribunal Constitucional, com os efeitos do art. 282.º da CRP (n.º 2), que limita os efeitos à data da norma constitucional posterior). O sistema português tende a tratá-la como inconstitucionalidade superveniente, aplicando esse regime de efeitos.'
+      ]]
+    ],
+    contr: [
+      ['O poder constituinte originário é ilimitado?', [
+        'Uma posição clássica afirma que o poder constituinte, por definição, não tem limites jurídicos: é um puro facto político, que cria o Direito em vez de lhe obedecer.',
+        'A posição hoje dominante sustenta que existem limites supraconstitucionais: princípios de direito internacional imperativo (proibição do genocídio, da escravatura, da tortura) e o respeito pela dignidade da pessoa. Uma Constituição que os negasse poderia ser formalmente válida internamente, mas não seria reconhecida como legítima e violaria obrigações internacionais do Estado.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Um colega afirma que a Assembleia da República, por ser eleita pelo povo, pode alterar a Constituição sempre que quiser, por maioria absoluta. Tem razão?',
+        ['Não. A Assembleia exerce um poder de revisão, que é constituído e limitado pela própria Constituição: só pode rever de cinco em cinco anos (salvo revisão extraordinária por quatro quintos), por maioria de dois terços, respeitando os limites materiais e circunstanciais (arts. 284.º a 289.º da CRP). A rigidez é condição da supremacia constitucional.']],
+      ['Intermédio', 'Uma norma do Código Civil, em vigor desde antes de 1976, admite duas interpretações: uma que trata de forma desigual os filhos nascidos fora do casamento e outra que os equipara. Qual deve o juiz escolher?',
+        ['A interpretação conforme à Constituição obriga a escolher o sentido compatível com ela, desde que caiba na letra e no fim da norma. Como a Constituição impede que os filhos de pais não casados sejam tratados de forma desigual (art. 36.º da CRP (n.º 4)), o juiz deve adotar a interpretação que os equipara. Se a norma só admitisse o sentido discriminatório, não poderia ser aplicada (arts. 204.º e 290.º da CRP (n.º 2)).']],
+      ['Exame', 'Distinga poder constituinte originário e poder de revisão, explicando as consequências da distinção para a validade de uma lei de revisão que suprima a fiscalização da constitucionalidade.',
+        ['O poder constituinte originário cria a Constituição sem subordinação a normas positivas anteriores, embora limitado por princípios supraconstitucionais. O poder de revisão é criado pela Constituição, que fixa quem o exerce, quando, como e com que limites (arts. 284.º a 289.º da CRP).',
+          'A fiscalização da constitucionalidade é um limite material da revisão (art. 288.º da CRP (alínea l))). Uma lei de revisão que a suprimisse excederia o poder de revisão e seria inconstitucional. Só um novo poder constituinte originário, rompendo com a ordem vigente, poderia criar uma Constituição sem esse mecanismo, o que já não seria revisão, mas substituição da Constituição.']]
+    ],
+    metodo: [
+      ['Defina os conceitos usados', 'Constituição material e formal; poder originário e derivado.'],
+      ['Localize a norma constitucional', 'Arts. 3.º, 277.º, 284.º a 290.º da CRP.'],
+      ['Aplique os princípios de interpretação', 'Unidade, concordância prática, máxima efetividade, interpretação conforme.'],
+      ['Tire a consequência jurídica', 'Validade, caducidade do direito anterior, inconstitucionalidade.']
+    ],
+    sintese: [
+      'A Constituição é suprema e rígida; a supremacia é garantida pela fiscalização da constitucionalidade.',
+      'O poder constituinte originário cria; o poder de revisão altera dentro de limites.',
+      'O direito anterior a 1976 mantém-se se for compatível com a Constituição (art. 290.º da CRP).',
+      'Interpretação: unidade, concordância prática, máxima efetividade e interpretação conforme, com limites.'
+    ]
+  }
+};
+
+GUIAS.con.restr = {
+  sub: 'Restrições de direitos, liberdades e garantias: reserva de lei, autorização constitucional, proporcionalidade, generalidade, não retroatividade e conteúdo essencial; colisões de direitos; estado de sítio e de emergência.',
+  ideia: 'Os direitos fundamentais não são ilimitados, mas o Estado não os pode limitar como quer. A Constituição fixa um conjunto de requisitos cumulativos que qualquer restrição tem de cumprir e, em situações de crise grave, admite a suspensão temporária de alguns direitos, também ela rodeada de limites rigorosos.',
+  conceitos: [
+    ['Restrição', 'Intervenção legislativa que reduz, de forma geral e duradoura, o âmbito de proteção de um direito, liberdade e garantia.'],
+    ['Limite imanente', 'Limite que decorre da própria natureza do direito ou da necessidade de o harmonizar com outros bens constitucionais, mesmo sem previsão expressa.'],
+    ['Colisão de direitos', 'Situação em que o exercício de um direito por um titular choca com um direito ou bem constitucional de outro.'],
+    ['Suspensão', 'Paralisação temporária do exercício de certos direitos, apenas possível em estado de sítio ou de emergência (art. 19.º da CRP).'],
+    ['Conteúdo essencial', 'Núcleo do direito que nenhuma restrição pode atingir (art. 18.º da CRP (n.º 3)).']
+  ],
+  regime: [
+    ['Requisitos formais', 'Lei da Assembleia ou decreto-lei autorizado (art. 165.º da CRP (n.º 1, alínea b))); previsão constitucional expressa da restrição (art. 18.º da CRP (n.º 2)).'],
+    ['Requisitos materiais', 'Salvaguarda de outro direito ou interesse constitucional; proporcionalidade; generalidade e abstração; não retroatividade; respeito do conteúdo essencial (art. 18.º da CRP (n.os 2 e 3)).'],
+    ['Estado de exceção', 'Declarado pelo Presidente, ouvido o Governo e com autorização da Assembleia (arts. 19.º, 134.º e 138.º da CRP), por quinze dias renováveis.'],
+    ['Direitos insuspensíveis', 'Vida, integridade e identidade pessoal, capacidade civil, cidadania, não retroatividade da lei penal, defesa dos arguidos e liberdade de consciência e religião (art. 19.º da CRP (n.º 6)).']
+  ],
+  esquema: { tipo: 'passos', itens: [['Âmbito de proteção', 'A conduta cabe no direito invocado?'], ['Intervenção', 'A medida restringe esse direito?'], ['Forma', 'Lei da Assembleia ou decreto-lei autorizado?'], ['Previsão', 'A Constituição admite expressamente a restrição ou ela decorre de um limite imanente?'], ['Fim', 'Protege outro direito ou interesse constitucional?'], ['Proporcionalidade', 'Adequada, necessária e equilibrada?'], ['Garantias finais', 'Geral e abstrata, não retroativa, respeita o conteúdo essencial?']] },
+  exemplo: ['Uma lei proíbe todas as manifestações num raio de 1 km de qualquer edifício público, em permanência. É constitucional?', 'A medida restringe a liberdade de manifestação (art. 45.º da CRP) para proteger interesses legítimos (funcionamento das instituições, segurança). Mas uma proibição geral e permanente, que abrange praticamente todos os centros urbanos, é desnecessária e excessiva: existem meios menos lesivos, como regras de distância e de horário. Viola a proporcionalidade (art. 18.º da CRP (n.º 2)).'],
+  erros: ['Aplicar o teste da proporcionalidade sem verificar primeiro a forma (lei ou decreto-lei autorizado).', 'Confundir restrição (duradoura, por lei) com suspensão (temporária, em estado de exceção).', 'Pensar que em estado de sítio todos os direitos podem ser suspensos.'],
+  artigos: ['art. 18.º da CRP', 'art. 19.º da CRP', 'art. 138.º da CRP', 'art. 165.º da CRP'],
+  aprof: {
+    enq: [
+      'Quase todas as hipóteses práticas de direitos fundamentais terminam na mesma pergunta: esta limitação é admissível? O art. 18.º da CRP fornece o método de resposta e é, por isso, o artigo mais importante do capítulo dos direitos fundamentais para efeitos de exame.',
+      'Este tema completa o estudo dos direitos fundamentais, tratando as restrições ordinárias, os conflitos entre direitos e o regime excecional do estado de sítio e de emergência, que ganhou atualidade prática com a pandemia de 2020.'
+    ],
+    sec: [
+      ['O que é uma restrição', [
+        'Nem toda a regulação de um direito é uma restrição. Distingue-se entre normas que conformam ou regulam o exercício de um direito (por exemplo, exigir um aviso prévio para uma manifestação, para que a polícia a possa proteger) e normas que reduzem o âmbito de proteção do direito (por exemplo, proibir manifestações em certos locais).',
+        'Só as segundas estão sujeitas ao regime exigente do art. 18.º da CRP. Mas mesmo as normas de regulação, quando incidam sobre direitos, liberdades e garantias, pertencem à reserva relativa da Assembleia se forem inovadoras, e não podem, a pretexto de regular, esvaziar o direito.'
+      ]],
+      ['Requisitos formais: reserva de lei e autorização constitucional', [
+        'A restrição tem de constar de lei da Assembleia ou de decreto-lei autorizado (art. 165.º da CRP (n.º 1, alínea b))). Um regulamento ou um decreto-lei não autorizado nunca podem restringir direitos, liberdades e garantias.',
+        'Além disso, o art. 18.º da CRP (n.º 2) exige que a restrição esteja expressamente prevista na Constituição. Há direitos com reserva de restrição expressa (por exemplo, o direito de deslocação e emigração admite restrições; a inviolabilidade do domicílio admite entrada noturna nos casos previstos no art. 34.º da CRP (n.º 3)). O problema surge com direitos sem qualquer previsão de restrição, como a liberdade de expressão ou de criação artística.',
+        'A solução dominante admite, nestes casos, restrições fundadas em limites imanentes ou na necessidade de resolver colisões com outros direitos constitucionais, desde que respeitem os restantes requisitos materiais. Seria absurdo entender que a liberdade de expressão não pode ceder perante o bom nome ou a intimidade de terceiros.'
+      ]],
+      ['O princípio da proporcionalidade', [
+        'Toda a restrição tem de se ficar pelo estritamente indispensável à proteção de outro bem com relevo constitucional (art. 18.º da CRP (n.º 2)). Daqui decorre o princípio da proporcionalidade, com três testes sucessivos.',
+        'Adequação: a medida tem de ser apta a atingir o fim visado. Necessidade (ou exigibilidade): entre os meios igualmente eficazes, tem de escolher-se o menos lesivo para o direito. Proporcionalidade em sentido estrito (ou justa medida): os benefícios para o fim visado têm de compensar o sacrifício imposto ao direito.',
+        'Na resolução de hipóteses, deve aplicar os três testes pela ordem indicada, parando no primeiro que falhe. É frequente que a medida seja adequada mas falhe a necessidade, porque havia uma alternativa menos gravosa.'
+      ]],
+      ['Generalidade, não retroatividade e conteúdo essencial', [
+        'As leis restritivas têm de ser gerais e abstratas (art. 18.º da CRP (n.º 3)): proíbem-se leis restritivas dirigidas a pessoas determinadas ou a casos concretos, que seriam verdadeiros atos administrativos ou judiciais com forma de lei.',
+        'Não podem ter efeito retroativo: a restrição só vale para o futuro. E não podem diminuir a extensão e o alcance do conteúdo essencial do direito: mesmo uma restrição proporcionada não pode eliminar o núcleo do direito. Discute-se se o conteúdo essencial é um núcleo absoluto, fixo, ou relativo, que corresponde ao que resta depois da ponderação; a posição mais protetora entende-o como absoluto.'
+      ]],
+      ['Colisões de direitos', [
+        'Quando dois direitos colidem num caso concreto (por exemplo, a liberdade de imprensa e a proteção da intimidade), não há hierarquia abstrata entre eles. Aplica-se o princípio da concordância prática: procura-se a solução que realize ambos na maior medida possível, através de uma ponderação das circunstâncias do caso.',
+        'Os fatores relevantes incluem o interesse público da informação, a notoriedade da pessoa, a veracidade dos factos, o modo como foram obtidos e a gravidade da lesão. Os tribunais portugueses têm sido influenciados pela jurisprudência do Tribunal Europeu dos Direitos Humanos, que confere proteção reforçada à liberdade de expressão no debate de interesse público.'
+      ]],
+      ['Estado de sítio e estado de emergência', [
+        'A suspensão do exercício de direitos só é possível em estado de sítio ou de emergência, declarados nos casos de agressão efetiva ou iminente por forças estrangeiras, de grave ameaça ou perturbação da ordem constitucional democrática ou de calamidade pública (art. 19.º da CRP (n.os 1 e 2)). O estado de emergência corresponde a situações menos graves e só permite suspender alguns direitos (n.º 3).',
+        'A declaração cabe ao Presidente da República (art. 134.º da CRP (alínea d))), ouvido o Governo e com autorização da Assembleia ou, se esta não puder reunir, da Comissão Permanente, sujeita a confirmação (art. 138.º da CRP). Deve ser fundamentada, especificar os direitos suspensos e não pode durar mais de quinze dias, sem prejuízo de renovações (art. 19.º da CRP (n.º 5)).',
+        'Há limites absolutos: certos direitos nunca podem ser afetados (n.º 6), a declaração não pode alterar as regras de competência e funcionamento dos órgãos de soberania e regionais (n.º 7) e, enquanto vigorar, não pode haver revisão constitucional (art. 289.º da CRP) nem dissolução da Assembleia (art. 172.º da CRP).'
+      ]]
+    ],
+    contr: [
+      ['Podem restringir-se direitos sem previsão constitucional expressa?', [
+        'Uma leitura literal do art. 18.º da CRP (n.º 2) diria que não: só nos casos expressamente previstos. Esta leitura levaria, porém, a resultados inaceitáveis, como a impossibilidade de punir a difamação.',
+        'A doutrina e a jurisprudência dominantes admitem restrições não expressamente autorizadas quando sejam necessárias para proteger outros direitos ou bens constitucionais (limites imanentes ou restrições implícitas), sujeitando-as a um controlo de proporcionalidade especialmente exigente. Há quem prefira falar, nestes casos, de delimitação do âmbito do direito em vez de restrição.'
+      ]],
+      ['Medidas sanitárias fora do estado de emergência', [
+        'Durante a pandemia discutiu-se se confinamentos obrigatórios e cercas sanitárias podiam ser impostos por resolução do Conselho de Ministros ou lei comum, sem estado de emergência. Uns entenderam que privações de liberdade generalizadas são suspensões que exigem o regime do art. 19.º; outros sustentaram que eram restrições admissíveis por lei, com base na proteção da saúde. O Tribunal Constitucional veio a julgar inconstitucionais algumas medidas de confinamento obrigatório decididas sem a base legal exigida, sublinhando que a privação da liberdade não pode ser imposta por simples ato regulamentar.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Uma portaria do Ministro da Administração Interna proíbe as reuniões de mais de cinco pessoas na via pública. É válida?',
+        ['Não. Uma portaria é um regulamento e não pode restringir direitos, liberdades e garantias, matéria reservada a lei da Assembleia ou decreto-lei autorizado (art. 165.º da CRP (n.º 1, alínea b)) e art. 18.º da CRP (n.º 2)). A portaria é inconstitucional, independentemente da proporcionalidade da medida.']],
+      ['Intermédio', 'Uma lei da Assembleia proíbe aos condenados por crimes de corrupção o exercício de qualquer profissão no setor privado durante toda a vida. Aprecie.',
+        ['A lei restringe a liberdade de escolha de profissão (art. 47.º da CRP (n.º 1)), que admite restrições legais impostas pelo interesse coletivo. O fim (prevenir a corrupção) é legítimo e a medida é, em abstrato, adequada.',
+          'Falha, porém, a necessidade: uma interdição limitada a profissões relacionadas com o crime e por tempo determinado seria igualmente eficaz e muito menos lesiva. A proibição perpétua e total atinge ainda o conteúdo essencial do direito e contraria a proibição de efeitos necessários e perpétuos das penas (art. 30.º da CRP (n.os 1 e 4)). É inconstitucional.']],
+      ['Exame', 'Perante um ciberataque massivo às infraestruturas energéticas, o Presidente da República declara o estado de emergência por 30 dias, sem ouvir o Governo, suspendendo a liberdade de expressão e o direito de defesa dos arguidos acusados de participar no ataque. Analise a constitucionalidade.',
+        ['O pressuposto pode estar verificado: um ataque grave às infraestruturas pode configurar calamidade pública ou grave ameaça à ordem constitucional (art. 19.º da CRP (n.º 2)).',
+          'Há, porém, três vícios procedimentais e temporais: o Presidente não ouviu o Governo nem se refere a autorização da Assembleia (art. 138.º da CRP); e a duração excede os quinze dias permitidos (art. 19.º da CRP (n.º 5)), embora pudessem ser feitas renovações.',
+          'Quanto ao conteúdo, a suspensão do direito de defesa dos arguidos é proibida em qualquer caso (art. 19.º da CRP (n.º 6)). A suspensão da liberdade de expressão é teoricamente possível, mas tem de ser proporcionada e limitada ao estritamente necessário (n.º 4); uma suspensão total dificilmente passaria esse teste. A declaração é inconstitucional.']]
+    ],
+    metodo: [
+      ['Identifique o direito e a intervenção', 'Há restrição, regulação ou suspensão?'],
+      ['Verifique a forma', 'Lei da Assembleia ou decreto-lei autorizado (art. 165.º da CRP).'],
+      ['Verifique a autorização constitucional', 'Previsão expressa ou limite imanente/colisão.'],
+      ['Aplique a proporcionalidade', 'Adequação, necessidade, proporcionalidade em sentido estrito, por esta ordem.'],
+      ['Verifique as garantias finais', 'Generalidade, não retroatividade, conteúdo essencial (art. 18.º da CRP (n.º 3)).'],
+      ['Em estado de exceção', 'Pressupostos, procedimento, duração, direitos insuspensíveis (arts. 19.º e 138.º da CRP).']
+    ],
+    sintese: [
+      'Restrições: lei ou decreto-lei autorizado; previsão constitucional; fim constitucional; proporcionalidade; generalidade; não retroatividade; conteúdo essencial.',
+      'Proporcionalidade: adequação, necessidade e justa medida.',
+      'Colisões resolvem-se por concordância prática e ponderação no caso concreto.',
+      'Suspensão só em estado de sítio ou de emergência, por 15 dias renováveis, declarado pelo Presidente com audição do Governo e autorização da Assembleia.',
+      'Direitos insuspensíveis: art. 19.º da CRP (n.º 6).'
+    ]
+  }
+};
+
+GUIAS.con.social = {
+  sub: 'Direitos económicos, sociais e culturais: estrutura, regime, margem do legislador, reserva do possível, mínimo de existência condigna, proibição do retrocesso e inconstitucionalidade por omissão.',
+  ideia: 'Os direitos sociais (saúde, segurança social, habitação, educação, trabalho) exigem do Estado prestações e políticas públicas. São verdadeiros direitos constitucionais, mas a forma e a medida da sua realização dependem de opções do legislador e dos recursos disponíveis, o que lhes dá um regime diferente do dos direitos, liberdades e garantias.',
+  conceitos: [
+    ['Direito a prestações', 'Direito a que o Estado faça algo (preste cuidados de saúde, pague pensões, crie escolas), por oposição a direitos de defesa, que exigem sobretudo abstenção.'],
+    ['Reserva do possível', 'Ideia de que a realização dos direitos sociais está condicionada pelos recursos financeiros disponíveis.'],
+    ['Mínimo de existência condigna', 'Conteúdo mínimo dos direitos sociais, ligado à dignidade da pessoa, que o Estado não pode deixar de garantir.'],
+    ['Proibição do retrocesso social', 'Tese segundo a qual, uma vez concretizado um direito social pela lei, o legislador não o pode eliminar ou reduzir arbitrariamente.'],
+    ['Norma programática', 'Norma que impõe ao Estado fins e tarefas, sem definir o modo concreto da sua realização.']
+  ],
+  regime: [
+    ['Catálogo', 'Arts. 58.º a 79.º da CRP: trabalho, segurança social, saúde, habitação, ambiente, família, educação e cultura, entre outros.'],
+    ['Tarefas do Estado', 'Promover a efetivação dos direitos económicos, sociais, culturais e ambientais (art. 9.º da CRP (alínea d))) e as incumbências prioritárias do art. 81.º da CRP.'],
+    ['Reserva de lei', 'As bases da segurança social e do serviço nacional de saúde são reserva relativa da Assembleia (art. 165.º da CRP (n.º 1, alínea f))).'],
+    ['Garantia contra omissões', 'A falta das medidas legislativas necessárias pode gerar inconstitucionalidade por omissão (art. 283.º da CRP).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['', 'Direitos, liberdades e garantias', 'Direitos sociais'], linhas: [['Estrutura', 'Sobretudo defesa contra o Estado', 'Sobretudo prestações do Estado'], ['Aplicabilidade', 'Direta (art. 18.º da CRP)', 'Dependente, em regra, de lei e recursos'], ['Margem do legislador', 'Reduzida', 'Ampla'], ['Proteção contra a revisão', 'Limite material expresso', 'Apenas os direitos dos trabalhadores (art. 288.º, alínea e))'], ['Controlo judicial', 'Intenso (proporcionalidade)', 'Mais contido (conteúdo mínimo, igualdade, confiança)']] },
+  exemplo: ['O Governo decide aumentar as taxas moderadoras do serviço nacional de saúde. Viola o direito à saúde?', 'Não necessariamente. O serviço nacional de saúde deve ser tendencialmente gratuito, tendo em conta as condições económicas dos cidadãos (art. 64.º da CRP (n.º 2, alínea a))). Taxas moderadoras são admissíveis desde que não impeçam o acesso a quem não as possa pagar, devendo prever isenções para os mais carenciados.'],
+  erros: ['Tratar os direitos sociais como meras promessas sem valor jurídico.', 'Aplicar-lhes automaticamente o regime do art. 18.º da CRP.', 'Afirmar que a proibição do retrocesso impede qualquer redução de prestações.'],
+  artigos: ['art. 9.º da CRP', 'art. 59.º da CRP', 'art. 63.º da CRP', 'art. 64.º da CRP', 'art. 65.º da CRP', 'art. 283.º da CRP'],
+  aprof: {
+    enq: [
+      'A Constituição de 1976 é das mais generosas da Europa em matéria de direitos sociais. Consagra-os como direitos fundamentais, e não apenas como objetivos políticos, e associa-lhes um conjunto de incumbências do Estado. Mas a sua realização depende sempre da lei e do orçamento.',
+      'O tema ganhou enorme relevância prática durante a crise financeira de 2011-2014, quando o Tribunal Constitucional teve de apreciar cortes de salários, pensões e prestações. As perguntas de exame tendem a girar à volta de saber até onde pode o legislador reduzir direitos sociais já concretizados.'
+    ],
+    sec: [
+      ['Estrutura dos direitos sociais', [
+        'Os direitos sociais são predominantemente direitos a prestações: exigem que o Estado crie serviços, pague prestações ou regule relações. Mas têm também uma dimensão negativa, de defesa: o direito à saúde protege contra intervenções do Estado que a prejudiquem, e o direito à habitação contra despejos arbitrários pelo próprio Estado.',
+        'Cada direito social combina normalmente um direito subjetivo (por exemplo, todos têm direito à proteção da saúde) com imposições ao legislador (o Estado deve criar um serviço nacional de saúde universal e geral, art. 64.º da CRP (n.º 2)).'
+      ]],
+      ['Regime: o que vale para os direitos sociais', [
+        'Os direitos sociais não beneficiam, em regra, do regime do art. 18.º da CRP, que se dirige aos direitos, liberdades e garantias (salvo quando tenham natureza análoga, art. 17.º da CRP). Isto significa que não são, em princípio, diretamente aplicáveis: o cidadão não pode, por exemplo, exigir em tribunal uma casa ao Estado com base apenas no art. 65.º da CRP.',
+        'Mas os direitos sociais vinculam o legislador, que tem o dever de os concretizar; servem de critério de interpretação das leis; podem fundar inconstitucionalidade por omissão (art. 283.º da CRP); e são protegidos pelos princípios gerais, sobretudo igualdade, proteção da confiança e proporcionalidade, quando o legislador os regula ou reduz.'
+      ]],
+      ['Margem do legislador e reserva do possível', [
+        'A Constituição define os fins, mas deixa ao legislador democrático a escolha dos meios, do ritmo e da medida da realização dos direitos sociais. Esta margem é justificada pela legitimidade democrática da Assembleia e pela escassez de recursos, que obriga a escolhas entre necessidades concorrentes.',
+        'A chamada reserva do possível não é, porém, uma carta branca. O Estado tem de demonstrar que fez o que podia com os recursos disponíveis, de forma igualitária e sem atingir o conteúdo mínimo dos direitos.'
+      ]],
+      ['O mínimo de existência condigna', [
+        'Da conjugação da dignidade da pessoa humana (art. 1.º da CRP) com os direitos sociais retira-se uma garantia de mínimo de existência condigna. Este mínimo é diretamente exigível e funciona como limite para o legislador e para outros poderes.',
+        'O Tribunal Constitucional tem-no aplicado, por exemplo, para considerar inconstitucionais normas que permitiam a penhora de rendimentos de tal modo que o devedor ficava abaixo do nível do salário mínimo ou do rendimento social de inserção, e para exigir que as prestações de último recurso garantam efetivamente a subsistência.'
+      ]],
+      ['A proibição do retrocesso social', [
+        'A tese da proibição do retrocesso sustenta que, uma vez concretizado por lei um direito social, essa concretização passa a integrar o próprio direito, ficando o legislador impedido de a eliminar sem alternativas.',
+        'Na versão forte, impediria qualquer redução de prestações já atribuídas. Esta versão é hoje minoritária, por paralisar o legislador e ignorar mudanças das circunstâncias. A versão moderada, que tem prevalecido, admite reduções, mas proíbe a eliminação pura e simples do conteúdo mínimo já concretizado e exige que as reduções respeitem a igualdade, a confiança e a proporcionalidade.'
+      ]],
+      ['Os direitos dos trabalhadores', [
+        'Os direitos dos trabalhadores estão divididos na Constituição. Os do capítulo III do Título II (segurança no emprego, comissões de trabalhadores, liberdade sindical, greve, arts. 53.º a 57.º da CRP) são direitos, liberdades e garantias, com regime reforçado. Os do Título III (direito ao trabalho e direitos na prestação do trabalho, arts. 58.º e 59.º da CRP) são direitos sociais, embora alguns tenham natureza análoga.',
+        'Os direitos dos trabalhadores, das comissões de trabalhadores e das associações sindicais são ainda um limite material da revisão (art. 288.º da CRP (alínea e))).'
+      ]]
+    ],
+    contr: [
+      ['Os cortes de pensões violam a proibição do retrocesso?', [
+        'Os defensores de uma proteção forte argumentam que as pensões resultam de contribuições pagas ao longo de uma vida e que a sua redução atinge expectativas legítimas e o mínimo de que os pensionistas dependem.',
+        'Os defensores de uma margem ampla do legislador lembram que o sistema de segurança social assenta na solidariedade entre gerações e que, em situação de crise, a sua sustentabilidade pode exigir ajustamentos. A jurisprudência constitucional tem exigido que as reduções sejam excecionais, transitórias, proporcionadas e repartidas com equidade, tendo invalidado medidas que impunham sacrifícios desiguais a pensionistas e trabalhadores públicos.'
+      ]],
+      ['Pode um tribunal condenar o Estado a realizar uma prestação social não prevista na lei?', [
+        'A posição dominante responde negativamente, salvo quanto ao mínimo de existência condigna: fora desse núcleo, decidir que prestações criar e como financiá-las é tarefa do legislador. Outros defendem um papel mais ativo dos tribunais quando a omissão do legislador seja manifesta e prolongada, citando experiências de outros ordenamentos.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Um cidadão sem casa pede ao tribunal que condene o Estado a atribuir-lhe uma habitação, com fundamento apenas no art. 65.º da CRP. Terá sucesso?',
+        ['Em princípio, não. O direito à habitação é um direito social cuja realização depende de políticas públicas e da lei (art. 65.º da CRP (n.º 2)). Não confere, por si só, um direito subjetivo a uma casa determinada. O cidadão poderá invocar as leis que concretizam esse direito (por exemplo, programas de habitação social) e, em situações extremas, a garantia do mínimo de existência condigna.']],
+      ['Intermédio', 'Uma lei permite penhorar todo o rendimento de um devedor que recebe uma pensão de 450 euros, para pagar dívidas ao fisco. É constitucional?',
+        ['Não. A penhora total de um rendimento tão baixo priva o devedor dos meios indispensáveis à sua subsistência, violando o mínimo de existência condigna, que decorre da dignidade da pessoa humana (art. 1.º da CRP) e do direito à segurança social (art. 63.º da CRP). O legislador pode permitir penhoras, mas tem de salvaguardar um montante impenhorável compatível com uma vida digna.']],
+      ['Exame', 'Para reduzir o défice, uma lei reduz em 20% todas as pensões acima de 600 euros, por tempo indeterminado, sem alterar quaisquer outros rendimentos ou impostos. Aprecie a constitucionalidade.',
+        ['Está em causa o direito à segurança social (art. 63.º da CRP), direito social. O legislador tem margem para ajustar o sistema, e o fim (consolidação orçamental) é legítimo; a proibição do retrocesso, na versão moderada, não impede reduções.',
+          'Contudo, a medida deve respeitar a proteção da confiança (art. 2.º da CRP): os pensionistas organizaram a sua vida com base nas pensões fixadas, frequentemente sem possibilidade de alternativas, e a redução é duradoura e significativa.',
+          'Deve ainda respeitar a igualdade e a proporcionalidade: o sacrifício recai apenas sobre os pensionistas, sem medidas equivalentes para outros rendimentos de nível semelhante, o que traduz uma repartição desigual dos encargos públicos. Por fim, sendo por tempo indeterminado, não tem natureza transitória. A medida é, por isso, inconstitucional.']]
+    ],
+    metodo: [
+      ['Identifique o direito social', 'Com o artigo respetivo (arts. 58.º a 79.º da CRP).'],
+      ['Verifique se tem natureza análoga', 'Se sim, aplica-se o art. 18.º da CRP (art. 17.º da CRP).'],
+      ['Reconheça a margem do legislador', 'Mas verifique o conteúdo mínimo.'],
+      ['Aplique os princípios gerais', 'Igualdade, proteção da confiança, proporcionalidade.'],
+      ['Considere o retrocesso', 'Versão moderada: redução admissível, eliminação do mínimo não.'],
+      ['Se houver inércia do legislador', 'Inconstitucionalidade por omissão (art. 283.º da CRP).']
+    ],
+    sintese: [
+      'Os direitos sociais são direitos a prestações, dependentes de lei e recursos.',
+      'Não têm, em regra, aplicabilidade direta, mas vinculam o legislador.',
+      'O mínimo de existência condigna é diretamente protegido.',
+      'Proibição do retrocesso: admite reduções proporcionadas, iguais e não arbitrárias.',
+      'Reduções de prestações são controladas sobretudo pela igualdade, confiança e proporcionalidade.'
+    ]
+  }
+};
+
+/* Matéria aprofundada — Direito Constitucional (4): sistema de governo; direito internacional e da União na Constituição; referendo. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.con = GUIAS.con || {};
+
+GUIAS.con.sistgov = {
+  sub: 'Sistema de governo semipresidencial: formação do Governo, programa, moções de confiança e de censura, demissão, dissolução da Assembleia e equilíbrio entre Presidente, Assembleia e Governo.',
+  ideia: 'O sistema de governo português combina elementos parlamentares e presidenciais: o Governo depende da confiança da Assembleia, mas o Presidente, eleito diretamente pelo povo, nomeia o Primeiro-Ministro, pode dissolver a Assembleia e, em casos excecionais, demitir o Governo. Por isso é qualificado, na maioria das vezes, como semipresidencial.',
+  conceitos: [
+    ['Responsabilidade política', 'Dever do Governo de responder perante outro órgão, que o pode fazer cair. O Governo responde perante o Presidente e perante a Assembleia (art. 190.º da CRP).'],
+    ['Moção de rejeição', 'Proposta de rejeição do programa do Governo, que provoca a sua demissão se for aprovada por maioria absoluta dos deputados (art. 192.º da CRP).'],
+    ['Moção de confiança', 'Iniciativa do Governo pedindo à Assembleia que aprove a sua política; a não aprovação demite o Governo (arts. 193.º e 195.º da CRP).'],
+    ['Moção de censura', 'Iniciativa de deputados para fazer cair o Governo; exige maioria absoluta para provocar a demissão (arts. 194.º e 195.º da CRP).'],
+    ['Dissolução', 'Poder do Presidente de pôr termo antecipado à legislatura, convocando eleições (arts. 133.º e 172.º da CRP).']
+  ],
+  regime: [
+    ['Formação', 'O Presidente nomeia o Primeiro-Ministro ouvidos os partidos e tendo em conta os resultados eleitorais; os restantes membros sob proposta deste (art. 187.º da CRP).'],
+    ['Programa', 'Apresentado à Assembleia em dez dias; pode ser rejeitado por maioria absoluta (art. 192.º da CRP).'],
+    ['Demissão', 'Causas do art. 195.º da CRP (n.º 1); o Presidente só pode demitir o Governo para assegurar o regular funcionamento das instituições, ouvido o Conselho de Estado (n.º 2).'],
+    ['Dissolução', 'Proibida nos seis meses após a eleição da Assembleia, no último semestre do mandato presidencial e em estado de exceção; sob pena de inexistência (art. 172.º da CRP).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Mecanismo', 'Quem desencadeia', 'Maioria', 'Efeito'], linhas: [['Rejeição do programa', 'Grupo parlamentar', 'Maioria absoluta', 'Demissão do Governo'], ['Moção de confiança', 'Governo', 'Basta não ser aprovada', 'Demissão se não aprovada'], ['Moção de censura', '1/4 dos deputados ou grupo parlamentar', 'Maioria absoluta', 'Demissão se aprovada'], ['Dissolução', 'Presidente', '—', 'Eleições legislativas'], ['Demissão pelo Presidente', 'Presidente', '—', 'Só para o regular funcionamento das instituições']] },
+  exemplo: ['Uma moção de censura obteve 110 votos a favor, 100 contra e 20 abstenções, numa Assembleia com 230 deputados. O Governo cai?', 'Não. A demissão exige aprovação por maioria absoluta dos deputados em efetividade de funções (art. 195.º da CRP (n.º 1, alínea f))), ou seja, 116 votos. Com 110, a moção não produz a demissão, e os seus signatários não podem apresentar outra na mesma sessão legislativa (art. 194.º da CRP (n.º 3)).'],
+  erros: ['Confundir moção de confiança (do Governo) com moção de censura (dos deputados).', 'Esquecer que a rejeição do programa e a censura exigem maioria absoluta dos deputados em efetividade de funções.', 'Pensar que o Presidente pode demitir livremente o Governo.'],
+  artigos: ['art. 133.º da CRP', 'art. 172.º da CRP', 'art. 187.º da CRP', 'art. 190.º da CRP', 'art. 192.º da CRP', 'art. 194.º da CRP', 'art. 195.º da CRP'],
+  aprof: {
+    enq: [
+      'O sistema de governo é o modo como se relacionam os órgãos de soberania com funções políticas: quem forma o Governo, perante quem responde e como pode ser afastado. A Constituição de 1976 desenhou um sistema original, que evoluiu com as revisões: em 1982, o Governo deixou de responder politicamente perante o Presidente nos mesmos termos e os poderes presidenciais foram moderados.',
+      'Nos exames, este tema aparece em hipóteses de crise política: moções, demissões, dissoluções, Governos minoritários. O segredo é dominar os números (maiorias, prazos) e as proibições temporais.'
+    ],
+    sec: [
+      ['Classificação do sistema', [
+        'Os sistemas de governo clássicos são o parlamentar (o Governo depende da confiança do Parlamento, e o chefe de Estado tem funções sobretudo simbólicas), o presidencial (o Presidente, eleito diretamente, é chefe do Governo e não depende do Parlamento) e o semipresidencial (Presidente eleito diretamente, com poderes próprios relevantes, e um Governo que depende do Parlamento).',
+        'O sistema português é normalmente qualificado como semipresidencial, pela legitimidade direta do Presidente e pelos seus poderes de dissolução, veto e, excecionalmente, de demissão do Governo. Há quem prefira chamar-lhe sistema parlamentar racionalizado com Presidente forte, sublinhando que, desde 1982, o Governo depende sobretudo da Assembleia.'
+      ]],
+      ['Formação do Governo', [
+        'Depois das eleições legislativas, o Presidente ouve os partidos representados na Assembleia e nomeia o Primeiro-Ministro tendo em conta os resultados eleitorais (art. 187.º da CRP (n.º 1)). Não é obrigado a nomear o líder do partido mais votado: deve nomear quem tenha condições de obter, ou pelo menos de não ver rejeitado, o apoio parlamentar.',
+        'Os restantes membros do Governo são nomeados sob proposta do Primeiro-Ministro (n.º 2). As funções iniciam-se com a posse (art. 186.º da CRP). Até à apreciação do programa, o Governo limita-se à prática dos atos estritamente necessários à gestão dos negócios públicos (art. 186.º da CRP (n.º 5)).'
+      ]],
+      ['O programa e a confiança parlamentar', [
+        'O programa é apresentado à Assembleia no prazo máximo de dez dias após a nomeação do Primeiro-Ministro (art. 192.º da CRP (n.º 1)). O debate não pode exceder três dias; qualquer grupo parlamentar pode propor a sua rejeição, e o Governo pode pedir um voto de confiança (n.º 3).',
+        'A rejeição exige maioria absoluta dos deputados em efetividade de funções (n.º 4). Isto significa que não é preciso uma investidura positiva: basta que não haja uma maioria contra. É o que permite a existência de Governos minoritários, que sobrevivem enquanto a oposição não se unir para os derrubar.'
+      ]],
+      ['Moções de confiança e de censura', [
+        'O Governo pode pedir à Assembleia um voto de confiança sobre uma declaração de política geral ou assunto relevante (art. 193.º da CRP). A deliberação cabe ao Conselho de Ministros (art. 200.º da CRP (n.º 1, alínea b))). Se a confiança não for aprovada (bastando, para isso, a maioria simples dos votos), o Governo é demitido (art. 195.º da CRP (n.º 1, alínea e))).',
+        'A moção de censura pode ser apresentada por um quarto dos deputados ou por qualquer grupo parlamentar (art. 194.º da CRP (n.º 1)), só é apreciada 48 horas depois e o debate não excede três dias (n.º 2). Provoca a demissão se for aprovada por maioria absoluta dos deputados em efetividade de funções (art. 195.º da CRP (n.º 1, alínea f))). Se for rejeitada, os signatários não podem apresentar outra na mesma sessão legislativa (art. 194.º da CRP (n.º 3)).'
+      ]],
+      ['Demissão do Governo', [
+        'O art. 195.º da CRP (n.º 1) enumera as causas de demissão: início de nova legislatura, aceitação pelo Presidente do pedido de demissão do Primeiro-Ministro, morte ou impossibilidade física duradoura deste, rejeição do programa, não aprovação de moção de confiança e aprovação de moção de censura por maioria absoluta.',
+        'O Presidente pode ainda demitir o Governo, mas apenas quando tal se torne necessário para assegurar o regular funcionamento das instituições democráticas, ouvido o Conselho de Estado (n.º 2). É um poder excecional, sujeito a um pressuposto exigente: não basta a discordância política.',
+        'O Governo demitido mantém-se em funções até à posse do novo, mas limitado à gestão corrente (art. 186.º da CRP (n.º 5)); as suas propostas de lei caducam (art. 167.º da CRP (n.º 6)) e as autorizações legislativas que lhe foram concedidas também (art. 165.º da CRP (n.º 4)).'
+      ]],
+      ['Dissolução da Assembleia', [
+        'O Presidente pode dissolver a Assembleia, ouvidos os partidos nela representados e o Conselho de Estado (art. 133.º da CRP (alínea e))). É um poder próprio, sem necessidade de referenda nem de proposta do Governo, e tem sido usado para resolver crises políticas, mesmo havendo maioria parlamentar.',
+        'Há limites temporais estritos: não pode haver dissolução nos seis meses posteriores à eleição da Assembleia, no último semestre do mandato do Presidente nem durante o estado de sítio ou de emergência (art. 172.º da CRP (n.º 1)). A violação determina a inexistência jurídica do decreto de dissolução (n.º 2). Dissolvida a Assembleia, os deputados mantêm o mandato e a Comissão Permanente continua em funções até à primeira reunião após as eleições (n.º 3).'
+      ]]
+    ],
+    contr: [
+      ['Que limites tem o poder presidencial de dissolução?', [
+        'Fora dos limites temporais do art. 172.º da CRP, a Constituição não exige fundamento específico. Uns entendem que a dissolução é um poder livre, de natureza política, controlável apenas pelos eleitores. Outros sustentam que deve ser usada como instrumento de último recurso para resolver crises e garantir o regular funcionamento das instituições, e que a sua utilização contra uma maioria estável seria uma distorção do sistema. A prática portuguesa mostra dissoluções em contextos muito variados, incluindo com Governos de maioria.'
+      ]],
+      ['O Presidente pode recusar a nomeação do Primeiro-Ministro indicado pelo partido mais votado?', [
+        'A letra do art. 187.º da CRP manda ter em conta os resultados eleitorais, mas não impõe um nome. A interpretação dominante entende que o Presidente deve nomear quem tenha viabilidade parlamentar: se uma coligação de partidos que não venceu as eleições demonstrar que dispõe de maioria absoluta, pode ser essa a solução adequada, como a prática política portuguesa já demonstrou.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'A Assembleia foi eleita a 10 de março. Em julho, perante uma crise, o Presidente quer dissolvê-la. Pode?',
+        ['Não. A Assembleia não pode ser dissolvida nos seis meses posteriores à sua eleição (art. 172.º da CRP (n.º 1)), ou seja, antes de 10 de setembro. Um decreto de dissolução em julho seria juridicamente inexistente (n.º 2).']],
+      ['Intermédio', 'Um Governo minoritário apresenta uma moção de confiança. Votam a favor 100 deputados, contra 105, e abstêm-se 25. Qual a consequência?',
+        ['A moção de confiança não foi aprovada, pois teve mais votos contra do que a favor (as abstenções não contam para o apuramento da maioria, art. 116.º da CRP (n.º 3)). A não aprovação implica a demissão do Governo (art. 195.º da CRP (n.º 1, alínea e))). Ao contrário da censura, não é necessária maioria absoluta contra o Governo: o risco está do lado de quem pede a confiança.']],
+      ['Exame', 'Em maio do último ano do seu mandato (que termina em março do ano seguinte), o Presidente da República, insatisfeito com a política económica, demite o Governo, que dispõe de maioria absoluta, sem ouvir ninguém, e anuncia que vai dissolver a Assembleia em outubro. Aprecie.',
+        ['Quanto à demissão: o Presidente só pode demitir o Governo quando tal se torne necessário para assegurar o regular funcionamento das instituições democráticas, ouvido o Conselho de Estado (art. 195.º da CRP (n.º 2)). A discordância com a política económica de um Governo com maioria absoluta não preenche esse pressuposto, e a falta de audição do Conselho de Estado é um vício procedimental. A demissão é inconstitucional.',
+          'Quanto à dissolução em outubro: o mandato presidencial termina em março, pelo que outubro já está dentro do último semestre do mandato (a partir de setembro). A dissolução é proibida nesse período (art. 172.º da CRP (n.º 1)) e o respetivo decreto seria juridicamente inexistente (n.º 2). Além disso, exigiria a audição dos partidos e do Conselho de Estado (art. 133.º da CRP (alínea e))).']]
+    ],
+    metodo: [
+      ['Situe a crise no calendário', 'Data das eleições, fim do mandato presidencial, estados de exceção.'],
+      ['Identifique o mecanismo', 'Rejeição do programa, confiança, censura, demissão, dissolução.'],
+      ['Verifique quem o desencadeia', 'Governo, deputados, grupo parlamentar, Presidente.'],
+      ['Faça as contas', 'Maioria absoluta dos deputados em efetividade de funções ou maioria simples.'],
+      ['Verifique audições obrigatórias', 'Partidos, Conselho de Estado.'],
+      ['Conclua sobre o efeito', 'Demissão, inexistência, caducidade de propostas e autorizações.']
+    ],
+    sintese: [
+      'Sistema semipresidencial: Presidente eleito diretamente com poderes próprios; Governo dependente da Assembleia.',
+      'Programa: rejeição por maioria absoluta; não há investidura positiva.',
+      'Confiança: a não aprovação demite. Censura: só demite com maioria absoluta.',
+      'O Presidente só demite o Governo para assegurar o regular funcionamento das instituições, ouvido o Conselho de Estado.',
+      'Dissolução proibida nos seis meses após a eleição, no último semestre do mandato presidencial e em estado de exceção (art. 172.º da CRP).'
+    ]
+  }
+};
+
+GUIAS.con.intue = {
+  sub: 'Relações entre o direito internacional, o direito da União Europeia e a Constituição: receção do direito internacional geral e convencional, aprovação e ratificação de tratados, hierarquia e primado do direito da União.',
+  ideia: 'Portugal não é uma ilha jurídica: o direito internacional e o direito da União Europeia aplicam-se na ordem interna nos termos definidos pelo art. 8.º da CRP. A Constituição regula como essas normas entram, que lugar ocupam na hierarquia e que limites a própria Constituição lhes impõe.',
+  conceitos: [
+    ['Receção automática', 'Modo de incorporação do direito internacional geral ou comum, que faz parte do direito português sem necessidade de qualquer ato interno (art. 8.º da CRP (n.º 1)).'],
+    ['Receção condicionada', 'Modo de incorporação das convenções internacionais, que só vigoram internamente após ratificação ou aprovação e publicação (art. 8.º da CRP (n.º 2)).'],
+    ['Aplicabilidade direta', 'Capacidade de certas normas internacionais ou europeias produzirem efeitos internos sem necessidade de transposição.'],
+    ['Primado do direito da União', 'Prevalência das normas da União sobre o direito interno incompatível, nos termos definidos pelo próprio direito da União (art. 8.º da CRP (n.º 4)).'],
+    ['Cláusula europeia', 'Norma que autoriza a participação de Portugal na construção europeia e a partilha do exercício de poderes (art. 7.º da CRP (n.º 6)).']
+  ],
+  regime: [
+    ['Aprovação de tratados', 'A Assembleia aprova os tratados mais importantes (art. 161.º da CRP (alínea i))); o Governo aprova os restantes acordos (art. 197.º da CRP (n.º 1, alínea c))).'],
+    ['Ratificação', 'O Presidente ratifica os tratados depois de aprovados (art. 135.º da CRP (alínea b))), podendo antes pedir a fiscalização preventiva (art. 278.º da CRP (n.º 1)).'],
+    ['Tratados e Constituição', 'Os tratados estão sujeitos à Constituição (art. 277.º da CRP), com o regime especial do n.º 2 para inconstitucionalidades orgânicas ou formais.'],
+    ['Transposição de diretivas', 'Faz-se por lei, decreto-lei ou decreto legislativo regional (art. 112.º da CRP (n.º 8)).']
+  ],
+  esquema: { tipo: 'tabela', cab: ['Fonte', 'Como entra', 'Posição'], linhas: [['Direito internacional geral (costume, princípios gerais)', 'Automaticamente (art. 8.º, n.º 1)', 'Acima da lei; normas imperativas com valor reforçado'], ['Convenções internacionais', 'Ratificação/aprovação e publicação (art. 8.º, n.º 2)', 'Abaixo da Constituição, acima da lei ordinária'], ['Atos de organizações internacionais', 'Diretamente, se o tratado constitutivo o prever (art. 8.º, n.º 3)', 'Como o tratado de base'], ['Direito da União Europeia', 'Nos termos do direito da União (art. 8.º, n.º 4)', 'Primado sobre o direito interno, com o limite dos princípios fundamentais do Estado de direito democrático']] },
+  exemplo: ['Um decreto-lei posterior contraria uma convenção internacional ratificada por Portugal. Qual prevalece?', 'A doutrina e a jurisprudência dominantes atribuem às convenções valor infraconstitucional mas supralegal, deduzido do art. 8.º da CRP (n.º 2): as normas convencionais vigoram enquanto vincularem internacionalmente o Estado, o que um ato legislativo interno não pode afastar. Prevalece a convenção.'],
+  erros: ['Pensar que os tratados prevalecem sobre a Constituição.', 'Confundir aprovação (pela Assembleia ou pelo Governo) com ratificação (pelo Presidente).', 'Ignorar o limite dos princípios fundamentais do Estado de direito democrático no art. 8.º da CRP (n.º 4).'],
+  artigos: ['art. 7.º da CRP', 'art. 8.º da CRP', 'art. 161.º da CRP', 'art. 135.º da CRP', 'art. 277.º da CRP', 'art. 112.º da CRP'],
+  aprof: {
+    enq: [
+      'O art. 8.º da CRP é uma das normas mais densas da Constituição: em quatro números, define o regime de receção do direito internacional geral, das convenções, dos atos de organizações internacionais e do direito da União Europeia. A sua compreensão é essencial também para as disciplinas de Direito Internacional Público e de Direito da União Europeia.',
+      'As perguntas típicas são: esta norma internacional vigora em Portugal? Prevalece sobre uma lei interna contrária? E pode ser fiscalizada pelo Tribunal Constitucional?'
+    ],
+    sec: [
+      ['Direito internacional geral ou comum', [
+        'O costume internacional e os princípios gerais reconhecidos pelos Estados integram, sem mais, o direito português (art. 8.º da CRP (n.º 1)). A receção é automática e plena: não é necessário qualquer ato interno, e os tribunais devem aplicá-las.',
+        'Quanto à hierarquia, entende-se que estas normas prevalecem sobre a lei ordinária; e as normas imperativas de direito internacional (ius cogens), como a proibição do genocídio ou da tortura, têm um valor que alguns consideram mesmo supraconstitucional.'
+      ]],
+      ['Convenções internacionais: aprovação, ratificação e vigência', [
+        'As convenções vigoram na ordem interna depois de regularmente ratificadas ou aprovadas e publicadas, e só durante o tempo em que obriguem Portugal perante os outros Estados (art. 8.º da CRP (n.º 2)). O procedimento passa por várias fases: negociação e assinatura pelo Governo (art. 197.º da CRP (n.º 1, alínea b))); aprovação pela Assembleia (tratados em matérias importantes, art. 161.º da CRP (alínea i))) ou pelo Governo (restantes acordos); ratificação ou assinatura do decreto de aprovação pelo Presidente; e publicação.',
+        'Os tratados solenes exigem ratificação pelo Presidente (art. 135.º da CRP (alínea b))), que pode recusá-la. Os acordos em forma simplificada são aprovados e o respetivo decreto assinado pelo Presidente. Em ambos os casos, o Presidente pode pedir a fiscalização preventiva da constitucionalidade (art. 278.º da CRP (n.º 1)).'
+      ]],
+      ['Hierarquia das convenções', [
+        'As convenções estão abaixo da Constituição: podem ser fiscalizadas pelo Tribunal Constitucional (art. 277.º da CRP) e, se uma norma for julgada inconstitucional em fiscalização preventiva, o tratado só pode ser ratificado se a Assembleia o aprovar por maioria de dois terços dos presentes, superior à maioria absoluta (art. 279.º da CRP (n.º 4)).',
+        'Mas estão acima da lei ordinária. O fundamento mais aceite é o próprio art. 8.º da CRP (n.º 2): se as convenções vigoram enquanto vincularem internacionalmente o Estado, uma lei interna posterior não as pode revogar, sob pena de o Estado incorrer em responsabilidade internacional. Uma lei contrária a uma convenção é, por isso, inválida ou, pelo menos, inaplicável.',
+        'O regime do art. 277.º da CRP (n.º 2) acrescenta um traço de favor ao direito convencional: a inconstitucionalidade orgânica ou formal de um tratado regularmente ratificado não impede a sua aplicação, desde que aplicado pela outra parte, salvo violação de disposição fundamental.'
+      ]],
+      ['Atos de organizações internacionais', [
+        'Os atos normativos de organizações internacionais a que Portugal pertence aplicam-se internamente sem mediação, desde que o tratado constitutivo o estabeleça (art. 8.º da CRP (n.º 3)). Por exemplo, as resoluções vinculativas do Conselho de Segurança das Nações Unidas são aplicáveis em Portugal, ainda que a sua execução possa exigir medidas internas.'
+      ]],
+      ['O direito da União Europeia e o primado', [
+        'As disposições dos tratados da União e as normas das suas instituições aplicam-se internamente na medida e nos termos fixados pela própria ordem jurídica da União, desde que fiquem salvaguardados os princípios estruturantes do Estado de direito democrático (art. 8.º da CRP (n.º 4)). Esta fórmula, introduzida em 2004, reconhece o primado do direito da União, tal como desenvolvido pelo Tribunal de Justiça, incluindo sobre normas internas posteriores.',
+        'Os regulamentos europeus são diretamente aplicáveis; as diretivas precisam de transposição, que se faz por lei, decreto-lei ou decreto legislativo regional (art. 112.º da CRP (n.º 8)), mas podem ter efeito direto vertical quando não transpostas no prazo, se forem claras, precisas e incondicionais.',
+        'A Constituição autoriza ainda Portugal a convencionar o exercício em comum ou em cooperação dos poderes necessários à construção europeia (art. 7.º da CRP (n.º 6)), com reciprocidade, subsidiariedade e salvaguarda dos princípios estruturantes do Estado de direito democrático.'
+      ]],
+      ['O limite dos princípios fundamentais', [
+        'A ressalva final do art. 8.º da CRP (n.º 4) funciona como contralimite: o primado do direito da União não abrange normas europeias que violem os princípios fundamentais do Estado de direito democrático. Trata-se de um núcleo de identidade constitucional, próximo dos limites materiais da revisão, que o Estado português não alienou.',
+        'Na prática, os conflitos são raros, porque a própria União está vinculada a respeitar os direitos fundamentais (Carta dos Direitos Fundamentais e art. 6.º do TUE) e a identidade constitucional dos Estados-Membros (art. 4.º do TUE (n.º 2)).'
+      ]]
+    ],
+    contr: [
+      ['O direito da União prevalece sobre a própria Constituição?', [
+        'Na perspetiva do Tribunal de Justiça, o primado é absoluto e abrange também as normas constitucionais nacionais: nenhuma norma interna, de qualquer nível, pode afastar o direito da União.',
+        'Na perspetiva constitucional portuguesa, o primado é reconhecido, mas condicionado pelo respeito dos princípios fundamentais do Estado de direito democrático (art. 8.º da CRP (n.º 4)). Disposições constitucionais de pormenor cedem perante o direito da União, mas o núcleo de identidade não. Esta tensão, comum a vários Estados-Membros, tem sido gerida pelo diálogo entre tribunais, através do reenvio prejudicial.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Um tribunal português pode aplicar diretamente uma norma de costume internacional que proíbe a imunidade de jurisdição de Estados estrangeiros por atos de gestão privada?',
+        ['Sim. O costume internacional integra o direito português (art. 8.º da CRP (n.º 1)), por receção automática, sem necessidade de qualquer ato interno. O tribunal deve aplicá-las.']],
+      ['Intermédio', 'O Governo assinou um tratado de defesa com outro Estado e pretende aprová-lo por decreto do Conselho de Ministros, sem o submeter à Assembleia. Pode?',
+        ['Não. Os tratados de defesa e os respeitantes a assuntos militares são aprovados pela Assembleia da República (art. 161.º da CRP (alínea i))). O Governo só pode aprovar acordos que não sejam da competência da Assembleia nem lhe tenham sido submetidos. Depois da aprovação parlamentar, o tratado é ratificado pelo Presidente (art. 135.º da CRP (alínea b))).']],
+      ['Exame', 'Uma diretiva da União devia ter sido transposta até janeiro. Portugal nada fez. Em março, a Assembleia aprova uma lei contrária à diretiva. Um particular invoca a diretiva contra a Administração, num caso em que esta é clara, precisa e incondicional. Analise.',
+        ['As diretivas carecem de transposição (art. 112.º da CRP (n.º 8)), mas, findo o prazo sem transposição, as suas disposições claras, precisas e incondicionais podem produzir efeito direto vertical, invocável pelos particulares contra o Estado e entidades públicas.',
+          'Quanto à lei de março, o direito da União aplica-se nos termos por ele definidos, o que inclui o primado sobre normas internas, mesmo posteriores (art. 8.º da CRP (n.º 4)). O tribunal deve desaplicar a lei contrária e aplicar a diretiva, podendo, se tiver dúvidas de interpretação, colocar uma questão prejudicial ao Tribunal de Justiça.',
+          'O Estado pode ainda incorrer em responsabilidade pelos danos causados pela falta de transposição, segundo a jurisprudência europeia sobre responsabilidade dos Estados-Membros.']]
+    ],
+    metodo: [
+      ['Identifique a fonte', 'Direito internacional geral, convenção, ato de organização internacional, direito da União.'],
+      ['Verifique o modo de receção', 'Art. 8.º da CRP, número correspondente.'],
+      ['Verifique o procedimento', 'Aprovação, ratificação, publicação (arts. 161.º, 197.º, 135.º da CRP).'],
+      ['Situe na hierarquia', 'Constituição > convenções > lei; primado do direito da União com contralimite.'],
+      ['Indique os efeitos', 'Aplicabilidade, desaplicação de normas internas, fiscalização da constitucionalidade.']
+    ],
+    sintese: [
+      'Direito internacional geral: receção automática (art. 8.º da CRP (n.º 1)).',
+      'Convenções: vigoram após ratificação/aprovação e publicação, acima da lei e abaixo da Constituição.',
+      'Atos de organizações internacionais: diretamente, se o tratado constitutivo o previr.',
+      'Direito da União: primado nos termos do direito da União, com respeito dos princípios fundamentais do Estado de direito democrático.',
+      'Diretivas transpõem-se por lei, decreto-lei ou decreto legislativo regional (art. 112.º da CRP (n.º 8)).'
+    ]
+  }
+};
+
+GUIAS.con.refer = {
+  sub: 'Referendo nacional, regional e local: iniciativa, objeto, matérias excluídas, fiscalização preventiva obrigatória, efeitos vinculativos e participação política dos cidadãos.',
+  ideia: 'O referendo permite que os cidadãos decidam diretamente certas questões políticas. Em Portugal é um instrumento excecional e rodeado de cautelas: só o Presidente o pode convocar, mediante proposta da Assembleia ou do Governo, só incide sobre questões de relevante interesse nacional e só vincula se votarem mais de metade dos eleitores inscritos.',
+  conceitos: [
+    ['Referendo', 'Consulta direta dos cidadãos eleitores sobre uma questão, com resposta de sim ou não, com possível efeito vinculativo (art. 115.º da CRP).'],
+    ['Iniciativa popular', 'Possibilidade de grupos de cidadãos eleitores apresentarem à Assembleia uma iniciativa de referendo (art. 115.º da CRP (n.º 2)).'],
+    ['Efeito vinculativo', 'O resultado obriga os órgãos competentes a agir em conformidade, desde que a participação seja superior a metade dos eleitores inscritos (art. 115.º da CRP (n.º 11)).'],
+    ['Referendo regional', 'Consulta dos cidadãos de uma região autónoma (arts. 115.º (n.º 13) e 232.º da CRP).'],
+    ['Referendo local', 'Consulta sobre matérias da competência dos órgãos autárquicos (art. 240.º da CRP).']
+  ],
+  regime: [
+    ['Decisão e proposta', 'O Presidente decide, mediante proposta da Assembleia ou do Governo, em matérias das respetivas competências (arts. 115.º (n.º 1) e 134.º (alínea c)) da CRP).'],
+    ['Objeto', 'Questões de relevante interesse nacional a decidir por convenção internacional ou ato legislativo (art. 115.º da CRP (n.º 3)).'],
+    ['Exclusões', 'Alterações à Constituição; questões orçamentais, tributárias ou financeiras; matérias dos arts. 161.º e 164.º da CRP, com exceções (art. 115.º da CRP (n.º 4)).'],
+    ['Controlo', 'Fiscalização preventiva obrigatória da constitucionalidade e legalidade pelo Tribunal Constitucional (art. 115.º da CRP (n.º 8)).']
+  ],
+  esquema: { tipo: 'passos', itens: [['Iniciativa', 'Deputados, grupos parlamentares, Governo ou cidadãos (via Assembleia).'], ['Proposta', 'Resolução da Assembleia ou do Governo dirigida ao Presidente.'], ['Fiscalização obrigatória', 'O Presidente submete a proposta ao Tribunal Constitucional.'], ['Decisão do Presidente', 'Convoca ou recusa a convocação.'], ['Votação', 'Pergunta de sim ou não.'], ['Efeito', 'Vinculativo se votarem mais de metade dos inscritos.']] },
+  exemplo: ['A Assembleia propõe um referendo sobre a redução do IRS. É possível?', 'Não. As questões e atos de conteúdo orçamental, tributário ou financeiro estão excluídos do referendo (art. 115.º da CRP (n.º 4, alínea b))).'],
+  erros: ['Pensar que a Assembleia ou o Governo convocam o referendo: quem decide é o Presidente.', 'Esquecer o requisito de participação para o efeito vinculativo.', 'Admitir referendos sobre alterações à Constituição.'],
+  artigos: ['art. 115.º da CRP', 'art. 134.º da CRP', 'art. 167.º da CRP', 'art. 240.º da CRP'],
+  aprof: {
+    enq: [
+      'A democracia portuguesa é essencialmente representativa, mas a Constituição prevê instrumentos de democracia semidireta. O referendo nacional foi introduzido na revisão de 1989 e alargado nas revisões seguintes; já houve vários referendos nacionais (sobre a interrupção voluntária da gravidez, em 1998 e 2007, e sobre a regionalização, em 1998), e em nenhum deles a participação ultrapassou metade dos eleitores inscritos, pelo que nenhum teve efeito vinculativo.',
+      'Nos exames, o referendo aparece sobretudo em perguntas sobre a admissibilidade de uma proposta concreta (matéria, momento, formulação da pergunta) e sobre os efeitos do resultado.'
+    ],
+    sec: [
+      ['Quem pode desencadear o referendo', [
+        'A iniciativa pertence aos deputados, grupos parlamentares e Governo, e a grupos de cidadãos eleitores nos termos da lei (art. 167.º da CRP (n.º 1)). A iniciativa popular é dirigida à Assembleia, que a aprecia e decide se a transforma em proposta (art. 115.º da CRP (n.º 2)); os cidadãos não podem, por si só, obrigar à realização de um referendo.',
+        'A proposta é aprovada pela Assembleia ou pelo Governo, consoante a matéria seja da competência de um ou de outro, e dirigida ao Presidente, a quem cabe a decisão final de convocar (art. 134.º da CRP (alínea c))). O Presidente pode recusar a convocação, por razões jurídicas ou políticas.'
+      ]],
+      ['Objeto e matérias excluídas', [
+        'O referendo só pode incidir sobre questões de relevante interesse nacional que devam ser decididas pela Assembleia ou pelo Governo através de convenção internacional ou ato legislativo (art. 115.º da CRP (n.º 3)). Não pode, por isso, ter por objeto atos administrativos concretos.',
+        'Estão excluídas: as alterações à Constituição; as questões de conteúdo orçamental, tributário ou financeiro; as matérias de competência política da Assembleia do art. 161.º da CRP, salvo tratados nos termos do n.º 5; e as matérias de reserva absoluta do art. 164.º da CRP, exceto as bases do sistema de ensino (art. 115.º da CRP (n.º 4)). Quanto às convenções internacionais, também não pode haver referendo sobre a paz e a retificação de fronteiras (n.º 5).'
+      ]],
+      ['Formulação e momento', [
+        'Cada referendo incide sobre uma só matéria, e as perguntas devem ser formuladas com objetividade, clareza e precisão, para respostas de sim ou não, num número máximo fixado por lei (art. 115.º da CRP (n.º 6)). Perguntas sugestivas, ambíguas ou que misturem várias questões são inconstitucionais.',
+        'Não podem ser convocados nem realizados referendos entre a data de convocação e a de realização de eleições gerais para órgãos de soberania, regiões autónomas, poder local ou Parlamento Europeu (n.º 7). As propostas recusadas pelo Presidente ou com resposta negativa não podem ser renovadas na mesma sessão legislativa, salvo nova eleição da Assembleia ou até à demissão do Governo (n.º 10).'
+      ]],
+      ['Fiscalização preventiva obrigatória', [
+        'O Presidente tem obrigatoriamente de submeter ao Tribunal Constitucional as propostas de referendo que receba, para fiscalização da sua constitucionalidade e legalidade (art. 115.º da CRP (n.º 8)). O Tribunal verifica a matéria, a formulação das perguntas e o cumprimento dos requisitos legais.',
+        'Se o Tribunal verificar a inconstitucionalidade ou ilegalidade, o Presidente não pode convocar o referendo. Se a não verificar, o Presidente continua livre de convocar ou não.'
+      ]],
+      ['Efeitos do resultado', [
+        'O referendo só tem efeito vinculativo quando o número de votantes for superior a metade dos eleitores inscritos no recenseamento (art. 115.º da CRP (n.º 11)). Sendo vinculativo, os órgãos competentes têm de agir em conformidade com o resultado: aprovar o ato no sentido da resposta afirmativa, ou abster-se de o aprovar perante uma resposta negativa, nos termos da lei.',
+        'Se a participação não atingir esse limiar, o resultado é meramente consultivo: os órgãos podem segui-lo, mas não estão obrigados. Foi o que sucedeu em todos os referendos nacionais realizados até hoje.'
+      ]],
+      ['Referendos regionais e locais', [
+        'Os referendos podem ter âmbito regional (art. 115.º da CRP (n.º 13)), sobre questões de relevante interesse específico regional, decididos pelo Presidente sob proposta da Assembleia Legislativa da região (art. 232.º da CRP (n.º 2)).',
+        'As autarquias locais podem submeter a referendo dos seus eleitores matérias incluídas nas competências dos seus órgãos (art. 240.º da CRP), regulado por lei orgânica. Não podem incidir sobre matérias fora dessa competência, como a política externa ou a defesa.'
+      ]]
+    ],
+    contr: [
+      ['Deve o referendo ter um papel maior na democracia portuguesa?', [
+        'Os defensores de um alargamento sustentam que o referendo aproxima os cidadãos das decisões e reforça a legitimidade de escolhas difíceis, sobretudo em questões éticas ou de integração europeia.',
+        'Os críticos apontam a baixa participação, o risco de simplificação de questões complexas numa resposta de sim ou não e a possibilidade de manipulação por campanhas populistas. A Constituição optou por um modelo prudente, com exclusões amplas, iniciativa filtrada pela Assembleia e decisão final do Presidente.'
+      ]]
+    ],
+    exs: [
+      ['Básico', 'Um grupo de 100 000 cidadãos recolhe assinaturas e pretende convocar diretamente um referendo sobre a semana de quatro dias. Pode?',
+        ['Não diretamente. A iniciativa popular de referendo é dirigida à Assembleia, que a aprecia (art. 115.º da CRP (n.º 2)). Se a Assembleia aprovar a proposta, esta é enviada ao Presidente, que a submete obrigatoriamente ao Tribunal Constitucional (n.º 8) e decide se convoca. Os cidadãos não convocam referendos.']],
+      ['Intermédio', 'O Governo propõe um referendo com a pergunta: «Concorda que o país deixe de desperdiçar dinheiro com a atual lei das rendas e a substitua por uma lei justa?». Que problemas tem?',
+        ['A pergunta não é formulada com objetividade, clareza e precisão (art. 115.º da CRP (n.º 6)): é sugestiva («desperdiçar dinheiro», «lei justa») e não identifica com precisão a solução a adotar. Além disso, o arrendamento urbano é matéria de reserva relativa da Assembleia (art. 165.º da CRP (n.º 1, alínea h))); salvo autorização legislativa, a proposta caberia à Assembleia e não ao Governo, por ser matéria da competência daquela (art. 115.º da CRP (n.º 1)). O Tribunal Constitucional deveria verificar a inconstitucionalidade.']],
+      ['Exame', 'Num referendo sobre a adoção de um novo modelo de ensino secundário, proposto pela Assembleia, votaram 42% dos eleitores inscritos, e 70% responderam «sim». Seis meses depois, a Assembleia aprova uma lei contrária ao resultado. É inconstitucional?',
+        ['As bases do sistema de ensino são reserva absoluta da Assembleia (art. 164.º da CRP (alínea i))), mas estão expressamente ressalvadas das exclusões, pelo que o referendo era admissível (art. 115.º da CRP (n.º 4, alínea d))).',
+          'Porém, a participação foi de 42%, inferior a metade dos eleitores inscritos, pelo que o referendo não tem efeito vinculativo (art. 115.º da CRP (n.º 11)). O resultado é apenas consultivo e a Assembleia mantém a liberdade de legislar noutro sentido. A lei não é inconstitucional por esse motivo, embora a decisão possa ter custos políticos.']]
+    ],
+    metodo: [
+      ['Verifique a iniciativa e a proposta', 'Quem propõe e se a matéria é da sua competência.'],
+      ['Verifique o objeto', 'Relevante interesse nacional, ato legislativo ou convenção.'],
+      ['Verifique as exclusões', 'Art. 115.º da CRP (n.os 4 e 5).'],
+      ['Verifique a formulação e o momento', 'Uma matéria, perguntas claras de sim ou não; não em período eleitoral.'],
+      ['Verifique o procedimento', 'Fiscalização preventiva obrigatória e decisão do Presidente.'],
+      ['Determine o efeito', 'Vinculativo apenas com participação superior a 50% dos inscritos.']
+    ],
+    sintese: [
+      'Quem convoca é o Presidente, sob proposta da Assembleia ou do Governo; os cidadãos só têm iniciativa junto da Assembleia.',
+      'Exclusões: Constituição, finanças e impostos, matérias dos arts. 161.º e 164.º da CRP (salvo bases do ensino e certos tratados).',
+      'Fiscalização preventiva obrigatória pelo Tribunal Constitucional.',
+      'Vinculativo apenas se votarem mais de metade dos eleitores inscritos.',
+      'Há referendos regionais e locais, com objeto limitado às competências respetivas.'
+    ]
   }
 };
 
@@ -31801,16 +32788,19 @@ function guiaTem(d, t) { return !!guiasDe(d)[t]; }
 function guiaN(d) { return Object.keys(guiasDe(d)).length; }
 function guiaLidos() { return (Store.get('guias_lidos') || {}).l || {}; }
 function guiaMarcarLido(d, t) { var m = Store.get('guias_lidos') || { id: 'guias_lidos', kind: 'meta', l: {} }; if (m.l && m.l[d + '|' + t]) return; m = clone(m); m.l = m.l || {}; m.l[d + '|' + t] = Date.now(); Store.put(m); }
+function guiaEst() { return (Store.get('guias_est') || {}).l || {}; }
+function guiaToggleEst(d, t) { var m = clone(Store.get('guias_est') || { id: 'guias_est', kind: 'meta', l: {} }); m.l = m.l || {}; var k = d + '|' + t; if (m.l[k]) delete m.l[k]; else m.l[k] = Date.now(); Store.put(m); }
+A['guia-est'] = function (el) { var p = el.dataset.id.split('|'); guiaToggleEst(p[0], p[1]); render(); };
 function vGuias() {
   var lid = guiaLidos(), todas = Object.keys(typeof GUIAS !== 'undefined' ? GUIAS : {}).filter(function (d) { return DISC[d] && (TEMAS[d] || []).some(function (t) { return guiasDe(d)[t[0]]; }); }).sort(function (a, b) { return DISC[a].nome.localeCompare(DISC[b].nome, 'pt'); });
   var sel = S.guDisc && todas.indexOf(S.guDisc) >= 0 ? S.guDisc : 'todas', ds = sel === 'todas' ? todas : [sel];
-  var h = '<div class="head"><div><h1>Matéria explicada</h1><p class="sub">Guias de estudo por tema: a ideia central, o regime com os artigos, um esquema, um exemplo resolvido e os erros que mais tiram valores nos exames.</p></div></div>';
+  var h = '<div class="head"><div><h1>Matéria explicada</h1><p class="sub">Guias de estudo por tema: a ideia central, o regime com os artigos, esquemas, exemplos resolvidos e os erros que mais tiram valores nos exames. Os temas assinalados como «Aprofundado» desenvolvem toda a matéria para o exame.</p></div></div>';
   if (!ds.length) return h + '<div class="card"><div class="empty">Os guias estão a ser preparados.</div></div>';
   h += '<div class="seg gu-seg" role="group" aria-label="Escolher disciplina">' + [['todas', 'Todas']].concat(todas.map(function (d) { return [d, DISC[d].nome]; })).map(function (x) { return '<button class="' + (sel === x[0] ? 'on' : '') + '" data-a="gu-disc" data-id="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
   h += ds.map(function (d) {
-    var G = guiasDe(d), ts = (TEMAS[d] || []).filter(function (t) { return G[t[0]]; }), lidos = ts.filter(function (t) { return lid[d + '|' + t[0]]; }).length;
-    return '<section class="card gu-d"><div class="gu-dh"><h2>' + esc(DISC[d].nome) + '</h2><span class="chip ' + (lidos === ts.length ? 'ok' : 'gray') + '">' + lidos + '/' + ts.length + ' lidos</span></div><div class="gu-ts">' +
-      ts.map(function (t, i) { var g = G[t[0]], li = lid[d + '|' + t[0]]; return '<button class="gu-t' + (li ? ' lido' : '') + '" data-a="guia-abrir" data-id="' + d + '|' + t[0] + '"><span class="gu-n">' + (li ? '✓' : i + 1) + '</span><span class="gu-tx"><b>' + esc(t[1]) + '</b><span>' + esc(g.sub || '') + '</span></span><span class="gu-min">' + guiaMin(g) + ' min</span></button>'; }).join('') + '</div></section>';
+    var G = guiasDe(d), ts = (TEMAS[d] || []).filter(function (t) { return G[t[0]]; }), lidos = ts.filter(function (t) { return lid[d + '|' + t[0]]; }).length, est = guiaEst(), ne = ts.filter(function (t) { return est[d + '|' + t[0]]; }).length;
+    return '<section class="card gu-d"><div class="gu-dh"><h2>' + esc(DISC[d].nome) + '</h2><span class="chip ' + (ne === ts.length ? 'ok' : 'gray') + '">' + ne + '/' + ts.length + ' estudados</span></div><div class="gu-ts">' +
+      ts.map(function (t, i) { var g = G[t[0]], li = est[d + '|' + t[0]]; return '<button class="gu-t' + (li ? ' lido' : '') + '" data-a="guia-abrir" data-id="' + d + '|' + t[0] + '"><span class="gu-n">' + (li ? '✓' : i + 1) + '</span><span class="gu-tx"><b>' + esc(t[1]) + (g.aprof ? ' <i class="gu-ap">Aprofundado</i>' : '') + '</b><span>' + esc(g.sub || '') + '</span></span><span class="gu-min">' + guiaMin(g) + ' min</span></button>'; }).join('') + '</div></section>';
   }).join('');
   return h;
 }
@@ -31827,15 +32817,25 @@ function vGuia() {
   var h = '<div class="head"><div><span class="crumb"><button data-go="guias">Matéria explicada</button> / ' + esc(DISC[d].nome) + '</span><h1>' + esc(temaNome(d, t)) + '</h1><p class="sub">' + esc(g.sub || '') + ' · ' + guiaMin(g) + ' min de leitura</p></div></div>';
   h += '<div class="gu-grid"><article class="gu-art" data-gl="' + d + '">';
   h += '<section class="card gu-s gu-ideia"><span class="gu-k">Em poucas palavras</span><p>' + L(g.ideia) + '</p></section>';
+  var ap = g.aprof || null;
+  if (ap) {
+    if (ap.enq) h += '<section class="card gu-s" id="gu-en"><h2>Enquadramento</h2>' + ap.enq.map(function (p) { return '<p>' + L(p) + '</p>'; }).join('') + '</section>';
+    if (ap.sec) h += '<section class="card gu-s gu-dev" id="gu-dv"><h2>Desenvolvimento</h2>' + ap.sec.map(function (x, k) { return '<details class="gu-dt" open><summary><span class="gu-sn">' + (k + 1) + '</span>' + esc(x[0]) + '</summary>' + x[1].map(function (p) { return '<p>' + L(p) + '</p>'; }).join('') + '</details>'; }).join('') + '</section>';
+    if (ap.contr) h += '<section class="card gu-s gu-ctr" id="gu-ct"><h2>Questões controversas</h2>' + ap.contr.map(function (x) { return '<div class="gu-cq"><h3>' + esc(x[0]) + '</h3>' + x[1].map(function (p) { return '<p>' + L(p) + '</p>'; }).join('') + '</div>'; }).join('') + '</section>';
+  }
   if (g.conceitos) h += '<section class="card gu-s" id="gu-c"><h2>Conceitos-chave</h2><dl class="gu-dl">' + g.conceitos.map(function (c) { return '<dt>' + esc(c[0]) + '</dt><dd>' + L(c[1]) + '</dd>'; }).join('') + '</dl></section>';
-  if (g.regime) h += '<section class="card gu-s" id="gu-r"><h2>Regime jurídico</h2>' + g.regime.map(function (r) { return '<div class="gu-reg"><h3>' + esc(r[0]) + '</h3>' + r.slice(1).map(function (p) { return '<p>' + L(p) + '</p>'; }).join('') + '</div>'; }).join('') + '</section>';
+  if (g.regime) h += '<section class="card gu-s" id="gu-r"><h2>' + (ap ? 'Regime em síntese' : 'Regime jurídico') + '</h2>' + g.regime.map(function (r) { return '<div class="gu-reg"><h3>' + esc(r[0]) + '</h3>' + r.slice(1).map(function (p) { return '<p>' + L(p) + '</p>'; }).join('') + '</div>'; }).join('') + '</section>';
   if (g.esquema) h += '<section class="card gu-s" id="gu-e"><h2>Esquema</h2>' + guiaEsquema(g.esquema, L) + '</section>';
-  if (g.exemplo) h += '<section class="card gu-s gu-ex" id="gu-x"><h2>Exemplo resolvido</h2><div class="gu-caso"><span class="gu-k">Hipótese</span><p>' + L(g.exemplo[0]) + '</p></div><details class="gu-res"><summary>Ver a resolução</summary>' + g.exemplo.slice(1).map(function (p) { return '<p>' + L(p) + '</p>'; }).join('') + '</details></section>';
+  if (ap && ap.exs) h += '<section class="card gu-s gu-ex" id="gu-x"><h2>Exemplos resolvidos</h2>' + ap.exs.map(function (x) { return '<div class="gu-exi"><span class="chip ' + (x[0] === 'Exame' ? 'wine' : x[0] === 'Intermédio' ? 'gold' : 'blue') + '">' + esc(x[0]) + '</span><div class="gu-caso"><span class="gu-k">Hipótese</span><p>' + L(x[1]) + '</p></div><details class="gu-res"><summary>Ver a resolução</summary>' + x[2].map(function (p) { return '<p>' + L(p) + '</p>'; }).join('') + '</details></div>'; }).join('') + '</section>';
+  else if (g.exemplo) h += '<section class="card gu-s gu-ex" id="gu-x"><h2>Exemplo resolvido</h2><div class="gu-caso"><span class="gu-k">Hipótese</span><p>' + L(g.exemplo[0]) + '</p></div><details class="gu-res"><summary>Ver a resolução</summary>' + g.exemplo.slice(1).map(function (p) { return '<p>' + L(p) + '</p>'; }).join('') + '</details></section>';
+  if (ap && ap.metodo) h += '<section class="card gu-s" id="gu-mt"><h2>Como responder no exame</h2><ol class="gu-passos">' + ap.metodo.map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + (x[1] ? '<span>' + L(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ol></section>';
   if (g.erros) h += '<section class="card gu-s gu-err" id="gu-er"><h2>Erros frequentes nos exames</h2><ul>' + g.erros.map(function (e) { return '<li>' + L(e) + '</li>'; }).join('') + '</ul></section>';
-  h += '<section class="card gu-s" id="gu-q"><h2>Teste-se</h2>' + (qs.length ? '<p class="gu-qn">Há ' + plural(qs.length, 'pergunta', 'perguntas') + ' sobre este tema no simulador.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-a="guia-treinar" data-id="' + d + '|' + t + '">Responder às perguntas deste tema</button><button class="btn" data-go="flashcards">Rever em flashcards</button></div>' : '<p class="gu-qn">Ainda não há perguntas sobre este tema.</p>') + '</section>';
+  if (ap && ap.sintese) h += '<section class="card gu-s gu-sin" id="gu-sn"><h2>Para levar para o exame</h2><ul>' + ap.sintese.map(function (e) { return '<li>' + L(e) + '</li>'; }).join('') + '</ul></section>';
+  var cs = (typeof CASOS !== 'undefined' ? CASOS : []).filter(function (c) { return c.d === d; }).length, ehEst = guiaEst()[d + '|' + t];
+  h += '<section class="card gu-s" id="gu-q"><h2>Teste-se</h2>' + (qs.length ? '<p class="gu-qn">Há ' + plural(qs.length, 'pergunta', 'perguntas') + ' sobre este tema no simulador.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn pri" data-a="guia-treinar" data-id="' + d + '|' + t + '">Responder às perguntas deste tema</button><button class="btn" data-go="flashcards">Rever em flashcards</button>' + (cs ? '<button class="btn" data-go="casos">Casos práticos</button>' : '') + '</div>' : '<p class="gu-qn">Ainda não há perguntas sobre este tema.</p>') + '<div class="gu-estw"><button class="btn ' + (ehEst ? 'ok' : 'pri') + ' gu-estb" data-a="guia-est" data-id="' + d + '|' + t + '">' + (ehEst ? '✓ Estudado' : 'Marcar como estudado') + '</button></div></section>';
   h += '<nav class="gu-nav">' + (ant ? '<button class="btn" data-a="guia-abrir" data-id="' + d + '|' + ant[0] + '">‹ ' + esc(ant[1]) + '</button>' : '<span></span>') + (seg ? '<button class="btn pri" data-a="guia-abrir" data-id="' + d + '|' + seg[0] + '">' + esc(seg[1]) + ' ›</button>' : '<button class="btn" data-go="guias">Ver todos os guias</button>') + '</nav>';
   h += '</article><aside class="gu-side"><div class="card gu-toc"><span class="gu-k">Neste guia</span>' +
-    [['gu-c', 'Conceitos-chave', g.conceitos], ['gu-r', 'Regime jurídico', g.regime], ['gu-e', 'Esquema', g.esquema], ['gu-x', 'Exemplo resolvido', g.exemplo], ['gu-er', 'Erros frequentes', g.erros], ['gu-q', 'Teste-se', 1]].filter(function (x) { return x[2]; }).map(function (x) { return '<a href="#" data-a="guia-ir" data-id="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
+    [['gu-en', 'Enquadramento', ap && ap.enq], ['gu-dv', 'Desenvolvimento', ap && ap.sec], ['gu-ct', 'Questões controversas', ap && ap.contr], ['gu-c', 'Conceitos-chave', g.conceitos], ['gu-r', ap ? 'Regime em síntese' : 'Regime jurídico', g.regime], ['gu-e', 'Esquema', g.esquema], ['gu-x', ap && ap.exs ? 'Exemplos resolvidos' : 'Exemplo resolvido', (ap && ap.exs) || g.exemplo], ['gu-mt', 'Como responder no exame', ap && ap.metodo], ['gu-er', 'Erros frequentes', g.erros], ['gu-sn', 'Para levar para o exame', ap && ap.sintese], ['gu-q', 'Teste-se', 1]].filter(function (x) { return x[2]; }).map(function (x) { return '<a href="#" data-a="guia-ir" data-id="' + x[0] + '">' + x[1] + '</a>'; }).join('') +
     '</div><div class="card gu-toc"><span class="gu-k">' + esc(DISC[d].nome) + '</span>' + ts.map(function (x) { return '<a href="#" data-a="guia-abrir" data-id="' + d + '|' + x[0] + '"' + (x[0] === t ? ' class="on"' : '') + '>' + esc(x[1]) + '</a>'; }).join('') + '</div>' +
     (g.artigos ? '<div class="card gu-toc"><span class="gu-k">Artigos essenciais</span><div class="gu-arts">' + g.artigos.map(function (a) { return '<span>' + L(a) + '</span>'; }).join('') + '</div></div>' : '') +
     '<p class="gu-aviso">Guia de estudo do LEXDESK. Não substitui as aulas nem a bibliografia indicada pelo docente. Confirme sempre no texto da lei.</p></aside></div>';
@@ -33583,6 +34583,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mat-con', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Constitucional', txt: 'Estreia o novo formato da Matéria explicada, com desenvolvimento por subtemas, questões controversas, três exemplos resolvidos de dificuldade crescente, um método para responder no exame e uma síntese final. Direito Constitucional passa a ter 12 temas aprofundados, seis deles novos: Constituição e poder constituinte, restrições e suspensão de direitos, direitos sociais, sistema de governo, direito internacional e da União na Constituição e referendo. Cada tema pode agora ser marcado como estudado.' },
   { id: 'n-ref-c', data: '2026-12-07', tit: 'Reforço: História do Direito, Romano, Economia e Ciência Política', txt: 'Cada uma das quatro disciplinas do 1.º ano ganha 16 questões desenvolvidas (passa a ter 12 no nível Intermédio e 12 no Avançado), dois casos práticos com resolução e dois novos temas na Matéria explicada: forais e direito local medieval e o século XX português; sucessões e delitos em Roma; moeda, banco central e inflação e comércio internacional; ideologias políticas e autonomias regionais e poder local.' },
   { id: 'n-ref-b', data: '2026-12-07', tit: 'Reforço: Banca e Seguros, Internacional Público e União Europeia', txt: 'Mais 48 questões desenvolvidas (12 no nível Intermédio e 12 no Avançado em cada disciplina) e seis novos casos práticos com resolução: o PERSI e o fiador no crédito à habitação, a omissão e o agravamento do risco no seguro, o tratado de pescas e o navio apresado, o embargo do Conselho de Segurança, o cartel do cimento e os auxílios de Estado, e a funcionária espanhola excluída de um concurso municipal.' },
   { id: 'n-ref-a', data: '2026-12-07', tit: 'Reforço: Prática Judiciária, Processo do Trabalho e Processual Administrativo', txt: 'Mais 48 questões desenvolvidas (as três disciplinas passam a ter 12 no nível Intermédio e 12 no Avançado) e seis novos casos práticos com resolução: a petição de indemnização por acidente, o pedido cível no processo penal, a impugnação do despedimento, o estafeta da plataforma digital, a licença do hotel na falésia e o concurso das refeições escolares.' },
@@ -35490,7 +36491,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='b5554b230756';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='72b1de2270df';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
