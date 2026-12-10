@@ -9789,6 +9789,20 @@ var CASOS_MODELO = {
   N('adm', 'princ', 'ada-8', 'O ato que encerra um bar quando bastava limitar o horário viola sobretudo o princípio:', ['Da proporcionalidade', 'Da legalidade, na vertente de reserva de lei', 'Da gratuitidade do procedimento administrativo', 'Da colaboração com os particulares'], 'Art. 7.º do CPA.');
 })();
 
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('com', 'atos', 'cma-1', 'Nas obrigações comerciais, salvo estipulação em contrário, os co-obrigados são:', ['Solidários', 'Conjuntos, cada um pela sua parte', 'Subsidiários, por ordem de assinatura', 'Responsáveis apenas pelos juros'], 'Art. 100.º do CCom.');
+  N('com', 'socg', 'cma-2', 'As sociedades comerciais adquirem personalidade jurídica:', ['Com o registo definitivo do contrato', 'Com a assinatura do contrato pelos sócios', 'Com a publicação do contrato em jornal diário', 'Com o início efetivo da atividade comercial'], 'Art. 5.º do CSC.');
+  N('com', 'tipos', 'cma-3', 'Na sociedade por quotas, o valor nominal mínimo de cada quota é de:', ['1 euro', '100 euros', '2 500 euros', '5 000 euros'], 'Art. 219.º do CSC (n.º 3).');
+  N('com', 'delib', 'cma-4', 'A ação de anulação de uma deliberação de sócios tomada em assembleia deve ser proposta em:', ['30 dias', '15 dias úteis', '6 meses', '1 ano civil'], 'Art. 59.º do CSC (n.º 2).');
+  N('com', 'saida', 'cma-5', 'A cessão de quotas entre sócios:', ['Não depende do consentimento da sociedade', 'Depende sempre de deliberação unânime dos sócios', 'É proibida enquanto não decorrerem dez anos', 'Exige escritura pública e registo prévio'], 'Art. 228.º do CSC (n.º 2).');
+  N('com', 'capital', 'cma-6', 'Os gerentes devem convocar de imediato a assembleia geral quando:', ['Metade do capital social se encontre perdido', 'A sociedade tenha lucros acima do capital', 'Um sócio pretenda ceder a sua quota a terceiro', 'O exercício encerre com resultado nulo'], 'Art. 35.º do CSC (n.º 1).');
+  N('com', 'orgs', 'cma-7', 'A responsabilidade do administrador perante a sociedade é excluída se provar que atuou:', ['Informado, sem interesse pessoal e racionalmente', 'Por ordem verbal de um sócio maioritário da sociedade', 'Sem ter lido as contas do exercício anterior', 'Com aprovação posterior do órgão de fiscalização'], 'Art. 72.º do CSC (n.º 2).');
+  N('com', 'insolv', 'cma-8', 'O devedor deve apresentar-se à insolvência no prazo de:', ['30 dias após conhecer a situação', '60 dias após o primeiro incumprimento', '90 dias após o fecho das contas', '1 ano após a cessação de pagamentos'], 'Art. 18.º do CIRE (n.º 1).');
+  N('obr', 'empreit', 'oba-9', 'O dono da obra deve denunciar os defeitos ao empreiteiro, sob pena de caducidade, no prazo de:', ['30 dias após o descobrimento', '6 meses após a entrega da obra', '1 ano após a aceitação da obra', '5 anos após a conclusão'], 'Art. 1220.º do CC (n.º 1).');
+  N('obr', 'arrend', 'oba-10', 'No arrendamento, o senhorio perde o direito à indemnização de 20 % se a mora do arrendatário cessar em:', ['8 dias', '15 dias úteis', '30 dias seguidos', '3 meses'], 'Art. 1041.º do CC (n.º 2).');
+})();
+
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
 (function () {
   function X(id, d, titulo, dur, enunciado, perguntas, grelha, modelo) { CASOS.push({ id: id, d: d, titulo: titulo, ex: { dur: dur }, enunciado: enunciado, perguntas: perguntas, topicos: grelha }); CASOS_MODELO[id] = modelo; }
@@ -16680,6 +16694,866 @@ GUIAS.com.letra = {
     'Pensar que o avalista deixa de responder se a obrigação do avalizado for nula por razões substanciais.'
   ],
   artigos: ['art. 1.º da LULL', 'art. 7.º da LULL', 'art. 8.º da LULL', 'art. 10.º da LULL', 'art. 14.º da LULL', 'art. 16.º da LULL', 'art. 17.º da LULL', 'art. 28.º da LULL', 'art. 32.º da LULL', 'art. 44.º da LULL', 'art. 47.º da LULL', 'art. 70.º da LULL', 'art. 78.º da LULL']
+};
+
+/* Matéria aprofundada — Direito Comercial (1): conceções e fontes, atos de comércio, comerciantes, estatuto, estabelecimento, títulos de crédito e letra. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.com = GUIAS.com || {};
+
+if (GUIAS.com.introd) GUIAS.com.introd.aprof = {
+  enq: [
+    'O Direito Comercial é o Direito privado especial do comércio e das empresas. Nasceu como Direito dos mercadores e autonomizou-se do Direito Civil por exigências próprias do tráfego: rapidez, segurança, proteção do crédito e da confiança. Em Portugal, o Código Comercial de 1888, ainda em vigor em parte, coexiste com legislação avulsa que hoje regula a maior parte da matéria (sociedades, títulos de crédito, insolvência, registo).'
+  ],
+  sec: [
+    ['Conceções', [
+      'A conceção objetiva parte dos atos de comércio, independentemente de quem os pratica; a subjetiva parte do comerciante como sujeito. O Código Comercial adota um sistema misto, com predomínio objetivo: são comerciais os atos especialmente regulados no Código e os atos dos comerciantes que não sejam de natureza exclusivamente civil (art. 2.º do CCom). A doutrina moderna fala de um Direito da empresa, centrado na atividade económica organizada.'
+    ]],
+    ['Fontes e lacunas', [
+      'São fontes o Código Comercial, o Código das Sociedades Comerciais, o Código do Registo Comercial, as leis uniformes sobre letras, livranças e cheques, o Código da Insolvência e numerosa legislação avulsa, bem como o Direito da União Europeia. Os usos têm papel relevante, mas apenas quando a lei para eles remeta.',
+      'Para integrar lacunas, o Código manda recorrer primeiro ao espírito da lei comercial e aos casos análogos nela previstos e, depois, ao Direito Civil (art. 3.º do CCom). O Direito Civil é, assim, Direito subsidiário.'
+    ]]
+  ],
+  contr: [
+    ['Ainda se justifica a autonomia do Direito Comercial?', [
+      'Alguns autores defendem a unificação do Direito privado, como sucedeu em Itália, porque muitas regras comerciais se generalizaram ao Direito Civil. Outros sustentam que a autonomia continua justificada por razões de especialidade (regime das sociedades, títulos de crédito, insolvência) e pela necessidade de tutelar o tráfego em massa. A posição dominante reconhece uma autonomia relativa, de natureza didática e normativa.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um caso comercial não tem norma aplicável no Código Comercial nem em lei avulsa. Que fazer?',
+      ['Recorrer ao espírito da lei comercial e aos casos análogos nela previstos; não os havendo, ao Direito Civil (art. 3.º do CCom).']],
+    ['Intermédio', 'Que significa dizer que o sistema do Código Comercial é misto?',
+      ['Que combina a qualificação objetiva (atos especialmente regulados no Código) com a subjetiva (atos dos comerciantes não exclusivamente civis), nos termos do art. 2.º do CCom.']],
+    ['Exame', 'Explique porque é que o Direito Comercial se autonomizou do Direito Civil e se essa autonomia se mantém.',
+      ['A autonomia resultou historicamente das necessidades dos mercadores: rapidez das transações, solidariedade presumida dos devedores, regras de prova mais flexíveis, títulos de crédito circuláveis e uma jurisdição própria. O Código Comercial acolheu estas especialidades.',
+        'Hoje, muitas dessas regras foram absorvidas pelo Direito Civil ou dispersaram-se por leis avulsas, o que relativiza a autonomia. Mantém-se, porém, um núcleo de regimes próprios (sociedades, títulos, insolvência, registo comercial) e a ideia de empresa como centro organizador, que justifica uma autonomia relativa.']]
+  ],
+  metodo: [
+    ['Identifique a conceção em causa', 'Objetiva, subjetiva, mista.'],
+    ['Localize a fonte', 'CCom, CSC, leis uniformes, avulsas.'],
+    ['Há lacuna?', 'Art. 3.º do CCom.'],
+    ['Aplique o Direito Civil subsidiariamente', 'Por último.'],
+    ['Considere o Direito europeu', 'Fonte relevante.']
+  ],
+  sintese: [
+    'Direito privado especial do comércio e da empresa.',
+    'Sistema misto do art. 2.º do CCom.',
+    'Fontes dispersas em leis avulsas.',
+    'Integração de lacunas pelo art. 3.º do CCom.',
+    'Autonomia relativa face ao Direito Civil.'
+  ]
+};
+
+if (GUIAS.com.atos) GUIAS.com.atos.aprof = {
+  enq: [
+    'A qualificação de um ato como comercial determina a aplicação de regras próprias, como a solidariedade presumida dos co-obrigados (art. 100.º do CCom) e o regime dos atos mistos (art. 99.º do CCom). O Código distingue atos objetivamente comerciais e atos subjetivamente comerciais.'
+  ],
+  sec: [
+    ['Atos objetivos e subjetivos', [
+      'São objetivamente comerciais os atos especialmente regulados no Código Comercial, como as compras de coisas móveis para revenda ou as vendas de coisas adquiridas para esse fim (art. 463.º do CCom), seja quem for que os pratique. São subjetivamente comerciais os negócios e obrigações dos comerciantes, a menos que sejam, por natureza, puramente civis ou que o próprio ato revele o contrário (art. 2.º do CCom, segunda parte).',
+      'Distinguem-se ainda atos absolutamente comerciais (comerciais em si) e atos acessórios ou por conexão (comerciais por se ligarem a atos de comércio, como o empréstimo destinado a ato mercantil, art. 394.º do CCom).'
+    ]],
+    ['Atos mistos e solidariedade', [
+      'Embora o ato seja comercial só em relação a uma das partes, aplica-se a lei comercial a todos os contratantes, salvas as disposições aplicáveis apenas àquele para quem o ato é comercial (art. 99.º do CCom). Nas obrigações comerciais, os co-obrigados são solidários, salvo estipulação em contrário; mas a regra não se estende aos não comerciantes quanto a contratos que, para eles, não sejam comerciais (art. 100.º do CCom).'
+    ]]
+  ],
+  contr: [
+    ['Como se interpreta a «natureza exclusivamente civil»?', [
+      'A expressão exclui da comercialidade subjetiva os atos que, pela sua natureza, só podem ser civis (casamento, testamento, doações familiares). A doutrina discute se se exige também ligação à atividade comercial do comerciante; a posição dominante presume a comercialidade dos atos do comerciante, cabendo a quem a nega provar a natureza exclusivamente civil ou que o contrário resulta do próprio ato.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um estudante compra livros usados para os revender com lucro numa feira. O ato é comercial?',
+      ['Sim, objetivamente: compra de coisa móvel para revenda (art. 463.º do CCom (n.º 1)), independentemente de o estudante ser comerciante.']],
+    ['Intermédio', 'Dois comerciantes contraem conjuntamente uma dívida comercial sem nada estipular. Como respondem?',
+      ['Solidariamente: nas obrigações comerciais, os co-obrigados são solidários, salvo estipulação em contrário (art. 100.º do CCom).']],
+    ['Exame', 'Uma loja vende uma máquina de lavar a Rita, consumidora; Rita e a irmã comprometem-se conjuntamente a pagar o preço. Analise a natureza do ato e a responsabilidade das compradoras.',
+      ['Para a loja, a venda é comercial (venda de coisa comprada para revenda, art. 463.º do CCom (n.º 3)); para Rita e a irmã, é civil. É um ato misto, a que se aplica a lei comercial quanto a todos os contratantes, salvas as normas aplicáveis só à loja (art. 99.º do CCom).',
+        'Quanto à solidariedade, a regra comercial não se estende aos não comerciantes nos contratos que para eles não sejam comerciais (art. 100.º do CCom (§ único)). Rita e a irmã respondem conjuntamente, segundo a regra civil (art. 513.º do CC), salvo estipulação de solidariedade. Aplica-se ainda o regime de proteção do consumidor.']]
+  ],
+  metodo: [
+    ['O ato está especialmente regulado?', 'Comercialidade objetiva.'],
+    ['Foi praticado por comerciante?', 'Comercialidade subjetiva (art. 2.º do CCom).'],
+    ['É ato misto?', 'Art. 99.º do CCom.'],
+    ['Há pluralidade de devedores?', 'Art. 100.º do CCom.'],
+    ['Que regime especial?', 'Prova, juros, solidariedade.']
+  ],
+  sintese: [
+    'Atos objetivamente e subjetivamente comerciais.',
+    'Atos dos comerciantes presumem-se comerciais.',
+    'Atos mistos: lei comercial para todos, com ressalvas.',
+    'Solidariedade presumida nas obrigações comerciais.',
+    'Não se estende a não comerciantes em atos civis para eles.'
+  ]
+};
+
+if (GUIAS.com.qualif) GUIAS.com.qualif.aprof = {
+  enq: [
+    'São comerciantes as pessoas que, tendo capacidade para praticar atos de comércio, fazem deste profissão, e as sociedades comerciais (art. 13.º do CCom). A qualificação implica deveres especiais e a aplicação do regime da comercialidade subjetiva. O problema prático está nos casos duvidosos: agricultores, artesãos, profissionais liberais, autores.'
+  ],
+  sec: [
+    ['Requisitos', [
+      'Exige-se capacidade e profissionalidade: a prática reiterada, habitual e com intenção lucrativa de atos de comércio, em nome próprio. Não basta um ato isolado. As sociedades comerciais são comerciantes pela forma e pelo objeto (art. 1.º do CSC (n.º 2)).'
+    ]],
+    ['Empresas do art. 230.º do CCom', [
+      'O art. 230.º do CCom considera comerciais as empresas que se proponham, por exemplo, transformar matérias-primas por meio de fábricas, fornecer géneros, explorar espetáculos públicos, editar obras ou transportar pessoas e mercadorias. A doutrina discute se «empresa» aqui significa atividade (ato de comércio) ou organização; prevalece a ideia de atividade organizada, cujo titular é comerciante.',
+      'O mesmo artigo exclui expressamente certas situações, como o proprietário que vende os produtos da sua terra, o artista que trabalha sem fábrica e o autor que edita e vende as suas obras. Estas exclusões explicam por que razão agricultores, artesãos e autores não são, em regra, comerciantes.'
+    ]],
+    ['Profissões liberais', [
+      'Os profissionais liberais (advogados, médicos, arquitetos) não são comerciantes, por a sua atividade assentar em prestação intelectual pessoal, regulada por estatutos profissionais. Mesmo quando organizados em sociedades, estas são sociedades civis ou profissionais, salvo se adotarem forma comercial nos termos permitidos.'
+    ]]
+  ],
+  contr: [
+    ['O agricultor que transforma produtos em grande escala é comerciante?', [
+      'A exclusão do art. 230.º do CCom abrange o proprietário que vende os produtos da sua terra. Quando a atividade se industrializa (por exemplo, uma grande adega que compra uvas a terceiros), a doutrina entende que se ultrapassa a exclusão, pela presença de organização empresarial e de atos de comércio de compra para revenda transformada.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma sociedade anónima de consultoria informática é comerciante?',
+      ['Sim: as sociedades comerciais são comerciantes (art. 13.º do CCom (n.º 2)), pela adoção de tipo comercial e objeto comercial.']],
+    ['Intermédio', 'Um pintor vende os seus quadros numa galeria. É comerciante?',
+      ['Não: o artista que trabalha sem fábrica e vende as suas obras está excluído (art. 230.º do CCom, § 1.º e § 3.º).']],
+    ['Exame', 'Sara compra regularmente roupa em segunda mão em feiras e revende-a online, com lucro, há três anos. Analise a sua qualidade.',
+      ['Sara pratica atos objetivamente comerciais (compra para revenda, art. 463.º do CCom (n.º 1)), de forma reiterada, habitual e com intenção lucrativa, em nome próprio. Verifica-se a profissionalidade exigida pelo art. 13.º do CCom (n.º 1), desde que tenha capacidade.',
+        'É, por isso, comerciante, com os deveres do art. 18.º do CCom (firma, escrituração, registo, contas), sem prejuízo de regimes simplificados aplicáveis a pequenos empresários. Os seus atos presumem-se comerciais (art. 2.º do CCom).']]
+  ],
+  metodo: [
+    ['Pessoa singular ou sociedade?', 'Art. 13.º do CCom.'],
+    ['Há profissionalidade?', 'Habitualidade, lucro, nome próprio.'],
+    ['Os atos são comerciais?', 'Arts. 2.º, 230.º e 463.º do CCom.'],
+    ['Há exclusão legal?', 'Agricultores, artistas, autores.'],
+    ['Consequências', 'Deveres do art. 18.º do CCom.']
+  ],
+  sintese: [
+    'Comerciante: capacidade e profissionalidade.',
+    'Sociedades comerciais são comerciantes.',
+    'Empresas do art. 230.º do CCom.',
+    'Exclusões: agricultores, artistas, autores.',
+    'Profissionais liberais não são comerciantes.'
+  ]
+};
+
+if (GUIAS.com.estatuto) GUIAS.com.estatuto.aprof = {
+  enq: [
+    'Quem é comerciante tem quatro deveres específicos: usar uma firma, manter contabilidade, registar os factos sujeitos a registo comercial e apresentar balanço e contas (art. 18.º do CCom). Estes deveres asseguram transparência e proteção de terceiros no tráfego comercial.'
+  ],
+  sec: [
+    ['Firma', [
+      'A firma é o nome comercial do comerciante. Rege-se por princípios de verdade (não pode induzir em erro sobre a identidade, natureza ou atividade), novidade (deve distinguir-se das já registadas), exclusividade (o titular tem direito ao seu uso exclusivo após registo) e unidade. O regime consta do Registo Nacional de Pessoas Coletivas; nas sociedades, a firma deve conter a indicação do tipo (Lda., S.A.).'
+    ]],
+    ['Escrituração e prestação de contas', [
+      'Todo o comerciante é obrigado a ter escrituração mercantil efetuada de acordo com a lei (art. 29.º do CCom), hoje regulada pelas normas contabilísticas. A escrituração tem valor probatório entre comerciantes e é essencial para a fiscalização tributária. As sociedades devem aprovar e depositar anualmente as contas do exercício.'
+    ]],
+    ['Registo comercial', [
+      'O registo comercial dá publicidade à situação jurídica dos comerciantes e das sociedades. Factos registáveis só podem ser opostos a terceiros depois da inscrição; e, nas sociedades, é o registo definitivo do contrato que lhes dá personalidade (art. 5.º do CSC).'
+    ]]
+  ],
+  contr: [
+    ['A firma pode incluir expressões de fantasia?', [
+      'Pode, desde que não violem os princípios da verdade e da novidade. A doutrina e a prática registal admitem firmas de fantasia, mas recusam as que sugiram atividade diferente da exercida ou qualidades que a sociedade não tem (por exemplo, «banco» sem autorização). A jurisprudência tem apreciado a confundibilidade com firmas registadas segundo o critério do consumidor médio.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quais os deveres especiais dos comerciantes?',
+      ['Adotar firma, ter escrituração mercantil, registar os atos sujeitos a registo e prestar contas (art. 18.º do CCom).']],
+    ['Intermédio', 'Uma sociedade de consultoria pretende a firma «Construções Tejo, Lda.». Que problema há?',
+      ['Viola o princípio da verdade, por sugerir uma atividade (construção) diferente da exercida.']],
+    ['Exame', 'Uma sociedade por quotas celebra um contrato antes do registo definitivo. Depois, os sócios alteram a sede, sem registar. Analise os efeitos.',
+      ['Antes do registo definitivo, a sociedade não tem personalidade (art. 5.º do CSC); pelos negócios realizados nesse período respondem ilimitada e solidariamente os que agiram em seu nome e os sócios que os autorizaram (art. 40.º do CSC (n.º 1)). Com o registo, a sociedade pode assumi-los.',
+        'A alteração da sede é facto sujeito a registo; enquanto não for registada, não é oponível a terceiros de boa-fé. Além disso, viola-se o dever de registo do art. 18.º do CCom, com consequências contraordenacionais.']]
+  ],
+  metodo: [
+    ['Identifique o dever em causa', 'Art. 18.º do CCom.'],
+    ['Firma: princípios', 'Verdade, novidade, exclusividade.'],
+    ['Escrituração', 'Art. 29.º do CCom.'],
+    ['Registo e seus efeitos', 'Oponibilidade e personalidade.'],
+    ['Consequências do incumprimento', 'Inoponibilidade, sanções.']
+  ],
+  sintese: [
+    'Quatro deveres: firma, escrituração, registo, contas.',
+    'Firma verdadeira, nova e exclusiva.',
+    'Escrituração obrigatória.',
+    'Registo dá oponibilidade e, nas sociedades, personalidade.',
+    'Contas anuais aprovadas e depositadas.'
+  ]
+};
+
+if (GUIAS.com.estab) GUIAS.com.estab.aprof = {
+  enq: [
+    'O estabelecimento comercial é a organização de bens, direitos e relações que o comerciante afeta ao exercício da sua atividade: instalações, equipamentos, mercadorias, clientela, firma, direito ao arrendamento. É tratado como uma unidade que pode ser objeto de negócios próprios, como o trespasse e a cessão de exploração.'
+  ],
+  sec: [
+    ['Trespasse', [
+      'O trespasse é a transmissão definitiva do estabelecimento como unidade. Se o estabelecimento estiver instalado em local arrendado, a posição do arrendatário transmite-se sem autorização do senhorio (art. 1112.º do CC (n.º 1, alínea a))). Não há trespasse se não forem transferidos em conjunto as instalações, utensílios, mercadorias ou outros elementos do estabelecimento, ou se o adquirente pretender exercer outro ramo de atividade no prédio (n.º 2).',
+      'O trespasse deve ser celebrado por escrito e comunicado ao senhorio, que goza de direito de preferência, salvo convenção em contrário. Implica, por natureza, uma obrigação de não concorrência do trespassante, que não pode desviar a clientela, dentro de limites temporais e espaciais razoáveis.'
+    ]],
+    ['Cessão de exploração', [
+      'Ceder, por algum tempo e a troco de pagamento, o prédio juntamente com a exploração do negócio é figura com regras próprias; estando o local arrendado, dispensa-se a autorização do senhorio, mas este tem de ser avisado no prazo de um mês (art. 1109.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A obrigação de não concorrência do trespassante existe sem cláusula?', [
+      'A doutrina e a jurisprudência dominantes admitem uma obrigação implícita de não concorrência, decorrente da boa-fé e da própria natureza do trespasse, que inclui a clientela. Os seus limites (duração e área) são fixados em concreto, segundo a razoabilidade, para não restringir excessivamente a liberdade de iniciativa.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um comerciante transmite o arrendamento da loja, mas leva consigo mercadorias, equipamentos e firma. Há trespasse?',
+      ['Não: falta a transferência conjunta dos elementos do estabelecimento (art. 1112.º do CC (n.º 2, alínea a))); a transmissão do arrendamento exige autorização do senhorio.']],
+    ['Intermédio', 'Um restaurante é cedido por dois anos, mediante renda, com os equipamentos. O senhorio do imóvel tem de autorizar?',
+      ['Não: trata-se de cessão de exploração, que dispensa autorização, bastando avisar o senhorio no mês seguinte (art. 1109.º do CC (n.º 2)).']],
+    ['Exame', 'Tiago trespassou a sua papelaria a Ulisses e, três meses depois, abriu outra papelaria na mesma rua, levando os antigos clientes. Analise.',
+      ['O trespasse transmite o estabelecimento como unidade, incluindo a clientela. Sobre o trespassante recai uma obrigação de não concorrência, mesmo sem cláusula, decorrente da boa-fé e da natureza do negócio.',
+        'A abertura de estabelecimento concorrente próximo, três meses depois, viola essa obrigação. Ulisses pode exigir a cessação da atividade concorrente e indemnização pelos danos, nos termos da responsabilidade contratual.']]
+  ],
+  metodo: [
+    ['Há estabelecimento?', 'Organização de elementos.'],
+    ['Que negócio?', 'Trespasse ou cessão de exploração.'],
+    ['Requisitos do trespasse', 'Art. 1112.º do CC.'],
+    ['Posição do senhorio', 'Comunicação e preferência.'],
+    ['Não concorrência', 'Implícita e limitada.']
+  ],
+  sintese: [
+    'Estabelecimento como unidade de bens e relações.',
+    'Trespasse: transmissão definitiva sem autorização do senhorio.',
+    'Exige transferência conjunta e mesmo ramo.',
+    'Cessão de exploração: temporária, comunicada em um mês.',
+    'Obrigação implícita de não concorrência.'
+  ]
+};
+
+if (GUIAS.com.tit) GUIAS.com.tit.aprof = {
+  enq: [
+    'Os títulos de crédito são documentos necessários para exercer o direito literal e autónomo neles mencionado. Permitem a circulação rápida e segura do crédito. Os mais estudados são a letra, a livrança e o cheque, regulados pelas leis uniformes de Genebra.'
+  ],
+  sec: [
+    ['Características', [
+      'Incorporação: o direito está ligado ao documento, sendo necessária a sua apresentação. Literalidade: o conteúdo do direito é o que consta do título. Autonomia: cada portador adquire um direito próprio, independente das relações entre os anteriores possuidores, não lhe podendo ser opostas as exceções pessoais destes, salvo se agiu conscientemente em detrimento do devedor. Abstração (nas cambiais): o título desliga-se da relação subjacente nas relações com terceiros.'
+    ]],
+    ['Letra, livrança e cheque', [
+      'A letra é uma ordem de pagamento dada pelo sacador ao sacado a favor do tomador. A livrança é uma promessa de pagamento feita pelo subscritor. O cheque é uma ordem de pagamento dada a um banco, à vista, sobre fundos disponíveis do sacador. Todos circulam por endosso e podem ser garantidos por aval (o cheque também).'
+    ]],
+    ['Prescrição', [
+      'As ações contra o aceitante da letra prescrevem em três anos a contar do vencimento; as do portador contra endossantes e sacador em um ano; as dos endossantes entre si em seis meses. Prescrita a obrigação cambiária, o título pode valer como quirógrafo, nos termos do art. 703.º do CPC (n.º 1, alínea c)).'
+    ]]
+  ],
+  contr: [
+    ['O avalista pode opor ao portador a nulidade da obrigação avalizada?', [
+      'A lei uniforme estabelece que a obrigação do avalista se mantém mesmo que a obrigação garantida seja nula por qualquer razão que não um vício de forma. A doutrina debate os limites desta autonomia, por exemplo quando o portador é o próprio credor da relação subjacente e conhece o vício. A jurisprudência admite, nas relações imediatas, a oposição de exceções fundadas na relação subjacente.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Que diferença essencial há entre letra e livrança?',
+      ['A letra é uma ordem de pagamento (sacador manda o sacado pagar); a livrança é uma promessa de pagamento do próprio subscritor.']],
+    ['Intermédio', 'O aceitante de uma letra tinha contra o sacador a exceção de não lhe ter sido entregue a mercadoria. A letra foi endossada a Xavier, que ignorava o problema. Pode o aceitante recusar o pagamento a Xavier?',
+      ['Não: por força da autonomia, o devedor não pode opor ao portador de boa-fé as exceções fundadas nas suas relações pessoais com o sacador ou com portadores anteriores. Só poderia fazê-lo se Xavier tivesse adquirido a letra conscientemente em detrimento do devedor.']],
+    ['Exame', 'Uma letra aceite pela empresa Y venceu há quatro anos e não foi paga. O portador quer executá-la. Analise.',
+      ['A ação cambiária contra o aceitante prescreve em três anos a contar do vencimento; passados quatro anos, a obrigação cambiária está prescrita (prescrição que deve ser invocada pelo devedor).',
+        'Ainda assim, a letra pode valer como mero documento da dívida (quirógrafo), se a causa da dívida estiver escrita nela ou for invocada no requerimento executivo (art. 703.º do CPC (n.º 1, alínea c))). O portador executa então com base na relação causal, ficando sujeito às exceções dela decorrentes.']]
+  ],
+  metodo: [
+    ['Que título?', 'Letra, livrança, cheque.'],
+    ['Características', 'Incorporação, literalidade, autonomia, abstração.'],
+    ['Quem está obrigado?', 'Aceitante, sacador, endossantes, avalistas.'],
+    ['Relações imediatas ou mediatas?', 'Oponibilidade de exceções.'],
+    ['Prescrição e quirógrafo', 'Três anos, um ano, seis meses.']
+  ],
+  sintese: [
+    'Direito literal e autónomo incorporado no documento.',
+    'Letra: ordem; livrança: promessa; cheque: ordem a banco.',
+    'Endosso e aval.',
+    'Inoponibilidade das exceções pessoais a terceiros de boa-fé.',
+    'Prescrição e valor como quirógrafo.'
+  ]
+};
+
+if (GUIAS.com.letra) GUIAS.com.letra.aprof = {
+  enq: [
+    'A letra de câmbio é o título de crédito mais completo e o que melhor ilustra os princípios cambiários. Envolve três posições: o sacador (que dá a ordem), o sacado (a quem a ordem é dada e que, ao aceitar, se torna aceitante) e o tomador (beneficiário). O estudo centra-se nos requisitos, nos atos cambiários (saque, aceite, endosso, aval) e na ação cambiária.'
+  ],
+  sec: [
+    ['Requisitos e letra em branco', [
+      'Os elementos essenciais da letra são: a designação «letra» no texto; uma ordem incondicional de pagar quantia certa; quem deve pagar (sacado); quando e onde se paga; a quem se paga (tomador); onde e quando foi emitida; e a assinatura de quem a emite (sacador). A falta de alguns requisitos é suprida pela lei (por exemplo, letra sem época de pagamento considera-se pagável à vista).',
+      'A letra em branco é aquela a que falta algum requisito no momento da emissão, com acordo de preenchimento posterior. O preenchimento abusivo (contrário ao pacto) só pode ser oposto ao portador que adquiriu a letra de má-fé ou com falta grave.'
+    ]],
+    ['Aceite, endosso e aval', [
+      'Pelo aceite, o sacado obriga-se a pagar no vencimento, tornando-se o obrigado principal. O endosso transmite os direitos emergentes da letra e torna o endossante garante do aceite e do pagamento, salvo cláusula «sem garantia». O aval garante o pagamento por um dos obrigados; o avalista responde da mesma maneira que o avalizado.'
+    ]],
+    ['Letra de favor e ação cambiária', [
+      'Na letra de favor, alguém (o favorecente) assina para facilitar ao favorecido a obtenção de crédito, sem dívida subjacente. Nas relações entre ambos, o favorecente pode opor a convenção de favor; perante terceiros de boa-fé, responde cambiariamente. O portador pode agir contra todos os obrigados, individual ou coletivamente, sem respeitar a ordem das assinaturas.'
+    ]]
+  ],
+  contr: [
+    ['O avalista pode invocar o preenchimento abusivo da livrança em branco?', [
+      'A jurisprudência maioritária entende que o avalista que não interveio no pacto de preenchimento não pode, em regra, opor ao portador o seu incumprimento; admite-o quando o avalista foi parte nesse pacto. Parte da doutrina critica a solução, por expor o avalista a riscos que não controla; outra justifica-a com a autonomia da obrigação do avalista.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quem é o obrigado principal numa letra aceite?',
+      ['O aceitante (o sacado que aceitou), que se obriga diretamente a pagar no vencimento.']],
+    ['Intermédio', 'Uma letra foi emitida em branco quanto ao montante, com acordo de preenchimento até 5 000 euros. O tomador preencheu 8 000 e endossou-a a um banco de boa-fé. Que pode opor o aceitante?',
+      ['Perante o banco de boa-fé, o preenchimento abusivo não lhe é oponível; o aceitante responde pelos 8 000 euros, podendo depois agir contra o tomador. Se o banco tivesse adquirido de má-fé ou com falta grave, a exceção seria oponível.']],
+    ['Exame', 'Zé assinou como aceitante uma letra de favor para ajudar Ana a descontá-la num banco. Ana não paga ao banco. O banco executa Zé. Analise.',
+      ['Na letra de favor, Zé não tem dívida subjacente perante Ana, e pode opor-lhe a convenção de favor nas relações imediatas.',
+        'Perante o banco, portador de boa-fé que descontou a letra, Zé responde cambiariamente como aceitante, por força da autonomia e da proteção da circulação. Pagando, pode agir em regresso contra Ana, com base na relação de favor.']]
+  ],
+  metodo: [
+    ['Verifique os requisitos', 'E a supressão legal das faltas.'],
+    ['Identifique os atos cambiários', 'Saque, aceite, endosso, aval.'],
+    ['Relações imediatas ou mediatas?', 'Oponibilidade de exceções.'],
+    ['Letra em branco ou de favor?', 'Regimes próprios.'],
+    ['Ação cambiária e prescrição', 'Contra todos os obrigados.']
+  ],
+  sintese: [
+    'Sacador, sacado/aceitante e tomador.',
+    'Aceitante como obrigado principal.',
+    'Endosso transmite e garante; aval garante.',
+    'Preenchimento abusivo só oponível a portador de má-fé.',
+    'Letra de favor: exceção só nas relações imediatas.'
+  ]
+};
+
+/* Matéria aprofundada — Direito Comercial (2): noção de sociedade, parte geral, constituição, personalidade, tipos, participação social. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.com = GUIAS.com || {};
+
+if (GUIAS.com.nocao) GUIAS.com.nocao.aprof = {
+  enq: [
+    'No Código Civil, a sociedade é o acordo em que várias pessoas se comprometem a pôr bens ou trabalho ao serviço de uma atividade económica comum — que vá além de simplesmente usufruir de bens — para depois dividirem os lucros (art. 980.º do CC). São sociedades comerciais as que tenham por objeto a prática de atos de comércio e adotem um dos tipos previstos no Código das Sociedades Comerciais (art. 1.º do CSC (n.º 2)).'
+  ],
+  sec: [
+    ['Elementos', [
+      'A noção tem quatro elementos: pluralidade de sócios (com exceções, como as sociedades unipessoais por quotas e as anónimas unipessoais); obrigação de contribuir (entradas em dinheiro, bens ou, em certos tipos, serviços); atividade económica exercida em conjunto, não limitada ao mero gozo de bens; e intenção de partilhar lucros. O fim lucrativo distingue a sociedade da associação; a atividade em comum distingue-a da compropriedade.'
+    ]],
+    ['Tipicidade e sociedades civis sob forma comercial', [
+      'As sociedades com objeto comercial têm de adotar um dos tipos legais: em nome coletivo, por quotas, anónima, em comandita simples ou por ações (art. 1.º do CSC (n.º 2)). As sociedades que tenham exclusivamente por objeto atividades não comerciais podem adotar um desses tipos, ficando sujeitas ao Código (sociedades civis sob forma comercial).'
+    ]],
+    ['Figuras afins', [
+      'O consórcio, o agrupamento complementar de empresas e a associação em participação são formas de cooperação entre empresas que não constituem sociedade. Distinguem-se também as cooperativas, cujo fim não é o lucro mas a satisfação das necessidades dos cooperadores.'
+    ]]
+  ],
+  contr: [
+    ['A sociedade unipessoal desmente a natureza contratual da sociedade?', [
+      'A admissão de sociedades com um só sócio mostra que a sociedade não é necessariamente um contrato, podendo resultar de um negócio unilateral. A doutrina dominante vê na sociedade, sobretudo, uma organização personificada, de origem negocial (contrato ou negócio unilateral), e não apenas um contrato.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Três amigos compram em conjunto uma casa de férias para a usarem. É sociedade?',
+      ['Não: há mera fruição, sem exercício de atividade económica com fim lucrativo; trata-se de compropriedade.']],
+    ['Intermédio', 'Uma sociedade de advogados pode adotar a forma de sociedade por quotas?',
+      ['Pode, nos termos do regime das sociedades de profissionais, assumindo a forma comercial sem passar a praticar atos de comércio; fica sujeita, nessa medida, ao Código das Sociedades Comerciais.']],
+    ['Exame', 'Duas empresas acordam cooperar na construção de uma ponte, partilhando tarefas e repartindo a remuneração do dono da obra, sem criar nova entidade. Qualifique.',
+      ['Falta a constituição de um património comum e de uma organização própria para exercício em comum de atividade com repartição de lucros; trata-se de cooperação para um projeto concreto.',
+        'A figura adequada é o consórcio, contrato de cooperação entre empresas, que não constitui sociedade nem tem personalidade jurídica. Cada consorciada responde pelas suas obrigações, salvo estipulação diversa.']]
+  ],
+  metodo: [
+    ['Verifique os elementos', 'Sócios, contribuição, atividade comum, lucro.'],
+    ['Objeto comercial?', 'Art. 1.º do CSC.'],
+    ['Que tipo legal?', 'Tipicidade.'],
+    ['Figuras afins', 'Consórcio, ACE, associação em participação.'],
+    ['Regime aplicável', 'CSC ou Código Civil.']
+  ],
+  sintese: [
+    'Contribuição, atividade em comum e fim lucrativo.',
+    'Sociedades comerciais: objeto comercial e tipo legal.',
+    'Sociedades civis sob forma comercial.',
+    'Distinção de compropriedade, associação e cooperativa.',
+    'Unipessoalidade como exceção.'
+  ]
+};
+
+if (GUIAS.com.socg) GUIAS.com.socg.aprof = {
+  enq: [
+    'A parte geral do Código das Sociedades Comerciais contém as regras comuns a todos os tipos: personalidade, capacidade, direitos e deveres dos sócios, conservação do capital, deliberações e responsabilidade dos administradores. É a base para resolver qualquer hipótese societária, completada pelas regras do tipo concreto.'
+  ],
+  sec: [
+    ['Personalidade e capacidade', [
+      'As sociedades gozam de personalidade jurídica a partir do registo definitivo do contrato (art. 5.º do CSC). A sociedade pode ser titular de tudo o que seja necessário ou útil ao seu fim, exceto o que a lei lhe proíba ou só faça sentido para pessoas humanas (art. 6.º do CSC (n.º 1)). As liberalidades usuais não se consideram contrárias ao fim (n.º 2); a prestação de garantias a dívidas de outras entidades considera-se contrária ao fim, salvo justificado interesse próprio ou relação de domínio ou grupo (n.º 3).'
+    ]],
+    ['Direitos dos sócios', [
+      'Qualquer sócio pode, nos termos da lei e do contrato, receber parte dos lucros, votar, ser informado e integrar os órgãos da sociedade (art. 21.º do CSC (n.º 1)). Na falta de preceito ou convenção, os sócios participam nos lucros e perdas na proporção das suas participações no capital (art. 22.º do CSC (n.º 1)).'
+    ]],
+    ['Desconsideração da personalidade', [
+      'A desconsideração (ou levantamento do véu) permite, em casos excecionais, ignorar a separação entre a sociedade e os sócios, responsabilizando-os pelas dívidas sociais quando a personalidade é usada de forma abusiva: confusão de patrimónios, subcapitalização manifesta, utilização da sociedade para fins ilícitos. Não está prevista em termos gerais na lei, fundando-se no abuso do direito (art. 334.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A desconsideração deve ser autónoma ou reconduzida a institutos existentes?', [
+      'Uma corrente sustenta a desconsideração como instituto próprio, fundado no abuso da personalidade coletiva. Outra prefere reconduzir os casos a figuras existentes (abuso do direito, responsabilidade civil, nulidade de negócios em fraude à lei), por razões de segurança. A jurisprudência portuguesa usa a figura com prudência, exigindo um abuso manifesto.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma sociedade comercial pode celebrar casamento ou fazer testamento?',
+      ['Não: são direitos inseparáveis da personalidade singular (art. 6.º do CSC (n.º 1)).']],
+    ['Intermédio', 'Uma sociedade presta fiança a uma dívida pessoal do seu gerente. É válido?',
+      ['Considera-se contrária ao fim da sociedade, salvo justificado interesse próprio da sociedade garante (art. 6.º do CSC (n.º 3)). Na falta desse interesse, o ato é nulo por falta de capacidade.']],
+    ['Exame', 'Beto, sócio único de uma sociedade por quotas, usa a conta bancária da sociedade para pagar despesas pessoais e transfere para si todos os bens quando surgem dívidas. Os credores querem responsabilizá-lo. Analise.',
+      ['Em regra, pelas dívidas da sociedade por quotas responde apenas o património social. Mas a confusão de patrimónios e o esvaziamento da sociedade para frustrar credores configuram uso abusivo da personalidade coletiva.',
+        'Os credores podem invocar a desconsideração da personalidade jurídica, com fundamento no abuso do direito (art. 334.º do CC), para responsabilizar Beto. Dispõem ainda da impugnação pauliana dos atos de transferência (art. 610.º do CC) e, em caso de insolvência, da resolução em benefício da massa e da qualificação da insolvência como culposa.']]
+  ],
+  metodo: [
+    ['A sociedade tem personalidade?', 'Registo definitivo (art. 5.º do CSC).'],
+    ['O ato cabe na capacidade?', 'Art. 6.º do CSC.'],
+    ['Quais os direitos do sócio?', 'Arts. 21.º e 22.º do CSC.'],
+    ['Há abuso da personalidade?', 'Desconsideração.'],
+    ['Regras do tipo concreto', 'Completar com o regime especial.']
+  ],
+  sintese: [
+    'Personalidade com o registo definitivo.',
+    'Capacidade pelo fim, com limites legais.',
+    'Garantias a terceiros contrárias ao fim, salvo interesse próprio.',
+    'Direitos gerais dos sócios.',
+    'Desconsideração em caso de abuso.'
+  ]
+};
+
+if (GUIAS.com.const) GUIAS.com.const.aprof = {
+  enq: [
+    'A constituição de uma sociedade passa pelo contrato (ou negócio unilateral), pela realização das entradas, pelo registo e pela publicação. A fase entre o contrato e o registo é delicada, porque a sociedade ainda não tem personalidade e as regras de responsabilidade são próprias.'
+  ],
+  sec: [
+    ['Forma e conteúdo', [
+      'O contrato faz-se por escrito, com reconhecimento presencial das assinaturas; se algum sócio entrar com bens cuja transmissão exija forma mais exigente, é essa a forma a usar (art. 7.º do CSC (n.º 1)). Do contrato devem constar, entre outros, os sócios, o tipo, a firma, o objeto, a sede, o capital, as quotas ou ações de cada sócio e as entradas (art. 9.º do CSC (n.º 1)).',
+      'As vantagens concedidas a sócios em conexão com a constituição e as remunerações devidas por serviços prestados nessa fase devem constar do contrato, sob pena de ineficácia perante a sociedade (art. 16.º do CSC).'
+    ]],
+    ['Entradas', [
+      'O valor nominal da participação não pode exceder o valor da entrada (art. 25.º do CSC (n.º 1)). As entradas devem, em regra, ser realizadas até à celebração do contrato, admitindo-se o diferimento nos casos legais (art. 26.º do CSC). São nulos os atos que liberem os sócios da obrigação de entrada, salvo redução do capital (art. 27.º do CSC (n.º 1)).'
+    ]],
+    ['Antes do registo', [
+      'Pelos negócios realizados em nome de uma sociedade por quotas, anónima ou em comandita por ações, entre o contrato e o registo definitivo, respondem ilimitada e solidariamente os que agiram em sua representação e os sócios que os autorizaram (art. 40.º do CSC (n.º 1)). Com o registo, a sociedade assume de pleno direito certos direitos e obrigações (art. 19.º do CSC), podendo assumir outros por deliberação.',
+      'Se duas ou mais pessoas criarem a falsa aparência de que existe entre elas uma sociedade, respondem solidária e ilimitadamente pelas obrigações assim contraídas (art. 36.º do CSC (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A sociedade não registada tem algum tipo de subjetividade?', [
+      'Antes do registo, a sociedade não tem personalidade jurídica, mas a lei reconhece-lhe algumas manifestações de autonomia (património afeto, capacidade judiciária nas sociedades irregulares). A doutrina discute se há uma subjetividade parcial ou apenas um regime de responsabilidade dos sócios e representantes; a posição dominante opta pela segunda leitura.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um contrato de sociedade por quotas foi assinado sem reconhecimento presencial das assinaturas. Que vício?',
+      ['Vício de forma (art. 7.º do CSC (n.º 1)), que impede o registo e gera invalidade do contrato.']],
+    ['Intermédio', 'Um sócio entra com um imóvel. Que forma deve ter o contrato?',
+      ['A forma exigida para a transmissão do imóvel: escritura pública ou documento particular autenticado (art. 7.º do CSC (n.º 1)).']],
+    ['Exame', 'Carla e Diogo celebram o contrato de uma sociedade por quotas. Antes do registo, Carla, como gerente designada, compra equipamento em nome da sociedade, com autorização de Diogo. A sociedade nunca chega a ser registada. Quem responde?',
+      ['Pelos negócios realizados antes do registo definitivo, respondem ilimitada e solidariamente os que agiram em representação da sociedade (Carla) e os sócios que autorizaram o negócio (Diogo) (art. 40.º do CSC (n.º 1)).',
+        'Não tendo havido registo, a sociedade nunca adquiriu personalidade (art. 5.º do CSC), pelo que não pode assumir a dívida. O vendedor pode exigir o pagamento integral a qualquer deles.']]
+  ],
+  metodo: [
+    ['Forma do contrato', 'Art. 7.º do CSC.'],
+    ['Menções obrigatórias', 'Art. 9.º do CSC.'],
+    ['Entradas', 'Arts. 25.º a 27.º do CSC.'],
+    ['Negócios antes do registo', 'Arts. 19.º e 40.º do CSC.'],
+    ['Sociedade aparente', 'Art. 36.º do CSC.']
+  ],
+  sintese: [
+    'Escrito com reconhecimento presencial, ou forma mais solene.',
+    'Menções obrigatórias do contrato.',
+    'Valor nominal não superior à entrada.',
+    'Antes do registo: responsabilidade ilimitada de quem age e autoriza.',
+    'Sociedade aparente: responsabilidade solidária.'
+  ]
+};
+
+if (GUIAS.com.pers) GUIAS.com.pers.aprof = {
+  enq: [
+    'Uma vez registada, a sociedade é pessoa coletiva. Importa saber o que pode fazer (capacidade), quem atua em seu nome (vinculação) e em que condições os atos dos gerentes ou administradores a obrigam perante terceiros, mesmo quando ultrapassam limites internos.'
+  ],
+  sec: [
+    ['Capacidade', [
+      'A capacidade da sociedade abrange os direitos e obrigações necessários ou convenientes ao seu fim (art. 6.º do CSC (n.º 1)). As cláusulas contratuais e as deliberações que fixem o objeto social não limitam a capacidade, mas constituem o órgão de administração no dever de não exceder esse objeto (n.º 4). Isto distingue capacidade (fixada pelo fim lucrativo) de limitação de poderes (resultante do objeto).'
+    ]],
+    ['Vinculação nas sociedades por quotas', [
+      'Os atos praticados pelos gerentes, em nome da sociedade e dentro dos poderes que a lei lhes confere, vinculam-na para com terceiros, não obstante as limitações constantes do contrato social ou de deliberações dos sócios (art. 260.º do CSC (n.º 1)). A sociedade só pode opor as limitações resultantes do objeto social se provar que o terceiro sabia ou não podia ignorar a violação e se não tiver assumido o ato (n.º 2); o conhecimento não se prova apenas pela publicidade do contrato (n.º 3).',
+      'Havendo vários gerentes, os poderes exercem-se, salvo cláusula diversa, conjuntamente, vinculando a sociedade os negócios concluídos pela maioria (art. 261.º do CSC (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['As limitações estatutárias são totalmente inoponíveis?', [
+      'O Código, em transposição do Direito europeu, protege terceiros: as limitações contratuais e deliberativas não lhes são oponíveis, salvo, quanto ao objeto social, o seu conhecimento efetivo ou impossibilidade de ignorar. Discute-se se o terceiro em conluio com o gerente pode ser protegido; a resposta dominante é negativa, por aplicação do abuso de representação (art. 269.º do CC).'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O contrato de uma sociedade proíbe o gerente de celebrar contratos acima de 10 000 euros sem autorização. O gerente compra uma máquina de 20 000 euros. A sociedade fica vinculada?',
+      ['Sim: as limitações constantes do contrato social não são oponíveis a terceiros (art. 260.º do CSC (n.º 1)). A sociedade pode responsabilizar internamente o gerente.']],
+    ['Intermédio', 'Uma sociedade de restauração, através do gerente, compra um barco de pesca a um vendedor que conhecia o objeto social. A sociedade pode recusar-se a cumprir?',
+      ['Sim, se provar que o vendedor sabia ou não podia ignorar que o ato excedia o objeto social e se não o tiver assumido (art. 260.º do CSC (n.º 2)).']],
+    ['Exame', 'Uma sociedade com dois gerentes e sem cláusula sobre vinculação celebra um contrato assinado por apenas um deles. Analise.',
+      ['Na falta de cláusula, os poderes de gerência exercem-se conjuntamente, vinculando a sociedade os negócios concluídos pela maioria (art. 261.º do CSC (n.º 1)). Com dois gerentes, a maioria exige ambos.',
+        'O contrato assinado por um só gerente não vincula, em princípio, a sociedade, sendo-lhe ineficaz, salvo ratificação pelo outro gerente ou pelos sócios. O terceiro pode responsabilizar o gerente que agiu sem poderes (art. 268.º do CC).']]
+  ],
+  metodo: [
+    ['O ato cabe na capacidade?', 'Art. 6.º do CSC.'],
+    ['Quem atuou?', 'Gerente, administrador, procurador.'],
+    ['Havia poderes legais?', 'Art. 260.º do CSC.'],
+    ['Há limitação oponível?', 'Objeto social e conhecimento do terceiro.'],
+    ['Pluralidade de gerentes', 'Art. 261.º do CSC.']
+  ],
+  sintese: [
+    'Capacidade pelo fim; objeto limita poderes, não capacidade.',
+    'Limitações contratuais inoponíveis a terceiros.',
+    'Objeto social oponível só a terceiro que sabia.',
+    'Gerência plural: maioria vincula.',
+    'Atos sem poderes: ineficazes, salvo ratificação.'
+  ]
+};
+
+if (GUIAS.com.tipos) GUIAS.com.tipos.aprof = {
+  enq: [
+    'Os tipos de sociedade comercial diferem sobretudo na responsabilidade dos sócios pelas dívidas sociais, na forma de representação do capital e na organização. A escolha do tipo é uma das decisões mais importantes de quem constitui uma empresa, e uma pergunta frequente de exame.'
+  ],
+  sec: [
+    ['Responsabilidade dos sócios', [
+      'Na sociedade em nome coletivo, o sócio responde pela sua entrada e pelas obrigações sociais, subsidiariamente em relação à sociedade e solidariamente com os outros sócios (art. 175.º do CSC (n.º 1)). Na sociedade por quotas, cada sócio garante, juntamente com os demais, a realização de todas as entradas, mas as dívidas da sociedade só são pagas, em princípio, pelo património social (art. 197.º do CSC (n.os 1 e 3)); o contrato pode prever responsabilidade direta de algum sócio até certo montante (art. 198.º do CSC).',
+      'Na sociedade anónima, o capital é dividido em ações e cada sócio limita a sua responsabilidade ao valor das ações que subscreveu (art. 271.º do CSC). Na sociedade em comandita, os comanditários respondem apenas pela entrada e os comanditados respondem como os sócios em nome coletivo (art. 465.º do CSC (n.º 1)).'
+    ]],
+    ['Capital e número de sócios', [
+      'Na sociedade por quotas, o valor nominal de cada quota não pode ser inferior a um euro (art. 219.º do CSC (n.º 3)), o que permite capitais muito reduzidos. A sociedade anónima exige, em regra, pelo menos cinco sócios (art. 273.º do CSC (n.º 1)) e um capital mínimo legal mais elevado; nas entradas em dinheiro, só pode diferir-se 70 % do valor (art. 277.º do CSC (n.º 2)). Em ambos os tipos não são admitidas contribuições de indústria (art. 202.º e art. 277.º do CSC).'
+    ]]
+  ],
+  contr: [
+    ['O capital simbólico das sociedades por quotas protege os credores?', [
+      'A possibilidade de constituir sociedades por quotas com capital mínimo de um euro por quota facilita o empreendedorismo, mas reduz a função de garantia do capital. A doutrina sublinha que a proteção dos credores se desloca para outros mecanismos: regras de conservação do capital, responsabilidade dos gerentes, desconsideração e insolvência culposa.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Numa sociedade anónima, um acionista responde pelas dívidas da sociedade?',
+      ['Não: limita a sua responsabilidade ao valor das ações que subscreveu (art. 271.º do CSC).']],
+    ['Intermédio', 'Numa sociedade por quotas, um sócio não realizou a sua entrada. Os outros sócios podem ser chamados?',
+      ['Sim: cada sócio responde, solidariamente com os restantes, pela realização de todas as entradas previstas no contrato (art. 197.º do CSC (n.º 1)).']],
+    ['Exame', 'Três amigos querem constituir uma empresa de software com 3 000 euros. Querem limitar a responsabilidade, mas um deles só vai contribuir com trabalho. Que tipo aconselha?',
+      ['A sociedade por quotas permite capital reduzido (quotas mínimas de um euro, art. 219.º do CSC (n.º 3)) e limita a responsabilidade dos sócios às entradas (art. 197.º do CSC). A anónima exigiria cinco sócios e capital mínimo superior.',
+        'Contudo, não são admitidas contribuições de indústria nas sociedades por quotas (art. 202.º do CSC (n.º 1)). O amigo que contribui com trabalho deve fazer uma entrada em dinheiro ou bens, podendo o seu trabalho ser remunerado por outras vias (contrato de trabalho, prestações acessórias, gerência remunerada).']]
+  ],
+  metodo: [
+    ['Que tipo de sociedade?', 'SNC, quotas, anónima, comandita.'],
+    ['Responsabilidade dos sócios', 'Arts. 175.º, 197.º, 271.º e 465.º do CSC.'],
+    ['Representação do capital', 'Partes, quotas, ações.'],
+    ['Requisitos mínimos', 'Sócios e capital.'],
+    ['Contribuições admitidas', 'Indústria só em SNC e comanditados.']
+  ],
+  sintese: [
+    'SNC: responsabilidade subsidiária e solidária pelas dívidas.',
+    'Quotas: solidariedade pelas entradas, não pelas dívidas.',
+    'Anónima: responsabilidade limitada às ações subscritas.',
+    'Comandita: comanditários e comanditados.',
+    'Quotas com mínimo de um euro; anónima com cinco sócios.'
+  ]
+};
+
+if (GUIAS.com.partic) GUIAS.com.partic.aprof = {
+  enq: [
+    'A participação social é a posição jurídica do sócio na sociedade, um conjunto de direitos e deveres. Os direitos podem ser gerais (de todos os sócios) ou especiais (atribuídos pelo contrato a certos sócios). Os deveres principais são a entrada e, quando previstas, as prestações acessórias e suplementares.'
+  ],
+  sec: [
+    ['Direitos', [
+      'Os direitos gerais incluem quinhoar nos lucros, participar nas deliberações, obter informação e ser designado para os órgãos sociais (art. 21.º do CSC (n.º 1)). Na sociedade por quotas, o sócio que o peça tem direito a ser informado com verdade e clareza sobre a gestão e a examinar a contabilidade (art. 214.º do CSC (n.º 1)). Os direitos especiais (por exemplo, voto duplo ou direito à gerência) só existem se previstos no contrato e não podem ser suprimidos sem consentimento do titular, salvo regra legal ou cláusula expressa em contrário (art. 24.º do CSC (n.os 1 e 5)).'
+    ]],
+    ['Deveres', [
+      'O dever principal é a entrada. Nas sociedades por quotas, os sócios só estão obrigados a outras prestações quando a lei ou o contrato o permitam (art. 197.º do CSC (n.º 2)): as prestações acessórias (obrigações não pecuniárias ou pecuniárias, previstas no contrato) e as prestações suplementares (entregas em dinheiro, sem juros, previstas no contrato e exigidas por deliberação, art. 246.º do CSC (n.º 1, alínea a))). Há ainda o dever de lealdade, que impede o sócio de usar a sua posição em prejuízo da sociedade.'
+    ]]
+  ],
+  contr: [
+    ['O dever de lealdade dos sócios tem conteúdo autónomo?', [
+      'A doutrina reconhece um dever de lealdade dos sócios, mais intenso nas sociedades personalistas e nos sócios com influência dominante. A sua consagração legal é fragmentária (voto abusivo, art. 58.º do CSC (n.º 1, alínea b)); impedimentos de voto, art. 251.º do CSC). Discute-se se pode fundar deveres positivos de colaboração; a posição dominante limita-o a deveres de abstenção e de não abuso.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um sócio minoritário de uma sociedade por quotas pede para consultar os livros da sociedade. Os gerentes podem recusar?',
+      ['Em regra não: têm de facultar a consulta da escrituração e prestar informação verdadeira e completa (art. 214.º do CSC (n.º 1)), salvo recusa legítima nos casos legais (risco de uso para fins estranhos ou prejuízo relevante).']],
+    ['Intermédio', 'O contrato prevê prestações suplementares até 10 000 euros por sócio. Os gerentes exigem-nas por carta. É válido?',
+      ['Não: a chamada de prestações suplementares depende de deliberação dos sócios (art. 246.º do CSC (n.º 1, alínea a))).']],
+    ['Exame', 'Um sócio de uma sociedade por quotas tem, pelo contrato, direito especial a ser gerente. Os sócios deliberam, por maioria, suprimir esse direito e destituí-lo sem justa causa. Analise.',
+      ['Os direitos especiais não podem ser suprimidos sem consentimento do titular (art. 24.º do CSC (n.º 5)), e a cláusula que atribui o direito especial à gerência não pode ser alterada sem o consentimento do sócio (art. 257.º do CSC (n.º 3)). A deliberação de supressão, sem esse consentimento, é ineficaz em relação a ele.',
+        'Também não pode ser destituído livremente por deliberação: os sócios só podem deliberar que a sociedade requeira a destituição judicial com fundamento em justa causa (art. 257.º do CSC (n.º 3)). Sem justa causa, a destituição não é possível; o sócio pode reagir judicialmente contra a deliberação.']]
+  ],
+  metodo: [
+    ['Direito geral ou especial?', 'Art. 21.º do CSC e contrato.'],
+    ['Direito à informação', 'Art. 214.º do CSC.'],
+    ['Deveres: entrada e prestações', 'Art. 197.º do CSC.'],
+    ['Exigência de deliberação', 'Art. 246.º do CSC.'],
+    ['Lealdade e voto', 'Arts. 58.º e 251.º do CSC.']
+  ],
+  sintese: [
+    'Participação social: direitos e deveres.',
+    'Direitos especiais exigem consentimento para supressão.',
+    'Direito à informação do sócio.',
+    'Prestações acessórias e suplementares.',
+    'Dever de lealdade e voto abusivo.'
+  ]
+};
+
+/* Matéria aprofundada — Direito Comercial (3): deliberações, saída de sócios, capital, órgãos, gerência e responsabilidade, insolvência. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.com = GUIAS.com || {};
+
+if (GUIAS.com.delib) GUIAS.com.delib.aprof = {
+  enq: [
+    'As deliberações dos sócios são a forma de formação da vontade social nas matérias da sua competência. O Código distingue as formas de deliberar, as regras de voto e os vícios das deliberações, que podem gerar nulidade, anulabilidade ou ineficácia. É um dos temas mais pedidos em exame.'
+  ],
+  sec: [
+    ['Formas e voto', [
+      'Os sócios podem deliberar em assembleia geral convocada, em assembleia universal (todos presentes e de acordo em deliberar, sem formalidades prévias), por deliberação unânime por escrito e, nas sociedades por quotas, por voto escrito (art. 54.º do CSC (n.º 1)). Nas sociedades por quotas conta-se um voto por cada cêntimo do valor nominal da quota, podendo o contrato atribuir voto duplo como direito especial dentro de certos limites (art. 250.º do CSC (n.os 1 e 2)).',
+      'O sócio não pode votar, por si ou por representante, quando estiver em conflito de interesses com a sociedade quanto à matéria da deliberação, como quando se trate de o responsabilizar ou de litígio entre ele e a sociedade (art. 251.º do CSC (n.º 1)).'
+    ]],
+    ['Nulidade', [
+      'São nulas, entre outras, as deliberações tomadas em assembleia não convocada, salvo se todos os sócios estiverem presentes ou representados; as tomadas por voto escrito sem que todos os sócios com voto tenham sido convidados; as que tratem de matéria que, pela sua natureza, escapa aos sócios; e as que ofendam os bons costumes ou normas que nem a unanimidade dos sócios pode afastar (art. 56.º do CSC (n.º 1)).'
+    ]],
+    ['Anulabilidade', [
+      'São anuláveis as deliberações que violem a lei (quando não haja nulidade) ou o contrato; as abusivas, apropriadas para satisfazer o propósito de um sócio obter vantagens especiais ou prejudicar a sociedade ou outros sócios, salvo prova de que seriam tomadas sem os votos abusivos; e as votadas sem que o sócio tenha recebido a informação mínima necessária (art. 58.º do CSC (n.º 1)).',
+      'Têm legitimidade para pedir a anulação o órgão de fiscalização e os sócios que não votaram a favor nem vieram depois a aprovar a deliberação (art. 59.º do CSC (n.º 1)). A ação deve ser proposta em trinta dias, contados, em regra, do encerramento da assembleia (n.º 2).'
+    ]]
+  ],
+  contr: [
+    ['A falta de informação gera sempre anulabilidade?', [
+      'A lei exige elementos mínimos de informação antes da deliberação. A jurisprudência tem distinguido a omissão total ou essencial, que gera anulabilidade, de faltas menores, que não afetam a formação esclarecida do voto. Discute-se também a relevância de informações falsas, que alguns reconduzem ao abuso ou ao dolo do órgão de administração.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma assembleia geral reúne sem convocatória, mas com todos os sócios presentes, que aceitam deliberar. A deliberação é válida?',
+      ['Sim: trata-se de assembleia universal, admitida quando todos estejam presentes e manifestem vontade de deliberar sobre o assunto (art. 54.º do CSC (n.º 1); art. 56.º do CSC (n.º 1, alínea a))).']],
+    ['Intermédio', 'O sócio-gerente vota na deliberação sobre a propositura de ação de responsabilidade contra si próprio. Que vício?',
+      ['Impedimento de voto por conflito de interesses (art. 251.º do CSC (n.º 1)). Se o voto tiver sido determinante, a deliberação é anulável por violação da lei (art. 58.º do CSC (n.º 1, alínea a))).']],
+    ['Exame', 'Numa sociedade por quotas com três sócios, o sócio maioritário (70 %) faz aprovar a venda do principal imóvel da sociedade a uma empresa sua, por preço muito inferior ao de mercado. Os minoritários votam contra. Analise.',
+      ['O sócio maioritário estava em conflito de interesses, por o negócio envolver uma empresa sua, pelo que estava impedido de votar (art. 251.º do CSC (n.º 1)). Além disso, a deliberação é apropriada para lhe conferir vantagens especiais em prejuízo da sociedade e dos outros sócios (deliberação abusiva, art. 58.º do CSC (n.º 1, alínea b))).',
+        'A deliberação é anulável. Os minoritários, que votaram contra, têm legitimidade e devem propor a ação de anulação em trinta dias desde o encerramento da assembleia (art. 59.º do CSC). Podem ainda requerer a suspensão da deliberação como providência cautelar e agir contra o gerente que execute o negócio.']]
+  ],
+  metodo: [
+    ['Que forma de deliberação?', 'Art. 54.º do CSC.'],
+    ['Houve vício de procedimento?', 'Convocação, voto escrito, informação.'],
+    ['Houve vício de conteúdo?', 'Lei imperativa, bons costumes, abuso.'],
+    ['Nulidade ou anulabilidade?', 'Arts. 56.º e 58.º do CSC.'],
+    ['Quem impugna e em que prazo?', 'Art. 59.º do CSC.']
+  ],
+  sintese: [
+    'Formas: assembleia, universal, unânime escrita, voto escrito.',
+    'Impedimento de voto por conflito de interesses.',
+    'Nulidade: vícios graves de procedimento e conteúdo.',
+    'Anulabilidade: violação da lei ou contrato, abuso, falta de informação.',
+    'Ação de anulação em trinta dias.'
+  ]
+};
+
+if (GUIAS.com.saida) GUIAS.com.saida.aprof = {
+  enq: [
+    'Nas sociedades por quotas, a composição pessoal é relevante, pelo que a lei controla a entrada e a saída de sócios. Os principais institutos são a cessão de quotas (com consentimento da sociedade), a amortização (extinção da quota), a exoneração (saída por iniciativa do sócio) e a exclusão (saída imposta).'
+  ],
+  sec: [
+    ['Cessão de quotas', [
+      'A transmissão de quotas entre vivos deve ser reduzida a escrito (art. 228.º do CSC (n.º 1)). Sem consentimento da sociedade, a cessão não lhe é eficaz, exceto quando feita entre cônjuges, entre pais e filhos (ou outros ascendentes e descendentes) ou entre sócios (n.º 2). São válidas as cláusulas que proíbam a cessão, mas o sócio terá direito à exoneração passados dez anos (art. 229.º do CSC (n.º 1)); o contrato pode dispensar o consentimento (n.º 2).',
+      'Recusando o consentimento, a sociedade tem de oferecer ao sócio a amortização ou a compra da quota; se ele não aceitar em quinze dias, a recusa mantém-se (art. 231.º do CSC (n.º 1)). A recusa sem proposta torna a cessão livre, nos termos legais.'
+    ]],
+    ['Amortização, exoneração e exclusão', [
+      'A amortização, quando permitida pela lei ou pelo contrato, extingue a quota, sem prejuízo dos direitos adquiridos e obrigações vencidas (art. 232.º do CSC (n.os 1 e 2)). Depende de deliberação dos sócios (art. 246.º do CSC (n.º 1, alínea b))).',
+      'O sócio pode exonerar-se nos casos previstos na lei e no contrato e quando, contra o seu voto expresso, a sociedade deliberar certas alterações fundamentais, como aumento de capital a subscrever por terceiros, mudança do objeto ou prorrogação (art. 240.º do CSC (n.º 1)). Pode ser excluído nos casos legais e nos fixados no contrato quanto à sua pessoa ou comportamento (art. 241.º do CSC (n.º 1)), e judicialmente quando, com comportamento desleal ou gravemente perturbador, tenha causado ou possa causar prejuízos relevantes à sociedade (art. 242.º do CSC (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A exclusão judicial exige culpa do sócio?', [
+      'A lei refere comportamento desleal ou gravemente perturbador. A doutrina dominante exige censurabilidade, mas não necessariamente dolo; a jurisprudência tem aceitado a exclusão em casos de concorrência desleal à sociedade, apropriação de bens sociais ou conflitos graves que paralisem a gestão. Discute-se a aplicação analógica a outros tipos societários.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um sócio cede a sua quota ao filho, sem consentimento da sociedade. A cessão é eficaz?',
+      ['Sim: a cessão entre ascendentes e descendentes não depende de consentimento (art. 228.º do CSC (n.º 2)), salvo cláusula contratual em contrário.']],
+    ['Intermédio', 'A sociedade deliberou mudar o objeto social, contra o voto expresso de um sócio. Que pode ele fazer?',
+      ['Exonerar-se da sociedade (art. 240.º do CSC (n.º 1, alínea a))), recebendo o valor da sua quota, nos termos legais.']],
+    ['Exame', 'Rui, sócio de uma sociedade por quotas de distribuição alimentar, criou uma empresa concorrente e desviou clientes. O contrato nada prevê sobre exclusão. Que pode fazer a sociedade?',
+      ['Na falta de cláusula, pode recorrer à exclusão judicial: o comportamento desleal de Rui causou prejuízos relevantes (art. 242.º do CSC (n.º 1)). A propositura da ação deve ser deliberada pelos sócios, sem voto de Rui, por conflito de interesses (art. 242.º do CSC (n.º 2); art. 251.º do CSC).',
+        'Excluído, a quota é amortizada, adquirida pela sociedade ou por terceiro, nos termos legais, sendo pago a Rui o seu valor. A sociedade pode ainda pedir indemnização pelos danos causados pela concorrência desleal.']]
+  ],
+  metodo: [
+    ['Que forma de saída?', 'Cessão, amortização, exoneração, exclusão.'],
+    ['Cessão: forma e consentimento', 'Arts. 228.º e 229.º do CSC.'],
+    ['Recusa de consentimento', 'Art. 231.º do CSC.'],
+    ['Exoneração', 'Art. 240.º do CSC.'],
+    ['Exclusão', 'Arts. 241.º e 242.º do CSC.']
+  ],
+  sintese: [
+    'Cessão por escrito, com consentimento salvo exceções.',
+    'Recusa acompanhada de proposta de amortização ou aquisição.',
+    'Amortização extingue a quota por deliberação.',
+    'Exoneração perante alterações fundamentais.',
+    'Exclusão contratual ou judicial por deslealdade.'
+  ]
+};
+
+if (GUIAS.com.capital) GUIAS.com.capital.aprof = {
+  enq: [
+    'O capital social é a cifra que representa a soma dos valores nominais das participações e serve de referência para a proteção dos credores. As regras de conservação do capital impedem que os sócios retirem da sociedade bens necessários para cobrir o capital e as reservas indisponíveis.'
+  ],
+  sec: [
+    ['Distribuição de bens aos sócios', [
+      'Nenhuma distribuição de bens sociais, ainda que a título de lucros ou reservas, pode ser feita sem deliberação dos sócios, salvo casos legais (art. 31.º do CSC (n.º 1)). É proibido distribuir bens se o capital próprio (com o resultado do ano) já estiver abaixo do capital somado às reservas indisponíveis, ou se a distribuição o fizer descer abaixo desse valor (art. 32.º do CSC (n.º 1)). Os lucros do ano têm de ir primeiro para cobrir prejuízos de anos anteriores e constituir as reservas exigidas por lei ou pelo contrato (art. 33.º do CSC (n.º 1)).'
+    ]],
+    ['Reserva legal', [
+      'É obrigatória a constituição de uma reserva legal (art. 218.º do CSC (n.º 1)). Pelo menos a vigésima parte dos lucros é destinada a esta reserva até que represente a quinta parte do capital (art. 295.º do CSC (n.º 1)); nas sociedades por quotas, o limite mínimo da reserva legal nunca pode ser inferior a 2 500 euros (art. 218.º do CSC (n.º 2)).'
+    ]],
+    ['Perda de metade do capital', [
+      'Resultando das contas que metade do capital social se encontra perdido, ou havendo fundadas razões para o admitir, os gerentes devem convocar de imediato a assembleia geral, para que os sócios tomem as medidas adequadas, como a dissolução, a redução do capital ou a realização de entradas para reforço da cobertura (art. 35.º do CSC (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['O capital social cumpre ainda a função de garantia?', [
+      'Com capitais mínimos simbólicos, a função de garantia perdeu relevo. A doutrina realça outras funções: de organização (medida dos direitos dos sócios), de produtividade e de referência contabilística para a conservação do património. Os críticos propõem testes de solvência em vez de regras de capital; o Direito português mantém o modelo do capital, com correções.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Os gerentes distribuem lucros aos sócios sem deliberação. É válido?',
+      ['Não: a distribuição de bens aos sócios exige deliberação, salvo casos legais (art. 31.º do CSC (n.º 1)).']],
+    ['Intermédio', 'Uma sociedade por quotas com capital de 5 000 euros teve 10 000 euros de lucro. Quanto vai, no mínimo, para a reserva legal?',
+      ['Pelo menos um vigésimo, 500 euros (art. 295.º do CSC (n.º 1)), até que a reserva atinja um quinto do capital, mas nunca menos de 2 500 euros nas sociedades por quotas (art. 218.º do CSC (n.º 2)).']],
+    ['Exame', 'Uma sociedade com capital de 50 000 euros tem prejuízos acumulados de 30 000 euros. Os sócios deliberam distribuir 10 000 euros de lucros do exercício. Analise.',
+      ['Antes de distribuir, os lucros do exercício devem cobrir prejuízos transitados (art. 33.º do CSC (n.º 1)). Além disso, não pode haver distribuição que deixe o capital próprio abaixo da soma do capital e das reservas indisponíveis (art. 32.º do CSC (n.º 1)).',
+        'Com prejuízos de 30 000 euros, mais de metade do capital está perdido, o que obriga os gerentes a convocar a assembleia para tomar medidas (art. 35.º do CSC). A deliberação de distribuição viola normas de proteção do capital e é nula, devendo os sócios restituir o que receberam nos termos legais.']]
+  ],
+  metodo: [
+    ['Há deliberação de distribuição?', 'Art. 31.º do CSC.'],
+    ['O capital próprio comporta a distribuição?', 'Art. 32.º do CSC.'],
+    ['Há prejuízos ou reservas a formar?', 'Art. 33.º do CSC.'],
+    ['Reserva legal', 'Arts. 218.º e 295.º do CSC.'],
+    ['Perda de metade do capital', 'Art. 35.º do CSC.']
+  ],
+  sintese: [
+    'Distribuições só por deliberação.',
+    'Intangibilidade do capital e reservas indisponíveis.',
+    'Lucros primeiro para prejuízos e reservas.',
+    'Reserva legal: um vigésimo até um quinto do capital.',
+    'Perda de metade do capital obriga a convocar os sócios.'
+  ]
+};
+
+if (GUIAS.com.orgs) GUIAS.com.orgs.aprof = {
+  enq: [
+    'A sociedade atua através de órgãos: os sócios (que deliberam), a administração (gerência ou conselho de administração) e, conforme o tipo e a dimensão, a fiscalização. O tema combina competências dos sócios, assembleia geral e deveres dos administradores.'
+  ],
+  sec: [
+    ['Competência dos sócios nas sociedades por quotas', [
+      'Dependem de deliberação dos sócios, além de outros atos previstos na lei ou no contrato, a chamada e restituição de prestações suplementares, a amortização de quotas e o consentimento para cessão, a destituição de gerentes e de membros do órgão de fiscalização, a aprovação das contas, a alteração do contrato, entre outros (art. 246.º do CSC (n.º 1)). Às assembleias gerais das sociedades por quotas aplica-se supletivamente o regime das sociedades anónimas (art. 248.º do CSC (n.º 1)).'
+    ]],
+    ['Deveres dos administradores', [
+      'Quem administra deve atuar com cuidado (disponibilidade, competência e a diligência de um gestor sensato e organizado) e com lealdade, servindo a sociedade, tendo em conta os sócios e pesando também os interesses de trabalhadores, clientes e credores (art. 64.º do CSC (n.º 1)). Respondem perante a sociedade pelos danos causados por violação culposa dos deveres, presumindo-se a culpa (art. 72.º do CSC (n.º 1)).'
+    ]],
+    ['Regra do juízo empresarial', [
+      'O administrador fica isento se demonstrar que decidiu bem informado, sem interesse próprio e com uma lógica empresarial racional (art. 72.º do CSC (n.º 2)). É a chamada business judgment rule, que protege decisões de gestão que se revelem infelizes, mas foram tomadas de forma informada e desinteressada.'
+    ]]
+  ],
+  contr: [
+    ['A business judgment rule aplica-se à violação do dever de lealdade?', [
+      'Não: a exclusão do art. 72.º do CSC (n.º 2) exige que o administrador atue livre de interesse pessoal. A regra protege a discricionariedade empresarial (deveres de cuidado na decisão), não os conflitos de interesses. A doutrina discute ainda se o controlo judicial da racionalidade empresarial se limita a decisões manifestamente irracionais.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quem aprova as contas de uma sociedade por quotas?',
+      ['Os sócios, por deliberação (art. 246.º do CSC (n.º 1, alínea e))).']],
+    ['Intermédio', 'Um administrador decide, após estudos de mercado e pareceres, investir num novo produto que falha. Responde pelos prejuízos?',
+      ['Em princípio não, se provar que atuou informado, sem interesse pessoal e segundo critérios de racionalidade empresarial (art. 72.º do CSC (n.º 2)).']],
+    ['Exame', 'Um gerente adjudica serviços da sociedade a uma empresa do seu cunhado, a preços superiores aos de mercado, sem consultar outros fornecedores. A sociedade sofre prejuízo. Analise.',
+      ['O gerente violou o dever de lealdade, por atuar em situação de conflito de interesses (art. 64.º do CSC (n.º 1, alínea b))), e o dever de cuidado, por não se informar sobre alternativas (alínea a)).',
+        'Responde perante a sociedade pelos danos, presumindo-se a culpa (art. 72.º do CSC (n.º 1)). Não pode beneficiar da regra do juízo empresarial, por não ter atuado livre de interesse pessoal (n.º 2). A ação de responsabilidade depende de deliberação dos sócios, sem voto de sócios em conflito, podendo também ser proposta por sócios minoritários nos termos legais.']]
+  ],
+  metodo: [
+    ['Que órgão é competente?', 'Art. 246.º do CSC.'],
+    ['Assembleia: regras aplicáveis', 'Art. 248.º do CSC.'],
+    ['Deveres de cuidado e lealdade', 'Art. 64.º do CSC.'],
+    ['Responsabilidade e presunção de culpa', 'Art. 72.º do CSC (n.º 1).'],
+    ['Juízo empresarial', 'Art. 72.º do CSC (n.º 2).']
+  ],
+  sintese: [
+    'Sócios deliberam nas matérias do art. 246.º do CSC.',
+    'Regime supletivo das assembleias das anónimas.',
+    'Deveres de cuidado e de lealdade.',
+    'Culpa presumida dos administradores.',
+    'Business judgment rule só sem conflito de interesses.'
+  ]
+};
+
+if (GUIAS.com.admin) GUIAS.com.admin.aprof = {
+  enq: [
+    'A gerência é o órgão de administração e representação das sociedades por quotas. O tema cobre a composição, a designação, a proibição de concorrência, a destituição e a responsabilidade dos gerentes, perante a sociedade, os sócios e os credores.'
+  ],
+  sec: [
+    ['Composição e designação', [
+      'A gerência, singular ou plural, administra e representa a sociedade; os gerentes podem não ser sócios, mas têm de ser pessoas humanas plenamente capazes (art. 252.º do CSC (n.º 1)). São designados no contrato ou eleitos posteriormente por deliberação dos sócios (n.º 2).'
+    ]],
+    ['Proibição de concorrência e destituição', [
+      'Os gerentes não podem, sem consentimento dos sócios, exercer atividade concorrente com a da sociedade, por conta própria ou alheia (art. 254.º do CSC (n.º 1)); a violação constitui justa causa de destituição e obriga a indemnizar.',
+      'Os sócios podem afastar gerentes quando quiserem; o contrato pode exigir uma maioria reforçada, mas, havendo justa causa, basta sempre a maioria simples (art. 257.º do CSC (n.os 1 e 2)). Com justa causa, qualquer sócio pode também pedir ao tribunal que destitua o gerente (n.º 4). O gerente destituído sem justa causa tem direito a indemnização dos prejuízos, com limites legais (n.º 7).'
+    ]],
+    ['Responsabilidade perante credores', [
+      'Os gerentes respondem para com os credores da sociedade quando, pela inobservância culposa de disposições legais ou contratuais destinadas à proteção destes, o património social se torne insuficiente para a satisfação dos créditos (art. 78.º do CSC). Respondem ainda, nos termos gerais, perante sócios e terceiros a quem causem danos diretos no exercício do cargo (art. 79.º do CSC).'
+    ]]
+  ],
+  contr: [
+    ['O gerente que também é trabalhador pode invocar o regime laboral na destituição?', [
+      'Discute-se se o gerente pode acumular a gerência com um contrato de trabalho na mesma sociedade. A jurisprudência admite a acumulação quando haja funções distintas e subordinação real nestas, mantendo-se o contrato de trabalho suspenso ou autónomo; a destituição da gerência não implica, então, a cessação do contrato de trabalho.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma sociedade por quotas pode ter como gerente outra sociedade?',
+      ['Não: os gerentes devem ser pessoas singulares com capacidade jurídica plena (art. 252.º do CSC (n.º 1)).']],
+    ['Intermédio', 'O contrato exige maioria de três quartos para destituir gerentes. Os sócios querem destituir um gerente que desviou fundos, com maioria simples. Podem?',
+      ['Sim: havendo justa causa, a destituição pode sempre ser deliberada por maioria simples (art. 257.º do CSC (n.º 2)).']],
+    ['Exame', 'Um gerente, sabendo que a sociedade estava sem meios, continuou a encomendar mercadorias e a distribuir dinheiro aos sócios. A sociedade ficou sem património. Os fornecedores querem responsabilizá-lo. Analise.',
+      ['Os gerentes respondem perante os credores quando, pela inobservância culposa de normas destinadas a protegê-los (como as regras de conservação do capital, arts. 31.º a 33.º do CSC, e o dever de apresentação à insolvência), o património social se torne insuficiente (art. 78.º do CSC).',
+        'A distribuição indevida de bens e a continuação da atividade com a sociedade insolvente preenchem esses requisitos. Em caso de insolvência, o gerente pode ainda ser afetado pela qualificação da insolvência como culposa (art. 186.º do CIRE), com inibição e condenação a indemnizar os credores.']]
+  ],
+  metodo: [
+    ['Designação e requisitos', 'Art. 252.º do CSC.'],
+    ['Houve concorrência?', 'Art. 254.º do CSC.'],
+    ['Destituição e justa causa', 'Art. 257.º do CSC.'],
+    ['Responsabilidade perante a sociedade', 'Arts. 64.º e 72.º do CSC.'],
+    ['Perante credores e terceiros', 'Arts. 78.º e 79.º do CSC.']
+  ],
+  sintese: [
+    'Gerentes: pessoas singulares, sócios ou não.',
+    'Proibição de concorrência sem consentimento.',
+    'Destituição livre; com justa causa por maioria simples.',
+    'Indemnização ao destituído sem justa causa.',
+    'Responsabilidade perante credores por violação de normas de proteção.'
+  ]
+};
+
+if (GUIAS.com.insolv) GUIAS.com.insolv.aprof = {
+  enq: [
+    'A insolvência é uma execução que abrange todo o património do devedor e todos os credores: procura pagar-lhes através de um plano — de preferência recuperando a empresa — ou, não sendo possível, vendendo os bens e repartindo o produto (art. 1.º do CIRE (n.º 1)). Neste tema, interessa a ligação entre a insolvência e o Direito Comercial: dever de apresentação, efeitos sobre a gestão e qualificação.'
+  ],
+  sec: [
+    ['Situação de insolvência e apresentação', [
+      'É insolvente quem não consegue pagar as dívidas já vencidas (art. 3.º do CIRE (n.º 1)); as pessoas coletivas por cujas dívidas nenhuma pessoa singular responda ilimitadamente são também insolventes quando o passivo seja manifestamente superior ao ativo (n.º 2). O devedor deve requerer a declaração de insolvência nos trinta dias seguintes ao conhecimento da situação (art. 18.º do CIRE (n.º 1)). Podem também requerê-la os credores e o Ministério Público, verificados certos factos-índice (art. 20.º do CIRE).'
+    ]],
+    ['Efeitos e qualificação', [
+      'Declarada a insolvência, o devedor deixa logo de poder gerir e dispor dos bens da massa, que ficam a cargo do administrador da insolvência (art. 81.º do CIRE (n.º 1)). A insolvência é qualificada como culposa ou fortuita (art. 185.º do CIRE); é culposa quando criada ou agravada por atuação dolosa ou com culpa grave do devedor ou dos seus administradores nos três anos anteriores (art. 186.º do CIRE (n.º 1)), presumindo-se em vários casos.'
+    ]],
+    ['Alternativas', [
+      'A empresa em situação económica difícil ou de insolvência iminente, ainda recuperável, pode recorrer ao processo especial de revitalização, negociando com os credores um acordo de recuperação (art. 17.º-A do CIRE (n.º 1)). Existem ainda mecanismos extrajudiciais de recuperação.'
+    ]]
+  ],
+  contr: [
+    ['A qualificação culposa pode atingir administradores de facto?', [
+      'Sim: a lei refere administradores de direito ou de facto. A dificuldade está em provar a administração de facto (quem efetivamente dirigia a sociedade sem título formal). A jurisprudência admite a prova por indícios: assinatura de contratos, controlo de contas, instruções ao gerente formal.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em que prazo uma sociedade deve apresentar-se à insolvência?',
+      ['Nos trinta dias seguintes à data em que conheceu, ou devia conhecer, a situação de insolvência (art. 18.º do CIRE (n.º 1)).']],
+    ['Intermédio', 'Declarada a insolvência, o gerente pode vender um imóvel da sociedade?',
+      ['Não: os poderes de administração e disposição passam ao administrador da insolvência (art. 81.º do CIRE (n.º 1)).']],
+    ['Exame', 'A gerente de uma sociedade sabia, há um ano, que esta não conseguia pagar fornecedores, mas continuou a operar e vendeu o principal equipamento a um amigo por metade do valor. Analise as consequências.',
+      ['A sociedade estava insolvente (art. 3.º do CIRE (n.º 1)) e a gerente violou o dever de apresentação em trinta dias (art. 18.º do CIRE (n.º 1)). A venda abaixo do valor a pessoa próxima prejudicou os credores.',
+        'Estes factos permitem qualificar a insolvência como culposa (art. 186.º do CIRE), com consequências para a gerente (inibição, perda de créditos, indemnização aos credores). O administrador da insolvência pode ainda resolver a venda em benefício da massa, por ser ato prejudicial praticado de má-fé.']]
+  ],
+  metodo: [
+    ['Há situação de insolvência?', 'Art. 3.º do CIRE.'],
+    ['Dever de apresentação', 'Art. 18.º do CIRE.'],
+    ['Quem pode requerer?', 'Art. 20.º do CIRE.'],
+    ['Efeitos sobre a gestão', 'Art. 81.º do CIRE.'],
+    ['Qualificação e alternativas', 'Arts. 186.º e 17.º-A do CIRE.']
+  ],
+  sintese: [
+    'Insolvência: impossibilidade de cumprir obrigações vencidas.',
+    'Pessoas coletivas: também passivo manifestamente superior.',
+    'Apresentação em trinta dias.',
+    'Administrador da insolvência assume a gestão da massa.',
+    'Culposa ou fortuita; PER como alternativa.'
+  ]
 };
 
 /* Matéria explicada — Direito Constitucional */
@@ -24888,6 +25762,235 @@ if (GUIAS.obr.promessa) GUIAS.obr.promessa.aprof = {
     'Sinal presumido; perda ou dobro em caso de incumprimento definitivo (art. 442.º do CC).',
     'Com tradição: opção pelo valor da coisa.',
     'Execução específica afastada por sinal, salvo nas promessas sobre edifícios (art. 830.º do CC (n.º 3)).'
+  ]
+};
+
+/* Matéria aprofundada — Obrigações (4): contratos em especial no programa de Obrigações. Texto original do LEXDESK. Para um estudo mais extenso, ver a disciplina Contratos em especial. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.obr = GUIAS.obr || {};
+
+if (GUIAS.obr.contr) GUIAS.obr.contr.aprof = {
+  enq: [
+    'Muitos programas de Obrigações terminam com uma introdução aos contratos típicos. A ideia é mostrar como os institutos gerais (formação, cumprimento, incumprimento, garantias) se aplicam a contratos concretos. Os contratos em especial são tipos legais: o Código fixa para cada um a noção, os efeitos e um regime supletivo, que as partes podem ajustar dentro dos limites da lei (art. 405.º do CC).'
+  ],
+  sec: [
+    ['Como estudar um contrato típico', [
+      'Para cada contrato, convém fixar sempre quatro coisas: a noção legal (o que o distingue dos vizinhos); a forma (em regra livre, salvo exceções como a compra e venda de imóveis ou o arrendamento urbano); as obrigações principais de cada parte; e as regras específicas de incumprimento e cessação (defeitos, denúncia, revogação). Este método permite qualificar o contrato numa hipótese e encontrar logo as normas aplicáveis.'
+    ]],
+    ['Contratos onerosos e gratuitos, de alienação e de uso', [
+      'A compra e venda e a doação transferem a propriedade (alienação), uma onerosa e a outra gratuita. A locação e o comodato cedem o uso, uma com retribuição e o outro sem ela (art. 1129.º do CC). O mútuo transfere a propriedade de coisa fungível com obrigação de restituir outro tanto (art. 1142.º do CC). O mandato, o depósito e a empreitada são contratos de prestação de serviço: o primeiro tem por objeto atos jurídicos (art. 1157.º do CC), o segundo a guarda de uma coisa (art. 1185.º do CC) e o terceiro a realização de uma obra mediante preço (art. 1207.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['Como qualificar contratos mistos?', [
+      'Quando um contrato reúne elementos de vários tipos (por exemplo, fornecimento de material e montagem), a doutrina propõe várias teorias: a da absorção (aplica-se o regime do tipo dominante), a da combinação (aplica-se a cada elemento o regime do respetivo tipo) e a da aplicação analógica. A posição dominante recorre à combinação, corrigida pela ideia de prevalência do elemento preponderante quando os regimes colidam.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Ana empresta gratuitamente o carro ao irmão durante uma semana. Que contrato?',
+      ['Comodato: contrato gratuito de entrega de coisa para uso, com obrigação de restituir (art. 1129.º do CC).']],
+    ['Intermédio', 'Bruno encomenda a um marceneiro um armário feito à medida, com madeira fornecida pelo marceneiro. Compra e venda ou empreitada?',
+      ['Predominando a realização de uma obra segundo especificações do cliente, a doutrina e a jurisprudência tendem a qualificar como empreitada (art. 1207.º do CC), mesmo com fornecimento de materiais pelo empreiteiro. Relevam o caráter personalizado e o peso do trabalho no preço.']],
+    ['Exame', 'Carla entrega joias a um banco para guarda num cofre e mandata-o para as vender se o preço do ouro subir acima de certo valor. Qualifique.',
+      ['Há dois contratos ou um contrato misto: depósito (guarda das joias, art. 1185.º do CC) e mandato (prática do ato jurídico de venda por conta de Carla, art. 1157.º do CC), eventualmente com representação.',
+        'Aplicam-se, a cada aspeto, as regras do tipo correspondente: o dever de guarda e restituição segue o depósito; a obrigação de vender nas condições indicadas e prestar contas segue o mandato, livremente revogável por Carla (art. 1170.º do CC (n.º 1)).']]
+  ],
+  metodo: [
+    ['Identifique a prestação característica', 'Transferir, ceder o uso, prestar um serviço.'],
+    ['Onerosidade', 'Há contrapartida?'],
+    ['Qualifique o tipo', 'Noção legal.'],
+    ['Contrato misto?', 'Combinação de regimes.'],
+    ['Aplique o regime específico', 'Forma, obrigações, incumprimento, cessação.']
+  ],
+  sintese: [
+    'Contratos típicos: noção, forma, obrigações, cessação.',
+    'Alienação: compra e venda, doação, mútuo.',
+    'Uso: locação e comodato.',
+    'Serviços: mandato, depósito, empreitada.',
+    'Contratos mistos por combinação de regimes.'
+  ]
+};
+
+if (GUIAS.obr.compra) GUIAS.obr.compra.aprof = {
+  enq: [
+    'Vender é transferir a outrem, contra pagamento de um preço, a propriedade de uma coisa ou a titularidade de outro direito (art. 874.º do CC). É o modelo dos contratos onerosos: muitas das suas regras aplicam-se, por remissão, a outros contratos de alienação.'
+  ],
+  sec: [
+    ['Efeitos', [
+      'O contrato produz três efeitos essenciais: o domínio passa para o comprador, o vendedor fica a dever a coisa e o comprador fica a dever o preço (art. 879.º do CC). A propriedade muda de mãos com o próprio acordo (art. 408.º do CC (n.º 1)); a entrega e o pagamento são obrigações que se cumprem depois. Os imóveis exigem escritura pública ou documento particular autenticado (art. 875.º do CC).'
+    ]],
+    ['Venda de bens alheios e de coisas oneradas', [
+      'Quem vende o que não lhe pertence, sem legitimidade, celebra um contrato nulo; porém, não pode invocar essa nulidade contra o comprador que ignorava o vício (art. 892.º do CC); o vendedor fica obrigado a convalidar o contrato, adquirindo a coisa. Quando o direito vendido traz encargos fora do comum para direitos daquele tipo, o comprador pode anular o contrato com base em erro ou dolo (art. 905.º do CC).'
+    ]],
+    ['Venda de coisa defeituosa e a prestações', [
+      'Para a coisa com defeito que lhe tire valor ou a torne imprópria para o fim pretendido, o Código remete, com adaptações, para o regime da venda de coisa onerada (art. 913.º do CC). O comprador tem de comunicar o defeito no mês seguinte a dar por ele e, em qualquer caso, no meio ano após receber a coisa; tratando-se de imóvel, os prazos passam a um ano e a cinco anos (art. 916.º do CC). Nas vendas a consumidores aplica-se um regime especial, mais protetor.',
+      'Se a coisa vendida a prestações, com reserva de propriedade, já foi entregue, o atraso numa única prestação de valor até um oitavo do preço não autoriza o vendedor a resolver nem a exigir de imediato as restantes (art. 934.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['Na venda de coisa defeituosa, o regime é de erro ou de incumprimento?', [
+      'A remissão do art. 913.º do CC para a venda de coisa onerada sugere um regime de anulação por erro. Grande parte da doutrina defende, porém, que se trata de cumprimento defeituoso, aplicando-se as regras do incumprimento (reparação, substituição, redução, resolução, indemnização). A jurisprudência combina as duas leituras, reconhecendo ao comprador os direitos de reparação ou substituição (art. 914.º do CC) e a anulação ou redução do preço.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Diogo vende a Eva uma bicicleta e recebe o preço, mas só a entrega na semana seguinte. Quando passou a propriedade?',
+      ['No momento do contrato (art. 408.º do CC (n.º 1); art. 879.º do CC (alínea a))). A entrega é obrigação posterior.']],
+    ['Intermédio', 'Fábio compra a Gil um quadro que, afinal, pertencia ao pai de Gil. Fábio estava de boa-fé. Pode Gil invocar a nulidade?',
+      ['Não: perante um comprador que ignorava o vício, o vendedor está impedido de alegar a nulidade (art. 892.º do CC). Gil fica obrigado a convalidar, adquirindo o quadro ao pai.']],
+    ['Exame', 'Helena comprou uma moradia em janeiro. Em outubro, descobre infiltrações graves ocultas. Denuncia em dezembro. Que direitos tem e em que prazos?',
+      ['Trata-se de venda de coisa defeituosa (art. 913.º do CC). Sendo imóvel, a denúncia deve ser feita até um ano após o conhecimento e dentro de cinco anos após a entrega (art. 916.º do CC (n.º 3)); Helena cumpriu ambos os prazos.',
+        'Pode exigir a reparação do defeito (art. 914.º do CC), a redução do preço ou a anulação do contrato, e indemnização. A ação de anulação caduca seis meses após a denúncia (art. 917.º do CC). Se o vendedor for profissional e Helena consumidora, aplica-se o regime mais favorável da venda de bens de consumo.']]
+  ],
+  metodo: [
+    ['Qualifique o contrato', 'Art. 874.º do CC.'],
+    ['Forma', 'Art. 875.º do CC para imóveis.'],
+    ['Efeitos', 'Art. 879.º e art. 408.º do CC.'],
+    ['Há patologia?', 'Bens alheios, ónus, defeitos.'],
+    ['Prazos e direitos', 'Arts. 916.º e 917.º do CC.']
+  ],
+  sintese: [
+    'Transmissão por mero efeito do contrato.',
+    'Entregar a coisa e pagar o preço.',
+    'Venda de bens alheios nula, inoponível ao comprador de boa-fé.',
+    'Defeitos: denúncia em 30 dias/6 meses (móveis) ou 1/5 anos (imóveis).',
+    'Venda a prestações: proteção até um oitavo do preço.'
+  ]
+};
+
+if (GUIAS.obr.arrend) GUIAS.obr.arrend.aprof = {
+  enq: [
+    'O arrendamento urbano é a locação de um prédio urbano. O seu regime, integrado no Código Civil e completado pelo Novo Regime do Arrendamento Urbano, procura equilibrar a proteção do arrendatário (sobretudo na habitação) e a do senhorio. As questões mais frequentes são a forma, as rendas em atraso, a duração e a cessação.'
+  ],
+  sec: [
+    ['Forma e rendas', [
+      'O contrato deve ser celebrado por escrito; se a falta de forma não for imputável ao arrendatário, este pode provar o contrato por qualquer meio, demonstrando a utilização do locado sem oposição e o pagamento da renda durante seis meses (art. 1069.º do CC).',
+      'Perante rendas em atraso, o senhorio pode reclamá-las com um acréscimo indemnizatório de 20 %, exceto se optar por resolver o contrato com esse fundamento (art. 1041.º do CC (n.º 1)). A mora purgada em oito dias faz cessar o direito à indemnização e à resolução (n.º 2).'
+    ]],
+    ['Duração e renovação', [
+      'No contrato com prazo certo, o prazo não pode ser inferior a um ano nem superior a trinta, ajustando-se automaticamente a esses limites, com exceções para habitação não permanente e fins especiais transitórios (art. 1095.º do CC). Salvo estipulação, o contrato renova-se no termo por períodos iguais ou de três anos, se aqueles forem inferiores (art. 1096.º do CC (n.º 1)). O senhorio pode opor-se à renovação com 240, 120 ou 60 dias de antecedência, conforme a duração (art. 1097.º do CC); o arrendatário com 120, 90 ou 60 dias (art. 1098.º do CC).'
+    ]],
+    ['Cessação', [
+      'O arrendamento cessa por acordo, resolução, caducidade, denúncia ou outras causas legais (art. 1079.º do CC). Qualquer das partes pode resolver com base em incumprimento que, pela gravidade ou consequências, torne inexigível a manutenção do contrato (art. 1083.º do CC (n.os 1 e 2)); certos casos de falta de pagamento de rendas permitem resolução por simples comunicação (art. 1084.º do CC). Nos contratos de duração indeterminada, o senhorio só pode denunciar nos casos legais, como a necessidade de habitação própria ou de descendentes em 1.º grau (art. 1101.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A renovação mínima de três anos vincula sempre o senhorio?', [
+      'A lei de 2019 introduziu a renovação por períodos mínimos de três anos e limitou a oposição do senhorio à primeira renovação em certos casos, para promover a estabilidade habitacional. Discute-se a articulação com a liberdade contratual e a aplicação a contratos anteriores. A jurisprudência tem admitido estipulação em contrário quanto à renovação, mas aplica com rigor as limitações à oposição.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um arrendatário paga a renda de março com cinco dias de atraso. O senhorio pode exigir a indemnização de 20 %?',
+      ['Não: tendo a mora cessado no prazo de oito dias, cessa o direito à indemnização (art. 1041.º do CC (n.º 2)).']],
+    ['Intermédio', 'Um contrato de habitação permanente fixa o prazo de seis meses. Que prazo vale?',
+      ['Um ano: o prazo considera-se automaticamente ampliado ao limite mínimo (art. 1095.º do CC (n.º 2)).']],
+    ['Exame', 'Ivo arrendou um apartamento a Joana por dois anos, sem estipular sobre renovação. Seis meses antes do termo, comunica que se opõe à renovação. Analise.',
+      ['Na falta de estipulação, o contrato renova-se por períodos iguais ou de três anos se forem inferiores (art. 1096.º do CC (n.º 1)); aqui, renovar-se-ia por três anos.',
+        'Para contratos de duração entre um e seis anos, o senhorio tem de avisar com, pelo menos, 120 dias (art. 1097.º do CC (n.º 1, alínea b))); seis meses cumprem esse prazo. Deve, porém, verificar-se se se aplica a limitação legal à oposição na primeira renovação, que pode diferir os efeitos da oposição.']]
+  ],
+  metodo: [
+    ['Forma', 'Art. 1069.º do CC.'],
+    ['Rendas e mora', 'Art. 1041.º do CC.'],
+    ['Duração e renovação', 'Arts. 1095.º e 1096.º do CC.'],
+    ['Oposição e denúncia', 'Arts. 1097.º, 1098.º e 1101.º do CC.'],
+    ['Resolução', 'Arts. 1083.º e 1084.º do CC.']
+  ],
+  sintese: [
+    'Forma escrita, com prova alternativa pelo arrendatário.',
+    'Mora: indemnização de 20 %, purgável em oito dias.',
+    'Prazo entre um e trinta anos.',
+    'Renovação por períodos iguais ou de três anos.',
+    'Resolução por incumprimento grave; denúncia só nos casos legais.'
+  ]
+};
+
+if (GUIAS.obr.empreit) GUIAS.obr.empreit.aprof = {
+  enq: [
+    'Na empreitada, uma parte compromete-se a executar uma obra determinada e a outra a pagar por ela (art. 1207.º do CC). É um contrato de resultado: o empreiteiro compromete-se a entregar a obra conforme o convencionado e sem vícios. O regime trata das alterações, da verificação, dos defeitos e da desistência do dono da obra.'
+  ],
+  sec: [
+    ['Alterações e verificação', [
+      'O empreiteiro não pode fazer alterações ao plano sem autorização do dono; se alterar sem autorização, a obra conta como defeituosa e, mesmo que o dono a aceite, nada paga a mais (art. 1214.º do CC (n.os 1 e 2)). O dono deve verificar a obra antes de a aceitar, dentro do prazo usual ou razoável (art. 1218.º do CC).'
+    ]],
+    ['Defeitos', [
+      'O dono deve denunciar os defeitos nos trinta dias seguintes ao seu descobrimento, sob pena de caducidade (art. 1220.º do CC (n.º 1)). Exigir a correção, a redução do preço, a resolução ou indemnização tem de acontecer no ano seguinte à recusa da obra ou à sua aceitação com reservas; se o dono aceitou sem conhecer os defeitos, o ano conta-se da denúncia, mas nunca para lá de dois anos após a entrega (art. 1224.º do CC).',
+      'Nos imóveis destinados a longa duração, se a obra ruir ou apresentar defeitos graves nos cinco anos seguintes à entrega, o empreiteiro responde perante o dono e os adquirentes, com prazos próprios de denúncia e de ação (art. 1225.º do CC).'
+    ]],
+    ['Desistência', [
+      'O dono pode abandonar a empreitada a qualquer momento, mesmo com a obra em curso, pagando ao empreiteiro as despesas, o trabalho já feito e o lucro que este esperava obter (art. 1229.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['O dono pode exigir logo a redução do preço sem pedir antes a eliminação dos defeitos?', [
+      'A doutrina dominante defende uma hierarquia: primeiro a eliminação dos defeitos ou nova construção; só se não forem eliminados, a redução do preço ou a resolução; a indemnização acresce. A jurisprudência tem seguido esta ordem, admitindo desvios quando o empreiteiro recusa ou se torna impossível a eliminação. Discute-se se a hierarquia se aplica quando o dono é consumidor, caso em que o regime de consumo dá mais liberdade de escolha.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O dono descobre um defeito e só o denuncia dois meses depois. Que consequência?',
+      ['Caducam os direitos relativos a esse defeito, por não ter sido denunciado em trinta dias (art. 1220.º do CC (n.º 1)), salvo reconhecimento pelo empreiteiro (n.º 2).']],
+    ['Intermédio', 'O empreiteiro substituiu, sem autorização, o pavimento previsto por outro mais caro e exige a diferença. Tem direito?',
+      ['Não: a alteração sem autorização torna a obra defeituosa, e, se o dono a aceitar, não deve suplemento de preço (art. 1214.º do CC (n.º 2)).']],
+    ['Exame', 'Lúcio contratou a construção de uma moradia, entregue em 2023. Em 2026, surgem fissuras estruturais graves por deficiente execução das fundações. Lúcio vendeu a casa a Marta em 2025. Quem pode reagir e contra quem?',
+      ['Tratando-se de imóvel destinado a longa duração com defeitos graves surgidos nos cinco anos após a entrega, aplica-se o regime especial do art. 1225.º do CC, que abrange também o terceiro adquirente.',
+        'Marta, como adquirente, pode exigir do empreiteiro a eliminação dos defeitos e indemnização, respeitando os prazos de denúncia e de ação desse regime. Pode ainda reagir contra Lúcio, como vendedor, pelo regime da venda de coisa defeituosa (art. 913.º e art. 916.º do CC).']]
+  ],
+  metodo: [
+    ['Qualifique a empreitada', 'Art. 1207.º do CC.'],
+    ['Houve alterações?', 'Art. 1214.º do CC.'],
+    ['Defeitos: denúncia em 30 dias', 'Art. 1220.º do CC.'],
+    ['Exercício dos direitos em um ano', 'Art. 1224.º do CC.'],
+    ['Imóveis de longa duração e desistência', 'Arts. 1225.º e 1229.º do CC.']
+  ],
+  sintese: [
+    'Contrato de resultado: obra mediante preço.',
+    'Alterações sem autorização tornam a obra defeituosa.',
+    'Denúncia de defeitos em trinta dias.',
+    'Direitos caducam em um ano; máximo de dois após a entrega.',
+    'Imóveis: garantia de cinco anos; desistência com indemnização.'
+  ]
+};
+
+if (GUIAS.obr.mandato) GUIAS.obr.mandato.aprof = {
+  enq: [
+    'Este tema reúne quatro contratos muito frequentes: mandato (praticar atos jurídicos por conta de outrem), depósito (guardar uma coisa), comodato (empréstimo gratuito de coisa para uso) e mútuo (empréstimo de dinheiro ou coisa fungível). Têm em comum a confiança entre as partes e regras próprias de restituição e cessação.'
+  ],
+  sec: [
+    ['Mandato', [
+      'No mandato, alguém compromete-se a celebrar atos jurídicos no interesse e por conta de outrem (art. 1157.º do CC). Pode ser com ou sem representação. É livremente revogável por qualquer das partes, mesmo contra convenção em contrário; contudo, se o mandato servir também o interesse do mandatário ou de um terceiro, o mandante só o pode revogar com o acordo deste ou havendo justa causa (art. 1170.º do CC).'
+    ]],
+    ['Depósito e comodato', [
+      'No depósito, entrega-se uma coisa a alguém para a guardar e devolver quando for pedida (art. 1185.º do CC). O comodato é gratuito: entrega-se uma coisa para que o comodatário se sirva dela, com obrigação de restituir (art. 1129.º do CC); se não houver prazo nem uso determinado, o comodante pode exigir a restituição a todo o tempo.'
+    ]],
+    ['Mútuo', [
+      'No mútuo, empresta-se dinheiro ou outra coisa fungível, e quem a recebe devolve quantidade igual, da mesma espécie e qualidade (art. 1142.º do CC). Presume-se oneroso quando tenha por objeto dinheiro, e está sujeito a exigências de forma consoante o valor (escritura ou documento autenticado acima de certo montante; documento assinado pelo mutuário em valores intermédios). A falta de forma gera nulidade, com restituição do que foi prestado.'
+    ]]
+  ],
+  contr: [
+    ['O comodato de imóvel sem prazo permite ao comodante pedir a casa a todo o tempo?', [
+      'Se não foi convencionado prazo nem uso determinado, o comodante pode exigir a restituição a todo o tempo. A jurisprudência discute os casos de cedência de casa a familiares «para habitação»: uns entendem que o uso para habitação é um uso determinado, que limita a restituição; outros, que é demasiado genérico. A posição dominante considera que a habitação, sem outra delimitação, não impede a restituição a pedido.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Nuno empresta 500 euros a um amigo sem qualquer documento. O contrato é válido?',
+      ['Para este valor, o mútuo não exige forma especial, sendo válido. Para montantes mais elevados, a lei exige documento escrito ou escritura, sob pena de nulidade.']],
+    ['Intermédio', 'Olga encarregou um amigo de comprar um carro em seu nome e, antes da compra, mudou de ideias. Pode revogar?',
+      ['Sim: o mandato é livremente revogável (art. 1170.º do CC (n.º 1)). Se a revogação causar prejuízo ao mandatário (por exemplo, por falta de antecedência), pode haver lugar a indemnização.']],
+    ['Exame', 'Paulo deixou o pai morar, gratuitamente, num apartamento seu, sem prazo. Anos depois, quer vendê-lo e pede a restituição. O pai recusa. Analise.',
+      ['Trata-se de comodato (art. 1129.º do CC). Não havendo prazo nem uso determinado além da habitação genérica, a posição dominante admite que Paulo exija a restituição a todo o tempo.',
+        'O pai poderá invocar que o uso convencionado (habitação vitalícia) é um uso determinado, que só cessa com a sua morte; essa interpretação depende da prova do acordo. Na falta dela, Paulo pode exigir a entrega e, se necessário, intentar ação de restituição.']]
+  ],
+  metodo: [
+    ['Qual o objeto do contrato?', 'Atos jurídicos, guarda, uso, coisa fungível.'],
+    ['Oneroso ou gratuito?', 'Comodato sempre gratuito; mútuo presumido oneroso se for dinheiro.'],
+    ['Forma', 'Mútuo consoante o valor.'],
+    ['Restituição', 'Prazos e uso determinado.'],
+    ['Cessação', 'Revogação do mandato (art. 1170.º do CC).']
+  ],
+  sintese: [
+    'Mandato: atos jurídicos por conta de outrem.',
+    'Revogação livre, salvo interesse do mandatário ou terceiro.',
+    'Depósito: guarda e restituição.',
+    'Comodato gratuito; restituição a todo o tempo sem prazo nem uso determinado.',
+    'Mútuo: restituir outro tanto; forma conforme o valor.'
   ]
 };
 
@@ -45244,6 +46347,7 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mat-com', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Comercial e Obrigações completas', txt: 'Os 19 temas de Direito Comercial e das Sociedades passam ao formato aprofundado: atos de comércio e comerciantes, firma e registo, estabelecimento e trespasse, títulos de crédito e letra, constituição, personalidade e tipos de sociedades, participação social, deliberações, cessão de quotas, exoneração e exclusão, capital e reservas, gerência e responsabilidade, e insolvência. Obrigações fica também completa, com os cinco temas de contratos em especial.' },
   { id: 'n-rev-guias', data: '2026-12-10', tit: 'Revisão de redação em 10 disciplinas', txt: 'Revimos a redação dos guias de 1.º ano, Banca e Seguros, Consumo, Internacional Público, Fiscal, Insolvência, Processo do Trabalho, Registos e Notariado e União Europeia, uniformizando também a forma de citar os artigos.' },
   { id: 'n-mat-adm', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Administrativo', txt: 'Os 14 temas substantivos de Direito Administrativo passam ao formato aprofundado: organização, princípios, discricionariedade, relações jurídicas, hierarquia e delegação, procedimento, ato administrativo, eficácia e execução, invalidade e anulação, regulamentos, contratos, responsabilidade do Estado e contencioso administrativo.' },
   { id: 'n-mat-trab', data: '2026-12-10', tit: 'Matéria aprofundada: Direito do Trabalho', txt: 'Os 17 temas de Direito do Trabalho passam ao formato aprofundado: fontes e tratamento mais favorável, qualificação do contrato, período experimental, contrato a termo, modalidades especiais, personalidade e parentalidade, poderes do empregador, tempo de trabalho, horário, faltas, poder e procedimento disciplinar, justa causa, cessação, saída do trabalhador e direito coletivo.' },
@@ -47166,7 +48270,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='b0daf0b98113';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='b67cde6ce76b';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
