@@ -9831,6 +9831,26 @@ var CASOS_MODELO = {
   N('dipr', 'reconh', 'dia-7', 'A revisão e confirmação de uma sentença de um Estado terceiro cabe:', ['Ao tribunal da Relação', 'Ao Supremo Tribunal de Justiça', 'Ao tribunal de comarca', 'À conservatória do registo civil'], 'Art. 979.º do CPC.');
   N('dipr', 'suces', 'dia-8', 'O Regulamento das sucessões manda aplicar, na falta de escolha, a lei:', ['Da última residência habitual', 'Da nacionalidade do herdeiro', 'Do lugar de cada imóvel', 'Do lugar da abertura do testamento'], 'Art. 21.º do Regulamento das sucessões (n.º 1).');
 })();
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('rn', 'func', 'rna-1', 'O notário está impedido de lavrar um ato em que seja parte:', ['O seu irmão', 'Um primo direito', 'Um antigo colega de curso', 'Um cliente habitual do cartório'], 'Art. 5.º do CN (n.º 1).');
+  N('rn', 'org', 'rna-2', 'A força probatória de um documento autêntico só pode ser afastada com base:', ['Na sua falsidade', 'Em prova testemunhal comum', 'Na livre apreciação do juiz', 'Numa simples declaração escrita'], 'Art. 372.º do CC (n.º 1).');
+  N('rn', 'interv', 'rna-3', 'A inabilidade de uma testemunha instrumentária determina que o ato seja:', ['Nulo', 'Anulável', 'Ineficaz apenas entre as partes', 'Válido, com mera irregularidade'], 'Art. 71.º do CN (n.º 2).');
+  N('rn', 'habil', 'rna-4', 'Na habilitação notarial, as declarações podem ser feitas, em alternativa a três declarantes, por:', ['Cabeça-de-casal', 'Herdeiro mais velho', 'Notário oficiosamente', 'Advogado de um dos herdeiros'], 'Art. 83.º do CN (n.º 2).');
+  N('rn', 'just', 'rna-5', 'Sem registo nem título, a usucapião com posse de boa-fé exige:', ['15 anos', '10 anos', '5 anos', '20 anos completos'], 'Art. 1296.º do CC.');
+  N('rn', 'instr', 'rna-6', 'A venda de um avô a um neto sem consentimento dos outros descendentes é:', ['Anulável', 'Nula', 'Inexistente', 'Plenamente válida e eficaz'], 'Art. 877.º do CC (n.º 2).');
+  N('rn', 'part', 'rna-7', 'Os herdeiros podem convencionar a indivisão da herança por prazo não superior a:', ['5 anos, renovável', '10 anos, renovável', '2 anos, não renovável', '20 anos, não renovável'], 'Art. 2101.º do CC (n.º 2).');
+  N('rn', 'regp', 'rna-8', 'Mesmo entre as partes, depende do registo a eficácia:', ['Da hipoteca', 'Da compra e venda', 'Da doação de imóvel', 'Da servidão aparente'], 'Art. 4.º do CRPred (n.º 2).');
+
+  N('dpa', 'impug', 'pda-1', 'Um particular pode impugnar um ato administrativo anulável no prazo de:', ['3 meses', '1 ano', '30 dias', '6 meses completos'], 'Art. 58.º do CPTA (n.º 1, alínea b)).');
+  N('dpa', 'impug', 'pda-2', 'Não são impugnáveis, em regra, os atos que se limitam a repetir com os mesmos fundamentos uma decisão anterior, chamados:', ['Confirmativos', 'Preparatórios', 'Revogatórios', 'Instrumentais de execução'], 'Art. 53.º do CPTA (n.º 1).');
+  N('dpa', 'condena', 'pda-3', 'Se a Administração nada decidir, o pedido de condenação ao ato devido tem de ser feito em:', ['1 ano', '3 meses', '30 dias', '5 anos completos'], 'Art. 69.º do CPTA (n.º 1).');
+  N('dpa', 'organ', 'pda-4', 'Em regra, os processos administrativos são propostos no tribunal da área:', ['Da residência ou sede do autor', 'Da sede da entidade demandada', 'Onde o ato foi notificado', 'Escolhida pelo Ministério Público'], 'Art. 16.º do CPTA (n.º 1).');
+  N('dpa', 'urgentes', 'pda-5', 'O prazo para propor uma ação de contencioso pré-contratual é de:', ['1 mês', '3 meses', '15 dias', '7 dias úteis'], 'Art. 101.º do CPTA.');
+  N('dpa', 'intim', 'pda-6', 'A intimação para prestação de informações deve ser requerida no prazo de:', ['20 dias', '10 dias', '30 dias úteis', '3 meses'], 'Art. 105.º do CPTA (n.º 2).');
+  N('dpa', 'cautel', 'pda-7', 'Em situação de especial urgência, o juiz pode decretar provisoriamente a providência no prazo de:', ['48 horas', '10 dias', '5 dias úteis', '30 dias seguidos'], 'Art. 131.º do CPTA (n.º 1).');
+  N('dpa', 'recursos', 'pda-8', 'Nos processos urgentes, o prazo de interposição de recurso é de:', ['15 dias', '30 dias', '10 dias', '45 dias seguidos'], 'Art. 147.º do CPTA (n.º 1).');
+})();
 
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
 (function () {
@@ -21067,6 +21087,433 @@ GUIAS.dpa.recursos = {
     'Dizer que o TCA é sempre o tribunal de recurso.'
   ],
   artigos: ['art. 140.º do CPTA', 'art. 142.º do CPTA', 'art. 144.º do CPTA', 'art. 147.º do CPTA', 'art. 150.º do CPTA', 'art. 151.º do CPTA', 'art. 37.º do ETAF']
+};
+
+/* Matéria aprofundada — Direito Processual Administrativo (CPTA e ETAF). Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.dpa = GUIAS.dpa || {};
+
+if (GUIAS.dpa.ambito) GUIAS.dpa.ambito.aprof = {
+  enq: [
+    'Os tribunais administrativos e fiscais resolvem os conflitos nascidos de relações jurídicas de natureza administrativa ou fiscal (art. 1.º do ETAF (n.º 1); art. 212.º da CRP (n.º 3)). A delimitação concreta faz-se pelo art. 4.º do ETAF, que enumera o que lhes cabe e o que fica de fora.'
+  ],
+  sec: [
+    ['A relação jurídica administrativa', [
+      'É a relação regulada por normas de direito administrativo, em que pelo menos um dos sujeitos atua com poderes de autoridade ou sujeito a deveres especificamente públicos. O critério não é a natureza pública de um dos sujeitos: uma entidade privada pode estar sujeita à jurisdição administrativa quando exerce poderes públicos, e uma entidade pública pode atuar em regime de direito privado.'
+    ]],
+    ['Enumeração e exclusões', [
+      'O art. 4.º do ETAF (n.º 1) atribui à jurisdição administrativa, entre outras matérias, a tutela de direitos no âmbito de relações administrativas, a fiscalização de normas e atos administrativos, os contratos públicos e a responsabilidade civil extracontratual das pessoas coletivas públicas. Ficam excluídos, designadamente, os atos políticos, os atos legislativos e os atos jurisdicionais (art. 4.º do ETAF (n.º 3)).'
+    ]]
+  ],
+  contr: [
+    ['Quem julga a responsabilidade de um hospital público por erro médico?', [
+      'A jurisprudência tem atribuído estes litígios aos tribunais administrativos, por se tratar de responsabilidade extracontratual de entidade pública no exercício de funções de serviço público. Já um hospital privado em convenção com o Estado suscita mais dúvidas. Os conflitos de jurisdição são decididos pelo Tribunal dos Conflitos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um particular quer anular uma licença de construção camarária. Que jurisdição?',
+      ['A administrativa: trata-se da fiscalização da legalidade de um ato administrativo (art. 4.º do ETAF (n.º 1)).']],
+    ['Intermédio', 'Um cidadão quer indemnização por uma lei da Assembleia da República que o prejudicou. Pode ir aos tribunais administrativos?',
+      ['Quando se pede indemnização ao Estado por danos causados por leis, o pedido é julgado pelos tribunais administrativos, embora a fiscalização da lei em si não lhes caiba. Distinga-se a pretensão indemnizatória do controlo do ato legislativo, este excluído (art. 4.º do ETAF (n.º 3)).']],
+    ['Exame', 'Uma empresa municipal arrenda, em regime de direito privado, uma loja a um comerciante, que deixa de pagar. Onde se propõe a ação?',
+      ['Não há aqui uma relação jurídica administrativa: a empresa atua como qualquer senhorio, ao abrigo do direito privado. A ação cabe aos tribunais judiciais.',
+        'Seria diferente se o contrato fosse um contrato administrativo, por exemplo uma concessão de uso privativo de domínio público, caso em que a jurisdição administrativa seria competente (art. 4.º do ETAF (n.º 1)).']]
+  ],
+  metodo: [
+    ['Há relação jurídica administrativa?', 'Normas de direito administrativo e poderes públicos.'],
+    ['A matéria está na enumeração?', 'Art. 4.º do ETAF (n.º 1).'],
+    ['Há exclusão?', 'Art. 4.º do ETAF (n.º 3).'],
+    ['Quem são os sujeitos?', 'Entidade pública ou privada com poderes públicos.'],
+    ['Conflito de jurisdição', 'Tribunal dos Conflitos.']
+  ],
+  sintese: [
+    'Jurisdição sobre relações jurídicas administrativas.',
+    'Critério material, não subjetivo.',
+    'Enumeração do art. 4.º do ETAF.',
+    'Exclusão das funções política, legislativa e jurisdicional.',
+    'Tribunal dos Conflitos resolve dúvidas.'
+  ]
+};
+
+if (GUIAS.dpa.organ) GUIAS.dpa.organ.aprof = {
+  enq: [
+    'A jurisdição administrativa organiza-se em três níveis: Supremo Tribunal Administrativo, tribunais centrais administrativos e, na base, tribunais administrativos de círculo e tribunais tributários (art. 8.º do ETAF). Para saber onde propor uma ação, é preciso determinar a competência em razão da hierarquia e do território.'
+  ],
+  sec: [
+    ['Hierarquia', [
+      'Os tribunais administrativos de círculo julgam, em primeira instância, todos os processos que não estejam reservados aos tribunais superiores (art. 44.º do ETAF (n.º 1)). O STA conhece em primeira instância dos processos relativos a atos e omissões de órgãos de topo, como o Presidente da República, a Assembleia da República, o Conselho de Ministros e o Primeiro-Ministro (art. 24.º do ETAF (n.º 1)). Os tribunais centrais julgam sobretudo recursos das decisões dos tribunais de círculo (art. 37.º do ETAF (n.º 1)).'
+    ]],
+    ['Território', [
+      'A regra geral é o tribunal da residência habitual ou sede do autor (art. 16.º do CPTA (n.º 1)). Há regras especiais: imóveis, no tribunal da situação dos bens (art. 17.º do CPTA); responsabilidade civil extracontratual, no lugar do facto (art. 18.º do CPTA (n.º 1)); contratos, no lugar de cumprimento, salvo convenção (art. 19.º do CPTA); atos das autarquias e regiões autónomas, no tribunal da sede da entidade demandada (art. 20.º do CPTA (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A regra do domicílio do autor favorece o particular?', [
+      'Sim: diferentemente do processo civil, o CPTA privilegia o tribunal próximo do autor, facilitando o acesso à justiça. Mas as exceções para autarquias e regiões concentram muitos processos no tribunal da sede da entidade. A doutrina discute a coerência entre a regra e as exceções.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um residente em Braga impugna um despacho de um ministro. Onde?',
+      ['No tribunal administrativo de círculo de Braga, pela regra da residência do autor (art. 16.º do CPTA (n.º 1)) e por não ser matéria reservada ao STA.']],
+    ['Intermédio', 'Uma resolução do Conselho de Ministros é impugnada. Que tribunal julga em primeira instância?',
+      ['O Supremo Tribunal Administrativo (art. 24.º do ETAF (n.º 1, alínea a))).']],
+    ['Exame', 'Inês, residente em Lisboa, quer impugnar uma deliberação da Câmara Municipal de Faro sobre um terreno que lá possui e pedir indemnização. Onde propõe a ação?',
+      ['Os processos sobre atos das autarquias correm no tribunal da sede da entidade demandada (art. 20.º do CPTA (n.º 1)), e os relativos a imóveis no da situação dos bens (art. 17.º do CPTA): ambos apontam para o tribunal com jurisdição sobre Faro (Loulé).',
+        'O pedido indemnizatório fundado no próprio ato deduz-se no tribunal competente para apreciar a legalidade do ato (art. 18.º do CPTA (n.º 2)), podendo ser cumulado com a impugnação (art. 4.º do CPTA (n.º 2)).']]
+  ],
+  metodo: [
+    ['Que órgão praticou o ato?', 'Reserva do STA (art. 24.º do ETAF).'],
+    ['Regra: tribunal de círculo', 'Art. 44.º do ETAF.'],
+    ['Território: residência do autor', 'Art. 16.º do CPTA.'],
+    ['Regras especiais', 'Arts. 17.º a 20.º do CPTA.'],
+    ['Recursos', 'Tribunais centrais (art. 37.º do ETAF).']
+  ],
+  sintese: [
+    'Três níveis de tribunais.',
+    'Tribunais de círculo como regra em primeira instância.',
+    'STA para órgãos de topo.',
+    'Território: residência do autor.',
+    'Exceções para imóveis, contratos, autarquias.'
+  ]
+};
+
+if (GUIAS.dpa.pressup) GUIAS.dpa.pressup.aprof = {
+  enq: [
+    'O contencioso administrativo assenta na tutela jurisdicional efetiva: a cada direito ou interesse legalmente protegido corresponde uma tutela adequada (art. 2.º do CPTA (n.os 1 e 2)). A forma comum é a ação administrativa (art. 37.º do CPTA), e os pressupostos processuais seguem regras próprias, sobretudo quanto à legitimidade.'
+  ],
+  sec: [
+    ['Legitimidade', [
+      'Em regra, o autor é parte legítima quando alega ser parte na relação material controvertida (art. 9.º do CPTA (n.º 1)). Há ação popular para defesa de valores constitucionalmente protegidos — saúde pública, ambiente, urbanismo, património cultural — por qualquer pessoa, associações, autarquias e o Ministério Público (n.º 2). Na impugnação de atos, valem as regras especiais do art. 55.º do CPTA.',
+      'A ação é proposta contra a outra parte na relação e contra os contrainteressados (art. 10.º do CPTA (n.º 1)); nas entidades públicas, demandada é a pessoa coletiva, ou o ministério, no caso do Estado (n.º 2). Na impugnação, os contrainteressados são obrigatoriamente demandados (art. 57.º do CPTA).'
+    ]],
+    ['Cumulação de pedidos', [
+      'É permitida a cumulação quando os pedidos assentem na mesma causa de pedir, haja prejudicialidade ou dependência, ou a procedência dependa dos mesmos factos ou regras (art. 4.º do CPTA (n.º 1)). Pode, por exemplo, cumular-se a anulação de um ato com o pedido de reconstituição da situação e com a indemnização (n.º 2).'
+    ]]
+  ],
+  contr: [
+    ['A ação popular abre a porta a litigância abusiva?', [
+      'A legitimidade alargada favorece a defesa de bens coletivos, mas pode ser usada para bloquear projetos. Os tribunais controlam a ligação do autor ao interesse protegido e a eventual má-fé. A doutrina valoriza a ação popular como instrumento de cidadania ambiental e urbanística.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Contra quem se propõe a ação para impugnar um ato de um diretor-geral de um ministério?',
+      ['Contra o ministério a cujos órgãos o ato é imputável (art. 10.º do CPTA (n.º 2)).']],
+    ['Intermédio', 'Uma associação ambientalista quer impugnar uma licença que autoriza construir numa zona protegida. Tem legitimidade?',
+      ['Sim, por via da ação popular, na defesa do ambiente e do ordenamento do território (art. 9.º do CPTA (n.º 2)).']],
+    ['Exame', 'Jaime impugna a licença de construção atribuída ao vizinho, que lhe retira luz. Esquece-se de demandar o vizinho. Analise e diga que pedidos pode cumular.',
+      ['Jaime tem interesse direto e pessoal na impugnação (art. 55.º do CPTA (n.º 1, alínea a))). O vizinho titular da licença é contrainteressado e tem de ser obrigatoriamente demandado (art. 57.º do CPTA); a sua falta é ilegitimidade passiva, suprível mediante convite do juiz.',
+        'Jaime pode cumular a anulação ou declaração de nulidade da licença com a condenação da câmara a reconstituir a situação e com o pedido de indemnização (art. 4.º do CPTA (n.º 2)).']]
+  ],
+  metodo: [
+    ['Que tutela se pretende?', 'Art. 2.º do CPTA.'],
+    ['Forma de processo', 'Ação administrativa (art. 37.º do CPTA) ou urgente.'],
+    ['Legitimidade ativa', 'Arts. 9.º e 55.º do CPTA.'],
+    ['Legitimidade passiva e contrainteressados', 'Arts. 10.º e 57.º do CPTA.'],
+    ['Cumulação', 'Art. 4.º do CPTA.']
+  ],
+  sintese: [
+    'Tutela jurisdicional efetiva.',
+    'Ação administrativa como forma comum.',
+    'Legitimidade pela relação material e ação popular.',
+    'Contrainteressados obrigatórios.',
+    'Cumulação ampla de pedidos.'
+  ]
+};
+
+if (GUIAS.dpa.impug) GUIAS.dpa.impug.aprof = {
+  enq: [
+    'A impugnação de atos administrativos visa a sua anulação ou a declaração de nulidade (art. 50.º do CPTA (n.º 1)). É o meio clássico do contencioso administrativo, e exige verificar a impugnabilidade do ato, a legitimidade e o prazo.'
+  ],
+  sec: [
+    ['Impugnabilidade', [
+      'Pode impugnar-se qualquer decisão de autoridade administrativa destinada a produzir efeitos externos numa situação individual e concreta, mesmo que não ponham termo ao procedimento (art. 51.º do CPTA (n.º 1)). Os atos só são impugnáveis a partir do momento em que produzam efeitos, salvo execução já desencadeada ou eficácia muito provável (art. 54.º do CPTA).',
+      'Não são impugnáveis os atos confirmativos, que se limitam a repetir, com os mesmos fundamentos, uma decisão anterior (art. 53.º do CPTA (n.º 1)). Os atos de execução só o são por vícios próprios com conteúdo inovador (n.º 3). Quem aceitou o ato, expressa ou tacitamente, não o pode impugnar por mera anulabilidade (art. 56.º do CPTA (n.º 1)).'
+    ]],
+    ['Prazos', [
+      'Os atos nulos podem ser impugnados a todo o tempo; os anuláveis, em três meses, ou em um ano se for o Ministério Público (art. 58.º do CPTA (n.º 1)). Os prazos contam-se pelas regras do art. 279.º do CC, passando para o primeiro dia útil se terminarem em férias ou dia de encerramento (n.º 2). Para os destinatários, o prazo corre desde a notificação (art. 59.º do CPTA (n.º 2)). Se a notificação omitir fundamentos, o pedido de esclarecimento em trinta dias interrompe o prazo (art. 60.º do CPTA (n.º 3)).'
+    ]]
+  ],
+  contr: [
+    ['Quando se admite a impugnação para lá dos três meses?', [
+      'O art. 58.º do CPTA (n.º 3) admite a impugnação tardia em casos de justo impedimento, de erro desculpável induzido pela conduta da Administração ou de ambiguidade do quadro normativo. A jurisprudência interpreta estas exceções de forma restrita, para preservar a estabilidade dos atos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual o prazo para um particular impugnar um ato anulável?',
+      ['Três meses (art. 58.º do CPTA (n.º 1, alínea b))).']],
+    ['Intermédio', 'Um funcionário pede a revisão de uma decisão e a Administração responde repetindo a decisão com os mesmos fundamentos. Pode impugnar a resposta?',
+      ['Em regra não: é um ato confirmativo (art. 53.º do CPTA (n.º 1)), salvo se o interessado não tinha tido o ónus de impugnar o ato anterior (n.º 2).']],
+    ['Exame', 'Kátia foi notificada em março de uma ordem de demolição sem indicação dos fundamentos. Em abril pediu que lhos comunicassem. Em julho quer impugnar. Está em prazo?',
+      ['O prazo de três meses corre desde a notificação (art. 59.º do CPTA (n.º 2); art. 58.º do CPTA (n.º 1)). Como a notificação omitia os fundamentos, Kátia podia requerer a sua comunicação; feito o pedido dentro de trinta dias, o prazo de impugnação interrompe-se (art. 60.º do CPTA (n.º 3)).',
+        'O prazo recomeça depois da resposta ou da intimação judicial, pelo que a impugnação em julho pode ser tempestiva. Se a ordem fosse nula, por exemplo por ofender o conteúdo essencial de um direito fundamental, poderia impugná-la a todo o tempo.']]
+  ],
+  metodo: [
+    ['O ato é impugnável?', 'Arts. 51.º e 54.º do CPTA.'],
+    ['É confirmativo ou de execução?', 'Art. 53.º do CPTA.'],
+    ['Houve aceitação?', 'Art. 56.º do CPTA.'],
+    ['Legitimidade', 'Art. 55.º do CPTA.'],
+    ['Prazo e contagem', 'Arts. 58.º a 60.º do CPTA.']
+  ],
+  sintese: [
+    'Objeto: anulação ou declaração de nulidade.',
+    'Impugnáveis os atos com efeitos externos.',
+    'Exclusão dos confirmativos.',
+    'Três meses para anuláveis; nulos a todo o tempo.',
+    'Interrupção por notificação deficiente.'
+  ]
+};
+
+if (GUIAS.dpa.condena) GUIAS.dpa.condena.aprof = {
+  enq: [
+    'Este meio processual permite obter uma sentença que imponha à Administração a prática de um ato ilegalmente omitido ou recusado (art. 66.º do CPTA (n.º 1)). O tribunal não se limita a anular a recusa: pronuncia-se sobre a pretensão do particular.'
+  ],
+  sec: [
+    ['Pressupostos', [
+      'É preciso ter apresentado requerimento que constitua o órgão no dever de decidir, e que se verifique uma de três situações: falta de decisão no prazo legal, indeferimento ou recusa de apreciação, ou ato positivo que não satisfaça integralmente a pretensão (art. 67.º do CPTA (n.º 1)). Mesmo havendo indeferimento expresso, o que se discute é o que o interessado pretende obter, e a eliminação do indeferimento resulta da própria condenação (art. 66.º do CPTA (n.º 2)).'
+    ]],
+    ['Prazos e poderes do tribunal', [
+      'Na inércia, a ação caduca no prazo de um ano contado do termo do prazo legal de decisão (art. 69.º do CPTA (n.º 1)); no indeferimento, aplicam-se os prazos da impugnação (n.º 2). O tribunal impõe a prática do ato devido (art. 71.º do CPTA (n.º 1)); mas se a decisão envolver valorações próprias da função administrativa, com mais de uma solução legalmente possível, não fixa o conteúdo do ato, limitando-se a explicitar as vinculações a observar (n.º 2).'
+    ]]
+  ],
+  contr: [
+    ['Até onde pode ir o juiz sem invadir a discricionariedade?', [
+      'O art. 71.º do CPTA consagra a separação de poderes: o juiz condena quando a lei só admite uma solução e, nos espaços discricionários, só define os limites. A doutrina discute a redução da discricionariedade a zero, em que, perante os factos, só uma decisão é legítima e o juiz pode impô-la.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um particular requereu uma licença e a câmara não respondeu no prazo. Que pode fazer?',
+      ['Propor ação de condenação à prática do ato devido (art. 67.º do CPTA (n.º 1, alínea a))), no prazo de um ano (art. 69.º do CPTA (n.º 1)).']],
+    ['Intermédio', 'O pedido foi indeferido. Deve pedir a anulação do indeferimento ou a condenação?',
+      ['Deve pedir a condenação: o objeto é a pretensão, e a eliminação do indeferimento resulta diretamente da sentença (art. 66.º do CPTA (n.º 2)).']],
+    ['Exame', 'Luís requereu uma bolsa atribuída segundo critérios fixos e objetivos que preenche integralmente. A entidade indeferiu. Que pede e que pode o tribunal decidir?',
+      ['Luís deve pedir a condenação à prática do ato devido (art. 67.º do CPTA (n.º 1, alínea b))), dentro dos prazos da impugnação (art. 69.º do CPTA (n.º 2); art. 58.º do CPTA).',
+        'Sendo os critérios vinculados e preenchidos, só há uma solução legalmente possível: o tribunal condena à atribuição da bolsa (art. 71.º do CPTA (n.º 1)). Se houvesse margem de apreciação (por exemplo, ordenação por mérito discricionária), apenas fixaria as vinculações a observar (n.º 2).']]
+  ],
+  metodo: [
+    ['Houve requerimento que obrigue a decidir?', 'Art. 67.º do CPTA.'],
+    ['Inércia, indeferimento ou ato insuficiente?', 'Art. 67.º do CPTA (n.º 1).'],
+    ['Prazo', 'Art. 69.º do CPTA.'],
+    ['Objeto: a pretensão', 'Art. 66.º do CPTA (n.º 2).'],
+    ['Poderes do tribunal', 'Art. 71.º do CPTA.']
+  ],
+  sintese: [
+    'Condenação à prática de ato omitido ou recusado.',
+    'Requerimento prévio necessário.',
+    'Um ano na inércia; prazos da impugnação no indeferimento.',
+    'Objeto é a pretensão, não o indeferimento.',
+    'Respeito pela discricionariedade.'
+  ]
+};
+
+if (GUIAS.dpa.normas) GUIAS.dpa.normas.aprof = {
+  enq: [
+    'O contencioso de normas permite controlar a legalidade dos regulamentos administrativos, por vícios próprios ou derivados do seu procedimento (art. 72.º do CPTA (n.º 1)). A inconstitucionalidade com força obrigatória geral fica reservada ao Tribunal Constitucional (n.º 2).'
+  ],
+  sec: [
+    ['Declaração com força obrigatória geral e desaplicação', [
+      'A declaração geral de ilegalidade de uma norma que produz efeitos por si só pode ser pedida por quem seja diretamente prejudicado, mesmo sem ato de aplicação, pelo Ministério Público, pelos autores populares e por outros legitimados (art. 73.º do CPTA (n.º 1)). Quem é prejudicado pode também pedir a desaplicação da norma no seu caso (n.º 2).',
+      'O pedido pode ser feito a todo o tempo, salvo quando a ilegalidade é apenas formal ou procedimental, sem inconstitucionalidade: aí o prazo é de seis meses desde a publicação, exceto em caso de carência absoluta de forma ou falta de consulta pública obrigatória (art. 74.º do CPTA).'
+    ]],
+    ['Efeitos e omissão de normas', [
+      'Em princípio, a declaração retroage ao início de vigência da norma (art. 76.º do CPTA (n.º 1)), podendo o tribunal limitá-los por razões de segurança jurídica, equidade ou interesse público excecional (n.º 2); ficam ressalvados os casos julgados e os atos inimpugnáveis (n.º 4). Pode ainda pedir-se a verificação da ilegalidade por omissão de normas necessárias para dar exequibilidade a uma lei (art. 77.º do CPTA (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['O prazo de seis meses para vícios formais é compatível com a legalidade?', [
+      'A limitação visa a estabilidade dos regulamentos, mas pode deixar em vigor normas ilegais. A doutrina admite que a desaplicação incidental num caso concreto continue possível depois desse prazo, preservando a tutela do lesado.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um regulamento municipal ilegal por razões de conteúdo pode ser impugnado quando?',
+      ['A todo o tempo (art. 74.º do CPTA (n.º 1)).']],
+    ['Intermédio', 'Uma lei manda o Governo regulamentá-la em 90 dias; passou um ano sem regulamento. Que meio?',
+      ['O pedido de verificação da ilegalidade por omissão de normas (art. 77.º do CPTA (n.º 1)).']],
+    ['Exame', 'Um regulamento municipal de taxas, aprovado sem a consulta pública exigida por lei, aplica-se diretamente aos comerciantes. Passados oito meses, a associação comercial quer reagir. Analise.',
+      ['A norma é imediatamente operativa e a associação tem legitimidade para pedir a declaração com força obrigatória geral (art. 73.º do CPTA (n.º 1)). Embora o vício seja procedimental, a falta de consulta pública obrigatória está excecionada do prazo de seis meses (art. 74.º do CPTA (n.º 2)), pelo que o pedido é tempestivo.',
+        'A declaração terá, em princípio, efeitos desde a entrada em vigor (art. 76.º do CPTA (n.º 1)), mas o tribunal pode limitá-los, ressalvando-se os casos julgados e os atos já inimpugnáveis (n.os 2 e 4).']]
+  ],
+  metodo: [
+    ['A norma é administrativa?', 'Art. 72.º do CPTA.'],
+    ['Que pedido?', 'Força obrigatória geral ou desaplicação (art. 73.º do CPTA).'],
+    ['Prazo', 'Art. 74.º do CPTA.'],
+    ['Efeitos', 'Art. 76.º do CPTA.'],
+    ['Omissão de normas', 'Art. 77.º do CPTA.']
+  ],
+  sintese: [
+    'Controlo da legalidade dos regulamentos.',
+    'Inconstitucionalidade geral reservada ao TC.',
+    'A todo o tempo, salvo vícios formais.',
+    'Efeitos retroativos moduláveis.',
+    'Ilegalidade por omissão.'
+  ]
+};
+
+if (GUIAS.dpa.urgentes) GUIAS.dpa.urgentes.aprof = {
+  enq: [
+    'Certas matérias exigem decisão rápida e têm processos urgentes próprios: o contencioso eleitoral, o contencioso dos procedimentos de massa e o contencioso pré-contratual. Têm prazos curtos e tramitação acelerada.'
+  ],
+  sec: [
+    ['Contencioso eleitoral e procedimentos de massa', [
+      'Os processos eleitorais são de plena jurisdição e podem ser propostos por eleitores ou elegíveis, em regra no prazo de sete dias desde que seja possível conhecer o ato ou omissão (art. 98.º do CPTA (n.os 1 e 2)). Os procedimentos de massa abrangem concursos de pessoal, provas e recrutamentos com mais de cinquenta participantes; o prazo é de um mês e a ação corre no tribunal da sede da entidade demandada (art. 99.º do CPTA (n.os 1 e 2)).'
+    ]],
+    ['Contencioso pré-contratual', [
+      'Abrange a impugnação ou condenação relativas à formação de contratos de empreitada e concessão de obras públicas, concessões de serviços públicos e contratos de fornecimento de bens móveis (compra ou locação) e de serviços (art. 100.º do CPTA (n.º 1)). O prazo é de um mês (art. 101.º do CPTA). A impugnação da adjudicação proposta em dez dias úteis, em certos procedimentos, suspende automaticamente o ato ou a execução do contrato (art. 103.º-A do CPTA (n.º 1)), podendo a entidade pedir o levantamento do efeito suspensivo (n.º 2).'
+    ]]
+  ],
+  contr: [
+    ['O efeito suspensivo automático protege demasiado o concorrente?', [
+      'O efeito suspensivo cumpre as diretivas europeias de recursos, garantindo tutela antes da celebração do contrato. As entidades adjudicantes alegam atrasos em obras e serviços públicos. A lei procura equilíbrio com o incidente de levantamento, decidido por ponderação de interesses.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual o prazo para impugnar uma adjudicação num concurso de aquisição de serviços?',
+      ['Um mês (art. 101.º do CPTA).']],
+    ['Intermédio', 'Um candidato excluído de um concurso de recrutamento com 200 participantes quer reagir. Que meio e prazo?',
+      ['O contencioso dos procedimentos de massa, em um mês, no tribunal da sede da entidade (art. 99.º do CPTA).']],
+    ['Exame', 'A Obras Rio, S.A. perdeu um concurso de empreitada e quer impedir a celebração do contrato com a concorrente vencedora. Que deve fazer?',
+      ['Deve impugnar o ato de adjudicação no contencioso pré-contratual (art. 100.º do CPTA (n.º 1)). Se a propuser no prazo de dez dias úteis desde a notificação da adjudicação, nos procedimentos abrangidos, obtém a suspensão automática do ato ou da execução do contrato (art. 103.º-A do CPTA (n.º 1)).',
+        'Em qualquer caso, tem de respeitar o prazo de um mês (art. 101.º do CPTA). A entidade adjudicante e a vencedora podem pedir o levantamento do efeito suspensivo (art. 103.º-A do CPTA (n.º 2)).']]
+  ],
+  metodo: [
+    ['Que matéria urgente?', 'Eleitoral, massa, pré-contratual.'],
+    ['Legitimidade', 'Arts. 98.º e 101.º do CPTA.'],
+    ['Prazo', 'Sete dias ou um mês.'],
+    ['Efeito suspensivo', 'Art. 103.º-A do CPTA.'],
+    ['Tramitação acelerada', 'Art. 102.º do CPTA.']
+  ],
+  sintese: [
+    'Processos urgentes por natureza.',
+    'Eleitoral: sete dias.',
+    'Procedimentos de massa: um mês.',
+    'Pré-contratual: um mês.',
+    'Suspensão automática da adjudicação.'
+  ]
+};
+
+if (GUIAS.dpa.intim) GUIAS.dpa.intim.aprof = {
+  enq: [
+    'As intimações são processos urgentes que conduzem a uma decisão de mérito rápida, impondo à Administração um comportamento. Há duas: a que se destina a obter informações, consultar processos ou obter certidões, e a intimação para proteção de direitos, liberdades e garantias.'
+  ],
+  sec: [
+    ['Intimação para informações e certidões', [
+      'Pode ser requerida quando não seja integralmente satisfeito um pedido feito ao abrigo do direito à informação procedimental ou do acesso aos arquivos (art. 104.º do CPTA (n.º 1)). É dirigida contra a pessoa coletiva, ministério ou secretaria regional competente, no prazo de vinte dias contados do silêncio, do indeferimento ou da satisfação parcial (art. 105.º do CPTA). Se proceder, o juiz fixa prazo de cumprimento não superior a dez dias (art. 108.º do CPTA (n.º 1)).'
+    ]],
+    ['Intimação para proteção de direitos, liberdades e garantias', [
+      'Cabe quando só uma decisão de fundo rápida permita exercer a tempo um direito, liberdade ou garantia, não chegando para isso a tutela cautelar (art. 109.º do CPTA (n.º 1)). Pode ser dirigida contra particulares, como concessionários (n.º 2). O juiz profere despacho liminar em 48 horas (art. 110.º do CPTA (n.º 1)) e decide no prazo necessário ao efeito útil (art. 111.º do CPTA (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A intimação do art. 109.º é subsidiária da tutela cautelar?', [
+      'A lei exige que a providência cautelar não seja possível ou suficiente, o que leva a jurisprudência a uma leitura de subsidiariedade. A doutrina critica interpretações demasiado restritivas, que obrigam o particular a percorrer o caminho cautelar mesmo quando só uma decisão definitiva rápida o protege.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma câmara não responde a um pedido de certidão. Em que prazo se requer a intimação?',
+      ['Vinte dias após o decurso do prazo legal sem resposta (art. 105.º do CPTA (n.º 2, alínea a))).']],
+    ['Intermédio', 'Uma associação quer realizar uma manifestação daqui a três dias e a câmara impõe restrições ilegais. Que meio?',
+      ['A intimação para proteção de direitos, liberdades e garantias, se uma providência cautelar não bastar (art. 109.º do CPTA (n.º 1)).']],
+    ['Exame', 'Mário, aluno com deficiência, vê recusado o acesso a um exame nacional na semana seguinte por falta de condições de acessibilidade. Que meio deve usar?',
+      ['Está em causa o direito à educação e à igualdade, com prazo curtíssimo. Uma providência cautelar não seria suficiente, porque só uma decisão de mérito antes do exame garante o exercício do direito: cabe a intimação do art. 109.º do CPTA.',
+        'Perante a especial urgência, o juiz pode, no despacho liminar, encurtar a tramitação (art. 110.º do CPTA (n.º 3)), decidindo no prazo necessário ao efeito útil e fixando o comportamento concreto a adotar (art. 111.º do CPTA (n.os 1 e 2)), com sanção pecuniária compulsória em caso de incumprimento.']]
+  ],
+  metodo: [
+    ['Que tipo de intimação?', 'Informações ou direitos fundamentais.'],
+    ['Pressupostos', 'Arts. 104.º e 109.º do CPTA.'],
+    ['Prazo e contra quem', 'Art. 105.º do CPTA.'],
+    ['Tramitação', 'Arts. 107.º e 110.º do CPTA.'],
+    ['Decisão e incumprimento', 'Arts. 108.º e 111.º do CPTA.']
+  ],
+  sintese: [
+    'Processos urgentes de mérito.',
+    'Informações: vinte dias.',
+    'Direitos, liberdades e garantias: célere e indispensável.',
+    'Subsidiariedade face às cautelares.',
+    'Sanção pecuniária compulsória.'
+  ]
+};
+
+if (GUIAS.dpa.cautel) GUIAS.dpa.cautel.aprof = {
+  enq: [
+    'As providências cautelares asseguram a utilidade da sentença do processo principal (art. 112.º do CPTA (n.º 1)). São dependentes desse processo e urgentes (art. 113.º do CPTA (n.os 1 e 2)), e podem consistir, por exemplo, na suspensão da eficácia de um ato ou de uma norma ou na admissão provisória a um concurso (art. 112.º do CPTA (n.º 2)).'
+  ],
+  sec: [
+    ['Critérios de decretamento', [
+      'A providência é adotada quando haja fundado receio de facto consumado ou de prejuízos de difícil reparação (periculum in mora) e seja provável a procedência da ação principal (fumus boni iuris) (art. 120.º do CPTA (n.º 1)). É recusada se, ponderados os interesses públicos e privados, os danos da sua concessão forem superiores aos da recusa (n.º 2).'
+    ]],
+    ['Momento, suspensão de eficácia e decretamento provisório', [
+      'O pedido pode ser feito antes, com ou durante o processo principal, no tribunal competente para este (art. 114.º do CPTA (n.os 1 e 2)). Requerida a suspensão de eficácia, a Administração não pode, após a citação, executar o ato, salvo resolução fundamentada que reconheça grave prejuízo para o interesse público (art. 128.º do CPTA (n.º 1)). Em especial urgência, o juiz pode decretar provisoriamente a providência em 48 horas (art. 131.º do CPTA (n.º 1)). A providência caduca, nomeadamente, se a ação principal não for proposta no prazo (art. 123.º do CPTA (n.º 1, alínea a))).'
+    ]]
+  ],
+  contr: [
+    ['A resolução fundamentada é um abuso frequente?', [
+      'A resolução fundamentada permite à Administração executar o ato apesar do pedido de suspensão. A jurisprudência exige fundamentação concreta do prejuízo para o interesse público e considera indevida a execução sem ela, podendo o requerente pedir a declaração de ineficácia dos atos de execução. Críticos apontam uso rotineiro e genérico.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quais são os dois requisitos positivos de uma providência cautelar?',
+      ['O periculum in mora e a probabilidade de procedência da ação principal (art. 120.º do CPTA (n.º 1)).']],
+    ['Intermédio', 'Requerida a suspensão de uma ordem de demolição, a câmara pode avançar com as máquinas?',
+      ['Não, após a citação, salvo resolução fundamentada que reconheça grave prejuízo para o interesse público (art. 128.º do CPTA (n.º 1)).']],
+    ['Exame', 'Nádia foi excluída de um concurso para professora, com provas daqui a dez dias. A exclusão parece ilegal. Que providência pede e com que critérios?',
+      ['Pode pedir a admissão provisória ao concurso (art. 112.º do CPTA (n.º 2, alínea b))), antes ou com a ação principal (art. 114.º do CPTA (n.º 1)). Há fundado receio de facto consumado, pois as provas ocorrem antes da sentença, e a ilegalidade torna provável a procedência (art. 120.º do CPTA (n.º 1)).',
+        'O tribunal pondera os interesses: admitir provisoriamente uma candidata causa poucos danos ao concurso, em comparação com a perda definitiva da oportunidade (n.º 2). Dada a urgência, pode pedir o decretamento provisório em 48 horas (art. 131.º do CPTA (n.º 1)). Deve propor a ação principal no prazo, sob pena de caducidade (art. 123.º do CPTA).']]
+  ],
+  metodo: [
+    ['Que providência?', 'Art. 112.º do CPTA.'],
+    ['Momento e tribunal', 'Art. 114.º do CPTA.'],
+    ['Periculum e fumus', 'Art. 120.º do CPTA (n.º 1).'],
+    ['Ponderação de interesses', 'Art. 120.º do CPTA (n.º 2).'],
+    ['Urgência e caducidade', 'Arts. 123.º, 128.º e 131.º do CPTA.']
+  ],
+  sintese: [
+    'Instrumentalidade e urgência.',
+    'Periculum in mora e fumus boni iuris.',
+    'Ponderação de interesses.',
+    'Proibição de executar após a citação.',
+    'Decretamento provisório em 48 horas.'
+  ]
+};
+
+if (GUIAS.dpa.recursos) GUIAS.dpa.recursos.aprof = {
+  enq: [
+    'As decisões dos tribunais administrativos podem ser objeto de recursos ordinários — apelação e revista — e extraordinários — uniformização de jurisprudência e revisão (art. 140.º do CPTA (n.º 1)). Aplica-se subsidiariamente o processo civil (n.º 3).'
+  ],
+  sec: [
+    ['Apelação e prazos', [
+      'O recurso de decisões de mérito em primeira instância exige valor da causa superior à alçada e sucumbência superior a metade dela (art. 142.º do CPTA (n.º 1)). O prazo é de trinta dias desde a notificação, com alegações no próprio requerimento (art. 144.º do CPTA (n.os 1 e 2)); acrescem dez dias se se pretender reapreciar prova gravada (n.º 4). Nos processos urgentes, o prazo é de quinze dias e os recursos sobem imediatamente (art. 147.º do CPTA (n.º 1)).'
+    ]],
+    ['Revista excecional e recurso per saltum', [
+      'Das decisões do tribunal central em segunda instância cabe, excecionalmente, revista para o STA, quando esteja em causa questão de importância fundamental pela sua relevância jurídica ou social, ou quando seja claramente necessária para melhor aplicação do direito (art. 150.º do CPTA (n.º 1)); só pode fundar-se em violação de lei (n.º 2). Há recurso per saltum para o STA de decisões de mérito dos tribunais de círculo quando se discutam apenas questões de direito e o valor exceda 500 000 euros ou seja indeterminado (art. 151.º do CPTA (n.º 1)), salvo em matéria de emprego público e proteção social (n.º 2).'
+    ]]
+  ],
+  contr: [
+    ['A revista excecional é um filtro demasiado apertado?', [
+      'A admissão depende de uma formação de juízes do STA, que aplica critérios exigentes; a grande maioria dos pedidos é rejeitada. Defensores invocam a função de orientação do STA; críticos apontam a imprevisibilidade e a falta de um terceiro grau efetivo de jurisdição.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual o prazo geral de recurso no contencioso administrativo?',
+      ['Trinta dias desde a notificação da decisão (art. 144.º do CPTA (n.º 1)).']],
+    ['Intermédio', 'E num processo cautelar?',
+      ['Quinze dias, por se tratar de processo urgente (art. 147.º do CPTA (n.º 1)).']],
+    ['Exame', 'Uma empresa perdeu, no tribunal de círculo, uma ação de valor de 2 milhões de euros sobre a interpretação de uma norma de um contrato de concessão. Só discute questões de direito. Para onde recorre?',
+      ['Verificam-se os pressupostos do recurso per saltum para o STA: decisão de mérito de tribunal de círculo, apenas questões de direito e valor superior a 500 000 euros (art. 151.º do CPTA (n.º 1)). O recurso é julgado como revista.',
+        'O prazo é de trinta dias (art. 144.º do CPTA (n.º 1)). Se quisesse discutir também a matéria de facto, recorreria em apelação para o tribunal central administrativo, e só excecionalmente, depois, em revista para o STA (art. 150.º do CPTA).']]
+  ],
+  metodo: [
+    ['Que decisão e de que tribunal?', 'Art. 140.º do CPTA.'],
+    ['Valor e sucumbência', 'Art. 142.º do CPTA.'],
+    ['Prazo', 'Arts. 144.º e 147.º do CPTA.'],
+    ['Só questões de direito e valor elevado?', 'Per saltum (art. 151.º do CPTA).'],
+    ['Revista excecional', 'Art. 150.º do CPTA.']
+  ],
+  sintese: [
+    'Apelação e revista como ordinários.',
+    'Trinta dias; quinze nos urgentes.',
+    'Revista excecional para o STA.',
+    'Per saltum para questões de direito de valor elevado.',
+    'Processo civil subsidiário.'
+  ]
 };
 
 /* Matéria explicada — Direito da Família e das Sucessões */
@@ -36166,6 +36613,602 @@ GUIAS.rn = {
   }
 };
 
+/* Matéria aprofundada — Registos e Notariado. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.rn = GUIAS.rn || {};
+
+if (GUIAS.rn.func) GUIAS.rn.func.aprof = {
+  enq: [
+    'A função notarial serve para revestir da forma exigida, e dotar de fé pública, os atos jurídicos praticados fora dos tribunais (art. 1.º do CN (n.º 1)). O notário pode ainda aconselhar as partes na formulação da sua vontade negocial (n.º 2). Em Portugal, desde a reforma de 2004, o notário é simultaneamente oficial público e profissional liberal.'
+  ],
+  sec: [
+    ['Sistemas e estatuto', [
+      'Distinguem-se o notariado latino, em que o notário é um jurista que redige e controla a legalidade dos atos com fé pública, e o modelo anglo-saxónico, em que o notary public pouco mais faz do que certificar assinaturas. Portugal segue o modelo latino. Com a privatização, o notário passou a exercer por conta própria, mas mantém a natureza de oficial público, sujeito a fiscalização do Estado e da Ordem dos Notários.'
+    ]],
+    ['Competência e princípios', [
+      'Compete ao notário redigir o instrumento conforme a vontade das partes, indagando-a, interpretando-a e adequando-a ao ordenamento, esclarecendo-as do valor e alcance do ato (art. 4.º do CN (n.º 1)); em especial, lavra testamentos, escrituras e outros instrumentos (n.º 2). A atividade rege-se por um conjunto de princípios: legalidade, autonomia e imparcialidade do notário, exclusividade das funções e liberdade de escolha do notário pelos interessados pelos interessados.',
+      'A imparcialidade traduz-se em impedimentos: o notário não pode intervir em atos em que sejam partes ou beneficiários ele próprio, o cônjuge ou parentes e afins em linha reta ou colaterais próximos (até ao segundo grau) (art. 5.º do CN (n.º 1)), nem quando estes sejam procuradores ou representantes das partes (n.º 2).'
+    ]]
+  ],
+  contr: [
+    ['A privatização pôs em causa a fé pública?', [
+      'Críticos receavam que a dependência económica dos clientes enfraquecesse a imparcialidade. Os defensores sublinham que o notário mantém deveres públicos, responsabilidade disciplinar e controlo da legalidade. O alargamento a advogados, solicitadores e conservadores da competência para certos atos reacendeu o debate sobre a exclusividade.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual é a finalidade da função notarial?',
+      ['Revestir da forma exigida, e dotar de fé pública, os atos jurídicos praticados fora dos tribunais (art. 1.º do CN (n.º 1)).']],
+    ['Intermédio', 'Pode um notário lavrar a escritura de compra de um imóvel pelo seu irmão?',
+      ['Não: o irmão é parente em 2.º grau da linha colateral, o que gera impedimento (art. 5.º do CN (n.º 1)).']],
+    ['Exame', 'Olga pede ao notário que lavre uma escritura de doação, mas pretende uma cláusula que viola normas imperativas sobre a legítima. Que deve o notário fazer?',
+      ['Pelo princípio da legalidade, o notário deve adequar a vontade das partes ao ordenamento e esclarecê-las do valor e alcance do ato (art. 4.º do CN (n.º 1)). Deve explicar a Olga a invalidade da cláusula e propor uma redação conforme à lei.',
+        'Se Olga insistir num ato nulo, o notário deve recusar a sua prática. A assessoria prevista no art. 1.º do CN (n.º 2) não o transforma em advogado de uma das partes: mantém-se imparcial.']]
+  ],
+  metodo: [
+    ['Que ato se pretende?', 'Art. 4.º do CN.'],
+    ['O notário está impedido?', 'Art. 5.º do CN.'],
+    ['O ato é legal?', 'Princípio da legalidade.'],
+    ['Esclarecimento das partes', 'Valor e alcance do ato.'],
+    ['Fé pública', 'Art. 1.º do CN.']
+  ],
+  sintese: [
+    'Forma legal e fé pública.',
+    'Notariado latino.',
+    'Oficial público e profissional liberal.',
+    'Legalidade, imparcialidade, autonomia, livre escolha.',
+    'Impedimentos por parentesco.'
+  ]
+};
+
+if (GUIAS.rn.org) GUIAS.rn.org.aprof = {
+  enq: [
+    'É o notário quem, por natureza, exerce a função notarial (art. 2.º do CN (n.º 1)); excecionalmente, desempenham funções notariais os agentes consulares, notários privativos de certas entidades e comandantes militares, entre outros (art. 3.º do CN (n.º 1)). Os documentos com intervenção notarial têm diferentes valores probatórios.'
+  ],
+  sec: [
+    ['Tipos de documentos', [
+      'Os documentos lavrados ou com intervenção do notário podem ser autênticos, autenticados ou ter apenas reconhecimento (art. 35.º do CN (n.º 1)). São autênticos os que o notário lavra nos seus livros ou fora deles, bem como as certidões e certificados que emite (n.º 2); autenticados, os particulares confirmados pelas partes perante o notário (n.º 3). Nos livros de notas lavram-se os testamentos públicos e os atos que exijam escritura ou que as partes queiram celebrar por essa forma (art. 36.º do CN (n.º 1)).'
+    ]],
+    ['Força probatória', [
+      'Para que o documento seja autêntico, o oficial tem de ser competente quanto à matéria e ao território e não pode estar impedido (art. 369.º do CC (n.º 1)). Faz prova plena dos factos praticados pelo oficial e dos atestados com base nas suas perceções; os juízos pessoais ficam à livre apreciação (art. 371.º do CC (n.º 1)). Essa força só se ilide com base na falsidade (art. 372.º do CC (n.º 1)). A compra e venda de imóveis exige escritura pública ou documento particular autenticado (art. 875.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A escritura prova a verdade das declarações?', [
+      'Não: prova que as partes declararam, não que o declarado é verdadeiro. Assim, a declaração de que o preço foi pago prova a declaração, mas a simulação pode ser demonstrada. A distinção entre o que o notário perceciona e a sinceridade das declarações é central na prática.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Que forma exige a venda de um apartamento?',
+      ['Escritura pública ou documento particular autenticado (art. 875.º do CC).']],
+    ['Intermédio', 'A escritura diz que o notário viu as partes assinar. Como se pode contestar?',
+      ['Só pela arguição da falsidade, por se tratar de facto atestado com base nas perceções do notário (art. 371.º do CC (n.º 1); art. 372.º do CC (n.º 1)).']],
+    ['Exame', 'Numa escritura de venda, as partes declararam o preço de 100 000 euros, mas acordaram 150 000. O vendedor quer depois provar o valor real. Pode?',
+      ['A escritura faz prova plena de que as partes declararam aquele preço, mas não da sinceridade da declaração (art. 371.º do CC (n.º 1)). O vendedor pode alegar simulação relativa quanto ao preço, sem necessidade de arguir a falsidade.',
+        'A prova da simulação entre os simuladores sofre restrições quanto à prova testemunhal, sendo admitida, segundo a jurisprudência, quando exista princípio de prova escrita. O negócio dissimulado valerá se cumprir a forma exigida.']]
+  ],
+  metodo: [
+    ['Quem praticou o ato?', 'Arts. 2.º e 3.º do CN.'],
+    ['Que tipo de documento?', 'Art. 35.º do CN.'],
+    ['É competente e não impedido?', 'Art. 369.º do CC.'],
+    ['O que prova?', 'Art. 371.º do CC.'],
+    ['Como se ilide?', 'Art. 372.º do CC.']
+  ],
+  sintese: [
+    'Notário como órgão próprio.',
+    'Documentos autênticos, autenticados e reconhecimentos.',
+    'Prova plena das perceções do oficial.',
+    'Ilisão só por falsidade.',
+    'Imóveis: escritura ou documento autenticado.'
+  ]
+};
+
+if (GUIAS.rn.exec) GUIAS.rn.exec.aprof = {
+  enq: [
+    'Lavrar um instrumento notarial obedece a requisitos formais rigorosos, cuja falta pode gerar nulidade. O art. 46.º do CN enumera as menções gerais que todo o instrumento deve conter.'
+  ],
+  sec: [
+    ['Requisitos gerais', [
+      'O instrumento deve conter, entre outras menções, o dia, mês, ano e lugar; o nome e qualidade do funcionário; a identificação completa dos outorgantes e representados; a forma de verificação da identidade; a menção dos documentos exibidos; a leitura e explicação do conteúdo; e as assinaturas (art. 46.º do CN (n.º 1)). Nos atos sujeitos a registo exigem-se menções especiais, como o regime de bens do outorgante casado (art. 47.º do CN (n.º 1)).'
+    ]],
+    ['Leitura e explicação', [
+      'A leitura é feita pelo notário, ou por oficial na sua presença, em voz alta e perante todos os intervenientes (art. 50.º do CN (n.º 1)); pode ser dispensada se todos declararem já conhecer o conteúdo e o notário não vir inconveniente (n.º 2). Segue-se a explicação do conteúdo. Os documentos estrangeiros podem exigir legalização ou apostila, nos termos da Convenção da Haia de 1961.'
+    ]]
+  ],
+  contr: [
+    ['A dispensa de leitura é prudente?', [
+      'A leitura garante que as partes conhecem o que assinam e é um dos pilares da fé pública. A dispensa simplifica atos longos, mas aumenta o risco de vícios da vontade. A prática recomenda dispensá-la apenas quando as partes receberam a minuta com antecedência.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quem pode fazer a leitura do instrumento?',
+      ['O notário ou um oficial perante o notário (art. 50.º do CN (n.º 1)).']],
+    ['Intermédio', 'Um outorgante casado compra um imóvel. Que menção especial é exigida?',
+      ['A identificação do cônjuge e do regime matrimonial (art. 47.º do CN (n.º 1, alínea a))).']],
+    ['Exame', 'Uma escritura não indica o lugar em que foi lavrada. Analise as consequências.',
+      ['A menção do lugar é requisito geral (art. 46.º do CN (n.º 1, alínea a))). A sua falta está entre os casos taxativos de nulidade por vício de forma (art. 70.º do CN (n.º 1, alínea a))).',
+        'O ato é nulo, embora a lei preveja mecanismos de sanação ou revalidação para certos vícios. Deve verificar-se se a omissão pode ser suprida com base noutros elementos do próprio instrumento.']]
+  ],
+  metodo: [
+    ['Requisitos gerais', 'Art. 46.º do CN.'],
+    ['Requisitos de atos sujeitos a registo', 'Art. 47.º do CN.'],
+    ['Leitura e explicação', 'Art. 50.º do CN.'],
+    ['Documentos estrangeiros', 'Legalização ou apostila.'],
+    ['Consequência da falta', 'Art. 70.º do CN.']
+  ],
+  sintese: [
+    'Menções gerais obrigatórias.',
+    'Menções especiais para atos registáveis.',
+    'Leitura em voz alta, dispensável.',
+    'Explicação do conteúdo.',
+    'Apostila para documentos estrangeiros.'
+  ]
+};
+
+if (GUIAS.rn.esp) GUIAS.rn.esp.aprof = {
+  enq: [
+    'Os instrumentos sobre imóveis exigem menções e verificações especiais, que asseguram a correspondência entre o título, a matriz fiscal e o registo predial.'
+  ],
+  sec: [
+    ['Menções ao registo e legitimação', [
+      'Qualquer instrumento sobre factos registáveis tem de indicar o número da descrição do prédio na conservatória, ou a declaração de que não está descrito (art. 54.º do CN (n.º 1)); os que transmitam direitos ou criem encargos exigem também a menção da inscrição a favor do transmitente (n.º 2). É o princípio da legitimação: quem transmite ou onera um imóvel tem de ter o bem já inscrito definitivamente em seu nome antes de o ato ser formalizado (art. 9.º do CRPred (n.º 1)), salvo exceções como a partilha ou a venda executiva (n.º 2).'
+    ]],
+    ['Propriedade horizontal e harmonização', [
+      'A transmissão ou oneração de frações autónomas exige a prova da inscrição do título constitutivo da propriedade horizontal (art. 62.º do CN (n.º 1)). Deve existir harmonização entre o título, a matriz e a descrição predial quanto à localização, áreas e confrontações. O cadastro predial visa, a prazo, eliminar estas divergências.'
+    ]]
+  ],
+  contr: [
+    ['A legitimação registal é excessivamente rígida?', [
+      'A exigência de inscrição prévia protege a segurança do comércio imobiliário e evita vendas a non domino. Obriga, porém, a regularizar registos antes de vender, o que atrasa negócios em zonas rurais com prédios não registados. A justificação notarial é o remédio típico.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Pode vender-se um prédio não descrito no registo?',
+      ['Pode lavrar-se o instrumento com a declaração de que não está descrito (art. 54.º do CN (n.º 1)), mas a transmissão exige, em regra, inscrição prévia a favor do vendedor (art. 9.º do CRPred (n.º 1)).']],
+    ['Intermédio', 'O vendedor herdou o prédio, mas o registo continua em nome do pai falecido. Pode vender?',
+      ['Não sem inscrição a seu favor (art. 9.º do CRPred (n.º 1)); deve primeiro registar a aquisição por sucessão, com base na habilitação e partilha.']],
+    ['Exame', 'Na venda de uma fração autónoma, a área da matriz difere da descrição predial e o título constitutivo da propriedade horizontal não está registado. Pode lavrar-se a escritura?',
+      ['Não: é necessária a prova da inscrição do título constitutivo da propriedade horizontal (art. 62.º do CN (n.º 1)). Sem ela, a fração não existe juridicamente como objeto autónomo para efeitos de transmissão.',
+        'Além disso, a divergência de áreas impõe a harmonização entre matriz e descrição antes da escritura. Os interessados devem regularizar o registo e a matriz.']]
+  ],
+  metodo: [
+    ['Prédio descrito?', 'Art. 54.º do CN.'],
+    ['Inscrição a favor do transmitente?', 'Art. 9.º do CRPred.'],
+    ['Há exceção à legitimação?', 'Art. 9.º do CRPred (n.º 2).'],
+    ['Propriedade horizontal registada?', 'Art. 62.º do CN.'],
+    ['Harmonização matriz/registo', 'Áreas, confrontações.']
+  ],
+  sintese: [
+    'Menção da descrição e inscrição.',
+    'Princípio da legitimação.',
+    'Exceções: partilha, venda executiva.',
+    'Prova do registo da propriedade horizontal.',
+    'Harmonização entre título, matriz e registo.'
+  ]
+};
+
+if (GUIAS.rn.interv) GUIAS.rn.interv.aprof = {
+  enq: [
+    'Para além dos outorgantes, podem intervir nos atos notariais pessoas com funções acessórias: abonadores, intérpretes, peritos, leitores e testemunhas. A lei regula quando intervêm e quem não pode intervir.'
+  ],
+  sec: [
+    ['Quando intervêm', [
+      'Se um outorgante não compreender português, intervém um intérprete da sua escolha, que traduz o instrumento e transmite a vontade do outorgante (art. 65.º do CN (n.º 1)); se houver vários, intervêm os necessários (n.º 2). As testemunhas só intervêm em certos casos: testamentos públicos, aprovação ou abertura de testamentos cerrados e internacionais, revogação de testamentos, e quando o notário ou uma parte o exija (art. 67.º do CN (n.º 1)).'
+    ]],
+    ['Inabilidades', [
+      'Não podem ser intervenientes acidentais, entre outros, os que não estejam no seu perfeito juízo, os que não entendam português, os menores não emancipados, os surdos, mudos e cegos, os funcionários do cartório e os parentes próximos do notário ou das partes (art. 68.º do CN (n.º 1)). A incapacidade ou inabilidade de um interveniente acidental torna o ato nulo (art. 71.º do CN (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['As inabilidades de surdos, mudos e cegos são compatíveis com a igualdade?', [
+      'A lei justifica-as pela função de perceção que o interveniente acidental desempenha. Críticos apontam que, com meios técnicos atuais, muitas destas pessoas poderiam cumprir a função, e que a regra pode colidir com a proibição de discriminação em razão da deficiência.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Um outorgante só fala alemão. Que fazer?',
+      ['Intervém um intérprete da sua escolha (art. 65.º do CN (n.º 1)).']],
+    ['Intermédio', 'Num testamento público, o filho do testador serve de testemunha. É admissível?',
+      ['Não: os parentes das partes na linha reta estão entre os inábeis (art. 68.º do CN (n.º 1)).']],
+    ['Exame', 'Num testamento público, uma das testemunhas é funcionária do cartório. Descoberta a situação após a morte do testador, que consequência?',
+      ['Os funcionários do cartório são inábeis para intervir como testemunhas (art. 68.º do CN (n.º 1, alínea d))). A inabilidade de interveniente acidental determina a nulidade do ato (art. 71.º do CN (n.º 2)).',
+        'O testamento é nulo como testamento público. Deve verificar-se se a lei admite sanação ou revalidação neste caso; não sendo possível, a sucessão rege-se pelas regras legais ou por testamento anterior válido.']]
+  ],
+  metodo: [
+    ['Há interveniente acidental?', 'Intérprete, perito, testemunha, abonador.'],
+    ['A sua intervenção é exigida?', 'Arts. 65.º a 67.º do CN.'],
+    ['É hábil?', 'Art. 68.º do CN.'],
+    ['Consequência da inabilidade', 'Art. 71.º do CN (n.º 2).'],
+    ['Sanação', 'Regime dos arts. 73.º e seguintes do CN.']
+  ],
+  sintese: [
+    'Intervenientes acidentais acessórios.',
+    'Intérprete para quem não compreende português.',
+    'Testemunhas só em casos legais.',
+    'Inabilidades tipificadas.',
+    'Inabilidade gera nulidade.'
+  ]
+};
+
+if (GUIAS.rn.nul) GUIAS.rn.nul.aprof = {
+  enq: [
+    'O ato notarial pode ser inválido por vícios do negócio (nulidade substantiva, regida pelo CC) ou por vícios de forma do próprio instrumento (nulidade formal, regida pelo CN). Nesta última, os casos são taxativos e há mecanismos de sanação e revalidação.'
+  ],
+  sec: [
+    ['Casos de nulidade formal', [
+      'Só há nulidade por vício de forma nos casos listados no art. 70.º do CN (n.º 1): a menção da data ou do lugar, a declaração do cumprimento das formalidades relativas a intérpretes e outorgantes especiais, certas regras de escrita e as assinaturas dos intervenientes ou do funcionário. É ainda nulo o ato lavrado por funcionário incompetente ou impedido (art. 71.º do CN (n.º 1)) e aquele em que intervenha interveniente acidental incapaz ou inábil (n.º 2).'
+    ]],
+    ['Sanação e revalidação', [
+      'Alguns vícios podem ser sanados, por exemplo pela posterior assinatura ou pela prova dos elementos em falta, nos termos legais. Se o ato for nulo por incompetência territorial ou por alguns vícios de forma, os interessados podem pedir a sua revalidação ao notário do cartório em que foi lavrado, verificadas as condições legais (art. 73.º do CN). A nulidade substantiva segue o regime comum do CC, podendo ser arguida sem limite de tempo (art. 286.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A taxatividade do art. 70.º protege a segurança jurídica?', [
+      'Sim: limitar as nulidades formais evita a destruição de atos por irregularidades menores. Mas deixa sem sanção algumas falhas relevantes, que podem gerar apenas responsabilidade disciplinar ou civil do notário. A doutrina discute se certos requisitos essenciais não referidos deveriam gerar invalidade.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'A falta da assinatura do notário torna a escritura nula?',
+      ['Sim, essa omissão consta da lista de nulidades formais (art. 70.º do CN (n.º 1)).']],
+    ['Intermédio', 'Um notário de Braga lavra uma escritura fora da sua área de competência territorial. Que consequência?',
+      ['O ato é nulo por incompetência em razão do lugar (art. 71.º do CN (n.º 1)), mas pode ser revalidado nos termos legais (art. 73.º do CN); a lei protege ainda quem confiou em funcionário que exerce publicamente funções (art. 369.º do CC (n.º 2)).']],
+    ['Exame', 'Uma escritura de compra e venda está formalmente perfeita, mas o vendedor era menor. Que tipo de invalidade e regime?',
+      ['Não há nulidade formal: o vício respeita ao negócio, à capacidade do vendedor. Trata-se de invalidade substantiva, regida pelo CC.',
+        'Os negócios de menores são, em regra, anuláveis, a requerimento dos representantes ou do próprio menor nos prazos legais. Não se aplicam os mecanismos de revalidação do CN, que respeitam apenas a vícios de forma.']]
+  ],
+  metodo: [
+    ['O vício é do negócio ou do instrumento?', 'Substantiva ou formal.'],
+    ['Está no elenco taxativo?', 'Art. 70.º do CN.'],
+    ['Competência e inabilidades', 'Art. 71.º do CN.'],
+    ['Pode sanar-se ou revalidar-se?', 'Art. 73.º do CN.'],
+    ['Regime da nulidade substantiva', 'Arts. 285.º e 286.º do CC.']
+  ],
+  sintese: [
+    'Nulidade substantiva e formal.',
+    'Casos formais taxativos.',
+    'Incompetência e inabilidade.',
+    'Sanação e revalidação.',
+    'Proteção da aparência do oficial.'
+  ]
+};
+
+if (GUIAS.rn.habil) GUIAS.rn.habil.aprof = {
+  enq: [
+    'Na habilitação notarial declara-se, por escritura, quem são os herdeiros do falecido e que não existe quem lhes prefira ou concorra com eles (art. 83.º do CN (n.º 1)). Permite provar a qualidade de herdeiro sem recurso a tribunal.'
+  ],
+  sec: [
+    ['Declarantes e efeitos', [
+      'Declaram-no três pessoas que mereçam a confiança do notário, ou, em alternativa, pelo cabeça-de-casal, advertido das consequências de falsas declarações (art. 83.º do CN (n.os 1 e 2)). Não podem ser declarantes os que não possam ser testemunhas, os parentes sucessíveis dos habilitandos ou o seu cônjuge (art. 84.º do CN).',
+      'A habilitação feita no notário vale tanto como a obtida em tribunal e é título bastante para registos prediais, comerciais e automóveis em comum a favor dos herdeiros e do cônjuge meeiro, entre outros atos (art. 86.º do CN (n.º 1)).'
+    ]],
+    ['Procedimentos simplificados', [
+      'As conservatórias dispõem de um procedimento simplificado de habilitação de herdeiros e de partilha (o chamado balcão das heranças), previsto no Código do Registo Civil, que permite tratar num só momento a habilitação, a partilha e os registos.'
+    ]]
+  ],
+  contr: [
+    ['Quem é prejudicado por uma habilitação falsa?', [
+      'Um herdeiro omitido não fica privado dos seus direitos: pode impugnar a habilitação e pedir a herança (petição de herança). Os terceiros que adquiriram de boa-fé de herdeiros aparentes podem ser protegidos pelas regras do registo. A responsabilidade dos declarantes por falsas declarações é civil e penal.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quantos declarantes são necessários na habilitação notarial?',
+      ['Três, ou, em alternativa, o cabeça-de-casal (art. 83.º do CN).']],
+    ['Intermédio', 'Pode o sobrinho do falecido, também sucessível, ser declarante na habilitação dos filhos?',
+      ['Não: os parentes sucessíveis dos habilitandos não são admitidos como declarantes (art. 84.º do CN).']],
+    ['Exame', 'Na habilitação de Paulo, declarou-se que os únicos herdeiros eram os dois filhos do primeiro casamento, omitindo uma filha de outra relação. Os filhos venderam um imóvel. Que direitos tem a filha?',
+      ['A habilitação não é título de exclusão definitivo. A filha pode impugnar a habilitação e pedir o reconhecimento da qualidade de herdeira e a restituição dos bens que lhe cabem.',
+        'Quanto ao imóvel vendido, o comprador de boa-fé pode estar protegido se registou a aquisição; a filha terá então direito a ser compensada pelos irmãos. Os declarantes que mentiram respondem civil e criminalmente.']]
+  ],
+  metodo: [
+    ['Quem são os herdeiros?', 'Arts. 2133.º e seguintes do CC.'],
+    ['Declarantes idóneos?', 'Arts. 83.º e 84.º do CN.'],
+    ['Efeitos', 'Art. 86.º do CN.'],
+    ['Alternativa nas conservatórias', 'Procedimento simplificado.'],
+    ['Impugnação', 'Petição de herança.']
+  ],
+  sintese: [
+    'Declaração notarial da qualidade de herdeiro.',
+    'Três declarantes ou cabeça-de-casal.',
+    'Exclusão de sucessíveis como declarantes.',
+    'Efeitos equivalentes à habilitação judicial.',
+    'Balcão das heranças.'
+  ]
+};
+
+if (GUIAS.rn.just) GUIAS.rn.just.aprof = {
+  enq: [
+    'A justificação permite a quem não tem documento que prove o seu direito obter o registo predial. Pode ser notarial (por escritura) ou registal (na conservatória) (art. 116.º do CRPred (n.º 1)).'
+  ],
+  sec: [
+    ['Modalidades', [
+      'Para o estabelecimento do trato sucessivo (primeira inscrição), o interessado declara-se titular do direito com exclusão de outrem, indicando como adquiriu e porque não consegue de a provar pelos meios normais (art. 89.º do CN (n.º 1)); invocando usucapião com posse não titulada, mencionam-se as circunstâncias da posse (n.º 2). Para o reatamento do trato sucessivo, reconstituem-se as transmissões a partir do último titular inscrito (art. 90.º do CN).',
+      'As declarações do justificante são confirmadas por três declarantes (art. 96.º do CN (n.º 1)). Quando falte título em que intervenha o titular inscrito, este deve ser previamente notificado (art. 99.º do CN (n.º 1)).'
+    ]],
+    ['Usucapião, publicidade e impugnação', [
+      'A causa típica é a usucapião, cujos prazos variam com o título, o registo e a boa ou má-fé (arts. 1294.º a 1296.º do CC): sem registo nem título, quinze ou vinte anos, consoante a boa ou má-fé (art. 1296.º do CC). A escritura é publicitada por extrato, e só podem passar-se certidões trinta dias após a publicação se não houver comunicação de impugnação judicial (art. 101.º do CN (n.º 2)).'
+    ]]
+  ],
+  contr: [
+    ['A justificação notarial é uma porta aberta à fraude?', [
+      'Baseia-se em declarações não verificadas pelo notário, o que já levou a apropriações ilegítimas de prédios. A notificação do titular inscrito e a publicidade são garantias, mas os lesados acabam muitas vezes por ter de recorrer a tribunal. A jurisprudência entende que, impugnada a justificação, cabe ao justificante provar os factos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Para que serve a justificação notarial?',
+      ['Para obter o registo de um direito para o qual o interessado não tem documento bastante (art. 116.º do CRPred (n.º 1); art. 89.º do CN).']],
+    ['Intermédio', 'Quantos declarantes confirmam as declarações do justificante?',
+      ['Três (art. 96.º do CN (n.º 1)).']],
+    ['Exame', 'Rita possui há 22 anos, sem título nem registo, um terreno que comprou verbalmente. O terreno não está descrito no registo. Como pode registá-lo?',
+      ['Pode celebrar escritura de justificação para estabelecimento do trato sucessivo, invocando a usucapião (art. 89.º do CN). Com posse sem título nem registo, o prazo é de quinze anos se de boa-fé ou vinte se de má-fé (art. 1296.º do CC): 22 anos bastam em qualquer caso.',
+        'As declarações são confirmadas por três declarantes (art. 96.º do CN). A escritura é publicitada e só ao fim de trinta dias sem impugnação se passam certidões para registo (art. 101.º do CN (n.º 2)). Em alternativa, pode recorrer à justificação na conservatória.']]
+  ],
+  metodo: [
+    ['Que modalidade?', 'Estabelecimento, reatamento ou novo trato.'],
+    ['Causa de aquisição', 'Usucapião e prazos.'],
+    ['Declarantes e notificação', 'Arts. 96.º e 99.º do CN.'],
+    ['Publicidade', 'Art. 101.º do CN.'],
+    ['Notarial ou registal', 'Art. 116.º do CRPred.']
+  ],
+  sintese: [
+    'Meio de suprir a falta de título.',
+    'Estabelecimento e reatamento do trato sucessivo.',
+    'Usucapião como causa típica.',
+    'Três declarantes.',
+    'Publicidade e impugnação.'
+  ]
+};
+
+if (GUIAS.rn.avul) GUIAS.rn.avul.aprof = {
+  enq: [
+    'Além das escrituras lavradas nos livros de notas, o notário lavra instrumentos avulsos, fora dos livros. Entre os atos notariais mais importantes estão os testamentos, nas suas várias formas.'
+  ],
+  sec: [
+    ['Instrumentos avulsos', [
+      'Os instrumentos avulsos lavram-se num só exemplar (art. 103.º do CN (n.º 1)), exceto os de depósito de testamentos cerrados e internacionais, sempre em duplicado (n.º 2). São usados para atos que exigem documento autêntico mas não escritura, como procurações, certificados e aprovação de testamentos.'
+    ]],
+    ['Formas de testamento', [
+      'O testamento público é escrito pelo notário no livro de notas. O testamento cerrado é redigido e assinado pelo próprio testador (ou por alguém a seu pedido) (art. 106.º do CN (n.º 1)) e depois aprovado pelo notário, podendo ser depositado. Existe ainda o testamento internacional, segundo a Convenção de Washington. Os testamentos são abertos, após a morte, nos termos previstos na lei.'
+    ]]
+  ],
+  contr: [
+    ['Testamento público ou cerrado?', [
+      'O público oferece maior segurança, pois o notário controla a legalidade e a vontade; o cerrado garante sigilo do conteúdo, mas o notário não controla o que nele se escreve, com risco de cláusulas inválidas. A escolha depende da prioridade do testador.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quem escreve o testamento cerrado?',
+      ['O próprio testador ou outrem a seu rogo (art. 106.º do CN (n.º 1)).']],
+    ['Intermédio', 'Em quantos exemplares se lavra o instrumento de depósito de um testamento cerrado?',
+      ['Em duplicado (art. 103.º do CN (n.º 2)).']],
+    ['Exame', 'Sílvio quer deixar bens a uma pessoa sem que a família saiba antes da sua morte, mas teme que o testamento se perca. Que forma lhe aconselha?',
+      ['O testamento cerrado garante o segredo do conteúdo: Sílvio escreve-o (art. 106.º do CN (n.º 1)) e o notário aprova-o sem conhecer o teor. Para evitar a perda, pode depositá-lo no cartório, sendo o instrumento de depósito lavrado em duplicado (art. 103.º do CN (n.º 2)).',
+        'Em alternativa, o testamento público também é sigiloso em vida (só se revela após a morte) e oferece controlo de legalidade pelo notário, o que pode ser preferível se houver risco de cláusulas inválidas.']]
+  ],
+  metodo: [
+    ['Livro de notas ou avulso?', 'Arts. 36.º e 103.º do CN.'],
+    ['Que forma de testamento?', 'Público, cerrado ou internacional.'],
+    ['Quem escreve?', 'Art. 106.º do CN.'],
+    ['Aprovação e depósito', 'Instrumentos avulsos.'],
+    ['Abertura', 'Após a morte.']
+  ],
+  sintese: [
+    'Instrumentos avulsos fora das notas.',
+    'Um exemplar, salvo depósito de testamentos.',
+    'Testamento público lavrado pelo notário.',
+    'Testamento cerrado escrito pelo testador.',
+    'Testamento internacional.'
+  ]
+};
+
+if (GUIAS.rn.repr) GUIAS.rn.repr.aprof = {
+  enq: [
+    'Muitos atos notariais são outorgados por representantes: legais (pais, tutores), orgânicos (gerentes, administradores) ou voluntários (procuradores). O notário deve verificar a existência e os limites dos poderes.'
+  ],
+  sec: [
+    ['A procuração', [
+      'A procuração é o ato pelo qual alguém atribui voluntariamente poderes representativos (art. 262.º do CC (n.º 1)); segue, em regra, a forma do negócio que o procurador vai celebrar (n.º 2). Quando a procuração exige intervenção notarial, pode revestir três formas: instrumento público, documento com assinatura reconhecida presencialmente ou documento autenticado (art. 116.º do CN (n.º 1)); se também servir o interesse do procurador ou de um terceiro, tem de ser instrumento público, com original arquivado (n.º 2).'
+    ]],
+    ['Extinção e irrevogabilidade', [
+      'A procuração extingue-se por renúncia do procurador ou cessação da relação-base, e é livremente revogável pelo representado (art. 265.º do CC (n.os 1 e 2)); mas, quando também serve o interesse do procurador ou de outrem, a revogação depende do acordo deste, salvo justa causa (n.º 3). Na representação legal, os pais precisam de autorização judicial para certos atos, como alienar imóveis do filho (art. 1889.º do CC (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['A procuração irrevogável é um negócio de transmissão disfarçado?', [
+      'É frequente o uso de procurações irrevogáveis para «vender» imóveis sem escritura, permitindo ao procurador dispor do bem. A jurisprudência admite-as quando há interesse do procurador, mas os tribunais e o fisco atentam a usos simulatórios para evitar impostos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Que forma deve ter a procuração para vender um imóvel?',
+      ['A exigida para o negócio (art. 262.º do CC (n.º 2)): documento com intervenção notarial, nos termos do art. 116.º do CN (n.º 1).']],
+    ['Intermédio', 'Pode o pai vender o apartamento que o filho menor herdou sem autorização?',
+      ['Não: precisa de autorização do tribunal (art. 1889.º do CC (n.º 1, alínea a))).']],
+    ['Exame', 'Tânia vendeu um terreno a Hugo e deu-lhe procuração irrevogável para outorgar a escritura. Depois arrependeu-se e revogou-a. É eficaz?',
+      ['A procuração foi conferida também no interesse do procurador, pelo que não pode ser revogada sem o seu acordo, salvo justa causa (art. 265.º do CC (n.º 3)). Devia constar de instrumento público com original arquivado (art. 116.º do CN (n.º 2)).',
+        'Se cumprir esses requisitos, a revogação é ineficaz e Hugo pode outorgar a escritura. Se a procuração não revestir a forma exigida, não beneficia da irrevogabilidade.']]
+  ],
+  metodo: [
+    ['Que tipo de representação?', 'Legal, orgânica, voluntária.'],
+    ['Forma da procuração', 'Art. 262.º do CC; art. 116.º do CN.'],
+    ['Limites dos poderes', 'Atos que exigem autorização.'],
+    ['Extinção e revogação', 'Art. 265.º do CC.'],
+    ['Representação legal', 'Art. 1889.º do CC.']
+  ],
+  sintese: [
+    'Procuração atribui poderes representativos.',
+    'Forma do negócio a realizar.',
+    'Livre revogabilidade, salvo interesse do procurador.',
+    'Procuração irrevogável em instrumento público.',
+    'Autorização judicial na representação legal.'
+  ]
+};
+
+if (GUIAS.rn.instr) GUIAS.rn.instr.aprof = {
+  enq: [
+    'Antes de lavrar um negócio sobre imóveis, o notário deve verificar uma série de requisitos substantivos e documentais: legitimação, autorizações, consentimentos e documentos exigidos por leis avulsas.'
+  ],
+  sec: [
+    ['Consentimentos e proibições', [
+      'A venda de pais ou avós a um descendente depende do consentimento dos restantes descendentes, que o tribunal pode suprir; a venda sem consentimento é anulável no prazo de um ano (art. 877.º do CC (n.os 1 e 2)). É proibida a compra e venda entre cônjuges, salvo se separados judicialmente de pessoas e bens (art. 1714.º do CC (n.º 2)). Os pais carecem de autorização judicial para alienar ou onerar bens do filho menor (art. 1889.º do CC (n.º 1)).'
+    ]],
+    ['Documentos e verificações', [
+      'O notário verifica a inscrição a favor do vendedor (art. 9.º do CRPred (n.º 1)), as menções ao registo e à matriz (art. 54.º do CN), a licença de utilização, o certificado energético, a ficha técnica da habitação quando exigida, e a renúncia ou não exercício dos direitos de preferência. Nas frações, pode ser exigida declaração do administrador sobre encargos de condomínio.'
+    ]]
+  ],
+  contr: [
+    ['A falta de consentimento do art. 877.º do CC protege a legítima?', [
+      'A norma visa evitar doações disfarçadas de venda que prejudiquem os restantes descendentes. Alguns autores defendem que a colação e a redução por inoficiosidade já bastariam, considerando a exigência excessiva. A jurisprudência aplica-a com rigor.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Pode um pai vender um imóvel a um filho sem o consentimento dos outros?',
+      ['Não: faltando a concordância dos irmãos, a venda é anulável (art. 877.º do CC (n.os 1 e 2)).']],
+    ['Intermédio', 'Dois cônjuges casados em comunhão de adquiridos querem que um venda ao outro um imóvel próprio. Podem?',
+      ['Não, salvo se separados judicialmente de pessoas e bens (art. 1714.º do CC (n.º 2)).']],
+    ['Exame', 'Avelino, viúvo, quer vender ao neto Rui um imóvel. Tem três filhos, um dos quais recusa consentir. O imóvel não tem licença de utilização. Que verificações deve fazer o notário?',
+      ['A venda a um neto depende da concordância dos demais descendentes (art. 877.º do CC (n.º 1)); a recusa pode ser suprida judicialmente. Sem consentimento nem suprimento, o negócio é anulável no prazo de um ano.',
+        'O notário verifica ainda a inscrição a favor de Avelino (art. 9.º do CRPred) e os documentos administrativos: a falta de licença de utilização impede, em regra, a escritura, salvo dispensa legal para prédios anteriores à sua exigência.']]
+  ],
+  metodo: [
+    ['Legitimação', 'Art. 9.º do CRPred.'],
+    ['Consentimentos', 'Arts. 877.º e 1889.º do CC.'],
+    ['Proibições', 'Art. 1714.º do CC.'],
+    ['Documentos administrativos', 'Licença, certificado energético.'],
+    ['Preferências', 'Renúncia ou não exercício.']
+  ],
+  sintese: [
+    'Venda a filhos ou netos exige consentimento.',
+    'Proibição de venda entre cônjuges.',
+    'Autorização judicial para bens de menores.',
+    'Licenças e certificados.',
+    'Direitos de preferência.'
+  ]
+};
+
+if (GUIAS.rn.doac) GUIAS.rn.doac.aprof = {
+  enq: [
+    'A doação é o contrato pelo qual alguém, com intenção liberal, empobrece o seu património para beneficiar outrem, entregando-lhe gratuitamente um bem ou direito ou obrigando-se perante ele (art. 940.º do CC (n.º 1)). Não há doação na renúncia a direitos, no repúdio de herança nem nos donativos conformes aos usos sociais (n.º 2).'
+  ],
+  sec: [
+    ['Aceitação e forma', [
+      'Se o donatário não aceitar enquanto o doador for vivo, a proposta caduca (art. 945.º do CC (n.º 1)); a entrega da coisa móvel vale como aceitação (n.º 2). A doação de imóveis exige escritura pública ou documento particular autenticado; a de móveis não exige forma se acompanhada de tradição, devendo ser escrita no caso contrário (art. 947.º do CC).'
+    ]],
+    ['Cláusulas e efeitos', [
+      'O doador pode reservar o usufruto ou o direito de dispor e estipular a reversão dos bens. A doação pode ser revogada por ingratidão do donatário, nos casos legais. Na sucessão, as doações a descendentes estão, em regra, sujeitas a colação, para igualar a partilha (art. 2104.º do CC).'
+    ]]
+  ],
+  contr: [
+    ['A doação com reserva de usufruto prejudica os herdeiros?', [
+      'É um instrumento comum de planeamento sucessório: o doador mantém o gozo e transmite a nua-propriedade. Os herdeiros legitimários estão protegidos pela redução por inoficiosidade e pela colação. Discute-se a avaliação do bem doado para efeitos de colação.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Que forma exige a doação de um apartamento?',
+      ['Escritura pública ou documento particular autenticado (art. 947.º do CC (n.º 1)).']],
+    ['Intermédio', 'O doador morreu antes de o donatário aceitar. Há doação?',
+      ['Não: a proposta caduca se não for aceite em vida do doador (art. 945.º do CC (n.º 1)).']],
+    ['Exame', 'Vera doou ao filho mais velho uma casa, reservando o usufruto. Tem mais dois filhos. Ao morrer, que efeitos tem a doação na partilha?',
+      ['A doação a descendente presume-se sujeita a colação: o filho donatário deve restituir à massa da herança o valor do bem para igualação da partilha (art. 2104.º do CC), salvo dispensa pela doadora.',
+        'Se a doação exceder a quota disponível, ofendendo a legítima dos outros filhos, pode ser reduzida por inoficiosidade. A reserva de usufruto extingue-se com a morte de Vera.']]
+  ],
+  metodo: [
+    ['Há doação?', 'Art. 940.º do CC.'],
+    ['Aceitação', 'Art. 945.º do CC.'],
+    ['Forma', 'Art. 947.º do CC.'],
+    ['Cláusulas', 'Reserva, reversão.'],
+    ['Efeitos sucessórios', 'Colação e inoficiosidade.']
+  ],
+  sintese: [
+    'Liberalidade à custa do património.',
+    'Aceitação em vida do doador.',
+    'Forma solene para imóveis.',
+    'Reserva de usufruto e reversão.',
+    'Colação e redução.'
+  ]
+};
+
+if (GUIAS.rn.part) GUIAS.rn.part.aprof = {
+  enq: [
+    'A partilha põe termo à indivisão da herança. Qualquer co-herdeiro ou o cônjuge meeiro pode exigi-la a todo o tempo; não pode renunciar-se a esse direito, mas pode convencionar-se a indivisão por até cinco anos, renováveis (art. 2101.º do CC).'
+  ],
+  sec: [
+    ['Formas de partilha', [
+      'Havendo acordo, a partilha faz-se nas conservatórias ou por via notarial; não havendo, por inventário (art. 2102.º do CC (n.º 1)). O inventário é também obrigatório em certos casos, por exemplo para proteger um herdeiro incapaz, se o Ministério Público o considerar necessário (n.º 2). Existe ainda a partilha em vida, por doação a herdeiros legitimários com consentimento dos outros (art. 2029.º do CC).'
+    ]],
+    ['Cálculo dos quinhões', [
+      'Os herdeiros legítimos são chamados por classes: primeiro o cônjuge com os descendentes; depois o cônjuge com os ascendentes; seguem-se irmãos e sobrinhos, os restantes colaterais até ao quarto grau e, por fim, o Estado (art. 2133.º do CC (n.º 1)). A legítima é a porção indisponível destinada aos legitimários (art. 2156.º do CC): concorrendo cônjuge e filhos, é de dois terços (art. 2159.º do CC (n.º 1)); sem cônjuge, de metade ou dois terços, consoante haja um ou mais filhos (n.º 2).'
+    ]]
+  ],
+  contr: [
+    ['Deve o cônjuge continuar herdeiro legitimário?', [
+      'A posição do cônjuge como legitimário foi reforçada em 1977. Críticos apontam que, em segundas famílias, prejudica os filhos do primeiro casamento; desde 2018 admite-se que os nubentes renunciem mutuamente à qualidade de legitimário na convenção antenupcial, em certos regimes de bens.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Podem os herdeiros acordar manter a herança indivisa?',
+      ['Sim, por prazo não superior a cinco anos, renovável (art. 2101.º do CC (n.º 2)).']],
+    ['Intermédio', 'Morre um homem viúvo com dois filhos. Qual a quota disponível?',
+      ['A legítima dos filhos é de dois terços (art. 2159.º do CC (n.º 2)); a quota disponível é um terço.']],
+    ['Exame', 'Xavier morre deixando cônjuge e três filhos, sem testamento, com herança de 300 000 euros. Há acordo entre todos. Como se partilha?',
+      ['Sucessão legítima: são chamados o cônjuge e os descendentes (art. 2133.º do CC (n.º 1, alínea a))). A partilha faz-se por igual, mas o cônjuge não pode receber menos de um quarto da herança, o que se verifica com quatro herdeiros: 75 000 euros cada.',
+        'Havendo acordo, a partilha pode fazer-se por via notarial ou na conservatória (art. 2102.º do CC (n.º 1)), antecedida de habilitação de herdeiros. Se um interessado fosse incapaz, o Ministério Público poderia exigir inventário.']]
+  ],
+  metodo: [
+    ['Quem são os herdeiros?', 'Art. 2133.º do CC.'],
+    ['Há testamento?', 'Sucessão testamentária e legitimária.'],
+    ['Legítima e quota disponível', 'Arts. 2156.º a 2161.º do CC.'],
+    ['Forma da partilha', 'Art. 2102.º do CC.'],
+    ['Indivisão convencional', 'Art. 2101.º do CC.']
+  ],
+  sintese: [
+    'Direito irrenunciável a partilhar.',
+    'Partilha extrajudicial ou inventário.',
+    'Classes de sucessíveis.',
+    'Legítima como porção indisponível.',
+    'Partilha em vida.'
+  ]
+};
+
+if (GUIAS.rn.regp) GUIAS.rn.regp.aprof = {
+  enq: [
+    'O registo predial dá publicidade à situação jurídica dos prédios, em nome da segurança do comércio jurídico imobiliário (art. 1.º do CRPred). Os seus efeitos e princípios são fundamentais para compreender a oponibilidade dos direitos reais.'
+  ],
+  sec: [
+    ['Factos e efeitos', [
+      'Estão sujeitos a registo, entre outros, os factos que constituam, reconheçam, adquiram ou modifiquem a propriedade e dos direitos reais menores de gozo (usufruto, uso e habitação, superfície, servidão) (art. 2.º do CRPred (n.º 1)). Os factos não registados valem entre as partes e herdeiros, salvo a hipoteca, cuja eficácia depende do registo (art. 4.º do CRPred). Perante terceiros, só produzem efeitos depois do registo (art. 5.º do CRPred (n.º 1)), com exceções como a usucapião e as servidões aparentes (n.º 2).',
+      'Prevalece o direito inscrito em primeiro lugar (art. 6.º do CRPred (n.º 1)), e o registo definitivo leva a presumir que o direito é real e cabe a quem nele figura (art. 7.º do CRPred). O registo é, em regra, obrigatório (art. 8.º-A do CRPred).'
+    ]],
+    ['Princípios e atos', [
+      'Vigoram os princípios da instância, da legalidade — o conservador aprecia a viabilidade do pedido em face da lei, dos documentos e dos registos anteriores (art. 68.º do CRPred) —, da legitimação (art. 9.º do CRPred) e do trato sucessivo (art. 34.º do CRPred). O registo assenta sempre em documentos legalmente idóneos para provar o facto (art. 43.º do CRPred (n.º 1)). Os atos de registo são a descrição, a inscrição e o averbamento.'
+    ]]
+  ],
+  contr: [
+    ['Quem é terceiro para efeitos de registo?', [
+      'É a questão mais discutida: após divergências jurisprudenciais, prevaleceu o conceito restrito, segundo o qual são terceiros os que adquiriram de um autor comum direitos incompatíveis. A lei acolheu esta noção. Assim, um credor que penhora não é terceiro face a quem comprou antes do mesmo devedor e não registou, segundo parte da doutrina — matéria ainda controversa.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma compra não registada vale entre comprador e vendedor?',
+      ['Sim: os factos não registados podem ser invocados entre as partes (art. 4.º do CRPred (n.º 1)).']],
+    ['Intermédio', 'Uma hipoteca não registada produz efeitos entre as partes?',
+      ['Não: a eficácia da hipoteca, mesmo entre as partes, depende do registo (art. 4.º do CRPred (n.º 2)).']],
+    ['Exame', 'Zeferino vendeu um prédio a Ana, que não registou. Depois vendeu o mesmo prédio a Bruno, que registou de boa-fé. Quem fica com o prédio?',
+      ['Ana e Bruno adquiriram do mesmo autor direitos incompatíveis: são terceiros entre si. O facto não registado não produz efeitos contra terceiros (art. 5.º do CRPred (n.º 1)), e prevalece o direito inscrito em primeiro lugar (art. 6.º do CRPred (n.º 1)).',
+        'Bruno fica com o prédio. Ana tem direito a ser indemnizada por Zeferino, que vendeu duas vezes, podendo ainda haver responsabilidade penal. A solução seria diferente se Ana tivesse adquirido por usucapião (art. 5.º do CRPred (n.º 2)).']]
+  ],
+  metodo: [
+    ['O facto está sujeito a registo?', 'Art. 2.º do CRPred.'],
+    ['Efeitos entre as partes', 'Art. 4.º do CRPred.'],
+    ['Efeitos perante terceiros', 'Art. 5.º do CRPred.'],
+    ['Prioridade e presunção', 'Arts. 6.º e 7.º do CRPred.'],
+    ['Princípios registais', 'Arts. 9.º, 34.º, 43.º e 68.º do CRPred.']
+  ],
+  sintese: [
+    'Publicidade e segurança do comércio imobiliário.',
+    'Eficácia entre as partes sem registo.',
+    'Oponibilidade a terceiros pelo registo.',
+    'Prioridade e presunção.',
+    'Legalidade, legitimação e trato sucessivo.'
+  ]
+};
+
 /* Matéria explicada — Teoria Geral do Direito Civil (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
 GUIAS.tgdc = {
@@ -48207,7 +49250,8 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-mat-fid', data: '2026-12-10', tit: 'Matéria aprofundada: Fiscal, Insolvência e Direito Internacional Privado', txt: 'Os 12 temas de Direito Fiscal, os 11 de Insolvência e os 19 de Direito Internacional Privado têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método de resolução e síntese. Mais 24 perguntas de treino.' },
+  { id: 'n-mat-rndpa', data: '2026-12-10', tit: 'Matéria aprofundada: Registos e Notariado e Processo Administrativo', txt: 'Os 14 temas de Registos e Notariado e os 10 de Direito Processual Administrativo têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método e síntese. Mais 16 perguntas de treino.' },
+    { id: 'n-mat-fid', data: '2026-12-10', tit: 'Matéria aprofundada: Fiscal, Insolvência e Direito Internacional Privado', txt: 'Os 12 temas de Direito Fiscal, os 11 de Insolvência e os 19 de Direito Internacional Privado têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método de resolução e síntese. Mais 24 perguntas de treino.' },
     { id: 'n-mat-com', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Comercial e Obrigações completas', txt: 'Os 19 temas de Direito Comercial e das Sociedades passam ao formato aprofundado: atos de comércio e comerciantes, firma e registo, estabelecimento e trespasse, títulos de crédito e letra, constituição, personalidade e tipos de sociedades, participação social, deliberações, cessão de quotas, exoneração e exclusão, capital e reservas, gerência e responsabilidade, e insolvência. Obrigações fica também completa, com os cinco temas de contratos em especial.' },
   { id: 'n-rev-guias', data: '2026-12-10', tit: 'Revisão de redação em 10 disciplinas', txt: 'Revimos a redação dos guias de 1.º ano, Banca e Seguros, Consumo, Internacional Público, Fiscal, Insolvência, Processo do Trabalho, Registos e Notariado e União Europeia, uniformizando também a forma de citar os artigos.' },
   { id: 'n-mat-adm', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Administrativo', txt: 'Os 14 temas substantivos de Direito Administrativo passam ao formato aprofundado: organização, princípios, discricionariedade, relações jurídicas, hierarquia e delegação, procedimento, ato administrativo, eficácia e execução, invalidade e anulação, regulamentos, contratos, responsabilidade do Estado e contencioso administrativo.' },
@@ -50131,7 +51175,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='b1384b967a78';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='6927c310626a';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
