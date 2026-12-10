@@ -9851,6 +9851,26 @@ var CASOS_MODELO = {
   N('dpa', 'cautel', 'pda-7', 'Em situação de especial urgência, o juiz pode decretar provisoriamente a providência no prazo de:', ['48 horas', '10 dias', '5 dias úteis', '30 dias seguidos'], 'Art. 131.º do CPTA (n.º 1).');
   N('dpa', 'recursos', 'pda-8', 'Nos processos urgentes, o prazo de interposição de recurso é de:', ['15 dias', '30 dias', '10 dias', '45 dias seguidos'], 'Art. 147.º do CPTA (n.º 1).');
 })();
+(function () {
+  function N(d, t, id, q, o, e) { QUESTOES.push({ id: id, d: d, t: t, q: q, o: o, a: 0, e: e }); }
+  N('cons', 'nocao', 'csa-1', 'A nulidade de uma cláusula que restrinja direitos atribuídos pela LDC pode ser invocada:', ['Só pelo consumidor ou representantes', 'Por qualquer interessado no contrato celebrado', 'Apenas pelo Ministério Público', 'Pelo profissional, a todo o tempo'], 'Art. 16.º da LDC (n.º 2).');
+  N('cons', 'ccg', 'csa-2', 'Uma cláusula contratual geral ambígua, em caso de dúvida, interpreta-se:', ['A favor do aderente', 'A favor do predisponente', 'No sentido literal mais restrito', 'Segundo os usos do comércio'], 'Art. 11.º da LCCG (n.º 2).');
+  N('cons', 'dist', 'csa-3', 'Numa compra online de um bem, o prazo de livre resolução é de:', ['14 dias', '30 dias', '8 dias', '60 dias seguidos'], 'Art. 10.º da LCD (n.º 1).');
+  N('cons', 'dist', 'csa-4', 'Após a livre resolução, o profissional deve reembolsar o consumidor no prazo de:', ['14 dias', '30 dias', '60 dias', '6 meses completos'], 'Art. 12.º da LCD (n.º 1).');
+  N('cons', 'spe', 'csa-5', 'O direito ao preço de um serviço público essencial prescreve em:', ['6 meses', '2 anos', '5 anos', '20 anos completos'], 'Art. 10.º da LSPE (n.º 1).');
+  N('cons', 'spe', 'csa-6', 'A suspensão do serviço por mora exige advertência escrita com antecedência mínima de:', ['20 dias', '8 dias', '48 horas', '3 meses seguidos'], 'Art. 5.º da LSPE (n.º 2).');
+  N('cons', 'credito', 'csa-7', 'O consumidor pode revogar um contrato de crédito ao consumo, sem motivo, em:', ['14 dias de calendário', '30 dias úteis seguidos', '7 dias de calendário', '3 meses seguidos'], 'Art. 17.º do DL n.º 133/2009 (n.º 1).');
+  N('cons', 'pcd', 'csa-8', 'O consumidor que comprou por efeito de prática comercial desleal pode pedir:', ['Redução do preço ou resolução', 'Apenas uma coima ao profissional', 'Só a troca do produto por outro', 'Exclusivamente uma carta de desculpas'], 'Art. 14.º do DL n.º 57/2008 (n.º 1).');
+
+  N('banc', 'sist', 'bca-1', 'A receção de depósitos do público para utilização por conta própria está reservada:', ['Às instituições de crédito', 'A qualquer sociedade anónima', 'Às sociedades gestoras de fundos', 'Às seguradoras do ramo vida'], 'Art. 8.º do RGICSF (n.º 1).');
+  N('banc', 'conta', 'bca-2', 'O segredo bancário pode ser afastado, desde logo, mediante:', ['Autorização do cliente', 'Pedido de qualquer credor', 'Decisão interna do banco', 'Consulta pública da conta'], 'Art. 79.º do RGICSF (n.º 1).');
+  N('banc', 'cheque', 'bca-3', 'O banco é obrigado a pagar, mesmo sem provisão, cheques de montante não superior a:', ['150 euros', '500 euros', '50 euros', '1 000 euros'], 'Art. 8.º do regime do cheque (n.º 1).');
+  N('banc', 'habit', 'bca-4', 'No crédito à habitação, a perda do benefício do prazo exige, entre outros requisitos, a falta de pagamento de:', ['Três prestações sucessivas', 'Uma única prestação mensal', 'Seis prestações não seguidas', 'Doze prestações num ano civil'], 'Art. 27.º do DL n.º 74-A/2017 (n.º 1).');
+  N('banc', 'financ', 'bca-5', 'Num leasing sem cláusula sobre o assunto, quem suporta a perda acidental do bem?', ['Do locatário', 'Do locador', 'Do fornecedor', 'Do Estado garante'], 'Art. 15.º do regime da locação financeira.');
+  N('banc', 'garant', 'bca-6', 'A fiança é, por natureza, uma garantia:', ['Acessória da obrigação principal', 'Autónoma face ao contrato-base celebrado', 'Real sobre bens do devedor', 'Exclusiva das relações bancárias'], 'Art. 627.º do CC (n.º 2).');
+  N('banc', 'seguro', 'bca-7', 'A falta de pagamento do prémio inicial do seguro determina:', ['A resolução automática do contrato', 'Uma simples redução da cobertura', 'A suspensão por 60 dias apenas', 'O pagamento de juros de mora apenas'], 'Art. 61.º do RJCS (n.º 1).');
+  N('banc', 'auto', 'bca-8', 'Num veículo em locação financeira, a obrigação de segurar recai sobre:', ['O locatário', 'O locador', 'O fabricante', 'O condutor habitual sempre'], 'Art. 6.º do regime do seguro automóvel (n.º 1).');
+})();
 
 /* ---------- EXAMES-MODELO (hipótese longa + pergunta teórica, com cotações e grelha de correção): Constitucional, TGDC, Obrigações, Reais, Família, Penal — texto original do LEXDESK ---------- */
 (function () {
@@ -15151,6 +15171,473 @@ GUIAS.banc.segfin = {
   artigos: []
 };
 
+/* Matéria aprofundada — Direito da Banca e dos Seguros. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.banc = GUIAS.banc || {};
+
+if (GUIAS.banc.sist) GUIAS.banc.sist.aprof = {
+  enq: [
+    'O sistema financeiro assenta em três pilares — bancário, mercado de capitais e segurador —, cada um com um supervisor próprio: o Banco de Portugal (integrado no Mecanismo Único de Supervisão do BCE quanto aos bancos significativos), a CMVM e a ASF. O RGICSF é o diploma-base que disciplina bancos e demais entidades financeiras.'
+  ],
+  sec: [
+    ['Instituições e operações', [
+      'São instituições de crédito, entre outras, os bancos, as caixas económicas, as caixas de crédito agrícola mútuo, as instituições financeiras de crédito e as de crédito hipotecário (art. 3.º do RGICSF). Os bancos podem efetuar um amplo leque de operações: receção de depósitos, concessão de crédito, incluindo garantias, locação financeira e factoring, serviços de pagamento e outras (art. 4.º do RGICSF (n.º 1)).'
+    ]],
+    ['Reserva de atividade', [
+      'Captar depósitos ou fundos reembolsáveis junto do público, para os aplicar por conta própria, é exclusivo das instituições de crédito (art. 8.º do RGICSF (n.º 1)); as demais atividades financeiras só podem ser exercidas por estas e pelas sociedades financeiras (n.º 2). A violação constitui ilícito grave, por proteger a confiança no sistema e a estabilidade financeira.'
+    ]]
+  ],
+  contr: [
+    ['Supervisão por setor ou por objetivos?', [
+      'Portugal mantém três supervisores setoriais, coordenados pelo Conselho Nacional de Supervisores Financeiros. Outros países adotaram o modelo twin peaks, que separa a supervisão prudencial da comportamental. As falhas reveladas por crises bancárias reacenderam o debate sobre a reforma.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quem supervisiona as seguradoras em Portugal?',
+      ['A ASF, a autoridade que supervisiona seguros e fundos de pensões.']],
+    ['Intermédio', 'Uma sociedade comercial comum pode receber depósitos do público para emprestar?',
+      ['Não: a receção de depósitos do público está reservada às instituições de crédito (art. 8.º do RGICSF (n.º 1)).']],
+    ['Exame', 'Uma plataforma digital capta poupanças do público prometendo juros fixos e reembolso a pedido, emprestando o dinheiro a empresas. Analise.',
+      ['Receber fundos reembolsáveis do público para os aplicar por conta própria é atividade reservada às instituições de crédito (art. 8.º do RGICSF (n.º 1)). Sem autorização do Banco de Portugal, a plataforma exerce atividade ilícita.',
+        'Pode haver responsabilidade contraordenacional e penal dos responsáveis. Os aforradores ficam sem a proteção do fundo de garantia de depósitos, por não serem depositantes de uma instituição autorizada.']]
+  ],
+  metodo: [
+    ['Que pilar do sistema?', 'Bancário, mercado de capitais, seguros.'],
+    ['Que entidade?', 'Art. 3.º do RGICSF.'],
+    ['Que operação?', 'Art. 4.º do RGICSF.'],
+    ['Há reserva de atividade?', 'Art. 8.º do RGICSF.'],
+    ['Quem supervisiona?', 'BdP/BCE, CMVM, ASF.']
+  ],
+  sintese: [
+    'Três pilares e três supervisores.',
+    'Mecanismo Único de Supervisão.',
+    'Tipos de instituições de crédito.',
+    'Operações bancárias.',
+    'Reserva de receção de depósitos.'
+  ]
+};
+
+if (GUIAS.banc.mercados) GUIAS.banc.mercados.aprof = {
+  enq: [
+    'Os mercados financeiros dividem-se em monetário (curto prazo) e de capitais (médio e longo prazo), e em primário (emissão) e secundário (negociação). Os instrumentos financeiros incluem valores mobiliários, derivados e as participações em fundos de investimento.'
+  ],
+  sec: [
+    ['Mercados e instrumentos', [
+      'No mercado primário, o emitente obtém financiamento colocando novos títulos; no secundário, os investidores negociam títulos já emitidos, em mercados regulamentados ou sistemas de negociação. Ações e obrigações são valores mobiliários típicos: as primeiras dão participação no capital, as segundas representam dívida. Os derivados (futuros, opções, swaps) têm valor dependente de um ativo subjacente e servem cobertura de risco ou especulação.'
+    ]],
+    ['Organismos de investimento coletivo e proteção do investidor', [
+      'Os fundos de investimento reúnem poupanças de muitos investidores, geridas profissionalmente segundo uma política definida. A regulação europeia impõe deveres de informação, de adequação dos produtos ao perfil do cliente e de conduta aos intermediários financeiros, sob supervisão da CMVM.'
+    ]]
+  ],
+  contr: [
+    ['Quem responde pela venda de produtos complexos a aforradores?', [
+      'Casos de venda de obrigações subordinadas ou papel comercial a clientes de perfil conservador geraram muita jurisprudência. Os tribunais têm responsabilizado intermediários por violação dos deveres de informação e de adequação, discutindo-se o nexo causal e o ónus da prova.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual a diferença entre ação e obrigação?',
+      ['A ação representa uma parte do capital social; a obrigação representa um empréstimo feito ao emitente.']],
+    ['Intermédio', 'Um investidor compra ações em bolsa a outro investidor. Em que mercado?',
+      ['No mercado secundário.']],
+    ['Exame', 'Gaspar, reformado com perfil conservador, subscreveu no seu banco um produto apresentado como «depósito seguro», que era na verdade dívida subordinada de uma empresa do grupo, entretanto insolvente. Analise.',
+      ['O intermediário financeiro tinha deveres de informação clara e completa e de avaliação da adequação do produto ao perfil do cliente. Apresentar dívida subordinada como depósito viola esses deveres.',
+        'Gaspar pode pedir indemnização ao banco, demonstrando que, devidamente informado, não teria investido. Pode ainda reclamar junto da CMVM e recorrer à arbitragem ou aos tribunais.']]
+  ],
+  metodo: [
+    ['Que mercado?', 'Monetário ou de capitais; primário ou secundário.'],
+    ['Que instrumento?', 'Valor mobiliário, derivado, fundo.'],
+    ['Quem intermediou?', 'Intermediário financeiro.'],
+    ['Deveres cumpridos?', 'Informação e adequação.'],
+    ['Supervisão', 'CMVM.']
+  ],
+  sintese: [
+    'Mercado monetário e de capitais.',
+    'Primário e secundário.',
+    'Ações, obrigações, derivados.',
+    'Organismos de investimento coletivo.',
+    'Deveres dos intermediários.'
+  ]
+};
+
+if (GUIAS.banc.conta) GUIAS.banc.conta.aprof = {
+  enq: [
+    'A relação bancária começa normalmente com a abertura de conta, contrato-quadro que enquadra depósitos, pagamentos e outros serviços. O depósito bancário é qualificado pela doutrina como depósito irregular, aproximando-se do mútuo: o banco adquire a propriedade do dinheiro e obriga-se a restituir quantia equivalente.'
+  ],
+  sec: [
+    ['Contas e titularidade', [
+      'As contas podem ser individuais ou coletivas; nas coletivas, distinguem-se as solidárias, movimentáveis por qualquer titular, e as conjuntas, que exigem a intervenção de todos. A titularidade da conta não determina, por si, a propriedade dos fundos, que pode ser discutida entre os cotitulares.'
+    ]],
+    ['Serviços mínimos bancários e segredo', [
+      'As pessoas singulares têm acesso a serviços mínimos bancários — conta à ordem, cartão de débito, movimentação e operações básicas — através da abertura ou conversão de uma conta (art. 1.º e art. 2.º do DL dos serviços mínimos bancários), com custo anual limitado a 1 % do indexante dos apoios sociais (art. 3.º do mesmo diploma). Os membros e colaboradores das instituições de crédito estão sujeitos a segredo sobre as relações com os clientes (art. 78.º do RGICSF), que só pode ser revelado com autorização do cliente ou nos casos legais (art. 79.º do RGICSF).'
+    ]]
+  ],
+  contr: [
+    ['O banco pode compensar a dívida de um cotitular com o saldo da conta solidária?', [
+      'A jurisprudência tem admitido a compensação na conta solidária, presumindo-se que os fundos pertencem aos titulares em partes iguais, mas permitindo ao outro titular provar que o dinheiro é seu. A questão também surge na penhora de contas coletivas.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Numa conta solidária, pode um titular levantar todo o saldo sozinho?',
+      ['Sim: nas contas solidárias qualquer titular pode movimentar a conta.']],
+    ['Intermédio', 'O tribunal pode obter do banco os extratos de um cliente num processo crime?',
+      ['Sim, nos casos previstos na lei, que excecionam o segredo bancário (art. 79.º do RGICSF (n.º 2)).']],
+    ['Exame', 'Helena e o irmão têm uma conta solidária, alimentada apenas pelo salário de Helena. O irmão tem dívidas e o credor penhora metade do saldo. Analise.',
+      ['Presume-se que os fundos pertencem aos titulares em partes iguais; daí a penhora de metade. Mas a presunção é ilidível: Helena pode demonstrar, por exemplo pelos movimentos de salário, que o dinheiro é integralmente seu.',
+        'Feita essa prova, pode opor-se à penhora por embargos de terceiro ou outro meio adequado, para libertar a parte que lhe pertence.']]
+  ],
+  metodo: [
+    ['Que contrato?', 'Abertura de conta e depósito.'],
+    ['Que tipo de conta?', 'Individual, solidária, conjunta.'],
+    ['De quem são os fundos?', 'Presunção ilidível.'],
+    ['Serviços mínimos', 'DL dos serviços mínimos bancários.'],
+    ['Segredo bancário', 'Arts. 78.º e 79.º do RGICSF.']
+  ],
+  sintese: [
+    'Abertura de conta como contrato-quadro.',
+    'Depósito irregular.',
+    'Contas solidárias e conjuntas.',
+    'Serviços mínimos a custo limitado.',
+    'Segredo bancário e exceções.'
+  ]
+};
+
+if (GUIAS.banc.cheque) GUIAS.banc.cheque.aprof = {
+  enq: [
+    'O cheque é um título de crédito à ordem pelo qual o sacador dá ao banco sacado a ordem de pagar ao portador uma quantia. Rege-se pela Lei Uniforme Relativa ao Cheque e pelo regime jurídico do cheque sem provisão.'
+  ],
+  sec: [
+    ['Convenção de cheque e rescisão', [
+      'O cliente só emite cheques ao abrigo de uma convenção com o banco. O banco deve rescindir a convenção com quem, pela utilização indevida, ponha em causa a confiança na circulação dos cheques (art. 1.º do regime do cheque (n.º 1)). Antes, verificada a falta de pagamento, notifica o sacador para regularizar a situação em trinta dias consecutivos (art. 1.º-A do regime do cheque (n.º 1)).'
+    ]],
+    ['Cheques até 150 euros e crime', [
+      'O banco é obrigado a pagar, mesmo sem provisão, os cheques de montante não superior a 150 euros emitidos através de módulos que forneceu (art. 8.º do regime do cheque (n.º 1)). Comete crime quem, causando prejuízo patrimonial, emita e entregue cheque de valor superior a 150 euros que não seja pago por falta de provisão ou irregularidade do saque, entre outras condutas (art. 11.º do regime do cheque (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['O cheque pré-datado é protegido penalmente?', [
+      'Pela LURC, o cheque é pagável à vista, mesmo que pós-datado. No plano penal, a lei exclui da tutela o cheque emitido com data posterior à da entrega ao tomador. A ideia é que quem aceita um cheque pré-datado aceita uma promessa de pagamento, não um meio de pagamento imediato.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O banco tem de pagar um cheque de 100 euros sem provisão?',
+      ['Sim, se emitido através de módulo por ele fornecido (art. 8.º do regime do cheque (n.º 1)).']],
+    ['Intermédio', 'Após a recusa de pagamento por falta de provisão, quanto tempo tem o sacador para regularizar?',
+      ['Trinta dias consecutivos após a notificação do banco (art. 1.º-A do regime do cheque (n.º 1)).']],
+    ['Exame', 'Ivo entregou a um fornecedor, como pagamento imediato de mercadoria, um cheque de 2 000 euros, sabendo que não tinha saldo. O cheque foi devolvido. Que consequências?',
+      ['Civilmente, o fornecedor pode executar o cheque como título executivo e exigir o pagamento. O banco notifica Ivo para regularizar em trinta dias (art. 1.º-A do regime do cheque); se não o fizer, a convenção de cheque é rescindida (art. 1.º do regime do cheque).',
+        'Penalmente, Ivo emitiu e entregou cheque superior a 150 euros, não pago por falta de provisão, causando prejuízo patrimonial: preenche o crime do art. 11.º do regime do cheque (n.º 1). O pagamento posterior pode extinguir a responsabilidade nos termos legais.']]
+  ],
+  metodo: [
+    ['Há convenção de cheque?', 'Relação com o banco.'],
+    ['O cheque foi pago?', 'LURC.'],
+    ['Valor até 150 euros?', 'Art. 8.º do regime do cheque.'],
+    ['Regularização e rescisão', 'Arts. 1.º e 1.º-A do regime do cheque.'],
+    ['Há crime?', 'Art. 11.º do regime do cheque.']
+  ],
+  sintese: [
+    'Ordem de pagamento ao banco.',
+    'Convenção de cheque.',
+    'Pagamento obrigatório até 150 euros.',
+    'Rescisão por uso indevido.',
+    'Crime de emissão de cheque sem provisão.'
+  ]
+};
+
+if (GUIAS.banc.credito) GUIAS.banc.credito.aprof = {
+  enq: [
+    'O crédito bancário assume várias formas: mútuo, abertura de crédito, descoberto em conta, desconto e crédito documentário. Os juros estão sujeitos a limites gerais e, no crédito a consumidores, a regras especiais.'
+  ],
+  sec: [
+    ['Figuras contratuais', [
+      'O mútuo bancário é um empréstimo de dinheiro com obrigação de restituir e pagar juros (art. 1142.º do CC). Na abertura de crédito, o banco põe uma quantia à disposição do cliente, que a utiliza quando quiser; no descoberto, o banco tolera saldo negativo na conta. No desconto, o banco antecipa o valor de um crédito ainda não vencido, normalmente titulado por letra. O crédito documentário garante o pagamento ao exportador contra a apresentação de documentos.'
+    ]],
+    ['Juros e usura', [
+      'Os juros convencionais estão sujeitos a limites, e o negócio usurário pode ser anulado ou modificado (art. 282.º do CC). No mútuo, os juros acima dos limites legais consideram-se reduzidos a esses máximos (art. 1146.º do CC). O anatocismo está sujeito a regras próprias (art. 560.º do CC). No crédito a consumidores aplica-se o limite de TAEG do DL n.º 133/2009.'
+    ]]
+  ],
+  contr: [
+    ['O crédito documentário é independente do contrato de compra?', [
+      'Sim: o banco paga contra documentos conformes, sem apreciar o cumprimento da compra e venda (princípio da autonomia). A exceção é a fraude manifesta. A doutrina discute os limites dessa exceção e a prova exigível ao ordenante.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O que é o descoberto bancário?',
+      ['A tolerância do banco a que a conta fique com saldo negativo, funcionando como crédito.']],
+    ['Intermédio', 'Num mútuo, foram convencionados juros superiores ao máximo legal. Que consequência?',
+      ['Consideram-se reduzidos ao máximo legal (art. 1146.º do CC).']],
+    ['Exame', 'Uma empresa obteve do banco uma linha de crédito de 100 000 euros, das quais usou 40 000. O banco quer cobrar juros sobre os 100 000. Pode?',
+      ['Na abertura de crédito, os juros remuneratórios incidem, em regra, sobre os montantes efetivamente utilizados. Sobre a parte disponível não utilizada pode ser cobrada uma comissão de imobilização, se contratada.',
+        'Cobrar juros sobre o montante não utilizado contraria a natureza do contrato e, se resultar de cláusula geral, pode ser abusivo. A empresa pode recusar o pagamento dessa parte.']]
+  ],
+  metodo: [
+    ['Que figura de crédito?', 'Mútuo, abertura, descoberto, desconto, documentário.'],
+    ['Como se vencem juros?', 'Utilização efetiva.'],
+    ['Há excesso?', 'Arts. 282.º e 1146.º do CC.'],
+    ['Há consumidor?', 'DL n.º 133/2009.'],
+    ['Autonomia de garantias', 'Crédito documentário.']
+  ],
+  sintese: [
+    'Mútuo bancário.',
+    'Abertura de crédito e descoberto.',
+    'Desconto e crédito documentário.',
+    'Limites aos juros e usura.',
+    'Regime especial do crédito ao consumo.'
+  ]
+};
+
+if (GUIAS.banc.habit) GUIAS.banc.habit.aprof = {
+  enq: [
+    'O crédito a consumidores para imóveis rege-se pelo DL n.º 74-A/2017, que se aplica, entre outros, ao crédito para aquisição ou construção de habitação e aos créditos garantidos por hipoteca (art. 2.º do DL n.º 74-A/2017 (n.º 1)).'
+  ],
+  sec: [
+    ['Solvabilidade, avaliação e informação', [
+      'Antes de emprestar, o banco tem de apurar se o consumidor consegue pagar, usando informação suficiente sobre rendimentos e despesas (art. 16.º do DL n.º 74-A/2017 (n.º 1)) e avaliar o imóvel por perito independente registado na CMVM, entregando cópia do relatório ao consumidor (art. 18.º do DL n.º 74-A/2017). As alterações da taxa devem ser comunicadas ao consumidor (art. 22.º do DL n.º 74-A/2017).'
+    ]],
+    ['Reembolso antecipado e incumprimento', [
+      'O consumidor pode reembolsar antecipadamente, total ou parcialmente, com redução dos juros do período remanescente (art. 23.º do DL n.º 74-A/2017 (n.º 1)). Em caso de incumprimento, o banco só pode exigir de uma vez toda a dívida ou resolver se faltarem três prestações sucessivas e se tiver concedido prazo suplementar mínimo de trinta dias, com advertência (art. 27.º do DL n.º 74-A/2017 (n.º 1)). O consumidor tem ainda direito à retoma do contrato, pagando as prestações em atraso, até certos momentos da execução (art. 28.º do DL n.º 74-A/2017).'
+    ]]
+  ],
+  contr: [
+    ['As vendas associadas de seguros são legítimas?', [
+      'Os bancos exigem frequentemente seguros de vida e multirriscos. A lei permite exigir o seguro, mas não impor que seja contratado com o próprio banco, salvo condições próprias. Discute-se o efeito das «bonificações» de spread condicionadas à aquisição de outros produtos.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quantas prestações em falta são necessárias para o banco resolver o crédito à habitação?',
+      ['Três prestações sucessivas, além de prazo suplementar mínimo de trinta dias (art. 27.º do DL n.º 74-A/2017 (n.º 1)).']],
+    ['Intermédio', 'O consumidor pode pagar antecipadamente parte do crédito?',
+      ['Sim, com redução dos juros correspondentes (art. 23.º do DL n.º 74-A/2017).']],
+    ['Exame', 'Joana deixou de pagar duas prestações do crédito à habitação. O banco declarou vencida toda a dívida e intentou execução. Analise.',
+      ['A perda do benefício do prazo exige três prestações sucessivas em falta e a concessão prévia de prazo suplementar mínimo de trinta dias (art. 27.º do DL n.º 74-A/2017 (n.º 1)). Com duas prestações, a exigência da totalidade é ilegítima.',
+        'Joana pode opor-se à execução quanto às prestações não vencidas. Mesmo que os requisitos se verificassem, teria direito à retoma do contrato pagando os montantes em atraso, nos prazos legais (art. 28.º do DL n.º 74-A/2017).']]
+  ],
+  metodo: [
+    ['O crédito está abrangido?', 'Art. 2.º do DL n.º 74-A/2017.'],
+    ['Solvabilidade e avaliação', 'Arts. 16.º e 18.º do DL n.º 74-A/2017.'],
+    ['Reembolso antecipado', 'Art. 23.º do DL n.º 74-A/2017.'],
+    ['Incumprimento', 'Art. 27.º do DL n.º 74-A/2017.'],
+    ['Retoma', 'Art. 28.º do DL n.º 74-A/2017.']
+  ],
+  sintese: [
+    'Regime do crédito à habitação.',
+    'Avaliação de solvabilidade e do imóvel.',
+    'Reembolso antecipado.',
+    'Três prestações e prazo suplementar.',
+    'Direito à retoma.'
+  ]
+};
+
+if (GUIAS.banc.financ) GUIAS.banc.financ.aprof = {
+  enq: [
+    'Ao lado do crédito tradicional existem técnicas de financiamento especializadas: factoring, forfaiting, locação financeira, project finance e titularização de créditos. Muitas assentam na cessão de créditos (art. 577.º do CC e seguintes).'
+  ],
+  sec: [
+    ['Factoring e forfaiting', [
+      'O factoring consiste na aquisição de créditos de curto prazo resultantes da venda de bens ou prestação de serviços (art. 2.º do regime do factoring (n.º 1)). O factor pode assumir ou não o risco de incumprimento do devedor (com ou sem recurso). Perante o devedor, a cessão só é eficaz a partir da notificação ou da sua aceitação (art. 583.º do CC (n.º 1)), e o devedor conserva contra o novo credor as defesas que tinha contra o cedente (art. 585.º do CC). O forfaiting é semelhante, mas para créditos de médio prazo, geralmente de exportação, sem recurso.'
+    ]],
+    ['Locação financeira, project finance e titularização', [
+      'Na locação financeira, o locador proporciona ao locatário, por tempo limitado, o uso de um bem adquirido ou construída por indicação desta, que o locatário pode comprar no fim por preço determinado ou determinável (art. 1.º do regime da locação financeira). O risco de perda corre, salvo convenção, pelo locatário (art. 15.º do regime da locação financeira). O project finance financia um projeto com base nos fluxos que ele próprio gera; a titularização converte carteiras de créditos em títulos negociáveis.'
+    ]]
+  ],
+  contr: [
+    ['A locação financeira é locação ou crédito?', [
+      'A maioria da doutrina vê-a como contrato de crédito com função de garantia: o locador financia e mantém a propriedade como garantia. Daí a lei afastar normas da locação civil, como as especiais de resolução (art. 17.º do regime da locação financeira (n.º 1)), e pôr o risco a cargo do locatário.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'No leasing de um carro, quem suporta o risco de destruição do veículo?',
+      ['O locatário, salvo estipulação em contrário (art. 15.º do regime da locação financeira).']],
+    ['Intermédio', 'O devedor pagou ao cedente antes de ser notificado da cessão ao factor. O pagamento é liberatório?',
+      ['Sim: a cessão só produz efeitos em relação ao devedor após notificação ou aceitação (art. 583.º do CC).']],
+    ['Exame', 'Uma empresa celebrou leasing de uma máquina; a máquina tem defeitos e o fornecedor não responde. A empresa deixa de pagar as rendas. Pode?',
+      ['Na locação financeira, o locador apenas financia; a máquina foi escolhida pelo locatário. Em regra, o locador não responde pelos vícios, e o locatário pode exercer contra o fornecedor os direitos do comprador.',
+        'Deixar de pagar as rendas é incumprimento que permite ao locador resolver o contrato (art. 17.º do regime da locação financeira (n.º 1)). A empresa deve agir contra o fornecedor e continuar a pagar, salvo cláusula contratual diferente.']]
+  ],
+  metodo: [
+    ['Que técnica de financiamento?', 'Factoring, leasing, project finance.'],
+    ['Há cessão de créditos?', 'Arts. 577.º, 583.º e 585.º do CC.'],
+    ['Com ou sem recurso?', 'Risco do devedor.'],
+    ['Locação financeira', 'Arts. 1.º, 15.º e 17.º do regime da locação financeira.'],
+    ['Titularização', 'Conversão de créditos em títulos.']
+  ],
+  sintese: [
+    'Factoring: aquisição de créditos de curto prazo.',
+    'Notificação ao devedor.',
+    'Leasing com opção de compra.',
+    'Risco do locatário.',
+    'Project finance e titularização.'
+  ]
+};
+
+if (GUIAS.banc.garant) GUIAS.banc.garant.aprof = {
+  enq: [
+    'As instituições financeiras protegem-se com garantias pessoais e reais e com cláusulas contratuais de proteção. Distinguem-se as garantias acessórias, como a fiança, e as autónomas, como a garantia bancária à primeira solicitação.'
+  ],
+  sec: [
+    ['Fiança e garantia autónoma', [
+      'A fiança é acessória da obrigação principal (art. 627.º do CC (n.º 2)), deve ser declarada expressamente pela forma exigida para a obrigação principal (art. 628.º do CC (n.º 1)) e confere, em regra, o benefício da excussão (art. 638.º do CC). A garantia autónoma, pelo contrário, obriga o garante a pagar independentemente das vicissitudes do contrato-base; na modalidade «à primeira solicitação», basta o pedido do beneficiário, salvo fraude ou abuso manifesto.',
+      'A fiança omnibus, que garante todas as dívidas futuras do devedor, é nula por indeterminabilidade do objeto quando não fixa critérios que permitam determinar as obrigações abrangidas (art. 280.º do CC), segundo jurisprudência uniformizada.'
+    ]],
+    ['Outras figuras', [
+      'Os covenants são cláusulas que impõem ao devedor obrigações de comportamento (manter rácios, não onerar bens), cuja violação permite vencer antecipadamente o crédito. As cartas de conforto variam de mera declaração moral a verdadeira obrigação. O aval garante obrigações cambiárias. Nas garantias financeiras (penhor financeiro e alienação fiduciária), o credor pode dispor do objeto e executá-lo por apropriação, se convencionado (art. 9.º e art. 11.º do regime das garantias financeiras).'
+    ]]
+  ],
+  contr: [
+    ['Como distinguir fiança e garantia autónoma?', [
+      'O critério é a vontade das partes de afastar a acessoriedade; expressões como «à primeira solicitação» ou «sem poder opor exceções» são indícios fortes. Em caso de dúvida, os tribunais tendem a qualificar como fiança, por ser o regime legal típico e mais protetor do garante.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O fiador pode exigir que o credor execute primeiro os bens do devedor?',
+      ['Sim, em regra, pelo benefício da excussão (art. 638.º do CC (n.º 1)).']],
+    ['Intermédio', 'Uma fiança garante «todas as dívidas presentes e futuras do devedor perante o banco», sem limite. É válida?',
+      ['Não, se não fixar critérios de determinação das dívidas: é nula por indeterminabilidade (art. 280.º do CC).']],
+    ['Exame', 'Uma construtora deu ao dono da obra garantia bancária à primeira solicitação. O dono da obra acionou-a alegando atrasos, que a construtora contesta. O banco deve pagar?',
+      ['Na garantia autónoma à primeira solicitação, o banco paga perante o pedido, sem apreciar o mérito do litígio de base. A construtora não pode opor ao banco as exceções do contrato de empreitada.',
+        'Só a fraude ou o abuso manifesto e evidente (por exemplo, prova líquida de que a obra foi concluída a tempo) justificariam a recusa ou uma providência cautelar. Discutido o mérito, a construtora pode exigir depois ao dono da obra a restituição do indevido.']]
+  ],
+  metodo: [
+    ['Garantia pessoal ou real?', 'Natureza.'],
+    ['Acessória ou autónoma?', 'Art. 627.º do CC.'],
+    ['Forma e determinação', 'Arts. 280.º e 628.º do CC.'],
+    ['Exceções oponíveis', 'Fraude ou abuso manifesto.'],
+    ['Garantias financeiras', 'Regime próprio.']
+  ],
+  sintese: [
+    'Fiança acessória.',
+    'Garantia autónoma à primeira solicitação.',
+    'Nulidade da fiança omnibus indeterminada.',
+    'Covenants e cartas de conforto.',
+    'Penhor financeiro.'
+  ]
+};
+
+if (GUIAS.banc.seguro) GUIAS.banc.seguro.aprof = {
+  enq: [
+    'No seguro, a seguradora assume um risco concreto e compromete-se à prestação convencionada se ocorrer o evento aleatório previsto, enquanto o tomador paga o prémio (art. 1.º do RJCS). As seguradoras estão sujeitas aos requisitos de solvência do regime europeu Solvência II.'
+  ],
+  sec: [
+    ['Formação do contrato', [
+      'O tomador ou segurado deve declarar com exatidão, antes da celebração, todas as circunstâncias que conheça e deva considerar significativas para a apreciação do risco, mesmo que não perguntadas no questionário (art. 24.º do RJCS (n.os 1 e 2)). Havendo omissão dolosa, o contrato é anulável (art. 25.º do RJCS (n.º 1)); se negligente, o segurador pode propor alteração ou fazer cessar o contrato e, ocorrido sinistro, cobre-o proporcionalmente (art. 26.º do RJCS). O contrato não exige forma especial, mas o segurador deve entregar a apólice (art. 32.º do RJCS).'
+    ]],
+    ['Prémio, risco e sinistro', [
+      'A cobertura depende do prévio pagamento do prémio (art. 59.º do RJCS); a falta de pagamento do prémio inicial resolve automaticamente o contrato desde a celebração (art. 61.º do RJCS (n.º 1)). O agravamento do risco deve ser comunicado em catorze dias (art. 93.º do RJCS (n.º 1)). O sinistro participa-se no prazo do contrato ou, na falta, em oito dias (art. 100.º do RJCS (n.º 1)). Nos seguros de vida, acidentes pessoais e saúde, o tomador singular pode resolver livremente em trinta dias após receber a apólice (art. 118.º do RJCS (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['O questionário limita o dever de declaração?', [
+      'O RJCS diz que não: o dever abrange circunstâncias não perguntadas. Mas o segurador não pode prevalecer-se de omissões em perguntas que deixou sem resposta ou de respostas imprecisas a perguntas genéricas, se aceitou o contrato. A jurisprudência pondera a diligência do segurador.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em que prazo se participa um sinistro, se o contrato nada disser?',
+      ['Em oito dias após o conhecimento (art. 100.º do RJCS (n.º 1)).']],
+    ['Intermédio', 'O tomador não pagou o primeiro prémio e ocorreu um sinistro. O segurador paga?',
+      ['Não: a falta de pagamento do prémio inicial resolve automaticamente o contrato desde a celebração (art. 61.º do RJCS (n.º 1)).']],
+    ['Exame', 'Lúcio fez seguro de vida e omitiu, por esquecimento, uma doença cardíaca que tivera. Morre de enfarte. A seguradora recusa pagar.',
+      ['A omissão foi negligente, não dolosa. Ocorrido o sinistro antes de a seguradora conhecer a omissão, esta cobre-o na proporção entre o prémio pago e o que seria devido se conhecesse o risco (art. 26.º do RJCS), podendo recusar apenas se provar que nunca celebraria o contrato.',
+        'Se a omissão fosse dolosa, o contrato seria anulável (art. 25.º do RJCS (n.º 1)). Cabe à seguradora provar a omissão e a sua relevância.']]
+  ],
+  metodo: [
+    ['Há contrato de seguro?', 'Art. 1.º do RJCS.'],
+    ['Declaração do risco', 'Arts. 24.º a 26.º do RJCS.'],
+    ['Prémio pago?', 'Arts. 59.º e 61.º do RJCS.'],
+    ['Agravamento e sinistro', 'Arts. 93.º e 100.º do RJCS.'],
+    ['Livre resolução', 'Art. 118.º do RJCS.']
+  ],
+  sintese: [
+    'Cobertura de risco contra prémio.',
+    'Dever de declaração inicial do risco.',
+    'Omissão dolosa ou negligente.',
+    'Sem prémio não há cobertura.',
+    'Livre resolução nos seguros de pessoas.'
+  ]
+};
+
+if (GUIAS.banc.auto) GUIAS.banc.auto.aprof = {
+  enq: [
+    'O seguro de responsabilidade civil automóvel é obrigatório: os veículos com estacionamento habitual em Portugal só podem circular se a responsabilidade pelos acidentes estiver coberta por seguro (art. 4.º do regime do seguro automóvel (n.º 1)).'
+  ],
+  sec: [
+    ['Obrigação de segurar e âmbito', [
+      'A obrigação recai sobre o proprietário, ou sobre o usufrutuário, o adquirente com reserva de propriedade ou o locatário financeiro (art. 6.º do regime do seguro automóvel (n.º 1)). O seguro abrange a obrigação de indemnizar da lei civil (art. 11.º do regime do seguro automóvel). Excluem-se, entre outros, os danos corporais do condutor responsável e certos danos materiais causados ao condutor, ao tomador e a pessoas próximas (art. 14.º do regime do seguro automóvel).'
+    ]],
+    ['Direito de regresso e Fundo de Garantia', [
+      'Paga a indemnização, a seguradora só tem regresso nos casos legais: contra quem causou dolosamente o acidente, contra autores de furto do veículo, contra o condutor com taxa de álcool superior à permitida, entre outros (art. 27.º do regime do seguro automóvel (n.º 1)). O Fundo de Garantia Automóvel indemniza quando o responsável é desconhecido ou não tem seguro válido, nos limites legais (art. 47.º e art. 49.º do regime do seguro automóvel).'
+    ]]
+  ],
+  contr: [
+    ['O regresso por álcool exige nexo causal?', [
+      'Após divergência jurisprudencial, a redação atual permite o regresso contra o condutor alcoolizado que tenha dado causa ao acidente, sem exigir prova de que o álcool causou o acidente. Críticos consideram a solução punitiva; defensores invocam a perigosidade da condução sob efeito de álcool.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Num leasing automóvel, quem deve fazer o seguro?',
+      ['O locatário financeiro (art. 6.º do regime do seguro automóvel (n.º 1)).']],
+    ['Intermédio', 'O condutor culpado de um acidente sofre ferimentos. O seu seguro indemniza-o?',
+      ['Não: excluem-se os danos corporais do condutor responsável (art. 14.º do regime do seguro automóvel (n.º 1)).']],
+    ['Exame', 'Mário, com taxa de álcool acima da permitida, embate num peão. A seguradora indemniza o peão e quer reaver o montante de Mário. Pode?',
+      ['O peão é indemnizado pela seguradora, pois o seguro cobre a responsabilidade civil de Mário (art. 11.º do regime do seguro automóvel).',
+        'Depois, a seguradora tem direito de regresso contra o condutor que tenha dado causa ao acidente conduzindo com taxa de álcool acima da permitida (art. 27.º do regime do seguro automóvel (n.º 1)). Mário terá de reembolsar o valor pago.']]
+  ],
+  metodo: [
+    ['Há obrigação de segurar?', 'Art. 4.º do regime do seguro automóvel.'],
+    ['Quem segura?', 'Art. 6.º do regime do seguro automóvel.'],
+    ['O dano está coberto?', 'Arts. 11.º e 14.º do regime do seguro automóvel.'],
+    ['Há regresso?', 'Art. 27.º do regime do seguro automóvel.'],
+    ['Fundo de Garantia Automóvel', 'Arts. 47.º a 49.º do regime do seguro automóvel.']
+  ],
+  sintese: [
+    'Seguro obrigatório.',
+    'Obrigado: proprietário ou equiparado.',
+    'Exclusões legais.',
+    'Regresso em casos tipificados.',
+    'Fundo de Garantia Automóvel.'
+  ]
+};
+
+if (GUIAS.banc.segfin) GUIAS.banc.segfin.aprof = {
+  enq: [
+    'Os seguros financeiros — de crédito e de caução — protegem contra o risco de incumprimento de devedores. Regem-se por diploma próprio e, subsidiariamente, pelas regras gerais do seguro (art. 1.º do regime dos seguros de crédito e caução (n.º 1)).'
+  ],
+  sec: [
+    ['Seguro de crédito', [
+      'O seguro de crédito cobre riscos como a suspensão ou revogação de encomendas, a falta de pagamento e outros, sobretudo em operações de exportação (art. 1.º e art. 3.º do regime dos seguros de crédito e caução). São factos geradores de sinistro, entre outros, a insolvência declarada ou de facto do devedor e o incumprimento que se prolongue pelo prazo previsto (art. 4.º do mesmo regime).'
+    ]],
+    ['Seguro-caução e garantia bancária', [
+      'O seguro-caução cobre o risco de incumprimento de obrigações suscetíveis de caução, fiança ou aval (art. 6.º do regime dos seguros de crédito e caução (n.º 1)), e é aceite por entidades públicas como alternativa à garantia bancária. A diferença é que, no seguro-caução, a seguradora assume o risco como segurador, enquanto o banco presta uma garantia pessoal. O Estado apoia as exportações através de seguros de crédito com garantia pública, geridos por entidade especializada.'
+    ]]
+  ],
+  contr: [
+    ['O seguro-caução à primeira solicitação é uma garantia autónoma?', [
+      'Quando a apólice prevê pagamento à primeira solicitação, a jurisprudência tende a aplicar-lhe o regime da garantia autónoma, limitando as exceções oponíveis. Outros autores sublinham a natureza securitária e a aplicabilidade das regras do contrato de seguro, como a declaração inicial do risco.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O que cobre o seguro de crédito?',
+      ['O risco de incumprimento ou de insolvência dos devedores do segurado, entre outros riscos legais (art. 3.º do regime dos seguros de crédito e caução).']],
+    ['Intermédio', 'Pode uma entidade pública aceitar seguro-caução em vez de garantia bancária?',
+      ['Sim, o seguro-caução cobre obrigações suscetíveis de caução (art. 6.º do regime dos seguros de crédito e caução).']],
+    ['Exame', 'Uma exportadora vende a crédito a um cliente estrangeiro, que é declarado insolvente. Tinha seguro de crédito. Analise.',
+      ['A insolvência declarada judicialmente é facto gerador de sinistro (art. 4.º do regime dos seguros de crédito e caução (n.º 1, alínea a))). A seguradora indemniza a exportadora na percentagem coberta pela apólice.',
+        'Paga a indemnização, a seguradora fica sub-rogada nos direitos da exportadora contra o devedor, podendo reclamar o crédito na insolvência. A exportadora deve ter cumprido os deveres de participação e de colaboração.']]
+  ],
+  metodo: [
+    ['Seguro de crédito ou caução?', 'Art. 1.º do regime dos seguros de crédito e caução.'],
+    ['Que riscos?', 'Art. 3.º do mesmo regime.'],
+    ['Houve sinistro?', 'Art. 4.º do mesmo regime.'],
+    ['Comparação com garantia bancária', 'Natureza.'],
+    ['Sub-rogação', 'Direitos do segurador.']
+  ],
+  sintese: [
+    'Seguros de crédito e caução.',
+    'Proteção do exportador.',
+    'Insolvência como sinistro.',
+    'Seguro-caução como alternativa à garantia bancária.',
+    'Apoio público às exportações.'
+  ]
+};
+
 /* Matéria explicada — Contratos em especial (texto original do LEXDESK) */
 var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
 GUIAS.ce = GUIAS.ce || {};
@@ -19097,6 +19584,432 @@ GUIAS.cons.tutela = {
     'Ignorar que a arbitragem de consumo não exige advogado.'
   ],
   artigos: ['art. 10.º da LDC', 'art. 13.º da LDC', 'art. 25.º da LCCG', 'art. 26.º da LCCG', 'art. 10.º da Lei RAL', 'art. 14.º da Lei RAL', 'art. 15.º da LSPE']
+};
+
+/* Matéria aprofundada — Direito do Consumo. Texto original do LEXDESK. */
+var GUIAS = typeof GUIAS !== 'undefined' ? GUIAS : {};
+GUIAS.cons = GUIAS.cons || {};
+
+if (GUIAS.cons.nocao) GUIAS.cons.nocao.aprof = {
+  enq: [
+    'O Direito do Consumo protege a parte estruturalmente mais fraca nas relações com profissionais. Tem base constitucional (art. 60.º da CRP), uma lei-quadro (a Lei de Defesa do Consumidor) e numerosos diplomas avulsos, muitos de origem europeia.'
+  ],
+  sec: [
+    ['Conceito de consumidor', [
+      'É consumidor quem recebe bens, serviços ou direitos destinados a uso não profissional, fornecidos por quem exerce com caráter profissional uma atividade económica com fins lucrativos (art. 2.º da LDC (n.º 1)). O conceito tem quatro elementos: subjetivo (pessoa), objetivo (bens, serviços, direitos), teleológico (uso não profissional) e relacional (contraparte profissional). Abrange também os bens e serviços prestados por entidades públicas e concessionárias (n.º 2).'
+    ]],
+    ['Direitos e imperatividade', [
+      'A lei consagra, entre outros, os direitos à qualidade dos bens, à proteção da saúde e segurança, à informação, à proteção dos interesses económicos, à reparação de danos e a uma justiça acessível (art. 3.º da LDC). Estes direitos são imperativos: é nula a cláusula que os exclua ou restrinja, mas só o consumidor pode invocar a nulidade e pode optar por manter o contrato (art. 16.º da LDC).'
+    ]]
+  ],
+  contr: [
+    ['E os contratos de uso misto?', [
+      'Quando um bem serve fins pessoais e profissionais (um portátil usado para trabalho e lazer), discute-se se há relação de consumo. A orientação europeia atende ao uso predominante: se o fim profissional for marginal, a pessoa é consumidora. Outros defendem um critério mais restritivo.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma pessoa compra um frigorífico para casa numa loja. É consumidora?',
+      ['Sim: adquire um bem para uso não profissional a um profissional (art. 2.º da LDC (n.º 1)).']],
+    ['Intermédio', 'Dois particulares vendem entre si um carro usado. Aplica-se a LDC?',
+      ['Não: falta o elemento relacional, pois o vendedor não é profissional.']],
+    ['Exame', 'Uma loja inclui no contrato uma cláusula em que o cliente renuncia a qualquer reclamação por defeitos. O cliente quer manter a compra e reclamar. Pode?',
+      ['A cláusula restringe direitos atribuídos pela LDC e é nula (art. 16.º da LDC (n.º 1)). A nulidade só pode ser invocada pelo consumidor (n.º 2), que pode optar por manter o contrato sem a cláusula (n.º 3).',
+        'Além disso, sendo cláusula contratual geral, é absolutamente proibida por limitar a responsabilidade do predisponente. O cliente mantém os seus direitos por falta de conformidade.']]
+  ],
+  metodo: [
+    ['Há relação de consumo?', 'Art. 2.º da LDC.'],
+    ['Que direito está em causa?', 'Art. 3.º da LDC.'],
+    ['Há diploma especial?', 'Venda, crédito, distância, serviços essenciais.'],
+    ['Há cláusula restritiva?', 'Art. 16.º da LDC.'],
+    ['Meios de tutela', 'Inibitória, RAL, tribunais.']
+  ],
+  sintese: [
+    'Consumidor: uso não profissional perante profissional.',
+    'Base constitucional no art. 60.º da CRP.',
+    'Catálogo de direitos do art. 3.º da LDC.',
+    'Imperatividade da proteção.',
+    'Nulidade invocável só pelo consumidor.'
+  ]
+};
+
+if (GUIAS.cons.info) GUIAS.cons.info.aprof = {
+  enq: [
+    'O consumidor só decide livremente se estiver informado. Por isso, o profissional tem um dever de informação nas negociações e na celebração, e a lei protege os interesses económicos do consumidor contra abusos.'
+  ],
+  sec: [
+    ['Dever de informação', [
+      'O fornecedor deve informar de forma clara, objetiva e adequada, nas negociações e na celebração, sobre as características principais do bem ou serviço, a sua identidade, o preço total, as condições de pagamento e entrega, a garantia e outros elementos, salvo se resultarem evidentes do contexto (art. 8.º da LDC (n.º 1)). A falta de informação que comprometa a utilização adequada do bem confere ao consumidor o direito de retratação, além da responsabilidade do profissional.'
+    ]],
+    ['Interesses económicos', [
+      'Nas relações de consumo impõe-se a igualdade material, a lealdade e a boa-fé (art. 9.º da LDC (n.º 1)); os contratos pré-elaborados devem ter cláusulas claras e legíveis (n.º 2). São proibidas as vendas associadas, em que a compra de um bem é condicionada à de outro, e o consumidor não é obrigado a pagar bens que não encomendou.'
+    ]]
+  ],
+  contr: [
+    ['Informar muito é informar bem?', [
+      'A multiplicação de deveres de informação produz documentos extensos que os consumidores não leem. A doutrina fala de sobrecarga informativa e defende informação destacada e essencial. A obsolescência programada levanta o problema de saber se a duração previsível do bem é informação devida.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'O vendedor deve informar o preço total, incluindo impostos?',
+      ['Sim, entre as informações devidas está o preço total (art. 8.º da LDC (n.º 1)).']],
+    ['Intermédio', 'Uma empresa envia um livro não encomendado e exige o pagamento. Deve pagar?',
+      ['Não: o consumidor não fica obrigado a pagar bens ou serviços que não solicitou, nem a devolvê-los.']],
+    ['Exame', 'Uma operadora só vende o telemóvel a quem subscrever um tarifário de 24 meses, sem informar o custo total dessa fidelização. Analise.',
+      ['Condicionar a venda de um bem à aquisição de outro serviço pode configurar venda associada proibida, salvo se o pacote for opcional e também se vender o bem isoladamente.',
+        'A omissão do custo total viola o dever de informação (art. 8.º da LDC (n.º 1)) e pode ser prática comercial enganosa por omissão. O consumidor pode retratar-se do contrato e pedir indemnização.']]
+  ],
+  metodo: [
+    ['Que informação era devida?', 'Art. 8.º da LDC.'],
+    ['Foi prestada de forma clara e atempada?', 'Momento e meio.'],
+    ['Há abuso económico?', 'Art. 9.º da LDC.'],
+    ['Vendas associadas ou não solicitadas', 'Proibições.'],
+    ['Consequência', 'Retratação e responsabilidade.']
+  ],
+  sintese: [
+    'Informação clara, objetiva e adequada.',
+    'Nas negociações e na celebração.',
+    'Igualdade material, lealdade e boa-fé.',
+    'Proibição de vendas associadas.',
+    'Bens não solicitados não se pagam.'
+  ]
+};
+
+if (GUIAS.cons.ccg) GUIAS.cons.ccg.aprof = {
+  enq: [
+    'As cláusulas contratuais gerais são cláusulas elaboradas sem negociação prévia, que os aderentes se limitam a aceitar. A LCCG controla a sua inclusão, a sua interpretação e o seu conteúdo, e protege especialmente os consumidores.'
+  ],
+  sec: [
+    ['Inclusão e interpretação', [
+      'As cláusulas devem ser comunicadas na íntegra, de modo adequado e com antecedência suficiente para que o aderente as possa conhecer com diligência comum (art. 5.º da LCCG (n.os 1 e 2)), e o predisponente deve informar dos aspetos que precisem de esclarecimento (art. 6.º da LCCG). Ficam excluídas do contrato as cláusulas não comunicadas, as comunicadas sem informação e as que passem despercebidas pelo contexto ou apresentação gráfica (art. 8.º da LCCG).',
+      'As cláusulas ambíguas têm o sentido que lhes daria um aderente normal; na dúvida, prevalece o mais favorável ao aderente (art. 11.º da LCCG (n.os 1 e 2)).'
+    ]],
+    ['Cláusulas proibidas', [
+      'São proibidas as cláusulas contrárias à boa-fé (art. 15.º da LCCG). A lei prevê listas de cláusulas absolutamente proibidas (por exemplo, as que excluem a responsabilidade por danos à vida ou saúde, art. 18.º da LCCG) e relativamente proibidas, consoante o quadro negocial (art. 19.º da LCCG); para consumidores, acrescem as dos arts. 21.º e 22.º da LCCG. As cláusulas proibidas são nulas (art. 12.º da LCCG).'
+    ]]
+  ],
+  contr: [
+    ['A assinatura «li e aceito» prova a comunicação?', [
+      'A jurisprudência entende que a mera assinatura de uma declaração genérica não demonstra a comunicação efetiva, cabendo ao predisponente o ónus da prova (art. 5.º da LCCG (n.º 3)). Discute-se o padrão de prova nos contratos celebrados online, com caixas de aceitação pré-assinaladas.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma cláusula ambígua num contrato de adesão é interpretada como?',
+      ['No sentido que lhe daria um aderente normal e, na dúvida, no mais favorável ao aderente (art. 11.º da LCCG).']],
+    ['Intermédio', 'A cláusula sobre penalizações estava em letra minúscula no verso, sem destaque. Vale?',
+      ['Não: considera-se excluída por passar despercebida pela apresentação gráfica (art. 8.º da LCCG (alínea c))).']],
+    ['Exame', 'Um ginásio impõe, em condições gerais, fidelização de cinco anos e o direito de alterar o preço livremente. Um cliente quer sair ao fim de um ano. Analise.',
+      ['Num contrato com consumidor, são relativamente proibidas as cláusulas que prevejam prazos excessivos de vigência ou que permitam ao predisponente alterar unilateralmente os termos sem razão atendível (art. 22.º da LCCG (n.º 1)). Uma fidelização de cinco anos num ginásio é, em princípio, excessiva.',
+        'As cláusulas são nulas (art. 12.º da LCCG) e o contrato mantém-se sem elas, aplicando-se as regras supletivas. Se não tiverem sido devidamente comunicadas, estão desde logo excluídas (art. 8.º da LCCG). Uma associação de consumidores pode propor ação inibitória (art. 25.º da LCCG).']]
+  ],
+  metodo: [
+    ['São cláusulas contratuais gerais?', 'Art. 1.º da LCCG.'],
+    ['Foram comunicadas e explicadas?', 'Arts. 5.º, 6.º e 8.º da LCCG.'],
+    ['Como interpretar?', 'Art. 11.º da LCCG.'],
+    ['São proibidas?', 'Cláusula geral (art. 15.º da LCCG) e listas (art. 18.º a art. 22.º da LCCG).'],
+    ['Consequência', 'Nulidade e manutenção do contrato.']
+  ],
+  sintese: [
+    'Controlo de inclusão, interpretação e conteúdo.',
+    'Comunicação integral e informação.',
+    'Ambiguidade a favor do aderente.',
+    'Listas de cláusulas proibidas.',
+    'Ação inibitória preventiva.'
+  ]
+};
+
+if (GUIAS.cons.pcd) GUIAS.cons.pcd.aprof = {
+  enq: [
+    'O regime das práticas comerciais desleais (DL n.º 57/2008) proíbe condutas dos profissionais que distorçam as decisões dos consumidores, desde a publicidade até à pós-venda.'
+  ],
+  sec: [
+    ['Cláusula geral e categorias', [
+      'É desleal a prática contrária à diligência profissional que distorça, ou possa distorcer, de modo substancial o comportamento económico do consumidor (art. 5.º do DL n.º 57/2008 (n.º 1)), aferido pelo consumidor médio ou pelo membro médio do grupo visado (n.º 2). São desleais em especial as práticas enganosas e agressivas, e as que visem consumidores particularmente vulneráveis (art. 6.º do DL n.º 57/2008).',
+      'É enganosa a prática que contenha informação falsa ou, mesmo verdadeira, induza em erro e leve a uma decisão que o consumidor não tomaria (art. 7.º do DL n.º 57/2008 (n.º 1)). É agressiva a que, por assédio, coação ou influência indevida, limite significativamente a liberdade de escolha (art. 11.º do DL n.º 57/2008 (n.º 1)). As «listas negras» enumeram práticas sempre proibidas (art. 8.º e art. 12.º do DL n.º 57/2008).'
+    ]],
+    ['Direitos do consumidor', [
+      'O consumidor que adquiriu um produto por efeito de prática desleal pode pedir que o preço seja reduzido na medida adequada ou desfazer o contrato, salvo impossibilidade ou abuso de direito (art. 14.º do DL n.º 57/2008 (n.os 1 e 2)), e pode ser indemnizado. As práticas são também contraordenações.'
+    ]]
+  ],
+  contr: [
+    ['Quem é o «consumidor médio»?', [
+      'O Tribunal de Justiça descreve-o como razoavelmente informado, atento e advertido. Críticos notam que este padrão ignora os enviesamentos cognitivos estudados pela economia comportamental e tende a subproteger. A referência ao grupo vulnerável atenua o problema.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Uma loja afirma ter selo de qualidade que nunca obteve. É prática desleal?',
+      ['Sim, é enganosa em qualquer circunstância, por constar da lista negra (art. 8.º do DL n.º 57/2008).']],
+    ['Intermédio', 'Um vendedor ao domicílio recusa sair apesar dos pedidos do consumidor. Que prática?',
+      ['Prática agressiva, constante da lista negra (art. 12.º do DL n.º 57/2008).']],
+    ['Exame', 'Uma empresa publicita um colchão «com propriedades curativas comprovadas», dirigido a idosos. Uma cliente comprou-o por esse motivo e quer reagir.',
+      ['Alegar falsamente propriedades curativas é prática enganosa; dirigida a idosos, avalia-se pelo membro médio desse grupo vulnerável (art. 6.º do DL n.º 57/2008; art. 5.º do DL n.º 57/2008 (n.º 2)).',
+        'A cliente pode pedir a resolução do contrato ou a redução do preço (art. 14.º do DL n.º 57/2008 (n.º 1)) e indemnização pelos danos. A conduta é ainda contraordenação, denunciável às autoridades de fiscalização.']]
+  ],
+  metodo: [
+    ['Há prática comercial?', 'Relação com consumidores.'],
+    ['Está na lista negra?', 'Arts. 8.º e 12.º do DL n.º 57/2008.'],
+    ['É enganosa ou agressiva?', 'Art. 7.º do DL n.º 57/2008; art. 11.º do DL n.º 57/2008.'],
+    ['Cláusula geral', 'Art. 5.º do DL n.º 57/2008.'],
+    ['Direitos do consumidor', 'Art. 14.º do DL n.º 57/2008.']
+  ],
+  sintese: [
+    'Cláusula geral de deslealdade.',
+    'Práticas enganosas e agressivas.',
+    'Listas negras.',
+    'Consumidor médio e grupos vulneráveis.',
+    'Redução do preço ou resolução.'
+  ]
+};
+
+if (GUIAS.cons.dist) GUIAS.cons.dist.aprof = {
+  enq: [
+    'Os contratos à distância (online, por telefone) e fora do estabelecimento (ao domicílio, em excursões) têm regime próprio (DL n.º 24/2014), centrado em deveres reforçados de informação e no direito de livre resolução.'
+  ],
+  sec: [
+    ['Informação e encomenda', [
+      'Antes de o consumidor se vincular, o profissional deve prestar-lhe, de forma clara e compreensível, um conjunto alargado de informações, incluindo a sua identidade e contactos, as características do bem, o preço total e a existência do direito de livre resolução (art. 4.º da LCD (n.º 1)). Nas encomendas online, o botão de compra deve indicar claramente que implica obrigação de pagamento (art. 5.º da LCD).'
+    ]],
+    ['Livre resolução', [
+      'O consumidor pode resolver o contrato sem custos e sem indicar motivo, em catorze dias (ou trinta, em certos contratos fora do estabelecimento), contados da celebração nos serviços ou da receção nos bens (art. 10.º da LCD (n.º 1)). Pode usar o formulário legal ou qualquer declaração inequívoca, incluindo a devolução do bem (art. 11.º da LCD). O profissional reembolsa em catorze dias, incluindo os custos de entrega (art. 12.º da LCD (n.º 1)); o consumidor devolve o bem em catorze dias, suportando, em regra, o custo da devolução (art. 13.º da LCD). Há exceções, por exemplo serviços integralmente prestados com consentimento expresso (art. 17.º da LCD).'
+    ]]
+  ],
+  contr: [
+    ['O consumidor pode usar o bem antes de resolver?', [
+      'Pode manipulá-lo como faria numa loja, para verificar a sua natureza e funcionamento. Se o usar para além disso, responde pela desvalorização. A fronteira entre teste e uso é discutida, por exemplo em roupa ou eletrónica.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Qual o prazo de livre resolução numa compra online?',
+      ['Catorze dias, contados da receção do bem (art. 10.º da LCD (n.º 1)).']],
+    ['Intermédio', 'O consumidor devolveu o bem sem enviar qualquer formulário. É válida a resolução?',
+      ['Sim: a devolução do bem pode valer como declaração inequívoca de resolução (art. 11.º da LCD (n.º 2)).']],
+    ['Exame', 'Bárbara comprou online um aspirador; recebeu-o a 2 de março e devolveu-o a 14 de março, com carta. A loja não a reembolsou até abril e quer descontar os portes de envio inicial. Analise.',
+      ['Bárbara exerceu a livre resolução dentro dos catorze dias (art. 10.º da LCD (n.º 1)), por declaração inequívoca (art. 11.º da LCD).',
+        'A loja devia reembolsá-la em catorze dias, incluindo os custos de entrega iniciais (art. 12.º da LCD (n.º 1)); não pode descontá-los, salvo se Bárbara escolheu uma entrega mais cara do que a padrão. Bárbara suporta apenas o custo da devolução, se tiver sido informada disso (art. 13.º da LCD (n.º 2)).']]
+  ],
+  metodo: [
+    ['É contrato à distância ou fora do estabelecimento?', 'Art. 3.º da LCD.'],
+    ['Informação prévia prestada?', 'Arts. 4.º e 5.º da LCD.'],
+    ['Prazo de livre resolução', 'Art. 10.º da LCD.'],
+    ['Forma e efeitos', 'Arts. 11.º a 13.º da LCD.'],
+    ['Exceções', 'Art. 17.º da LCD.']
+  ],
+  sintese: [
+    'Informação pré-contratual reforçada.',
+    'Botão de encomenda claro.',
+    'Livre resolução em catorze dias.',
+    'Reembolso em catorze dias.',
+    'Exceções legais.'
+  ]
+};
+
+if (GUIAS.cons.venda) GUIAS.cons.venda.aprof = {
+  enq: [
+    'A compra e venda de bens de consumo rege-se pelo DL n.º 84/2021, que transpõe a diretiva europeia de 2019. O profissional deve entregar bens conformes ao contrato, e o consumidor tem direitos escalonados perante a falta de conformidade.'
+  ],
+  sec: [
+    ['Conformidade e prazos', [
+      'O bem deve corresponder à descrição, ser adequado ao fim acordado e aos usos habituais, ter as qualidades e o desempenho que o consumidor pode razoavelmente esperar, e vir acompanhado de acessórios e instruções. O profissional responde pelas faltas de conformidade que surjam nos três anos seguintes à entrega. As faltas que se manifestem nos primeiros dois anos presumem-se existentes à data da entrega, cabendo ao profissional provar o contrário.'
+    ]],
+    ['Direitos do consumidor', [
+      'O consumidor pode exigir, em primeiro lugar, a reposição da conformidade, por reparação ou substituição, em prazo razoável e sem custos. Só se esta for impossível, desproporcionada, não for feita em prazo razoável ou a falta for grave, pode pedir a redução do preço ou a resolução. Se a falta se manifestar nos primeiros trinta dias após a entrega, o consumidor pode pedir de imediato a substituição ou a resolução (direito de rejeição).'
+    ]]
+  ],
+  contr: [
+    ['A hierarquia de direitos protege o consumidor?', [
+      'O regime anterior permitia ao consumidor escolher livremente entre os direitos; o atual, por imposição europeia, privilegia a reparação e a substituição, com fundamento na sustentabilidade. Críticos apontam uma perda de proteção; defensores lembram o direito de rejeição nos primeiros trinta dias.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Durante quanto tempo responde o vendedor pela falta de conformidade de um bem móvel novo?',
+      ['Três anos a contar da entrega, segundo o DL n.º 84/2021.']],
+    ['Intermédio', 'Um telemóvel avaria ao fim de 18 meses. Quem tem de provar que o defeito existia na entrega?',
+      ['Presume-se que existia, por se manifestar nos primeiros dois anos; cabe ao vendedor provar o contrário.']],
+    ['Exame', 'Carlos comprou uma máquina de lavar que deixa de funcionar ao fim de três semanas. A loja propõe reparação em dois meses. Que direitos tem?',
+      ['A falta de conformidade manifestou-se nos primeiros trinta dias após a entrega: Carlos pode exercer o direito de rejeição, pedindo de imediato a substituição ou a resolução do contrato.',
+        'Mesmo fora desse período, a reparação teria de ser feita em prazo razoável; dois meses tende a ser excessivo, o que abriria a via da redução do preço ou da resolução. A presunção de anterioridade do defeito favorece Carlos.']]
+  ],
+  metodo: [
+    ['Há venda de bem de consumo?', 'DL n.º 84/2021.'],
+    ['Há falta de conformidade?', 'Requisitos subjetivos e objetivos.'],
+    ['Está no prazo?', 'Três anos; presunção de dois.'],
+    ['Que direito exercer?', 'Reposição primeiro; depois redução ou resolução.'],
+    ['Direito de rejeição', 'Primeiros trinta dias.']
+  ],
+  sintese: [
+    'Dever de entregar bens conformes.',
+    'Responsabilidade por três anos.',
+    'Presunção nos primeiros dois anos.',
+    'Hierarquia: reparar ou substituir primeiro.',
+    'Direito de rejeição em trinta dias.'
+  ]
+};
+
+if (GUIAS.cons.imov) GUIAS.cons.imov.aprof = {
+  enq: [
+    'O DL n.º 84/2021 regula ainda a venda de imóveis a consumidores, a responsabilidade direta do produtor, a garantia comercial e a responsabilidade dos prestadores de mercados em linha, bem como o direito de regresso do vendedor.'
+  ],
+  sec: [
+    ['Imóveis e produtor', [
+      'Na venda de imóveis a consumidores, o profissional responde pelas faltas de conformidade que se manifestem no prazo de dez anos, quanto a elementos construtivos estruturais, e de cinco anos, quanto aos restantes. O consumidor pode ainda dirigir-se diretamente ao produtor, exigindo-lhe a reparação ou a substituição do bem móvel, em alternativa ao vendedor.'
+    ]],
+    ['Garantia comercial, mercados em linha e regresso', [
+      'A garantia comercial é um compromisso voluntário, que acresce aos direitos legais e não os pode restringir, vinculando o garante nos termos da declaração e da publicidade. O prestador de mercado em linha pode responder solidariamente com o vendedor quando atue como parceiro contratual ou não informe que o vendedor não é profissional. O vendedor que responda perante o consumidor tem direito de regresso contra quem na cadeia contratual deu causa à falta.'
+    ]]
+  ],
+  contr: [
+    ['A garantia comercial confunde o consumidor?', [
+      'Muitos vendedores apresentam «extensões de garantia» pagas que pouco acrescentam à garantia legal. A lei exige que a declaração esclareça que os direitos legais se mantêm. A venda destas extensões pode configurar prática enganosa quando sugere que, sem elas, o consumidor fica desprotegido.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Durante quanto tempo responde o vendedor por defeitos estruturais de uma casa nova vendida a consumidor?',
+      ['Dez anos, segundo o DL n.º 84/2021.']],
+    ['Intermédio', 'Pode o consumidor exigir a reparação diretamente ao fabricante?',
+      ['Sim: o DL n.º 84/2021 prevê a responsabilidade direta do produtor pela reparação ou substituição.']],
+    ['Exame', 'Diana comprou numa plataforma online um televisor a um vendedor que não identificou ser particular. O aparelho veio avariado e o vendedor desapareceu. Que pode fazer?',
+      ['Se a plataforma não informou que o vendedor não era profissional, ou atuou como parceira contratual, pode responder perante Diana como se fosse o vendedor.',
+        'Diana pode ainda exigir a reparação ou substituição diretamente ao produtor do televisor. Deve reclamar junto da plataforma e, não havendo solução, recorrer a um centro de arbitragem de consumo.']]
+  ],
+  metodo: [
+    ['Bem móvel ou imóvel?', 'Prazos diferentes.'],
+    ['Contra quem reclamar?', 'Vendedor, produtor ou plataforma.'],
+    ['Há garantia comercial?', 'Acresce à legal.'],
+    ['Mercado em linha', 'Responsabilidade do prestador.'],
+    ['Direito de regresso', 'Cadeia contratual.']
+  ],
+  sintese: [
+    'Imóveis: dez anos para estrutura, cinco para o resto.',
+    'Responsabilidade direta do produtor.',
+    'Garantia comercial voluntária.',
+    'Responsabilidade das plataformas.',
+    'Regresso do vendedor.'
+  ]
+};
+
+if (GUIAS.cons.spe) GUIAS.cons.spe.aprof = {
+  enq: [
+    'A Lei dos Serviços Públicos Essenciais protege os utentes de serviços como água, eletricidade, gás, comunicações eletrónicas e serviços postais, entre outros (art. 1.º da LSPE (n.º 2)).'
+  ],
+  sec: [
+    ['Suspensão e cobrança', [
+      'O serviço só pode ser interrompido com aviso prévio adequado, exceto em situações imprevisíveis ou inevitáveis (art. 5.º da LSPE (n.º 1)); por mora do utente, a suspensão exige advertência escrita com pelo menos vinte dias de antecedência (n.º 2). São proibidos os consumos mínimos e a cobrança de aluguer ou inspeção de contadores (art. 8.º da LSPE).'
+    ]],
+    ['Prescrição, caducidade e prova', [
+      'O direito ao preço prescreve em seis meses após a prestação do serviço (art. 10.º da LSPE (n.º 1)); se, por erro, foi pago menos do que o devido, o direito à diferença caduca em seis meses após o pagamento (n.º 2). Cabe ao prestador provar o cumprimento das suas obrigações e as comunicações de cobrança (art. 11.º da LSPE). Os litígios estão sujeitos a arbitragem necessária quando o utente pessoa singular opte por um centro de arbitragem de consumo (art. 15.º da LSPE (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['O prazo de seis meses é de prescrição presuntiva ou extintiva?', [
+      'A jurisprudência maioritária entende tratar-se de prescrição extintiva, que se interrompe com a apresentação da fatura. Discute-se se a interpelação para pagamento basta ou se é necessária citação judicial para interromper o prazo subsequente.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Com que antecedência deve o utente ser avisado antes do corte da luz por falta de pagamento?',
+      ['Pelo menos vinte dias, por escrito (art. 5.º da LSPE (n.º 2)).']],
+    ['Intermédio', 'A empresa de água cobra uma taxa de aluguer do contador. É legal?',
+      ['Não: é proibida a cobrança de aluguer de contadores (art. 8.º da LSPE (n.º 2)).']],
+    ['Exame', 'Em dezembro, a operadora de eletricidade fatura a Eduardo consumos de janeiro a março, que não tinham sido faturados por erro. Deve pagar?',
+      ['O direito ao preço prescreve em seis meses após a prestação do serviço (art. 10.º da LSPE (n.º 1)). Passados mais de seis meses, Eduardo pode invocar a prescrição quanto a esses consumos.',
+        'Se tivesse pago faturas inferiores ao consumo real por erro da empresa, o direito à diferença caducaria em seis meses após o pagamento (n.º 2). Cabe à operadora provar as datas e comunicações (art. 11.º da LSPE). Eduardo pode recorrer à arbitragem de consumo (art. 15.º da LSPE).']]
+  ],
+  metodo: [
+    ['O serviço está abrangido?', 'Art. 1.º da LSPE.'],
+    ['Suspensão regular?', 'Art. 5.º da LSPE.'],
+    ['Cobranças proibidas?', 'Art. 8.º da LSPE.'],
+    ['Prescrição e caducidade', 'Art. 10.º da LSPE.'],
+    ['Prova e arbitragem', 'Arts. 11.º e 15.º da LSPE.']
+  ],
+  sintese: [
+    'Proteção dos utentes de serviços essenciais.',
+    'Aviso prévio de vinte dias antes do corte.',
+    'Proibição de consumos mínimos.',
+    'Prescrição em seis meses.',
+    'Arbitragem necessária por opção do utente.'
+  ]
+};
+
+if (GUIAS.cons.credito) GUIAS.cons.credito.aprof = {
+  enq: [
+    'O crédito aos consumidores (DL n.º 133/2009) tem regras de informação, avaliação de solvabilidade, forma e revogação, aplicáveis sobretudo ao crédito pessoal e automóvel. Fica excluído, por exemplo, o crédito garantido por hipoteca ou destinado a imóveis (art. 2.º do DL n.º 133/2009 (n.º 1)).'
+  ],
+  sec: [
+    ['Informação, solvabilidade e forma', [
+      'O credor deve prestar informação pré-contratual que permita comparar ofertas (art. 6.º do DL n.º 133/2009) e avaliar a solvabilidade do consumidor antes de contratar (art. 10.º do DL n.º 133/2009 (n.º 1)). O contrato é celebrado em papel ou suporte duradouro legível, recebendo cada contraente um exemplar (art. 12.º do DL n.º 133/2009 (n.os 1 e 2)).'
+    ]],
+    ['Revogação, coligação, reembolso e usura', [
+      'O consumidor pode revogar o contrato em catorze dias de calendário, sem indicar motivo (art. 17.º do DL n.º 133/2009 (n.º 1)). Nos contratos coligados, a invalidade ou revogação da compra repercute-se no crédito e vice-versa (art. 18.º do DL n.º 133/2009 (n.os 1 e 2)). Pode reembolsar antecipadamente, com pré-aviso mínimo de trinta dias e redução dos juros (art. 19.º do DL n.º 133/2009). É usurário o contrato cuja TAEG exceda em um quarto a TAEG média do trimestre anterior para esse tipo de crédito (art. 28.º do DL n.º 133/2009 (n.º 1)).'
+    ]]
+  ],
+  contr: [
+    ['O que acontece se o banco não avaliar a solvabilidade?', [
+      'A lei impõe o dever, mas não fixa expressamente a sanção civil. O Tribunal de Justiça exige sanções efetivas, como a perda de juros. Na doutrina portuguesa defende-se a redução ou perda dos juros e a responsabilidade pré-contratual do credor.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Em quantos dias pode o consumidor revogar um crédito pessoal?',
+      ['Catorze dias de calendário (art. 17.º do DL n.º 133/2009 (n.º 1)).']],
+    ['Intermédio', 'O consumidor quer pagar antecipadamente o crédito automóvel. Pode?',
+      ['Sim, a todo o tempo, com pré-aviso de pelo menos trinta dias e redução dos juros (art. 19.º do DL n.º 133/2009).']],
+    ['Exame', 'Filipa comprou um carro com crédito proposto pelo próprio stand. O carro tem um defeito grave e o stand recusa resolver. Filipa quer deixar de pagar ao banco.',
+      ['Há crédito coligado à compra. Se Filipa resolver a compra por falta de conformidade, essa resolução repercute-se no crédito (art. 18.º do DL n.º 133/2009 (n.º 2)).',
+        'Perante o incumprimento do vendedor, a lei permite-lhe, verificados certos requisitos, exercer direitos também contra o credor (art. 18.º do DL n.º 133/2009 (n.º 3)). Deve primeiro interpelar o stand, e só depois suspender ou reclamar junto do banco, para não incorrer em mora.']]
+  ],
+  metodo: [
+    ['O crédito está abrangido?', 'Art. 2.º do DL n.º 133/2009.'],
+    ['Informação e solvabilidade', 'Arts. 6.º e 10.º do DL n.º 133/2009.'],
+    ['Forma', 'Art. 12.º do DL n.º 133/2009.'],
+    ['Revogação e coligação', 'Arts. 17.º e 18.º do DL n.º 133/2009.'],
+    ['Reembolso e usura', 'Arts. 19.º e 28.º do DL n.º 133/2009.']
+  ],
+  sintese: [
+    'Âmbito: crédito pessoal e automóvel.',
+    'Avaliação da solvabilidade.',
+    'Revogação em catorze dias.',
+    'Contratos coligados.',
+    'Limite de usura pela TAEG.'
+  ]
+};
+
+if (GUIAS.cons.tutela) GUIAS.cons.tutela.aprof = {
+  enq: [
+    'A tutela do consumidor combina meios individuais (ação judicial, livro de reclamações, resolução alternativa de litígios) e meios coletivos (ação inibitória, ação popular), com legitimidade alargada.'
+  ],
+  sec: [
+    ['Ação inibitória e coletiva', [
+      'A ação inibitória previne, corrige ou faz cessar práticas lesivas, como as que atentem contra a saúde, as cláusulas gerais proibidas e as práticas comerciais proibidas (art. 10.º da LDC (n.º 1)), podendo acompanhar-se de sanção pecuniária compulsória (n.º 2). Têm legitimidade os consumidores lesados, os consumidores e associações mesmo não lesados (nos termos da ação popular) e o Ministério Público e a Direção-Geral do Consumidor (art. 13.º da LDC). Em matéria de cláusulas gerais, há ação inibitória específica (art. 25.º da LCCG).'
+    ]],
+    ['Reclamações e resolução alternativa', [
+      'O livro de reclamações, físico e eletrónico, é obrigatório nos estabelecimentos e permite a fiscalização pelas entidades reguladoras. A resolução alternativa de litígios de consumo faz-se em centros de arbitragem e mediação, e os profissionais devem informar os consumidores das entidades a que aderem. Nos serviços públicos essenciais, a arbitragem é necessária por opção do utente (art. 15.º da LSPE).'
+    ]]
+  ],
+  contr: [
+    ['As ações coletivas são eficazes em Portugal?', [
+      'A ação popular portuguesa permite ações de grupo em regime de opt-out, invulgar na Europa, e tem sido usada recentemente contra grandes empresas. Críticos receiam litigância oportunista financiada por terceiros; defensores vêem nela o único meio eficaz contra danos de pequeno valor e massa.'
+    ]]
+  ],
+  exs: [
+    ['Básico', 'Quem pode propor ação inibitória contra cláusulas abusivas?',
+      ['Associações de consumidores, o Ministério Público e outras entidades legitimadas (art. 13.º da LDC; art. 25.º da LCCG).']],
+    ['Intermédio', 'Um consumidor quer reclamar de forma rápida e gratuita contra uma loja. Que meios tem?',
+      ['O livro de reclamações e a resolução alternativa de litígios em centros de arbitragem de consumo.']],
+    ['Exame', 'Uma operadora cobra a milhares de clientes uma taxa de 2 euros mensais sem base contratual. Que meios de reação existem?',
+      ['Individualmente, cada cliente pode reclamar e recorrer à arbitragem de consumo, que é necessária nos serviços essenciais se o utente optar por ela (art. 15.º da LSPE).',
+        'Coletivamente, uma associação ou o Ministério Público pode propor ação inibitória para fazer cessar a prática (art. 10.º e art. 13.º da LDC) e ação popular para a restituição das quantias a todos os lesados, mesmo os que não intervenham no processo.']]
+  ],
+  metodo: [
+    ['Tutela individual ou coletiva?', 'Danos individuais ou difusos.'],
+    ['Ação inibitória', 'Art. 10.º da LDC; art. 25.º da LCCG.'],
+    ['Legitimidade', 'Art. 13.º da LDC.'],
+    ['Meios extrajudiciais', 'Livro de reclamações, RAL.'],
+    ['Arbitragem necessária', 'Art. 15.º da LSPE.']
+  ],
+  sintese: [
+    'Ação inibitória preventiva.',
+    'Legitimidade alargada.',
+    'Ação popular para danos de massa.',
+    'Livro de reclamações.',
+    'Resolução alternativa de litígios.'
+  ]
 };
 
 /* Matéria explicada — Direito Internacional Público (texto original do LEXDESK) */
@@ -49250,7 +50163,8 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-mat-rndpa', data: '2026-12-10', tit: 'Matéria aprofundada: Registos e Notariado e Processo Administrativo', txt: 'Os 14 temas de Registos e Notariado e os 10 de Direito Processual Administrativo têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método e síntese. Mais 16 perguntas de treino.' },
+  { id: 'n-mat-consbanc', data: '2026-12-10', tit: 'Matéria aprofundada: Direito do Consumo e Banca e Seguros', txt: 'Os 10 temas de Direito do Consumo e os 11 de Banca e Seguros têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método e síntese. Mais 16 perguntas de treino.' },
+    { id: 'n-mat-rndpa', data: '2026-12-10', tit: 'Matéria aprofundada: Registos e Notariado e Processo Administrativo', txt: 'Os 14 temas de Registos e Notariado e os 10 de Direito Processual Administrativo têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método e síntese. Mais 16 perguntas de treino.' },
     { id: 'n-mat-fid', data: '2026-12-10', tit: 'Matéria aprofundada: Fiscal, Insolvência e Direito Internacional Privado', txt: 'Os 12 temas de Direito Fiscal, os 11 de Insolvência e os 19 de Direito Internacional Privado têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método de resolução e síntese. Mais 24 perguntas de treino.' },
     { id: 'n-mat-com', data: '2026-12-10', tit: 'Matéria aprofundada: Direito Comercial e Obrigações completas', txt: 'Os 19 temas de Direito Comercial e das Sociedades passam ao formato aprofundado: atos de comércio e comerciantes, firma e registo, estabelecimento e trespasse, títulos de crédito e letra, constituição, personalidade e tipos de sociedades, participação social, deliberações, cessão de quotas, exoneração e exclusão, capital e reservas, gerência e responsabilidade, e insolvência. Obrigações fica também completa, com os cinco temas de contratos em especial.' },
   { id: 'n-rev-guias', data: '2026-12-10', tit: 'Revisão de redação em 10 disciplinas', txt: 'Revimos a redação dos guias de 1.º ano, Banca e Seguros, Consumo, Internacional Público, Fiscal, Insolvência, Processo do Trabalho, Registos e Notariado e União Europeia, uniformizando também a forma de citar os artigos.' },
@@ -51175,7 +52089,7 @@ Store.connect();
 </script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='6927c310626a';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='b985e7784e8c';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
