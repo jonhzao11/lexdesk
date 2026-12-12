@@ -7276,7 +7276,7 @@ function escModal() {
 A['esc-editar'] = function () { escModal(); };
 A['esc-guardar'] = function () { var d = {}; ['adv', 'ced', 'advmorada', 'tel', 'email', 'local'].forEach(function (k) { var e = $('#esc-' + k); d[k] = e ? e.value.trim().slice(0, 200) : ''; }); lsSet('lexdesk_escritorio', JSON.stringify(d)); closeModal(); toast('Dados do escritório guardados.'); render(); };
 A['esc-limpar'] = function () { lsSet('lexdesk_escritorio', ''); closeModal(); toast('Dados do escritório apagados.'); render(); };
-var MIN_AREAS = ['Geral', 'Processo Civil', 'Cobrança e execução', 'Recursos', 'Processo Penal', 'Trabalho', 'Família e sucessões', 'Contratos e sociedades', 'Cartas e comunicações'];
+var MIN_AREAS = ['Geral', 'Processo Civil', 'Cobrança e execução', 'Recursos', 'Processo Penal', 'Processo Administrativo', 'Fiscal', 'Trabalho', 'Família e sucessões', 'Contratos e sociedades', 'Cartas e comunicações'];
 vMinutas = function () {
   var d = escDados(), f = S.minArea || 'Todas', areas = ['Todas'].concat(MIN_AREAS.filter(function (a) { return MINUTAS.some(function (m) { return m.area === a; }); })).concat(MINUTAS.map(function (m) { return m.area; }).filter(function (a, i, l) { return MIN_AREAS.indexOf(a) < 0 && l.indexOf(a) === i; }));
   var h = '<div class="head"><div><h1>Gerador de minutas</h1><p class="sub">' + MINUTAS.length + ' modelos para estudantes e profissionais. Preencha os campos e obtenha a peça estruturada, pronta a rever, copiar ou descarregar em Word.</p></div></div>';
@@ -7654,6 +7654,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-minutas3', data: '2026-12-11', tit: 'Quinze minutas novas: administrativo, fiscal, execução e medidas de coação', txt: 'Petição de impugnação de ato administrativo, suspensão de eficácia, intimação para proteção de direitos, liberdades e garantias e pronúncia em audiência prévia; reclamação graciosa, impugnação judicial tributária, oposição à execução fiscal e dispensa de garantia; oposição à penhora, embargos de terceiro e oposição à injunção; habeas corpus, apresentação imediata do detido, revogação ou substituição de medida de coação e intervenção hierárquica.' },
+  { id: 'n-reforco-treino', data: '2026-12-11', tit: 'Mais casos e mais treino nas cadeiras com menos material', txt: 'Vinte e oito casos práticos novos com resolução-modelo em Insolvência, Contratos em especial, Consumo, Filosofia do Direito, Registos e Notariado, Constitucional, Banca e Seguros, Processo do Trabalho e Processo Administrativo. Quatro geradores de casos novos: detenção e medidas de coação, impugnação de atos administrativos, penhora de vencimento e deliberações sociais. E 28 perguntas para os temas que tinham apenas uma ou duas.' },
+  { id: 'n-treino', data: '2026-12-11', tit: 'Treino como no exame real', txt: 'Frequências simuladas pelo estilo do professor (com ou sem consulta de legislação, tempo contado), grelhas de correção com os critérios de cada cadeira, casos gerados que nunca se repetem, hipóteses em três atos, consultas no escritório, reescrita de respostas fracas, verdadeiro ou falso de pormenor e revisão do dia com repetição espaçada.' },
   { id: 'n-mat-final', data: '2026-12-11', tit: 'Matéria aprofundada concluída em todas as disciplinas', txt: 'Filosofia do Direito (11 temas), História do Direito (7), Direito Romano (7), Economia Política (7), Ciência Política (7), Direito Internacional Público (7), Processo do Trabalho (8) e Direito da União Europeia (8) têm agora explicação aprofundada. Com isto, toda a Matéria explicada do LEXDESK passa a ter controvérsias, hipóteses resolvidas por nível, método e síntese. Mais 36 perguntas de treino.' },
     { id: 'n-mat-consbanc', data: '2026-12-10', tit: 'Matéria aprofundada: Direito do Consumo e Banca e Seguros', txt: 'Os 10 temas de Direito do Consumo e os 11 de Banca e Seguros têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método e síntese. Mais 16 perguntas de treino.' },
     { id: 'n-mat-rndpa', data: '2026-12-10', tit: 'Matéria aprofundada: Registos e Notariado e Processo Administrativo', txt: 'Os 14 temas de Registos e Notariado e os 10 de Direito Processual Administrativo têm agora explicação aprofundada, com controvérsias, hipóteses resolvidas por nível, método e síntese. Mais 16 perguntas de treino.' },
@@ -9193,6 +9196,772 @@ if (_contaMenuSil) A['conta-menu'] = function () {
 };
 var _renderSideSil = renderSide;
 renderSide = function () { silencioAplicar(); document.body.classList.toggle('vini', S.view === 'painel'); return _renderSideSil.apply(this, arguments); };
+
+/* ---------- TREINO (1): revisão espaçada das questões e verdadeiro ou falso de pormenor ---------- */
+
+/* ===== 1. Registo de respostas: as questões deixadas em branco não contam para a revisão ===== */
+finishExam = function () {
+  var e = S.exam; if (!e) return;
+  var answers = e.ids.map(function (id) { return { id: id, sel: e.ans[id] == null ? null : e.ans[id], ok: e.ans[id] === QMAP[id].a }; });
+  var correct = answers.filter(function (a) { return a.ok; }).length;
+  var res = { id: uid('at'), kind: 'attempt', discLabel: e.label, mode: e.mode, total: e.ids.length, correct: correct, ms: Date.now() - e.t0, answers: answers.map(function (a) { var r = { id: a.id, ok: a.ok }; if (a.sel == null) r.nr = 1; return r; }) };
+  S.examResult = { ord: e.ord, answers: answers, correct: correct, total: e.ids.length, ms: res.ms, label: e.label };
+  S.exam = null; clearInterval(timerT);
+  Store.put(res); render(); window.scrollTo(0, 0);
+};
+
+/* ===== 2. Repetição espaçada: cada acerto afasta a questão; cada erro trá-la de volta no próprio dia ===== */
+var SR_INT = [1, 3, 7, 14, 30, 60, 120];
+function srDia(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+function srBase(id) { var q = QMAP[id]; if (!q) return null; return q.src && QMAP[q.src] ? q.src : id; }
+function srEstado() {
+  var est = {};
+  Store.all('attempt').slice().sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); }).forEach(function (a) {
+    (a.answers || []).forEach(function (r) {
+      if (r.nr) return;
+      var b = srBase(r.id); if (!b) return;
+      var t = a.createdAt || Date.now(), e = est[b] || (est[b] = { n: 0, vezes: 0 });
+      e.vezes++;
+      if (r.ok) { e.n++; e.prox = srDia(t) + SR_INT[Math.min(e.n - 1, SR_INT.length - 1)] * 864e5; }
+      else { e.n = 0; e.prox = t; }
+      e.ok = !!r.ok; e.ult = t;
+    });
+  });
+  return est;
+}
+function srDevidas(disc, est) {
+  est = est || srEstado(); var agora = Date.now();
+  return Object.keys(est).filter(function (id) { return est[id].prox <= agora && QMAP[id] && (!disc || disc === 'todas' || QMAP[id].d === disc); })
+    .sort(function (a, b) { return (est[a].ok ? 1 : 0) - (est[b].ok ? 1 : 0) || est[a].prox - est[b].prox; });
+}
+function srResumo(disc) {
+  var est = srEstado(), dev = srDevidas(disc, est), amanha = srDia(Date.now()) + 2 * 864e5;
+  var falh = dev.filter(function (id) { return !est[id].ok; }).length;
+  var prox = Object.keys(est).filter(function (id) { return est[id].prox > Date.now() && est[id].prox < amanha && QMAP[id] && (!disc || disc === 'todas' || QMAP[id].d === disc); }).length;
+  var acomp = Object.keys(est).filter(function (id) { return QMAP[id] && (!disc || disc === 'todas' || QMAP[id].d === disc); }).length;
+  return { dev: dev, falh: falh, interv: dev.length - falh, amanha: prox, acomp: acomp };
+}
+function srCartao(disc) {
+  var r = srResumo(disc);
+  var txt = r.dev.length ? '<b>' + plural(r.dev.length, 'questão para rever hoje', 'questões para rever hoje') + '</b><span>' + [r.falh ? plural(r.falh, 'que errou', 'que errou') : '', r.interv ? plural(r.interv, 'cujo intervalo terminou', 'cujo intervalo terminou') : ''].filter(Boolean).join(' · ') + '</span>'
+    : r.acomp ? '<b>Está em dia</b><span>' + (r.amanha ? plural(r.amanha, 'questão volta amanhã', 'questões voltam amanhã') : 'Nenhuma questão volta amanhã') + ' · ' + plural(r.acomp, 'questão acompanhada', 'questões acompanhadas') + '</span>'
+      : '<b>Ainda sem revisões</b><span>Responda a algumas questões: as que errar voltam hoje e as que acertar voltam cada vez mais tarde.</span>';
+  return '<section class="card tr-sr"><div class="tr-sr-l"><span class="eyebrow">Revisão do dia</span>' + txt + '<span class="tr-nota">Intervalos depois de cada acerto: 1, 3, 7, 14, 30, 60 e 120 dias. Um erro trá-la de volta no próprio dia.</span></div>' +
+    '<div class="row"><button class="btn wine" data-a="sr-rever"' + (r.dev.length ? '' : ' disabled') + '>Rever agora' + (r.dev.length > 20 ? ' (20)' : '') + '</button></div></section>';
+}
+A['sr-rever'] = function () {
+  var d = (S.examCfg && S.examCfg.disc) || 'todas', ids = srDevidas(d).slice(0, 20);
+  if (!ids.length) { toast('Não há questões para rever hoje. Volte amanhã ou faça uma simulação nova.'); return; }
+  S.view = 'exames'; S.exr = null; startExam(ids, 'Revisão do dia');
+};
+
+/* ===== 3. Verdadeiro ou falso de pormenor: a afirmação certa com um único pormenor alterado ===== */
+var DET_NUM = { 'um': 1, 'uma': 1, 'dois': 2, 'duas': 2, 'três': 3, 'quatro': 4, 'cinco': 5, 'seis': 6, 'oito': 8, 'dez': 10, 'doze': 12, 'quinze': 15, 'vinte': 20, 'trinta': 30, 'sessenta': 60, 'noventa': 90 };
+var DET_ALT = { dias: [3, 5, 8, 10, 15, 20, 30, 60, 90, 120], meses: [1, 2, 3, 6, 12, 18], anos: [1, 2, 3, 4, 5, 8, 10, 15, 20], horas: [24, 48, 72], semanas: [1, 2, 3, 4] };
+var DET_TROCAS = [
+  [/\bdois terços\b/i, ['metade', 'três quartos']], [/\buma terça parte\b/i, ['metade', 'um quarto']], [/\bum terço\b/i, ['metade', 'um quarto']], [/\bmetade\b/i, ['dois terços', 'um terço']], [/\bum quarto\b/i, ['um terço', 'metade']],
+  [/\bmaioria absoluta\b/i, ['maioria de dois terços', 'maioria simples']], [/\bmaioria de dois terços\b/i, ['maioria absoluta', 'maioria de três quintos']],
+  [/\banulável\b/i, ['nulo']], [/\bnulo\b/i, ['anulável']], [/\bnula\b/i, ['anulável']],
+  [/\bTribunal da Relação\b/, ['Supremo Tribunal de Justiça']], [/\bSupremo Tribunal de Justiça\b/, ['Tribunal da Relação']]
+];
+var DET_QUANT = /(pelo menos|até|no máximo|mais de|menos de|superior|inferior|mínimo|máximo|exced|ultrapass|entre|ou mais|ou menos|cerca de)\s*(a\s+)?$/i;
+function detMutar(frase, h) {
+  var cand = [];
+  var rx = /\b(\d{1,3}|um|uma|dois|duas|três|quatro|cinco|seis|oito|dez|doze|quinze|vinte|trinta|sessenta|noventa)\s+(dias(?: úteis)?|meses|mês|anos|ano|horas|semanas)\b/gi, m;
+  while ((m = rx.exec(frase))) {
+    var antes = frase.slice(Math.max(0, m.index - 24), m.index);
+    if (DET_QUANT.test(antes)) continue;
+    var n = /^\d/.test(m[1]) ? +m[1] : DET_NUM[m[1].toLowerCase()]; if (!n) continue;
+    var un = m[2].toLowerCase(), k = /^dia/.test(un) ? 'dias' : /^m/.test(un) ? 'meses' : /^ano/.test(un) ? 'anos' : /^hor/.test(un) ? 'horas' : 'semanas';
+    var alts = DET_ALT[k].filter(function (x) { return x !== n && frase.indexOf(String(x)) < 0; }); if (!alts.length) continue;
+    var novo = alts[(h + m.index) % alts.length], plu = novo === 1 ? { dias: 'dia', meses: 'mês', anos: 'ano', horas: 'hora', semanas: 'semana' }[k] : (k === 'dias' && /úteis/.test(un) ? 'dias úteis' : k);
+    cand.push({ de: m[0], para: novo + ' ' + plu, i: m.index });
+  }
+  DET_TROCAS.forEach(function (t) { var mm = frase.match(t[0]); if (mm && !cand.some(function (c) { return c.i === mm.index; })) { if (/\bnul[oa]\b/i.test(frase) && /\banulável\b/i.test(frase)) return; cand.push({ de: mm[0], para: t[1][h % t[1].length], i: mm.index }); } });
+  if (!cand.length) return null;
+  var c = cand[h % cand.length];
+  if ((frase.split(c.de).length - 1) !== 1) return null;
+  var out = frase.replace(c.de, c.para);
+  if (/^[A-ZÁÉÍÓÚ]/.test(c.de) === false && c.i === 0) out = out.charAt(0).toUpperCase() + out.slice(1);
+  return { txt: out, de: c.de, para: c.para };
+}
+var QDET = [], QDET_DE = {};
+function detGerar() {
+  if (QDET.length) return;
+  QUESTOES.forEach(function (q) {
+    if (!vfElegivel(q)) return;
+    var base = String(q.q).trim().replace(/\s*:$/, ''), certa = vfFrase(base, q.o[q.a]);
+    var mu = detMutar(certa, vfHash(q.id)); if (!mu) return;
+    var v = { id: 'det:' + q.id + ':v', d: q.d, t: q.t, vf: 1, det: 1, src: q.id, q: certa, o: ['Verdadeiro', 'Falso'], a: 0, e: q.e };
+    var f = { id: 'det:' + q.id + ':f', d: q.d, t: q.t, vf: 1, det: 1, src: q.id, q: mu.txt, o: ['Verdadeiro', 'Falso'], a: 1, e: 'O pormenor errado é «' + mu.para + '»: o correto é «' + mu.de + '». A afirmação certa seria: «' + certa + '» ' + q.e };
+    [v, f].forEach(function (x) { QDET.push(x); QMAP[x.id] = x; });
+    QDET_DE[q.id] = [v.id, f.id];
+  });
+}
+detGerar();
+
+var _estPoolDet = estPool;
+estPool = function (c) {
+  if (c && c.fmt === 'det') {
+    var l = _estPoolDet(Object.assign({}, c, { fmt: 'mc' }));
+    return l.filter(function (q) { return QDET_DE[q.id]; }).map(function (q) { return QMAP[QDET_DE[q.id][Math.random() < 0.45 ? 0 : 1]]; });
+  }
+  var r = _estPoolDet(c);
+  if (c && c.fmt === 'misto') r = r.map(function (q) { var b = q.src || q.id; return QDET_DE[b] && Math.random() < 0.25 ? QMAP[QDET_DE[b][Math.random() < 0.45 ? 0 : 1]] : q; });
+  return r;
+};
+
+var _vExamesSetupTR = vExamesSetup;
+vExamesSetup = function () {
+  var c = S.examCfg, h = _vExamesSetupTR();
+  if (S.exr) return h;
+  var base = _estPoolDet(Object.assign({}, c, { fmt: 'mc' }));
+  var nd = base.filter(function (q) { return QDET_DE[q.id]; }).length;
+  var bt = '<button class="' + (c.fmt === 'det' ? 'on' : '') + '" data-a="cfg-fmt" data-id="det">Verdadeiro ou falso: pormenores <span class="ex-n">' + nd + '</span></button>';
+  h = h.replace(/<button class="[^"]*" data-a="cfg-fmt" data-id="misto">/, bt + '$&');
+  if (c.fmt === 'det') h = h.replace(/<span class="ex-dif-nota">No verdadeiro ou falso[^<]*<\/span>/, '<span class="ex-dif-nota">Cada afirmação parte de uma regra certa. Algumas foram alteradas num único pormenor (um prazo, uma maioria, uma consequência ou o tribunal competente): leia com atenção antes de responder.</span>');
+  var i = h.indexOf('<section class="est-ds"');
+  if (i > 0) h = h.slice(0, i) + srCartao(c.disc) + trAtalhos() + h.slice(i);
+  return h;
+};
+var _vExameTR = vExame;
+vExame = function () {
+  var e = S.exam, q = e && QMAP[e.ids[e.i]], h = _vExameTR();
+  if (q && q.det) h = h.replace('<span class="chip ex-vf-chip" style="align-self:flex-start">Verdadeiro ou falso</span>', '<span class="chip ex-vf-chip" style="align-self:flex-start">Verdadeiro ou falso · atenção ao pormenor</span>');
+  return h;
+};
+
+/* ===== 4. Atalhos de treino no simulador ===== */
+function trAtalhos() {
+  var it = [
+    ['tr-freq', 'Frequência simulada', 'Escolha o estilo do exame, a duração e se há consulta de legislação. Resolve por escrito e corrige com a grelha da cadeira.'],
+    ['tr-gerados', 'Casos gerados', 'Casos sempre diferentes, criados a partir de regras: nomes, datas, valores e circunstâncias mudam a cada vez.'],
+    ['tr-atos', 'Hipótese em três atos', 'O caso evolui: cada ato traz factos novos e obriga a rever a resposta anterior.'],
+    ['tr-escritorio', 'Consulta no escritório', 'Um cliente expõe o problema: decida a estratégia, os prazos e as provas a reunir.'],
+    ['tr-reescrever', 'Reescrever uma resposta', 'Uma resolução fraca, com erros típicos: reescreva-a e compare com a versão-modelo.']
+  ];
+  return '<section class="tr-at" aria-label="Formas de treino">' + it.map(function (x) { return '<button class="card tr-at-b" data-a="' + x[0] + '"><b>' + x[1] + '</b><span>' + x[2] + '</span></button>'; }).join('') + '</section>';
+}
+
+/* ---------- TREINO (2): grelhas de correção adequadas aos critérios de cada cadeira ---------- */
+/* Cada grelha soma 20 valores. Em cada critério, o estudante assinala se a resposta está completa, parcial ou ausente. */
+var GRELHAS = {
+  penal: { nome: 'Direito Penal', itens: [
+    ['Factos relevantes e enquadramento do problema', 1], ['Tipicidade objetiva: tipo legal e elementos do crime', 4], ['Tipicidade subjetiva: dolo ou negligência', 2],
+    ['Ilicitude e causas de justificação', 2], ['Culpa e causas de exclusão ou de desculpa', 2], ['Formas do crime: tentativa, comparticipação e concurso', 3],
+    ['Consequências: agravações, qualificações e pena aplicável', 3], ['Natureza do crime e exercício do procedimento (queixa, acusação)', 2], ['Conclusão fundamentada', 1]] },
+  procpenal: { nome: 'Processo Penal', itens: [
+    ['Identificação da fase processual e do problema', 2], ['Sujeitos processuais e competência', 3], ['Meios de prova e proibições de prova', 4],
+    ['Medidas de coação e de garantia patrimonial', 3], ['Atos, prazos e nulidades', 3], ['Meios de reação: requerimentos e recursos', 3], ['Conclusão fundamentada', 2]] },
+  proccivil: { nome: 'Processo Civil', itens: [
+    ['Pressupostos processuais: competência, personalidade, capacidade, legitimidade e interesse', 4], ['Forma de processo e tramitação aplicável', 3],
+    ['Articulados, ónus de alegação e de prova', 3], ['Prazos e respetiva contagem', 3], ['Meio processual ou decisão adequada', 4], ['Indicação das normas aplicáveis', 2], ['Conclusão', 1]] },
+  procexec: { nome: 'Processo Executivo', itens: [
+    ['Título executivo e requisitos da obrigação exequenda', 4], ['Competência, legitimidade e forma do processo', 3], ['Penhora: bens penhoráveis e limites', 4],
+    ['Meios de defesa: oposição à execução e à penhora, embargos de terceiro', 4], ['Prazos e tramitação', 2], ['Indicação das normas aplicáveis', 2], ['Conclusão', 1]] },
+  pj: { nome: 'Prática Judiciária', itens: [
+    ['Identificação do problema do cliente e do objetivo processual', 3], ['Escolha do meio processual e do tribunal competente', 4], ['Requisitos formais da peça', 4],
+    ['Prazos e sua contagem', 3], ['Prova a oferecer e documentos a juntar', 3], ['Fundamentação de direito', 2], ['Clareza e conclusão', 1]] },
+  civil: { nome: 'Direito Civil', itens: [
+    ['Qualificação jurídica da situação ou do negócio', 4], ['Requisitos de validade e de eficácia', 4], ['Efeitos e regime jurídico aplicável', 4],
+    ['Incumprimento, vícios e respetivas consequências', 4], ['Meios de tutela e prazos', 2], ['Conclusão fundamentada', 2]] },
+  reais: { nome: 'Direitos Reais', itens: [
+    ['Qualificação do direito real ou da posse em causa', 4], ['Modo de constituição ou de aquisição', 4], ['Conteúdo, limites e conflitos de direitos', 4],
+    ['Registo e oponibilidade a terceiros', 3], ['Meios de defesa (possessórios e petitórios)', 3], ['Conclusão fundamentada', 2]] },
+  familia: { nome: 'Família e Sucessões', itens: [
+    ['Qualificação: relação familiar, regime de bens ou fenómeno sucessório', 3], ['Normas aplicáveis', 3], ['Determinação dos sucessíveis ou dos efeitos pessoais e patrimoniais', 5],
+    ['Cálculos: legítima, quota disponível, quinhões e partilha', 5], ['Meios e prazos', 2], ['Conclusão fundamentada', 2]] },
+  publico: { nome: 'Direito Público', itens: [
+    ['Identificação do ato ou da norma e do órgão autor', 3], ['Competência, forma e procedimento', 4], ['Conformidade material: princípios e direitos fundamentais', 5],
+    ['Vícios e consequências (invalidade)', 3], ['Meios de reação e prazos', 3], ['Conclusão fundamentada', 2]] },
+  constitucional: { nome: 'Direito Constitucional', itens: [
+    ['Identificação do problema constitucional e das normas em causa', 3], ['Competência e procedimento (reserva de lei, forma do ato)', 4], ['Direitos fundamentais e restrições: proporcionalidade', 5],
+    ['Princípios estruturantes do Estado de direito', 3], ['Fiscalização da constitucionalidade: tipo, legitimidade e efeitos', 3], ['Conclusão fundamentada', 2]] },
+  fiscal: { nome: 'Direito Fiscal', itens: [
+    ['Relação jurídica tributária: facto tributário e sujeitos', 3], ['Princípios constitucionais e legalidade tributária', 3], ['Liquidação, caducidade e prescrição', 4],
+    ['Garantias do contribuinte e procedimento', 3], ['Meio de reação adequado e prazo', 5], ['Conclusão fundamentada', 2]] },
+  procadm: { nome: 'Processo Administrativo', itens: [
+    ['Jurisdição e competência do tribunal', 3], ['Pressupostos processuais: legitimidade, impugnabilidade, interesse', 4], ['Meio processual adequado', 5],
+    ['Prazos e contagem', 3], ['Tutela cautelar', 3], ['Conclusão fundamentada', 2]] },
+  trabalho: { nome: 'Direito do Trabalho', itens: [
+    ['Qualificação do contrato e da relação laboral', 3], ['Normas do Código do Trabalho aplicáveis', 3], ['Direitos e deveres das partes', 4],
+    ['Procedimento e prazos', 4], ['Consequências: ilicitude, indemnizações e cálculos', 4], ['Conclusão fundamentada', 2]] },
+  proctrab: { nome: 'Processo do Trabalho', itens: [
+    ['Competência e forma de processo', 4], ['Prazos processuais e substantivos', 4], ['Tramitação e articulados', 4],
+    ['Procedimentos cautelares e recursos', 4], ['Indicação das normas aplicáveis', 2], ['Conclusão', 2]] },
+  comercial: { nome: 'Direito Comercial', itens: [
+    ['Qualificação: ato de comércio, tipo de sociedade ou contrato', 4], ['Normas aplicáveis (CCom, CSC, CIRE, RGICSF)', 3], ['Órgãos, sócios ou sujeitos e respetivas competências', 3],
+    ['Responsabilidade e efeitos', 4], ['Meios de tutela e prazos', 4], ['Conclusão fundamentada', 2]] },
+  dipr: { nome: 'Direito Internacional Privado', itens: [
+    ['Qualificação e regra de conflitos aplicável', 5], ['Elemento de conexão e sua concretização', 3], ['Reenvio e limites (ordem pública, fraude à lei)', 4],
+    ['Competência internacional e reconhecimento de decisões', 4], ['Fundamentação (CC e regulamentos europeus)', 2], ['Conclusão', 2]] },
+  ue: { nome: 'Direito da União Europeia', itens: [
+    ['Fonte de direito aplicável', 3], ['Competência e base jurídica da União', 3], ['Princípios: primado, efeito direto, interpretação conforme', 5],
+    ['Meio contencioso adequado e legitimidade', 5], ['Fundamentação (TUE, TFUE, Carta, jurisprudência)', 2], ['Conclusão', 2]] },
+  dip: { nome: 'Direito Internacional Público', itens: [
+    ['Fontes e sujeitos envolvidos', 4], ['Norma internacional aplicável e sua interpretação', 4], ['Licitude, responsabilidade e circunstâncias de exclusão', 5],
+    ['Meios de resolução de litígios', 3], ['Fundamentação', 2], ['Conclusão', 2]] },
+  registos: { nome: 'Registos e Notariado', itens: [
+    ['Ato e documento exigidos', 4], ['Requisitos formais do instrumento', 4], ['Legitimação e trato sucessivo', 4],
+    ['Efeitos do registo e oponibilidade', 4], ['Vícios e sanação', 2], ['Conclusão', 2]] },
+  teorico: { nome: 'Cadeiras teóricas', itens: [
+    ['Compreensão e delimitação da pergunta', 3], ['Rigor conceptual', 5], ['Fundamentação: correntes, autores, normas ou factos históricos', 4],
+    ['Exemplos e aplicação', 3], ['Espírito crítico e tomada de posição', 3], ['Estrutura e clareza', 2]] },
+  teorica: { nome: 'Pergunta teórica', itens: [
+    ['Delimitação do tema', 3], ['Conceitos rigorosos', 5], ['Regime jurídico e normas', 5], ['Doutrina, jurisprudência ou controvérsias', 3], ['Exemplos práticos', 2], ['Estrutura e clareza', 2]] },
+  consulta: { nome: 'Consulta no escritório', itens: [
+    ['Identificação do problema do cliente', 4], ['Enquadramento legal', 4], ['Estratégia: meio a usar e alternativas', 5], ['Prazos e urgência', 4], ['Provas e documentos a reunir', 3]] }
+};
+var GRELHA_DISC = { pen: 'penal', pp: 'procpenal', pc: 'proccivil', pex: 'procexec', pj: 'pj', tgdc: 'civil', obr: 'civil', ce: 'civil', cons: 'civil', civ: 'civil', reais: 'reais', fam: 'familia',
+  adm: 'publico', con: 'constitucional', fisc: 'fiscal', dpa: 'procadm', trab: 'trabalho', ptrab: 'proctrab', com: 'comercial', ins: 'comercial', banc: 'comercial',
+  dipr: 'dipr', ue: 'ue', dip: 'dip', rn: 'registos', ied: 'teorico', fil: 'teorico', hd: 'teorico', rom: 'teorico', econ: 'teorico', cp: 'teorico' };
+function grelhaDe(d, tipo) {
+  if (tipo === 'consulta') return GRELHAS.consulta;
+  var k = GRELHA_DISC[d] || 'civil';
+  if (tipo === 'teorica' && GRELHAS[k] !== GRELHAS.teorico) return GRELHAS.teorica;
+  return GRELHAS[k];
+}
+var GR_NIV = [['c', 'Completo', 1], ['p', 'Parcial', 0.5], ['a', 'Ausente', 0]];
+function grelhaNota(g, marcas) {
+  var tot = 0, feitos = 0; g.itens.forEach(function (it, i) { var m = marcas && marcas[i]; if (m) feitos++; var n = GR_NIV.filter(function (x) { return x[0] === m; })[0]; if (n) tot += it[1] * n[2]; });
+  return { nota: Math.round(tot * 2) / 2, feitos: feitos, n: g.itens.length };
+}
+/* ctx identifica onde guardar: 'cs:<caso>', 'exr:<exame>:<resposta>', 'gen:<registo>:<pergunta>' */
+function grelhaMarcas(ctx) {
+  var p = ctx.split(':');
+  if (p[0] === 'cs') return ((Store.get('cs_' + p[1]) || {}).grelha) || {};
+  if (p[0] === 'exr') return (((Store.get(p[1]) || {}).grelha || {})[p[2]]) || {};
+  if (p[0] === 'gen') return (((S.gen && S.gen.grelha) || {})[p[2]]) || {};
+  return {};
+}
+function grelhaGuardar(ctx, i, nv) {
+  var p = ctx.split(':');
+  if (p[0] === 'cs') { var c = clone(Store.get('cs_' + p[1]) || { id: 'cs_' + p[1], kind: 'case' }); c.grelha = c.grelha || {}; if (c.grelha[i] === nv) delete c.grelha[i]; else c.grelha[i] = nv; Store.put(c); return; }
+  if (p[0] === 'exr') { var x = clone(Store.get(p[1])); if (!x) return; x.grelha = x.grelha || {}; var g = x.grelha[p[2]] = x.grelha[p[2]] || {}; if (g[i] === nv) delete g[i]; else g[i] = nv; Store.put(x); return; }
+  if (p[0] === 'gen' && S.gen) { S.gen.grelha = S.gen.grelha || {}; var m = S.gen.grelha[p[2]] = S.gen.grelha[p[2]] || {}; if (m[i] === nv) delete m[i]; else m[i] = nv; genGuardarRegisto(); }
+}
+function grelhaHtml(g, ctx, sugest) {
+  var m = grelhaMarcas(ctx), r = grelhaNota(g, m);
+  return '<div class="gr"><div class="gr-top"><span class="eyebrow">Grelha de correção · ' + esc(g.nome) + '</span><span class="gr-nota"><b>' + String(r.nota).replace('.', ',') + '</b> / 20' + (r.feitos < r.n ? ' <small>(' + r.feitos + ' de ' + r.n + ' critérios avaliados)</small>' : '') + '</span></div>' +
+    '<p class="gr-aj">Compare a sua resposta com a resolução-modelo e assinale, em cada critério, se a sua resposta está completa, parcial ou ausente.</p>' +
+    (sugest && sugest.length ? '<div class="gr-sug"><span>Elementos-chave na sua resposta:</span> ' + sugest.map(function (s) { return '<span class="chip ' + (s[1] ? 'ok' : 'gray') + '">' + (s[1] ? '✓ ' : '✗ ') + esc(s[0]) + '</span>'; }).join(' ') + '</div>' : '') +
+    '<div class="gr-l">' + g.itens.map(function (it, i) {
+      return '<div class="gr-i"><span class="gr-c"><b>' + esc(it[0]) + '</b><small>' + String(it[1]).replace('.', ',') + ' val.</small></span><span class="gr-b" role="group" aria-label="' + esc(it[0]) + '">' + GR_NIV.map(function (n) {
+        return '<button class="' + (m[i] === n[0] ? 'on gr-n' + n[0] : '') + '" data-a="gr-marca" data-id="' + esc(ctx) + '|' + i + '|' + n[0] + '" aria-pressed="' + (m[i] === n[0]) + '">' + n[1] + '</button>';
+      }).join('') + '</span></div>';
+    }).join('') + '</div></div>';
+}
+A['gr-marca'] = function (el) { var p = el.dataset.id.split('|'); grelhaGuardar(p[0], +p[1], p[2]); render(); };
+
+/* Elementos-chave detetados num texto, a partir das normas e conceitos de uma resolução-modelo */
+function grelhaChaves(txt, modeloTxt, d) {
+  var out = [], vis = {};
+  exRefs(modeloTxt).forEach(function (r) { var p = r.split('|'), lbl = 'art. ' + p[1] + '.º ' + exDo(p[0]) + ' ' + exSigla(p[0]); if (vis[lbl]) return; vis[lbl] = 1; out.push({ lbl: lbl, alt: [p[1] + '.º', 'artigo ' + p[1]] }); });
+  try { exGlossario(modeloTxt, d).filter(function (g) { return g[0].length >= 10 || /\s/.test(g[0]); }).slice(0, 4).forEach(function (g) { if (vis[g[0]]) return; vis[g[0]] = 1; out.push({ lbl: g[0], alt: [g[0]].concat(g[4] || []) }); }); } catch (e) { }
+  return out.slice(0, 8).map(function (c) { return [c.lbl, !!txt && exrCobre(txt, c)]; });
+}
+
+/* ===== Casos práticos: grelha depois de ver os tópicos de correção ===== */
+var _vCasoGR = vCaso;
+vCaso = function () {
+  var h = _vCasoGR(), c = CASOS.filter(function (x) { return x.id === S.caseId; })[0]; if (!c) return h;
+  var st = Store.get('cs_' + c.id) || {}, show = S.caseShow[c.id] || st.done;
+  if (!show) return h;
+  var draft = S.caseDraft[c.id] != null ? S.caseDraft[c.id] : (st.texto || '');
+  var mod = (typeof CASOS_MODELO !== 'undefined' && CASOS_MODELO[c.id]) || [], modTxt = c.topicos.join(' ') + ' ' + [].concat.apply([], mod.map ? mod.map(function (x) { return x && x.join ? x : [String(x || '')]; }) : []).join(' ');
+  return h + '<section class="card">' + grelhaHtml(grelhaDe(c.d, 'pratica'), 'cs:' + c.id, grelhaChaves(draft, modTxt, c.d)) + '</section>';
+};
+
+/* ===== Exames escritos (exame real e frequência simulada): grelha por resposta ===== */
+var _exrVistaCorrecaoGR = exrVistaCorrecao;
+exrVistaCorrecao = function (x) {
+  var h = _exrVistaCorrecaoGR(x), rs = exrRespostas(x.modelo), n = 0, tot = 0, max = 0, todas = true, aberto = false;
+  var blocos = rs.map(function (r) {
+    n++; if (r.it.tipo === 'multipla') return '';
+    var g = grelhaDe(x.modelo.disc, r.it.tipo === 'teorica' ? 'teorica' : 'pratica'), marc = ((x.grelha || {})[r.k]) || {}, gn = grelhaNota(g, marc), cot = r.cot || 0;
+    if (gn.feitos < gn.n) todas = false;
+    tot += cot * gn.nota / 20; max += cot;
+    var ch = (x.correcao && x.correcao.det && x.correcao.det[r.k] && x.correcao.det[r.k].ch) || [];
+    var enun = r.it.tipo === 'pratica' ? r.sub.enun : r.it.enun;
+    return '<details class="card gr-det"' + (!aberto && (aberto = true) ? ' open' : '') + '><summary><b>' + n + '.</b> ' + esc(String(enun).slice(0, 140)) + (String(enun).length > 140 ? '…' : '') + ' <span class="exr-cot">(' + String(cot).replace('.', ',') + ' val.)</span>' + (gn.feitos ? ' <span class="chip wine">' + String(Math.round(cot * gn.nota / 20 * 10) / 10).replace('.', ',') + ' val.</span>' : '') + '</summary>' +
+      grelhaHtml(g, 'exr:' + x.id + ':' + r.k, ch) + '</details>';
+  }).join('');
+  var mult = rs.filter(function (r) { return r.it.tipo === 'multipla'; }), mtot = 0, mmax = 0;
+  mult.forEach(function (r) { mmax += r.cot || 0; if (x.correcao && x.correcao.det[r.k] && x.correcao.det[r.k].pct) mtot += r.cot || 0; });
+  var notaG = Math.round((tot + mtot) * 2) / 2;
+  return h + '<section class="gr-sec"><div class="head"><div><h2>Correção pela grelha da cadeira</h2><p class="sub">Critérios de ' + esc(grelhaDe(x.modelo.disc, 'pratica').nome) + '. Avalie cada resposta com honestidade; a nota é calculada a partir das cotações.</p></div><div class="est-tot"><b>' + String(notaG).replace('.', ',') + '</b><span>' + (todas ? 'nota pela grelha' : 'nota parcial: faltam critérios por avaliar') + ' · máx. ' + String(Math.round((max + mmax) * 2) / 2).replace('.', ',') + '</span></div></div>' + blocos + '</section>';
+};
+
+/* ---------- TREINO (3): casos gerados, hipóteses em três atos, consulta no escritório e reescrita ---------- */
+/* Cada caso nasce de uma semente: nomes, datas, valores e circunstâncias mudam, e a solução é calculada a partir das regras. */
+
+/* ===== utilitários ===== */
+function tgRng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+function tgPick(r, l) { return l[Math.floor(r() * l.length)]; }
+function tgInt(r, a, b) { return a + Math.floor(r() * (b - a + 1)); }
+var TG_H = ['Rui Valadares', 'Tiago Meireles', 'Duarte Fontinha', 'Nuno Carrapatoso', 'Hugo Varzim', 'Bruno Lameirinhas', 'Afonso Pestana', 'Vasco Trindade', 'Gonçalo Arnaut', 'Miguel Sardoal'];
+var TG_M = ['Inês Campelo', 'Marta Beirão', 'Sofia Alvarenga', 'Joana Taveira', 'Carla Montenegro', 'Rita Saldanha', 'Leonor Vilarinho', 'Beatriz Coutada', 'Patrícia Frazão', 'Teresa Gouveia'];
+var TG_EMP = ['Têxteis Ribamar, Lda.', 'Metalúrgica do Côa, S.A.', 'Padaria Cinco Fornos, Lda.', 'Logística Atlântida, S.A.', 'Gráfica Monte Branco, Lda.'];
+var TG_CID = ['Braga', 'Viseu', 'Coimbra', 'Leiria', 'Évora', 'Aveiro', 'Guarda', 'Faro', 'Setúbal', 'Vila Real'];
+var TG_MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+var TG_SEM = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+function tgD(y, m, d) { return new Date(y, m, d, 12); }
+function tgAdd(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+function tgAddM(d, n) { var y = d.getFullYear(), m = d.getMonth() + n, ult = new Date(y, m + 1, 0).getDate(); return tgD(y, m, Math.min(d.getDate(), ult)); }
+function tgK(d) { return d.getFullYear() * 10000 + d.getMonth() * 100 + d.getDate(); }
+function tgFmt(d) { return d.getDate() + ' de ' + TG_MES[d.getMonth()] + ' de ' + d.getFullYear(); }
+function tgFmtS(d) { return tgFmt(d) + ' (' + TG_SEM[d.getDay()] + ')'; }
+function tgDias(a, b) { return Math.round((srDia(b.getTime()) - srDia(a.getTime())) / 864e5); }
+function tgPascoa(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mes = Math.floor((h + l - 7 * m + 114) / 31), dia = ((h + l - 7 * m + 114) % 31) + 1; return tgD(y, mes - 1, dia); }
+function tgFeriado(d) {
+  var md = (d.getMonth() + 1) * 100 + d.getDate();
+  if ([101, 425, 501, 610, 815, 1005, 1101, 1201, 1208, 1225].indexOf(md) >= 0) return true;
+  var p = tgPascoa(d.getFullYear()), k = tgK(d);
+  return [tgAdd(p, -2), p, tgAdd(p, 60)].some(function (x) { return tgK(x) === k; });
+}
+function tgUtil(d) { return d.getDay() !== 0 && d.getDay() !== 6 && !tgFeriado(d); }
+function tgFerias(d) { var m = d.getMonth(), dd = d.getDate(), p = tgPascoa(d.getFullYear()), k = tgK(d); return (m === 11 && dd >= 22) || (m === 0 && dd <= 3) || (k >= tgK(tgAdd(p, -7)) && k <= tgK(tgAdd(p, 1))) || (m === 6 && dd >= 16) || m === 7; }
+function tgProxUtil(d) { while (!tgUtil(d)) d = tgAdd(d, 1); return d; }
+function tgEur(v) { var s = String(Math.round(v)), o = ''; while (s.length > 3) { o = ' ' + s.slice(-3) + o; s = s.slice(0, -3); } return s + o + ' €'; }
+function tgGcd(a, b) { return b ? tgGcd(b, a % b) : a; }
+function tgFr(n, d) { var g = tgGcd(n, d); return { n: n / g, d: d / g }; }
+function tgFrMul(a, b) { return tgFr(a.n * b.n, a.d * b.d); }
+function tgFrS(f) { return f.n + '/' + f.d; }
+function tgFrV(f, H) { return tgFrS(f) + ' (' + tgEur(H * f.n / f.d) + ')'; }
+
+/* ===== geradores ===== */
+var GERADORES = {};
+
+/* --- Contrato-promessa e sinal --- */
+GERADORES.promessa = { nome: 'Contrato-promessa e sinal', d: 'obr', fazer: function (r) {
+  var vend = tgPick(r, TG_H), comp = tgPick(r, TG_M), cid = tgPick(r, TG_CID), preco = tgPick(r, [180000, 210000, 240000, 275000, 320000]), sinal = preco * tgPick(r, [0.1, 0.15, 0.2]);
+  var trad = r() < 0.5, valorInc = preco + tgPick(r, [30000, 45000, 60000]), ano = tgPick(r, [2025, 2026]);
+  var factos = 'Em ' + tgFmt(tgD(ano, tgInt(r, 0, 4), tgInt(r, 1, 28))) + ', ' + vend + ' prometeu vender a ' + comp + ' um apartamento (fração autónoma) em ' + cid + ', pelo preço de ' + tgEur(preco) + '. O contrato-promessa foi assinado por ambos, com reconhecimento presencial das assinaturas e certificação da licença de utilização, e ' + comp + ' entregou ' + tgEur(sinal) + ' a título de sinal.' +
+    (trad ? ' Por acordo, ' + comp + ' passou logo a viver no apartamento.' : '') + ' A escritura ficou marcada para seis meses depois.';
+  var a1 = { txt: factos + ' Na véspera da escritura, ' + vend + ' comunicou por escrito que já não queria vender, porque recebera uma proposta melhor. O apartamento, porém, continua em seu nome.', perg: ['Que direitos tem ' + comp + ' perante a recusa definitiva de ' + vend + '?', 'A existência de sinal impede a execução específica?'],
+    res: 'A recusa definitiva e injustificada é incumprimento imputável ao promitente-vendedor. Quem constituiu o sinal pode exigir o dobro do que prestou, ou seja, ' + tgEur(2 * sinal) + ' (art. 442.º do CC (n.º 2)). Em alternativa, pode pedir a execução específica (art. 442.º do CC (n.º 3); art. 830.º do CC). Em regra, o sinal faz presumir que as partes afastaram a execução específica (art. 830.º do CC (n.º 2)); mas tratando-se de promessa de venda de fração autónoma de edifício, abrangida pelo art. 410.º do CC (n.º 3), esse direito não pode ser afastado pelas partes (art. 830.º do CC (n.º 3)). Como o apartamento ainda pertence ao promitente-vendedor, a sentença pode substituir a declaração do faltoso.' };
+  var a2 = trad ? { txt: 'Um mês depois, ' + vend + ' vendeu e entregou o apartamento a um terceiro de boa-fé, que registou a aquisição. A promessa não tinha eficácia real. Um perito avalia agora o apartamento em ' + tgEur(valorInc) + '.', perg: ['A execução específica continua possível?', 'Quanto pode ' + comp + ' exigir, tendo em conta que vivia no apartamento?', 'Que garantia tem esse crédito?'],
+    res: 'Sem eficácia real (art. 413.º do CC), a promessa só vincula as partes: a venda a terceiro torna impossível a execução específica, porque o bem saiu do património do faltoso. Como houve tradição da coisa, ' + comp + ' pode optar, em vez do dobro do sinal (' + tgEur(2 * sinal) + '), pelo valor do apartamento à data do incumprimento menos o preço convencionado, acrescido da restituição do sinal: ' + tgEur(valorInc) + ' − ' + tgEur(preco) + ' + ' + tgEur(sinal) + ' = ' + tgEur(valorInc - preco + sinal) + ' (art. 442.º do CC (n.º 2)). Enquanto teve a tradição, o seu crédito estava garantido por direito de retenção sobre a fração (art. 755.º do CC (n.º 1, al. f))); perdida a detenção a favor do terceiro, resta o crédito indemnizatório.' }
+    : { txt: 'Um mês depois, ' + vend + ' vendeu o apartamento a um terceiro de boa-fé, que registou a aquisição. A promessa não tinha eficácia real.', perg: ['A execução específica continua possível?', 'Quanto pode ' + comp + ' exigir agora?'],
+      res: 'Sem eficácia real (art. 413.º do CC), a promessa não é oponível ao terceiro adquirente: a execução específica tornou-se impossível. ' + comp + ' pode exigir o dobro do sinal, ' + tgEur(2 * sinal) + ' (art. 442.º do CC (n.º 2)). Não houve tradição da coisa, pelo que não há lugar à alternativa do aumento do valor nem a direito de retenção.' };
+  var a3 = { txt: 'Imagine agora o inverso: foi ' + comp + ' quem desistiu do negócio, sem justificação, na véspera da escritura.', perg: ['Que pode fazer ' + vend + ' quanto ao sinal recebido?', 'Pode pedir também uma indemnização pelos prejuízos que diz ter sofrido?'],
+    res: 'Se o incumprimento é imputável a quem constituiu o sinal, o outro contraente pode fazer seu o sinal recebido, ' + tgEur(sinal) + ' (art. 442.º do CC (n.º 2)). Salvo estipulação em contrário, a perda do sinal esgota a indemnização pelo incumprimento (art. 442.º do CC (n.º 4)).' };
+  return { tit: 'Promessa de venda de apartamento em ' + cid, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: comp + ' pode pedir a devolução do sinal, ' + tgEur(sinal) + ', com juros. Não pode pedir a execução específica, porque houve sinal e o art. 830.º do CC afasta-a sempre nesse caso. Se o apartamento for vendido a outra pessoa, pode pedir a anulação dessa venda.',
+      erros: ['Confunde a restituição em singelo com o dobro do sinal (art. 442.º do CC (n.º 2)).', 'Ignora que, nas promessas sobre frações autónomas, a execução específica não pode ser afastada (art. 830.º do CC (n.º 3)).', 'Sem eficácia real, a venda a terceiro é válida e não pode ser anulada pelo promitente-comprador.'] },
+    cli: 'Chamo-me ' + comp + '. Prometeram vender-me um apartamento em ' + cid + ' por ' + tgEur(preco) + ' e eu entreguei ' + tgEur(sinal) + ' de sinal. ' + (trad ? 'Já estou a viver lá. ' : '') + 'Ontem, o vendedor disse-me que já não quer vender, porque tem uma proposta melhor. Ainda não vendeu a ninguém. O que posso fazer?',
+    cliRes: 'Estratégia: interpelar o promitente-vendedor por escrito para cumprir (fixando prazo), e propor ação de execução específica (art. 830.º do CC), urgente se houver risco de venda a terceiro; o registo da ação protege contra alienações posteriores. Alternativa: resolver o contrato e exigir o dobro do sinal, ' + tgEur(2 * sinal) + (trad ? ', ou o aumento do valor, beneficiando do direito de retenção (art. 755.º do CC (n.º 1, al. f)))' : '') + ' (art. 442.º do CC). Provas: contrato-promessa, comprovativo da entrega do sinal, a comunicação escrita da recusa' + (trad ? ', prova da entrega das chaves e da ocupação' : '') + ' e certidão do registo predial atualizada.' };
+} };
+
+/* --- Venda de coisa defeituosa --- */
+GERADORES.venda = { nome: 'Venda de coisa defeituosa', d: 'obr', fazer: function (r) {
+  var vend = tgPick(r, TG_H), comp = tgPick(r, TG_M), preco = tgPick(r, [6500, 8900, 11200, 14500]), coisa = tgPick(r, ['um automóvel usado', 'uma mota usada', 'uma carrinha usada']);
+  var d0 = tgD(tgPick(r, [2025, 2026]), tgInt(r, 0, 11), tgInt(r, 1, 28)), d1, d2, tempo, prazo6;
+  for (var t = 0; t < 30; t++) {
+    d1 = tgAdd(d0, tgInt(r, 15, 210)); d2 = tgAdd(d1, tgInt(r, 4, 50)); prazo6 = tgAddM(d0, 6);
+    var g1 = tgDias(d1, d2), g2 = tgDias(d2, prazo6);
+    if (Math.abs(g1 - 30) > 3 && Math.abs(g2) > 3) break;
+  }
+  var em30 = tgDias(d1, d2) <= 30, em6 = tgK(d2) <= tgK(prazo6), ok = em30 && em6, sabia = r() < 0.5;
+  var factos = 'Em ' + tgFmt(d0) + ', ' + vend + ', particular, vendeu e entregou a ' + comp + ' ' + coisa + ', por ' + tgEur(preco) + ', garantindo que o motor estava em perfeito estado. Em ' + tgFmt(d1) + ', o veículo avariou e uma oficina verificou que o motor tinha uma fissura antiga no bloco. ' + comp + ' enviou carta registada a ' + vend + ' a denunciar o defeito em ' + tgFmt(d2) + '.';
+  var limite = tgFmt(tgAdd(d1, 30)), lim6 = tgFmt(prazo6);
+  var a1 = { txt: factos, perg: ['A denúncia foi feita a tempo?', 'O regime de proteção do consumidor tem aqui aplicação?'],
+    res: 'Trata-se de venda entre particulares: não se aplica o regime de proteção do consumidor, mas o regime da venda de coisas defeituosas do CC. A fissura desvaloriza a coisa e contraria a qualidade assegurada (art. 913.º do CC). O comprador dispõe de 30 dias, contados do conhecimento do defeito, para o denunciar, e nunca para lá de 6 meses sobre a entrega (art. 916.º do CC (n.º 2)). Conhecimento em ' + tgFmt(d1) + ': o limite de 30 dias terminava em ' + limite + '; o limite de 6 meses após a entrega terminava em ' + lim6 + '. A denúncia de ' + tgFmt(d2) + ' foi ' + (ok ? 'tempestiva.' : 'tardia' + (!em30 ? ' (passaram mais de 30 dias sobre o conhecimento)' : '') + (!em6 ? (!em30 ? ' e' : '') + ' (já tinham passado 6 meses sobre a entrega)' : '') + ', salvo se o vendedor tiver agido com dolo, caso em que a denúncia é dispensada (art. 916.º do CC (n.º 1)).') };
+  var a2 = { txt: ok ? 'O vendedor não respondeu à carta.' : 'Descobre-se, entretanto, que ' + vend + ' sabia da fissura e mandou pintar o bloco para a disfarçar. O vendedor não respondeu à carta.', perg: ['Até quando pode ' + comp + ' propor a ação de anulação?'],
+    res: (ok ? '' : 'Tendo o vendedor ocultado o defeito com dolo, a denúncia não era necessária (art. 916.º do CC (n.º 1)) e a falta de tempestividade deixa de prejudicar o comprador. ') + 'Feita a denúncia, o comprador tem seis meses para pedir em tribunal que o contrato seja anulado por simples erro; depois disso o direito caduca (art. 917.º do CC)' + (ok ? ': feita a denúncia em ' + tgFmt(d2) + ', o prazo termina em ' + tgFmt(tgAddM(d2, 6)) + ' (art. 279.º do CC (al. c))).' : '. Havendo dolo, a anulação pode fundar-se nesse vício, com o regime geral do art. 287.º do CC.') };
+  var a3 = { txt: (sabia ? 'Prova-se que ' + vend + ' conhecia o defeito.' : 'Prova-se que ' + vend + ' desconhecia, sem culpa, o defeito: comprara o veículo dois meses antes e nunca tivera problemas.') + ' ' + comp + ' prefere ficar com o veículo.', perg: ['Pode exigir a reparação?', 'Que alternativa tem se o vendedor recusar?'],
+    res: 'O comprador pode exigir a reparação ou, se necessário e a coisa for fungível, a substituição (art. 914.º do CC). ' + (sabia ? 'Como o vendedor conhecia o vício, está obrigado a reparar.' : 'Mas essa obrigação não existe quando o vendedor desconhecia sem culpa o vício (art. 914.º do CC, parte final): o pedido de reparação não procede.') + ' Querendo conservar a coisa, pode pedir a redução do preço na proporção da desvalorização (art. 911.º do CC, aplicável por remissão do art. 913.º do CC), sem prejuízo da indemnização que no caso couber.' };
+  return { tit: 'Venda de ' + coisa.replace(/^um[a]? /, '') + ' com defeito', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: comp + ' tinha dois anos para denunciar o defeito, por ser consumidora, e pode exigir a substituição do veículo. A ação pode ser proposta a todo o tempo, enquanto o defeito existir.',
+      erros: ['Aplica o regime do consumidor a uma venda entre particulares; os prazos são os do art. 916.º do CC.', 'Um veículo usado não é coisa fungível: a substituição não é, em regra, possível (art. 914.º do CC).', 'A ação caduca seis meses após a denúncia (art. 917.º do CC).'] },
+    cli: 'Comprei há algum tempo ' + coisa + ' a um particular, por ' + tgEur(preco) + '. Garantiu-me que o motor estava perfeito. Em ' + tgFmt(d1) + ' avariou e na oficina disseram que a fissura no bloco era antiga. Mandei-lhe uma carta em ' + tgFmt(d2) + ' e ele não responde. Ainda vou a tempo?',
+    cliRes: 'Verificar primeiro a tempestividade da denúncia (art. 916.º do CC): ' + (ok ? 'foi feita a tempo.' : 'foi tardia; só a prova de dolo do vendedor a salva.') + ' Meio: ação declarativa contra o vendedor, pedindo reparação, redução do preço ou anulação, a propor até seis meses após a denúncia (art. 917.º do CC). Provas: contrato ou declaração de venda, comprovativo do pagamento, relatório da oficina sobre a antiguidade da fissura (de preferência perícia), carta registada com aviso de receção e testemunhas da promessa sobre o estado do motor.' };
+} };
+
+/* --- Sucessão legítima e legítima --- */
+GERADORES.partilha = { nome: 'Sucessão e partilha', d: 'fam', fazer: function (r) {
+  var fal = tgPick(r, TG_H), conj = tgPick(r, TG_M), H = tgPick(r, [144000, 192000, 240000, 288000]), comFilhos = r() < 0.75, n = tgPick(r, [2, 3, 4]);
+  var nomesF = ['Ana', 'Pedro', 'Clara', 'Diogo'].slice(0, n), ano = tgPick(r, [2025, 2026]);
+  if (!comFilhos) {
+    var factos0 = fal + ' morreu em ' + tgFmt(tgD(ano, tgInt(r, 0, 11), tgInt(r, 1, 28))) + ', sem testamento, deixando a mulher, ' + conj + ', e os pais, ambos vivos. Não tinha filhos. A herança vale ' + tgEur(H) + '.';
+    var c0 = tgFr(2, 3), p0 = tgFr(1, 3);
+    return { tit: 'Herança sem descendentes', factos: factos0, atos: [
+      { txt: factos0, perg: ['Quem são os herdeiros e quanto cabe a cada um?'], res: 'Não havendo descendentes, são chamados o cônjuge e os ascendentes (art. 2133.º do CC). Ao cônjuge cabem dois terços e aos ascendentes um terço (art. 2142.º do CC (n.º 1)): ' + conj + ' recebe ' + tgFrV(c0, H) + ' e os pais, em conjunto, ' + tgFrV(p0, H) + '.' },
+      { txt: 'Descobre-se um testamento em que ' + fal + ' deixava a um amigo «tudo o que a lei me permitir deixar».', perg: ['Qual a quota disponível?', 'Como fica a partilha?'], res: 'Quando concorrem cônjuge e ascendentes, a legítima corresponde a dois terços da herança (art. 2161.º do CC (n.º 1)); a quota disponível é de um terço, ' + tgFrV(tgFr(1, 3), H) + ', que vai para o amigo. A legítima reparte-se segundo as regras da sucessão legítima (art. 2157.º do CC): o cônjuge recebe dois terços dela, ' + tgFrV(tgFr(4, 9), H) + ', e os pais um terço, ' + tgFrV(tgFr(2, 9), H) + '.' },
+      { txt: 'Suponha agora que ' + fal + ' era viúvo e que só lhe sobreviveram os pais.', perg: ['Qual seria a legítima e a quota disponível?'], res: 'Sem cônjuge nem descendentes, os pais têm direito, como legítima, a metade da herança (art. 2161.º do CC (n.º 2)): ' + tgEur(H / 2) + '. A outra metade é quota disponível.' }],
+      fraca: { txt: 'A herança divide-se por cabeça entre a mulher e os pais: cada um recebe um terço. Havendo testamento, o amigo recebe metade.', erros: ['A divisão por cabeça é a regra do concurso entre cônjuge e filhos; com ascendentes, o cônjuge recebe dois terços (art. 2142.º do CC (n.º 1)).', 'Em concurso com ascendentes, a quota disponível é de um terço e não de metade (art. 2161.º do CC (n.º 1)).'] },
+      cli: 'O meu marido, ' + fal + ', morreu sem testamento. Não tínhamos filhos e os pais dele estão vivos. Os meus sogros dizem que a casa e as poupanças, ' + tgEur(H) + ' ao todo, se dividem a meio. É assim?',
+      cliRes: 'Não: o cônjuge recebe dois terços e os pais um terço (art. 2142.º do CC (n.º 1)). Passos: habilitação de herdeiros (notário ou conservatória), relação de bens, participação às Finanças e partilha por acordo; sem acordo, inventário. Documentos: certidões de óbito, casamento e nascimento, testamento (ou certidão negativa), cadernetas prediais e extratos bancários à data do óbito. Confirmar antes o regime de bens: a meação do cônjuge sai primeiro e não integra a herança.' };
+  }
+  var cab = n + 1, qc = cab > 4 ? tgFr(1, 4) : tgFr(1, cab), qf = cab > 4 ? tgFr(3, 4 * n) : tgFr(1, cab);
+  var factos = fal + ' morreu em ' + tgFmt(tgD(ano, tgInt(r, 0, 11), tgInt(r, 1, 28))) + ', sem testamento. Deixou a mulher, ' + conj + ', e ' + n + ' filhos: ' + nomesF.join(', ').replace(/, ([^,]*)$/, ' e $1') + '. A herança, já descontada a meação de ' + conj + ', vale ' + tgEur(H) + '.';
+  var a1 = { txt: factos, perg: ['Quem são os herdeiros e quanto cabe a cada um?'], res: 'São chamados, como primeira classe, o cônjuge e os descendentes (art. 2133.º do CC). A herança divide-se em partes iguais por cabeça, garantindo-se ao cônjuge, no mínimo, um quarto (art. 2139.º do CC (n.º 1)). ' + (cab > 4 ? 'Com ' + n + ' filhos, a divisão por cabeça daria ao cônjuge menos de um quarto: ' + conj + ' recebe ' + tgFrV(qc, H) + ' e os três quartos restantes dividem-se pelos filhos, ' + tgFrV(qf, H) + ' para cada um.' : 'Há ' + cab + ' herdeiros: cada um recebe ' + tgFrV(qc, H) + ', e o cônjuge fica com, pelo menos, um quarto.') };
+  var a2, rep = n === 4 || r() < 0.5, k = tgPick(r, [2, 3]);
+  if (rep) {
+    var qn = tgFrMul(qf, tgFr(1, k));
+    a2 = { txt: 'Afinal, ' + nomesF[0] + ' tinha morrido um ano antes do pai, deixando ' + k + ' filhos menores.', perg: ['Os netos são chamados à herança? Em que medida?'], res: 'Há representação sucessória: os descendentes de filho do autor da sucessão ocupam a posição daquele que não pôde aceitar (art. 2039.º do CC; art. 2042.º do CC). Os ' + k + ' netos dividem entre si a parte que caberia a ' + nomesF[0] + ', ' + tgFrV(qf, H) + ': cada neto recebe ' + tgFrV(qn, H) + '. As quotas do cônjuge e dos outros filhos não mudam.' };
+  } else {
+    var q2 = tgFr(1, n);
+    a2 = { txt: nomesF[0] + ', que não tem filhos, repudia a herança.', perg: ['Para onde vai a parte do repudiante?'], res: 'Não havendo descendentes do repudiante, não há representação (art. 2039.º do CC). A sua quota é distribuída pelos restantes herdeiros da mesma classe chamados em conjunto com ele (art. 2137.º do CC (n.º 2)). Ficam ' + n + ' herdeiros — o cônjuge e ' + (n - 1) + ' filho' + (n - 1 > 1 ? 's' : '') + ' — e cada um passa a receber ' + tgFrV(q2, H) + '.' };
+  }
+  var lc = tgFrMul(qc, tgFr(2, 3)), lf = tgFrMul(qf, tgFr(2, 3));
+  var a3 = { txt: 'Regressando aos factos iniciais, aparece um testamento em que ' + fal + ' deixava a uma instituição de solidariedade «a parte de que posso dispor».', perg: ['Qual a legítima e a quota disponível?', 'Quanto recebe cada herdeiro legitimário?'], res: 'Concorrendo cônjuge e filhos, a legítima é de dois terços (art. 2159.º do CC (n.º 1)); a quota disponível, um terço, ' + tgFrV(tgFr(1, 3), H) + ', vai para a instituição. Os legitimários repartem a legítima segundo as regras da sucessão legítima (art. 2157.º do CC; art. 2139.º do CC (n.º 1)): ' + conj + ' recebe ' + tgFrV(lc, H) + ' e cada filho ' + tgFrV(lf, H) + '.' };
+  return { tit: 'Herança com cônjuge e ' + n + ' filhos', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O cônjuge recebe metade da herança e a outra metade divide-se pelos filhos. Se um filho já tiver morrido, a sua parte vai para os irmãos. Havendo testamento, a quota disponível é de metade.',
+      erros: ['A partilha entre cônjuge e filhos faz-se por cabeça, com o mínimo de um quarto para o cônjuge (art. 2139.º do CC (n.º 1)).', 'O filho premorto com descendentes é representado pelos netos (art. 2039.º do CC; art. 2042.º do CC).', 'Em concurso de cônjuge e filhos, a legítima é de dois terços: a quota disponível é um terço (art. 2159.º do CC (n.º 1)).'] },
+    cli: 'O meu pai, ' + fal + ', faleceu. Somos ' + n + ' irmãos e a minha mãe é viva. Ela acha que fica com metade de tudo e que o resto é nosso. A herança vale cerca de ' + tgEur(H) + ', sem contar a parte da minha mãe no casal. Como se divide?',
+    cliRes: 'Divisão por cabeça com mínimo de um quarto para o cônjuge (art. 2139.º do CC (n.º 1)): ' + conj + ' recebe ' + tgFrS(qc) + ' e cada filho ' + tgFrS(qf) + '. Passos: verificar se há testamento (pedido de informação ao registo central), habilitação de herdeiros, relação de bens e participação do imposto do selo, partilha por acordo ou inventário. Provas e documentos: certidões de óbito, casamento e nascimento, regime de bens, cadernetas prediais e saldos bancários à data do óbito.' };
+} };
+
+/* --- Furto --- */
+GERADORES.furto = { nome: 'Furto e natureza do crime', d: 'pen', fazer: function (r) {
+  var ag = tgPick(r, TG_H), vit = tgPick(r, TG_M), V = tgPick(r, [85, 640, 3800, 7200, 26000]), circ = tgPick(r, ['nenhuma', 'habitacao', 'arrombamento']);
+  var obj = V <= 102 ? 'um carregador e uns auscultadores' : V < 5100 ? 'um computador portátil' : V < 20400 ? 'joias de família' : 'um relógio de coleção e joias';
+  var local = circ === 'nenhuma' ? 'aproveitando a porta do escritório de ' + vit + ' aberta durante o horário de expediente, em que entrou como cliente,' : circ === 'habitacao' ? 'entrando sem autorização na casa de ' + vit + ' por uma janela que estava aberta ao nível do rés-do-chão,' : 'forçando e partindo a fechadura da porta da casa de ' + vit + ',';
+  var factos = ag + ', ' + local + ' levou ' + obj + ' no valor de ' + tgEur(V) + ', para os vender.';
+  var dim = V <= 102, base, qual = '', pena, publico;
+  if (dim) { base = '203'; qual = 'O valor é diminuto (não excede uma unidade de conta, 102 €: art. 202.º do CP (al. c))), pelo que não há qualificação, mesmo que ocorresse alguma das circunstâncias do art. 204.º do CP (art. 204.º do CP (n.º 4)).'; }
+  else if (circ === 'arrombamento' || V > 20400) { base = '204-2'; qual = (circ === 'arrombamento' ? 'Penetrar em habitação por arrombamento qualifica o furto (art. 204.º do CP (n.º 2, al. e)); art. 202.º do CP (al. d)))' : '') + (V > 20400 ? (circ === 'arrombamento' ? '; também o valor é consideravelmente elevado (mais de 200 UC, 20 400 €: art. 202.º do CP (al. b))), e só a circunstância mais grave determina a moldura, sendo a outra valorada na medida da pena (art. 204.º do CP (n.º 3))' : 'O valor é consideravelmente elevado (mais de 200 UC, 20 400 €: art. 202.º do CP (al. b)); art. 204.º do CP (n.º 2, al. a)))') : '') + '.'; }
+  else if (circ === 'habitacao' || V > 5100) { base = '204-1'; qual = (circ === 'habitacao' ? 'A introdução ilegítima em habitação, sem arrombamento nem escalamento, qualifica o furto nos termos do art. 204.º do CP (n.º 1, al. f))' : '') + (V > 5100 ? (circ === 'habitacao' ? '; o valor também é elevado (mais de 50 UC, 5100 €), circunstância valorada na medida da pena (art. 204.º do CP (n.º 3))' : 'O valor é elevado (mais de 50 UC, 5100 €: art. 202.º do CP (al. a)); art. 204.º do CP (n.º 1, al. a)))') : '') + '.'; }
+  else { base = '203'; qual = 'Não há circunstância qualificativa: o valor não é elevado e a entrada foi consentida.'; }
+  pena = base === '203' ? 'prisão até 3 anos ou multa (art. 203.º do CP (n.º 1))' : base === '204-1' ? 'prisão até 5 anos ou multa até 600 dias (art. 204.º do CP (n.º 1))' : 'prisão de 2 a 8 anos (art. 204.º do CP (n.º 2))';
+  publico = base !== '203';
+  var a1 = { txt: factos, perg: ['Que crime cometeu ' + ag + '?', 'Qual a pena aplicável?'], res: 'Há subtração de coisa móvel alheia com intenção de apropriação: furto (art. 203.º do CP (n.º 1)). ' + qual + ' Crime de ' + (base === '203' ? 'furto simples' : 'furto qualificado') + ', punível com ' + pena + '.' };
+  var kd = tgD(tgPick(r, [2025, 2026]), tgInt(r, 0, 11), tgInt(r, 1, 28)), meses = tgPick(r, [4, 8]), qd = tgAddM(kd, meses), lim = tgAddM(kd, 6);
+  var a2 = { txt: vit + ' soube em ' + tgFmt(kd) + ' que tinha sido ' + ag + ' o autor, mas só apresentou queixa em ' + tgFmt(qd) + '.', perg: ['O Ministério Público pode promover o processo?'], res: publico ? 'O furto qualificado é crime público: o Ministério Público promove o processo logo que tenha notícia do crime, e a data da queixa não tem relevância para a legitimidade.' : 'O furto simples depende de queixa (art. 203.º do CP (n.º 3)). O direito de queixa extingue-se seis meses depois de o titular conhecer o facto e o autor (art. 115.º do CP (n.º 1)): o prazo terminou em ' + tgFmt(lim) + '. ' + (meses < 6 ? 'A queixa é tempestiva e o Ministério Público tem legitimidade.' : 'A queixa é extemporânea: o Ministério Público não tem legitimidade e o processo não pode prosseguir.') };
+  var rel = tgPick(r, [['filho', true, 'descendente'], ['irmão', true, 'parente em 2.º grau da linha colateral'], ['sobrinho', false, 'parente em 3.º grau da linha colateral'], ['companheiro, com quem vivia em união de facto', true, 'pessoa que vive com a vítima em condições análogas às dos cônjuges']]);
+  var a3 = { txt: 'Apura-se que ' + ag + ' é ' + rel[0] + ' de ' + vit + '.', perg: ['Muda a natureza do crime?'], res: publico ? 'Não. O regime da acusação particular por relação familiar abrange apenas o furto simples e o abuso de confiança do art. 205.º do CP (n.º 1) (art. 207.º do CP (n.º 1)); o furto qualificado continua a ser crime público.' : (rel[1] ? 'Sim. Sendo o agente ' + rel[2] + ', o procedimento depende de acusação particular (art. 207.º do CP (n.º 1, al. a))): ' + vit + ' tem de apresentar queixa, constituir-se assistente e deduzir acusação.' : 'Não. O sobrinho é ' + rel[2] + ', fora do círculo do art. 207.º do CP (n.º 1, al. a)), que só chega ao 2.º grau. O crime continua semipúblico (art. 203.º do CP (n.º 3)).') };
+  return { tit: 'Furto de ' + obj, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: ag + ' cometeu um crime de roubo, punível até 8 anos. Como é um crime contra o património, depende sempre de queixa, que pode ser apresentada no prazo de um ano.',
+      erros: ['Não houve violência nem ameaça: é furto, não roubo.', 'A natureza do crime depende da qualificação: o furto qualificado é público; o simples depende de queixa (art. 203.º do CP (n.º 3)).', 'O prazo de queixa é de seis meses (art. 115.º do CP (n.º 1)).'] },
+    cli: 'Chamo-me ' + vit + '. Levaram-me ' + obj + ', no valor de ' + tgEur(V) + '. ' + (circ === 'arrombamento' ? 'Partiram a fechadura da porta de casa.' : circ === 'habitacao' ? 'Entraram em minha casa por uma janela aberta.' : 'Foi no meu escritório, durante o horário de atendimento.') + ' Sei quem foi desde ' + tgFmt(kd) + '. Ainda posso fazer queixa?',
+    cliRes: (publico ? 'O furto é qualificado e público: basta a denúncia, a todo o tempo dentro do prazo de prescrição.' : 'Furto simples: queixa até seis meses após conhecer facto e autor (art. 115.º do CP (n.º 1)), ou seja, até ' + tgFmt(lim) + '. Urgência máxima.') + ' Meio: queixa ou denúncia no Ministério Público ou num órgão de polícia criminal, com pedido de constituição de assistente (útil para acompanhar e, se for caso, acusar) e pedido de indemnização civil no processo penal. Provas: faturas ou fotografias dos objetos, avaliação, fotografias ' + (circ === 'arrombamento' ? 'da fechadura partida e orçamento de reparação' : 'do local') + ', testemunhas, imagens de videovigilância e eventuais anúncios de venda dos bens.' };
+} };
+
+/* --- Prazo para contestar --- */
+GERADORES.contestacao = { nome: 'Prazo para contestar', d: 'pc', fazer: function (r) {
+  var reu = tgPick(r, TG_H), aut = tgPick(r, TG_EMP), cid = tgPick(r, TG_CID), cit, dil, tipo, termo, multa, cont, d;
+  for (var t = 0; t < 60; t++) {
+    cit = tgD(tgPick(r, [2026, 2027]), tgInt(r, 0, 11), tgInt(r, 1, 28));
+    if (!tgUtil(cit) || tgFerias(cit)) continue;
+    tipo = tgPick(r, ['pessoal', 'terceiro', 'fora', 'ambos']); dil = { pessoal: 0, terceiro: 5, fora: 5, ambos: 10 }[tipo];
+    cont = 0; d = cit; var suspenso = false;
+    while (cont < 30 + dil) { d = tgAdd(d, 1); if (tgFerias(d)) { suspenso = true; continue; } cont++; }
+    termo = d; while (!tgUtil(termo)) termo = tgAdd(termo, 1);
+    if (tgFerias(termo)) continue;
+    var m = termo, k = 0; while (k < 3) { m = tgAdd(m, 1); if (tgUtil(m) && !tgFerias(m)) k++; } multa = m;
+    break;
+  }
+  var desc = { pessoal: 'na sua própria pessoa, em ' + cid + ', onde corre a ação', terceiro: 'na pessoa da sua mulher, que assinou o aviso de receção em casa de ambos, em ' + cid + ', onde corre a ação', fora: 'na sua própria pessoa, mas em Lisboa, fora da comarca de ' + cid + ', onde corre a ação', ambos: 'na pessoa da sua mulher, em Lisboa, fora da comarca de ' + cid + ', onde corre a ação' }[tipo];
+  var porqueDil = { pessoal: 'Não há dilação: o réu foi citado pessoalmente e dentro da comarca.', terceiro: 'Há dilação de 5 dias, por a citação ter sido feita em pessoa diversa do réu (art. 245.º do CPC (n.º 1, al. a))).', fora: 'Há dilação de 5 dias, por o réu ter sido citado fora da comarca sede do tribunal (art. 245.º do CPC (n.º 1, al. b))).', ambos: 'Há duas dilações de 5 dias que se somam: citação em pessoa diversa e fora da comarca (art. 245.º do CPC (n.º 1, al. a)); art. 245.º do CPC (n.º 1, al. b)); art. 245.º do CPC (n.º 5)), num total de 10 dias.' }[tipo];
+  var feriasTxt = suspenso ? ' O prazo atravessa férias judiciais, durante as quais se suspende (art. 138.º do CPC (n.º 1); art. 28.º da LOSJ).' : '';
+  var a1 = { txt: aut + ' propôs contra ' + reu + ' uma ação declarativa comum no Juízo Local Cível de ' + cid + '. O réu foi citado por via postal registada; o aviso foi assinado em ' + tgFmtS(cit) + ', ' + desc + '.', perg: ['Há dilação?', 'Qual o último dia do prazo para contestar?'],
+    res: porqueDil + ' O prazo de contestação é de 30 dias, a contar do termo da dilação (art. 569.º do CPC (n.º 1)); seguindo-se um prazo perentório a um dilatório, contam-se como um só (art. 142.º do CPC): ' + (30 + dil) + ' dias, contínuos, a partir do dia seguinte ao da citação (art. 138.º do CPC (n.º 1); art. 279.º do CC (al. b))).' + feriasTxt + ' O prazo termina em ' + tgFmtS(termo) + (tgK(termo) !== tgK(d) ? ', porque a contagem acabava em ' + tgFmtS(d) + ', dia em que os tribunais estão encerrados, e o termo passa para o primeiro dia útil seguinte (art. 138.º do CPC (n.º 2))' : '') + '.' };
+  var a2 = { txt: reu + ' só procura advogado no dia seguinte ao fim do prazo.', perg: ['Ainda é possível contestar?', 'Em que condições?'], res: 'Sim, dentro dos três primeiros dias úteis seguintes ao termo do prazo, mediante o pagamento imediato de uma multa (art. 139.º do CPC (n.º 5)), que cresce com o dia em que o ato é praticado. O último desses dias é ' + tgFmtS(multa) + '. Fora deste período, só um justo impedimento, alegado e provado logo, permitiria praticar o ato (art. 140.º do CPC).' };
+  var a3 = { txt: 'Suponha que ' + reu + ' não contesta.', perg: ['Que consequências tem a falta de contestação?'], res: 'Tendo sido citado regularmente, mesmo em pessoa diversa, os factos articulados pela autora consideram-se confessados (art. 567.º do CPC (n.º 1)). Segue-se um prazo de 10 dias para alegações escritas e a sentença julga a causa conforme for de direito (art. 567.º do CPC (n.º 2)): a confissão dos factos não implica, por si, a procedência do pedido.' };
+  return { tit: 'Citação e prazo de contestação', factos: a1.txt, atos: [a1, a2, a3],
+    fraca: { txt: 'O réu tem 30 dias úteis para contestar, contados da data da citação. Se perder o prazo, pode contestar até 10 dias depois pagando multa. Sem contestação, o réu é automaticamente condenado no pedido.',
+      erros: ['O prazo é contínuo, não de dias úteis, e suspende-se nas férias judiciais (art. 138.º do CPC (n.º 1)); ignora a dilação (art. 245.º do CPC).', 'A multa permite praticar o ato nos três dias úteis seguintes (art. 139.º do CPC (n.º 5)).', 'A falta de contestação implica a confissão dos factos, não a condenação automática (art. 567.º do CPC).'] },
+    cli: 'Sou ' + reu + '. Recebi uma carta do tribunal de ' + cid + ': ' + (tipo === 'terceiro' || tipo === 'ambos' ? 'foi a minha mulher que assinou o aviso, ' : 'assinei o aviso ') + 'em ' + tgFmt(cit) + (tipo === 'fora' || tipo === 'ambos' ? ', em Lisboa, onde estou a trabalhar' : '') + '. A ' + aut + ' diz que lhe devo dinheiro de uma encomenda que nunca recebi. Tenho de fazer alguma coisa?',
+    cliRes: 'Contestar até ' + tgFmtS(termo) + ' (art. 569.º do CPC; art. 245.º do CPC; art. 138.º do CPC), com mandatário se o valor o exigir. Na contestação: impugnar os factos (a encomenda não foi entregue) e deduzir as exceções que houver. Provas: guia de transporte ou falta dela, correspondência com a empresa, extratos bancários, testemunhas; requerer à autora a junção do comprovativo de entrega assinado. Se não contestar, os factos consideram-se confessados (art. 567.º do CPC).' };
+} };
+
+/* --- Despedimento disciplinar --- */
+GERADORES.despedimento = { nome: 'Despedimento por facto imputável', d: 'trab', fazer: function (r) {
+  var trab = tgPick(r, TG_M), emp = tgPick(r, TG_EMP), sal = tgPick(r, [950, 1100, 1300, 1650, 2100]), anos = tgInt(r, 2, 14), mesesF = tgPick(r, [0, 4, 7]);
+  var K, N, C, lim, ok, term, t;
+  for (t = 0; t < 60; t++) {
+    K = tgD(tgPick(r, [2025, 2026]), tgInt(r, 0, 11), tgInt(r, 1, 28)); var g = tgPick(r, [tgInt(r, 20, 45), tgInt(r, 75, 95)]); N = tgAdd(K, g); lim = tgAdd(K, 60); ok = g <= 60;
+    C = tgAdd(N, tgInt(r, 25, 40)); term = tgAdd(C, 60);
+    if (tgUtil(term) && !tgFerias(term)) break;
+  }
+  var falta = tgPick(r, ['faltou injustificadamente doze dias seguidos', 'usou o cartão de combustível da empresa para abastecer o carro de familiares, durante meses', 'insultou e ameaçou o chefe de equipa perante os colegas']);
+  var factos = trab + ' trabalha para a ' + emp + ' há ' + anos + ' anos' + (mesesF ? ' e ' + mesesF + ' meses' : '') + ', com a retribuição base de ' + tgEur(sal) + '. A administração soube em ' + tgFmt(K) + ' que a trabalhadora ' + falta + '. A nota de culpa, com intenção de despedimento, foi-lhe entregue em ' + tgFmt(N) + '.';
+  var a1 = { txt: factos, perg: ['O procedimento disciplinar foi iniciado a tempo?'], res: 'O empregador dispõe de 60 dias, a partir do momento em que soube da infração, para abrir o procedimento (art. 329.º do CT (n.º 2)); a notificação da nota de culpa interrompe esse prazo (art. 353.º do CT (n.º 3)). Contando a partir de ' + tgFmt(K) + ', o prazo terminava em ' + tgFmt(lim) + '. ' + (ok ? 'A nota de culpa foi entregue a tempo.' : 'A nota de culpa chegou tarde: o direito de instaurar o procedimento caducou e o despedimento será ilícito (art. 382.º do CT).') + ' Acresce o limite de um ano após a prática da infração (art. 329.º do CT (n.º 1)).' };
+  var a2 = { txt: 'Concluído o procedimento, ' + trab + ' recebeu a decisão de despedimento em ' + tgFmt(C) + '.', perg: ['Como e até quando pode reagir?'], res: 'A apreciação da licitude do despedimento cabe ao tribunal judicial (art. 387.º do CT (n.º 1)). A trabalhadora opõe-se apresentando requerimento em formulário próprio no tribunal do trabalho, dentro de 60 dias após ter recebido a comunicação do despedimento (art. 387.º do CT (n.º 2)): até ' + tgFmtS(term) + '. Na ação, o empregador só pode invocar os factos e fundamentos constantes da decisão comunicada (art. 387.º do CT (n.º 3)).' };
+  var anosC = anos + (mesesF ? 1 : 0), min3 = 3 * sal, vmin = Math.max(sal / 30 * 15 * anosC, min3), vmax = Math.max(sal / 30 * 45 * anosC, min3);
+  var a3 = { txt: 'O tribunal declara o despedimento ilícito. ' + trab + ' não quer voltar à empresa.', perg: ['Que alternativa tem à reintegração?', 'Entre que valores se situa essa indemnização?'], res: 'Pode optar por uma indemnização em substituição da reintegração, enquanto não terminar a discussão na audiência de julgamento (art. 391.º do CT (n.º 1)). O juiz gradua-a entre um mínimo de 15 e um máximo de 45 dias de retribuição base (com diuturnidades) por cada ano de antiguidade, contando as frações como ano: ' + anos + ' anos' + (mesesF ? ' e uma fração, ou seja, ' + anosC + ' períodos' : '') + '. Entre ' + tgEur(vmin) + ' e ' + tgEur(vmax) + ', nunca abaixo de três meses de retribuição, ' + tgEur(min3) + ' (art. 391.º do CT (n.º 3)), contando-se o tempo até ao trânsito em julgado (art. 391.º do CT (n.º 2)). Acrescem as retribuições intercalares (art. 390.º do CT).' };
+  return { tit: 'Despedimento de trabalhadora da ' + emp, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O empregador tinha um ano para iniciar o procedimento, contado da infração. A trabalhadora tem 30 dias para impugnar o despedimento. Se ganhar, recebe sempre um mês de salário por cada ano de trabalho.',
+      erros: ['Esquece o prazo de 60 dias após o conhecimento (art. 329.º do CT (n.º 2)); o ano é um limite adicional.', 'O prazo de oposição é de 60 dias (art. 387.º do CT (n.º 2)).', 'A indemnização varia entre 15 e 45 dias por ano, com mínimo de três meses (art. 391.º do CT).'] },
+    cli: 'Chamo-me ' + trab + '. Trabalho na ' + emp + ' há ' + anos + ' anos e ganho ' + tgEur(sal) + '. Em ' + tgFmt(N) + ' entregaram-me uma nota de culpa e em ' + tgFmt(C) + ' fui despedida. A empresa sabia do que me acusa desde ' + tgFmt(K) + '. Posso fazer alguma coisa?',
+    cliRes: 'Prazo crítico: oposição ao despedimento até ' + tgFmtS(term) + ' (art. 387.º do CT (n.º 2)), por formulário no tribunal do trabalho. Argumentos: ' + (ok ? 'mérito (contestar os factos e a proporcionalidade da sanção) e eventuais vícios do procedimento' : 'caducidade do direito de instaurar o procedimento (art. 329.º do CT (n.º 2)), além do mérito') + '. Decidir com a cliente entre reintegração e indemnização (art. 391.º do CT). Provas: contrato e recibos, nota de culpa, resposta, decisão, comprovativos das datas de receção, documentos que mostrem quando a empresa soube dos factos e testemunhas.' };
+} };
+
+/* --- Liquidação de imposto --- */
+GERADORES.liquidacao = { nome: 'Reação a uma liquidação de imposto', d: 'fisc', fazer: function (r) {
+  var cont = tgPick(r, TG_H), v = tgPick(r, [2850, 4120, 6730, 9400]), imp = tgPick(r, ['IRS', 'IMI']), T, ti, tr, tj, t;
+  for (t = 0; t < 80; t++) {
+    T = tgD(tgPick(r, [2026, 2027]), tgInt(r, 0, 11), tgInt(r, 1, 28));
+    var i0 = tgAddM(T, 3), r0 = tgAdd(T, 120), j0 = tgAdd(T, 90);
+    if ([i0, r0, j0].some(tgFerias)) continue;
+    ti = tgProxUtil(i0); tr = tgProxUtil(r0); tj = tgProxUtil(j0);
+    if ([ti, tr, tj].some(tgFerias)) continue;
+    break;
+  }
+  var factos = cont + ' foi notificado de uma liquidação adicional de ' + imp + ', no valor de ' + tgEur(v) + ', que considera ilegal por erro na base tributável. O prazo para pagamento voluntário terminou em ' + tgFmt(T) + ' e não pagou.';
+  var a1 = { txt: factos, perg: ['Que meios de reação tem e até quando?'], res: 'Pode reagir por via graciosa ou contenciosa, contando-se todos os prazos do termo do prazo de pagamento voluntário, de modo contínuo, nos termos do art. 279.º do CC, e passando o termo para o primeiro dia útil se terminar em dia de encerramento (art. 20.º do CPPT (n.º 1)). Reclamação graciosa: 120 dias (art. 70.º do CPPT (n.º 1)), até ' + tgFmtS(tr) + '. Impugnação judicial: três meses (art. 102.º do CPPT (n.º 1, al. a))), até ' + tgFmtS(ti) + '. Pedido de constituição de tribunal arbitral: 90 dias (art. 10.º do RJAT (n.º 1, al. a))), até ' + tgFmtS(tj) + '. Se o fundamento fosse a nulidade, a impugnação poderia ser deduzida a todo o tempo (art. 102.º do CPPT (n.º 3)).' };
+  var nd = tgAdd(tr, tgInt(r, 40, 90));
+  var a2 = { txt: cont + ' apresentou reclamação graciosa, que foi indeferida por decisão notificada em ' + tgFmt(nd) + '.', perg: ['Como pode reagir contra o indeferimento?'], res: 'Tem duas vias: o recurso hierárquico, a interpor em 30 dias após ser notificado, endereçado ao topo da hierarquia mas entregue junto de quem decidiu (art. 66.º do CPPT (n.º 2)); ou a impugnação judicial do indeferimento, para a qual dispõe de três meses desde essa notificação (art. 102.º do CPPT (n.º 1, al. e))). A via judicial é, em regra, a mais eficaz, porque o recurso hierárquico tem efeito meramente devolutivo.' };
+  var a3 = { txt: 'Entretanto, a Autoridade Tributária instaurou execução fiscal para cobrança dos ' + tgEur(v) + ' e acrescido.', perg: ['Pode ' + cont + ' evitar a penhora enquanto discute a legalidade da dívida?'], res: 'A execução suspende-se até à decisão do meio que discuta a legalidade da dívida (reclamação, impugnação ou recurso judicial), desde que seja prestada garantia idónea, ou que a penhora garanta a totalidade da quantia exequenda e do acrescido (art. 169.º do CPPT (n.º 1)). Sem garantia, a pendência do meio de reação não impede, por si, o prosseguimento da execução.' };
+  return { tit: 'Liquidação adicional de ' + imp, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: cont + ' tem de pagar primeiro e só depois pode reclamar, no prazo de 30 dias. A impugnação judicial tem de ser apresentada no prazo de 90 dias. A reclamação graciosa suspende automaticamente a execução fiscal.',
+      erros: ['Não é necessário pagar para reclamar ou impugnar; a reclamação graciosa tem prazo de 120 dias (art. 70.º do CPPT (n.º 1)).', 'A impugnação judicial tem prazo de três meses (art. 102.º do CPPT (n.º 1)); 90 dias é o prazo da arbitragem (art. 10.º do RJAT).', 'A suspensão da execução depende de garantia ou de penhora suficiente (art. 169.º do CPPT (n.º 1)).'] },
+    cli: 'Sou ' + cont + '. As Finanças mandaram-me pagar mais ' + tgEur(v) + ' de ' + imp + '. Acho que se enganaram nas contas. O prazo para pagar acabou em ' + tgFmt(T) + '. O que faço? Tenho de pagar primeiro?',
+    cliRes: 'Não é preciso pagar para reagir. Opções e prazos: reclamação graciosa até ' + tgFmtS(tr) + ' (gratuita, sem advogado obrigatório); impugnação judicial até ' + tgFmtS(ti) + '; arbitragem tributária até ' + tgFmtS(tj) + ' (mais rápida, com custas). Para evitar penhoras, prestar garantia ou pedir a sua dispensa (art. 169.º do CPPT). Provas: notificação da liquidação e fundamentação, declarações entregues, documentos que demonstrem a base tributável correta e o histórico de contactos com a AT.' };
+} };
+
+/* --- Detenção e medidas de coação --- */
+function tgHora(d, h) { var x = new Date(d.getTime()); x.setHours(h, 0, 0, 0); return x; }
+function tgFmtH(d) { return tgFmt(d) + ', às ' + d.getHours() + ' horas'; }
+GERADORES.detencao = { nome: 'Detenção e medidas de coação', d: 'pp', fazer: function (r) {
+  var arg = tgPick(r, TG_H), vit = tgPick(r, TG_M), cid = tgPick(r, TG_CID);
+  var CR = [
+    { id: 'burla', nome: 'burla', txt: 'convenceu ' + vit + ', com documentos falsificados, a transferir-lhe 4800 € para um suposto investimento em criptomoedas', art: 'art. 217.º do CP (n.º 1)', max: 3, pena: 'prisão até 3 anos ou multa', pp: '' },
+    { id: 'abuso', nome: 'abuso de confiança', txt: 'ficou com o automóvel que ' + vit + ' lhe emprestara por uma semana e anunciou-o para venda', art: 'art. 205.º do CP (n.º 1)', max: 3, pena: 'prisão até 3 anos ou multa', pp: '' },
+    { id: 'furtoh', nome: 'furto qualificado', txt: 'entrou sem autorização, por uma porta deixada aberta, na casa de ' + vit + ' e levou um computador e dinheiro', art: 'art. 204.º do CP (n.º 1, al. f))', max: 5, pena: 'prisão até 5 anos ou multa até 600 dias', pp: 'O máximo da pena não excede 5 anos, pelo que não cabe na alínea a) do art. 202.º do CPP (n.º 1); mas o furto qualificado punível com prisão de máximo superior a 3 anos está expressamente previsto na alínea d) do mesmo número.' },
+    { id: 'burlaq', nome: 'burla qualificada', txt: 'convenceu ' + vit + ', com documentos falsificados, a entregar-lhe 38 000 € para a compra de uma casa que não existia', art: 'art. 218.º do CP (n.º 2, al. a))', max: 8, pena: 'prisão de 2 a 8 anos', pp: 'O crime é doloso e punível com prisão de máximo superior a 5 anos (art. 202.º do CPP (n.º 1, al. a))).' },
+    { id: 'furtoa', nome: 'furto qualificado', txt: 'partiu a fechadura da porta da casa de ' + vit + ' e levou joias e dinheiro', art: 'art. 204.º do CP (n.º 2, al. e))', max: 8, pena: 'prisão de 2 a 8 anos', pp: 'O crime é doloso e punível com prisão de máximo superior a 5 anos (art. 202.º do CPP (n.º 1, als. a) e d))).' }];
+  var c = tgPick(r, CR), perigo = r() < 0.6, h = tgPick(r, [7, 10, 15, 19, 22]);
+  var det = tgHora(tgD(tgPick(r, [2026, 2027]), tgInt(r, 0, 11), tgInt(r, 1, 28)), h), lim = new Date(det.getTime() + 48 * 3600e3);
+  var factos = 'Em ' + tgFmtH(det) + ', em ' + cid + ', ' + arg + ' foi detido em flagrante delito pela PSP. Segundo a participação, ' + c.txt + '.' + (perigo ? ' Vive sozinho num quarto arrendado, não tem trabalho fixo e tinha consigo um bilhete de avião para o Brasil, com partida dois dias depois.' : ' Tem residência fixa com a família, trabalha numa oficina há dez anos e não tem antecedentes criminais.');
+  var podePP = c.max > 3 && (c.max > 5 || c.id === 'furtoh'), podeOPH = c.max > 3, aplicaPP = podePP && perigo;
+  var a1 = { txt: factos, perg: ['Até quando tem ' + arg + ' de ser presente a um juiz?', 'Quem o interroga e com que garantias?'],
+    res: 'A detenção tem de ser submetida a apreciação judicial no prazo máximo de 48 horas (art. 28.º da CRP (n.º 1)). Não sendo julgado de imediato em processo sumário, o juiz de instrução tem de interrogar o detido dentro das 48 horas que se seguem à detenção (art. 141.º do CPP (n.º 1); art. 254.º do CPP (al. a))): até ' + tgFmtH(lim) + '. O interrogatório é feito só pelo juiz, com a presença do Ministério Público e do defensor (art. 141.º do CPP (n.º 2)). O arguido é informado dos factos e das provas e pode não responder sobre eles sem que isso o desfavoreça.' };
+  var a2 = { txt: 'No primeiro interrogatório, o Ministério Público pede a prisão preventiva de ' + arg + ', indiciado pelo crime de ' + c.nome + '.', perg: ['Que crime está indiciado e qual a pena aplicável?', 'Pode ser decretada a prisão preventiva? E a permanência na habitação?', 'Que medida lhe parece adequada?'],
+    res: 'Está indiciado o crime de ' + c.nome + ' (' + c.art + '), punível com ' + c.pena + '. Excetuado o TIR (art. 196.º do CPP), nenhuma medida de coação dispensa a verificação de perigos concretos: fuga, perturbação do inquérito ou continuação da atividade criminosa (art. 204.º do CPP (n.º 1)). ' +
+      (podePP ? c.pp + ' A prisão preventiva é, assim, admissível em abstrato, mas só se as outras medidas forem inadequadas ou insuficientes (art. 193.º do CPP (n.º 2); art. 28.º da CRP (n.º 2)), dando-se preferência à permanência na habitação quando esta bastar (art. 193.º do CPP (n.º 3)).' : 'A pena máxima é de 3 anos: não cabe prisão preventiva (art. 202.º do CPP (n.º 1)) nem permanência na habitação, que pressupõe crime punível com prisão de máximo superior a 3 anos (art. 201.º do CPP (n.º 1)).') + ' ' +
+      (perigo ? (aplicaPP ? 'O bilhete de avião e a falta de laços revelam perigo concreto de fuga: a prisão preventiva pode justificar-se, embora deva ponderar-se se a permanência na habitação com vigilância eletrónica e a apreensão do passaporte bastariam.' : 'Há perigo de fuga, mas as medidas privativas da liberdade estão excluídas: o juiz pode recorrer a medidas como a apresentação periódica ou a proibição de se ausentar do país, com entrega do passaporte.') : 'Sem perigo concreto, o juiz fica limitado ao TIR (art. 204.º do CPP (n.º 1)).') };
+  var ini = tgHora(tgAdd(det, 1), 12), m4 = tgAddM(ini, 4), m6 = tgAddM(ini, 6), m8 = tgAddM(ini, 8);
+  var a3 = { txt: aplicaPP ? 'O juiz aplicou a prisão preventiva em ' + tgFmt(ini) + '. O inquérito prossegue com perícias demoradas.' : 'O juiz aplicou apenas medidas não privativas da liberdade em ' + tgFmt(ini) + '. O inquérito prossegue com perícias demoradas.', perg: ['Em que prazo deve o Ministério Público encerrar o inquérito?', aplicaPP ? 'Até quando pode durar a prisão preventiva sem acusação?' : 'O prazo seria diferente se o arguido estivesse preso?'],
+    res: aplicaPP ? 'Havendo arguido preso, o inquérito deve ser encerrado, por acusação ou arquivamento, no prazo máximo de seis meses (art. 276.º do CPP (n.º 1)): por volta de ' + tgFmt(m6) + '. Mas a prisão preventiva extingue-se se, decorridos quatro meses desde o seu início, não tiver sido deduzida acusação (art. 215.º do CPP (n.º 1, al. a))): o arguido terá de ser libertado em ' + tgFmt(m4) + ' se até lá não houver acusação. O crime não tem pena superior a 8 anos, pelo que não se aplicam os prazos alargados do art. 215.º do CPP (n.º 2).'
+      : 'Sem arguidos presos nem em permanência na habitação, o prazo máximo do inquérito é de oito meses (art. 276.º do CPP (n.º 1)), por volta de ' + tgFmt(m8) + '. Se o arguido estivesse preso, seria de seis meses, e a prisão preventiva extinguir-se-ia ao fim de quatro meses sem acusação (art. 215.º do CPP (n.º 1, al. a))). Os prazos do inquérito são, em regra, meramente ordenadores: a sua ultrapassagem não determina, por si, o arquivamento.' };
+  return { tit: 'Detenção por ' + c.nome + ' em ' + cid, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: arg + ' tem de ser presente ao juiz em 72 horas. Como foi apanhado em flagrante, a prisão preventiva é obrigatória. O Ministério Público tem um ano para acusar.',
+      erros: ['O prazo é de 48 horas (art. 28.º da CRP (n.º 1); art. 141.º do CPP (n.º 1)).', 'A prisão preventiva nunca é obrigatória: depende da pena, dos perigos concretos e da insuficiência das outras medidas (art. 193.º, art. 202.º e art. 204.º do CPP).', 'O inquérito tem prazos de seis ou oito meses (art. 276.º do CPP (n.º 1)), e a prisão preventiva extingue-se ao fim de quatro meses sem acusação (art. 215.º do CPP).'] },
+    cli: 'Sou irmã de ' + arg + '. Foi detido ' + tgFmtH(det).replace(/^/, 'em ') + ' e dizem que vai ser ouvido por um juiz. ' + (perigo ? 'Ele tinha um bilhete para o Brasil, mas era para visitar a nossa mãe.' : 'Ele tem casa, mulher e filhos e trabalha há dez anos na mesma oficina.') + ' Pode ficar preso? O que posso fazer?',
+    cliRes: 'Urgente: o primeiro interrogatório tem de ocorrer até ' + tgFmtH(lim) + ' (art. 141.º do CPP (n.º 1)). Estratégia: estar presente como defensor, preparar o arguido para o interrogatório (direito ao silêncio quanto aos factos) e contrariar os perigos do art. 204.º do CPP. ' + (podePP ? 'Propor alternativas à prisão preventiva (art. 193.º do CPP): apresentações periódicas, entrega do passaporte, permanência na habitação.' : 'Sublinhar que a pena não admite prisão preventiva nem permanência na habitação (art. 201.º e art. 202.º do CPP).') + ' Provas a reunir já: comprovativo de morada, contrato de trabalho e recibos, declarações da família e, se for o caso, explicação documentada da viagem.' };
+} };
+
+/* --- Impugnação de ato administrativo --- */
+GERADORES.impugnacao = { nome: 'Impugnação de ato administrativo', d: 'adm', fazer: function (r) {
+  var int = tgPick(r, TG_M), cid = tgPick(r, TG_CID), N, termo, t0, t;
+  var V = tgPick(r, [
+    { id: 'aud', txt: 'indeferiu o pedido de licença de utilização do seu restaurante sem lhe dar a oportunidade de se pronunciar sobre o projeto de decisão', inv: 'anulável', fund: 'A falta de audiência prévia viola uma formalidade essencial do procedimento; não estando cominada outra sanção, o ato é anulável (art. 163.º do CPA (n.º 1)).' },
+    { id: 'fund', txt: 'ordenou o encerramento temporário do seu estabelecimento, sem indicar qualquer fundamento de facto', inv: 'anulável', fund: 'A falta de fundamentação é um vício de forma que, não estando cominada outra sanção, gera anulabilidade (art. 163.º do CPA (n.º 1)).' },
+    { id: 'dirf', txt: 'proibiu-a, como dirigente de uma associação, de voltar a falar em sessões públicas da assembleia municipal, por causa das críticas que fizera ao executivo', inv: 'nulo', fund: 'A proibição atinge o núcleo da liberdade de expressão. Os atos que ofendam o conteúdo essencial de um direito fundamental são nulos (art. 161.º do CPA (n.º 2, al. d))).' },
+    { id: 'atr', txt: 'decidiu, através da sua direção regional de agricultura, aplicar-lhe uma coima por infração às regras do trânsito rodoviário, matéria alheia às atribuições daquele ministério', inv: 'nulo', fund: 'São nulos os atos estranhos às atribuições do ministério ou da pessoa coletiva a que o autor pertence (art. 161.º do CPA (n.º 2, al. b))).' }]);
+  for (t = 0; t < 40; t++) {
+    N = tgD(tgPick(r, [2026, 2027]), tgInt(r, 0, 11), tgInt(r, 1, 28));
+    t0 = tgAddM(N, 3); termo = t0; while (!tgUtil(termo) || tgFerias(termo)) termo = tgAdd(termo, 1);
+    if (tgUtil(N)) break;
+  }
+  var autor = V.id === 'atr' ? 'O Ministério da Agricultura' : 'A Câmara Municipal de ' + cid;
+  var factos = 'Em ' + tgFmtS(N) + ', ' + int + ' foi notificada de uma decisão: ' + autor.charAt(0).toLowerCase() + autor.slice(1) + ' ' + V.txt + '.';
+  var nulo = V.inv === 'nulo';
+  var a1 = { txt: factos, perg: ['Que vício afeta a decisão e que forma de invalidade gera?', 'Que consequências tem essa invalidade?'],
+    res: V.fund + ' ' + (nulo ? 'O ato nulo não produz quaisquer efeitos jurídicos, independentemente de declaração, e a nulidade pode ser invocada e declarada a todo o tempo.' : 'O ato anulável produz efeitos enquanto não for anulado, mas a anulação destrói-os com eficácia retroativa (art. 163.º do CPA (n.º 2)); a impugnação está sujeita a prazo (art. 163.º do CPA (n.º 3)).') };
+  var transf = tgK(termo) !== tgK(t0);
+  var a2 = { txt: int + ' quer impugnar a decisão no tribunal administrativo.', perg: ['Qual o meio processual e até quando pode ser usado?'],
+    res: 'O meio é a ação administrativa de impugnação do ato. ' + (nulo ? 'Tratando-se de ato nulo, a impugnação não está sujeita a prazo (art. 58.º do CPTA (n.º 1)), embora seja prudente agir rapidamente, até porque a execução do ato pode criar situações de facto difíceis de reverter.' : 'Sendo o ato anulável, o particular dispõe de três meses (art. 58.º do CPTA (n.º 1, al. b))), contados da notificação (art. 59.º do CPTA (n.º 2)) nos termos do art. 279.º do CC. A contagem termina em ' + tgFmtS(t0) + (transf ? ', mas, terminando o prazo em férias judiciais ou em dia de tribunais encerrados, o termo passa para o 1.º dia útil seguinte (art. 58.º do CPTA (n.º 2)): ' + tgFmtS(termo) : '') + '.') };
+  var a3 = { txt: 'Antes de ir a tribunal, ' + int + ' pondera apresentar recurso hierárquico facultativo para o superior do autor do ato.', perg: ['Em que prazo pode recorrer hierarquicamente?', 'O recurso suspende a decisão e o prazo para ir a tribunal?'],
+    res: 'Não fixando a lei outro prazo, o recurso hierárquico facultativo pode ser interposto no prazo de impugnação contenciosa do ato (art. 193.º do CPA (n.º 2)). Não suspende, em regra, os efeitos do ato (art. 189.º do CPA (n.º 2)), mas pode pedir-se a suspensão da execução, a decidir em cinco dias (art. 189.º do CPA (n.º 3)). Suspende, porém, o prazo para propor a ação, que só retoma o curso com a notificação da decisão do recurso ou com o fim do prazo legal para a tomar (art. 190.º do CPA (n.º 3)), e não impede o interessado de ir a tribunal entretanto (art. 190.º do CPA (n.º 4)). ' + (nulo ? 'Sendo o ato nulo, a questão do prazo não se coloca; a via graciosa só se justifica se houver esperança real de revogação.' : '') };
+  return { tit: 'Impugnação de decisão ' + (V.id === 'atr' ? 'ministerial' : 'municipal'), factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O ato é ' + (nulo ? 'anulável' : 'nulo') + ' e ' + int + ' tem 30 dias para o impugnar em tribunal. Se recorrer hierarquicamente, perde o direito de ir a tribunal, e o recurso suspende automaticamente a decisão.',
+      erros: [nulo ? 'O vício gera nulidade (art. 161.º do CPA), não anulabilidade.' : 'O vício gera anulabilidade (art. 163.º do CPA), não nulidade.', nulo ? 'O ato nulo é impugnável a todo o tempo (art. 58.º do CPTA (n.º 1)).' : 'O prazo é de três meses (art. 58.º do CPTA (n.º 1, al. b))).', 'A impugnação facultativa suspende o prazo judicial, não o direito de ação, e não suspende, em regra, os efeitos do ato (art. 189.º e art. 190.º do CPA).'] },
+    cli: 'Chamo-me ' + int + '. Recebi em ' + tgFmt(N) + ' uma notificação: ' + autor.charAt(0).toLowerCase() + autor.slice(1) + ' ' + V.txt.replace('o seu', 'o meu').replace('-a,', '-me,').replace('-lhe', '-me') + '. Posso fazer alguma coisa?',
+    cliRes: (nulo ? 'Ato nulo (art. 161.º do CPA): impugnação sem prazo (art. 58.º do CPTA (n.º 1)), mas convém agir já.' : 'Ato anulável (art. 163.º do CPA): ação de impugnação até ' + tgFmtS(termo) + ' (art. 58.º do CPTA).') + ' Se a execução causar dano sério imediato, pedir providência cautelar de suspensão da eficácia (art. 112.º do CPTA). Alternativa: recurso hierárquico facultativo, que suspende o prazo judicial (art. 190.º do CPA (n.º 3)). Documentos: notificação completa, requerimento inicial e processo administrativo (pedir certidão), provas dos prejuízos.' };
+} };
+
+/* --- Penhora do vencimento --- */
+GERADORES.penhora = { nome: 'Penhora de vencimento', d: 'pex', fazer: function (r) {
+  var exe = tgPick(r, TG_H), cred = tgPick(r, TG_EMP), L = tgPick(r, [780, 1150, 1600, 2400, 4600]), outro = r() < 0.3, SMN = 920;
+  var T = tgPick(r, [{ t: 'uma sentença que o condenou a pagar 12 000 €', al: 'a', n: 'A sentença condenatória é título executivo (art. 703.º do CPC (n.º 1, al. a))).' },
+    { t: 'uma escritura pública de mútuo de 25 000 €, em que reconheceu a dívida', al: 'b', n: 'O documento exarado por notário que importe constituição ou reconhecimento de obrigação é título executivo (art. 703.º do CPC (n.º 1, al. b))).' },
+    { t: 'um cheque de 6000 € devolvido por falta de provisão', al: 'c', n: 'O cheque é título de crédito e serve de título executivo (art. 703.º do CPC (n.º 1, al. c))); se estiver prescrito como título cambiário, só vale se a relação subjacente constar do documento ou for alegada no requerimento executivo.' }]);
+  var imp = L * 2 / 3, regra = '';
+  if (!outro && imp < SMN) { imp = SMN; regra = ' Como o executado não tem outro rendimento, a parte impenhorável não pode ser inferior a um salário mínimo nacional, 920 € em 2026 (art. 738.º do CPC (n.º 3)).'; }
+  if (imp > 3 * SMN) { imp = 3 * SMN; regra = ' A parte impenhorável não pode ultrapassar três salários mínimos nacionais, 2760 € em 2026, e o que exceder esse valor é penhorável (art. 738.º do CPC (n.º 3)).'; }
+  if (imp > L) imp = L;
+  var pen = Math.round((L - imp) * 100) / 100, cit, d, t, n, pz = function (a, k) { var c2 = 0, x = a; while (c2 < k) { x = tgAdd(x, 1); if (tgFerias(x)) continue; c2++; } while (!tgUtil(x)) x = tgAdd(x, 1); return x; };
+  for (t = 0; t < 40; t++) { cit = tgD(2026, tgInt(r, 0, 11), tgInt(r, 1, 28)); if (tgUtil(cit) && !tgFerias(cit)) break; }
+  var e20 = pz(cit, 20), notp = tgAdd(cit, 35); while (!tgUtil(notp) || tgFerias(notp)) notp = tgAdd(notp, 1); var o10 = pz(notp, 10);
+  var factos = cred + ' instaurou execução contra ' + exe + ', com base n' + T.t + '. ' + exe + ' trabalha por conta de outrem e recebe um vencimento líquido de ' + tgEur(L) + ' por mês' + (outro ? '; tem também rendimentos de um apartamento arrendado.' : ', sem outros rendimentos.');
+  var a1 = { txt: factos, perg: ['O credor tem título executivo?'], res: T.n + ' Só podem servir de base à execução os títulos previstos na lei (art. 703.º do CPC (n.º 1)); abrangem também os juros de mora à taxa legal (art. 703.º do CPC (n.º 2)).' };
+  var a2 = { txt: 'O agente de execução quer penhorar o vencimento de ' + exe + '.', perg: ['Que parte do vencimento pode ser penhorada todos os meses?'],
+    res: 'São impenhoráveis dois terços da parte líquida do vencimento (art. 738.º do CPC (n.º 1)), considerando-se apenas os descontos obrigatórios (art. 738.º do CPC (n.º 2)). Dois terços de ' + tgEur(L) + ' são ' + tgEur(L * 2 / 3) + '.' + regra + ' Pode, assim, ser penhorado mensalmente ' + (pen > 0 ? 'cerca de ' + tgEur(pen) : 'nada') + '.' };
+  var a3 = { txt: exe + ' foi citado para a execução em ' + tgFmtS(cit) + ' e notificado da penhora do vencimento em ' + tgFmtS(notp) + '. Diz que já pagou parte da dívida.', perg: ['Como pode defender-se quanto à dívida e até quando?', 'E quanto à penhora?'],
+    res: 'Contra a execução, o meio é a oposição por embargos de executado, a deduzir nos 20 dias seguintes à citação (art. 728.º do CPC (n.º 1)), contado de forma contínua, com suspensão em férias judiciais (art. 138.º do CPC (n.º 1)): até ' + tgFmtS(e20) + '. O pagamento parcial é fundamento de embargos e deve ser provado documentalmente. Contra a penhora, se entender que excede o permitido, pode deduzir oposição à penhora, por inadmissibilidade ou excesso (art. 784.º do CPC (n.º 1, al. a))), nos 10 dias posteriores à notificação da penhora (art. 785.º do CPC (n.º 1)): até ' + tgFmtS(o10) + '.' };
+  return { tit: 'Execução e penhora do vencimento de ' + exe, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O vencimento é totalmente impenhorável, porque é necessário à subsistência. O executado tem 30 dias para contestar a execução.',
+      erros: ['Só dois terços da parte líquida são impenhoráveis, dentro dos limites de um e três salários mínimos (art. 738.º do CPC).', 'Na execução não há contestação: há embargos de executado, em 20 dias (art. 728.º do CPC (n.º 1)), e oposição à penhora, em 10 dias (art. 785.º do CPC (n.º 1)).'] },
+    cli: 'Sou ' + exe + '. Ganho ' + tgEur(L) + ' líquidos e recebi uma carta do agente de execução a dizer que vão penhorar o meu ordenado por causa de ' + T.t.replace(/que o condenou/, 'que me condenou').replace('em que reconheceu', 'em que reconheci') + '. Já paguei uma parte. Vão ficar com o ordenado todo?',
+    cliRes: 'Não: só pode ser penhorado ' + (pen > 0 ? 'cerca de ' + tgEur(pen) + ' por mês' : 'nada, neste momento') + ' (art. 738.º do CPC). Prazos: embargos de executado até ' + tgFmtS(e20) + ' (art. 728.º do CPC), para invocar o pagamento parcial; oposição à penhora até ' + tgFmtS(o10) + ' se a penhora exceder o limite (art. 785.º do CPC). Provas: recibos de vencimento, comprovativos dos pagamentos feitos, extratos bancários e o título executivo.' };
+} };
+
+/* --- Deliberações sociais --- */
+GERADORES.deliberacao = { nome: 'Deliberações sociais', d: 'com', fazer: function (r) {
+  var soc = tgPick(r, ['Doces da Serra', 'Vidros do Liz', 'Talho Central', 'Oficina Alvorada', 'Livraria Atlântica']) + ', Lda.', socio = tgPick(r, TG_M), ger = tgPick(r, TG_H), AG, t, a30, a10;
+  var V = tgPick(r, [{ id: 'curta', txt: 'por carta registada expedida apenas oito dias antes da reunião' }, { id: 'email', txt: 'por mensagem de correio eletrónico simples, enviada vinte dias antes' }, { id: 'nada', txt: 'aos restantes sócios, mas não a ' + socio + ', a quem nunca foi enviada qualquer convocatória' }, { id: 'ok', txt: 'por carta registada expedida vinte dias antes da reunião' }]);
+  var D = tgPick(r, ['aprovar a venda do único imóvel da sociedade', 'destituir sem justa causa a outra gerente', 'aprovar as contas do exercício e não distribuir lucros']);
+  for (t = 0; t < 60; t++) {
+    AG = tgD(tgPick(r, [2026, 2027]), tgInt(r, 0, 11), tgInt(r, 1, 28)); a30 = tgAdd(AG, 30); a10 = tgAdd(AG, 10);
+    if (tgUtil(AG) && tgUtil(a30) && !tgFerias(a30) && tgUtil(a10) && !tgFerias(a10)) break;
+  }
+  var factos = 'O gerente da «' + soc + '», ' + ger + ', convocou a assembleia geral ' + V.txt + '. ' + socio + ', sócia com 30 % do capital, não compareceu. Na assembleia de ' + tgFmtS(AG) + ', os outros sócios deliberaram ' + D + '.';
+  var nula = V.id === 'nada', anul = V.id === 'curta' || V.id === 'email';
+  var a1 = { txt: factos, perg: ['A convocatória foi regular?', 'Que vício afeta a deliberação?'],
+    res: 'Nas sociedades por quotas, a assembleia é convocada por qualquer gerente, por carta registada expedida com a antecedência mínima de quinze dias, salvo exigência maior da lei ou do contrato (art. 248.º do CSC (n.º 3)). ' +
+      (nula ? 'A sócia não foi convocada: a assembleia considera-se não convocada quanto a ela e, não tendo estado presentes ou representados todos os sócios, a deliberação é nula (art. 56.º do CSC (n.º 1, al. a))).' : anul ? (V.id === 'curta' ? 'A antecedência de oito dias é insuficiente.' : 'O correio eletrónico simples não respeita a forma exigida, salvo se o contrato de sociedade o admitir.') + ' Trata-se de um vício de procedimento que não cabe nos casos de nulidade: a deliberação é anulável (art. 58.º do CSC (n.º 1, al. a))).' : 'A convocatória respeitou a forma e a antecedência legais. A deliberação só será inválida se o seu conteúdo violar a lei ou o contrato (art. 56.º e art. 58.º do CSC) ou se tiver sido tomada sem a informação mínima exigida (art. 58.º do CSC (n.º 1, al. c))).') };
+  var a2 = { txt: socio + ' quer reagir judicialmente contra a deliberação.', perg: ['Que ação deve propor e em que prazo?'],
+    res: nula ? 'Sem limite de tempo, qualquer interessado pode arguir a nulidade, que o tribunal também conhece por iniciativa própria (art. 286.º do CC), através de ação de declaração de nulidade. Não há prazo de caducidade, mas convém agir antes de a deliberação ser executada.'
+      : 'A anulabilidade pode ser arguida por qualquer sócio que não tenha votado a favor nem aprovado depois a deliberação (art. 59.º do CSC (n.º 1)). A ação de anulação tem de entrar em tribunal nos 30 dias posteriores ao fecho da assembleia (art. 59.º do CSC (n.º 2, al. a))): até ' + tgFmtS(a30) + '.' + (V.id === 'ok' ? ' Só fará sentido se houver vício de conteúdo ou de informação.' : '') };
+  var a3 = { txt: 'O gerente anuncia que vai executar a deliberação de imediato.', perg: ['Como pode a sócia impedir a execução enquanto a ação não é decidida?'],
+    res: 'Pode requerer a suspensão da deliberação social, no prazo de 10 dias, provando a qualidade de sócia e que a execução pode causar dano apreciável (art. 380.º do CPC (n.º 1)). O prazo conta-se da data da assembleia ou, se a requerente não tiver sido regularmente convocada, da data em que teve conhecimento da deliberação (art. 380.º do CPC (n.º 3))' + (nula ? '.' : ': até ' + tgFmtS(a10) + '.') + ' Desde a citação, a sociedade não pode executar a deliberação até à decisão em 1.ª instância (art. 381.º do CPC (n.º 3)); o juiz pode recusar a suspensão se o prejuízo dela for superior ao da execução (art. 381.º do CPC (n.º 2)).' };
+  return { tit: 'Deliberação da «' + soc + '»', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'Qualquer irregularidade na convocatória torna a deliberação inexistente. A sócia tem 90 dias para a impugnar e, entretanto, nada pode fazer contra a sua execução.',
+      erros: ['A falta de convocatória gera nulidade (art. 56.º do CSC (n.º 1, al. a))); a convocatória irregular, anulabilidade (art. 58.º do CSC (n.º 1, al. a))).', 'A ação de anulação tem prazo de 30 dias (art. 59.º do CSC (n.º 2)).', 'A suspensão de deliberações sociais pode ser requerida em 10 dias (art. 380.º do CPC).'] },
+    cli: 'Sou ' + socio + ', tenho 30 % da «' + soc + '». ' + (nula ? 'Nunca recebi convocatória nenhuma' : V.id === 'curta' ? 'Recebi a convocatória só oito dias antes' : V.id === 'email' ? 'A convocatória chegou-me por um simples e-mail' : 'Fui convocada, mas não pude ir') + ', e na assembleia de ' + tgFmt(AG) + ' decidiram ' + D + '. O gerente quer avançar já. O que posso fazer?',
+    cliRes: (nula ? 'Deliberação nula (art. 56.º do CSC): ação de declaração de nulidade, sem prazo.' : 'Ação de anulação até ' + tgFmtS(a30) + ' (art. 59.º do CSC).') + ' Para travar a execução: suspensão de deliberação social em 10 dias (art. 380.º do CPC)' + (nula ? ', contados do conhecimento da deliberação' : ', até ' + tgFmtS(a10)) + '. Pedir já cópia da ata (art. 380.º do CPC (n.º 2)). Provas: contrato de sociedade, certidão permanente, convocatória (ou prova da sua falta), ata e prova do dano apreciável.' };
+} };
+
+/* ===== estado e registo ===== */
+var GEN_MODOS = [['completo', 'Caso completo'], ['atos', 'Em três atos'], ['consulta', 'Consulta no escritório'], ['reescrever', 'Reescrever uma resposta']];
+function genCaso(g) { g = g || S.gen; if (!g || !GERADORES[g.g]) return null; var k = g.g + ':' + g.seed; if (genCaso._k !== k) { genCaso._k = k; genCaso._c = GERADORES[g.g].fazer(tgRng(g.seed)); } return genCaso._c; }
+function genNovo(gid, modo) {
+  var ks = Object.keys(GERADORES), g = gid && GERADORES[gid] ? gid : ks[Math.floor(Math.random() * ks.length)];
+  S.gen = { g: g, seed: Math.floor(Math.random() * 1e9), modo: modo || (S.gen && S.gen.modo) || 'completo', ato: 1, ver: false, resp: {}, grelha: {} };
+  S.gen.id = 'gn_' + S.gen.g + '_' + S.gen.seed;
+}
+var _genT;
+function genGuardarRegisto(ja) {
+  if (!S.gen) return; clearTimeout(_genT);
+  var f = function () { if (!S.gen) return; var o = clone(S.gen); o.kind = 'gerado'; Store.put(o); };
+  if (ja) f(); else _genT = setTimeout(f, 700);
+}
+function genAbrir(modo, gid) { S.view = 'casos'; S.caseId = null; S.exam = null; genNovo(gid, modo); genGuardarRegisto(true); go('casos'); window.scrollTo(0, 0); }
+A['tr-gerados'] = function () { genAbrir('completo'); };
+A['tr-atos'] = function () { genAbrir('atos'); };
+A['tr-escritorio'] = function () { genAbrir('consulta'); };
+A['tr-reescrever'] = function () { genAbrir('reescrever'); };
+A['gen-abrir'] = function (el) { genAbrir(el.dataset.id || 'completo'); };
+A['gen-sair'] = function () { genGuardarRegisto(true); S.gen = null; render(); window.scrollTo(0, 0); };
+A['gen-modo'] = function (el) { if (!S.gen) return; S.gen.modo = el.dataset.id; S.gen.ver = false; S.gen.ato = 1; genGuardarRegisto(true); render(); };
+A['gen-area'] = function (el) { var m = S.gen ? S.gen.modo : 'completo'; genNovo(el.dataset.id === 'todas' ? null : el.dataset.id, m); S.gen.area = el.dataset.id; genGuardarRegisto(true); render(); };
+A['gen-outro'] = function () { var a = S.gen && S.gen.area, m = S.gen ? S.gen.modo : 'completo'; genGuardarRegisto(true); genNovo(a && a !== 'todas' ? a : null, m); S.gen.area = a; genGuardarRegisto(true); render(); window.scrollTo(0, 0); };
+A['gen-seguinte'] = function () { if (!S.gen) return; S.gen.ato = Math.min(3, (S.gen.ato || 1) + 1); genGuardarRegisto(true); render(); var el = document.getElementById('gen-ato-' + S.gen.ato); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); };
+A['gen-ver'] = function () { if (!S.gen) return; S.gen.ver = true; genGuardarRegisto(true); render(); var el = document.getElementById('gen-res'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'start' }); };
+document.addEventListener('input', function (ev) { var t = ev.target; if (t && t.dataset && t.dataset.gen && S.gen) { S.gen.resp[t.dataset.gen] = t.value; genGuardarRegisto(); } });
+
+/* ===== vistas ===== */
+function genTA(k, ph, min) { return '<textarea class="in gen-ta" data-gen="' + k + '" style="min-height:' + (min || 180) + 'px" placeholder="' + esc(ph) + '">' + esc((S.gen.resp || {})[k] || '') + '</textarea>'; }
+function genPergs(l) { return '<ol class="gen-pq">' + l.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol>'; }
+function genResBloco(titulo, res) { var L = typeof leiLinkify === 'function' ? leiLinkify : esc; return '<div class="gen-rb"><h3>' + esc(titulo) + '</h3><p>' + L(res) + '</p></div>'; }
+function vGen() {
+  var g = S.gen, c = genCaso(); if (!c) { S.gen = null; return vCasos(); }
+  var G = GERADORES[g.g], resps = Object.keys(g.resp || {}).map(function (k) { return g.resp[k]; }).join('\n');
+  var h = '<div class="head"><div><span class="crumb"><button data-a="gen-sair">Casos práticos</button> / Casos gerados</span><h1>' + esc(c.tit) + '</h1><p class="sub">' + esc(DISC[G.d] ? DISC[G.d].nome : '') + ' · ' + esc(G.nome) + ' · caso n.º ' + String(g.seed).slice(-5) + '</p></div><button class="btn" data-a="gen-outro">Gerar outro caso</button></div>';
+  h += '<div class="gen-bar"><div class="seg gen-modos" role="tablist">' + GEN_MODOS.map(function (m) { return '<button role="tab" aria-selected="' + (g.modo === m[0]) + '" class="' + (g.modo === m[0] ? 'on' : '') + '" data-a="gen-modo" data-id="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="gen-areas"><span>Área:</span>' + [['todas', 'Qualquer']].concat(Object.keys(GERADORES).map(function (k) { return [k, GERADORES[k].nome]; })).map(function (x) { var on = (g.area || 'todas') === x[0]; return '<button class="chip' + (on ? ' wine' : ' gray') + '" data-a="gen-area" data-id="' + x[0] + '" aria-pressed="' + on + '">' + esc(x[1]) + '</button>'; }).join('') + '</div></div>';
+  var todasP = [].concat.apply([], c.atos.map(function (a) { return a.perg; }));
+  var resTodas = '<section class="card gen-res" id="gen-res"><h2>Resolução-modelo</h2>' + c.atos.map(function (a, i) { return genResBloco((i + 1) + '. ' + a.perg.join(' '), a.res); }).join('') + '</section>';
+  var modeloTxt = c.atos.map(function (a) { return a.res; }).join(' ');
+  if (g.modo === 'completo') {
+    var fx = c.atos.map(function (a, i) { return i === 0 ? a.txt : a.txt; });
+    h += '<div class="split"><section class="card a"><span class="eyebrow">Hipótese</span><div class="gen-txt">' + fx.map(function (t, i) { return '<p>' + (i ? '<b>' + (i + 1) + '.</b> ' : '') + esc(t) + '</p>'; }).join('') + '</div><span class="eyebrow">Questões</span>' + genPergs(todasP) + '</section>' +
+      '<section class="card b"><label class="f gen-lbl">A sua resolução' + genTA('c', 'Responda a cada questão: problema, norma, aplicação aos factos e conclusão.', 300) + '</label><div class="row"><button class="btn pri" data-a="gen-ver"' + (g.ver ? ' disabled' : '') + '>Ver resolução e corrigir</button></div></section></div>';
+    if (g.ver) h += resTodas + '<section class="card">' + grelhaHtml(grelhaDe(G.d, 'pratica'), 'gen:' + g.id + ':c', grelhaChaves(g.resp.c || '', modeloTxt, G.d)) + '</section>';
+  } else if (g.modo === 'atos') {
+    h += '<p class="gen-aj">O caso desenrola-se em três atos. Responda a cada um antes de avançar: os factos novos podem obrigar a rever o que concluiu antes, e as respostas anteriores continuam editáveis.</p>';
+    c.atos.forEach(function (a, i) {
+      if (i + 1 > g.ato) return;
+      h += '<section class="card gen-ato" id="gen-ato-' + (i + 1) + '"><div class="gen-ato-h"><span class="gen-ato-n">' + (i + 1) + '.º ato</span>' + (i ? '<span class="chip gold">Factos novos</span>' : '') + '</div><p class="gen-txt">' + esc(a.txt) + '</p>' + genPergs(a.perg) + genTA('a' + i, 'A sua resposta ao ' + (i + 1) + '.º ato.', 150) +
+        (g.ver ? genResBloco('Resolução do ' + (i + 1) + '.º ato', a.res) : '') + '</section>';
+    });
+    h += '<div class="row">' + (g.ato < 3 ? '<button class="btn pri" data-a="gen-seguinte">Passar ao ' + (g.ato + 1) + '.º ato</button>' : '<button class="btn pri" data-a="gen-ver"' + (g.ver ? ' disabled' : '') + '>Ver resoluções e corrigir</button>') + '</div>';
+    if (g.ver) h += '<section class="card" id="gen-res">' + grelhaHtml(grelhaDe(G.d, 'pratica'), 'gen:' + g.id + ':a', grelhaChaves(resps, modeloTxt, G.d)) + '</section>';
+  } else if (g.modo === 'consulta') {
+    h += '<div class="split"><section class="card a gen-cli"><span class="eyebrow">No seu escritório</span><div class="gen-fala"><span class="gen-av" aria-hidden="true">👤</span><p>«' + esc(c.cli) + '»</p></div><span class="eyebrow">Prepare a resposta ao cliente</span>' + genPergs(['Qual é o problema jurídico e que normas se aplicam?', 'Que meio deve usar (e que alternativas existem)?', 'Que prazos correm e qual é o mais urgente?', 'Que provas e documentos deve pedir ao cliente?']) + '</section>' +
+      '<section class="card b"><label class="f gen-lbl">Parecer e estratégia' + genTA('k', 'Escreva como explicaria ao cliente, com os fundamentos para o processo.', 300) + '</label><div class="row"><button class="btn pri" data-a="gen-ver"' + (g.ver ? ' disabled' : '') + '>Ver a estratégia-modelo</button></div></section></div>';
+    if (g.ver) h += '<section class="card gen-res" id="gen-res"><h2>Estratégia-modelo</h2>' + genResBloco('Meio, prazos e provas', c.cliRes) + '<details class="gen-mais"><summary>Análise jurídica completa</summary>' + c.atos.map(function (a, i) { return genResBloco((i + 1) + '. ' + a.perg.join(' '), a.res); }).join('') + '</details></section><section class="card">' + grelhaHtml(GRELHAS.consulta, 'gen:' + g.id + ':k', grelhaChaves(g.resp.k || '', c.cliRes + ' ' + modeloTxt, G.d)) + '</section>';
+  } else {
+    if (g.resp.r == null) g.resp.r = c.fraca.txt;
+    h += '<div class="split"><section class="card a"><span class="eyebrow">Hipótese</span><div class="gen-txt">' + c.atos.map(function (a) { return '<p>' + esc(a.txt) + '</p>'; }).join('') + '</div><span class="eyebrow">Questões</span>' + genPergs(todasP) +
+      '<div class="gen-fraca"><span class="eyebrow">Resposta de um colega</span><p>' + esc(c.fraca.txt) + '</p><span class="gen-nota">Esta resposta tem erros e omissões importantes. Encontre-os e reescreva-a.</span></div></section>' +
+      '<section class="card b"><label class="f gen-lbl">A sua versão corrigida' + genTA('r', '', 300) + '</label><div class="row"><button class="btn pri" data-a="gen-ver"' + (g.ver ? ' disabled' : '') + '>Ver os erros e a versão-modelo</button></div></section></div>';
+    if (g.ver) h += '<section class="card gen-res" id="gen-res"><h2>Os erros da resposta original</h2><ul class="gen-erros">' + c.fraca.erros.map(function (e) { return '<li>' + (typeof leiLinkify === 'function' ? leiLinkify(e) : esc(e)) + '</li>'; }).join('') + '</ul><h2>Versão-modelo</h2>' + c.atos.map(function (a, i) { return genResBloco((i + 1) + '. ' + a.perg.join(' '), a.res); }).join('') + '</section><section class="card">' + grelhaHtml(grelhaDe(G.d, 'pratica'), 'gen:' + g.id + ':r', grelhaChaves(g.resp.r || '', modeloTxt, G.d)) + '</section>';
+  }
+  return h;
+}
+function genHub() {
+  var feitos = Store.all('gerado').filter(function (x) { return x.ver; }).length;
+  return '<section class="card gen-hub"><div><span class="eyebrow">Novo · casos sempre diferentes</span><h2>Casos gerados</h2><p>Hipóteses criadas a partir de regras: nomes, datas, valores e circunstâncias mudam a cada caso, e a solução é calculada para esses factos. ' + (feitos ? 'Já corrigiu ' + plural(feitos, 'caso gerado', 'casos gerados') + '.' : '') + '</p></div><div class="gen-hub-b">' +
+    GEN_MODOS.map(function (m) { return '<button class="btn' + (m[0] === 'completo' ? ' pri' : '') + '" data-a="gen-abrir" data-id="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div></section>';
+}
+var _vCasosGen = vCasos;
+vCasos = function () {
+  if (S.gen) return vGen();
+  var h = _vCasosGen(), i = h.indexOf('<section class="est-ds cs-ds"');
+  if (i < 0) i = h.indexOf('<div class="cdm-filtro"');
+  if (i < 0) i = h.indexOf('<div class="grid"');
+  return i > 0 ? h.slice(0, i) + genHub() + h.slice(i) : h + genHub();
+};
+
+/* ---------- TREINO (4): frequência simulada por estilo de exame ---------- */
+var FQ_ESTILOS = {
+  longa: { nome: 'Hipótese longa e teóricas', desc: 'Um caso prático extenso (12 valores) e duas perguntas teóricas (8 valores).', grupos: [['Grupo I · Hipótese prática', 'pratica', [4, 4, 4]], ['Grupo II · Perguntas teóricas', 'teorica', [4, 4]]] },
+  curtas: { nome: 'Várias hipóteses curtas', desc: 'Três casos breves, cada um com duas perguntas.', grupos: [['Grupo I', 'pratica', [3, 3]], ['Grupo II', 'pratica', [3, 4]], ['Grupo III', 'pratica', [3, 4]]] },
+  teoricas: { nome: 'Só perguntas teóricas', desc: 'Quatro perguntas de desenvolvimento, de 5 valores cada.', grupos: [['Perguntas de desenvolvimento', 'teorica', [5, 5, 5, 5]]] },
+  misto: { nome: 'Misto com escolha múltipla', desc: 'Oito perguntas de escolha múltipla (4 valores), uma hipótese (10) e uma teórica (6).', grupos: [['Grupo I · Escolha múltipla', 'multipla', [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]], ['Grupo II · Hipótese prática', 'pratica', [5, 5]], ['Grupo III · Pergunta teórica', 'teorica', [6]]] }
+};
+function fqDiscs() { return discsAtivas().filter(function (k) { return CASOS.some(function (c) { return c.d === k; }) && GUIAS[k] && Object.keys(GUIAS[k]).length; }); }
+function fqCartao() {
+  var f = S.fq || (S.fq = { estilo: 'longa', dur: 120, consulta: 'com' }), ds = fqDiscs(), dsel = f.disc || (S.examCfg && S.examCfg.disc !== 'todas' ? S.examCfg.disc : ds[0]);
+  return '<section class="card fq"><div class="fq-h"><span class="eyebrow">Frequência simulada</span><h2>Treinar como no exame real</h2><p class="ch-sm">Sem enunciado para carregar: escolha a cadeira e o estilo do seu professor. O exame é montado com casos e perguntas do LEXDESK, cronometrado, e corrigido com a grelha da cadeira.</p></div>' +
+    '<label class="f">Cadeira<select class="in" id="fq-disc">' + ds.map(function (k) { return '<option value="' + k + '"' + (k === dsel ? ' selected' : '') + '>' + esc(DISC[k].nome) + '</option>'; }).join('') + '</select></label>' +
+    '<div class="f"><span>Estilo do exame</span><div class="fq-est" role="radiogroup">' + Object.keys(FQ_ESTILOS).map(function (k) { var e = FQ_ESTILOS[k], on = f.estilo === k; return '<button role="radio" aria-checked="' + on + '" class="fq-e' + (on ? ' on' : '') + '" data-a="fq-estilo" data-id="' + k + '"><b>' + e.nome + '</b><span>' + e.desc + '</span></button>'; }).join('') + '</div></div>' +
+    '<div class="fq-row"><div class="f"><span>Duração</span><div class="seg">' + [60, 90, 120, 180].map(function (m) { return '<button class="' + (f.dur === m ? 'on' : '') + '" data-a="fq-dur" data-id="' + m + '" aria-pressed="' + (f.dur === m) + '">' + exrMin(m) + '</button>'; }).join('') + '</div></div>' +
+    '<div class="f"><span>Legislação</span><div class="seg">' + [['com', 'Com consulta'], ['sem', 'Sem consulta']].map(function (x) { return '<button class="' + (f.consulta === x[0] ? 'on' : '') + '" data-a="fq-cons" data-id="' + x[0] + '" aria-pressed="' + (f.consulta === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div></div></div>' +
+    '<p class="ch-sm">' + (f.consulta === 'sem' ? 'Sem consulta: enquanto estiver a resolver, a legislação do LEXDESK fica bloqueada, como numa prova sem códigos.' : 'Com consulta: pode abrir os artigos durante a prova, como numa frequência com códigos anotados ou não anotados.') + '</p>' +
+    '<div class="row"><button class="btn wine" data-a="fq-criar">Montar a frequência</button></div></section>';
+}
+A['fq-estilo'] = function (el) { fqLer(); S.fq.estilo = el.dataset.id; render(); };
+A['fq-dur'] = function (el) { fqLer(); S.fq.dur = +el.dataset.id; render(); };
+A['fq-cons'] = function (el) { fqLer(); S.fq.consulta = el.dataset.id; render(); };
+function fqLer() { S.fq = S.fq || { estilo: 'longa', dur: 120, consulta: 'com' }; var s = document.getElementById('fq-disc'); if (s) S.fq.disc = s.value; }
+A['fq-criar'] = function () {
+  fqLer(); var f = S.fq, d = f.disc || fqDiscs()[0], e = FQ_ESTILOS[f.estilo];
+  if (!d || !e) return;
+  var analise = { disc: d, duracao: f.dur, temas: [], refs: [], conf: 1, grupos: e.grupos.map(function (g) { var cot = g[2].reduce(function (s, x) { return s + x; }, 0); return { tit: g[0], tipo: g[1], cot: cot, perg: g[2].map(function (c) { return { tipo: g[1], cot: c }; }) }; }) };
+  var modelo = exrGerar(analise); modelo.duracao = f.dur;
+  var n = Store.put({ id: uid('exr'), kind: 'exreal', titulo: 'Frequência simulada · ' + (DISC[d].curto || DISC[d].nome), fase: 'analise', analise: analise, modelo: modelo, resp: {}, sim: { estilo: f.estilo, consulta: f.consulta === 'com' } });
+  S.exr = { id: n.id || Store.all('exreal').sort(function (a, b) { return b.createdAt - a.createdAt; })[0].id }; render(); window.scrollTo(0, 0);
+};
+A['tr-freq'] = function () { S.view = 'exames'; S.exam = null; S.examResult = null; S.exr = {}; go('exames'); setTimeout(function () { var c = document.querySelector('.fq'); if (c && c.scrollIntoView) c.scrollIntoView({ block: 'start' }); }, 50); };
+
+var _exrVistaCarregarFQ = exrVistaCarregar;
+exrVistaCarregar = function () { return fqCartao() + _exrVistaCarregarFQ(); };
+
+var _exrVistaAnaliseFQ = exrVistaAnalise;
+exrVistaAnalise = function (x) {
+  var h = _exrVistaAnaliseFQ(x); if (!x.sim) return h;
+  var e = FQ_ESTILOS[x.sim.estilo] || {};
+  return h.replace(/identificação (segura|provável|incerta: confirme abaixo)/, 'escolhida por si').replace('lida no enunciado', 'escolhida por si').replace('<h2>Análise do enunciado</h2>', '<h2>Estrutura da frequência</h2><p class="ch-sm">' + esc(e.nome || '') + ' · ' + (x.sim.consulta ? 'com consulta de legislação' : 'sem consulta de legislação') + '</p>')
+    .replace(/<p class="ch-av">Análise automática[^<]*<\/p>/, '').replace('Mesma estrutura (', 'Estrutura escolhida (').replace('<h2>2. Exame-modelo</h2>', '<h2>Exame montado</h2>');
+};
+var _exrVistaEscreverFQ = exrVistaEscrever;
+exrVistaEscrever = function (x) {
+  var h = _exrVistaEscreverFQ(x); if (!x.sim) return h;
+  return h.replace('<span class="ch-sm">As respostas são guardadas automaticamente.</span>', '<span class="chip ' + (x.sim.consulta ? 'gray">Com consulta de legislação' : 'wine">Sem consulta: legislação bloqueada') + '</span><span class="ch-sm">As respostas são guardadas automaticamente.</span>');
+};
+function fqSemConsulta() { var x = S.exr && S.exr.id ? Store.get(S.exr.id) : null; return !!(x && x.sim && !x.sim.consulta && x.fase === 'escrever'); }
+var _leiVerFQ = A['lei-ver'];
+A['lei-ver'] = function (el) { if (fqSemConsulta()) { toast('Frequência sem consulta: a legislação está bloqueada até entregar.'); return; } return _leiVerFQ.apply(this, arguments); };
+var _renderFQ = render;
+render = function () {
+  if (S.view === 'lei' && fqSemConsulta()) { toast('Frequência sem consulta: a legislação está bloqueada até entregar.'); S.view = 'exames'; }
+  return _renderFQ.apply(this, arguments);
+};
 
 /* ---------- Carregamento diferido da matéria explicada ----------
    A matéria explicada é o maior bloco do site e carrega depois de a página aparecer.
