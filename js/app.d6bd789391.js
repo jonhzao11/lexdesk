@@ -351,7 +351,7 @@ function render() {
   else if (v === 'lei') h = vLei();
     else if (v === 'guias') h = vGuias();
     else if (v === 'glossario') h = vGlossario();
-    else if (v === 'calcheranca') h = vCalcHeranca();
+    else if (v === 'calcheranca') { S.view = 'calculadoras'; cxEst().t = 'heranca'; cxGuardar(); try { history.replaceState(null, '', '#calculadoras'); } catch (e) { } h = vCalculadoras(); }
     else if (v === 'calculadoras') h = vCalculadoras();
     else if (v === 'mapas') h = vMapas();
     else if (v === 'mapa') h = vMapa();
@@ -3323,13 +3323,13 @@ var MOD_PERFIL = {
 var NAV = { painel: ['Início', 'grid'], guias: ['Matéria explicada', 'book'], glossario: ['Glossário jurídico', 'book'], calcheranca: ['Calculadora da herança', 'grid'], calculadoras: ['Calculadoras jurídicas', 'grid'], mapas: ['Mapas mentais', 'book'], mapapp: ['Mapa do processo penal', 'book'], mapapc: ['Mapa do processo declarativo', 'book'], aula: ['Sala de aula', 'aula'], flashcards: ['Flashcards', 'layers'], atualidade: ['Atualidade jurídica', 'news'], jurisprudencia: ['Jurisprudência essencial', 'scale'], biblioteca: ['Biblioteca jurídica', 'book'], instituicoes: ['Instituições', 'uni'], workspaces: ['Legal Workspaces', 'folder'], minutas: ['Gerador de minutas', 'file'], cadeiras: ['Cadeiras', 'layers'], apontamentos: ['Apontamentos', 'note'], exames: ['Estudar e praticar', 'check'], casos: ['Casos práticos', 'scale'], prazos: ['Contador de prazos', 'hour'], agenda: ['Agenda de diligências', 'cal'], dissertacao: ['Dissertação', 'cap'], ordem: ['Treino para a Ordem', 'badge'], docente: ['Ensino', 'pen'] };
 var COMUN = ['chat', 'mensagens', 'salas', 'connect'];
 var NAV_PERFIL = {
-  lic: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calcheranca', 'calculadoras', 'mapas']], ['Trabalho', ['workspaces', 'minutas']]],
+  lic: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calculadoras', 'mapas']], ['Trabalho', ['workspaces', 'minutas']]],
   licd: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Próximo passo', ['ordem', 'prazos', 'calculadoras', 'minutas', 'workspaces']]],
   mest: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Investigação', ['dissertacao', 'workspaces', 'apontamentos']]],
   estag: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Prática', ['prazos', 'calculadoras', 'agenda', 'minutas', 'workspaces']], ['Preparação', ['ordem', 'casos']]],
   prof: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Prática', ['prazos', 'calculadoras', 'agenda', 'minutas', 'workspaces']]],
   doc: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Ensino', ['docente', 'casos', 'exames']]],
-  outro: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calcheranca', 'calculadoras', 'mapas']], ['Trabalho', ['workspaces', 'minutas', 'prazos', 'agenda']]]
+  outro: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calculadoras', 'mapas']], ['Trabalho', ['workspaces', 'minutas', 'prazos', 'agenda']]]
 };
 var AREAS_OPC = ['Civil', 'Processo Civil', 'Penal', 'Constitucional', 'Administrativo', 'Comercial', 'Fiscal', 'Laboral', 'Migrações', 'Institucional'];
 
@@ -6715,11 +6715,11 @@ CX.imt = {
     return h + cxNota('Tabelas de 2026 para o continente. As regiões autónomas têm escalões próprios; adquirentes com domicílio em regime fiscal privilegiado pagam 10%.');
   }
 };
-var CX_EXT = [['prazos', 'Prazos processuais', 'Contagem com dilações e férias judiciais'], ['calcheranca', 'Calculadora da herança', 'Legítima, quota disponível e redução'], ['minutas', 'Gerador de minutas', 'Peças processuais e contratos']];
+var CX_EXT = [['prazos', 'Prazos processuais', 'Contagem com dilações e férias judiciais'], ['minutas', 'Gerador de minutas', 'Peças processuais e contratos']];
 var CX_AREAS = ['Processo', 'Obrigações', 'Banca', 'Penal', 'Trabalho', 'Fiscal'];
 function vCalculadoras() {
   var c = cxEst(), id = CX[c.t] ? c.t : 'custas', T = CX[id], v = cxV(id);
-  var h = '<div class="head"><div><span class="crumb">Ferramentas</span><h1>Calculadoras jurídicas</h1><p class="sub">Contas de processo, obrigações, banca, penal, trabalho e fiscal, com o raciocínio passo a passo e ligação aos artigos.</p></div></div>';
+  var h = '<div class="head"><div><span class="crumb">Ferramentas</span><h1>Calculadoras jurídicas</h1><p class="sub">Contas de processo, obrigações, banca, penal, trabalho, fiscal e sucessões, com o raciocínio passo a passo e ligação aos artigos.</p></div></div>';
   h += '<nav class="cx-nav" aria-label="Calculadoras">' + CX_AREAS.map(function (ar) {
     return '<div class="cx-g"><span class="eyebrow">' + ar + '</span>' + Object.keys(CX).filter(function (k) { return CX[k].area === ar; }).map(function (k) { return '<button class="cx-t' + (k === id ? ' on' : '') + '" data-a="cx-ir" data-id="' + k + '" aria-pressed="' + (k === id) + '"><b>' + esc(CX[k].nome) + '</b><span>' + esc(CX[k].d) + '</span></button>'; }).join('') + '</div>';
   }).join('') + '<div class="cx-g"><span class="eyebrow">Outras ferramentas</span>' + CX_EXT.map(function (x) { return '<button class="cx-t" data-go="' + x[0] + '"><b>' + esc(x[1]) + ' ›</b><span>' + esc(x[2]) + '</span></button>'; }).join('') + '</div></nav>';
@@ -6747,6 +6747,20 @@ A['cx-ir'] = function (el) { cxEst().t = el.dataset.id; cxGuardar(); render(); v
 A['cx-limpar'] = function () { var c = cxEst(); c.v[c.t] = JSON.parse(JSON.stringify(CX[c.t].ini || {})); cxGuardar(); render(); };
 A['cx-add'] = function () { var v = cxV('cumulo'); v.penas.push({ t: 'p', a: '', m: '' }); cxGuardar(); render(); };
 A['cx-del'] = function (el) { var v = cxV('cumulo'); v.penas.splice(Number(el.dataset.id), 1); cxGuardar(); render(); };
+
+/* calculadora da herança integrada nas calculadoras jurídicas */
+var _vCalc0 = vCalculadoras;
+vCalculadoras = function () {
+  var c = cxEst(), her = c.t === 'heranca';
+  if (her) c.t = 'custas';
+  var h = _vCalc0(); if (her) c.t = 'heranca';
+  var grp = '<div class="cx-g"><span class="eyebrow">Sucessões</span><button class="cx-t' + (her ? ' on' : '') + '" data-a="cx-ir" data-id="heranca" aria-pressed="' + her + '"><b>Calculadora da herança</b><span>Legítima, quota disponível, imputação e redução</span></button></div>';
+  h = h.replace('<div class="cx-g"><span class="eyebrow">Outras ferramentas</span>', grp + '<div class="cx-g"><span class="eyebrow">Outras ferramentas</span>');
+  if (!her) return h;
+  h = h.replace('class="cx-t on" data-a="cx-ir" data-id="custas" aria-pressed="true"', 'class="cx-t" data-a="cx-ir" data-id="custas" aria-pressed="false"');
+  var i = h.indexOf('<div class="ch-grid cx-grid">'), hc = vCalcHeranca(), j = hc.indexOf('<div class="ch-grid">');
+  return (i >= 0 ? h.slice(0, i) : h) + '<p class="sub cx-her-sub">Calcule passo a passo o valor total da herança, a legítima, a quota disponível, a imputação das liberalidades e a redução por inoficiosidade, segundo a fórmula de Coimbra ou a de Lisboa.</p>' + (j >= 0 ? hc.slice(j).replace('<div class="ch-grid">', '<div class="ch-grid cx-grid">') : hc);
+};
 
 /* ---------- REGISTO DE ERROS DO NAVEGADOR (sem dados pessoais; ignorado em testes automáticos) ---------- */
 (function () {
@@ -7654,7 +7668,10 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-meet2', data: '2026-12-12', tit: 'Novo LexDesk Meet e agenda jurídica', txt: 'O Meet tem um novo mapa de Portugal com o número de encontros por cidade, cartões com quem já vai e lugares livres, modelos para criar um encontro em segundos e uma agenda com conferências e eventos abertos da Ordem dos Advogados, das faculdades e de outras entidades. Em cada evento oficial pode combinar ir em grupo com colegas.' },
+  { id: 'n-calc-heranca', data: '2026-12-12', tit: 'Calculadora da herança nas calculadoras', txt: 'A calculadora da herança passou a fazer parte das Calculadoras jurídicas, num novo grupo «Sucessões». Deixou de aparecer em separado no menu Praticar; as ligações antigas abrem-na no novo lugar.' },
+    { id: 'n-gerados2', data: '2026-12-12', tit: 'Casos gerados em 26 disciplinas', txt: 'Os casos gerados, as hipóteses em três atos, as consultas no escritório e as respostas a reescrever estão agora organizados por disciplina. Há 16 novos tipos de caso, de Introdução ao Estudo do Direito ao Direito do Consumo. No simulador de exames e nos casos práticos, ao escolher uma disciplina, a página desce logo até às perguntas.' },
+    { id: 'n-voltar', data: '2026-12-12', tit: 'Seta de voltar corrigida', txt: 'A seta de voltar passa a levar sempre à secção onde estava antes, mesmo quando entrou por uma ligação ou depois de recarregar a página. Se tiver um caso, uma minuta, um evento ou outro detalhe aberto, a seta fecha-o primeiro e volta à lista.' },
+    { id: 'n-meet2', data: '2026-12-12', tit: 'Novo LexDesk Meet e agenda jurídica', txt: 'O Meet tem um novo mapa de Portugal com o número de encontros por cidade, cartões com quem já vai e lugares livres, modelos para criar um encontro em segundos e uma agenda com conferências e eventos abertos da Ordem dos Advogados, das faculdades e de outras entidades. Em cada evento oficial pode combinar ir em grupo com colegas.' },
     { id: 'n-minutas7', data: '2026-12-12', tit: 'Mais 24 minutas: arrendamento, sociedades, fiscal, contratos e registos', txt: 'Arrendamento não habitacional, resposta à atualização da renda e denúncia pelo inquilino; convocatória, ata de aprovação de contas, deliberação unânime por escrito e renúncia de gerente; revisão oficiosa, recurso hierárquico e pagamento em prestações na execução fiscal; acompanhamento de maior e partilha extrajudicial; fiança, trespasse, cessão de exploração, promessa de arrendamento e permuta; procuração para venda de imóvel, registo predial e justificação notarial; pedido de informação à Administração e queixa ao Provedor de Justiça; interpelação admonitória e reclamação a serviços essenciais. O gerador passa a ter 127 minutas.' },
   { id: 'n-minutas6', data: '2026-12-12', tit: 'Mais 23 minutas: advocacia, contraordenações, cautelares e ações reais', txt: 'Substabelecimento, convenção e nota de honorários e junção de documentos; defesa e impugnação judicial em contraordenações (multas de trânsito, ambientais, laborais); nulidade e reforma da sentença, prorrogação da contestação, transação e desistência, habilitação de herdeiros e intervenção de terceiros; restituição provisória de posse, embargo de obra nova, arrolamento e alimentos provisórios; reivindicação, preferência e divisão de coisa comum; suspensão provisória do processo, restituição de bens apreendidos e cúmulo jurídico; contrato de trabalho sem termo e articulado de motivação do despedimento. O gerador passa a ter 103 minutas.' },
   { id: 'n-minutas5', data: '2026-12-12', tit: 'Mais 18 minutas: família, consumo, contratos, cartas e insolvência', txt: 'Divórcio sem consentimento, ação de alimentos, repúdio da herança e convenção antenupcial; carta de livre resolução, denúncia de falta de conformidade e reclamação para centro de arbitragem; venda de automóvel usado, empreitada, doação, comodato, pacto social de sociedade por quotas e confissão de dívida com prestações; oposição à renovação do arrendamento, denúncia de defeitos da obra e notificação judicial avulsa; apresentação à insolvência com exoneração do passivo e reclamação de créditos. O gerador passa a ter 80 minutas.' },
@@ -8131,27 +8148,59 @@ fabAbrir = function (on) {
   m.querySelector('[data-fb]').addEventListener('click', function (e) { e.stopPropagation(); fabAbrir(false); A['fb-abrir'](); });
 };
 
-/* ---------- 3. Seta para recuar à página anterior ---------- */
-S.pilha = [];
-var _goUI2 = go;
-go = function (view) {
-  var antes = S.view, r = _goUI2.apply(this, arguments);
-  if (!S.navRecuar && antes && S.view !== antes && antes !== 'bemvindo') { S.pilha.push(antes); if (S.pilha.length > 30) S.pilha.shift(); }
-  return r;
-};
+/* ---------- 3. Seta para recuar à página anterior ----------
+   A pilha regista TODAS as mudanças de secção (por go(), ligações com #, ou código que muda S.view),
+   sobrevive a recarregar a página e, antes de mudar de secção, fecha primeiro o detalhe aberto
+   (caso, minuta, evento, sala, aula, etc.), como faria o botão «voltar» de cada um. */
+S.pilha = (function () { try { var p = JSON.parse(sessionStorage.getItem('lx_pilha') || '[]'); return Array.isArray(p) ? p.filter(function (v) { return VIEWS.indexOf(v) >= 0; }).slice(-30) : []; } catch (e) { return []; } })();
+S._vistaAnt = null;
+function pilhaGuardar() { try { sessionStorage.setItem('lx_pilha', JSON.stringify(S.pilha)); } catch (e) { } }
+function pilhaRegistar() {
+  var v = S.view === 'calcheranca' ? 'calculadoras' : S.view, a = S._vistaAnt; S._vistaAnt = v;
+  if (!a || a === v || S.navRecuar) return;
+  var k = S.pilha.lastIndexOf(v);
+  if (k >= 0) S.pilha = S.pilha.slice(0, k); /* voltar a uma secção já visitada não cria ciclos */
+  else if (a !== 'bemvindo') { S.pilha.push(a); if (S.pilha.length > 30) S.pilha.shift(); }
+  pilhaGuardar();
+}
+var _renderUI2 = render;
+render = function () { pilhaRegistar(); return _renderUI2.apply(this, arguments); };
+/* detalhes que a seta fecha antes de sair da secção: [secção, condição, ação «voltar» própria] */
+var VOLTAR_DET = [
+  ['casos', function () { return !!S.gen; }, 'gen-sair'],
+  ['casos', function () { return !!S.caseId; }, 'case-back'],
+  ['minutas', function () { return !!S.minId; }, 'min-back'],
+  ['workspaces', function () { return !!S.wsId; }, 'ws-back'],
+  ['exames', function () { return !!S.examResult; }, 'exam-back'],
+  ['exames', function () { return !!S.exr; }, 'exr-sair'],
+  ['ordem', function () { return !!S.ordT; }, 'ord-sair'],
+  ['flashcards', function () { return typeof FC !== 'undefined' && !!FC.sess; }, 'fc-sair'],
+  ['atualidade', function () { return !!S.updSel; }, 'upd-back'],
+  ['salas', function () { return !!S.salaId; }, 'sala-voltar'],
+  ['meet', function () { return typeof MEET !== 'undefined' && !!MEET.ev; }, 'meet-voltar'],
+  ['connect', function () { return !!S.duvId; }, 'duv-back'],
+  ['aula', function () { return !!S.auVer; }, 'au-voltar'],
+  ['apontamentos', function () { return !!S.apId; }, 'ap-back'],
+  ['mensagens', function () { return typeof DM !== 'undefined' && !!DM.conv && window.innerWidth < 900; }, null]
+];
 function voltarVisivel() {
-  var v = S.view; if (v === 'painel' || v === 'bemvindo') return false;
+  var v = S.view; if (v === 'bemvindo') return false;
   if (v === 'exames' && S.exam) return false; /* durante um exame não se sai por engano */
+  if (v === 'painel') return VOLTAR_DET.some(function (d) { return d[0] === v && d[1](); });
   return true;
 }
 A['voltar'] = function () {
   var v = S.view;
-  if (v === 'casos' && S.caseId) { S.caseId = null; render(); window.scrollTo(0, 0); return; }
-  if (v === 'minutas' && S.minId) { S.minId = null; render(); window.scrollTo(0, 0); return; }
-  if (v === 'workspaces' && S.wsId) { S.wsId = null; render(); window.scrollTo(0, 0); return; }
-  if (v === 'exames' && S.examResult) { S.examResult = null; render(); window.scrollTo(0, 0); return; }
-  var ant = S.pilha.pop();
-  S.navRecuar = true; try { go(ant && ant !== v ? ant : 'painel'); } finally { S.navRecuar = false; }
+  for (var i = 0; i < VOLTAR_DET.length; i++) {
+    var d = VOLTAR_DET[i];
+    if (d[0] === v && d[1]()) {
+      if (d[2] && A[d[2]]) A[d[2]]({ dataset: {} }); else if (v === 'mensagens') { DM.conv = null; render(); }
+      window.scrollTo(0, 0); return;
+    }
+  }
+  var ant = S.pilha.pop(); while (ant && (ant === v || VIEWS.indexOf(ant) < 0)) ant = S.pilha.pop();
+  pilhaGuardar();
+  S.navRecuar = true; try { go(ant || 'painel'); } finally { S.navRecuar = false; S._vistaAnt = S.view; }
 };
 var _vTopbarUI2 = vTopbar;
 vTopbar = function () { var h = _vTopbarUI2.apply(this, arguments); return voltarVisivel() ? h + '<button class="lx-back" data-a="voltar" aria-label="Voltar à página anterior" title="Voltar">' + I.voltar + '</button>' : h; };
@@ -8760,8 +8809,7 @@ var N2 = {
       ['exames', 'Simulador de exames', 'Perguntas com correção e base legal', 'check'],
       ['flashcards', 'Flashcards', 'Repetição espaçada para memorizar', 'layers'],
       ['casos', 'Casos práticos', 'Hipóteses com método e resolução-modelo', 'scale'],
-      ['calcheranca', 'Calculadora da herança', 'Legítima e quota disponível, passo a passo', 'calc'],
-      ['calculadoras', 'Calculadoras jurídicas', 'Custas, juros, prazos, crédito, penas, IMT', 'calc'],
+      ['calculadoras', 'Calculadoras jurídicas', 'Herança, custas, juros, prazos, crédito, penas, IMT', 'calc'],
       ['minutas', 'Minutas', 'Gerador de peças processuais e contratos', 'file']] },
     { id: 'lei', curto: 'Lei', nome: 'Legislação', ic: 'lei', direto: 'biblioteca', vistas: ['biblioteca', 'lei'] },
     { id: 'comunidade', nome: 'Comunidade', ic: 'users', cor: 'c4', lema: 'Estudar com os colegas', itens: [
@@ -8797,7 +8845,7 @@ function n2Menu(g) {
 var N2_DESC = {
   guias: 'Guias por tema, com esquemas e exemplos resolvidos', glossario: 'Os conceitos explicados em linguagem simples', atualidade: 'Novas leis, acórdãos e notícias', jurisprudencia: 'Acórdãos de referência resumidos',
   mapas: 'A matéria em árvore e os mapas do processo', mapapp: 'Fases, prazos e reações num só ecrã', mapapc: 'Da petição ao recurso, com prazos', exames: 'Perguntas com correção e base legal', casos: 'Hipóteses com método e resolução-modelo',
-  flashcards: 'Repetição espaçada para memorizar', calcheranca: 'Legítima e quota disponível, passo a passo', calculadoras: 'Custas, juros, prazos, crédito, penas, IMT',
+  flashcards: 'Repetição espaçada para memorizar', calcheranca: 'Legítima e quota disponível, passo a passo', calculadoras: 'Herança, custas, juros, prazos, crédito, penas, IMT',
   minutas: 'Peças processuais, cartas e contratos', prazos: 'Contagem com férias judiciais, feriados e multa', agenda: 'Julgamentos, audiências, reuniões e lembretes',
   workspaces: 'Reúna legislação, notas e documentos por assunto', ordem: 'Perguntas de deontologia e processo para o exame', dissertacao: 'Capítulos, prazos de entrega e bibliografia',
   apontamentos: 'Partilhe e descarregue resumos', docente: 'Crie perguntas e casos para as turmas', cadeiras: 'O plano de estudos, as aulas e as avaliações',
@@ -10092,6 +10140,354 @@ vCasos = function () {
   return i > 0 ? h.slice(0, i) + genHub() + h.slice(i) : h + genHub();
 };
 
+/* ---------- Casos gerados: um gerador para cada disciplina prática ---------- */
+var TG_PAIS = [['Brasil', 'do'], ['Angola', 'de'], ['Cabo Verde', 'de'], ['Moçambique', 'de'], ['França', 'de'], ['Alemanha', 'da'], ['Ucrânia', 'da'], ['Roménia', 'da']];
+
+/* --- Introdução ao Estudo do Direito: aplicação da lei no tempo --- */
+GERADORES.leitempo = { nome: 'Aplicação da lei no tempo', d: 'ied', fazer: function (r) {
+  var a = tgPick(r, TG_M), b = tgPick(r, TG_H), p0 = tgPick(r, [10, 8, 6]), p1 = tgPick(r, [3, 4, 5]), dec = tgInt(r, 1, p0 - 1);
+  var ini = tgD(tgPick(r, [2016, 2017, 2018]), tgInt(r, 0, 11), tgInt(r, 1, 28)), lei = tgAddM(ini, 12 * dec), resta = p0 - dec, usa = Math.min(p1, resta), fim = tgAddM(lei, 12 * usa);
+  var q0 = tgPick(r, [2, 3]), q1 = q0 + tgPick(r, [2, 3]), dec2 = tgInt(r, 1, q0 - 1), ini2 = tgD(2023, tgInt(r, 0, 11), tgInt(r, 1, 28)), lei2 = tgAddM(ini2, 12 * dec2), fim2 = tgAddM(ini2, 12 * q1);
+  var transitou = r() < 0.5;
+  var factos = 'Em ' + tgFmt(ini) + ' começou a correr o prazo de ' + p0 + ' anos de que ' + a + ' dispunha para propor contra ' + b + ' certa ação de anulação. Em ' + tgFmt(lei) + ', quando já ' + (dec === 1 ? 'tinha decorrido 1 ano' : 'tinham decorrido ' + dec + ' anos') + ', entrou em vigor uma lei nova que fixou para essa ação um prazo de ' + p1 + ' anos, sem regra transitória.';
+  var a1 = { txt: factos, perg: ['A lei nova aplica-se ao prazo que já estava em curso?', 'Até quando pode ' + a + ' propor a ação?'],
+    res: 'A lei que encurta um prazo aplica-se aos prazos em curso, mas o novo prazo só se conta a partir da sua entrada em vigor, salvo se, pela lei antiga, faltar menos tempo (art. 297.º do CC (n.º 1)). Pela lei antiga faltavam ' + resta + ' anos; pela nova, contam-se ' + p1 + ' anos a partir de ' + tgFmt(lei) + '. Vale o que terminar primeiro: ' + usa + ' anos, ou seja, o prazo termina em ' + tgFmt(fim) + (usa === resta ? ' (a lei antiga dá menos tempo).' : ' (contagem pela lei nova).') };
+  var a2 = { txt: 'Noutra situação, um prazo de ' + q0 + ' anos começou a correr em ' + tgFmt(ini2) + '. Em ' + tgFmt(lei2) + ' uma lei nova alongou-o para ' + q1 + ' anos.', perg: ['Como se conta agora o prazo?'],
+    res: 'A lei que fixa um prazo mais longo também se aplica aos prazos em curso, computando-se todo o tempo já decorrido desde o seu início (art. 297.º do CC (n.º 2)). O prazo de ' + q1 + ' anos conta-se desde ' + tgFmt(ini2) + ' e termina em ' + tgFmt(fim2) + '.' };
+  var a3 = { txt: 'Mais tarde, o legislador aprova uma lei que se declara interpretativa de uma norma duvidosa sobre a mesma matéria. ' + (transitou ? 'Num processo idêntico, já havia sentença transitada em julgado com a interpretação contrária.' : 'Num processo idêntico, a ação ainda está pendente e não há decisão final.'), perg: ['A lei interpretativa aplica-se a esse processo?', 'A lei nova presume-se retroativa?'],
+    res: 'Uma lei que se limita a fixar o sentido de outra passa a fazer corpo com ela (art. 13.º do CC (n.º 1)), valendo como se sempre tivesse sido esse o seu sentido. ' + (transitou ? 'Ficam, porém, salvos os efeitos já produzidos por sentença passada em julgado: o processo já decidido não é afetado.' : 'Como ainda não há sentença transitada, nem cumprimento ou transação, a lei interpretativa aplica-se ao processo pendente.') + ' Fora deste caso, vigora a regra da não retroatividade: as leis regem para o futuro e, ainda que o legislador lhes dê alcance retroativo, presume-se que respeitam os efeitos já produzidos (art. 12.º do CC (n.º 1)).' };
+  return { tit: 'Prazo encurtado por lei nova', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'A lei nova só se aplica aos prazos que comecem depois da sua entrada em vigor, por isso ' + a + ' continua a ter os ' + p0 + ' anos da lei antiga. As leis interpretativas também só valem para o futuro.',
+      erros: ['A lei que encurta prazos aplica-se aos prazos em curso, contando-se o novo prazo desde a sua entrada em vigor (art. 297.º do CC (n.º 1)).', 'Não compara o tempo que faltava pela lei antiga com o prazo novo: vale o que terminar primeiro.', 'A lei interpretativa vale desde o início da lei que interpreta, ressalvados os casos julgados e atos análogos (art. 13.º do CC (n.º 1)).'] },
+    cli: 'Chamo-me ' + a + '. Em ' + tgFmt(ini) + ' começou a contar um prazo de ' + p0 + ' anos para eu pôr uma ação contra ' + b + '. Disseram-me que, entretanto, saiu uma lei que reduziu o prazo para ' + p1 + ' anos. Ainda vou a tempo?',
+    cliRes: 'Aplicar o art. 297.º do CC (n.º 1): o prazo termina em ' + tgFmt(fim) + '. Se ainda estiver em tempo, propor a ação com antecedência (em regra, a caducidade não admite suspensão nem interrupção) e juntar prova da data de início do prazo. Se o prazo já tiver terminado, explicar ao cliente que o direito caducou.' };
+} };
+
+/* --- Direito Constitucional: fiscalização concreta --- */
+GERADORES.fiscalizacao = { nome: 'Fiscalização da constitucionalidade', d: 'con', fazer: function (r) {
+  var a = tgPick(r, TG_H), cid = tgPick(r, TG_CID), mat = tgPick(r, [['uma norma que proíbe qualquer recurso das decisões sobre a guarda de animais de companhia', 'o direito de acesso aos tribunais'], ['uma norma que fixa em cinco dias o prazo para contestar certas ações de despejo', 'o direito a um processo equitativo'], ['uma norma que agrava as taxas de justiça apenas para quem resida fora do país', 'o princípio da igualdade']]);
+  var recusa = r() < 0.5, casos = tgPick(r, [2, 3]), revoga = r() < 0.5;
+  var factos = 'Numa ação que corre no tribunal de ' + cid + ', ' + a + ' alegou, logo na petição, que ' + mat[0] + ' viola ' + mat[1] + '.';
+  var a1 = { txt: factos + ' O juiz ' + (recusa ? 'concordou e recusou aplicar a norma.' : 'discordou e aplicou a norma.'), perg: ['O juiz podia deixar de aplicar a norma?', 'Quem pode recorrer para o Tribunal Constitucional e com que fundamento?'],
+    res: 'Os tribunais não podem aplicar normas que infrinjam a Constituição (art. 204.º da CRP): cada juiz faz o controlo nos casos que julga. ' + (recusa ? 'Da decisão que recusa aplicar uma norma com fundamento em inconstitucionalidade cabe recurso para o Tribunal Constitucional (art. 280.º da CRP (n.º 1, al. a))); se a norma constar de ato legislativo, o Ministério Público tem o dever de recorrer (art. 280.º da CRP (n.º 3)).' : 'Da decisão que aplica norma cuja inconstitucionalidade foi suscitada durante o processo cabe recurso para o Tribunal Constitucional (art. 280.º da CRP (n.º 1, al. b))), mas só pode recorrer a parte que suscitou a questão (art. 280.º da CRP (n.º 4)): aqui, ' + a + '.') + ' O recurso é restrito à questão da inconstitucionalidade (art. 280.º da CRP (n.º 6)).' };
+  var a2 = { txt: 'O Tribunal Constitucional julgou a norma inconstitucional neste processo. Noutro processo, sobre a mesma norma, um tribunal de primeira instância voltou a aplicá-la.', perg: ['O julgamento do Tribunal Constitucional vincula os outros tribunais?', 'Que pode fazer o Ministério Público?'],
+    res: 'Na fiscalização concreta, o julgamento só tem efeitos no processo em que foi proferido. Mas da decisão que aplique norma já julgada inconstitucional pelo Tribunal Constitucional cabe recurso, obrigatório para o Ministério Público (art. 280.º da CRP (n.º 5)).' };
+  var a3 = { txt: 'Até hoje, o Tribunal Constitucional julgou esta norma inconstitucional em ' + casos + ' casos concretos. ' + (revoga ? 'A norma tinha revogado uma regra anterior mais favorável.' : 'A norma não revogou nenhuma regra anterior.'), perg: ['Pode a norma ser eliminada do ordenamento com força obrigatória geral?', 'Que efeitos teria essa declaração?'],
+    res: (casos >= 3 ? 'Sim: julgada inconstitucional em três casos concretos, o Tribunal Constitucional pode apreciar e declarar a inconstitucionalidade com força obrigatória geral (art. 281.º da CRP (n.º 3)).' : 'Ainda não pela via dos três casos concretos (art. 281.º da CRP (n.º 3)); mas a declaração com força obrigatória geral pode ser pedida, a todo o tempo, pelas entidades do art. 281.º da CRP (n.º 2), por exemplo o Provedor de Justiça ou um décimo dos Deputados.') + ' A declaração retroage ao momento em que a norma começou a vigorar' + (revoga ? ' e repristina a regra que ela revogara' : '') + ' (art. 282.º da CRP (n.º 1)), ficando ressalvados os casos julgados, salvo decisão em contrário em matéria penal, disciplinar ou de ilícito de mera ordenação social mais favorável ao arguido (art. 282.º da CRP (n.º 3)).' };
+  return { tit: 'Uma norma suspeita num processo em ' + cid, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O juiz não pode deixar de aplicar uma lei, porque só o Tribunal Constitucional pode declarar a inconstitucionalidade. Qualquer das partes pode recorrer para o Tribunal Constitucional. Depois de um acórdão do Tribunal Constitucional, a norma deixa de valer para todos.',
+      erros: ['Todos os tribunais fiscalizam a constitucionalidade nos casos que julgam (art. 204.º da CRP).', 'No recurso da al. b) do n.º 1, só pode recorrer a parte que suscitou a questão (art. 280.º da CRP (n.º 4)).', 'A força obrigatória geral exige declaração própria (art. 281.º da CRP); o julgamento num caso concreto só vale nesse processo.'] },
+    cli: 'Sou ' + a + '. Tenho um processo em ' + cid + ' e acho que a lei que me estão a aplicar, ' + mat[0] + ', é inconstitucional. O que devo fazer para não perder essa defesa?',
+    cliRes: 'Suscitar a inconstitucionalidade de forma clara e fundamentada durante o processo (na petição ou na primeira peça em que for possível), identificando a norma e o parâmetro violado (' + mat[1] + '). Se o tribunal aplicar a norma, recorrer para o Tribunal Constitucional (art. 280.º da CRP (n.º 1, al. b)); art. 280.º da CRP (n.º 4)), depois de esgotados os recursos ordinários, nos termos da lei do Tribunal Constitucional.' };
+} };
+
+/* --- Teoria Geral do Direito Civil: negócio celebrado por menor --- */
+GERADORES.menor = { nome: 'Negócio celebrado por menor', d: 'tgdc', fazer: function (r) {
+  var m = tgPick(r, TG_H), c = tgPick(r, TG_M), obj = tgPick(r, [['uma mota', 2400, 4200], ['um computador portátil', 1300, 1900], ['uma guitarra elétrica', 900, 1600], ['um relógio herdado do avô', 1500, 3000]]);
+  var preco = tgInt(r, obj[1] / 100, obj[2] / 100) * 100, nasc = tgD(tgPick(r, [2008, 2009]), tgInt(r, 0, 11), tgInt(r, 1, 28)), maior = tgAddM(nasc, 216);
+  var neg = tgAddM(maior, -tgInt(r, 6, 14)), con = tgAddM(neg, tgInt(r, 1, 4)), lim1 = tgAddM(con, 12), fimPais = tgK(lim1) < tgK(maior) ? lim1 : maior, dolo = r() < 0.5, lim2 = tgAddM(maior, 12);
+  var factos = m + ', nascido em ' + tgFmt(nasc) + ', vendeu a ' + c + ', em ' + tgFmt(neg) + ', ' + obj[0] + ' por ' + tgEur(preco) + '. Os pais só souberam do negócio em ' + tgFmt(con) + '.';
+  var a1 = { txt: factos, perg: ['O negócio é válido?', 'Até quando podem os pais pedir a anulação?'],
+    res: m + ' era menor (art. 122.º do CC) e, salvo disposição em contrário, os menores não têm capacidade de exercício (art. 123.º do CC). Uma venda de ' + tgEur(preco) + ' não é um negócio da vida corrente de pequena importância (art. 127.º do CC (n.º 1, al. b))): é anulável. Os pais podem pedir a anulação dentro de um ano depois de terem sabido do negócio, mas o prazo acaba sempre quando o filho completa 18 anos (art. 125.º do CC (n.º 1, al. a))). Aqui, o prazo termina em ' + tgFmt(fimPais) + (tgK(fimPais) === tgK(maior) ? ', data em que ' + m + ' faz 18 anos, antes de completado o ano.' : '.') };
+  var a2 = { txt: 'Os pais nada fizeram. Já maior, ' + m + ' quer anular a venda. ' + (dolo ? 'Na altura, para convencer o comprador, mostrou um documento falsificado onde constava ter 19 anos.' : 'Na altura, não mentiu sobre a idade; o comprador nunca perguntou.'), perg: ['Pode ' + m + ' pedir a anulação?', 'Em que prazo?'],
+    res: dolo ? 'Não. Perde o direito de pedir a anulação o menor que enganou a outra parte, fazendo-se passar por maior (art. 126.º do CC). Mostrar um documento falsificado é dolo nesse sentido.' : 'Sim: o próprio menor pode pedir a anulação durante o ano seguinte aos seus 18 anos (art. 125.º do CC (n.º 1, al. b))), isto é, até ' + tgFmt(lim2) + '. Não houve dolo para se fazer passar por maior, pelo que o art. 126.º do CC não se aplica.' };
+  var a3 = { txt: 'Imagine que a venda é anulada. ' + c + ' já não tem ' + obj[0] + ', que vendeu a outra pessoa, e ' + m + ' gastou metade do preço.', perg: ['O que tem cada um de restituir?'],
+    res: 'A anulação tem efeito retroativo: deve ser restituído tudo o que foi prestado ou, não sendo possível a restituição em espécie, o valor correspondente (art. 289.º do CC (n.º 1)). ' + c + ' deve restituir o valor de ' + obj[0] + ' e ' + m + ' o preço de ' + tgEur(preco) + '; as duas obrigações podem compensar-se.' };
+  return { tit: 'Venda de ' + obj[0] + ' por um menor', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O negócio é nulo, porque ' + m + ' era menor, e qualquer interessado pode invocar a nulidade sem limite de tempo. Mesmo que tenha mentido sobre a idade, ' + m + ' pode anular o negócio.',
+      erros: ['A incapacidade do menor gera anulabilidade, com legitimidade e prazos próprios (art. 125.º do CC), não nulidade.', 'O prazo dos pais conta-se do conhecimento do negócio e termina com a maioridade (art. 125.º do CC (n.º 1, al. a))).', 'O menor que usou de dolo para se fazer passar por maior não pode invocar a anulabilidade (art. 126.º do CC).'] },
+    cli: 'Sou pai de ' + m + '. Soube em ' + tgFmt(con) + ' que o meu filho vendeu ' + obj[0] + ' a uma vizinha por ' + tgEur(preco) + '. Ele faz 18 anos em ' + tgFmt(maior) + '. Podemos desfazer o negócio?',
+    cliRes: 'Propor ação de anulação até ' + tgFmt(fimPais) + ' (art. 125.º do CC (n.º 1, al. a))), alegando a menoridade (certidão de nascimento) e a natureza do negócio. Antes, interpelar o comprador para uma restituição voluntária, oferecendo a devolução do preço (art. 289.º do CC). Confirmar se houve dolo do menor quanto à idade (art. 126.º do CC), porque isso afeta o que ele próprio poderá fazer depois de maior.' };
+} };
+
+/* --- Direitos Reais: usucapião e defesa da posse --- */
+GERADORES.usucapiao = { nome: 'Usucapião e defesa da posse', d: 'reais', fazer: function (r) {
+  var p = tgPick(r, TG_H), dono = tgPick(r, TG_M), loc = tgPick(r, TG_CID), tipo = tgPick(r, ['escritura', 'particular', 'nenhum']), bf = tipo === 'particular' ? r() < 0.5 : tipo === 'escritura';
+  var ini = tgD(tgInt(r, 2003, 2013), tgInt(r, 0, 11), tgInt(r, 1, 28)), hoje = tgD(2026, tgInt(r, 0, 10), tgInt(r, 1, 28)), anos = Math.floor(tgDias(ini, hoje) / 365.25);
+  var req = tipo === 'escritura' ? 10 : (tipo === 'particular' && bf ? 15 : 20), ok = anos >= req, esb = tgAddM(hoje, tgInt(r, 2, 9)), viol = r() < 0.5, lim = tgAddM(esb, 12);
+  var tit = { escritura: 'comprou-o por escritura pública a quem se apresentava como dono, e registou a aquisição', particular: 'comprou-o a um primo de ' + dono + ' por simples documento particular, que não registou', nenhum: 'ocupou-o sabendo que pertencia a ' + dono + ', que vivia no estrangeiro' }[tipo];
+  var factos = 'Desde ' + tgFmt(ini) + ', ' + p + ' cultiva um terreno em ' + loc + ', à vista de todos, pagando o IMI. ' + p + ' ' + tit + '. O terreno pertencia, afinal, a ' + dono + '.';
+  var a1 = { txt: factos + ' Estamos em ' + tgFmt(hoje) + '.', perg: ['A posse de ' + p + ' é titulada? De boa ou má-fé?', 'Pode já adquirir o terreno por usucapião?'],
+    res: 'Há posse: ' + p + ' atua como proprietário (art. 1251.º do CC). ' + (tipo === 'escritura' ? 'A posse é titulada, porque assenta num negócio idóneo para transmitir a propriedade, ainda que o vendedor não fosse dono (art. 1259.º do CC (n.º 1)), e presume-se de boa-fé (art. 1260.º do CC (n.º 2)). Havendo título e registo, a usucapião dá-se ao fim de dez anos de posse de boa-fé, contados do registo (art. 1294.º do CC (al. a))).' : (tipo === 'particular' ? 'A compra de um imóvel por documento particular é formalmente inválida, por isso a posse não é titulada (art. 1259.º do CC (n.º 1)) e presume-se de má-fé (art. 1260.º do CC (n.º 2)). ' + (bf ? 'Provando ' + p + ' que ignorava lesar o direito de outrem (art. 1260.º do CC (n.º 1)), a posse é de boa-fé.' : 'Não se provou a boa-fé.') + ' Sem registo, a usucapião exige ' + req + ' anos (art. 1296.º do CC).' : 'Não há título e ' + p + ' sabia que lesava o direito de ' + dono + ': a posse é de má-fé (art. 1260.º do CC (n.º 1)). Sem registo, a usucapião exige vinte anos (art. 1296.º do CC).')) + ' Decorreram ' + anos + ' anos: ' + (ok ? 'a usucapião já pode ser invocada (art. 1287.º do CC).' : 'ainda não pode adquirir por usucapião.') };
+  var a2 = { txt: 'Em ' + tgFmt(esb) + ', ' + dono + ' regressou e ' + (viol ? 'mudou a fechadura do portão, empurrando ' + p + ' e ameaçando-o.' : 'vedou o terreno durante a noite, sem violência.'), perg: ['Que meios tem ' + p + ' para recuperar o terreno?', 'Em que prazo?'],
+    res: 'O possuidor esbulhado pode pedir que a posse lhe seja restituída, até que se decida, em ação própria, que o direito pertence a outrem (art. 1278.º do CC (n.º 1)). ' + (viol ? 'Tendo havido violência, tem direito a ser restituído provisoriamente, sem audiência do esbulhador (art. 1279.º do CC). ' : '') + 'A ação caduca se não for intentada no ano seguinte ao esbulho (art. 1282.º do CC): até ' + tgFmt(lim) + '.' };
+  var a3 = { txt: 'Suponha agora que ' + p + ' tinha entrado no terreno em ' + tgFmt(ini) + ' às escondidas, tapando a entrada com sebes, e só passou a usá-lo à vista de todos três anos depois.', perg: ['Isso altera a contagem do prazo de usucapião?'],
+    res: 'Sim. Quando a posse começa às escondidas, o tempo para a usucapião só corre a partir do momento em que passa a ser exercida à vista de todos (art. 1297.º do CC): conta-se a partir de ' + tgFmt(tgAddM(ini, 36)) + ', e não de ' + tgFmt(ini) + '.' };
+  return { tit: 'Um terreno em ' + loc, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: p + ' adquire o terreno por usucapião ao fim de 15 anos em qualquer caso, porque paga o IMI. Se o dono o expulsar, ' + p + ' tem de esperar pela ação de reivindicação.',
+      erros: ['O prazo depende do título, do registo e da boa ou má-fé (arts. 1294.º e 1296.º do CC).', 'Pagar impostos é indício de posse, mas não substitui os requisitos legais.', 'O possuidor esbulhado tem ações possessórias próprias, a propor no prazo de um ano (art. 1278.º do CC; art. 1282.º do CC).'] },
+    cli: 'Chamo-me ' + p + '. Uso um terreno em ' + loc + ' desde ' + tgFmt(ini) + '; ' + tit.replace('comprou-o', 'comprei-o').replace('ocupou-o', 'ocupei-o').replace('e registou a aquisição', 'e registei a aquisição').replace('que não registou', 'que não registei') + '. Agora apareceu ' + dono + ' a dizer que é dela. Posso ficar com o terreno?',
+    cliRes: (ok ? 'Invocar a usucapião (art. 1287.º do CC), por via de ação de reconhecimento ou em reconvenção, ou por justificação notarial, e registar a aquisição.' : 'A usucapião ainda não se completou (faltam ' + (req - anos) + ' anos); manter a posse pública e pacífica e reunir prova (testemunhas, faturas, pagamentos do IMI).') + ' Se houver esbulho, propor ação de restituição da posse no prazo de um ano (art. 1282.º do CC), com restituição provisória se houver violência (art. 1279.º do CC).' };
+} };
+
+/* --- Direito Internacional Público: celebração e vigência de tratados --- */
+GERADORES.tratado = { nome: 'Celebração e vigência de um tratado', d: 'dip', fazer: function (r) {
+  var est = tgPick(r, ['com Cabo Verde', 'com Marrocos', 'com o Chile', 'com o Canadá', 'com a Índia']), mat = tgPick(r, ['de cooperação em matéria de defesa', 'de retificação de fronteiras marítimas', 'de participação numa nova organização internacional']), inc = r() < 0.5, res = tgPick(r, ['proibida', 'permitida', 'omissa']);
+  var factos = 'O Governo português negociou ' + est + ' um tratado ' + mat + '. O texto foi assinado pelos dois Estados.';
+  var a1 = { txt: factos, perg: ['Que órgãos intervêm até Portugal ficar vinculado?'],
+    res: 'Compete ao Governo negociar e ajustar convenções internacionais (art. 197.º da CRP (n.º 1, al. b))). Os tratados nesta matéria são aprovados pela Assembleia da República (art. 161.º da CRP (al. i))) e ratificados pelo Presidente da República, depois de devidamente aprovados (art. 135.º da CRP (al. b))). Só depois de ratificado e publicado o tratado vigora na ordem interna (art. 8.º da CRP (n.º 2)).' };
+  var a2 = { txt: 'Antes de ratificar, o Presidente da República tem dúvidas sobre uma cláusula que permite a extradição em termos que podem chocar com a Constituição. ' + (inc ? 'O Tribunal Constitucional pronuncia-se pela inconstitucionalidade.' : 'O Tribunal Constitucional não se pronuncia pela inconstitucionalidade.'), perg: ['Que pode fazer o Presidente?', 'Qual a consequência da decisão do Tribunal Constitucional?'],
+    res: 'O Presidente pode requerer a apreciação preventiva da constitucionalidade de qualquer norma de tratado que lhe seja submetido para ratificação (art. 278.º da CRP (n.º 1)). ' + (inc ? 'Pronunciando-se o Tribunal pela inconstitucionalidade, o tratado só pode ser ratificado se a Assembleia da República o aprovar por maioria de dois terços dos Deputados presentes, superior à maioria absoluta dos Deputados em efetividade de funções (art. 279.º da CRP (n.º 4)).' : 'Não havendo pronúncia de inconstitucionalidade, o Presidente pode ratificar; a ratificação continua a ser um ato livre.') };
+  var a3 = { txt: 'Portugal quer formular uma reserva a um artigo do tratado; o tratado é ' + (res === 'proibida' ? 'expresso em proibir reservas' : res === 'permitida' ? 'expresso em admitir reservas àquele artigo' : 'omisso quanto a reservas') + '. Anos depois, uma lei portuguesa contraria uma das obrigações assumidas.', perg: ['A reserva é admissível?', 'Pode Portugal invocar a lei interna para não cumprir o tratado?'],
+    res: (res === 'proibida' ? 'Não: a reserva não pode ser formulada quando o tratado a proíbe (art. 19.º da CVDT (al. a))).' : res === 'permitida' ? 'Sim: o tratado admite-a expressamente (art. 19.º da CVDT).' : 'Sendo o tratado omisso, a reserva é admissível desde que não seja incompatível com o objeto e o fim do tratado (art. 19.º da CVDT (al. c))).') + ' Uma parte não pode invocar o seu direito interno para justificar o incumprimento de um tratado (art. 27.º da CVDT). Internamente, as convenções regularmente ratificadas vigoram enquanto vincularem o Estado (art. 8.º da CRP (n.º 2)), o que fundamenta o seu valor superior às leis ordinárias.' };
+  return { tit: 'Tratado ' + est, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O tratado vincula Portugal desde a assinatura pelo Governo. Se o Tribunal Constitucional o considerar inconstitucional, nunca poderá ser ratificado. Uma lei posterior revoga o tratado.',
+      erros: ['A assinatura não basta: são precisas a aprovação e a ratificação (art. 161.º da CRP (al. i)); art. 135.º da CRP (al. b))).', 'A Assembleia pode superar a pronúncia de inconstitucionalidade por maioria qualificada (art. 279.º da CRP (n.º 4)).', 'O direito interno não justifica o incumprimento (art. 27.º da CVDT) e o tratado vigora enquanto vincular o Estado (art. 8.º da CRP (n.º 2)).'] },
+    cli: 'Trabalho no gabinete de um deputado. Chegou à Assembleia um tratado com ' + est + ' que o Tribunal Constitucional considerou parcialmente inconstitucional. O deputado quer saber se ainda pode votar a sua aprovação e com que maioria.',
+    cliRes: 'Sim: o tratado pode ser aprovado, apesar da pronúncia, por maioria de dois terços dos Deputados presentes, superior à maioria absoluta dos Deputados em efetividade de funções (art. 279.º da CRP (n.º 4)). Preparar nota sobre os riscos (responsabilidade internacional, art. 27.º da CVDT) e a alternativa de renegociar a cláusula ou formular uma reserva (art. 19.º da CVDT).' };
+} };
+
+/* --- Direito da União Europeia: reenvio prejudicial e efeitos do direito da União --- */
+GERADORES.reenvio = { nome: 'Reenvio prejudicial e efeito direto', d: 'ue', fazer: function (r) {
+  var a = tgPick(r, TG_EMP), b = tgPick(r, TG_M), trib = tgPick(r, [['o Juízo Local Cível de ' + tgPick(r, TG_CID), true], ['o Supremo Tribunal de Justiça, em último grau', false]]), contra = tgPick(r, ['o Estado', 'outra empresa privada']);
+  var factos = 'Num litígio entre ' + a + ' e ' + b + ', discute-se o sentido de uma norma de um regulamento da União sobre rotulagem de produtos alimentares. O processo está pendente n' + trib[0] + '.';
+  var a1 = { txt: factos, perg: ['Pode o tribunal pedir ao Tribunal de Justiça que interprete a norma?', 'É obrigado a fazê-lo?'],
+    res: 'Cabe ao Tribunal de Justiça interpretar, em via prejudicial, os atos das instituições (art. 267.º do TFUE). ' + (trib[1] ? 'Um tribunal cujas decisões admitem recurso pode suscitar a questão se a considerar necessária ao julgamento da causa (art. 267.º do TFUE, 2.º parágrafo): é uma faculdade.' : 'Um tribunal cujas decisões não são suscetíveis de recurso no direito interno é obrigado a submeter a questão (art. 267.º do TFUE, 3.º parágrafo).') };
+  var a2 = { txt: 'Discute-se agora uma diretiva cujo prazo de transposição terminou há dois anos sem que Portugal a tenha transposto. ' + b + ' quer invocá-la contra ' + contra + '.', perg: ['A diretiva pode ser invocada diretamente?'],
+    res: 'A diretiva vincula o Estado quanto ao resultado, deixando-lhe a forma e os meios (art. 288.º do TFUE, 3.º parágrafo). Segundo a jurisprudência do Tribunal de Justiça, uma disposição incondicional e suficientemente precisa de diretiva não transposta no prazo pode ser invocada por particulares contra o Estado (efeito direto vertical), ' + (contra === 'o Estado' ? 'como aqui sucede.' : 'mas não contra outro particular: não há efeito direto horizontal. Restam a interpretação conforme do direito interno e a responsabilidade do Estado pela falta de transposição.') };
+  var a3 = { txt: 'Uma lei portuguesa posterior ao regulamento contraria-o diretamente.', perg: ['Que norma deve o juiz aplicar?'],
+    res: 'O regulamento vincula integralmente e aplica-se diretamente em todos os Estados-Membros (art. 288.º do TFUE, 2.º parágrafo). A própria Constituição remete para o direito da União a definição dos termos em que as suas normas valem internamente, com o limite dos princípios essenciais do Estado de direito democrático (art. 8.º da CRP (n.º 4)). Pelo princípio do primado, o juiz deve desaplicar a lei nacional contrária, sem esperar pela sua revogação.' };
+  return { tit: 'Um regulamento da União num tribunal português', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'Só o Supremo Tribunal de Justiça pode fazer reenvio prejudicial. As diretivas não transpostas nunca podem ser invocadas pelos particulares. Em caso de conflito, prevalece a lei portuguesa mais recente.',
+      erros: ['Qualquer órgão jurisdicional pode suscitar a questão; só os de última instância estão obrigados (art. 267.º do TFUE).', 'Disposições incondicionais e precisas de diretivas não transpostas podem ser invocadas contra o Estado.', 'O regulamento prevalece sobre a lei interna contrária (art. 288.º do TFUE; art. 8.º da CRP (n.º 4)).'] },
+    cli: 'Sou a advogada de ' + b + '. A outra parte invoca uma lei portuguesa que parece contrariar um regulamento europeu e o juiz não está convencido. O processo está n' + trib[0] + '. Como devo atuar?',
+    cliRes: 'Invocar o primado e a aplicabilidade direta do regulamento (art. 288.º do TFUE; art. 8.º da CRP (n.º 4)) e requerer o reenvio prejudicial se houver dúvida de interpretação (art. 267.º do TFUE), propondo a formulação das questões. ' + (trib[1] ? 'Lembrar que em último grau o reenvio será obrigatório.' : 'Sublinhar que, em último grau, o reenvio é obrigatório.') };
+} };
+
+/* --- Direito Internacional Privado: capacidade, direitos reais e ordem pública --- */
+GERADORES.conflitos = { nome: 'Lei aplicável a uma situação internacional', d: 'dipr', fazer: function (r) {
+  var a = tgPick(r, TG_H), pp = tgPick(r, TG_PAIS), pais = pp[0], dp = pp[1] + ' ' + pp[0], ldp = 'lei ' + (pp[1] === 'do' ? 'do' : pp[1] === 'da' ? 'da' : 'de') + ' ' + pp[0], c = tgPick(r, TG_EMP), sabia = r() < 0.5, bem = tgPick(r, [['um automóvel com matrícula espanhola', 'Espanha', true], ['um quadro que está numa galeria do Porto', 'Portugal', false]]);
+  var factos = a + ', nacional ' + dp + ', tem 19 anos e vive em Lisboa. Suponha que a ' + ldp + ' só considera maiores os que tenham 21 anos. Em Lisboa, comprou à ' + c + ' equipamento informático no valor de 6 000 €.';
+  var a1 = { txt: factos + ' ' + (sabia ? 'O vendedor conhecia a idade e a nacionalidade do comprador e sabia que ele era incapaz segundo a sua lei.' : 'O vendedor nada sabia sobre a lei pessoal do comprador.'), perg: ['Que lei rege a capacidade de ' + a + '?', 'O negócio pode ser anulado com fundamento em incapacidade?'],
+    res: 'A capacidade é regulada pela lei pessoal (art. 25.º do CC), que é a da nacionalidade (art. 31.º do CC (n.º 1)): pela ' + ldp + ', ' + a + ' é incapaz. Mas o negócio celebrado em Portugal por quem é incapaz segundo a lei pessoal não pode ser anulado se a lei portuguesa o considerar capaz (art. 28.º do CC (n.º 1))' + (sabia ? ', exceção que cessa quando a outra parte conhecia a incapacidade (art. 28.º do CC (n.º 2)). Aqui o vendedor sabia: o negócio pode ser anulado.' : '. Como o vendedor desconhecia a incapacidade, o negócio não pode ser anulado.') };
+  var a2 = { txt: a + ' vendeu depois ' + bem[0] + ' a um amigo.', perg: ['Que lei regula a transmissão da propriedade?'],
+    res: bem[2] ? 'Tratando-se de meio de transporte sujeito a matrícula, a constituição e transferência de direitos reais regula-se pela lei do país da matrícula (art. 46.º do CC (n.º 3)): a lei espanhola.' : 'Os direitos reais regem-se pela lei do lugar onde a coisa está situada (art. 46.º do CC (n.º 1)): a lei portuguesa.' };
+  var a3 = { txt: 'Suponha que a lei pessoal competente exigia, para uma mulher casada celebrar qualquer contrato, autorização escrita do marido. ' + tgPick(r, TG_M) + ', casada e nacional desse país, arrendou um armazém em Faro sem essa autorização.', perg: ['O tribunal português deve aplicar essa regra?'],
+    res: 'Não se aplicam preceitos da lei estrangeira competente quando o resultado contrarie os princípios essenciais da ordem pública internacional portuguesa (art. 22.º do CC (n.º 1)), como a igualdade entre os cônjuges. Aplicam-se, em vez deles, as normas mais apropriadas da lei estrangeira competente ou, subsidiariamente, o direito interno português (art. 22.º do CC (n.º 2)).' };
+  return { tit: 'Um estrangeiro de 19 anos em Lisboa', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'Como o contrato foi celebrado em Portugal, aplica-se a lei portuguesa e o comprador é maior. A transmissão de qualquer bem segue sempre a lei da nacionalidade do vendedor. O juiz aplica sempre a lei estrangeira competente.',
+      erros: ['A capacidade rege-se pela lei pessoal (art. 25.º do CC; art. 31.º do CC); o art. 28.º do CC só impede a anulação em certas condições.', 'Os direitos reais seguem a lei da situação da coisa, e os meios de transporte matriculados a lei da matrícula (art. 46.º do CC).', 'A ordem pública internacional afasta a lei estrangeira (art. 22.º do CC).'] },
+    cli: 'Represento a ' + c + ', que vendeu equipamento a um jovem de 19 anos, nacional ' + dp + ', e agora os pais dizem que ele é menor na lei do país dele e querem anular a venda. Têm razão?',
+    cliRes: 'Defender que o negócio, celebrado em Portugal, não pode ser anulado por incapacidade, porque a lei portuguesa considera o comprador capaz (art. 28.º do CC (n.º 1)). Reunir prova de que a empresa não conhecia a incapacidade (art. 28.º do CC (n.º 2)): ausência de qualquer referência à idade ou nacionalidade no processo de venda.' };
+} };
+
+/* --- Direito da Banca e dos Seguros: crédito ao consumo --- */
+GERADORES.credito = { nome: 'Crédito ao consumo: revogação e reembolso', d: 'banc', fazer: function (r) {
+  var c = tgPick(r, TG_M), banco = tgPick(r, ['Banco Atlântico, S.A.', 'Caixa Serrana, S.A.', 'Crédito Lusitano, S.A.']), mont = tgPick(r, [8000, 12000, 15000, 20000]), cel = tgD(2026, tgInt(r, 0, 10), tgInt(r, 1, 28));
+  var rec = r() < 0.5 ? cel : tgAdd(cel, tgInt(r, 3, 9)), fimRev = tgAdd(rec, 14), dec = tgAdd(cel, tgInt(r, 10, 26)), dentro = tgK(dec) <= tgK(fimRev);
+  var fixa = r() < 0.7, cap = tgPick(r, [4000, 6000, 9000]), falta = tgPick(r, [8, 20, 30]), pct = falta > 12 ? 0.5 : 0.25, com = cap * pct / 100;
+  var factos = c + ' celebrou com o ' + banco + ', em ' + tgFmt(cel) + ', um contrato de crédito ao consumo de ' + tgEur(mont) + '. ' + (tgK(rec) === tgK(cel) ? 'Recebeu nesse dia o exemplar do contrato e as informações obrigatórias.' : 'Só recebeu o exemplar do contrato em ' + tgFmt(rec) + '.');
+  var a1 = { txt: factos + ' Em ' + tgFmt(dec) + ' arrependeu-se e quer desistir.', perg: ['Pode revogar o contrato sem indicar motivo?', 'Até quando?'],
+    res: 'O consumidor dispõe de 14 dias de calendário para revogar o contrato de crédito sem indicar motivo (art. 17.º do DL n.º 133/2009 (n.º 1)), contados da celebração ou, se posterior, da receção do exemplar do contrato e das informações (art. 17.º do DL n.º 133/2009 (n.º 2)). O prazo termina em ' + tgFmt(fimRev) + ': ' + (dentro ? 'ainda está em tempo.' : 'já passou, pelo que a revogação não é possível.') };
+  var a2 = { txt: 'Mais tarde, ' + c + ' quer pagar antecipadamente ' + tgEur(cap) + ' do capital. Faltam ' + falta + ' meses para o fim do contrato, que ' + (fixa ? 'tem taxa nominal fixa.' : 'tem taxa nominal variável.'), perg: ['Pode fazê-lo?', 'Tem de pagar alguma comissão?'],
+    res: 'O consumidor pode, a todo o tempo, cumprir antecipadamente, total ou parcialmente, com redução dos juros e encargos do período remanescente (art. 19.º do DL n.º 133/2009 (n.º 1)), mediante pré-aviso não inferior a 30 dias, em papel ou suporte duradouro (art. 19.º do DL n.º 133/2009 (n.º 2)). ' + (fixa ? 'Sendo a taxa fixa, o banco pode cobrar uma comissão de reembolso antecipado, que não pode exceder ' + (pct === 0.5 ? '0,5 %, por faltar mais de um ano' : '0,25 %, por faltar um ano ou menos') + ' (art. 19.º do DL n.º 133/2009 (n.º 4)): no máximo ' + tgEur(com) + ', e nunca mais do que os juros que pagaria até ao fim do período de taxa fixa (art. 19.º do DL n.º 133/2009 (n.º 6)).' : 'Com taxa variável, o banco não pode exigir comissão de reembolso (art. 19.º do DL n.º 133/2009 (n.º 5, al. c))).') };
+  var a3 = { txt: 'O banco responde que o pré-aviso de ' + c + ', enviado por mensagem de voz, não vale, e que cobrará uma comissão de 2 %.', perg: ['Tem razão?'],
+    res: 'Quanto à forma, sim: o pré-aviso deve ser comunicado em papel ou noutro suporte duradouro (art. 19.º do DL n.º 133/2009 (n.º 2)), pelo que convém repeti-lo por escrito. Quanto à comissão de 2 %, não: o limite legal é de ' + (fixa ? (pct === 0.5 ? '0,5 %' : '0,25 %') : '0 %, por a taxa ser variável') + ' (art. 19.º do DL n.º 133/2009).' };
+  return { tit: 'Crédito de ' + tgEur(mont) + ' no ' + banco, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O consumidor tem 30 dias para desistir, a contar da celebração. Se quiser pagar antes do tempo, o banco pode cobrar a comissão que estiver no contrato.',
+      erros: ['O prazo de revogação é de 14 dias de calendário e pode contar-se da receção do contrato (art. 17.º do DL n.º 133/2009).', 'A comissão de reembolso antecipado tem limites legais e não existe com taxa variável (art. 19.º do DL n.º 133/2009).'] },
+    cli: 'Sou ' + c + '. Fiz um crédito de ' + tgEur(mont) + ' em ' + tgFmt(cel) + ' e hoje, ' + tgFmt(dec) + ', arrependi-me. Ainda posso desistir? E se não puder, posso pagar já uma parte sem grande custo?',
+    cliRes: (dentro ? 'Revogar já, por carta registada ou outro suporte duradouro, até ' + tgFmt(fimRev) + ' (art. 17.º do DL n.º 133/2009), e devolver o capital e os juros entretanto vencidos nos prazos legais.' : 'O prazo de revogação terminou em ' + tgFmt(fimRev) + '.') + ' Em alternativa, reembolso antecipado com pré-aviso escrito de 30 dias e comissão limitada (art. 19.º do DL n.º 133/2009).' };
+} };
+
+/* --- Prática Judiciária: prazo de recurso --- */
+GERADORES.recurso = { nome: 'Prazo para recorrer', d: 'pj', fazer: function (r) {
+  var a = tgPick(r, TG_H), cid = tgPick(r, TG_CID), urg = r() < 0.3, grav = !urg && r() < 0.5, base = urg ? 15 : 30, tot = base + (grav ? 10 : 0), not, d, termo, multa, susp;
+  for (var t = 0; t < 80; t++) {
+    not = tgD(tgPick(r, [2026, 2027]), tgInt(r, 0, 11), tgInt(r, 1, 28)); if (!tgUtil(not)) continue;
+    var k = 0; d = not; susp = false;
+    while (k < tot) { d = tgAdd(d, 1); if (!urg && tgFerias(d)) { susp = true; continue; } k++; }
+    termo = d; while (!tgUtil(termo) || (!urg && tgFerias(termo))) termo = tgAdd(termo, 1);
+    var m = termo, n = 0; while (n < 3) { m = tgAdd(m, 1); if (tgUtil(m) && (urg || !tgFerias(m))) n++; } multa = m; break;
+  }
+  var factos = 'Numa ação ' + (urg ? 'de processo urgente' : 'declarativa comum') + ' que corre no Juízo Central Cível de ' + cid + ', a sentença condenou ' + a + '. O seu mandatário considera-se notificado em ' + tgFmtS(not) + '.' + (grav ? ' Pretende contestar os factos dados como provados, pedindo que se voltem a ouvir os depoimentos gravados.' : '');
+  var a1 = { txt: factos, perg: ['Qual o prazo para interpor recurso de apelação?', 'Qual o último dia?'],
+    res: 'Para interpor o recurso há 30 dias, contados da notificação, ou apenas 15 nos processos urgentes (art. 638.º do CPC (n.º 1))' + (grav ? '; tendo o recurso por objeto a reapreciação da prova gravada, acrescem 10 dias (art. 638.º do CPC (n.º 7))' : '') + ': ' + tot + ' dias. O prazo é contínuo e ' + (urg ? 'não se suspende em férias judiciais, por o processo ser urgente' : 'suspende-se nas férias judiciais') + ' (art. 138.º do CPC (n.º 1)).' + (susp ? ' Neste caso atravessa férias judiciais.' : '') + ' Termina em ' + tgFmtS(termo) + (tgK(termo) !== tgK(d) ? ', por a contagem acabar em dia em que os tribunais estão encerrados (art. 138.º do CPC (n.º 2))' : '') + '.' };
+  var a2 = { txt: 'O mandatário de ' + a + ' só apresenta o requerimento de interposição e as alegações dois dias úteis depois do termo do prazo.', perg: ['O recurso ainda é admitido?'],
+    res: 'Sim, se pagar imediatamente a multa: o ato pode ser praticado nos três primeiros dias úteis seguintes ao termo do prazo (art. 139.º do CPC (n.º 5)). No 2.º dia a multa é de 25 % da taxa de justiça, com o máximo de 3 UC (art. 139.º do CPC (n.º 5, al. b))). O último dia possível é ' + tgFmtS(multa) + '. Se não pagar logo, a secretaria notifica-o para pagar com uma penalização de 25 % (art. 139.º do CPC (n.º 6)).' };
+  var a3 = { txt: 'O recurso é admitido. A parte contrária quer responder e, além disso, pedir que o tribunal superior aprecie um fundamento em que tinha decaído.', perg: ['Em que prazo responde?', 'E o recorrente, pode pronunciar-se sobre essa ampliação?'],
+    res: 'O recorrido pode responder à alegação em prazo idêntico ao da interposição (art. 638.º do CPC (n.º 5)) e, nessa resposta, impugnar a admissibilidade ou tempestividade do recurso (art. 638.º do CPC (n.º 6)). Requerida a ampliação do objeto do recurso, o recorrente dispõe de 15 dias, depois de notificado desse pedido, para se pronunciar sobre ele (art. 638.º do CPC (n.º 8)).' };
+  return { tit: 'Recorrer de uma sentença em ' + cid, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O prazo de recurso é de 30 dias úteis, conta-se da data da sentença e não se suspende. Depois disso, o recurso nunca é admitido.',
+      erros: ['O prazo conta-se da notificação e é contínuo, com suspensão nas férias judiciais salvo processo urgente (art. 638.º do CPC (n.º 1); art. 138.º do CPC (n.º 1)).', 'Há acréscimo de 10 dias para a reapreciação da prova gravada (art. 638.º do CPC (n.º 7)).', 'O ato pode ainda ser praticado nos três dias úteis seguintes, com multa (art. 139.º do CPC (n.º 5)).'] },
+    cli: 'Sou ' + a + '. Perdi a ação em ' + cid + ' e o meu advogado foi notificado da sentença em ' + tgFmt(not) + '. ' + (grav ? 'Acho que o juiz percebeu mal o que as testemunhas disseram. ' : '') + 'Ainda posso recorrer?',
+    cliRes: 'Interpor recurso de apelação até ' + tgFmtS(termo) + ' (art. 638.º do CPC), com alegações e conclusões' + (grav ? ', identificando os factos que contesta e os minutos da gravação relevantes' : '') + '. Em último caso, até ' + tgFmtS(multa) + ' com multa (art. 139.º do CPC (n.º 5)).' };
+} };
+
+/* --- Direito Civil: responsabilidade civil por acidente --- */
+GERADORES.acidente = { nome: 'Responsabilidade civil por acidente', d: 'civ', fazer: function (r) {
+  var v = tgPick(r, TG_M), cond = tgPick(r, TG_H), cid = tgPick(r, TG_CID), dp = tgPick(r, [3200, 5400, 7800, 12500]), dnp = tgPick(r, [4000, 6000, 10000]), quota = tgPick(r, [25, 30, 40, 50]);
+  var dia = tgD(tgPick(r, [2023, 2024, 2025]), tgInt(r, 0, 11), tgInt(r, 1, 28)), presc = tgAddM(dia, 36);
+  var factos = 'Em ' + tgFmt(dia) + ', em ' + cid + ', ' + cond + ' conduzia o seu automóvel a 70 km/h numa rua com limite de 50 km/h e atropelou ' + v + '. ' + v + ' teve despesas médicas e salários perdidos de ' + tgEur(dp) + ' e esteve três meses com dores e limitações.';
+  var a1 = { txt: factos, perg: ['Estão reunidos os pressupostos da responsabilidade civil?', 'Até quando pode ' + v + ' exigir a indemnização?'],
+    res: 'Há facto voluntário, ilicitude (violação do direito à integridade física e de normas do Código da Estrada), culpa, dano e nexo de causalidade (art. 483.º do CC (n.º 1)). A culpa, a provar pelo lesado, mede-se pelo comportamento de uma pessoa normalmente cuidadosa nas mesmas circunstâncias (art. 487.º do CC (n.º 2)); conduzir acima do limite é negligência. São indemnizáveis os danos patrimoniais (' + tgEur(dp) + ') e os não patrimoniais que, pela gravidade, mereçam tutela (art. 496.º do CC (n.º 1)). O direito prescreve em três anos a contar do conhecimento do direito (art. 498.º do CC (n.º 1)): em princípio, até ' + tgFmt(presc) + ', salvo prazo mais longo se o facto constituir crime (art. 498.º do CC (n.º 3)).' };
+  var a2 = { txt: 'Prova-se que ' + v + ' atravessou a correr fora da passadeira, a olhar para o telemóvel. O tribunal entende que a sua culpa contribuiu para o acidente em ' + quota + ' %.', perg: ['A indemnização deve ser reduzida?', 'Quanto recebe pelos danos patrimoniais?'],
+    res: 'Quando um facto culposo do lesado concorre para a produção ou agravamento dos danos, o tribunal decide, com base na gravidade das culpas e nas suas consequências, se a indemnização é concedida, reduzida ou excluída (art. 570.º do CC (n.º 1)). Com uma contribuição de ' + quota + ' %, os danos patrimoniais são indemnizados em ' + tgEur(dp * (100 - quota) / 100) + '; o mesmo critério vale para os não patrimoniais. Havendo mera culpa do condutor, a indemnização pode ainda ser fixada equitativamente em montante inferior (art. 494.º do CC).' };
+  var a3 = { txt: 'Imagine agora que não se prova qualquer culpa de ' + cond + ' nem de ' + v + ': o acidente resultou do rebentamento súbito de um pneu.', perg: ['Há responsabilidade?'],
+    res: 'Sim, pelo risco. Quem tem a direção efetiva de um veículo e o utiliza no seu interesse responde, mesmo sem culpa, pelos danos causados pelos perigos inerentes ao veículo (art. 503.º do CC (n.º 1)). A responsabilidade objetiva só existe nos casos previstos na lei (art. 483.º do CC (n.º 2)), e este é um deles. Na prática, a indemnização é paga pela seguradora do veículo.' };
+  return { tit: 'Atropelamento em ' + cid, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: cond + ' tem de pagar sempre tudo, porque ia em excesso de velocidade. ' + v + ' tem 20 anos para pedir a indemnização. Os danos morais não são indemnizáveis.',
+      erros: ['A culpa do lesado pode reduzir ou excluir a indemnização (art. 570.º do CC (n.º 1)).', 'O prazo é de três anos a contar do conhecimento do direito (art. 498.º do CC (n.º 1)).', 'Os danos não patrimoniais graves são indemnizáveis (art. 496.º do CC (n.º 1)).'] },
+    cli: 'Chamo-me ' + v + '. Fui atropelada em ' + tgFmt(dia) + ' em ' + cid + '. O condutor ia depressa, mas confesso que atravessei fora da passadeira. Gastei ' + tgEur(dp) + ' e sofri muito. O que posso pedir?',
+    cliRes: 'Reclamar à seguradora do veículo e, sem acordo, propor ação até ' + tgFmt(presc) + ' (art. 498.º do CC (n.º 1)), pedindo danos patrimoniais e não patrimoniais (art. 483.º do CC; art. 496.º do CC). Provas: auto de participação, relatórios médicos, recibos, testemunhas e eventuais imagens que provem a velocidade. Preparar argumentação para minimizar a contribuição da própria culpa (art. 570.º do CC).' };
+} };
+
+/* --- Registos e Notariado: dupla venda e prioridade do registo --- */
+GERADORES.duplavenda = { nome: 'Dupla venda e prioridade do registo', d: 'rn', fazer: function (r) {
+  var v = tgPick(r, TG_H), b = tgPick(r, TG_M), c = tgPick(r, TG_EMP), cid = tgPick(r, TG_CID), d1 = tgD(2025, tgInt(r, 0, 5), tgInt(r, 1, 28)), d2 = tgAdd(d1, tgInt(r, 20, 90)), bRegPrimeiro = r() < 0.35;
+  var factos = 'Em ' + tgFmt(d1) + ', ' + v + ' vendeu a ' + b + ', por escritura pública, uma moradia em ' + cid + '. Em ' + tgFmt(d2) + ', vendeu a mesma moradia à ' + c + ', também por escritura. ' + (bRegPrimeiro ? b + ' registou a aquisição antes da ' + c + '.' : 'A ' + c + ' registou a aquisição; ' + b + ' só tentou registar depois.');
+  var vence = bRegPrimeiro ? b : 'a ' + c;
+  var a1 = { txt: factos, perg: ['Quem fica com a moradia?', 'Porquê, se a propriedade se transmite por mero efeito do contrato?'],
+    res: 'Entre as partes, a propriedade transmitiu-se para ' + b + ' com a primeira escritura. Mas, perante terceiros, um facto sujeito a registo só é eficaz depois de registado (art. 5.º do CRPredial (n.º 1)), e ' + b + ' e a ' + c + ' são terceiros entre si: adquiriram do mesmo autor direitos incompatíveis (art. 5.º do CRPredial (n.º 4)). O direito inscrito em primeiro lugar prevalece (art. 6.º do CRPredial (n.º 1)): fica com a moradia ' + vence + '.' };
+  var a2 = { txt: 'Quem perdeu a moradia quer saber se tem algum meio contra ' + v + '.', perg: ['Que pode fazer?'],
+    res: 'O registo definitivo leva a presumir que quem aparece inscrito é o verdadeiro titular (art. 7.º do CRPredial), pelo que não vale a pena discutir a titularidade. Resta pedir a ' + v + ' a restituição do preço e uma indemnização pelos prejuízos (responsabilidade pelo incumprimento e pela venda de bem que já não lhe pertencia), sem prejuízo de eventual responsabilidade criminal.' };
+  var a3 = { txt: 'Suponha que ' + b + ' vivia na moradia, à vista de todos, há mais de vinte anos antes da primeira venda, comportando-se como dona, e que a escritura apenas formalizou essa situação.', perg: ['O registo da ' + c + ' prevalece sobre a aquisição por usucapião?'],
+    res: 'Não. A aquisição fundada na usucapião é exceção à regra da oponibilidade dependente de registo (art. 5.º do CRPredial (n.º 2, al. a))). Verificados os requisitos da usucapião, ' + b + ' pode invocá-la contra a ' + c + ', mesmo sem registo prévio.' };
+  return { tit: 'A mesma moradia vendida duas vezes', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'Fica com a moradia quem comprou primeiro, porque a propriedade se transmite com o contrato. O registo serve apenas para dar publicidade.',
+      erros: ['Perante terceiros, a aquisição só é eficaz depois de registada (art. 5.º do CRPredial (n.º 1)).', 'Prevalece o direito inscrito em primeiro lugar (art. 6.º do CRPredial (n.º 1)).', 'A usucapião é oponível independentemente de registo (art. 5.º do CRPredial (n.º 2, al. a))).'] },
+    cli: 'Sou ' + b + '. Comprei uma moradia em ' + cid + ' em ' + tgFmt(d1) + ' e só agora fui registar. A conservatória diz que já está registada em nome de outra empresa, que a comprou depois de mim ao mesmo vendedor. A casa não é minha?',
+    cliRes: (bRegPrimeiro ? 'Confirmar a data e a ordem das apresentações: se o seu registo foi apresentado primeiro, prevalece (art. 6.º do CRPredial).' : 'Em princípio prevalece quem registou primeiro (art. 5.º do CRPredial; art. 6.º do CRPredial). Verificar se há fundamento de usucapião (art. 5.º do CRPredial (n.º 2, al. a))) ou vício no título do segundo comprador.') + ' Exigir ao vendedor a restituição do preço e indemnização; ponderar queixa-crime. Para o futuro: registar logo após a escritura.' };
+} };
+
+/* --- Direito da Insolvência: apresentação e resolução em benefício da massa --- */
+GERADORES.insolvencia = { nome: 'Insolvência: apresentação e resolução', d: 'ins', fazer: function (r) {
+  var e = tgPick(r, TG_EMP), g = tgPick(r, TG_H), irm = tgPick(r, TG_H), pessoa = r() < 0.25, conh = tgD(2026, tgInt(r, 0, 9), tgInt(r, 1, 28)), lim = tgAdd(conh, 30), ini = tgAdd(conh, tgInt(r, 40, 90));
+  var meses = tgPick(r, [8, 15, 22, 27, 30]), doa = tgAddM(ini, -meses), dentro = meses <= 24;
+  var dev = pessoa ? g + ', trabalhador por conta de outrem,' : 'A ' + e;
+  var factos = dev + ' deixou de conseguir pagar as dívidas vencidas a partir de ' + tgFmt(conh) + ', data em que teve consciência disso. O processo de insolvência só começou em ' + tgFmt(ini) + '.';
+  var a1 = { txt: factos, perg: ['Havia dever de se apresentar à insolvência?', 'Em que prazo?'],
+    res: 'Está em situação de insolvência o devedor impossibilitado de cumprir as obrigações vencidas (art. 3.º do CIRE (n.º 1)). ' + (pessoa ? 'Mas a pessoa singular que não explora uma empresa está dispensada do dever de apresentação (art. 18.º do CIRE (n.º 2, al. b))): ' + g + ' podia apresentar-se, mas não tinha o dever de o fazer.' : 'O devedor deve requerer a declaração da sua insolvência nos 30 dias seguintes ao conhecimento da situação (art. 18.º do CIRE (n.º 1)): até ' + tgFmt(lim) + '. Não o fez, o que pode relevar na qualificação da insolvência como culposa.') };
+  var a2 = { txt: 'Em ' + tgFmt(doa) + ', ' + meses + ' meses antes do início do processo, ' + (pessoa ? g : 'a ' + e) + ' doou um automóvel a ' + irm + '.', perg: ['O administrador da insolvência pode resolver a doação?'],
+    res: dentro ? 'Sim. São resolúveis em benefício da massa, sem outros requisitos, os atos gratuitos praticados nos 24 meses que precederam o início do processo (art. 121.º do CIRE (n.º 1, al. b))), que se presumem prejudiciais sem admitir prova em contrário (art. 120.º do CIRE (n.º 3)). A doação ocorreu ' + meses + ' meses antes.' : 'Não por esta via: a resolução em benefício da massa só alcança atos praticados até dois anos antes de o processo começar (art. 120.º do CIRE (n.º 1); art. 121.º do CIRE (n.º 1, al. b))), e a doação ocorreu ' + meses + ' meses antes. Restaria, verificados os requisitos, a impugnação pauliana nos termos gerais.' };
+  var a3 = { txt: 'Um fornecedor tem uma sentença transitada em julgado que condena o devedor a pagar-lhe 18 000 €.', perg: ['Precisa de reclamar o crédito no processo de insolvência?'],
+    res: 'Sim. A verificação abrange todos os créditos sobre a insolvência, e mesmo o credor com crédito reconhecido por decisão definitiva tem de o reclamar se quiser ser pago no processo (art. 128.º do CIRE (n.º 5)), dentro do prazo fixado na sentença que declara a insolvência (art. 128.º do CIRE (n.º 1)).' };
+  return { tit: 'A insolvência ' + (pessoa ? 'de ' + g : 'da ' + e), factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'Todos os devedores têm 60 dias para se apresentar à insolvência. O administrador pode desfazer qualquer doação dos últimos cinco anos. Quem já tem sentença não precisa de reclamar créditos.',
+      erros: ['O prazo é de 30 dias e o dever não abrange os particulares sem empresa (art. 18.º do CIRE).', 'A resolução incondicional dos atos gratuitos abrange os dois anos anteriores ao processo (art. 121.º do CIRE (n.º 1, al. b))).', 'Mesmo com sentença, o credor tem de reclamar (art. 128.º do CIRE (n.º 5)).'] },
+    cli: 'Sou ' + (pessoa ? g : 'gerente da ' + e) + '. Desde ' + tgFmt(conh) + ' que não consigo pagar ' + (pessoa ? 'as minhas dívidas' : 'aos fornecedores') + '. Tenho de pedir a insolvência? E o carro que dei ao meu irmão pode ser-lhe tirado?',
+    cliRes: (pessoa ? 'Não há dever de apresentação (art. 18.º do CIRE (n.º 2, al. b))), mas ponderar a apresentação para pedir a exoneração do passivo restante.' : 'Apresentar a empresa à insolvência até ' + tgFmt(lim) + ' (art. 18.º do CIRE (n.º 1)), para evitar a presunção de culpa na qualificação.') + ' Avisar que a doação ' + (dentro ? 'pode ser resolvida em benefício da massa (art. 121.º do CIRE (n.º 1, al. b)))' : 'já está fora do prazo de dois anos da resolução em benefício da massa (art. 120.º do CIRE (n.º 1))') + '.' };
+} };
+
+/* --- Processo do Trabalho: ação de impugnação do despedimento --- */
+GERADORES.impdesp = { nome: 'Impugnar um despedimento em tribunal', d: 'ptrab', fazer: function (r) {
+  var t = tgPick(r, TG_M), e = tgPick(r, TG_EMP), cid = tgPick(r, TG_CID), sal = tgPick(r, [950, 1200, 1450, 1800]), ant = tgInt(r, 2, 14), rec, fim, d;
+  for (var i = 0; i < 60; i++) { rec = tgD(tgPick(r, [2026, 2027]), tgInt(r, 0, 11), tgInt(r, 1, 28)); d = tgAdd(rec, 60); if (d.getDay() === 6) continue; fim = d; while (!tgUtil(fim) || tgFerias(fim)) fim = tgAdd(fim, 1); break; }
+  var factos = t + ' trabalhava há ' + ant + ' anos na ' + e + ', em ' + cid + ', com a retribuição base de ' + tgEur(sal) + '. Recebeu em ' + tgFmtS(rec) + ' a comunicação escrita do despedimento por facto imputável.';
+  var a1 = { txt: factos, perg: ['Como reage judicialmente?', 'Até quando?'],
+    res: 'Só um tribunal pode decidir se o despedimento foi regular e lícito (art. 387.º do CT (n.º 1)). O trabalhador opõe-se entregando no juízo do trabalho o requerimento em formulário próprio (art. 98.º-C do CPT (n.º 1)), dentro de 60 dias a partir do dia em que recebeu a comunicação (art. 387.º do CT (n.º 2)). Contando 60 dias, chega-se a ' + tgFmtS(d) + (tgK(fim) !== tgK(d) ? '; como o ato tem de ser praticado em juízo e o prazo termina em domingo, feriado ou férias judiciais, transfere-se para ' + tgFmtS(fim) + ' (art. 279.º do CC (al. e)))' : '') + '.' };
+  var a2 = { txt: 'O formulário entrou a tempo. Na audiência de partes, não houve acordo.', perg: ['O que se segue?'],
+    res: 'Recebido o requerimento, o juiz marca a audiência de partes para os 15 dias seguintes (art. 98.º-F do CPT (n.º 1)). Frustrada a conciliação, o juiz notifica logo o empregador para, em 15 dias, apresentar o articulado de motivação do despedimento, juntar o procedimento disciplinar e indicar a prova, e marca a audiência final (art. 98.º-I do CPT (n.º 4)). O empregador fica limitado aos factos e razões que constavam da decisão de despedimento (art. 98.º-J do CPT (n.º 1)).' };
+  var a3 = { txt: 'A ' + e + ' não apresentou o articulado nem juntou o procedimento disciplinar. ' + t + ' prefere uma indemnização à reintegração.', perg: ['Qual a consequência?', 'Qual o valor mínimo da indemnização?'],
+    res: 'O juiz declara a ilicitude do despedimento e condena o empregador a pagar, em vez da reintegração, uma indemnização não inferior a um mês de retribuição base e diuturnidades (30 dias) por cada ano de casa, contando-se como inteiro o ano incompleto, além dos salários perdidos entre o despedimento e o fim do processo (art. 98.º-J do CPT (n.º 3)). Com ' + ant + ' anos e ' + tgEur(sal) + ' de retribuição base, o mínimo ronda ' + tgEur(sal * ant) + ', sem contar os salários intercalares. O trabalhador é notificado para, em 15 dias, pedir outros créditos (art. 98.º-J do CPT (n.º 3, al. c))).' };
+  return { tit: 'Despedida na ' + e, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: t + ' tem um ano para propor uma ação comum com petição inicial. Na audiência, o empregador pode juntar novos motivos para o despedimento.',
+      erros: ['A ação especial começa com formulário, no prazo de 60 dias (art. 387.º do CT (n.º 2); art. 98.º-C do CPT).', 'O empregador só pode invocar os factos da decisão de despedimento (art. 98.º-J do CPT (n.º 1)).'] },
+    cli: 'Chamo-me ' + t + '. Fui despedida pela ' + e + ' e recebi a carta em ' + tgFmt(rec) + '. Trabalhei lá ' + ant + ' anos. Não quero voltar, mas quero ser indemnizada. O que faço?',
+    cliRes: 'Entregar o formulário de oposição ao despedimento no juízo do trabalho de ' + cid + ' até ' + tgFmtS(fim) + ' (art. 387.º do CT (n.º 2); art. 98.º-C do CPT). Guardar a carta de despedimento, recibos e contrato. Na fase própria, optar pela indemnização em vez da reintegração e pedir os salários intercalares e outros créditos (art. 98.º-J do CPT).' };
+} };
+
+/* --- Contratos em especial: mútuo --- */
+GERADORES.mutuo = { nome: 'Empréstimo entre particulares (mútuo)', d: 'ce', fazer: function (r) {
+  var a = tgPick(r, TG_H), b = tgPick(r, TG_M), val = tgPick(r, [1800, 6000, 15000, 30000, 40000]), forma = tgPick(r, ['verbal', 'documento assinado pelos dois', 'escritura pública']);
+  var exige = val > 25000 ? 'escritura pública ou documento particular autenticado' : val > 2500 ? 'documento assinado pelo mutuário' : 'nenhuma forma especial';
+  var valido = val <= 2500 || (val <= 25000 && forma !== 'verbal') || forma === 'escritura pública';
+  var gar = r() < 0.5, taxa = tgPick(r, [6, 8, 10, 12]), max = gar ? 7 : 9, usur = taxa > max, gratis = r() < 0.5;
+  var factos = a + ' emprestou a ' + b + ' ' + tgEur(val) + '. O contrato foi celebrado ' + (forma === 'verbal' ? 'verbalmente' : 'por ' + forma) + '.';
+  var a1 = { txt: factos, perg: ['O contrato é válido quanto à forma?', 'Se não for, ' + a + ' perde o dinheiro?'],
+    res: 'Mútuo é o empréstimo de dinheiro com obrigação de restituir outro tanto (art. 1142.º do CC). Para ' + tgEur(val) + ' a lei exige ' + exige + ' (art. 1143.º do CC). ' + (valido ? 'A forma usada basta: o contrato é válido.' : 'A forma usada não basta: o contrato é nulo (art. 220.º do CC). Mas a nulidade obriga a restituir tudo o que foi prestado (art. 289.º do CC (n.º 1)): ' + b + ' tem de devolver os ' + tgEur(val) + '.') };
+  var a2 = { txt: 'Suponha que o contrato é válido e que combinaram por escrito juros de ' + taxa + ' % ao ano' + (gar ? ', e ' + b + ' deu uma hipoteca como garantia.' : ', sem qualquer garantia real.') + ' A taxa dos juros legais civis é de 4 %.', perg: ['A taxa é admissível?'],
+    res: 'É usurário o mútuo com juros anuais que excedam os legais acrescidos de 3 % ou 5 %, conforme haja ou não garantia real (art. 1146.º do CC (n.º 1)): aqui o máximo é ' + max + ' %. ' + (usur ? 'A taxa de ' + taxa + ' % excede-o e considera-se reduzida a ' + max + ' % (art. 1146.º do CC (n.º 3)).' : 'A taxa de ' + taxa + ' % respeita o limite.') + ' A estipulação de juros acima da taxa legal tem de ser feita por escrito (art. 559.º do CC (n.º 2)).' };
+  var a3 = { txt: 'Não fixaram prazo para a restituição e o empréstimo é ' + (gratis ? 'gratuito.' : 'com juros.') + ' ' + a + ' quer o dinheiro de volta.', perg: ['Quando pode exigi-lo?'],
+    res: gratis ? 'Sendo o mútuo gratuito e sem prazo, o mutuário só tem de devolver o dinheiro passados trinta dias sobre o pedido de restituição (art. 1148.º do CC (n.º 1)).' : 'Sendo oneroso e sem prazo, qualquer das partes pode pôr-lhe termo, denunciando-o com a antecedência mínima de trinta dias (art. 1148.º do CC (n.º 2)).' };
+  return { tit: 'Um empréstimo de ' + tgEur(val), factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'O empréstimo entre particulares é sempre válido, qualquer que seja a forma. As partes podem fixar livremente os juros. ' + a + ' pode exigir a devolução no dia seguinte.',
+      erros: ['A forma depende do valor (art. 1143.º do CC) e a sua falta gera nulidade (art. 220.º do CC).', 'Há limites aos juros (art. 1146.º do CC).', 'Sem prazo, aplica-se o art. 1148.º do CC.'] },
+    cli: 'Sou ' + a + '. Emprestei ' + tgEur(val) + ' a uma amiga, ' + (forma === 'verbal' ? 'sem papel nenhum' : 'com ' + forma) + ', com juros de ' + taxa + ' %. Ela agora diz que o contrato não vale nada e que não me deve juros. Tem razão?',
+    cliRes: (valido ? 'O contrato é válido (art. 1143.º do CC).' : 'O contrato é nulo por falta de forma (art. 220.º do CC), mas a amiga deve restituir o capital (art. 289.º do CC).') + ' Os juros só são devidos se o contrato for válido e estiverem estipulados por escrito, até ao limite de ' + max + ' % (art. 1146.º do CC; art. 559.º do CC). Interpelar por carta registada e, sem pagamento, recorrer à injunção ou a ação declarativa.' };
+} };
+
+/* --- Direito Processual Administrativo: providência cautelar --- */
+GERADORES.cautelar = { nome: 'Providência cautelar administrativa', d: 'dpa', fazer: function (r) {
+  var a = tgPick(r, TG_EMP), cid = tgPick(r, TG_CID), ato = tgPick(r, ['o encerramento imediato do seu restaurante', 'a demolição de um anexo do seu armazém', 'a revogação da licença do seu quiosque']), res = r() < 0.5, not, fim;
+  for (var i = 0; i < 60; i++) { not = tgD(tgPick(r, [2026, 2027]), tgInt(r, 0, 11), tgInt(r, 1, 28)); fim = tgAddM(not, 3); while (!tgUtil(fim) || tgFerias(fim)) fim = tgAdd(fim, 1); break; }
+  var factos = 'A ' + a + ' foi notificada em ' + tgFmt(not) + ' de uma decisão da Câmara Municipal de ' + cid + ' que ordena ' + ato + '. Considera a decisão ilegal e teme prejuízos graves antes de o tribunal se pronunciar.';
+  var a1 = { txt: factos, perg: ['Que meio processual pode usar para evitar a execução imediata?', 'Que requisitos tem de demonstrar?'],
+    res: 'Pode requerer uma providência cautelar de suspensão da eficácia do ato (art. 112.º do CPTA (n.º 2, al. a))). O processo cautelar é urgente e depende da ação principal (art. 113.º do CPTA). A providência é adotada se houver fundado receio de facto consumado ou de prejuízos de difícil reparação e for provável que a pretensão principal venha a ser julgada procedente (art. 120.º do CPTA (n.º 1)); é recusada se, ponderados os interesses públicos e privados, os danos da concessão forem superiores aos da recusa (art. 120.º do CPTA (n.º 2)).' };
+  var a2 = { txt: 'A Câmara foi citada para o processo cautelar. No dia seguinte, os serviços municipais preparam-se para executar a decisão. ' + (res ? 'A Câmara remeteu ao tribunal uma resolução fundamentada a afirmar que o diferimento seria gravemente prejudicial para o interesse público.' : 'Não foi emitida nenhuma resolução fundamentada.'), perg: ['A Câmara pode executar o ato?'],
+    res: 'Requerida a suspensão de eficácia, a entidade administrativa não pode, após a citação, iniciar ou prosseguir a execução (art. 128.º do CPTA (n.º 1)). ' + (res ? 'Pode fazê-lo apenas se, por resolução fundamentada remetida ao tribunal, reconhecer que o diferimento seria gravemente prejudicial para o interesse público, como aqui fez; a requerente pode contestar essa resolução no processo.' : 'Sem resolução fundamentada, a execução é proibida e a requerente pode pedir ao tribunal que declare ineficazes os atos de execução.') };
+  var a3 = { txt: 'A providência foi requerida antes de proposta a ação principal.', perg: ['Até quando deve ser proposta a ação de impugnação?', 'O que acontece se não for?'],
+    res: 'A impugnação de atos anuláveis faz-se em três meses (art. 58.º do CPTA (n.º 1, al. b))), contados nos termos do art. 279.º do CC, transferindo-se o termo para o primeiro dia útil quando termine em férias judiciais ou em dia de encerramento dos tribunais (art. 58.º do CPTA (n.º 2)). Aqui, até ' + tgFmtS(fim) + '. Se o requerente não usar o meio principal no prazo, o processo cautelar extingue-se e a providência caduca (art. 123.º do CPTA (n.º 1, al. a))).' };
+  return { tit: 'Uma ordem da Câmara de ' + cid, factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: 'A ' + a + ' só pode reagir com a ação de impugnação, que demora anos. Enquanto isso, a Câmara pode executar a decisão sem limites. O prazo para impugnar é de um ano.',
+      erros: ['Existe tutela cautelar, incluindo a suspensão de eficácia (art. 112.º do CPTA).', 'Após a citação, a execução é proibida salvo resolução fundamentada (art. 128.º do CPTA (n.º 1)).', 'O prazo de um ano é só para o Ministério Público; para os particulares é de três meses (art. 58.º do CPTA (n.º 1)).'] },
+    cli: 'Sou o gerente da ' + a + '. A Câmara de ' + cid + ' ordenou ' + ato + ' e fomos notificados em ' + tgFmt(not) + '. Se executarem, perdemos tudo. Há alguma forma de travar isto já?',
+    cliRes: 'Requerer de imediato a suspensão da eficácia do ato (art. 112.º do CPTA; art. 120.º do CPTA), com prova do prejuízo (contabilidade, contratos, trabalhadores) e dos vícios do ato. Após a citação, a execução fica proibida salvo resolução fundamentada (art. 128.º do CPTA). Propor a ação de impugnação até ' + tgFmtS(fim) + ' (art. 58.º do CPTA), sob pena de caducidade da providência (art. 123.º do CPTA).' };
+} };
+
+/* --- Direito do Consumo: compra online --- */
+GERADORES.online = { nome: 'Compra online e garantia', d: 'cons', fazer: function (r) {
+  var c = tgPick(r, TG_M), loja = tgPick(r, ['a loja online Pixelmar', 'a loja online CasaViva', 'a loja online Sportlusa']), obj = tgPick(r, ['uma máquina de lavar', 'um telemóvel', 'uma bicicleta elétrica', 'um aspirador']), ent = tgD(2026, tgInt(r, 0, 10), tgInt(r, 1, 28));
+  var fimRes = tgAdd(ent, 14), com = tgAdd(ent, tgInt(r, 8, 20)), dentro = tgK(com) <= tgK(fimRes), meses = tgPick(r, [7, 18, 26, 33]), dias = tgPick(r, [12, 25, 45]);
+  var factos = c + ' comprou ' + obj + ' n' + loja + '. Recebeu-o em casa em ' + tgFmt(ent) + '.';
+  var a1 = { txt: factos + ' Em ' + tgFmt(com) + ' enviou um e-mail a dizer que desistia da compra, sem dar razões.', perg: ['Pode resolver o contrato sem motivo?', 'Quem paga a devolução e quando é reembolsada?'],
+    res: 'Nos contratos celebrados à distância, o consumidor pode resolver o contrato sem indicar motivo no prazo de 14 dias, contados, na compra de bens, do dia em que adquire a posse física dos bens (art. 10.º do DL n.º 24/2014 (n.º 1)). O prazo terminava em ' + tgFmt(fimRes) + ': ' + (dentro ? 'a declaração foi enviada a tempo, e um e-mail é uma declaração inequívoca (art. 11.º do DL n.º 24/2014).' : 'a declaração chegou tarde e a resolução livre já não é possível.') + (dentro ? ' A loja tem de reembolsar todos os pagamentos, incluindo a entrega, em 14 dias (art. 12.º do DL n.º 24/2014 (n.º 1)); o consumidor devolve o bem em 14 dias e suporta o custo da devolução, salvo se a loja o assumir ou não o tiver informado disso (art. 13.º do DL n.º 24/2014).' : '') };
+  var a2 = { txt: 'Imagine que ' + c + ' ficou com ' + obj + ', que avariou ' + meses + ' meses depois da entrega. A loja diz que foi mau uso.', perg: ['A loja é responsável?', 'Quem tem de provar o quê?'],
+    res: (meses <= 36 ? 'O profissional responde pelas faltas de conformidade que se manifestem em três anos a contar da entrega (art. 12.º do DL n.º 84/2021 (n.º 1)). ' : '') + (meses <= 24 ? 'Tendo a avaria surgido nos primeiros dois anos, presume-se que já existia à data da entrega (art. 13.º do DL n.º 84/2021 (n.º 1)): é a loja que tem de provar o mau uso.' : 'Como surgiu depois dos dois anos, já não opera a presunção (art. 13.º do DL n.º 84/2021 (n.º 1)): passa a ser ' + c + ' a ter de demonstrar que o defeito já vinha da data da entrega.') };
+  var a3 = { txt: 'Noutro caso, a avaria surgiu ' + dias + ' dias após a entrega.', perg: ['Que direitos tem o consumidor?'],
+    res: 'Em caso de falta de conformidade, o consumidor tem direito à reposição da conformidade, por reparação ou substituição, à redução do preço ou à resolução (art. 15.º do DL n.º 84/2021 (n.º 1)), podendo em regra escolher entre reparação e substituição (art. 15.º do DL n.º 84/2021 (n.º 2)). ' + (dias <= 30 ? 'Manifestando-se nos primeiros 30 dias, pode pedir de imediato a substituição ou a resolução (art. 16.º do DL n.º 84/2021).' : 'Passados 30 dias, já não pode exigir de imediato a substituição ou a resolução (art. 16.º do DL n.º 84/2021).') + ' Os direitos caducam dois anos após a comunicação da falta de conformidade (art. 17.º do DL n.º 84/2021 (n.º 1)).' };
+  return { tit: 'Compra de ' + obj + ' online', factos: factos, atos: [a1, a2, a3],
+    fraca: { txt: c + ' tem 30 dias para devolver e a loja paga sempre os portes. A garantia é de dois anos e é sempre o consumidor que tem de provar o defeito.',
+      erros: ['O prazo de livre resolução é de 14 dias (art. 10.º do DL n.º 24/2014) e, em regra, o consumidor paga a devolução (art. 13.º do DL n.º 24/2014 (n.º 2)).', 'A garantia é de três anos (art. 12.º do DL n.º 84/2021) e há presunção nos dois primeiros (art. 13.º do DL n.º 84/2021).'] },
+    cli: 'Sou ' + c + '. Comprei ' + obj + ' n' + loja + ', recebi em ' + tgFmt(ent) + ' e quero devolver. Hoje é ' + tgFmt(com) + '. Posso? E se ficar com ele e avariar daqui a um ano?',
+    cliRes: (dentro ? 'Enviar já declaração de resolução por escrito (art. 11.º do DL n.º 24/2014) e devolver o bem em 14 dias.' : 'O prazo de resolução livre terminou em ' + tgFmt(fimRes) + '.') + ' Quanto a avarias: garantia de três anos (art. 12.º do DL n.º 84/2021), com presunção a favor do consumidor nos dois primeiros (art. 13.º do DL n.º 84/2021); guardar fatura e comunicações; em caso de recusa, livro de reclamações e centros de arbitragem de consumo.' };
+} };
+
+/* ===== interface: casos gerados organizados por disciplina ===== */
+function genLimpar(o) { if (typeof o === 'string') return o.replace(/([^.])\.\.(?!\.)/g, '$1.'); if (Array.isArray(o)) return o.map(genLimpar); if (o && typeof o === 'object') { var n = {}; for (var k in o) n[k] = genLimpar(o[k]); return n; } return o; }
+Object.keys(GERADORES).forEach(function (k) { var f = GERADORES[k].fazer; GERADORES[k].fazer = function (r) { return genLimpar(f(r)); }; });
+function genDiscs() {
+  var tem = {}; Object.keys(GERADORES).forEach(function (k) { var d = GERADORES[k].d; (tem[d] = tem[d] || []).push(k); });
+  var minhas = typeof estMinhas === 'function' ? estMinhas() : {};
+  var l = Object.keys(DISC).filter(function (d) { return tem[d]; });
+  l.sort(function (a, b) { return (minhas[b] ? 1 : 0) - (minhas[a] ? 1 : 0); });
+  return l.map(function (d) { return { d: d, nome: DISC[d].nome, gens: tem[d], meu: !!minhas[d] }; });
+}
+function genSelDisc(sel, id) {
+  return '<label class="gen-dsel"><span>Disciplina</span><select class="in" id="' + id + '" data-gd="1"><option value="todas"' + (sel === 'todas' ? ' selected' : '') + '>Qualquer disciplina</option>' +
+    genDiscs().map(function (x) { return '<option value="' + x.d + '"' + (sel === x.d ? ' selected' : '') + '>' + esc(x.nome) + (x.meu ? ' · do seu plano' : '') + (x.gens.length > 1 ? ' (' + x.gens.length + ' tipos de caso)' : '') + '</option>'; }).join('') + '</select></label>';
+}
+genNovo = function (gid, modo, disc) {
+  disc = disc || (S.gen && S.gen.disc) || S.genDisc || 'todas';
+  var ks = Object.keys(GERADORES).filter(function (k) { return disc === 'todas' || GERADORES[k].d === disc; }); if (!ks.length) { ks = Object.keys(GERADORES); disc = 'todas'; }
+  var g = gid && GERADORES[gid] ? gid : ks[Math.floor(Math.random() * ks.length)];
+  S.gen = { g: g, seed: Math.floor(Math.random() * 1e9), modo: modo || (S.gen && S.gen.modo) || 'completo', ato: 1, ver: false, resp: {}, grelha: {}, disc: disc };
+  S.gen.id = 'gn_' + S.gen.g + '_' + S.gen.seed;
+};
+genAbrir = function (modo, gid) { S.view = 'casos'; S.caseId = null; S.exam = null; S.gen = null; genNovo(gid, modo, S.genDisc || 'todas'); genGuardarRegisto(true); go('casos'); window.scrollTo(0, 0); };
+var _vGen2 = vGen;
+vGen = function () {
+  var h = _vGen2(); if (!S.gen) return h;
+  var g = S.gen, disc = g.disc || 'todas', i = h.indexOf('<div class="gen-areas">'), j = i >= 0 ? h.indexOf('</div>', i) : -1;
+  if (i < 0 || j < 0) return h;
+  var gens = disc === 'todas' ? [] : Object.keys(GERADORES).filter(function (k) { return GERADORES[k].d === disc; });
+  var novo = '<div class="gen-areas gen-areas2">' + genSelDisc(disc, 'gen-disc-sel') + (gens.length > 1 ? '<span class="gen-tl">Tipo de caso:</span>' + [['todas', 'Qualquer']].concat(gens.map(function (k) { return [k, GERADORES[k].nome]; })).map(function (x) { var on = (g.area || 'todas') === x[0]; return '<button class="chip' + (on ? ' wine' : ' gray') + '" data-a="gen-area" data-id="' + x[0] + '" aria-pressed="' + on + '">' + esc(x[1]) + '</button>'; }).join('') : '') + '</div>';
+  return h.slice(0, i) + novo + h.slice(j + 6);
+};
+genHub = function () {
+  var feitos = Store.all('gerado').filter(function (x) { return x.ver; }).length, ds = genDiscs(), sel = S.genDisc || 'todas';
+  return '<section class="card gen-hub"><div><span class="eyebrow">Casos sempre diferentes</span><h2>Casos gerados</h2><p>Hipóteses criadas a partir de regras, agora para ' + ds.length + ' disciplinas: nomes, datas, valores e circunstâncias mudam a cada caso, e a solução é calculada para esses factos. ' + (feitos ? 'Já corrigiu ' + plural(feitos, 'caso gerado', 'casos gerados') + '.' : '') + '</p>' + genSelDisc(sel, 'gen-hub-sel') + '</div><div class="gen-hub-b">' +
+    GEN_MODOS.map(function (m) { return '<button class="btn' + (m[0] === 'completo' ? ' pri' : '') + '" data-a="gen-abrir" data-id="' + m[0] + '">' + m[1] + '</button>'; }).join('') + '</div></section>';
+};
+A['gen-abrir'] = function (el) { genAbrir(el.dataset.id || 'completo'); };
+A['gen-area'] = function (el) { var m = S.gen ? S.gen.modo : 'completo', d = S.gen ? S.gen.disc : 'todas'; genNovo(el.dataset.id === 'todas' ? null : el.dataset.id, m, d); S.gen.area = el.dataset.id; genGuardarRegisto(true); render(); };
+A['gen-outro'] = function () { var a = S.gen && S.gen.area, m = S.gen ? S.gen.modo : 'completo', d = S.gen ? S.gen.disc : 'todas'; genGuardarRegisto(true); genNovo(a && a !== 'todas' ? a : null, m, d); S.gen.area = a; genGuardarRegisto(true); render(); window.scrollTo(0, 0); };
+document.addEventListener('change', function (ev) {
+  var t = ev.target; if (!t || !t.dataset || !t.dataset.gd) return;
+  if (t.id === 'gen-hub-sel') { S.genDisc = t.value; return; }
+  if (t.id === 'gen-disc-sel' && S.gen) { var m = S.gen.modo; S.genDisc = t.value; genGuardarRegisto(true); genNovo(null, m, t.value); S.gen.area = 'todas'; genGuardarRegisto(true); render(); }
+});
+
 /* ---------- TREINO (4): frequência simulada por estilo de exame ---------- */
 var FQ_ESTILOS = {
   longa: { nome: 'Hipótese longa e teóricas', desc: 'Um caso prático extenso (12 valores) e duas perguntas teóricas (8 valores).', grupos: [['Grupo I · Hipótese prática', 'pratica', [4, 4, 4]], ['Grupo II · Perguntas teóricas', 'teorica', [4, 4]]] },
@@ -10147,6 +10543,19 @@ render = function () {
   if (S.view === 'lei' && fqSemConsulta()) { toast('Frequência sem consulta: a legislação está bloqueada até entregar.'); S.view = 'exames'; }
   return _renderFQ.apply(this, arguments);
 };
+
+/* ---------- Ao escolher uma disciplina, a página desce logo até às perguntas / aos casos ---------- */
+function rolarPara(sel) {
+  setTimeout(function () {
+    var el = document.querySelector(sel); if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - (window.innerWidth < 900 ? 72 : 88);
+    try { window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' }); } catch (e) { window.scrollTo(0, Math.max(0, top)); }
+  }, 40);
+}
+(function () {
+  var c1 = A['cfg-disc']; A['cfg-disc'] = function (el) { c1(el); rolarPara('.est-ds:not(.cs-ds) ~ .split'); };
+  var c2 = A['cs-disc']; A['cs-disc'] = function (el) { c2(el); rolarPara('.cs-sec'); };
+})();
 
 /* ---------- Carregamento diferido da matéria explicada ----------
    A matéria explicada é o maior bloco do site e carrega depois de a página aparecer.
