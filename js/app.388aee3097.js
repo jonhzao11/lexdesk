@@ -7668,7 +7668,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-bv-fundo', data: '2026-12-12', tit: 'Página de boas-vindas com fundo claro', txt: 'A página de boas-vindas voltou a ter o fundo claro, igual ao resto do site, em vez do tom bege.' },
+  { id: 'n-bv-foto', data: '2026-12-12', tit: 'Boas-vindas mais luminosas', txt: 'O topo da página de boas-vindas passou a ter uma fotografia de uma sala de estudo com um véu claro, e o título em azul-escuro.' },
+    { id: 'n-bv3', data: '2026-12-12', tit: 'Nova página de boas-vindas', txt: 'A página de boas-vindas foi simplificada: um cabeçalho com exemplos animados do simulador, das calculadoras e da jurisprudência, a escolha da fase num toque, um destaque para a comunidade com a agenda jurídica, três razões para usar o LEXDESK e as perguntas frequentes. Os blocos animam-se ao deslizar para baixo e para cima.' },
+    { id: 'n-bv-fundo', data: '2026-12-12', tit: 'Página de boas-vindas com fundo claro', txt: 'A página de boas-vindas voltou a ter o fundo claro, igual ao resto do site, em vez do tom bege.' },
     { id: 'n-calc-heranca', data: '2026-12-12', tit: 'Calculadora da herança nas calculadoras', txt: 'A calculadora da herança passou a fazer parte das Calculadoras jurídicas, num novo grupo «Sucessões». Deixou de aparecer em separado no menu Praticar; as ligações antigas abrem-na no novo lugar.' },
     { id: 'n-gerados2', data: '2026-12-12', tit: 'Casos gerados em 26 disciplinas', txt: 'Os casos gerados, as hipóteses em três atos, as consultas no escritório e as respostas a reescrever estão agora organizados por disciplina. Há 16 novos tipos de caso, de Introdução ao Estudo do Direito ao Direito do Consumo. No simulador de exames e nos casos práticos, ao escolher uma disciplina, a página desce logo até às perguntas.' },
     { id: 'n-voltar', data: '2026-12-12', tit: 'Seta de voltar corrigida', txt: 'A seta de voltar passa a levar sempre à secção onde estava antes, mesmo quando entrou por uma ligação ou depois de recarregar a página. Se tiver um caso, uma minuta, um evento ou outro detalhe aberto, a seta fecha-o primeiro e volta à lista.' },
@@ -8457,6 +8459,88 @@ A['rf-enviar'] = function (el) {
   }
   return _rfEnviarEMB(el);
 };
+
+/* ---------- PÁGINA DE BOAS-VINDAS (nova composição, mais simples): cabeçalho, fase, comunidade, três razões, perguntas ---------- */
+var BV3_FASES = [['lic', 'Licenciatura'], ['mest', 'Mestrado'], ['estag', 'Estágio'], ['prof', 'Profissional'], ['doc', 'Docente']];
+function bv3OfCarregar() {
+  if (typeof MEET === 'undefined' || MEET.of !== null || MEET.ofCarr || !SB) return;
+  MEET.ofCarr = true; var d = new Date(Date.now() - 864e5).toISOString();
+  SB.from('eventos_oficiais').select('*').or('inicio.gte.' + d + ',fim.gte.' + d).order('inicio', { ascending: true }).limit(40).then(function (r) {
+    MEET.ofCarr = false; MEET.of = (r && r.data) || [];
+    if (S.view === 'bemvindo') { var y = window.scrollY; render(); window.scrollTo(0, y); }
+  }, function () { MEET.ofCarr = false; MEET.of = []; });
+}
+function bv3Hero() {
+  var ola = S.bvModo === 'ola' && sessaoAtiva(), p = perfilUser(), t = p && PERFIS[p.tipo] ? p.tipo : null, g = S.meuPerfil && S.meuPerfil.genero, nome = S.nome ? S.nome.split(' ')[0] : '';
+  var nQ = QUESTOES.length, nC = CASOS.length, nM = typeof MINUTAS !== 'undefined' ? MINUTAS.length : 0, nD = typeof DISC !== 'undefined' ? Object.keys(DISC).length : 0;
+  var kicker = ola ? (g === 'f' ? 'Bem-vinda de volta' : g === 'm' ? 'Bem-vindo de volta' : 'Bem-vindo/a de volta') + (nome ? ', ' + esc(nome) : '') : 'Para estudantes e juristas em Portugal';
+  var sub = ola ? (t ? 'O seu Início de ' + esc(PERFIS[t].curto.toLowerCase()) + ' está pronto.' : 'O seu Início está pronto.') + ' Matéria explicada, treino como no exame e uma comunidade de quem vive o Direito.' : 'Matéria explicada, treino como no exame e uma comunidade de quem vive o Direito. Grátis.';
+  var acts = ola ? '<button class="btn bv3-cta" data-a="bv-cont">Continuar <span aria-hidden="true">→</span></button><button class="bv3-lk" data-a="bv-escolher">Alterar perfil</button>'
+    : '<button class="btn bv3-cta" data-a="bv-escolher">Começar grátis</button><button class="bv3-lk" data-a="bv-editorial">Ver como funciona</button>';
+  return '<section class="bv3-hero"><div class="bv3-in bv3-hero-g"><div class="bv3-hero-t"><span class="bv3-k">' + kicker + '</span><h1>O Direito,<br>num só lugar.</h1><p>' + sub + '</p><div class="bv3-acts">' + acts + '</div>' +
+    '<p class="bv3-num"><b>' + nQ + '</b> questões · <b>' + nC + '</b> casos práticos' + (nM ? ' · <b>' + nM + '</b> minutas' : '') + (nD ? ' · <b>' + nD + '</b> disciplinas' : '') + '</p></div>' +
+    '<div class="bv3-vis" aria-hidden="true">' +
+    '<div class="bv3-q bv3-a1"><div class="bv3-q-h"><span class="bv3-tag">Simulador · Processo Civil</span><span>Questão 7 de 10</span></div><b>A autora demandou dois réus. B foi citado a 5 de março; C só foi citado a 19 de março. Até quando pode B contestar?</b>' +
+    '<span class="bv3-op">30 dias contados de 5 de março</span><span class="bv3-op ok"><span>Até ao termo do prazo de C, que começou a correr em último lugar</span><b>Certo</b></span><span class="bv3-op">Só depois de C contestar</span><small>Art. 569.º, n.º 2, do CPC, com explicação.</small></div>' +
+    '<div class="bv3-calc bv3-a2"><span class="bv3-calc-k">Calculadora · Trabalho</span><b>Compensação por despedimento coletivo</b><span class="bv3-r"><span>Antiguidade</span><span>8 anos</span></span><span class="bv3-r"><span>Retribuição base</span><span>1 500 €/mês</span></span><span class="bv3-r"><span>Cálculo</span><span>50 € × 14 dias × 8</span></span><span class="bv3-r bv3-tot"><span>Compensação</span><b>5 600 €</b></span><small>Art. 366.º do Código do Trabalho.</small></div>' +
+    '<div class="bv3-jur bv3-a3"><span class="bv3-jur-k"><span>Jurisprudência</span><span>8 out 2026</span></span><b>TJUE, processo C-706/23</b><span>Não discriminação dos trabalhadores que acumulam contratos de trabalho.</span></div>' +
+    '</div></div></section>';
+}
+function bv3Fase() {
+  var t = ONB.tipo, sel = t && BV3_FASES.some(function (f) { return f[0] === t; });
+  var det = '';
+  if (sel) {
+    det = '<div class="bv3-det">' + (t === 'lic' ? '<div class="bv3-anos"><span>Que ano?</span>' + [1, 2, 3, 4].map(function (a) { return '<button class="' + (ONB.ano === a ? 'on' : '') + '" data-a="onb-ano" data-id="' + a + '" aria-pressed="' + (ONB.ano === a) + '">' + (a === 1 ? '1.º · Caloiro/a' : a + '.º') + '</button>'; }).join('') + '</div>' : '') +
+      (sessaoAtiva() ? '<button class="btn wine bv3-go" data-a="onb-fim">Entrar no Início →</button>'
+        : '<div class="bv3-gst"><button class="btn wine bv3-go" data-a="bv-conta" data-id="registo">Criar conta e entrar →</button><div class="bv3-alt"><button data-a="bv-conta" data-id="entrar">Já tenho conta</button><span aria-hidden="true">·</span><button data-a="onb-fim">Continuar sem conta</button></div><span class="bv3-nota">Sem conta, os dados ficam apenas neste navegador.</span></div>') + '</div>';
+  }
+  return '<section class="bv3-fase" id="bv-escolha" aria-labelledby="bv3-fase-h"><div class="bv3-card bv3-a1"><div class="bv3-c"><h2 id="bv3-fase-h">Em que fase está?</h2><p>Um toque e o LEXDESK adapta-se a si.</p></div>' +
+    '<div class="bv3-fases" role="group" aria-label="Fase">' + BV3_FASES.map(function (f) { var on = t === f[0]; return '<button class="bv3-f' + (on ? ' on' : '') + '" data-a="onb-tipo" data-id="' + f[0] + '" aria-pressed="' + on + '">' + bvIc(f[0]) + '<b>' + f[1] + '</b></button>'; }).join('') + '</div>' +
+    det + '<div class="bv3-skip"><button data-a="onb-saltar">Saltar por agora</button></div></div></section>';
+}
+function bv3Comunidade() {
+  bv3OfCarregar();
+  var ofs = (typeof MEET !== 'undefined' && MEET.of) ? MEET.of.slice(0, 3) : [], cards = '';
+  ofs.forEach(function (o) {
+    var d = new Date(o.inicio);
+    cards += '<button class="bv3-ev bv3-rr" data-a="bv3-meet"><span class="bv3-ev-d"><small>' + esc(d.toLocaleDateString('pt-PT', { weekday: 'short' }).replace('.', '').slice(0, 3)) + '</small><b>' + d.getDate() + '</b><small>' + esc(d.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '').slice(0, 3)) + '</small></span><span class="bv3-ev-t"><span class="bv3-ev-k">◆ ' + esc(o.cidade || 'Agenda jurídica') + '</span><b>' + esc(o.titulo) + '</b><span>' + esc(o.organizador) + '</span></span></button>';
+  });
+  if (!cards) cards = '<div class="bv3-ev bv3-rr bv3-ev-s"><span class="bv3-ev-k">LexDesk Meet</span><b>Jantares, afterworks, padel e networking</b><span>Encontros organizados pelos membros, num mapa de Portugal.</span></div><div class="bv3-ev bv3-rr bv3-ev-s"><span class="bv3-ev-k">◆ Agenda jurídica</span><b>Conferências e eventos abertos</b><span>Da Ordem dos Advogados, das faculdades e de outras entidades.</span></div>';
+  cards += '<div class="bv3-ev bv3-rr bv3-ev-chat"><span class="bv3-ev-k">Chat da comunidade</span><b>Dúvidas por disciplina, respondidas por colegas</b><span>Estudantes, estagiários, docentes e profissionais no mesmo sítio.</span></div>';
+  return '<section class="bv3-com"><div class="bv3-com-in"><div class="bv3-com-t bv3-rl"><span class="bv3-k">Comunidade LEXDESK</span><h2>O Direito também se faz com pessoas.</h2><p>Conheça estudantes de todo o país em jantares, afterworks e padel, vá em grupo às conferências da Ordem e das faculdades e tire dúvidas no chat com quem já passou pelo mesmo.</p>' +
+    '<div class="bv3-acts"><button class="btn bv3-cta" data-a="bv3-meet">Ver encontros perto de mim</button><button class="btn bv3-gh" data-a="bv3-chat">Entrar no chat</button></div></div>' +
+    '<div class="bv3-com-c">' + cards + '</div></div></section>';
+}
+function bv3Razoes() {
+  return '<section class="bv3-raz" id="bv3-razoes"><h2 class="bv3-rv">Tudo o que precisa, sem andar de site em site.</h2><div class="bv3-raz-g">' +
+    '<article class="bv3-rz bv3-rv"><div class="bv3-tile" aria-hidden="true"><div class="bv3-tile-h"><span style="color:#1E3A8A">Guia · Direitos Reais</span><span class="bv3-pill">Mapa mental</span></div><b class="bv3-tt">Usucapião</b><p>A posse mantida durante certo tempo permite adquirir o próprio direito (<u>art. 1287.º do CC</u>).</p><div class="bv3-pop"><span>Art. 1287.º do CC · Usucapião</span>Quem possui um direito real de gozo durante o tempo fixado na lei pode adquiri-lo, salvo disposição em contrário.</div></div>' +
+    '<h3>Aprenda</h3><p>Guias por disciplina em que cada artigo citado abre o texto da lei, sem sair da página, e mapas mentais para rever.</p><button class="bv3-mais" data-go="guias">Ver os guias →</button></article>' +
+    '<article class="bv3-rz bv3-rv"><div class="bv3-tile" aria-hidden="true"><div class="bv3-tile-h"><span style="color:#7B1E2B">Frequência simulada · 120 min</span></div><span class="bv3-r2"><span>Identifica o problema</span><b class="v">3/3</b></span><span class="bv3-r2"><span>Cita a norma certa</span><b class="v">4/4</b></span><span class="bv3-r2"><span>Aplica aos factos</span><b class="l">5/8</b></span><div class="bv3-nota2"><b>15,4</b> valores</div></div>' +
+    '<h3>Treine como no exame</h3><p>Simulador, casos sempre diferentes e grelhas de correção de cada cadeira.</p><button class="bv3-mais" data-go="exames">Experimentar o simulador →</button></article>' +
+    '<article class="bv3-rz bv3-rv"><div class="bv3-tile" aria-hidden="true"><div class="bv3-tile-h"><span style="color:#0F766E">Minutas · Prazos · Calculadoras</span></div><span class="bv3-r2 b"><span>Contestação</span><span>prazo calculado</span></span><span class="bv3-r2 b"><span>Recurso de apelação</span><span>30 + 10 dias</span></span><span class="bv3-r2"><span>Taxa de justiça</span><span>calculada</span></span><span class="bv3-pill g">' + (typeof MINUTAS !== 'undefined' ? MINUTAS.length + ' minutas prontas' : 'Minutas prontas') + '</span></div>' +
+    '<h3>Prepare a profissão</h3><p>Minutas, contagem de prazos e calculadoras jurídicas para o estágio e o dia a dia.</p><button class="bv3-mais" data-go="minutas">Ver as minutas →</button></article>' +
+    '</div></section>';
+}
+function bv3Faq() {
+  var f = BV_FAQ.filter(function (x) { return /gratuito|conta para|telemóvel/.test(x[0]); });
+  return '<section class="bv3-faq"><h2 class="bv3-rv">Perguntas frequentes</h2>' + f.map(function (x) { return '<details class="bv3-rv"><summary>' + x[0] + '</summary><p>' + x[1] + '</p></details>'; }).join('') + '</section>';
+}
+vBemvindo = function () {
+  if (!ONB.anoDef && S.meuPerfil && /^ano\d$/.test(S.meuPerfil.estado || '')) { ONB.ano = Number(S.meuPerfil.estado.slice(3)); ONB.anoDef = true; }
+  if (S.bvModo === 'ola' && !sessaoAtiva() && !S.connecting) S.bvModo = 'escolha';
+  var c = lsGet('lexdesk_convite'), conv = c && !sessaoAtiva() ? '<div class="emb-conv bv3-conv">Foi convidado/a por um colega para o LEXDESK. Crie conta e o convite fica registado.</div>' : '';
+  var an = !S.bvAnim; S.bvAnim = true;
+  return '<div class="bv3' + (an ? ' an' : '') + '"><div class="bv3-top"><header class="bv3-hd"><div class="bv3-in bv3-hd-in"><span class="bv3-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span>' + bvAcc() + '</div></header>' + conv +
+    bv3Hero() + '</div>' + bv3Fase() + bv3Comunidade() + bv3Razoes() + bv3Faq() + bvRodape() + '</div>';
+};
+A['bv-editorial'] = function () { var el = document.getElementById('bv3-razoes'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+A['bv-escolher'] = function () { var el = document.getElementById('bv-escolha'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+A['bv3-meet'] = function () { go('meet'); window.scrollTo(0, 0); };
+A['bv3-chat'] = function () { go('chat'); window.scrollTo(0, 0); };
+(function () {
+  var t0 = A['onb-tipo'];
+  A['onb-tipo'] = function (el) { t0(el); if (S.view !== 'bemvindo') return; setTimeout(function () { var d = document.querySelector('.bv3-det') || document.querySelector('.bv3-f.on'); if (d) { var b = d.getBoundingClientRect(); if (b.bottom > window.innerHeight - 20) d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 120); };
+})();
 
 /* ===== LEXDESK — Jurisprudência essencial (sumários em texto original do LEXDESK, com ligação ao texto oficial) ===== */
 var JURIS = [];
