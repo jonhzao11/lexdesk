@@ -7654,6 +7654,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-voltar', data: '2026-12-12', tit: 'Seta de voltar corrigida', txt: 'A seta de voltar passa a levar sempre à secção onde estava antes, mesmo quando entrou por uma ligação ou depois de recarregar a página. Se tiver um caso, uma minuta, um evento ou outro detalhe aberto, a seta fecha-o primeiro e volta à lista.' },
+    { id: 'n-meet2', data: '2026-12-12', tit: 'Novo LexDesk Meet e agenda jurídica', txt: 'O Meet tem um novo mapa de Portugal com o número de encontros por cidade, cartões com quem já vai e lugares livres, modelos para criar um encontro em segundos e uma agenda com conferências e eventos abertos da Ordem dos Advogados, das faculdades e de outras entidades. Em cada evento oficial pode combinar ir em grupo com colegas.' },
+    { id: 'n-minutas7', data: '2026-12-12', tit: 'Mais 24 minutas: arrendamento, sociedades, fiscal, contratos e registos', txt: 'Arrendamento não habitacional, resposta à atualização da renda e denúncia pelo inquilino; convocatória, ata de aprovação de contas, deliberação unânime por escrito e renúncia de gerente; revisão oficiosa, recurso hierárquico e pagamento em prestações na execução fiscal; acompanhamento de maior e partilha extrajudicial; fiança, trespasse, cessão de exploração, promessa de arrendamento e permuta; procuração para venda de imóvel, registo predial e justificação notarial; pedido de informação à Administração e queixa ao Provedor de Justiça; interpelação admonitória e reclamação a serviços essenciais. O gerador passa a ter 127 minutas.' },
   { id: 'n-minutas6', data: '2026-12-12', tit: 'Mais 23 minutas: advocacia, contraordenações, cautelares e ações reais', txt: 'Substabelecimento, convenção e nota de honorários e junção de documentos; defesa e impugnação judicial em contraordenações (multas de trânsito, ambientais, laborais); nulidade e reforma da sentença, prorrogação da contestação, transação e desistência, habilitação de herdeiros e intervenção de terceiros; restituição provisória de posse, embargo de obra nova, arrolamento e alimentos provisórios; reivindicação, preferência e divisão de coisa comum; suspensão provisória do processo, restituição de bens apreendidos e cúmulo jurídico; contrato de trabalho sem termo e articulado de motivação do despedimento. O gerador passa a ter 103 minutas.' },
   { id: 'n-minutas5', data: '2026-12-12', tit: 'Mais 18 minutas: família, consumo, contratos, cartas e insolvência', txt: 'Divórcio sem consentimento, ação de alimentos, repúdio da herança e convenção antenupcial; carta de livre resolução, denúncia de falta de conformidade e reclamação para centro de arbitragem; venda de automóvel usado, empreitada, doação, comodato, pacto social de sociedade por quotas e confissão de dívida com prestações; oposição à renovação do arrendamento, denúncia de defeitos da obra e notificação judicial avulsa; apresentação à insolvência com exoneração do passivo e reclamação de créditos. O gerador passa a ter 80 minutas.' },
   { id: 'n-minutas4', data: '2026-12-12', tit: 'Oito minutas novas: incidentes do processo civil e defesa do trabalhador', txt: 'Articulado superveniente, justo impedimento, arguição de nulidade processual e requerimento probatório com rol de testemunhas; denúncia do contrato com aviso prévio calculado automaticamente, resolução com justa causa pelo trabalhador, petição de créditos laborais e providência cautelar de suspensão do despedimento.' },
@@ -8129,27 +8132,59 @@ fabAbrir = function (on) {
   m.querySelector('[data-fb]').addEventListener('click', function (e) { e.stopPropagation(); fabAbrir(false); A['fb-abrir'](); });
 };
 
-/* ---------- 3. Seta para recuar à página anterior ---------- */
-S.pilha = [];
-var _goUI2 = go;
-go = function (view) {
-  var antes = S.view, r = _goUI2.apply(this, arguments);
-  if (!S.navRecuar && antes && S.view !== antes && antes !== 'bemvindo') { S.pilha.push(antes); if (S.pilha.length > 30) S.pilha.shift(); }
-  return r;
-};
+/* ---------- 3. Seta para recuar à página anterior ----------
+   A pilha regista TODAS as mudanças de secção (por go(), ligações com #, ou código que muda S.view),
+   sobrevive a recarregar a página e, antes de mudar de secção, fecha primeiro o detalhe aberto
+   (caso, minuta, evento, sala, aula, etc.), como faria o botão «voltar» de cada um. */
+S.pilha = (function () { try { var p = JSON.parse(sessionStorage.getItem('lx_pilha') || '[]'); return Array.isArray(p) ? p.filter(function (v) { return VIEWS.indexOf(v) >= 0; }).slice(-30) : []; } catch (e) { return []; } })();
+S._vistaAnt = null;
+function pilhaGuardar() { try { sessionStorage.setItem('lx_pilha', JSON.stringify(S.pilha)); } catch (e) { } }
+function pilhaRegistar() {
+  var v = S.view, a = S._vistaAnt; S._vistaAnt = v;
+  if (!a || a === v || S.navRecuar) return;
+  var k = S.pilha.lastIndexOf(v);
+  if (k >= 0) S.pilha = S.pilha.slice(0, k); /* voltar a uma secção já visitada não cria ciclos */
+  else if (a !== 'bemvindo') { S.pilha.push(a); if (S.pilha.length > 30) S.pilha.shift(); }
+  pilhaGuardar();
+}
+var _renderUI2 = render;
+render = function () { pilhaRegistar(); return _renderUI2.apply(this, arguments); };
+/* detalhes que a seta fecha antes de sair da secção: [secção, condição, ação «voltar» própria] */
+var VOLTAR_DET = [
+  ['casos', function () { return !!S.gen; }, 'gen-sair'],
+  ['casos', function () { return !!S.caseId; }, 'case-back'],
+  ['minutas', function () { return !!S.minId; }, 'min-back'],
+  ['workspaces', function () { return !!S.wsId; }, 'ws-back'],
+  ['exames', function () { return !!S.examResult; }, 'exam-back'],
+  ['exames', function () { return !!S.exr; }, 'exr-sair'],
+  ['ordem', function () { return !!S.ordT; }, 'ord-sair'],
+  ['flashcards', function () { return typeof FC !== 'undefined' && !!FC.sess; }, 'fc-sair'],
+  ['atualidade', function () { return !!S.updSel; }, 'upd-back'],
+  ['salas', function () { return !!S.salaId; }, 'sala-voltar'],
+  ['meet', function () { return typeof MEET !== 'undefined' && !!MEET.ev; }, 'meet-voltar'],
+  ['connect', function () { return !!S.duvId; }, 'duv-back'],
+  ['aula', function () { return !!S.auVer; }, 'au-voltar'],
+  ['apontamentos', function () { return !!S.apId; }, 'ap-back'],
+  ['mensagens', function () { return typeof DM !== 'undefined' && !!DM.conv && window.innerWidth < 900; }, null]
+];
 function voltarVisivel() {
-  var v = S.view; if (v === 'painel' || v === 'bemvindo') return false;
+  var v = S.view; if (v === 'bemvindo') return false;
   if (v === 'exames' && S.exam) return false; /* durante um exame não se sai por engano */
+  if (v === 'painel') return VOLTAR_DET.some(function (d) { return d[0] === v && d[1](); });
   return true;
 }
 A['voltar'] = function () {
   var v = S.view;
-  if (v === 'casos' && S.caseId) { S.caseId = null; render(); window.scrollTo(0, 0); return; }
-  if (v === 'minutas' && S.minId) { S.minId = null; render(); window.scrollTo(0, 0); return; }
-  if (v === 'workspaces' && S.wsId) { S.wsId = null; render(); window.scrollTo(0, 0); return; }
-  if (v === 'exames' && S.examResult) { S.examResult = null; render(); window.scrollTo(0, 0); return; }
-  var ant = S.pilha.pop();
-  S.navRecuar = true; try { go(ant && ant !== v ? ant : 'painel'); } finally { S.navRecuar = false; }
+  for (var i = 0; i < VOLTAR_DET.length; i++) {
+    var d = VOLTAR_DET[i];
+    if (d[0] === v && d[1]()) {
+      if (d[2] && A[d[2]]) A[d[2]]({ dataset: {} }); else if (v === 'mensagens') { DM.conv = null; render(); }
+      window.scrollTo(0, 0); return;
+    }
+  }
+  var ant = S.pilha.pop(); while (ant && (ant === v || VIEWS.indexOf(ant) < 0)) ant = S.pilha.pop();
+  pilhaGuardar();
+  S.navRecuar = true; try { go(ant || 'painel'); } finally { S.navRecuar = false; S._vistaAnt = S.view; }
 };
 var _vTopbarUI2 = vTopbar;
 vTopbar = function () { var h = _vTopbarUI2.apply(this, arguments); return voltarVisivel() ? h + '<button class="lx-back" data-a="voltar" aria-label="Voltar à página anterior" title="Voltar">' + I.voltar + '</button>' : h; };
@@ -9157,6 +9192,186 @@ function meetPainelHtml() {
   return '<section class="card" id="meet-painel" data-ext="1"><div class="row" style="justify-content:space-between"><div><h2>Eventos perto de si</h2><span style="font-size:13px;color:var(--muted)">LexDesk Meet · encontros organizados por estudantes de Direito</span></div><div class="row"><button class="btn sm" data-go="meet">Ver mapa</button><button class="btn sm wine" data-a="meet-novo">' + I.plus + 'Criar evento</button></div></div>' +
     (l.length ? '<div class="mt-pl">' + l.map(meetCard).join('') + '</div>' : '<div class="empty" style="border:0">Ainda não há eventos marcados. Que tal organizar um café ou um grupo de estudo?</div>') + '</section>';
 }
+
+/* ---------- LEXDESK MEET v2: mapa ilustrado, destaques, agenda jurídica oficial e modelos rápidos ---------- */
+(function () {
+  var ordem = ['networking', 'convivio', 'festa', 'desporto', 'academico'], novo = {};
+  ordem.forEach(function (k) { if (MEET_CAT[k]) novo[k] = MEET_CAT[k]; });
+  Object.keys(MEET_CAT).forEach(function (k) { if (!novo[k]) novo[k] = MEET_CAT[k]; });
+  MEET_CAT = novo;
+})();
+MEET.vista = 'pais'; MEET.of = null; MEET.ofTipo = 'todos';
+var MEET_TIPO = {
+  oa: ['Ordem dos Advogados', '#7B1E2B', '#F4EEF0'],
+  faculdade: ['Faculdades', '#1E3A8A', '#EEF2FB'],
+  justica: ['Tribunais e justiça', '#0F766E', '#E8F4F2'],
+  associacao: ['Associações', '#B45309', '#FDF3E7'],
+  outro: ['Outras entidades', '#4B5163', '#F1F2F6']
+};
+var MEET_MODELOS = [
+  { categoria: 'networking', titulo: 'Afterwork de jovens juristas', max_part: 20, sub: '2 h · até 20 pessoas · esplanada ou bar', descricao: 'Encontro descontraído entre estudantes de Direito e jovens juristas para trocar experiências sobre estágios, mestrados e saídas profissionais.' },
+  { categoria: 'convivio', titulo: 'Café depois das aulas', max_part: 6, sub: '1 h · até 6 pessoas', descricao: 'Um café rápido para conhecer colegas de outros anos e de outras faculdades.' },
+  { categoria: 'convivio', titulo: 'Jantar de curso', max_part: 30, sub: 'Reserva de grupo · até 30 pessoas', descricao: 'Jantar de convívio entre estudantes de Direito. Cada pessoa paga a sua parte.' },
+  { categoria: 'networking', titulo: 'Visita a um tribunal', max_part: 12, sub: 'Assistir em grupo a uma audiência pública', descricao: 'Ida em grupo a um tribunal para assistir a uma audiência pública. Combinem a hora no chat do evento e respeitem as regras da sala.' },
+  { categoria: 'desporto', titulo: 'Jogo de padel', max_part: 4, sub: '1 h 30 · 4 jogadores', descricao: 'Jogo de padel entre estudantes de Direito, todos os níveis.' },
+  { categoria: 'festa', titulo: 'Noite de convívio', max_part: 40, sub: 'Festa ou noite temática', descricao: 'Noite de convívio entre estudantes de Direito de várias faculdades.' }
+];
+var MEET_PT = 'M83 42 L87 65 L93 105 L102 134 L105 154 L95 200 L83 262 L63 333 L32 364 L28 415 L20 438 L28 449 L56 448 L49 485 L81 471 L83 544 L91 573 L90 611 L71 663 L103 653 L116 650 L145 655 L177 666 L205 650 L228 641 L225 595 L240 557 L275 512 L250 474 L260 429 L270 403 L245 352 L217 325 L270 324 L282 275 L275 250 L285 224 L290 173 L277 150 L315 123 L350 83 L315 64 L315 32 L280 32 L250 41 L200 41 L165 49 L150 19 L105 19 Z';
+var MEET_ILHAS = { 'Funchal': 'Madeira', 'Ponta Delgada': 'Açores', 'Angra do Heroísmo': 'Açores' };
+function meetXY(c) { return [(c[2] + 9.7) * 100, (42.2 - c[1]) * 128]; }
+function meetFuturos() { var a = Date.now() - 3 * 3600e3; return (MEET.l || []).filter(function (e) { return !e.cancelado && new Date(e.inicio).getTime() > a; }); }
+/* ----- Eventos oficiais ----- */
+function meetOfCarregar() {
+  if (!SB || MEET.ofCarr || MEET.of !== null) return; MEET.ofCarr = true;
+  var d = new Date(Date.now() - 864e5).toISOString();
+  SB.from('eventos_oficiais').select('*').or('inicio.gte.' + d + ',fim.gte.' + d).order('inicio', { ascending: true }).limit(80).then(function (r) {
+    MEET.ofCarr = false; MEET.of = (r && r.data) || []; meetPintar();
+  }, function () { MEET.ofCarr = false; MEET.of = []; meetPintar(); });
+}
+function meetOfData(o) {
+  var d = new Date(o.inicio), f = o.fim ? new Date(o.fim) : null, op = { day: 'numeric', month: 'short' };
+  var t = d.toLocaleDateString('pt-PT', { weekday: 'short' }).replace('.', '') + ', ' + d.toLocaleDateString('pt-PT', op).replace('.', '');
+  if (f && f.toDateString() !== d.toDateString()) t = d.getDate() + (f.getMonth() === d.getMonth() ? '' : ' ' + d.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '')) + '–' + f.toLocaleDateString('pt-PT', op).replace('.', '');
+  if (!o.so_data) t += ' · ' + d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' });
+  return t;
+}
+function meetOfVao(id) { var n = 0; (MEET.l || []).forEach(function (e) { if (e.oficial_id === id && !e.cancelado) n += meetN(e.id); }); return n; }
+function meetOfLista() { return (MEET.of || []).filter(function (o) { return (MEET.ofTipo === 'todos' || o.tipo === MEET.ofTipo) && (MEET.cid === 'todas' || o.cidade === MEET.cid); }); }
+function meetOfCard(o) {
+  var t = MEET_TIPO[o.tipo] || MEET_TIPO.outro, vao = meetOfVao(o.id), tags = [];
+  if (o.gratuito === true) tags.push('Gratuito');
+  if (o.publico) tags.push(esc(o.publico));
+  if (o.inscricao) tags.push(esc(o.inscricao));
+  return '<article class="mx-of" style="--t:' + t[1] + ';--tb:' + t[2] + '"><div class="mx-of-h"><span class="mx-of-org">' + esc(o.organizador) + '</span><span class="mx-of-d">' + esc(meetOfData(o)) + '</span></div>' +
+    '<b class="mx-of-t">' + esc(o.titulo) + '</b><span class="mx-of-l">' + esc([o.local, o.cidade].filter(Boolean).join(' · ') || 'Local a confirmar no site oficial') + '</span>' +
+    (o.resumo ? '<p class="mx-of-r">' + esc(o.resumo) + '</p>' : '') +
+    (tags.length ? '<div class="mx-tags">' + tags.map(function (x) { return '<span class="mx-tag">' + x + '</span>'; }).join('') + '</div>' : '') +
+    (vao ? '<span class="mx-of-v"><i></i>' + plural(vao, 'membro do LexDesk vai', 'membros do LexDesk vão') + '</span>' : '') +
+    '<div class="mx-of-b"><button class="btn sm navy mx-ir" data-a="meet-ir" data-id="' + esc(o.id) + '">Ir com colegas</button><a class="btn sm ghost2" href="' + esc(o.url) + '" target="_blank" rel="noopener noreferrer">Site oficial ↗</a></div></article>';
+}
+function meetAgendaHtml() {
+  if (MEET.of === null) { meetOfCarregar(); return '<section class="mx-ag" id="meet-agenda"><div class="mx-ag-h"><div><span class="mx-eb">◆ Agenda jurídica</span><h2>Eventos abertos no país</h2></div></div><div class="mx-ag-vz">A carregar a agenda…</div></section>'; }
+  var l = meetOfLista(), tipos = ['todos'].concat(Object.keys(MEET_TIPO).filter(function (k) { return (MEET.of || []).some(function (o) { return o.tipo === k; }); }));
+  return '<section class="mx-ag" id="meet-agenda"><div class="mx-ag-h"><div class="mx-ag-tx"><span class="mx-eb">◆ Agenda jurídica</span><h2>Eventos abertos no país</h2><p>Conferências, sessões, jornadas e encontros da Ordem dos Advogados, das faculdades e de outras entidades, abertos a estudantes ou ao público. Veja quem do LexDesk vai e combine ir em grupo.</p></div>' +
+    '<div class="mx-ag-f">' + tipos.map(function (k) { return '<button class="mx-ag-c' + (MEET.ofTipo === k ? ' on' : '') + '" data-a="meet-oftipo" data-id="' + k + '">' + (k === 'todos' ? 'Todos' : MEET_TIPO[k][0]) + '</button>'; }).join('') + '</div></div>' +
+    (l.length ? '<div class="mx-ag-g">' + l.slice(0, 9).map(meetOfCard).join('') + '</div>' : '<div class="mx-ag-vz">Sem eventos oficiais' + (MEET.cid !== 'todas' ? ' em ' + esc(MEET.cid) : '') + ' de momento. A agenda é atualizada duas vezes por semana.</div>') +
+    '<span class="mx-ag-n">Cada evento tem a ligação para a página do organizador, onde se faz a inscrição. A agenda é verificada duas vezes por semana; confirme sempre os detalhes no site oficial.</span></section>';
+}
+/* ----- Mapa ilustrado ----- */
+function meetMapaSvg() {
+  var ev = meetFiltrados().filter(function (e) { return !e.cancelado; }), cont = {}, ofc = {};
+  ev.forEach(function (e) { cont[e.cidade] = (cont[e.cidade] || 0) + 1; });
+  (MEET.of || []).forEach(function (o) { if (o.cidade) ofc[o.cidade] = (ofc[o.cidade] || 0) + 1; });
+  var s = '<svg class="mx-svg" viewBox="0 0 360 690" role="img" aria-label="Mapa de Portugal com o número de encontros por cidade"><path d="' + MEET_PT + '" class="mx-pt"></path>';
+  var rot = [], ilhas = {};
+  MEET_CID.forEach(function (c) {
+    var n = cont[c[0]] || 0, o = ofc[c[0]] || 0; if (!n && !o) return;
+    if (MEET_ILHAS[c[0]]) { var k = MEET_ILHAS[c[0]]; ilhas[k] = ilhas[k] || [0, 0, c[0]]; ilhas[k][0] += n; ilhas[k][1] += o; return; }
+    var p = meetXY(c), sel = MEET.cid === c[0], r = n ? Math.min(30, 13 + 4 * Math.sqrt(n)) : 0;
+    if (o) { var dx = n ? p[0] - r - 12 : p[0], dy = n ? p[1] - r + 2 : p[1]; s += '<g class="mx-dm" data-a="meet-cidade" data-id="' + esc(c[0]) + '" role="button" aria-label="' + esc(c[0]) + ': ' + plural(o, 'evento oficial', 'eventos oficiais') + '"><rect x="' + (dx - 8).toFixed(0) + '" y="' + (dy - 8).toFixed(0) + '" width="16" height="16" rx="3" transform="rotate(45 ' + dx.toFixed(0) + ' ' + dy.toFixed(0) + ')"></rect></g>'; if (!n) rot.push([p, 10, c[0], MEET.cid === c[0]]); }
+    if (n) {
+      s += '<g class="mx-bo' + (sel ? ' on' : '') + '" data-a="meet-cidade" data-id="' + esc(c[0]) + '" role="button" aria-label="' + esc(c[0]) + ': ' + plural(n, 'encontro', 'encontros') + '">' + (sel ? '<circle class="mx-halo" cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="' + (r + 8).toFixed(0) + '"></circle>' : '') + '<circle cx="' + p[0].toFixed(0) + '" cy="' + p[1].toFixed(0) + '" r="' + r.toFixed(0) + '"></circle><text x="' + p[0].toFixed(0) + '" y="' + (p[1] + 5).toFixed(0) + '">' + n + '</text></g>';
+      rot.push([p, r, c[0], sel]);
+    }
+  });
+  rot.sort(function (a, b) { return b[1] - a[1]; }).slice(0, 6).forEach(function (x) { s += '<text class="mx-rot' + (x[3] ? ' on' : '') + '" x="' + (x[0][0] + x[1] + 6).toFixed(0) + '" y="' + (x[0][1] + 4).toFixed(0) + '">' + esc(x[2]) + '</text>'; });
+  s += '</svg>';
+  var il = Object.keys(ilhas).map(function (k) { var v = ilhas[k]; return '<button class="mx-ilha" data-a="meet-cidade" data-id="' + esc(v[2]) + '">' + k + (v[0] ? ' · ' + plural(v[0], 'encontro', 'encontros') : '') + (v[1] ? ' · ◆ ' + v[1] : '') + '</button>'; }).join('');
+  return s + (il ? '<div class="mx-ilhas">' + il + '</div>' : '');
+}
+/* ----- Cartões ----- */
+function meetDiaRel(d) {
+  var h = new Date(); h.setHours(0, 0, 0, 0); var x = new Date(d); x.setHours(0, 0, 0, 0); var dif = Math.round((x - h) / 864e5);
+  return dif === 0 ? 'Hoje' : dif === 1 ? 'Amanhã' : '';
+}
+meetCard = function (e) {
+  var c = MEET_CAT[e.categoria] || MEET_CAT.convivio, ps = MEET.part[e.id] || [], n = ps.length, cheio = n >= e.max_part, sou = meetSou(e.id), d = new Date(e.inicio), falta = e.max_part - n, tags = [];
+  var rel = meetDiaRel(d); if (rel && !e.cancelado) tags.push(['mx-t-q', rel]);
+  if (e.cancelado) tags.push(['mx-t-x', 'Cancelado']); else if (sou) tags.push(['mx-t-ok', '✓ Inscrito']); else if (cheio) tags.push(['mx-t-x', 'Lotado']); else if (falta <= 3) tags.push(['mx-t-g', falta === 1 ? 'Último lugar' : 'Últimos ' + falta + ' lugares']);
+  if (e.created_at && Date.now() - new Date(e.created_at).getTime() < 2 * 864e5 && !e.cancelado) tags.push(['mx-t-n', 'Novo']);
+  if (e.oficial_id) tags.push(['mx-t-of', '◆ Evento oficial']);
+  var av = ps.slice(0, 3).map(function (u) { return avHtml(u, chatNome(u), 'mx-av'); }).join('');
+  return '<button class="mx-ev' + (e.cancelado ? ' canc' : '') + '" data-a="meet-abrir" data-id="' + e.id + '" style="--c:' + c[2] + '">' +
+    '<span class="mx-ev-d"><small>' + esc(d.toLocaleDateString('pt-PT', { weekday: 'short' }).replace('.', '').slice(0, 3)) + '</small><b>' + d.getDate() + '</b><small>' + esc(d.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '').slice(0, 3)) + '</small><em>' + esc(d.toLocaleTimeString('pt-PT', { hour: '2-digit', minute: '2-digit' })) + '</em></span>' +
+    '<span class="mx-ev-t"><span class="mx-tags"><span class="mx-tag mx-t-c">' + c[0] + '</span>' + tags.map(function (t) { return '<span class="mx-tag ' + t[0] + '">' + t[1] + '</span>'; }).join('') + '</span>' +
+    '<b>' + esc(e.titulo) + '</b><span class="mx-ev-l">' + esc(e.local) + ' · ' + esc(e.cidade) + '</span>' +
+    '<span class="mx-ev-p">' + (av ? '<span class="mx-avs">' + av + '</span>' : '') + '<span>' + n + ' de ' + e.max_part + ' lugares</span></span>' +
+    '<span class="mx-bar"><i style="width:' + Math.min(100, Math.round(100 * n / Math.max(1, e.max_part))) + '%"></i></span></span></button>';
+};
+/* ----- Página ----- */
+function meetDestaque() {
+  var agora = Date.now(), l = meetFuturos().filter(function (e) { return new Date(e.inicio).getTime() - agora < 14 * 864e5 && meetN(e.id) < e.max_part; });
+  l.sort(function (a, b) { return (meetN(b.id) + (b.categoria === 'networking' ? 3 : 0)) - (meetN(a.id) + (a.categoria === 'networking' ? 3 : 0)); });
+  if (l[0]) { var e = l[0], c = MEET_CAT[e.categoria] || MEET_CAT.convivio; return '<section class="mx-dest" style="--c:' + c[2] + '"><span class="mx-dest-i">' + c[3] + '</span><div class="mx-dest-t"><span class="mx-k">Em destaque</span><b>' + esc(e.titulo) + ' — ' + esc(meetData(e)) + ', ' + esc(e.cidade) + '</b><span>' + plural(meetN(e.id), 'pessoa já confirmou', 'pessoas já confirmaram') + ' · ' + plural(e.max_part - meetN(e.id), 'lugar livre', 'lugares livres') + '</span></div><button class="btn wine" data-a="meet-abrir" data-id="' + e.id + '">Quero ir</button></section>'; }
+  var o = (MEET.of || [])[0];
+  if (o) return '<section class="mx-dest" style="--c:#FFB020"><span class="mx-dest-i">◆</span><div class="mx-dest-t"><span class="mx-k">Próximo evento oficial</span><b>' + esc(o.titulo) + '</b><span>' + esc(o.organizador) + ' · ' + esc(meetOfData(o)) + (o.cidade ? ' · ' + esc(o.cidade) : '') + '</span></div><button class="btn wine" data-a="meet-ir" data-id="' + esc(o.id) + '">Ir com colegas</button></section>';
+  return '';
+}
+function meetHero(ses) {
+  var f = meetFuturos(), sem = f.filter(function (e) { return new Date(e.inicio).getTime() - Date.now() < 7 * 864e5; }).length, pes = {}, cid = {};
+  f.forEach(function (e) { (MEET.part[e.id] || []).forEach(function (u) { pes[u] = 1; }); cid[e.cidade] = 1; });
+  (MEET.of || []).forEach(function (o) { if (o.cidade) cid[o.cidade] = 1; });
+  var st = ses ? [[sem, sem === 1 ? 'encontro nos próximos 7 dias' : 'encontros nos próximos 7 dias'], [Object.keys(pes).length, 'estudantes inscritos'], [(MEET.of || []).length, (MEET.of || []).length === 1 ? 'evento oficial na agenda' : 'eventos oficiais na agenda']]
+    : [[(MEET.of || []).length, (MEET.of || []).length === 1 ? 'evento oficial na agenda' : 'eventos oficiais na agenda'], [Object.keys(cid).length, 'cidades com eventos'], [MEET_CID.length, 'cidades no mapa']];
+  return '<section class="mx-hero"><div class="mx-hero-t"><span class="mx-eb">Comunidade</span><h1>LexDesk Meet</h1><p>Conheça estudantes de Direito de todo o país: jantares, desporto, festas e networking, organizados pelos membros — e os eventos abertos da Ordem dos Advogados, das faculdades e de outras entidades.</p>' +
+    '<div class="mx-hero-b">' + (ses ? '<button class="btn gold" data-a="meet-perto">' + I.meet + 'Encontros perto de mim</button><button class="btn ghost mx-gh" data-a="meet-novo">' + I.plus + 'Criar evento</button>' : '<button class="btn gold" data-a="login-open" data-id="registo">Criar conta</button><button class="btn ghost mx-gh" data-a="login-open" data-id="entrar">Entrar</button>') + '</div></div>' +
+    '<div class="mx-stats">' + st.map(function (x, i) { return '<div class="mx-st"><b' + (i === 0 ? ' class="g"' : '') + '>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join('') + '</div></section>';
+}
+function meetModelosHtml() {
+  return '<section class="mx-mod"><div class="mx-mod-h"><h2>Criar um encontro em 3 toques</h2><span>Escolha um modelo: o título, a categoria e os lugares já vêm preenchidos.</span></div><div class="mx-mod-g">' +
+    MEET_MODELOS.map(function (m, i) { var c = MEET_CAT[m.categoria]; return '<button class="mx-md" data-a="meet-modelo" data-id="' + i + '" style="--c:' + c[2] + '"><span class="mx-md-k">' + c[3] + ' ' + c[0] + '</span><b>' + m.titulo + '</b><span>' + m.sub + '</span></button>'; }).join('') + '</div></section>';
+}
+vMeet = function () {
+  if (MEET.ev) return vMeetEvento();
+  if (MEET.of === null) meetOfCarregar();
+  var ses = sessaoAtiva(), h = meetHero(ses);
+  if (!ses) return h + '<section class="promo"><div style="display:flex;flex-direction:column;gap:8px;flex:1 1 320px;min-width:0"><h2 style="color:#fff;font-size:26px">Encontros entre estudantes de Direito</h2><p style="margin:0;color:#CDD1E4">Os encontros dos membros, o mapa e o chat de cada evento estão disponíveis para quem tem conta. A agenda jurídica é aberta a todos.</p></div><div class="row"><button class="btn gold" data-a="login-open" data-id="registo">Criar conta</button><button class="btn ghost" data-a="login-open" data-id="entrar">Entrar</button></div></section>' + meetAgendaHtml();
+  if (MEET.l === null) { meetCarregar(); return h + '<div class="empty">A carregar os eventos…</div>'; }
+  h += meetDestaque();
+  if (!MEET.aviso) h += '<div class="note mt-av"><b>Antes de ir a um encontro:</b> combine em locais públicos, avise alguém de confiança, nunca partilhe a morada pessoal e denuncie qualquer comportamento inadequado. Os eventos são da responsabilidade de quem os organiza. <button class="lk" data-a="meet-aviso">Compreendi</button></div>';
+  h += '<div class="mt-fil"><div class="est-ts">' + [['todas', 'Todos']].concat(Object.keys(MEET_CAT).map(function (k) { return [k, MEET_CAT[k][3] + ' ' + MEET_CAT[k][0]]; })).map(function (x) { return '<button class="est-t' + (MEET.cat === x[0] ? ' on' : '') + '" data-a="meet-cat" data-id="' + x[0] + '"><span>' + x[1] + '</span></button>'; }).join('') + '<button class="est-t mx-chof" data-a="meet-ag"><span>◆ Eventos oficiais</span></button></div>' +
+    '<div class="row" style="gap:8px"><select class="in mt-cid" data-a2="meet-cid" aria-label="Cidade"><option value="todas">Todas as cidades</option>' + MEET_CID.map(function (c) { return '<option' + (MEET.cid === c[0] ? ' selected' : '') + '>' + c[0] + '</option>'; }).join('') + '</select><label class="check"><input type="checkbox" id="meet-meus"' + (MEET.meus ? ' checked' : '') + '> Os meus eventos</label></div></div>';
+  var l = meetFiltrados(), tit = MEET.cid !== 'todas' ? 'Em ' + esc(MEET.cid) : 'Próximos encontros';
+  h += '<div class="mx-grid"><section class="card mx-mapc"><div class="mx-mapc-h"><h2>Onde há encontros</h2><div class="mx-seg" role="group" aria-label="Tipo de mapa"><button class="' + (MEET.vista === 'pais' ? 'on' : '') + '" data-a="meet-vista" data-id="pais">País</button><button class="' + (MEET.vista === 'ruas' ? 'on' : '') + '" data-a="meet-vista" data-id="ruas">Ruas</button></div></div>' +
+    (MEET.vista === 'ruas' ? '<div id="meet-mapa" class="mt-mapa" data-keep="1"></div>' : '<div class="mx-mapa">' + meetMapaSvg() + '</div>') +
+    '<div class="mx-leg"><span><i class="b"></i>Encontros de membros</span><span><i class="d"></i>Eventos oficiais abertos</span>' + (MEET.cid !== 'todas' ? '<button class="lk" data-a="meet-cidade" data-id="todas">Ver todo o país</button>' : '') + '</div></section>' +
+    '<section class="mx-lista" id="meet-lista"><div class="mx-lista-h"><h2>' + tit + '</h2><span>' + plural(l.filter(function (e) { return !e.cancelado; }).length, 'encontro', 'encontros') + '</span></div>' +
+    (l.length ? l.map(meetCard).join('') : '<div class="card"><div class="empty" style="border:0"><b>Ainda não há encontros' + (MEET.cid !== 'todas' ? ' em ' + esc(MEET.cid) : '') + '</b><span>Seja o primeiro: organize um café, um afterwork ou um jogo de padel.</span><button class="btn wine" data-a="meet-novo">' + I.plus + 'Criar evento</button></div></div>') + '</section></div>';
+  h += meetAgendaHtml() + meetModelosHtml();
+  if (MEET.vista === 'ruas') setTimeout(meetMapa, 0);
+  return h;
+};
+/* ----- Formulário: modelos e ligação a eventos oficiais ----- */
+var _meetForm2 = meetForm;
+meetForm = function (e) { e = e || {}; return _meetForm2(e) + '<input type="hidden" id="mf-of" value="' + esc(e.oficial_id || '') + '">'; };
+var _meetLer2 = meetLerForm;
+meetLerForm = function () { var o = _meetLer2(); if (!o) return o; var f = document.getElementById('mf-of'); o.oficial_id = (f && f.value) || null; return o; };
+function meetAbrirForm(pre, tit) {
+  if (!sessaoAtiva()) { A['login-open'] && A['login-open']({ dataset: { id: 'registo' } }); return; }
+  openModal(tit || 'Criar evento', meetForm(pre), '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="meet-criar">Publicar evento</button>');
+}
+function meetDist(a, b, c, d) { var r = Math.PI / 180, x = Math.sin((c - a) * r / 2), y = Math.sin((d - b) * r / 2); return Math.asin(Math.sqrt(x * x + Math.cos(a * r) * Math.cos(c * r) * y * y)); }
+Object.assign(A, {
+  'meet-modelo': function (el) { var m = MEET_MODELOS[+el.dataset.id]; if (!m) return; meetAbrirForm({ titulo: m.titulo, categoria: m.categoria, descricao: m.descricao, max_part: m.max_part, cidade: MEET.cid !== 'todas' ? MEET.cid : undefined }, 'Criar evento · ' + m.titulo); },
+  'meet-ir': function (el) {
+    var o = (MEET.of || []).filter(function (x) { return x.id === el.dataset.id; })[0]; if (!o) return;
+    var ini = o.so_data || new Date(o.inicio) <= new Date() ? undefined : new Date(new Date(o.inicio).getTime() - 30 * 60e3).toISOString();
+    meetAbrirForm({ titulo: ('Ir em grupo: ' + o.titulo).slice(0, 90), categoria: 'networking', cidade: meetCid(o.cidade) ? o.cidade : undefined, local: o.local ? ('Entrada — ' + o.local).slice(0, 140) : '', inicio: ini, max_part: 10, oficial_id: o.id,
+      descricao: 'Vamos juntos a «' + o.titulo + '» (' + o.organizador + ').\nA inscrição no evento faz-se no site oficial: ' + o.url + '\nCombinamos aqui o ponto de encontro.' }, 'Ir com colegas');
+  },
+  'meet-oftipo': function (el) { MEET.ofTipo = el.dataset.id; render(); },
+  'meet-ag': function () { var s = document.getElementById('meet-agenda'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
+  'meet-vista': function (el) { MEET.vista = el.dataset.id === 'ruas' ? 'ruas' : 'pais'; render(); },
+  'meet-cidade': function (el) { MEET.cid = el.dataset.id || 'todas'; render(); if (MEET.cid !== 'todas' && window.innerWidth < 1000) { var s = document.getElementById('meet-lista'); if (s) s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } },
+  'meet-perto': function () {
+    if (!navigator.geolocation) { toast('O seu navegador não permite obter a localização. Escolha a cidade na lista.'); return; }
+    toast('A procurar a cidade mais próxima…');
+    navigator.geolocation.getCurrentPosition(function (p) {
+      var la = p.coords.latitude, ln = p.coords.longitude, m = MEET_CID.slice().sort(function (a, b) { return meetDist(la, ln, a[1], a[2]) - meetDist(la, ln, b[1], b[2]); })[0];
+      MEET.cid = m[0]; render(); toast('A mostrar os encontros em ' + m[0] + '.');
+    }, function () { toast('Não foi possível obter a localização. Escolha a cidade na lista.'); }, { timeout: 8000, maximumAge: 6e5 });
+  }
+});
 
 /* ---------- MODO SILENCIOSO: silenciar avisos de notificações e mensagens ---------- */
 function silencioOn() { return lsGet('lexdesk_silencio') === 'on'; }
