@@ -1568,3 +1568,1259 @@ var MINUTAS = [
     }
   });
 })();
+
+/* LEXDESK — minutas profissionais, lote 5: família e sucessões, consumo, contratos, cartas e insolvência (modelos originais) */
+(function () {
+  if (typeof MINUTAS === 'undefined') return;
+  var A = function (l, out, n, vazio) { (l.length ? l : [vazio]).forEach(function (f) { n.v++; out.push(n.v + '.º', f, ''); }); };
+  var L = function (l, out, vazio) { if (l.length) l.forEach(function (t, i) { out.push((i + 1) + '. ' + t); }); else out.push('1. ' + (vazio || '[NOME, PROFISSÃO E MORADA]')); };
+  var fecho = function (p, out, quem) { out.push('', _v(p.local, 'LOCAL') + ', ' + _hoje() + '.', '', quem || 'O(A) Advogado(a),', '', '_______________________________'); return out.join('\n'); };
+  var cab = function (p) { var c = ['Exmo.(a) Senhor(a) Juiz(a) de Direito', _v(p.tribunal, 'TRIBUNAL E JUÍZO')]; if ((p.proc || '').trim()) c.push('Processo n.º ' + p.proc.trim()); c.push(''); return c; };
+  var T = { k: 'tribunal', l: 'Tribunal e juízo' }, P = { k: 'proc', l: 'N.º do processo' }, LOC = { k: 'local', l: 'Local' };
+  var ident = function (pre, quem) { return [{ k: pre + 'nome', l: quem + ' — nome ou firma' }, { k: pre + 'estado', l: quem + ' — estado civil (se pessoa singular)' }, { k: pre + 'prof', l: quem + ' — profissão (se pessoa singular)' }, { k: pre + 'cc', l: quem + ' — n.º de identificação civil ou de pessoa coletiva' }, { k: pre + 'nif', l: quem + ' — NIF / NIPC' }, { k: pre + 'morada', l: quem + ' — morada ou sede' }]; };
+  var assinar = function (p, out, quem) { out.push('', _v(p.local, 'LOCAL') + ', ' + _hoje() + '.', ''); quem.forEach(function (q) { out.push(q, '', '_______________________________', ''); }); return out.join('\n').replace(/\n+$/, ''); };
+  var contrato = function (p, titulo, papeis, intro, cl, notas) {
+    var out = [titulo, '', 'Entre:', ''];
+    papeis.forEach(function (x, i) { out.push((i === 0 ? 'PRIMEIRO' : i === 1 ? 'SEGUNDO' : 'TERCEIRO') + ' OUTORGANTE (' + x[1] + '): ' + _ident(p, x[0]) + ';', ''); });
+    out.push(intro, '');
+    cl.filter(Boolean).forEach(function (c, i) { out.push('Cláusula ' + (i + 1) + '.ª — ' + c[0], c[1], ''); });
+    if (notas) out.push(notas, '');
+    out.push('Feito em ' + (papeis.length === 2 ? 'dois' : 'três') + ' exemplares de igual valor, ficando cada outorgante com um.');
+    return assinar(p, out, papeis.map(function (x) { return 'O ' + x[1] + ','; }));
+  };
+  var carta = function (dest, morada, assunto, corpo, p, quem, envio) {
+    var out = ['Exmo.(a) Senhor(a)', _v(dest, 'DESTINATÁRIO'), _v(morada, 'MORADA'), '', 'ASSUNTO: ' + assunto, ''].concat(corpo);
+    out.push('', 'Com os melhores cumprimentos,', '', envio || 'Por carta registada com aviso de receção.');
+    return fecho(p, out, quem);
+  };
+
+  /* ===================== FAMÍLIA E SUCESSÕES ===================== */
+  MINUTAS.push({
+    id: 'divorcio_litigioso', nome: 'Petição de divórcio sem consentimento do outro cônjuge', area: 'Família e sucessões',
+    desc: 'Ação de divórcio com base na separação de facto, alteração das faculdades mentais, ausência ou rutura definitiva do casamento.',
+    base: 'Fundamentos: separação de facto por um ano consecutivo; alteração das faculdades mentais há mais de um ano que comprometa a vida em comum; ausência sem notícias por pelo menos um ano; quaisquer factos que mostrem a rutura definitiva, independentemente de culpa (art. 1781.º do CC). Legitimidade: qualquer dos cônjuges nas als. a) e d); só o cônjuge que invoca a anomalia ou a ausência nas als. b) e c) (art. 1785.º do CC). Tentativa de conciliação, dispensável a pedido da vítima de violência doméstica (art. 931.º do CPC).',
+    campos: [T].concat(ident('a_', 'Autor(a)')).concat(ident('r_', 'Ré(u)')).concat([
+      { k: 'casamento', l: 'Data e local do casamento; regime de bens' }, { k: 'filhos', l: 'Filhos menores (nome e data de nascimento; um por linha)', t: 'area' },
+      { k: 'fund', l: 'Fundamento', t: 'select', o: ['separação de facto por um ano consecutivo', 'rutura definitiva do casamento', 'alteração das faculdades mentais do outro cônjuge', 'ausência sem notícias por mais de um ano'] },
+      { k: 'factos', l: 'Factos que integram o fundamento (um por linha)', t: 'area', ph: 'Desde março de 2025 que os cônjuges vivem em casas separadas…' },
+      { k: 'vd', l: 'Pedir dispensa da tentativa de conciliação (violência doméstica)', t: 'check' },
+      { k: 'alimentos', l: 'Pedir alimentos para o(a) autor(a) (art. 2016.º do CC)', t: 'check' },
+      { k: 'testemunhas', l: 'Testemunhas (uma por linha)', t: 'area' }, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, f = p.fund || 'separação de facto por um ano consecutivo', al = /separação/.test(f) ? 'a)' : /mentais/.test(f) ? 'b)' : /ausência/.test(f) ? 'c)' : 'd)', fl = _linhas(p.filhos);
+      var out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem propor', '', 'AÇÃO DE DIVÓRCIO SEM CONSENTIMENTO DO OUTRO CÔNJUGE', '', 'contra ' + _ident(p, 'r_') + ',', '', 'nos termos e com os fundamentos seguintes:', '']);
+      A(['Autor(a) e Ré(u) casaram em ' + _v(p.casamento, 'DATA, LOCAL E REGIME DE BENS') + ', conforme certidão que se junta.', fl.length ? 'Do casamento nasceram os seguintes filhos menores: ' + fl.join('; ') + ', cujas responsabilidades parentais deverão ser reguladas.' : 'Não existem filhos menores do casal.'].concat(_linhas(p.factos)).concat(['Os factos descritos integram o fundamento da alínea ' + al + ' do artigo 1781.º do Código Civil — ' + f + '.', 'O(A) Autor(a) tem legitimidade para pedir o divórcio com este fundamento (art. 1785.º do CC (n.º 1)).']), out, n, '[FACTOS]');
+      if (p.alimentos) A(['O(A) Autor(a) carece de alimentos, que o(a) Ré(u) tem possibilidade de prestar (art. 2016.º e art. 2004.º do CC).'], out, n);
+      out.push('Termos em que deve a ação ser julgada procedente e decretado o divórcio entre Autor(a) e Ré(u), com a consequente dissolução do casamento' + (p.alimentos ? ', fixando-se alimentos a favor do(a) Autor(a)' : '') + '.', '');
+      if (p.vd) out.push('Sendo o(a) Ré(u) arguido(a) pela prática de crime de violência doméstica contra o(a) Autor(a), requer-se a dispensa da tentativa de conciliação (art. 931.º do CPC (n.º 2)).', '');
+      out.push('PROVA', 'Documental: certidões de casamento e de nascimento.', 'Testemunhal:'); L(_linhas(p.testemunhas), out);
+      out.push('', 'Junta: procuração forense, certidões e comprovativo do pagamento da taxa de justiça.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'acao_alimentos', nome: 'Ação de alimentos (filho maior ou ex-cônjuge)', area: 'Família e sucessões',
+    desc: 'Pedido de fixação de prestação de alimentos, com alimentos provisórios.',
+    base: 'Noção de alimentos (art. 2003.º do CC); medida: meios de quem presta e necessidade de quem recebe (art. 2004.º); ordem dos obrigados (art. 2009.º); alimentos provisórios (art. 2007.º). Filho maior em formação: art. 1880.º; manutenção da pensão até aos 25 anos: art. 1905.º, n.º 2. Ex-cônjuge: art. 2016.º.',
+    campos: [T].concat(ident('a_', 'Requerente')).concat(ident('r_', 'Requerido(a)')).concat([
+      { k: 'relacao', l: 'Relação com o requerido', t: 'select', o: ['filho(a) maior em formação', 'ex-cônjuge'] },
+      { k: 'necessidades', l: 'Necessidades do requerente (despesas mensais; uma por linha)', t: 'area' },
+      { k: 'meios', l: 'Meios do requerido (rendimentos, património; um por linha)', t: 'area' },
+      { k: 'valor', l: 'Prestação mensal pedida (€)' }, { k: 'provisorios', l: 'Pedir alimentos provisórios', t: 'check' }, { k: 'provval', l: 'Valor dos provisórios (€)' },
+      { k: 'testemunhas', l: 'Testemunhas (uma por linha)', t: 'area' }, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, filho = !/cônjuge/.test(p.relacao || '');
+      var out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem propor', '', 'AÇÃO DE ALIMENTOS', '', 'contra ' + _ident(p, 'r_') + ',', '', 'nos termos seguintes:', '']);
+      A([filho ? 'O(A) Requerente é filho(a) do(a) Requerido(a), atingiu a maioridade e ainda não concluiu a sua formação, que prossegue com aproveitamento, sendo razoável exigir ao progenitor que contribua para ela (art. 1880.º do CC).' : 'Requerente e Requerido(a) foram casados, tendo o casamento sido dissolvido por divórcio; qualquer dos ex-cônjuges pode ter direito a alimentos (art. 2016.º do CC (n.º 2)).', 'O(A) Requerido(a) está vinculado(a) à prestação de alimentos (art. 2009.º do CC (n.º 1)).'].concat(_linhas(p.necessidades)).concat(_linhas(p.meios)).concat(['Os alimentos compreendem o indispensável ao sustento, habitação e vestuário' + (filho ? ', bem como as despesas de formação' : '') + ' (art. 2003.º do CC), e devem ser fixados de acordo com os meios do obrigado e a necessidade do alimentando (art. 2004.º do CC).']), out, n);
+      out.push('Termos em que deve o(a) Requerido(a) ser condenado(a) a pagar ao(à) Requerente a prestação mensal de ' + _euros(p.valor) + ', atualizável anualmente, até ao dia 8 de cada mês.', '');
+      if (p.provisorios) out.push('Mais se requer a fixação de alimentos provisórios no valor mensal de ' + _euros(p.provval) + ', até à fixação definitiva (art. 2007.º do CC).', '');
+      out.push('PROVA', 'Documental: a junta.', 'Testemunhal:'); L(_linhas(p.testemunhas), out); out.push('', 'Junta: procuração forense, documentos comprovativos das despesas e rendimentos e comprovativo da taxa de justiça ou do apoio judiciário.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'repudio', nome: 'Declaração de repúdio da herança', area: 'Família e sucessões',
+    desc: 'Declaração de renúncia à qualidade de herdeiro, com a forma exigida conforme a composição da herança.',
+    base: 'Efeitos retroativos: o repudiante considera-se não chamado, salvo para efeitos de representação (art. 2062.º do CC). Forma: a da alienação da herança — escritura pública ou documento particular autenticado se houver imóveis; documento particular nos outros casos (art. 2063.º e art. 2126.º). Sem condição, sem termo e não parcial (art. 2064.º). Credores do repudiante podem aceitar em seu nome em 6 meses (art. 2067.º). Caducidade do direito de aceitar: 10 anos (art. 2059.º). O repúdio não é doação (art. 940.º, n.º 2).',
+    campos: [{ k: 'rep_nome', l: 'Repudiante — nome' }, { k: 'rep_cc', l: 'Repudiante — n.º de identificação civil' }, { k: 'rep_nif', l: 'Repudiante — NIF' }, { k: 'rep_morada', l: 'Repudiante — morada' },
+      { k: 'falecido', l: 'Autor da sucessão — nome, data e local do óbito' }, { k: 'qualidade', l: 'Qualidade sucessória', ph: 'filho, herdeiro legitimário' },
+      { k: 'imoveis', l: 'A herança inclui imóveis (exige escritura ou documento autenticado)', t: 'check' },
+      { k: 'descend', l: 'Tem descendentes que o possam representar', t: 'check' }, LOC],
+    gerar: function (p) {
+      var out = ['DECLARAÇÃO DE REPÚDIO DA HERANÇA', '', _v(p.rep_nome, 'NOME') + ', titular do documento de identificação civil n.º ' + _v(p.rep_cc, 'N.º') + ', contribuinte fiscal n.º ' + _v(p.rep_nif, 'NIF') + ', residente em ' + _v(p.rep_morada, 'MORADA') + ', na qualidade de ' + _v(p.qualidade, 'QUALIDADE SUCESSÓRIA') + ' de ' + _v(p.falecido, 'AUTOR DA SUCESSÃO, DATA E LOCAL DO ÓBITO') + ', declara:', '',
+        '1. Que repudia, pura e simplesmente, a herança aberta por óbito de ' + _v(p.falecido, 'AUTOR DA SUCESSÃO') + ', na totalidade, sem condição nem termo (art. 2064.º do CC).', '',
+        '2. Que não praticou qualquer ato que importe aceitação, expressa ou tácita, da herança.', '',
+        '3. Que tem conhecimento de que o repúdio produz efeitos desde a abertura da sucessão, considerando-se como não chamado à herança (art. 2062.º do CC)' + (p.descend ? ', podendo os seus descendentes ser chamados por direito de representação' : '') + '.', '',
+        '4. Que o repúdio é irrevogável e de que os seus credores, se os tiver, podem aceitar a herança em seu nome no prazo legal (art. 2067.º do CC).', '',
+        'FORMA: ' + (p.imoveis ? 'a herança inclui bens imóveis, pelo que esta declaração tem de revestir a forma de escritura ou de documento autenticado (art. 2063.º do CC; art. 2126.º do CC (n.º 1)).' : 'não havendo bens cuja alienação exija escritura, basta documento particular (art. 2063.º e art. 2126.º, n.º 2, do CC); recomenda-se o reconhecimento da assinatura.')];
+      return fecho(p, out, 'O(A) Declarante,');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'conv_antenupcial', nome: 'Convenção antenupcial (guião)', area: 'Família e sucessões',
+    desc: 'Guião da convenção a outorgar na conservatória ou por escritura, com escolha do regime de bens.',
+    base: 'Liberdade de fixação do regime de bens dentro dos limites legais (art. 1698.º do CC). Forma: declaração perante funcionário do registo civil ou escritura pública (art. 1710.º). Eficácia perante terceiros só após registo (art. 1711.º). Imutabilidade depois do casamento (art. 1714.º). Regime supletivo: comunhão de adquiridos (art. 1717.º). Separação imperativa para quem tenha 60 anos ou case sem processo preliminar (art. 1720.º).',
+    campos: [{ k: 'n1', l: 'Primeiro nubente — nome, identificação e morada' }, { k: 'n2', l: 'Segundo nubente — nome, identificação e morada' },
+      { k: 'regime', l: 'Regime de bens', t: 'select', o: ['separação de bens', 'comunhão geral de bens', 'regime atípico (estipulado pelos nubentes)'] },
+      { k: 'esp', l: 'Estipulações específicas (uma por linha)', t: 'area', ph: 'O imóvel sito em … permanece bem próprio do primeiro nubente.' },
+      { k: 'idade60', l: 'Algum nubente tem 60 ou mais anos', t: 'check' }, LOC],
+    gerar: function (p) {
+      var e = _linhas(p.esp), reg = p.regime || 'separação de bens', out = ['CONVENÇÃO ANTENUPCIAL — GUIÃO PARA OUTORGA', '', 'Outorgantes:', '— ' + _v(p.n1, 'PRIMEIRO NUBENTE'), '— ' + _v(p.n2, 'SEGUNDO NUBENTE'), '', 'Os outorgantes, que pretendem contrair casamento entre si, convencionam, nos termos do artigo 1698.º do Código Civil:', '',
+        '1. O casamento fica sujeito ao regime da ' + reg + '.'];
+      e.forEach(function (x, i) { out.push((i + 2) + '. ' + x); });
+      if (p.idade60 && !/separação/.test(reg)) out.push('', 'ATENÇÃO: tendo um dos nubentes completado 60 anos, o casamento considera-se sempre celebrado sob o regime da separação de bens (art. 1720.º do CC (n.º 1, al. b))); o regime escolhido não pode ser outro.');
+      out.push('', 'FORMA: declaração prestada perante funcionário do registo civil ou escritura pública (art. 1710.º do CC). Após o casamento, a convenção deve ser registada para produzir efeitos perante terceiros (art. 1711.º do CC) e não pode ser alterada, salvo nos casos previstos na lei (art. 1714.º do CC).');
+      return assinar(p, out, ['O(A) Primeiro(a) Nubente,', 'O(A) Segundo(a) Nubente,']);
+    }
+  });
+
+  /* ===================== CONSUMO ===================== */
+  MINUTAS.push({
+    id: 'livre_resolucao', nome: 'Carta de livre resolução (compra à distância ou fora do estabelecimento)', area: 'Consumo',
+    desc: 'Desistência de compra online, por telefone ou ao domicílio, sem indicar motivo, dentro do prazo legal.',
+    base: 'Direito de resolver sem indicar motivo e sem custos, em 14 dias (30 dias em certos contratos fora do estabelecimento), contados da celebração nos serviços ou da posse física dos bens (art. 10.º do DL n.º 24/2014). Qualquer declaração inequívoca (art. 11.º). Reembolso em 14 dias pelo mesmo meio de pagamento (art. 12.º). Devolução em 14 dias; custos de devolução, salvo acordo ou falta de informação (art. 13.º). Exceções: art. 17.º.',
+    prazo: { d: 14, tipo: 'subst', ev: 'Data em que recebeu os bens (ou da celebração, nos serviços)', base: 'art. 10.º do DL n.º 24/2014', nota: 'Basta que a declaração seja enviada dentro do prazo (art. 11.º, n.º 3).' },
+    campos: [{ k: 'fornecedor', l: 'Fornecedor ou prestador' }, { k: 'f_morada', l: 'Morada ou correio eletrónico do fornecedor' }, { k: 'consumidor', l: 'Consumidor — nome e morada' },
+      { k: 'encomenda', l: 'Encomenda (n.º, bem ou serviço, valor)' }, { k: 'datas', l: 'Data da encomenda e da receção' },
+      { k: 'portes', l: 'Não fui informado de que teria de pagar a devolução', t: 'check' }, LOC],
+    gerar: function (p) {
+      return carta(p.fornecedor, p.f_morada, 'Exercício do direito de livre resolução', [
+        'Eu, ' + _v(p.consumidor, 'NOME E MORADA DO CONSUMIDOR') + ', comunico que resolvo o contrato relativo a ' + _v(p.encomenda, 'ENCOMENDA, BEM OU SERVIÇO E VALOR') + ' (' + _v(p.datas, 'DATA DA ENCOMENDA E DA RECEÇÃO') + '), ao abrigo do regime aplicável às compras feitas sem presença física no estabelecimento (art. 10.º do DL n.º 24/2014), no exercício do meu direito de livre resolução.', '',
+        'Esta declaração é enviada dentro do prazo legal, que não exige a indicação de qualquer motivo (art. 10.º e art. 11.º do mesmo diploma).', '',
+        'Solicito o reembolso de todos os pagamentos efetuados, incluindo os custos de entrega, no prazo de 14 dias e pelo mesmo meio de pagamento (art. 12.º).', '',
+        'Os bens serão devolvidos nos 14 dias seguintes a esta comunicação' + (p.portes ? ', sendo os custos de devolução suportados pelo fornecedor, por não me ter informado previamente de que me caberia pagá-los (art. 13.º, n.º 2, al. b))' : '') + '. Agradeço a indicação do endereço ou do meio de recolha.'], p, 'O(A) Consumidor(a),', 'Enviada por correio eletrónico e/ou carta registada (guardar comprovativo).');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'falta_conformidade', nome: 'Denúncia de falta de conformidade (garantia legal)', area: 'Consumo',
+    desc: 'Comunicação ao vendedor de um bem com defeito, exigindo reparação, substituição, redução do preço ou resolução.',
+    base: 'Responsabilidade do profissional por faltas de conformidade que se manifestem em 3 anos após a entrega (art. 12.º do DL n.º 84/2021); presunção de que existiam à entrega nos primeiros 2 anos (art. 13.º). Direitos: reposição por reparação ou substituição, redução do preço ou resolução (art. 15.º); substituição ou resolução imediata se o defeito surgir nos primeiros 30 dias (art. 16.º). Reparação ou substituição gratuita, em prazo razoável, não superior, em regra, a 30 dias (art. 18.º). Caducidade dos direitos 2 anos após a comunicação (art. 17.º).',
+    campos: [{ k: 'vendedor', l: 'Vendedor (profissional)' }, { k: 'v_morada', l: 'Morada do vendedor' }, { k: 'consumidor', l: 'Consumidor — nome e morada' },
+      { k: 'bem', l: 'Bem, data de compra e de entrega, n.º da fatura' }, { k: 'defeito', l: 'Falta de conformidade e data em que se manifestou', t: 'area' },
+      { k: 'direito', l: 'Direito exercido', t: 'select', o: ['reparação', 'substituição', 'redução proporcional do preço', 'resolução do contrato', 'substituição imediata ou resolução (defeito nos primeiros 30 dias)'] }, LOC],
+    gerar: function (p) {
+      var d = p.direito || 'reparação', r30 = /30 dias/.test(d);
+      return carta(p.vendedor, p.v_morada, 'Falta de conformidade do bem — exercício de direitos', [
+        _v(p.consumidor, 'NOME E MORADA DO CONSUMIDOR') + ', comprador(a) de ' + _v(p.bem, 'BEM, DATAS E FATURA') + ', vem comunicar a seguinte falta de conformidade: ' + _v(p.defeito, 'DESCRIÇÃO DO DEFEITO E DATA EM QUE SE MANIFESTOU') + '.', '',
+        'O profissional responde pelas faltas de conformidade que se manifestem nos três anos seguintes à entrega (art. 12.º do DL n.º 84/2021), presumindo-se que existiam à data da entrega quando surjam nos primeiros dois anos (art. 13.º).', '',
+        r30 ? 'Tendo a falta de conformidade surgido nos 30 dias posteriores à entrega, solicito a imediata substituição do bem ou, em alternativa, a resolução do contrato com reembolso do preço (art. 16.º).' : 'Nos termos do artigo 15.º do mesmo diploma, exerço o direito à ' + d + (/repara|substitui/.test(d) ? ', a efetuar gratuitamente e no prazo máximo de 30 dias (art. 18.º)' : '') + '.', '',
+        'Fico a aguardar resposta no prazo de 10 dias, reservando-me o direito de recorrer a uma entidade de resolução alternativa de litígios ou aos tribunais.'], p, 'O(A) Consumidor(a),');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'pedido_ral', nome: 'Reclamação para centro de arbitragem de consumo', area: 'Consumo',
+    desc: 'Exposição do litígio para apresentar a uma entidade de resolução alternativa de litígios de consumo.',
+    base: 'Âmbito: litígios contratuais iniciados por consumidores contra fornecedores ou prestadores (art. 2.º da Lei n.º 144/2015). Procedimentos acessíveis online e por meios convencionais, sem obrigatoriedade de advogado, gratuitos ou de custo reduzido (art. 10.º). Na arbitragem, a decisão não pode privar o consumidor das normas imperativas de proteção (art. 14.º). A tentativa de resolução extrajudicial suspende o prazo de caducidade dos direitos de garantia (art. 17.º, n.º 2, al. b), do DL n.º 84/2021).',
+    campos: [{ k: 'centro', l: 'Centro de arbitragem', ph: 'centro de arbitragem de consumo da sua região' }, { k: 'consumidor', l: 'Consumidor — nome, NIF, morada, contacto' }, { k: 'empresa', l: 'Empresa reclamada — firma, NIPC, morada' },
+      { k: 'contrato', l: 'Contrato (bem ou serviço, data, valor)' }, { k: 'factos', l: 'Factos (um por linha)', t: 'area' },
+      { k: 'tentativas', l: 'Contactos prévios com a empresa (datas e resposta)', t: 'area' }, { k: 'pedido', l: 'O que pede', ph: 'reembolso de 420 € e indemnização de 50 € pelas despesas' },
+      { k: 'docs', l: 'Documentos (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var out = ['À ' + _v(p.centro, 'ENTIDADE DE RESOLUÇÃO ALTERNATIVA DE LITÍGIOS'), '', 'RECLAMAÇÃO / PEDIDO DE MEDIAÇÃO E ARBITRAGEM', '', 'RECLAMANTE: ' + _v(p.consumidor, 'CONSUMIDOR'), 'RECLAMADA: ' + _v(p.empresa, 'EMPRESA'), '', 'CONTRATO: ' + _v(p.contrato, 'BEM OU SERVIÇO, DATA E VALOR'), '', 'FACTOS:'];
+      var f = _linhas(p.factos); (f.length ? f : ['[FACTOS, POR ORDEM CRONOLÓGICA]']).forEach(function (x, i) { out.push((i + 1) + '. ' + x); });
+      var t = _linhas(p.tentativas); out.push('', 'TENTATIVAS DE RESOLUÇÃO DIRETA:'); (t.length ? t : ['[DATAS DOS CONTACTOS E RESPOSTAS OBTIDAS]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'PEDIDO: ' + _v(p.pedido, 'PRETENSÃO CONCRETA') + '.', '', 'O reclamante aceita a mediação e, frustrada esta, a arbitragem pelo centro, nos termos do respetivo regulamento.');
+      var d = _linhas(p.docs); out.push('', 'DOCUMENTOS: ' + (d.length ? d.join('; ') : 'fatura, contrato, correspondência trocada') + '.');
+      return fecho(p, out, 'O(A) Reclamante,');
+    }
+  });
+
+  /* ===================== CONTRATOS E SOCIEDADES ===================== */
+  MINUTAS.push({
+    id: 'cv_veiculo', nome: 'Contrato de compra e venda de veículo usado', area: 'Contratos e sociedades',
+    desc: 'Venda de automóvel entre particulares, com declaração sobre o estado, entrega de documentos e registo.',
+    base: 'Compra e venda e efeitos essenciais (art. 874.º e art. 879.º do CC). Venda de coisa defeituosa entre particulares: art. 913.º e seguintes (denúncia em 30 dias após o conhecimento e 6 meses após a entrega, art. 916.º). A propriedade de veículo está sujeita a registo; o registo é condição de oponibilidade a terceiros. Se o vendedor for profissional e o comprador consumidor, aplica-se o DL n.º 84/2021.',
+    campos: ident('v_', 'Vendedor').concat(ident('c_', 'Comprador')).concat([
+      { k: 'veiculo', l: 'Veículo (marca, modelo, matrícula, n.º de quadro, quilómetros)' }, { k: 'preco', l: 'Preço (€)' }, { k: 'pagamento', l: 'Forma de pagamento', ph: 'transferência bancária na data da assinatura' },
+      { k: 'estado', l: 'Estado declarado e defeitos conhecidos', t: 'area' }, { k: 'registo', l: 'Quem promove o registo', t: 'select', o: ['o comprador', 'o vendedor'] }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE VENDA DE AUTOMÓVEL USADO', [['v_', 'Vendedor'], ['c_', 'Comprador']], 'É celebrado o presente contrato, que se rege pelas cláusulas seguintes:', [
+        ['Objeto', 'O Vendedor vende ao Comprador, que compra, o veículo ' + _v(p.veiculo, 'MARCA, MODELO, MATRÍCULA, QUADRO E QUILÓMETROS') + ', de que é proprietário, livre de ónus ou encargos.'],
+        ['Preço e pagamento', 'O preço é de ' + _euros(p.preco) + ', pago ' + _v(p.pagamento, 'FORMA E DATA DE PAGAMENTO') + ', servindo este contrato de quitação após o seu recebimento integral.'],
+        ['Estado do veículo', 'O Vendedor declara que o veículo se encontra no seguinte estado: ' + _v(p.estado, 'ESTADO E DEFEITOS CONHECIDOS') + '. O Comprador examinou o veículo e aceita-o nesse estado, sem prejuízo dos direitos que a lei lhe confere quanto a defeitos ocultos (art. 913.º e seguintes do CC).'],
+        ['Entrega e documentos', 'O veículo é entregue nesta data, com as chaves, o documento único automóvel, o certificado de inspeção periódica válido e o livro de manutenção.'],
+        ['Registo', 'O registo da propriedade a favor do Comprador é promovido por ' + (p.registo || 'o comprador') + ' no prazo legal, assinando ambos o requerimento necessário.'],
+        ['Responsabilidade até à entrega', 'Todas as coimas, portagens, impostos e responsabilidades relativos ao veículo até à data e hora da entrega são da responsabilidade do Vendedor; a partir dela, do Comprador.']]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'empreitada', nome: 'Contrato de empreitada', area: 'Contratos e sociedades',
+    desc: 'Contrato de obra (remodelação ou construção) com preço, prazos, alterações, receção e garantia.',
+    base: 'Noção (art. 1207.º do CC); execução conforme o convencionado e sem vícios (art. 1208.º); preço pago na aceitação, salvo cláusula diversa (art. 1211.º); verificação e aceitação da obra (art. 1218.º); denúncia de defeitos em 30 dias após a descoberta (art. 1220.º); eliminação, nova construção, redução do preço, resolução (art. 1221.º e art. 1222.º); caducidade (art. 1224.º); imóveis de longa duração: 5 anos (art. 1225.º).',
+    campos: ident('d_', 'Dono da obra').concat(ident('e_', 'Empreiteiro')).concat([
+      { k: 'obra', l: 'Obra a realizar e local', t: 'area' }, { k: 'preco', l: 'Preço global (€, com ou sem IVA)' },
+      { k: 'faseamento', l: 'Pagamento faseado (uma prestação por linha)', t: 'area', ph: '30 % na adjudicação\n40 % a meio da obra\n30 % na receção' },
+      { k: 'inicio', l: 'Data de início' }, { k: 'fim', l: 'Data de conclusão' }, { k: 'multa', l: 'Penalização diária por atraso (€)' }, { k: 'materiais', l: 'Materiais fornecidos por', t: 'select', o: ['o empreiteiro', 'o dono da obra'] }, LOC]),
+    gerar: function (p) {
+      var f = _linhas(p.faseamento);
+      return contrato(p, 'CONTRATO DE EMPREITADA', [['d_', 'Dono da Obra'], ['e_', 'Empreiteiro']], 'É celebrado o presente contrato de empreitada (art. 1207.º do Código Civil), que se rege pelas cláusulas seguintes:', [
+        ['Objeto', 'O Empreiteiro obriga-se a executar a seguinte obra: ' + _v(p.obra, 'DESCRIÇÃO DA OBRA E LOCAL') + ', de acordo com o caderno de encargos e o orçamento anexos, que fazem parte integrante deste contrato.'],
+        ['Materiais', 'Os materiais são fornecidos por ' + (p.materiais || 'o empreiteiro') + ', devendo ser de boa qualidade e conformes ao caderno de encargos.'],
+        ['Preço', 'O preço global é de ' + _euros(p.preco) + ', pago ' + (f.length ? 'nos seguintes termos: ' + f.join('; ') : 'na aceitação da obra (art. 1211.º do CC)') + '.'],
+        ['Prazo', 'A obra inicia-se em ' + _v(p.inicio, 'DATA') + ' e deve estar concluída até ' + _v(p.fim, 'DATA') + '. Por cada dia de atraso imputável ao Empreiteiro, este paga ' + _euros(p.multa) + ', a título de cláusula penal.'],
+        ['Alterações', 'Quaisquer alterações ao plano convencionado só são admitidas por acordo escrito, que fixe o respetivo preço e o efeito no prazo.'],
+        ['Verificação e receção', 'Concluída a obra, o Dono da Obra verifica-a e comunica o resultado ao Empreiteiro no prazo de 15 dias; a falta de verificação ou comunicação vale como aceitação (art. 1218.º do CC).'],
+        ['Defeitos e garantia', 'O Empreiteiro responde pelos defeitos nos termos legais, devendo o Dono da Obra denunciá-los nos 30 dias seguintes à descoberta (art. 1220.º do CC); tratando-se de imóvel destinado a longa duração, a responsabilidade estende-se por cinco anos após a entrega (art. 1225.º do CC).'],
+        ['Seguros e segurança', 'O Empreiteiro assegura o cumprimento das normas de segurança no estaleiro e mantém seguro de acidentes de trabalho e de responsabilidade civil.']]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'doacao', nome: 'Contrato de doação (bens móveis ou dinheiro)', area: 'Contratos e sociedades',
+    desc: 'Doação por escrito de bens móveis ou de quantia em dinheiro, com eventuais encargos e dispensa de colação.',
+    base: 'Noção (art. 940.º do CC). Forma: imóveis por escritura ou documento particular autenticado; móveis sem formalidade se houver entrega, ou por escrito sem entrega (art. 947.º). Revogação por ingratidão (art. 970.º, art. 974.º e art. 976.º). Doações a descendentes estão sujeitas a colação, salvo dispensa. Imposto do selo: verificar isenções (cônjuge, descendentes e ascendentes).',
+    campos: ident('d_', 'Doador').concat(ident('t_', 'Donatário')).concat([
+      { k: 'objeto', l: 'Bem ou quantia doada' }, { k: 'valor', l: 'Valor atribuído (€)' },
+      { k: 'encargo', l: 'Encargo imposto ao donatário (se houver)' }, { k: 'colacao', l: 'Donatário é descendente: dispensar de colação (imputar na quota disponível)', t: 'check' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE DOAÇÃO', [['d_', 'Doador'], ['t_', 'Donatário']], 'É celebrado o presente contrato de doação, que se rege pelas cláusulas seguintes:', [
+        ['Objeto', 'O Doador, por pura liberalidade e diminuindo o seu próprio património, doa gratuitamente ao Donatário ' + _v(p.objeto, 'BEM OU QUANTIA') + ', a que atribuem o valor de ' + _euros(p.valor) + ' (art. 940.º do CC).'],
+        ['Aceitação e entrega', 'O Donatário aceita a doação. O bem é entregue nesta data, ou a quantia transferida para a conta indicada pelo Donatário (art. 947.º, n.º 2, do CC).'],
+        (p.encargo || '').trim() ? ['Encargo', 'A doação é feita com o seguinte encargo, que o Donatário aceita cumprir: ' + p.encargo.trim() + '.'] : null,
+        p.colacao ? ['Dispensa de colação', 'O Doador dispensa a presente doação de colação, devendo o seu valor ser imputado na quota disponível.'] : null,
+        ['Imposto', 'O Donatário promoverá o cumprimento das obrigações fiscais relativas à doação, incluindo a participação para efeitos de imposto do selo, quando devida.']]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'comodato', nome: 'Contrato de comodato', area: 'Contratos e sociedades',
+    desc: 'Empréstimo gratuito de uma coisa (casa, equipamento, veículo), com fim, prazo e restituição.',
+    base: 'Noção: contrato gratuito com obrigação de restituir (art. 1129.º do CC). Obrigações do comodatário: guardar e conservar, não aplicar a fim diverso, não emprestar a terceiro sem autorização, avisar de vícios ou perigos, restituir (art. 1135.º). Restituição: no fim do uso determinado ou quando exigida, se não houver prazo nem uso (art. 1137.º).',
+    campos: ident('c_', 'Comodante').concat(ident('t_', 'Comodatário')).concat([
+      { k: 'coisa', l: 'Coisa emprestada (descrição)' }, { k: 'fim', l: 'Uso a que se destina' }, { k: 'prazo', l: 'Prazo do empréstimo (ou deixar em branco)' },
+      { k: 'despesas', l: 'Despesas correntes a cargo de', t: 'select', o: ['o comodatário', 'o comodante'] }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE COMODATO', [['c_', 'Comodante'], ['t_', 'Comodatário']], 'É celebrado o presente contrato de comodato (art. 1129.º do Código Civil), que se rege pelas cláusulas seguintes:', [
+        ['Objeto', 'O Comodante empresta gratuitamente ao Comodatário ' + _v(p.coisa, 'COISA EMPRESTADA') + ', para que este se sirva dela com a obrigação de a restituir.'],
+        ['Fim', 'A coisa destina-se exclusivamente a ' + _v(p.fim, 'USO') + ', não podendo ser aplicada a fim diverso (art. 1135.º, al. c), do CC).'],
+        ['Prazo e restituição', (p.prazo || '').trim() ? 'O empréstimo vigora pelo prazo de ' + p.prazo.trim() + ', findo o qual a coisa é restituída no estado em que foi recebida, salvo o desgaste do uso normal.' : 'Não sendo fixado prazo, o Comodatário restitui a coisa logo que o uso termine ou que o Comodante a exija (art. 1137.º do CC).'],
+        ['Obrigações do Comodatário', 'O Comodatário obriga-se a guardar e conservar a coisa, a facultar o seu exame, a não a emprestar a terceiros sem autorização escrita e a avisar de imediato o Comodante de qualquer vício ou perigo (art. 1135.º do CC).'],
+        ['Despesas', 'As despesas correntes de utilização e conservação ordinária ficam a cargo de ' + (p.despesas || 'o comodatário') + '.']]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'pacto_social', nome: 'Contrato de sociedade por quotas (pacto social)', area: 'Contratos e sociedades',
+    desc: 'Estatutos de uma sociedade por quotas com dois ou mais sócios: firma, sede, objeto, capital, gerência e cessão de quotas.',
+    base: 'Forma escrita com assinaturas reconhecidas presencialmente, salvo forma mais solene exigida pelas entradas (art. 7.º do CSC). Menções obrigatórias: sócios, tipo, firma, objeto, sede, capital, quotas e entradas (art. 9.º). Responsabilidade solidária pelas entradas e só o património social responde perante credores (art. 197.º). Capital livremente fixado (art. 201.º); valor nominal mínimo da quota: 1 € (art. 219.º, n.º 3). Registo obrigatório (art. 3.º do CRCom).',
+    campos: [{ k: 'firma', l: 'Firma (terminada em «Lda.»)' }, { k: 'sede', l: 'Sede' }, { k: 'objeto', l: 'Objeto social', t: 'area' },
+      { k: 'socios', l: 'Sócios e quotas (nome — identificação — valor da quota; um por linha)', t: 'area', ph: 'Ana Costa — CC 12345678 — 2 500 €\nRui Lopes — CC 87654321 — 2 500 €' },
+      { k: 'capital', l: 'Capital social (€)' }, { k: 'gerentes', l: 'Gerentes designados' },
+      { k: 'obrigar', l: 'Forma de obrigar', t: 'select', o: ['assinatura de um gerente', 'assinatura de dois gerentes'] },
+      { k: 'consent', l: 'Cessão de quotas a estranhos depende do consentimento da sociedade', t: 'check' }, LOC],
+    gerar: function (p) {
+      var s = _linhas(p.socios), out = ['CONTRATO DE SOCIEDADE POR QUOTAS', '', 'Entre os sócios abaixo identificados é constituída uma sociedade comercial por quotas, que se rege pelos seguintes estatutos:', '',
+        'Artigo 1.º (Firma e sede)', 'A sociedade adota a firma «' + _v(p.firma, 'FIRMA, LDA.') + '» e tem sede em ' + _v(p.sede, 'SEDE') + '. A gerência pode deslocar a sede dentro do mesmo concelho ou para concelho limítrofe.', '',
+        'Artigo 2.º (Objeto)', 'A sociedade tem por objeto ' + _v(p.objeto, 'OBJETO SOCIAL') + '.', '',
+        'Artigo 3.º (Capital)', 'O capital social, integralmente subscrito, é de ' + _euros(p.capital) + ', dividido nas seguintes quotas:'];
+      (s.length ? s : ['[SÓCIO — IDENTIFICAÇÃO — VALOR DA QUOTA (MÍNIMO 1 €)]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('As entradas são realizadas em dinheiro, até ao final do primeiro exercício económico, declarando os sócios, sob sua responsabilidade, o cumprimento dessa obrigação.', '',
+        'Artigo 4.º (Gerência)', 'A gerência, remunerada ou não conforme deliberação dos sócios, fica a cargo de ' + _v(p.gerentes, 'GERENTE(S)') + '. A sociedade obriga-se com a ' + (p.obrigar || 'assinatura de um gerente') + '.', '',
+        'Artigo 5.º (Cessão de quotas)', p.consent ? 'A cessão de quotas a terceiros depende do consentimento da sociedade; entre sócios, é livre.' : 'A cessão de quotas é livre entre sócios e, quanto a terceiros, os restantes sócios gozam de direito de preferência.', '',
+        'Artigo 6.º (Lucros)', 'Os lucros distribuíveis têm o destino que for deliberado em assembleia geral, nos termos da lei.', '',
+        'Nota: o contrato é celebrado por escrito com reconhecimento presencial das assinaturas, ou nos serviços de registo («Empresa na Hora»), e o registo comercial é obrigatório (art. 7.º do CSC; art. 3.º do CRCom).');
+      return assinar(p, out, (s.length ? s : ['Sócio A', 'Sócio B']).map(function (x) { return 'O(A) Sócio(a) ' + x.split('—')[0].trim() + ','; }));
+    }
+  });
+
+  MINUTAS.push({
+    id: 'confissao_divida', nome: 'Confissão de dívida e acordo de pagamento em prestações', area: 'Contratos e sociedades',
+    desc: 'Reconhecimento de dívida com plano de prestações, vencimento antecipado e possibilidade de título executivo.',
+    base: 'Reconhecimento de dívida: dispensa o credor de provar a relação fundamental, que se presume, devendo constar de documento escrito (art. 458.º do CC). Falta de uma prestação: vencimento de todas (art. 781.º do CC). Autenticado ou exarado por notário, o documento é título executivo (art. 703.º do CPC (n.º 1, al. b))).',
+    campos: ident('d_', 'Devedor').concat(ident('c_', 'Credor')).concat([
+      { k: 'origem', l: 'Origem da dívida', ph: 'fornecimento de materiais de construção em 2026' }, { k: 'valor', l: 'Valor total reconhecido (€)' },
+      { k: 'n', l: 'Número de prestações' }, { k: 'prest', l: 'Valor de cada prestação (€)' }, { k: 'dia', l: 'Dia de pagamento mensal e primeira prestação' },
+      { k: 'iban', l: 'IBAN do credor' }, { k: 'juros', l: 'Juros convencionados (taxa) ou «sem juros»' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONFISSÃO DE DÍVIDA E ACORDO DE PAGAMENTO', [['d_', 'Devedor'], ['c_', 'Credor']], 'É celebrado o presente acordo, que se rege pelas cláusulas seguintes:', [
+        ['Reconhecimento', 'O Devedor reconhece dever ao Credor a quantia de ' + _euros(p.valor) + ', proveniente de ' + _v(p.origem, 'ORIGEM DA DÍVIDA') + ' (art. 458.º do CC).'],
+        ['Plano de pagamento', 'A dívida é paga em ' + _v(p.n, 'N.º') + ' prestações mensais e sucessivas de ' + _euros(p.prest) + ', vencendo-se a primeira em ' + _v(p.dia, 'DATA') + ' e as restantes no mesmo dia dos meses seguintes, por transferência para o IBAN ' + _v(p.iban, 'IBAN') + '.'],
+        ['Juros', 'Sobre as prestações vencem-se juros à taxa de ' + _v(p.juros, 'TAXA OU «SEM JUROS»') + '; em caso de mora, juros à taxa legal.'],
+        ['Vencimento antecipado', 'A falta de pagamento de qualquer prestação importa o vencimento imediato de todas as restantes (art. 781.º do CC), podendo o Credor exigir o valor em dívida de uma só vez.'],
+        ['Força executiva', 'As partes declaram que pretendem autenticar este documento, para que constitua título executivo (art. 703.º do CPC (n.º 1, al. b))).'],
+        ['Pagamento antecipado', 'O Devedor pode, a todo o tempo, antecipar o pagamento total ou parcial da dívida.']]);
+    }
+  });
+
+  /* ===================== CARTAS E COMUNICAÇÕES ===================== */
+  MINUTAS.push({
+    id: 'oposicao_renovacao', nome: 'Oposição à renovação do arrendamento', area: 'Cartas e comunicações',
+    desc: 'Comunicação do senhorio ou do arrendatário para impedir a renovação automática de um contrato com prazo certo.',
+    base: 'Senhorio: antecedência de 240, 120, 60 dias ou um terço do prazo, conforme a duração do contrato ou da renovação (art. 1097.º do CC, n.º 1); a oposição à primeira renovação só produz efeitos 3 anos após a celebração, salvo necessidade de habitação própria ou de descendente em 1.º grau (n.os 3 e 4). Arrendatário: 120, 90, 60 dias ou um terço do prazo (art. 1098.º, n.º 1); denúncia a todo o tempo após um terço do prazo (n.º 3). A antecedência conta-se até ao termo do contrato ou da renovação.',
+    campos: [{ k: 'quem', l: 'Quem se opõe', t: 'select', o: ['senhorio', 'arrendatário'] }, { k: 'dest', l: 'Destinatário — nome' }, { k: 'd_morada', l: 'Destinatário — morada' }, { k: 'rem', l: 'Remetente — nome' },
+      { k: 'locado', l: 'Locado (morada)' }, { k: 'inicio', l: 'Data de início do contrato' },
+      { k: 'duracao', l: 'Duração do contrato ou da renovação em curso', t: 'select', o: ['6 anos ou mais', '1 ano ou mais e menos de 6', '6 meses ou mais e menos de 1 ano', 'menos de 6 meses'] },
+      { k: 'termo', l: 'Data do termo do contrato ou da renovação' }, LOC],
+    gerar: function (p) {
+      var sen = !/arrendat/.test(p.quem || ''), dur = p.duracao || '1 ano ou mais e menos de 6', ix = ['6 anos ou mais', '1 ano ou mais e menos de 6', '6 meses ou mais e menos de 1 ano', 'menos de 6 meses'].indexOf(dur);
+      var ant = (sen ? ['240 dias', '120 dias', '60 dias', 'um terço do prazo'] : ['120 dias', '90 dias', '60 dias', 'um terço do prazo'])[ix < 0 ? 1 : ix];
+      var corpo = ['Na qualidade de ' + (sen ? 'senhorio' : 'arrendatário(a)') + ' do imóvel sito em ' + _v(p.locado, 'MORADA DO LOCADO') + ', objeto do contrato de arrendamento iniciado em ' + _v(p.inicio, 'DATA') + ', venho comunicar a V. Ex.ª a minha oposição à sua renovação, nos termos do artigo ' + (sen ? '1097.º' : '1098.º') + ' do Código Civil.', '',
+        'O contrato cessará, assim, no termo do prazo em curso, em ' + _v(p.termo, 'DATA DO TERMO') + ', sendo observada a antecedência mínima legal de ' + ant + '.', ''];
+      if (sen) corpo.push('Tratando-se da primeira renovação, a oposição só produz efeitos decorridos três anos sobre a celebração do contrato, salvo necessidade de habitação do senhorio ou de descendente em 1.º grau (art. 1097.º, n.os 3 e 4, do CC).', '', 'Solicito a entrega do locado livre de pessoas e bens, no estado em que foi recebido, na data indicada, bem como das respetivas chaves.');
+      else corpo.push('Comprometo-me a entregar o locado livre de pessoas e bens, e as respetivas chaves, na data indicada, solicitando a restituição da caução prestada, deduzida do que for legitimamente devido.');
+      return carta(p.dest, p.d_morada, 'Oposição à renovação do contrato de arrendamento', corpo, p, 'O(A) ' + (sen ? 'Senhorio' : 'Arrendatário(a)') + ', ' + _v(p.rem, 'NOME') + ',');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'denuncia_defeitos_obra', nome: 'Denúncia de defeitos da obra ao empreiteiro', area: 'Cartas e comunicações',
+    desc: 'Carta do dono da obra a denunciar defeitos e a exigir a sua eliminação, preservando os direitos legais.',
+    base: 'Denúncia nos 30 dias seguintes à descoberta, sob pena de caducidade; o reconhecimento pelo empreiteiro equivale à denúncia (art. 1220.º do CC). Eliminação dos defeitos ou nova construção (art. 1221.º); redução do preço ou resolução (art. 1222.º). Caducidade: um ano após a recusa ou aceitação com reserva, ou após a denúncia se o defeito era desconhecido, com limite de 2 anos desde a entrega (art. 1224.º). Imóveis de longa duração: 5 anos, denúncia em 1 ano e pedido no ano seguinte (art. 1225.º).',
+    prazo: { d: 30, tipo: 'subst', ev: 'Data da descoberta dos defeitos', base: 'art. 1220.º, n.º 1, do CC', nota: 'Em imóveis de longa duração, o prazo de denúncia é de um ano (art. 1225.º, n.º 2, do CC).' },
+    campos: [{ k: 'empreiteiro', l: 'Empreiteiro' }, { k: 'e_morada', l: 'Morada do empreiteiro' }, { k: 'dono', l: 'Dono da obra — nome' },
+      { k: 'obra', l: 'Obra, contrato e data de entrega' }, { k: 'defeitos', l: 'Defeitos (um por linha)', t: 'area' }, { k: 'descoberta', l: 'Data da descoberta' },
+      { k: 'imovel', l: 'Trata-se de edifício destinado a longa duração', t: 'check' }, { k: 'prazoel', l: 'Prazo para eliminar os defeitos (dias)' }, LOC],
+    gerar: function (p) {
+      var d = _linhas(p.defeitos), corpo = ['Na qualidade de dono(a) da obra ' + _v(p.obra, 'OBRA, CONTRATO E DATA DE ENTREGA') + ', venho denunciar os seguintes defeitos, descobertos em ' + _v(p.descoberta, 'DATA') + ':', ''];
+      (d.length ? d : ['[DESCRIÇÃO DE CADA DEFEITO E LOCAL]']).forEach(function (x, i) { corpo.push((i + 1) + '. ' + x); });
+      corpo.push('', 'A presente denúncia é feita dentro do prazo legal (' + (p.imovel ? 'art. 1225.º, n.º 2, do CC' : 'art. 1220.º, n.º 1, do CC') + ').', '', 'Exijo a eliminação dos defeitos, a expensas de V. Ex.ª, no prazo de ' + _v(p.prazoel, '30') + ' dias (art. 1221.º do CC). Na falta de eliminação, reservo-me o direito de pedir que o preço seja reduzido ou que o contrato seja resolvido, além da indemnização pelos danos sofridos (art. 1222.º do CC), bem como de recorrer às vias judiciais.', '', 'Solicito que me indique, com a brevidade possível, data para a vistoria dos defeitos.');
+      return carta(p.empreiteiro, p.e_morada, 'Denúncia de defeitos da obra', corpo, p, 'O(A) Dono(a) da Obra, ' + _v(p.dono, 'NOME') + ',');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'notif_avulsa', nome: 'Requerimento de notificação judicial avulsa', area: 'Cartas e comunicações',
+    desc: 'Pedido ao tribunal para notificar alguém de uma declaração, com prova segura da receção.',
+    base: 'Depende de despacho prévio; feita por agente de execução ou funcionário de justiça, na própria pessoa do notificando, entregando o duplicado e os documentos; lavra-se certidão assinada pelo notificado (art. 256.º do CPC). Não admite oposição; os direitos exercem-se nas ações próprias; do indeferimento cabe recurso até à Relação (art. 257.º do CPC).',
+    campos: [T].concat(ident('a_', 'Requerente')).concat(ident('r_', 'Notificando')).concat([
+      { k: 'declaracao', l: 'Declaração a notificar (texto)', t: 'area', ph: 'que resolve o contrato de … com fundamento em …' },
+      { k: 'ae', l: 'Agente de execução designado (se houver)' }, { k: 'docs', l: 'Documentos a entregar com a notificação (um por linha)', t: 'area' }, LOC]),
+    gerar: function (p) {
+      var out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem, nos termos dos artigos 256.º e 257.º do Código de Processo Civil, requerer a', '', 'NOTIFICAÇÃO JUDICIAL AVULSA', '', 'de ' + _ident(p, 'r_') + ',', '', 'para que fique ciente do seguinte:', '', _v(p.declaracao, 'DECLARAÇÃO A NOTIFICAR'), '',
+        'Requer que a notificação seja efetuada na própria pessoa do notificando, ' + ((p.ae || '').trim() ? 'pelo agente de execução ' + p.ae.trim() : 'por agente de execução ou funcionário de justiça') + ', com entrega do duplicado deste requerimento e dos documentos que o acompanham, e que, lavrada a certidão, lhe sejam entregues o requerimento e a certidão (art. 256.º do CPC).', '']);
+      var d = _linhas(p.docs); out.push('Junta: duplicado' + (d.length ? '; ' + d.join('; ') : '') + '; comprovativo do pagamento da taxa de justiça.');
+      return fecho(p, out);
+    }
+  });
+
+  /* ===================== INSOLVÊNCIA ===================== */
+  MINUTAS.push({
+    id: 'apresentacao_insolv', nome: 'Apresentação à insolvência de pessoa singular, com exoneração do passivo', area: 'Insolvência',
+    desc: 'Petição do próprio devedor (não empresário) a requerer a declaração de insolvência e a exoneração do passivo restante.',
+    base: 'Situação de insolvência: impossibilidade de cumprir as obrigações vencidas (art. 3.º do CIRE). A pessoa singular não titular de empresa não tem o dever de apresentação (art. 18.º, n.º 2, al. b)). Petição: factos, pedido e indicação se a insolvência é atual ou iminente e se pretende a exoneração (art. 23.º); documentos obrigatórios, incluindo a lista de credores (art. 24.º). Exoneração dos créditos não pagos no processo ou nos 3 anos seguintes ao encerramento (art. 235.º); pedido no requerimento de apresentação (art. 236.º); cessão do rendimento disponível a fiduciário durante 3 anos (art. 239.º).',
+    campos: [T].concat(ident('a_', 'Requerente (devedor)')).concat([
+      { k: 'situacao', l: 'Situação', t: 'select', o: ['insolvência atual', 'insolvência iminente'] },
+      { k: 'causas', l: 'Causas da insolvência (um por linha)', t: 'area', ph: 'Desemprego desde 2025\nCrédito à habitação e dois créditos pessoais' },
+      { k: 'rendimentos', l: 'Rendimentos e encargos mensais do agregado', t: 'area' },
+      { k: 'passivo', l: 'Passivo total (€)' }, { k: 'ativo', l: 'Bens (descrição e valor; um por linha)', t: 'area' },
+      { k: 'exoneracao', l: 'Requerer a exoneração do passivo restante', t: 'check' },
+      { k: 'empresa', l: 'Explorou empresa nos últimos três anos', t: 'check' }, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, at = /atual/.test(p.situacao || 'atual'), b = _linhas(p.ativo);
+      var out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem, nos termos dos artigos 18.º, 23.º e 24.º do CIRE, apresentar-se à', '', 'INSOLVÊNCIA,', '', 'nos termos e com os fundamentos seguintes:', '']);
+      A(['O(A) Requerente é pessoa singular' + (p.empresa ? ' e explorou uma empresa nos últimos três anos' : ' e não é titular de qualquer empresa') + '.'].concat(_linhas(p.causas)).concat([
+        'Os rendimentos e encargos do agregado são os seguintes: ' + _v(p.rendimentos, 'RENDIMENTOS E ENCARGOS MENSAIS') + '.',
+        'O passivo ascende a ' + _euros(p.passivo) + ', conforme a relação de credores junta, e o património conhecido é o seguinte: ' + (b.length ? b.join('; ') : '[BENS E VALORES]') + '.',
+        'O(A) Requerente encontra-se em situação de insolvência ' + (at ? 'atual, por não conseguir pagar as dívidas já vencidas (art. 3.º do CIRE (n.º 1))' : 'iminente') + ' (art. 23.º, n.º 2, al. a), do CIRE).']), out, n);
+      if (p.exoneracao) { out.push('DA EXONERAÇÃO DO PASSIVO RESTANTE', ''); A(['O(A) Requerente pretende a exoneração do passivo restante (art. 235.º e art. 236.º, n.º 1, do CIRE), declarando que preenche os requisitos legais e que se dispõe a observar todas as condições exigidas, incluindo a cessão do rendimento disponível ao fiduciário durante os três anos subsequentes ao encerramento do processo (art. 239.º do CIRE).'], out, n); }
+      out.push('Termos em que requer que seja declarada a sua insolvência' + (p.exoneracao ? ' e admitido liminarmente o pedido de exoneração do passivo restante, proferindo-se o despacho inicial' : '') + '.', '', 'Junta: relação de credores; relação de ações e execuções pendentes; documento sobre a atividade dos últimos três anos; relação de bens; declarações de rendimentos; procuração forense (art. 24.º do CIRE).');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'reclamacao_creditos', nome: 'Reclamação de créditos em processo de insolvência', area: 'Insolvência',
+    desc: 'Requerimento dirigido ao administrador da insolvência, no prazo fixado na sentença, com natureza e garantias do crédito.',
+    base: 'Reclamação no prazo fixado na sentença (até 30 dias — art. 36.º, n.º 1, al. j), do CIRE), com proveniência, vencimento, capital e juros, condições, natureza (comum, subordinado, privilegiado ou garantido) e garantias, garantes, taxa de juro e IBAN (art. 128.º, n.º 1). Impugnação da lista de credores em 10 dias (art. 130.º). Reclamação tardia por ação: art. 146.º.',
+    prazo: { d: 30, tipo: 'proc', ev: 'Data da sentença (ver o prazo nela fixado)', base: 'art. 36.º, n.º 1, al. j), e art. 128.º do CIRE', nota: 'O prazo concreto é o fixado na sentença (até 30 dias); confirme no anúncio.' },
+    campos: [{ k: 'ai', l: 'Administrador(a) da insolvência — nome e domicílio profissional' }, { k: 'tribunal', l: 'Tribunal e processo' }, { k: 'insolvente', l: 'Insolvente' },
+      { k: 'credor', l: 'Credor — identificação completa' }, { k: 'origem', l: 'Proveniência do crédito (contrato, faturas, datas)' }, { k: 'venc', l: 'Data(s) de vencimento' },
+      { k: 'capital', l: 'Capital (€)' }, { k: 'juros', l: 'Juros vencidos até à declaração (€) e taxa' },
+      { k: 'natureza', l: 'Natureza', t: 'select', o: ['comum', 'garantido', 'privilegiado', 'subordinado'] }, { k: 'garantia', l: 'Garantia (bem e identificação registral) ou privilégio' },
+      { k: 'garantes', l: 'Garantias pessoais (fiadores, avalistas)' }, { k: 'iban', l: 'IBAN do credor' }, { k: 'docs', l: 'Documentos (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var out = ['Exmo.(a) Senhor(a) Administrador(a) da Insolvência', _v(p.ai, 'NOME E DOMICÍLIO PROFISSIONAL'), 'Processo: ' + _v(p.tribunal, 'TRIBUNAL E N.º DO PROCESSO'), 'Insolvente: ' + _v(p.insolvente, 'INSOLVENTE'), '', 'ASSUNTO: Reclamação de créditos (art. 128.º do CIRE)', '',
+        _v(p.credor, 'CREDOR') + ', vem, no prazo fixado na sentença declaratória da insolvência, reclamar o seu crédito, nos termos seguintes:', '',
+        'a) Proveniência: ' + _v(p.origem, 'ORIGEM DO CRÉDITO') + ';', 'b) Vencimento: ' + _v(p.venc, 'DATA(S)') + ';', 'c) Capital: ' + _euros(p.capital) + '; juros vencidos até à data da declaração: ' + _v(p.juros, 'VALOR E TAXA') + ';', 'd) Condições a que o crédito está sujeito: nenhumas, salvo as indicadas nos documentos juntos;',
+        'e) Natureza: ' + (p.natureza || 'comum') + ((p.garantia || '').trim() ? ', beneficiando de ' + p.garantia.trim() : '') + ';', 'f) Garantias pessoais: ' + _v(p.garantes, 'INEXISTENTES OU IDENTIFICAÇÃO DOS GARANTES') + ';', 'g) IBAN para pagamento: ' + _v(p.iban, 'IBAN') + '.', '',
+        'Requer que o crédito seja reconhecido com a natureza indicada e incluído na lista de credores reconhecidos.', ''];
+      var d = _linhas(p.docs); out.push('Junta: ' + (d.length ? d.join('; ') : 'documentos comprovativos do crédito') + '.');
+      return fecho(p, out, 'O(A) Credor(a) / O(A) Advogado(a),');
+    }
+  });
+})();
+
+/* LEXDESK — minutas profissionais, lote 6: advocacia, contraordenações, incidentes e cautelares, ações reais, penal e trabalho (modelos originais) */
+(function () {
+  if (typeof MINUTAS === 'undefined') return;
+  var A = function (l, out, n, vazio) { (l.length ? l : [vazio]).forEach(function (f) { n.v++; out.push(n.v + '.º', f, ''); }); };
+  var L = function (l, out, vazio) { if (l.length) l.forEach(function (t, i) { out.push((i + 1) + '. ' + t); }); else out.push('1. ' + (vazio || '[NOME, PROFISSÃO E MORADA]')); };
+  var fecho = function (p, out, quem) { out.push('', _v(p.local, 'LOCAL') + ', ' + _hoje() + '.', '', quem || 'O(A) Advogado(a),', '', '_______________________________'); return out.join('\n'); };
+  var cab = function (p) { var c = ['Exmo.(a) Senhor(a) Juiz(a) de Direito', _v(p.tribunal, 'TRIBUNAL E JUÍZO')]; if ((p.proc || '').trim()) c.push('Processo n.º ' + p.proc.trim()); c.push(''); return c; };
+  var T = { k: 'tribunal', l: 'Tribunal e juízo' }, P = { k: 'proc', l: 'N.º do processo' }, LOC = { k: 'local', l: 'Local' };
+  var ident = function (pre, quem) { return [{ k: pre + 'nome', l: quem + ' — nome ou firma' }, { k: pre + 'estado', l: quem + ' — estado civil (se pessoa singular)' }, { k: pre + 'prof', l: quem + ' — profissão (se pessoa singular)' }, { k: pre + 'cc', l: quem + ' — n.º de identificação civil ou de pessoa coletiva' }, { k: pre + 'nif', l: quem + ' — NIF / NIPC' }, { k: pre + 'morada', l: quem + ' — morada ou sede' }]; };
+  var parte = { k: 'parte', l: 'Parte (nome e posição: autor, réu, arguido…)' };
+  var assinar = function (p, out, quem) { out.push('', _v(p.local, 'LOCAL') + ', ' + _hoje() + '.', ''); quem.forEach(function (q) { out.push(q, '', '_______________________________', ''); }); return out.join('\n').replace(/\n+$/, ''); };
+  var prova = function (out, p) { out.push('', 'PROVA', 'Documental: a junta.', 'Testemunhal:'); L(_linhas(p.testemunhas), out); };
+  var TEST = { k: 'testemunhas', l: 'Testemunhas (uma por linha)', t: 'area' }, DOCS = { k: 'docs', l: 'Documentos (um por linha)', t: 'area' };
+  var junta = function (out, p, base) { var d = _linhas(p.docs); out.push('', 'Junta: ' + (base || 'procuração forense e comprovativo do pagamento da taxa de justiça') + (d.length ? '; ' + d.join('; ') : '') + '.'); };
+
+  /* ===================== ADVOCACIA ===================== */
+  MINUTAS.push({
+    id: 'substabelecimento', nome: 'Substabelecimento (com ou sem reserva)', area: 'Advocacia',
+    desc: 'Transferência, total ou parcial, dos poderes forenses para outro advogado, num processo ou em geral.',
+    base: 'O poder de substabelecer presume-se incluído no mandato judicial; o substabelecimento sem reserva exclui o mandatário anterior (art. 44.º do CPC, n.os 2 e 3). Substituição do procurador: só se permitida, e sem exclusão do primitivo salvo declaração em contrário (art. 264.º do CC). Falta ou irregularidade do mandato: art. 48.º do CPC.',
+    campos: [{ k: 'adv1', l: 'Advogado(a) substabelecente — nome e cédula' }, { k: 'adv2', l: 'Advogado(a) substabelecido(a) — nome, cédula e domicílio profissional' },
+      { k: 'cliente', l: 'Cliente (mandante)' }, { k: 'tipo', l: 'Modalidade', t: 'select', o: ['com reserva', 'sem reserva'] },
+      { k: 'ambito', l: 'Âmbito', t: 'select', o: ['no processo indicado', 'em todos os poderes da procuração'] }, { k: 'proc', l: 'Processo e tribunal (se for para um processo)' },
+      { k: 'especiais', l: 'Incluir os poderes especiais conferidos na procuração', t: 'check' }, LOC],
+    gerar: function (p) {
+      var sem = /sem/.test(p.tipo || ''), proc = /processo/.test(p.ambito || 'processo');
+      var out = ['SUBSTABELECIMENTO', '', _v(p.adv1, 'ADVOGADO(A) SUBSTABELECENTE E CÉDULA') + ', mandatário(a) de ' + _v(p.cliente, 'CLIENTE') + ', substabelece, ' + (sem ? 'SEM RESERVA' : 'COM RESERVA') + ', em ' + _v(p.adv2, 'ADVOGADO(A) SUBSTABELECIDO(A), CÉDULA E DOMICÍLIO') + ', os poderes que lhe foram conferidos' + (proc ? ' para o processo ' + _v(p.proc, 'N.º DO PROCESSO E TRIBUNAL') : ' pela procuração outorgada pelo(a) mandante') + (p.especiais ? ', incluindo os poderes especiais nela previstos' : '') + '.', '',
+        sem ? 'Por ser sem reserva, este substabelecimento determina a cessação da intervenção do(a) substabelecente (art. 44.º, n.º 3, do CPC).' : 'O(A) substabelecente mantém os poderes que lhe foram conferidos, podendo intervir em conjunto ou separadamente com o(a) substabelecido(a).'];
+      return assinar(p, out, ['O(A) Substabelecente,', 'Aceito: O(A) Substabelecido(a),']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'contrato_honorarios', nome: 'Contrato de honorários (convenção com o cliente)', area: 'Advocacia',
+    desc: 'Acordo escrito sobre o objeto do serviço, critério dos honorários, provisões e despesas.',
+    base: 'Mandato e presunção de onerosidade quando o mandatário atua por profissão; sem acordo, a retribuição segue as tarifas, os usos ou a equidade (art. 1157.º e art. 1158.º do CC). Os honorários devem respeitar as regras deontológicas do Estatuto da Ordem dos Advogados (critérios do tempo, dificuldade, importância do serviço e resultados; proibição da quota litis) — confirme a versão em vigor do Estatuto.',
+    campos: [{ k: 'adv', l: 'Advogado(a) — nome, cédula, domicílio profissional, NIF' }, { k: 'cli', l: 'Cliente — identificação completa' },
+      { k: 'objeto', l: 'Serviço a prestar', t: 'area' }, { k: 'modo', l: 'Critério', t: 'select', o: ['valor fixo', 'valor por hora', 'fixo por fase processual'] },
+      { k: 'valor', l: 'Valor (fixo, por hora ou por fase)' }, { k: 'provisao', l: 'Provisão inicial (€)' },
+      { k: 'despesas', l: 'Despesas (taxas de justiça, deslocações) a cargo do cliente', t: 'check' }, LOC],
+    gerar: function (p) {
+      var out = ['CONVENÇÃO DE HONORÁRIOS', '', 'Entre:', '', 'ADVOGADO(A): ' + _v(p.adv, 'IDENTIFICAÇÃO'), 'CLIENTE: ' + _v(p.cli, 'IDENTIFICAÇÃO'), '', 'é acordado o seguinte:', '',
+        '1.ª — Objeto. O(A) Advogado(a) obriga-se a prestar os seguintes serviços: ' + _v(p.objeto, 'DESCRIÇÃO DOS SERVIÇOS') + '. Serviços não incluídos serão objeto de acordo autónomo.', '',
+        '2.ª — Honorários. Os honorários são fixados por ' + (p.modo || 'valor fixo') + ': ' + _v(p.valor, 'VALOR') + ', acrescidos de IVA à taxa legal. As partes declaram que o valor atende ao tempo, à complexidade e à importância do serviço, e que não depende do resultado obtido.', '',
+        '3.ª — Provisão. O Cliente entrega, nesta data, a provisão de ' + _euros(p.provisao) + ', a deduzir na nota final de honorários e despesas.', '',
+        '4.ª — Despesas. ' + (p.despesas ? 'As taxas de justiça, custas, certidões, deslocações e outras despesas são suportadas pelo Cliente, mediante apresentação de comprovativos.' : 'As despesas estão incluídas nos honorários, salvo taxas de justiça e custas.'), '',
+        '5.ª — Informação. O(A) Advogado(a) mantém o Cliente informado sobre o andamento do assunto e entrega, no fim, nota discriminada de honorários e despesas.', '',
+        '6.ª — Cessação. Qualquer das partes pode pôr termo ao mandato, sendo devidos os honorários correspondentes aos serviços prestados até essa data.'];
+      return assinar(p, out, ['O(A) Advogado(a),', 'O(A) Cliente,']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'nota_honorarios', nome: 'Nota de honorários e despesas', area: 'Advocacia',
+    desc: 'Nota discriminada dos serviços prestados, horas, despesas, provisões recebidas e saldo.',
+    base: 'Retribuição do mandato oneroso (art. 1158.º do CC). A nota deve discriminar os serviços e as despesas, para permitir ao cliente conferi-la; em caso de divergência, pode ser pedido laudo à Ordem dos Advogados, nos termos do respetivo Estatuto.',
+    campos: [{ k: 'adv', l: 'Advogado(a) — nome, cédula, NIF' }, { k: 'cli', l: 'Cliente — nome e NIF' }, { k: 'assunto', l: 'Assunto / processo' },
+      { k: 'servicos', l: 'Serviços (descrição — horas ou valor; um por linha)', t: 'area', ph: 'Estudo do processo e reunião — 3 h\nElaboração da contestação — 8 h' },
+      { k: 'hora', l: 'Valor hora (€), se aplicável' }, { k: 'honor', l: 'Total de honorários (€, sem IVA)' },
+      { k: 'despesas', l: 'Despesas (descrição — valor; uma por linha)', t: 'area' }, { k: 'totdesp', l: 'Total de despesas (€)' }, { k: 'provisoes', l: 'Provisões recebidas (€)' }, LOC],
+    gerar: function (p) {
+      var num = function (x) { return Number(String(x || '').replace(/\./g, '').replace(',', '.')) || 0; }, h = num(p.honor), iva = Math.round(h * 23) / 100, d = num(p.totdesp), pr = num(p.provisoes), s = h + iva + d - pr;
+      var out = ['NOTA DE HONORÁRIOS E DESPESAS', '', 'Advogado(a): ' + _v(p.adv, 'IDENTIFICAÇÃO'), 'Cliente: ' + _v(p.cli, 'IDENTIFICAÇÃO'), 'Assunto: ' + _v(p.assunto, 'ASSUNTO OU PROCESSO'), '', 'I — SERVIÇOS PRESTADOS'];
+      var sv = _linhas(p.servicos); (sv.length ? sv : ['[DESCRIÇÃO DE CADA SERVIÇO, DATA E TEMPO]']).forEach(function (x) { out.push('— ' + x); });
+      if ((p.hora || '').trim()) out.push('Valor hora: ' + _euros(p.hora));
+      out.push('', 'II — DESPESAS'); var dl = _linhas(p.despesas); (dl.length ? dl : ['[DESPESA — VALOR]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'III — RESUMO', 'Honorários: ' + (h ? _euros(String(h).replace('.', ',')) : '[VALOR]'), 'IVA (23 %): ' + (h ? _euros(String(iva).replace('.', ',')) : '[VALOR]'), 'Despesas: ' + (d ? _euros(String(d).replace('.', ',')) : '[VALOR]'), 'Provisões recebidas: ' + (pr ? '−' + _euros(String(pr).replace('.', ',')) : '0,00 €'), 'SALDO A PAGAR: ' + (h || d ? _euros(String(Math.round(s * 100) / 100).replace('.', ',')) : '[SALDO]'), '', 'Nota: confirme a taxa de IVA aplicável. Os valores de despesas não sujeitas a IVA devem ser indicados separadamente.');
+      return assinar(p, out, ['O(A) Advogado(a),']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'req_juncao', nome: 'Requerimento de junção de procuração ou documentos', area: 'Advocacia',
+    desc: 'Requerimento simples para juntar procuração, substabelecimento ou documentos ao processo, com a justificação do momento.',
+    base: 'Documentos: devem ser juntos com o articulado; mais tarde, com multa, enquanto faltarem pelo menos 20 dias para o julgamento, salvo prova de impossibilidade; após esse limite, só os que não puderam ser apresentados antes ou se tornaram necessários por ocorrência posterior (art. 423.º do CPC). Falta ou irregularidade da procuração: suprimento no prazo fixado pelo juiz, com ratificação do processado (art. 48.º do CPC).',
+    campos: [T, P, parte, { k: 'oque', l: 'O que se junta', t: 'select', o: ['procuração forense (e ratificação do processado)', 'substabelecimento', 'documentos'] },
+      { k: 'lista', l: 'Documentos (um por linha)', t: 'area' },
+      { k: 'momento', l: 'Momento da junção de documentos', t: 'select', o: ['com o articulado', 'até 20 dias antes da audiência final', 'depois desse limite (superveniência ou impossibilidade)'] },
+      { k: 'justif', l: 'Justificação (impossibilidade anterior ou facto superveniente)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var o = p.oque || 'documentos', out = cab(p);
+      if (/procura/.test(o)) out.push(_v(p.parte, 'PARTE') + ', nos autos à margem identificados, vem juntar procuração forense a favor do(a) signatário(a), ratificando todo o processado (art. 48.º, n.º 2, do CPC).');
+      else if (/substabelecimento/.test(o)) out.push(_v(p.parte, 'PARTE') + ', nos autos à margem identificados, vem juntar o substabelecimento que se anexa, requerendo que as notificações passem a ser feitas também (ou apenas, se sem reserva) ao(à) mandatário(a) substabelecido(a).');
+      else {
+        var m = p.momento || 'até 20 dias antes da audiência final', l = _linhas(p.lista);
+        out.push(_v(p.parte, 'PARTE') + ', nos autos à margem identificados, vem requerer a junção dos seguintes documentos:', '');
+        (l.length ? l : ['[DOCUMENTO E FACTO QUE PROVA]']).forEach(function (x, i) { out.push('Documento n.º ' + (i + 1) + ': ' + x); });
+        out.push('');
+        if (/limite/.test(m)) out.push('A junção é admissível após o limite legal porque ' + _v(p.justif, 'IMPOSSIBILIDADE ANTERIOR OU OCORRÊNCIA POSTERIOR') + ' (art. 423.º, n.º 3, do CPC).');
+        else if (/20 dias/.test(m)) out.push((p.justif || '').trim() ? 'Os documentos não puderam ser juntos com o articulado porque ' + p.justif.trim() + ', pelo que não é devida multa (art. 423.º, n.º 2, do CPC).' : 'A junção é feita até 20 dias antes da audiência final, nos termos do art. 423.º, n.º 2, do CPC.');
+        else out.push('Os documentos destinam-se a provar os factos alegados no articulado com que são apresentados (art. 423.º, n.º 1, do CPC).');
+        out.push('', 'Requer a notificação da parte contrária.');
+      }
+      return fecho(p, out);
+    }
+  });
+
+  /* ===================== CONTRAORDENAÇÕES ===================== */
+  MINUTAS.push({
+    id: 'defesa_co', nome: 'Defesa escrita em processo de contraordenação', area: 'Contraordenações',
+    desc: 'Pronúncia do arguido perante a autoridade administrativa antes de lhe ser aplicada coima (trânsito, ambiente, laboral, consumo…).',
+    base: 'Direito de audição e defesa: não pode ser aplicada coima ou sanção acessória sem que o arguido possa pronunciar-se, em prazo razoável, sobre a contraordenação e as sanções (art. 50.º do RGCO). O prazo concreto é o indicado na notificação (em regra 10 a 20 dias úteis, conforme o regime setorial, por exemplo o Código da Estrada). Confirme sempre o regime especial aplicável.',
+    campos: [{ k: 'entidade', l: 'Autoridade administrativa', ph: 'Autoridade Nacional de Segurança Rodoviária' }, { k: 'auto', l: 'N.º do auto / processo' }, { k: 'arg', l: 'Arguido — identificação completa' },
+      { k: 'infracao', l: 'Infração imputada e norma' }, { k: 'factos', l: 'Versão dos factos (um por linha)', t: 'area' },
+      { k: 'nulidades', l: 'Vícios do auto ou da notificação (um por linha)', t: 'area', ph: 'O auto não indica o aparelho de medição nem a sua verificação metrológica' },
+      { k: 'pedido', l: 'Pedido', t: 'select', o: ['arquivamento', 'admoestação', 'coima pelo mínimo e dispensa da sanção acessória'] },
+      TEST, DOCS, LOC],
+    gerar: function (p) {
+      var n = { v: 0 }, nul = _linhas(p.nulidades), out = ['Exmo.(a) Senhor(a)', _v(p.entidade, 'AUTORIDADE ADMINISTRATIVA'), 'Processo / auto n.º ' + _v(p.auto, 'N.º'), '', _v(p.arg, 'ARGUIDO') + ', notificado(a) para exercer o direito de audição e defesa, vem, ao abrigo do artigo 50.º do RGCO, apresentar a sua', '', 'DEFESA', '', 'nos termos seguintes:', ''];
+      A(['Ao arguido é imputada a seguinte infração: ' + _v(p.infracao, 'INFRAÇÃO E NORMA') + '.'], out, n);
+      if (nul.length) { out.push('I — DOS VÍCIOS DO PROCESSO', ''); A(nul, out, n); }
+      out.push((nul.length ? 'II' : 'I') + ' — DOS FACTOS', ''); A(_linhas(p.factos), out, n, '[VERSÃO DO ARGUIDO, COM AS PROVAS]');
+      var pd = p.pedido || 'arquivamento';
+      out.push('Termos em que requer ' + (/arquiv/.test(pd) ? 'o arquivamento do processo' : /admoesta/.test(pd) ? 'que, a ser considerada provada a infração, seja proferida apenas admoestação, atenta a reduzida gravidade e a culpa diminuta' : 'que, a ser aplicada sanção, a coima seja fixada pelo mínimo legal e o arguido dispensado da sanção acessória, ou esta suspensa na sua execução') + ', e que sejam inquiridas as testemunhas indicadas.');
+      prova(out, p); junta(out, p, 'documentos de identificação e de prova');
+      return fecho(p, out, 'O(A) Arguido(a) / O(A) Advogado(a),');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'impugnacao_co', nome: 'Impugnação judicial de decisão de contraordenação', area: 'Contraordenações',
+    desc: 'Recurso para o tribunal da decisão que aplicou coima, com alegações e conclusões.',
+    base: 'A decisão que aplica coima é impugnável judicialmente, pelo arguido ou defensor, por escrito, com alegações e conclusões, entregue à entidade que decidiu, dentro de 20 dias desde que o arguido teve conhecimento da decisão (art. 59.º do RGCO). O prazo suspende-se aos sábados, domingos e feriados (art. 60.º). Tribunal do lugar da infração (art. 61.º). A autoridade pode revogar a decisão até enviar os autos ao MP, cuja apresentação ao juiz vale como acusação (art. 62.º). Decisão por despacho ou após audiência (art. 64.º).',
+    prazo: { d: 20, tipo: 'uteis', ev: 'Data em que o arguido teve conhecimento da decisão', base: 'art. 59.º, n.º 3, e art. 60.º do RGCO', nota: 'Excluem-se sábados, domingos e feriados; regimes especiais podem ter regras próprias.' },
+    campos: [{ k: 'tribunal', l: 'Tribunal competente (lugar da infração)' }, { k: 'entidade', l: 'Autoridade que aplicou a coima' }, { k: 'proc', l: 'N.º do processo de contraordenação' }, { k: 'arg', l: 'Arguido — identificação' },
+      { k: 'decisao', l: 'Decisão impugnada (data, coima e sanção acessória)' }, { k: 'conhec', l: 'Data do conhecimento da decisão' },
+      { k: 'fund', l: 'Fundamentos (um por linha)', t: 'area', ph: 'Nulidade da decisão por falta de fundamentação\nPrescrição do procedimento\nErro na apreciação da prova' },
+      { k: 'conclusoes', l: 'Conclusões (uma por linha; se vazio, geradas a partir dos fundamentos)', t: 'area' },
+      { k: 'audiencia', l: 'Opor-se à decisão por simples despacho (pretende audiência)', t: 'check' }, TEST, DOCS, LOC],
+    gerar: function (p) {
+      var n = { v: 0 }, f = _linhas(p.fund), c = _linhas(p.conclusoes);
+      var out = ['Exmo.(a) Senhor(a) Juiz(a) de Direito', _v(p.tribunal, 'TRIBUNAL'), '(por intermédio de ' + _v(p.entidade, 'AUTORIDADE ADMINISTRATIVA') + ', processo n.º ' + _v(p.proc, 'N.º') + ')', '', _v(p.arg, 'ARGUIDO') + ', notificado(a) da ' + _v(p.decisao, 'DECISÃO, COIMA E SANÇÃO ACESSÓRIA') + ', de que teve conhecimento em ' + _v(p.conhec, 'DATA') + ', vem, ao abrigo dos artigos 59.º e seguintes do RGCO, interpor', '', 'RECURSO DE IMPUGNAÇÃO JUDICIAL', '', 'o que faz com as seguintes', '', 'ALEGAÇÕES', ''];
+      A(['O recurso é tempestivo, por apresentado no prazo de 20 dias, contado com suspensão aos sábados, domingos e feriados (art. 59.º, n.º 3, e art. 60.º do RGCO).'].concat(f), out, n, '[FUNDAMENTOS DE FACTO E DE DIREITO]');
+      out.push('CONCLUSÕES', ''); (c.length ? c : f.length ? f.map(function (x) { return x.replace(/\.$/, '') + '.'; }) : ['[SÍNTESE DOS FUNDAMENTOS]']).forEach(function (x, i) { out.push(String.fromCharCode(65 + (i % 26)) + ') ' + x); });
+      out.push('', 'Termos em que deve o recurso ser julgado procedente, revogando-se a decisão impugnada e absolvendo-se o(a) arguido(a) ou, subsidiariamente, reduzindo-se a coima ao mínimo e dispensando-se ou suspendendo-se a sanção acessória.', '');
+      if (p.audiencia) out.push('O(A) arguido(a) opõe-se a que a decisão seja proferida por simples despacho, requerendo a realização de audiência de julgamento (art. 64.º, n.º 2, do RGCO).', '');
+      prova(out, p); junta(out, p, 'procuração forense e cópia da decisão impugnada');
+      return fecho(p, out);
+    }
+  });
+
+  /* ===================== PROCESSO CIVIL: INCIDENTES E CAUTELARES ===================== */
+  MINUTAS.push({
+    id: 'nulidade_sentenca', nome: 'Arguição de nulidade e pedido de reforma da sentença', area: 'Processo Civil',
+    desc: 'Requerimento ao juiz que proferiu a sentença, quando esta não admite recurso ordinário, ou reforma quanto a custas.',
+    base: 'Nulidades da sentença: falta de assinatura, de fundamentação, oposição entre fundamentos e decisão ou ininteligibilidade, omissão ou excesso de pronúncia, condenação além do pedido (art. 615.º do CPC, n.º 1). As das als. b) a e) só se arguem perante o juiz se a sentença não admitir recurso ordinário; caso contrário, invocam-se no recurso (n.º 4). Reforma quanto a custas e multa e, não cabendo recurso, por lapso manifesto na norma, na qualificação ou face a prova plena (art. 616.º). Apreciação no despacho de admissão do recurso: art. 617.º. Prazo geral: 10 dias (art. 149.º).',
+    prazo: { d: 10, tipo: 'proc', ev: 'Data da notificação da sentença', base: 'art. 149.º, n.º 1, do CPC', nota: 'Se a sentença admitir recurso, as nulidades das als. b) a e) devem ser invocadas no recurso.' },
+    campos: [T, P, parte, { k: 'sentenca', l: 'Sentença (data e sentido)' },
+      { k: 'vicio', l: 'Vício', t: 'select', o: ['falta de fundamentação de facto ou de direito', 'oposição entre os fundamentos e a decisão / ininteligibilidade', 'omissão de pronúncia', 'excesso de pronúncia', 'condenação além do pedido', 'reforma quanto a custas ou multa', 'reforma por lapso manifesto (sem recurso)'] },
+      { k: 'factos', l: 'Demonstração do vício (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var v = p.vicio || 'omissão de pronúncia', ref = /reforma/.test(v), al = /fundamenta/.test(v) ? 'b)' : /oposição/.test(v) ? 'c)' : /pronúncia/.test(v) ? 'd)' : 'e)', n = { v: 0 };
+      var out = cab(p).concat([_v(p.parte, 'PARTE') + ', notificado(a) da ' + _v(p.sentenca, 'SENTENÇA') + ', vem ' + (ref ? 'requerer a sua REFORMA' : 'arguir a sua NULIDADE') + ', nos termos ' + (ref ? 'do artigo 616.º' : 'do artigo 615.º, n.º 1, alínea ' + al + ',') + ' do Código de Processo Civil, pelos fundamentos seguintes:', '']);
+      A(_linhas(p.factos).concat(ref ? [/custas/.test(v) ? 'A condenação em custas ou multa não corresponde ao decaimento ou à lei aplicável (art. 616.º, n.º 1, do CPC).' : 'Não cabendo recurso da decisão, ocorreu lapso manifesto do julgador, que impõe decisão diversa (art. 616.º, n.º 2, do CPC).'] : ['Verifica-se ' + v + ', o que determina a nulidade da sentença (art. 615.º, n.º 1, al. ' + al + ', do CPC).', 'Não admitindo a sentença recurso ordinário, a nulidade é arguida perante o tribunal que a proferiu (art. 615.º, n.º 4, do CPC).']), out, n, '[DEMONSTRAÇÃO DO VÍCIO]');
+      out.push('Termos em que requer que ' + (ref ? 'a sentença seja reformada em conformidade' : 'seja declarada a nulidade e suprida, proferindo-se nova decisão que conheça das questões em falta ou elimine o vício') + '.', '');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'prorrogacao_contest', nome: 'Pedido de prorrogação do prazo da contestação', area: 'Processo Civil',
+    desc: 'Requerimento do réu para alargar o prazo da contestação, até 30 dias, por motivo ponderoso.',
+    base: 'O juiz pode prorrogar o prazo da contestação, sem ouvir a parte contrária, até 30 dias, quando um motivo ponderoso impeça ou dificulte anormalmente a organização da defesa; o pedido não suspende o prazo em curso e é decidido em 24 horas, sem recurso (art. 569.º do CPC, n.os 5 e 6).',
+    campos: [T, P, { k: 'reu', l: 'Réu' }, { k: 'citacao', l: 'Data da citação e termo do prazo' }, { k: 'motivo', l: 'Motivo ponderoso (um por linha)', t: 'area', ph: 'A petição tem 400 artigos e 120 documentos em língua estrangeira…' }, { k: 'dias', l: 'Dias de prorrogação pedidos (máx. 30)' }, LOC],
+    gerar: function (p) {
+      var d = Math.min(30, Number(p.dias) || 30), out = cab(p).concat([_v(p.reu, 'RÉU') + ', citado(a) nos autos à margem identificados (' + _v(p.citacao, 'DATA DA CITAÇÃO E TERMO DO PRAZO') + '), vem, ao abrigo do artigo 569.º, n.º 5, do Código de Processo Civil, requerer a', '', 'PRORROGAÇÃO DO PRAZO DA CONTESTAÇÃO', '', 'pelos fundamentos seguintes:', '']);
+      var m = _linhas(p.motivo); (m.length ? m : ['[MOTIVO PONDEROSO QUE IMPEDE OU DIFICULTA ANORMALMENTE A DEFESA]']).forEach(function (x, i) { out.push((i + 1) + '.º', x, ''); });
+      out.push('Termos em que requer a prorrogação do prazo da contestação por ' + d + ' dias.', '', 'Nota: este pedido não suspende o prazo em curso (art. 569.º, n.º 6, do CPC); se não for deferido a tempo, a contestação deve ser apresentada no prazo inicial.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'desistencia_transacao', nome: 'Desistência, confissão ou transação', area: 'Processo Civil',
+    desc: 'Requerimento para pôr termo ao processo por desistência da instância ou do pedido, confissão ou acordo entre as partes.',
+    base: 'O autor pode desistir do pedido, o réu confessá-lo, e as partes transigir, em qualquer estado da instância (art. 283.º do CPC). Efeitos: art. 284.º e art. 285.º. A desistência da instância depende de aceitação do réu se feita depois da contestação; a do pedido é livre (art. 286.º). Forma: documento, termo no processo ou ata; homologação por sentença (art. 290.º).',
+    campos: [T, P, { k: 'tipo', l: 'Ato', t: 'select', o: ['transação', 'desistência do pedido', 'desistência da instância', 'confissão do pedido'] },
+      { k: 'autor', l: 'Autor' }, { k: 'reu', l: 'Réu' }, { k: 'clausulas', l: 'Termos do acordo (uma cláusula por linha)', t: 'area', ph: 'O réu paga ao autor 6 000 € em 6 prestações mensais…' },
+      { k: 'custas', l: 'Custas', t: 'select', o: ['em partes iguais, prescindindo as partes de custas de parte', 'a cargo do réu', 'a cargo do autor'] },
+      { k: 'aceita', l: 'O réu aceita a desistência da instância (se já contestou)', t: 'check' }, LOC],
+    gerar: function (p) {
+      var t = p.tipo || 'transação', out = cab(p), cl = _linhas(p.clausulas);
+      if (/transação/.test(t)) {
+        out.push(_v(p.autor, 'AUTOR') + ' e ' + _v(p.reu, 'RÉU') + ', partes nos autos à margem identificados, vêm, nos termos dos artigos 283.º, n.º 2, e 290.º do Código de Processo Civil, apresentar a seguinte', '', 'TRANSAÇÃO', '');
+        (cl.length ? cl : ['[OBRIGAÇÕES DE CADA PARTE, PRAZOS E VALORES]']).forEach(function (x, i) { out.push((i + 1) + '.ª ' + x); });
+        out.push((cl.length + 1) + '.ª As custas ficam ' + (p.custas || 'em partes iguais, prescindindo as partes de custas de parte') + '.', '', 'Requerem a homologação da transação por sentença, com a extinção da instância (art. 290.º, n.º 3, do CPC).');
+        return assinar(p, out, ['O(A) Mandatário(a) do Autor,', 'O(A) Mandatário(a) do Réu,']);
+      }
+      if (/instância/.test(t)) out.push(_v(p.autor, 'AUTOR') + ', nos autos à margem identificados, vem desistir da instância' + (p.aceita ? ', com o acordo do Réu, que subscreve igualmente este requerimento (art. 286.º, n.º 1, do CPC)' : '') + ', requerendo a homologação por sentença (art. 290.º, n.º 3, do CPC). A desistência da instância não impede a propositura de nova ação com o mesmo objeto (art. 285.º, n.º 2, do CPC).');
+      else if (/desistência do pedido/.test(t)) out.push(_v(p.autor, 'AUTOR') + ', nos autos à margem identificados, vem desistir do pedido (art. 283.º, n.º 1, e art. 286.º, n.º 2, do CPC), requerendo a homologação por sentença, com a extinção do direito que pretendia fazer valer (art. 285.º, n.º 1, do CPC). Custas: ' + (p.custas || 'a cargo do autor') + '.');
+      else out.push(_v(p.reu, 'RÉU') + ', nos autos à margem identificados, vem confessar o pedido (art. 283.º, n.º 1, do CPC), requerendo a homologação por sentença.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'habilitacao', nome: 'Incidente de habilitação de herdeiros', area: 'Processo Civil',
+    desc: 'Requerimento para que os sucessores da parte falecida passem a ocupar o seu lugar no processo.',
+    base: 'Quando uma parte morre com o processo pendente, os seus sucessores podem ser habilitados a pedido da parte sobreviva ou de qualquer sucessor, contra os demais (art. 351.º do CPC). Se a qualidade de herdeiro já estiver declarada em sentença ou habilitação notarial, a habilitação tem por base a certidão e é processada nos próprios autos (art. 353.º). A morte da parte suspende a instância (art. 269.º e art. 270.º).',
+    campos: [T, P, { k: 'req', l: 'Requerente (parte sobreviva ou sucessor)' }, { k: 'falecido', l: 'Parte falecida — nome e data do óbito' },
+      { k: 'herdeiros', l: 'Sucessores (nome, parentesco e morada; um por linha)', t: 'area' },
+      { k: 'titulo', l: 'Existe habilitação notarial ou sentença que declare os herdeiros', t: 'check' }, LOC],
+    gerar: function (p) {
+      var h = _linhas(p.herdeiros), out = cab(p).concat([_v(p.req, 'REQUERENTE') + ', nos autos à margem identificados, vem, ao abrigo do artigo 351.º do Código de Processo Civil, deduzir', '', 'INCIDENTE DE HABILITAÇÃO DE HERDEIROS', '', 'nos termos seguintes:', '', '1.º', 'Na pendência da causa faleceu ' + _v(p.falecido, 'PARTE FALECIDA E DATA DO ÓBITO') + ', conforme certidão de óbito que se junta.', '', '2.º', 'Sucederam-lhe as seguintes pessoas:']);
+      (h.length ? h : ['[NOME, PARENTESCO E MORADA]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', '3.º', p.titulo ? 'A qualidade de herdeiros encontra-se já declarada em habilitação notarial (ou sentença transitada), cuja certidão se junta, pelo que a habilitação deve ser processada nos próprios autos (art. 353.º do CPC).' : 'A qualidade de herdeiros resulta das certidões de nascimento e casamento que se juntam.', '', 'Termos em que requer que sejam os sucessores indicados julgados habilitados para, em substituição da parte falecida, prosseguirem os termos da causa, citando-se os requeridos para contestar.', '', 'Junta: certidão de óbito; ' + (p.titulo ? 'certidão da habilitação notarial ou da sentença' : 'certidões de nascimento e de casamento') + '.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'intervencao_terceiros', nome: 'Requerimento de intervenção principal provocada', area: 'Processo Civil',
+    desc: 'Chamamento de um interessado para intervir na causa, ao lado de uma das partes.',
+    base: 'Chamamento em caso de preterição de litisconsórcio necessário, de litisconsórcio voluntário pelo autor, ou por iniciativa do réu nos casos legais (art. 316.º do CPC). Momento: até ao fim dos articulados ou, pelo réu, na contestação (art. 318.º). Citação do chamado, que pode apresentar articulado próprio ou aderir aos de uma das partes (art. 319.º).',
+    campos: [T, P, parte, { k: 'chamado', l: 'Chamado — identificação completa' }, { k: 'lado', l: 'Intervém como associado de', t: 'select', o: ['requerente', 'parte contrária'] },
+      { k: 'fund', l: 'Fundamento', t: 'select', o: ['litisconsórcio necessário preterido', 'litisconsórcio voluntário (pelo autor)', 'interesse atendível do réu em chamar outros litisconsortes'] },
+      { k: 'factos', l: 'Factos que justificam o chamamento (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var n = { v: 0 }, f = p.fund || 'litisconsórcio necessário preterido';
+      var out = cab(p).concat([_v(p.parte, 'PARTE') + ', nos autos à margem identificados, vem, ao abrigo dos artigos 316.º e 318.º do Código de Processo Civil, requerer a', '', 'INTERVENÇÃO PRINCIPAL PROVOCADA', '', 'de ' + _v(p.chamado, 'CHAMADO') + ', como associado(a) da ' + (p.lado || 'requerente') + ', com os fundamentos seguintes:', '']);
+      A(_linhas(p.factos).concat(['Verifica-se ' + f + ', o que justifica o chamamento (art. 316.º, n.º ' + (/necessário/.test(f) ? '1' : /autor/.test(f) ? '2' : '3') + ', do CPC).', 'O requerimento é apresentado no momento processual próprio (art. 318.º, n.º 1, do CPC).']), out, n, '[FACTOS]');
+      out.push('Termos em que requer que, ouvida a parte contrária, seja admitida a intervenção e citado(a) o(a) chamado(a), com entrega de cópia dos articulados (art. 319.º do CPC).');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'restituicao_posse', nome: 'Restituição provisória de posse', area: 'Processo Civil',
+    desc: 'Procedimento cautelar do possuidor esbulhado com violência, decretado sem ouvir o esbulhador.',
+    base: 'O possuidor esbulhado com violência tem direito a ser restituído provisoriamente, sem audiência do esbulhador (art. 1279.º do CC). Deve alegar a posse, o esbulho e a violência; provados, o juiz ordena a restituição sem citação nem audiência (art. 377.º e art. 378.º do CPC). Sem violência, recorre-se ao procedimento cautelar comum (art. 379.º).',
+    campos: [T].concat(ident('a_', 'Requerente (possuidor)')).concat(ident('r_', 'Requerido (esbulhador)')).concat([
+      { k: 'coisa', l: 'Coisa possuída (descrição e localização)' }, { k: 'posse', l: 'Factos que constituem a posse (um por linha)', t: 'area' },
+      { k: 'esbulho', l: 'Esbulho: data e modo (um por linha)', t: 'area' }, { k: 'violencia', l: 'Violência (sobre pessoas ou coisas; um por linha)', t: 'area', ph: 'O requerido arrombou o portão e mudou a fechadura' },
+      TEST, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem requerer', '', 'RESTITUIÇÃO PROVISÓRIA DE POSSE', '', 'contra ' + _ident(p, 'r_') + ',', '', 'com os fundamentos seguintes:', '', 'I — DA POSSE', '']);
+      A(['O(A) Requerente possui ' + _v(p.coisa, 'COISA') + '.'].concat(_linhas(p.posse)), out, n);
+      out.push('II — DO ESBULHO', ''); A(_linhas(p.esbulho), out, n, '[DATA E MODO DO ESBULHO]');
+      out.push('III — DA VIOLÊNCIA', ''); A(_linhas(p.violencia), out, n, '[ATOS DE VIOLÊNCIA SOBRE PESSOAS OU COISAS]');
+      A(['Verificam-se a posse, o esbulho e a violência, pelo que o(a) Requerente tem direito a ser restituído(a) provisoriamente, sem audiência do esbulhador (art. 1279.º do CC; art. 377.º e art. 378.º do CPC).'], out, n);
+      out.push('Termos em que requer que seja ordenada a restituição provisória da posse, sem citação nem audiência do(a) Requerido(a).');
+      prova(out, p); out.push('', 'Junta: procuração forense, documentos e comprovativo da taxa de justiça.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'embargo_obra', nome: 'Embargo de obra nova', area: 'Processo Civil',
+    desc: 'Pedido para parar de imediato uma obra que lesa a propriedade, a posse ou outro direito sobre o prédio.',
+    base: 'O titular de propriedade, de outro direito real, de um direito pessoal de gozo ou da posse que seja lesado, ou ameaçado de lesão, por uma obra nova pode pedir que esta pare de imediato no prazo de 30 dias após o conhecimento; admite-se o embargo extrajudicial, por notificação verbal perante duas testemunhas, a ratificar judicialmente (art. 397.º do CPC). Embargo por entidades públicas: art. 398.º.',
+    prazo: { d: 30, tipo: 'proc', ev: 'Data do conhecimento da obra', base: 'art. 397.º, n.º 1, do CPC', nota: 'Se fizer embargo extrajudicial, deve requerer a ratificação no prazo legal.' },
+    campos: [T].concat(ident('a_', 'Requerente')).concat(ident('r_', 'Requerido (dono da obra)')).concat([
+      { k: 'direito', l: 'Direito ofendido', t: 'select', o: ['propriedade', 'servidão ou outro direito real', 'direito pessoal de gozo (arrendamento)', 'posse'] },
+      { k: 'obra', l: 'Obra nova (descrição, local, data de início)' }, { k: 'conhec', l: 'Data do conhecimento' },
+      { k: 'prejuizo', l: 'Prejuízo causado ou ameaçado (um por linha)', t: 'area' }, { k: 'extra', l: 'Já foi feito embargo extrajudicial (pedir ratificação)', t: 'check' }, TEST, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem requerer', '', p.extra ? 'A RATIFICAÇÃO JUDICIAL DO EMBARGO EXTRAJUDICIAL DE OBRA NOVA' : 'EMBARGO DE OBRA NOVA', '', 'contra ' + _ident(p, 'r_') + ',', '', 'com os fundamentos seguintes:', '']);
+      A(['O(A) Requerente é titular de ' + (p.direito || 'propriedade') + ' sobre o prédio que identifica e cuja prova junta.', 'O(A) Requerido(a) iniciou a seguinte obra: ' + _v(p.obra, 'OBRA, LOCAL E DATA') + ', de que o(a) Requerente teve conhecimento em ' + _v(p.conhec, 'DATA') + '.'].concat(_linhas(p.prejuizo)).concat(['A obra ofende o direito do(a) Requerente e causa-lhe, ou ameaça causar-lhe, prejuízo, sendo o pedido tempestivo (art. 397.º, n.º 1, do CPC).', p.extra ? 'O embargo foi feito extrajudicialmente, por notificação verbal ao dono da obra perante duas testemunhas, requerendo-se agora a sua ratificação (art. 397.º, n.º 2, do CPC).' : null]).filter(Boolean), out, n);
+      out.push('Termos em que requer que seja ' + (p.extra ? 'ratificado o embargo' : 'ordenada a suspensão imediata da obra') + ', notificando-se o(a) Requerido(a) para não a continuar.');
+      prova(out, p); out.push('', 'Junta: procuração forense, certidão predial, fotografias e comprovativo da taxa de justiça.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'arrolamento', nome: 'Arrolamento de bens', area: 'Processo Civil',
+    desc: 'Procedimento cautelar para descrever e conservar bens ou documentos em risco de extravio, ocultação ou dissipação.',
+    base: 'Receio fundado de que bens ou documentos se percam, sejam escondidos ou dissipados (art. 403.º do CPC, n.º 1); o arrolamento depende de uma ação em que importe identificar os bens ou provar a quem pertencem (n.º 2). Legitimidade: quem tenha interesse na conservação dos bens; credores só quando haja arrecadação da herança (art. 404.º). Arrolamento entre cônjuges em divórcio ou separação: regras próprias (art. 409.º).',
+    campos: [T].concat(ident('a_', 'Requerente')).concat(ident('r_', 'Requerido')).concat([
+      { k: 'acao', l: 'Ação de que depende (proposta ou a propor)', ph: 'ação de divórcio e subsequente partilha' },
+      { k: 'bens', l: 'Bens ou documentos a arrolar (um por linha)', t: 'area' }, { k: 'receio', l: 'Factos que fundamentam o justo receio (um por linha)', t: 'area' },
+      { k: 'interesse', l: 'Interesse do requerente na conservação dos bens' }, TEST, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, b = _linhas(p.bens), out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem requerer', '', 'ARROLAMENTO', '', 'contra ' + _ident(p, 'r_') + ',', '', 'como dependência da ' + _v(p.acao, 'AÇÃO PRINCIPAL') + ', com os fundamentos seguintes:', '']);
+      A(['O(A) Requerente tem interesse na conservação dos bens porque ' + _v(p.interesse, 'INTERESSE') + ' (art. 404.º, n.º 1, do CPC).'].concat(_linhas(p.receio)).concat(['Há justo receio de extravio, ocultação ou dissipação dos bens (art. 403.º, n.º 1, do CPC).']), out, n, '[FACTOS DO JUSTO RECEIO]');
+      out.push('Termos em que requer o arrolamento dos seguintes bens, com a respetiva descrição, avaliação e depósito:'); (b.length ? b : ['[BEM — LOCALIZAÇÃO — VALOR ESTIMADO]']).forEach(function (x) { out.push('— ' + x); });
+      prova(out, p); out.push('', 'Junta: procuração forense, documentos e comprovativo da taxa de justiça.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'alimentos_provisorios', nome: 'Alimentos provisórios (procedimento cautelar)', area: 'Família e sucessões',
+    desc: 'Fixação urgente de uma quantia mensal até começar a ser paga a prestação definitiva.',
+    base: 'O titular do direito a alimentos pode pedir a fixação da quantia mensal a receber a título provisório, até começar a ser paga a prestação definitiva (art. 384.º do CPC; art. 2007.º do CC). Medida: meios do obrigado e necessidade do alimentando (art. 2004.º do CC). Os provisórios recebidos não são restituídos (art. 2007.º, n.º 2, do CC).',
+    campos: [T].concat(ident('a_', 'Requerente')).concat(ident('r_', 'Requerido')).concat([
+      { k: 'relacao', l: 'Fundamento do direito a alimentos', ph: 'filha maior estudante universitária (art. 1880.º do CC)' },
+      { k: 'necess', l: 'Necessidades mensais (uma por linha)', t: 'area' }, { k: 'meios', l: 'Meios do requerido (um por linha)', t: 'area' }, { k: 'valor', l: 'Quantia mensal pedida (€)' }, TEST, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem, ao abrigo do artigo 384.º do Código de Processo Civil, requerer a fixação de', '', 'ALIMENTOS PROVISÓRIOS', '', 'contra ' + _ident(p, 'r_') + ',', '', 'nos termos seguintes:', '']);
+      A(['O direito a alimentos resulta de: ' + _v(p.relacao, 'FUNDAMENTO') + '.'].concat(_linhas(p.necess)).concat(_linhas(p.meios)).concat(['Os alimentos devem ser proporcionados aos meios do obrigado e à necessidade do alimentando (art. 2004.º do CC).']), out, n);
+      out.push('Termos em que requer que o(a) Requerido(a) seja condenado(a) a pagar, a título de alimentos provisórios, a quantia mensal de ' + _euros(p.valor) + ', até ao pagamento da primeira prestação definitiva (art. 384.º do CPC; art. 2007.º do CC).');
+      prova(out, p); out.push('', 'Junta: procuração forense, comprovativos de despesas e rendimentos.');
+      return fecho(p, out);
+    }
+  });
+
+  /* ===================== AÇÕES REAIS ===================== */
+  MINUTAS.push({
+    id: 'reivindicacao', nome: 'Ação de reivindicação', area: 'Processo Civil',
+    desc: 'Ação do proprietário para obter o reconhecimento do seu direito e a restituição da coisa.',
+    base: 'O dono pode pedir a quem possua ou detenha a coisa que lhe reconheça a propriedade e lha devolva; uma vez reconhecido o direito, a devolução só se recusa nas situações previstas na lei (art. 1311.º do CC). Presunção do registo (art. 7.º do CRPredial). Requisitos da petição: art. 552.º do CPC.',
+    campos: [T].concat(ident('a_', 'Autor (proprietário)')).concat(ident('r_', 'Réu (possuidor ou detentor)')).concat([
+      { k: 'coisa', l: 'Coisa (descrição, artigo matricial, descrição predial)' }, { k: 'aquisicao', l: 'Forma de aquisição da propriedade (um facto por linha)', t: 'area', ph: 'Compra por escritura de 2015\nPosse pública e pacífica há mais de 20 anos (usucapião)' },
+      { k: 'ocupacao', l: 'Ocupação pelo réu (factos)', t: 'area' }, { k: 'indemn', l: 'Pedir indemnização pela ocupação (€/mês)' }, { k: 'valor', l: 'Valor da causa (€)' }, TEST, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem propor', '', 'AÇÃO DECLARATIVA COM PROCESSO COMUM (REIVINDICAÇÃO)', '', 'contra ' + _ident(p, 'r_') + ',', '', 'nos termos seguintes:', '', 'I — DO DIREITO DE PROPRIEDADE', '']);
+      A(['O(A) Autor(a) é proprietário(a) de ' + _v(p.coisa, 'COISA, MATRIZ E DESCRIÇÃO PREDIAL') + ', inscrita a seu favor no registo, o que faz presumir que o direito lhe pertence (art. 7.º do CRPredial).'].concat(_linhas(p.aquisicao)), out, n);
+      out.push('II — DA OCUPAÇÃO PELO RÉU', ''); A(_linhas(p.ocupacao).concat(['O(A) Réu(Ré) detém a coisa sem qualquer título que o legitime e recusa restituí-la.']), out, n, '[FACTOS DA OCUPAÇÃO]');
+      out.push('Termos em que deve a ação ser julgada procedente e, em consequência:', 'a) Ser reconhecido o direito de propriedade do(a) Autor(a) sobre a coisa identificada;', 'b) Ser o(a) Réu(Ré) condenado(a) a restituí-la livre de pessoas e bens (art. 1311.º do CC);' + ((p.indemn || '').trim() ? '' : ''), (p.indemn || '').trim() ? 'c) Ser o(a) Réu(Ré) condenado(a) a pagar indemnização pela ocupação, à razão de ' + _euros(p.indemn) + ' por mês, desde a citação até à entrega.' : 'c) Ser o(a) Réu(Ré) condenado(a) nas custas.', '', 'Valor: ' + _euros(p.valor) + '.');
+      prova(out, p); out.push('', 'Junta: procuração forense, certidão predial, caderneta predial e comprovativo da taxa de justiça.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'acao_preferencia', nome: 'Ação de preferência', area: 'Processo Civil',
+    desc: 'Ação do preferente preterido (comproprietário ou arrendatário) para haver para si a coisa vendida.',
+    base: 'Comproprietário: primeiro lugar entre os preferentes legais na venda ou dação de quota a estranhos (art. 1409.º do CC); ação no prazo de 6 meses desde o conhecimento dos elementos essenciais, depositando o preço até 15 dias depois de a ação dar entrada (art. 1410.º). Arrendatário há mais de 2 anos: art. 1091.º, com remissão para o mesmo regime. A ação é proposta contra o alienante e o adquirente.',
+    campos: [T].concat(ident('a_', 'Autor (preferente)')).concat([
+      { k: 'vendedor', l: 'Réu alienante — identificação' }, { k: 'comprador', l: 'Réu adquirente — identificação' },
+      { k: 'qualidade', l: 'Qualidade do preferente', t: 'select', o: ['comproprietário', 'arrendatário há mais de dois anos'] },
+      { k: 'bem', l: 'Bem ou quota vendida' }, { k: 'venda', l: 'Data, forma e preço da venda' }, { k: 'conhec', l: 'Data do conhecimento dos elementos essenciais' },
+      { k: 'preco', l: 'Preço a depositar (€)' }, LOC]),
+    gerar: function (p) {
+      var n = { v: 0 }, co = /compropriet/.test(p.qualidade || 'compropriet');
+      var out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem propor', '', 'AÇÃO DE PREFERÊNCIA', '', 'contra ' + _v(p.vendedor, 'ALIENANTE') + ' e ' + _v(p.comprador, 'ADQUIRENTE') + ',', '', 'nos termos seguintes:', '']);
+      A(['O(A) Autor(a) é ' + (p.qualidade || 'comproprietário') + ' de ' + _v(p.bem, 'BEM') + '.', 'O primeiro réu vendeu ao segundo ' + _v(p.bem, 'BEM OU QUOTA') + ' em ' + _v(p.venda, 'DATA, FORMA E PREÇO') + ', sem dar ao(à) Autor(a) conhecimento do projeto de venda e das respetivas cláusulas.', co ? 'O comproprietário goza de preferência na venda a estranhos da quota de qualquer consorte (art. 1409.º do CC).' : 'O arrendatário há mais de dois anos goza de preferência na venda do local arrendado (art. 1091.º, n.º 1, al. a), do CC).', 'O(A) Autor(a) teve conhecimento dos elementos essenciais da alienação em ' + _v(p.conhec, 'DATA') + ', propondo a ação dentro de seis meses (art. 1410.º, n.º 1, do CC).', 'O(A) Autor(a) depositará o preço devido, de ' + _euros(p.preco) + ', até 15 dias depois de a ação dar entrada (art. 1410.º, n.º 1, do CC).'], out, n);
+      out.push('Termos em que deve a ação ser julgada procedente, reconhecendo-se ao(à) Autor(a) o direito de haver para si o bem vendido, substituindo-se ao adquirente na venda, com o cancelamento dos registos a favor deste.', '', 'Valor: ' + _euros(p.preco) + '.', '', 'Junta: procuração forense, certidões de registo, escritura da venda (ou requerimento para a sua junção) e comprovativo da taxa de justiça.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'divisao_coisa_comum', nome: 'Ação de divisão de coisa comum', area: 'Processo Civil',
+    desc: 'Pedido para pôr fim à compropriedade, com divisão em espécie ou, sendo indivisível, adjudicação ou venda.',
+    base: 'Ninguém é obrigado a permanecer na indivisão, salvo convenção de indivisão por prazo não superior a 5 anos (art. 1412.º do CC). O requerente pede a fixação das quotas e a divisão em substância ou, se a coisa for indivisível, a adjudicação ou venda com repartição do valor, indicando logo as provas (art. 925.º do CPC). Contestação em 30 dias (art. 926.º).',
+    campos: [T].concat(ident('a_', 'Requerente')).concat([
+      { k: 'consortes', l: 'Outros comproprietários (requeridos) — identificação, um por linha', t: 'area' },
+      { k: 'coisa', l: 'Coisa comum (descrição, matriz, registo)' }, { k: 'quotas', l: 'Quotas de cada consorte', ph: 'metade para o requerente e metade para a requerida' },
+      { k: 'divisivel', l: 'A coisa é divisível em substância', t: 'check' }, { k: 'valor', l: 'Valor da coisa (€)' }, TEST, LOC]),
+    gerar: function (p) {
+      var c = _linhas(p.consortes), out = cab(p).concat([_ident(p, 'a_') + ',', '', 'vem propor', '', 'AÇÃO DE DIVISÃO DE COISA COMUM', '', 'contra ' + (c.length ? c.join('; ') : '[OUTROS COMPROPRIETÁRIOS]') + ',', '', 'nos termos seguintes:', '', '1.º', 'Requerente e requeridos são comproprietários de ' + _v(p.coisa, 'COISA COMUM') + ', nas seguintes quotas: ' + _v(p.quotas, 'QUOTAS') + '.', '', '2.º', 'Não existe convenção de indivisão em vigor, e o(a) Requerente não pretende permanecer na indivisão (art. 1412.º, n.º 1, do CC).', '', '3.º', p.divisivel ? 'A coisa é divisível em substância, sem prejuízo do seu valor e utilidade.' : 'A coisa é indivisível, pelo que deve ser adjudicada a algum dos consortes ou vendida, repartindo-se o valor.', '', 'Termos em que requer que, fixadas as quotas, se proceda à ' + (p.divisivel ? 'divisão em substância da coisa comum' : 'adjudicação ou venda da coisa comum, com repartição do valor') + ' (art. 925.º do CPC), citando-se os requeridos para contestar no prazo de 30 dias (art. 926.º do CPC).', '', 'Valor: ' + _euros(p.valor) + '.']);
+      prova(out, p); out.push('', 'Junta: procuração forense, certidão predial, caderneta predial e comprovativo da taxa de justiça.');
+      return fecho(p, out);
+    }
+  });
+
+  /* ===================== PROCESSO PENAL ===================== */
+  MINUTAS.push({
+    id: 'suspensao_provisoria', nome: 'Requerimento de suspensão provisória do processo', area: 'Processo Penal',
+    desc: 'Pedido do arguido (ou do assistente) para que o inquérito seja suspenso mediante injunções e regras de conduta.',
+    base: 'Aplica-se a crimes cuja pena de prisão não ultrapasse 5 anos, ou a que corresponda sanção não privativa da liberdade; decisão do MP com concordância do juiz de instrução, oficiosamente ou a requerimento do arguido ou do assistente; pressupostos: concordância do arguido e do assistente, ausência de condenação ou suspensão anterior por crime da mesma natureza, não haver internamento, culpa não elevada e suficiência das injunções para a prevenção (art. 281.º do CPP, n.º 1). Injunções e regras de conduta possíveis: n.º 2.',
+    campos: [{ k: 'tribunal', l: 'DIAP / Procuradoria' }, P, { k: 'arg', l: 'Arguido' }, { k: 'crime', l: 'Crime indiciado e moldura penal' },
+      { k: 'pressupostos', l: 'Factos que mostram os pressupostos (um por linha)', t: 'area', ph: 'Sem antecedentes criminais\nConfessou e mostrou arrependimento\nJá reparou parcialmente o dano' },
+      { k: 'injuncoes', l: 'Injunções propostas (uma por linha)', t: 'area', ph: 'Pagar ao ofendido 800 € em 4 prestações\nEntregar 300 € a uma IPSS' }, LOC],
+    gerar: function (p) {
+      var n = { v: 0 }, inj = _linhas(p.injuncoes), out = ['Ao(À) Magistrado(a) do Ministério Público titular do inquérito', _v(p.tribunal, 'DIAP'), 'Inquérito n.º ' + _v(p.proc, 'N.º'), '', _v(p.arg, 'ARGUIDO') + ', arguido(a) nos autos à margem identificados, vem, ao abrigo do artigo 281.º do Código de Processo Penal, requerer a', '', 'SUSPENSÃO PROVISÓRIA DO PROCESSO', '', 'nos termos seguintes:', ''];
+      A(['Está em causa o crime de ' + _v(p.crime, 'CRIME E MOLDURA') + ', cuja pena máxima de prisão não excede 5 anos, ou que admite sanção diferente da prisão.', 'O(A) arguido(a) dá desde já a sua concordância à suspensão e às injunções propostas.'].concat(_linhas(p.pressupostos)).concat(['Estão reunidos os pressupostos do art. 281.º, n.º 1, do CPP, sendo de prever que o cumprimento das injunções responda suficientemente às exigências de prevenção.']), out, n);
+      out.push('Propõe as seguintes injunções e regras de conduta (art. 281.º, n.º 2, do CPP):'); (inj.length ? inj : ['[INJUNÇÕES]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'Termos em que requer que, obtida a concordância do assistente, se o houver, e do juiz de instrução, seja determinada a suspensão provisória do processo.');
+      return fecho(p, out, 'O(A) Defensor(a),');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'restituicao_apreensao', nome: 'Requerimento de restituição de bens apreendidos', area: 'Processo Penal',
+    desc: 'Pedido de devolução de objetos ou valores apreendidos que já não são necessários para a prova.',
+    base: 'Logo que deixe de ser necessária para a prova, os objetos apreendidos são restituídos a quem de direito; com o trânsito da sentença, restituem-se os não declarados perdidos a favor do Estado; os interessados são notificados para os levantar em 60 dias (art. 186.º do CPP).',
+    campos: [T, P, { k: 'req', l: 'Requerente (e qualidade: arguido, ofendido, terceiro proprietário)' },
+      { k: 'bens', l: 'Bens apreendidos (um por linha)', t: 'area' }, { k: 'titulo', l: 'Título do direito sobre os bens (fatura, registo…)' },
+      { k: 'fase', l: 'Fundamento', t: 'select', o: ['a apreensão já não é necessária para a prova', 'a sentença transitou e os bens não foram declarados perdidos'] }, LOC],
+    gerar: function (p) {
+      var b = _linhas(p.bens), out = cab(p).concat([_v(p.req, 'REQUERENTE') + ', nos autos à margem identificados, vem requerer a', '', 'RESTITUIÇÃO DE BENS APREENDIDOS', '', 'nos termos seguintes:', '', '1.º', 'Nos autos foram apreendidos os seguintes bens, pertencentes ao(à) Requerente, como resulta de ' + _v(p.titulo, 'TÍTULO') + ':']);
+      (b.length ? b : ['[BENS APREENDIDOS]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', '2.º', /transitou/.test(p.fase || '') ? 'A sentença transitou em julgado e os bens não foram declarados perdidos a favor do Estado (art. 186.º, n.º 2, do CPP).' : 'A manutenção da apreensão tornou-se desnecessária para efeitos de prova, estando os bens já examinados e documentados nos autos (art. 186.º, n.º 1, do CPP).', '', 'Termos em que requer a restituição dos bens ao(à) Requerente, com notificação para o seu levantamento.');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'cumulo_juridico', nome: 'Requerimento de cúmulo jurídico', area: 'Processo Penal',
+    desc: 'Pedido de realização de cúmulo das penas aplicadas em vários processos por crimes em concurso.',
+    base: 'Se vários crimes foram cometidos antes de qualquer das condenações se tornar definitiva, aplica-se uma só pena, ponderando globalmente os factos e a personalidade; limite máximo a soma das penas (até 25 anos de prisão ou 900 dias de multa) e mínimo a pena mais elevada (art. 77.º do CP). Conhecimento superveniente do concurso: mesmas regras, com desconto da pena cumprida (art. 78.º). Competência: tribunal da última condenação (art. 471.º do CPP); audiência com defensor e MP (art. 472.º).',
+    campos: [{ k: 'tribunal', l: 'Tribunal da última condenação' }, P, { k: 'arg', l: 'Condenado(a)' },
+      { k: 'penas', l: 'Condenações (processo, tribunal, data do facto, data do trânsito, pena; uma por linha)', t: 'area' },
+      { k: 'personalidade', l: 'Elementos sobre a personalidade e percurso do condenado', t: 'area' }, LOC],
+    gerar: function (p) {
+      var pl = _linhas(p.penas), out = cab(p).concat([_v(p.arg, 'CONDENADO(A)') + ', vem, ao abrigo do art. 77.º e do art. 78.º do CP e do art. 471.º e do art. 472.º do CPP, requerer a realização de', '', 'CÚMULO JURÍDICO', '', 'nos termos seguintes:', '', '1.º', 'O(A) requerente foi condenado(a) nos seguintes processos:']);
+      (pl.length ? pl : ['[PROCESSO — TRIBUNAL — DATA DOS FACTOS — TRÂNSITO — PENA]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', '2.º', 'Todos os crimes foram cometidos antes de alguma das condenações se ter tornado definitiva, encontrando-se em concurso (art. 77.º e art. 78.º do CP).', '', '3.º', 'A pena única deve ser fixada entre a pena mais elevada e a soma das penas concretamente aplicadas, atendendo ao conjunto dos factos e à personalidade revelada pelo(a) condenado(a): ' + _v(p.personalidade, 'PERCURSO, CONDUTA PRISIONAL, INSERÇÃO SOCIAL') + '.', '', '4.º', 'Este tribunal, por ter proferido a última condenação, é o competente (art. 471.º, n.º 2, do CPP).', '', 'Termos em que requer a designação de audiência para realização do cúmulo jurídico, com aplicação de uma pena única, descontando-se a pena já cumprida.');
+      return fecho(p, out, 'O(A) Defensor(a),');
+    }
+  });
+
+  /* ===================== TRABALHO ===================== */
+  MINUTAS.push({
+    id: 'contrato_sem_termo', nome: 'Contrato de trabalho sem termo', area: 'Trabalho',
+    desc: 'Contrato por tempo indeterminado com funções, local, horário, retribuição e período experimental.',
+    base: 'O contrato de trabalho não depende de forma especial, salvo disposição legal (art. 110.º do CT); o empregador deve informar o trabalhador sobre os aspetos relevantes do contrato (art. 106.º). Período experimental no contrato por tempo indeterminado: 90 dias em geral; 180 dias para cargos de complexidade técnica, funções de confiança, primeiro emprego ou desempregados de longa duração; 240 dias para direção ou quadro superior (art. 112.º, n.º 1); pode ser excluído por acordo escrito (art. 111.º, n.º 3).',
+    campos: ident('e_', 'Empregador').concat(ident('t_', 'Trabalhador')).concat([
+      { k: 'funcoes', l: 'Categoria e funções' }, { k: 'localt', l: 'Local de trabalho' }, { k: 'horario', l: 'Período normal de trabalho e horário' },
+      { k: 'retrib', l: 'Retribuição base mensal (€)' }, { k: 'subs', l: 'Subsídio de refeição e outras prestações' }, { k: 'inicio', l: 'Data de início' },
+      { k: 'pe', l: 'Período experimental', t: 'select', o: ['90 dias', '180 dias', '240 dias', 'excluído por acordo'] }, { k: 'irct', l: 'Instrumento de regulamentação coletiva aplicável (se houver)' }, LOC]),
+    gerar: function (p) {
+      var out = ['CONTRATO DE TRABALHO SEM TERMO', '', 'Entre:', '', 'EMPREGADOR: ' + _ident(p, 'e_') + ';', '', 'TRABALHADOR(A): ' + _ident(p, 't_') + ';', '', 'é celebrado o presente contrato de trabalho por tempo indeterminado, que se rege pelas cláusulas seguintes:', '',
+        'Cláusula 1.ª — Funções', 'O(A) Trabalhador(a) é admitido(a) com a categoria de ' + _v(p.funcoes, 'CATEGORIA E FUNÇÕES') + ', obrigando-se a exercer as funções correspondentes e as que lhe sejam afins ou funcionalmente ligadas.', '',
+        'Cláusula 2.ª — Local de trabalho', 'O trabalho é prestado em ' + _v(p.localt, 'LOCAL') + '.', '',
+        'Cláusula 3.ª — Tempo de trabalho', 'O período normal de trabalho é de ' + _v(p.horario, 'HORAS DIÁRIAS E SEMANAIS E HORÁRIO') + ', com descanso semanal nos termos da lei.', '',
+        'Cláusula 4.ª — Retribuição', 'O(A) Trabalhador(a) aufere a retribuição base mensal de ' + _euros(p.retrib) + ', paga até ao último dia útil de cada mês, acrescida de ' + _v(p.subs, 'SUBSÍDIO DE REFEIÇÃO E OUTRAS PRESTAÇÕES') + ', e, nos termos legais, dos subsídios de férias e natalício.', '',
+        'Cláusula 5.ª — Início e duração', 'O contrato tem início em ' + _v(p.inicio, 'DATA') + ' e é celebrado por tempo indeterminado.', '',
+        'Cláusula 6.ª — Período experimental', /exclu/.test(p.pe || '') ? 'As partes acordam, por escrito, excluir o período experimental (art. 111.º, n.º 3, do CT).' : 'O período experimental é de ' + (p.pe || '90 dias') + ' (art. 112.º, n.º 1, do CT), durante o qual qualquer das partes pode denunciar o contrato nos termos legais.', '',
+        'Cláusula 7.ª — Férias', 'O(A) Trabalhador(a) tem direito a 22 dias úteis de férias por ano, nos termos legais.', '',
+        'Cláusula 8.ª — Regime aplicável', 'Em tudo o que não estiver previsto aplica-se o Código do Trabalho' + ((p.irct || '').trim() ? ' e ' + p.irct.trim() : '') + '.', '',
+        'Feito em dois exemplares, ficando cada parte com um.'];
+      return assinar(p, out, ['O Empregador,', 'O(A) Trabalhador(a),']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'articulado_motivacao', nome: 'Articulado de motivação do despedimento (empregador)', area: 'Trabalho',
+    desc: 'Peça do empregador na ação de impugnação do despedimento, a apresentar após a audiência de partes.',
+    base: 'Frustrada a conciliação na audiência de partes, o empregador é notificado para, em 15 dias, apresentar articulado a motivar o despedimento, juntando o procedimento disciplinar (art. 98.º-I do CPT, n.º 4, al. a)). Só pode invocar os factos e fundamentos da decisão comunicada; pode pedir a exclusão da reintegração (art. 98.º-J). Sem articulado ou sem procedimento, o despedimento é declarado ilícito. Contestação do trabalhador em 15 dias (art. 98.º-L).',
+    prazo: { d: 15, tipo: 'proc', ev: 'Data da audiência de partes (notificação)', base: 'art. 98.º-I, n.º 4, al. a), do CPT', nota: 'Processo urgente: os prazos correm em férias judiciais (art. 26.º do CPT).' },
+    campos: [T, P, { k: 'emp', l: 'Empregador' }, { k: 'trab', l: 'Trabalhador(a)' }, { k: 'decisao', l: 'Decisão de despedimento (data e modalidade)' },
+      { k: 'factos', l: 'Factos constantes da decisão (um por linha)', t: 'area' }, { k: 'justa', l: 'Fundamentação da justa causa (um por linha)', t: 'area' },
+      { k: 'excluir', l: 'Pedir a exclusão da reintegração (só em microempresa ou cargo de administração/direção — art. 392.º do CT)', t: 'check' }, { k: 'motexcl', l: 'Factos para a exclusão da reintegração', t: 'area' }, TEST, LOC],
+    gerar: function (p) {
+      var n = { v: 0 }, out = cab(p).concat([_v(p.emp, 'EMPREGADOR') + ', demandado na ação em que é contestado o despedimento de ' + _v(p.trab, 'TRABALHADOR(A)') + ', vem apresentar', '', 'ARTICULADO DE MOTIVAÇÃO DO DESPEDIMENTO', '', 'nos termos seguintes:', '', 'I — DO PROCEDIMENTO', '']);
+      A(['Por ' + _v(p.decisao, 'DECISÃO, DATA E MODALIDADE') + ', o empregador despediu o(a) trabalhador(a), após procedimento disciplinar que se junta integralmente.'], out, n);
+      out.push('II — DOS FACTOS', ''); A(_linhas(p.factos), out, n, '[FACTOS CONSTANTES DA DECISÃO DE DESPEDIMENTO — SÓ ESTES PODEM SER INVOCADOS (ART. 98.º-J, N.º 1, DO CPT)]');
+      out.push('III — DA JUSTA CAUSA', ''); A(_linhas(p.justa), out, n, '[GRAVIDADE, CULPA E IMPOSSIBILIDADE DE SUBSISTÊNCIA DA RELAÇÃO — ART. 351.º DO CT]');
+      if (p.excluir) { out.push('IV — DA EXCLUSÃO DA REINTEGRAÇÃO', ''); A(_linhas(p.motexcl).concat(['Requer-se, para o caso de o despedimento ser declarado ilícito, a exclusão da reintegração (art. 98.º-J, n.º 2, do CPT; art. 392.º do CT).']), out, n, '[FACTOS]'); }
+      out.push('Termos em que deve o despedimento ser declarado lícito e o empregador absolvido dos pedidos.');
+      prova(out, p); out.push('', 'Junta: procuração forense e procedimento disciplinar completo.');
+      return fecho(p, out);
+    }
+  });
+})();
+
+/* LEXDESK — minutas profissionais, lote 7: arrendamento, sociedades, fiscal, família, contratos, registos, administração e cartas (modelos originais) */
+(function () {
+  if (typeof MINUTAS === 'undefined') return;
+  var A = function (l, out, n, vazio) { (l.length ? l : [vazio]).forEach(function (f) { n.v++; out.push(n.v + '.º', f, ''); }); };
+  var L = function (l, out, vazio) { if (l.length) l.forEach(function (t, i) { out.push((i + 1) + '. ' + t); }); else out.push('1. ' + (vazio || '[NOME, PROFISSÃO E MORADA]')); };
+  var fecho = function (p, out, quem) { out.push('', _v(p.local, 'LOCAL') + ', ' + _hoje() + '.', '', quem || 'O(A) Advogado(a),', '', '_______________________________'); return out.join('\n'); };
+  var cab = function (p) { var c = ['Exmo.(a) Senhor(a) Juiz(a) de Direito', _v(p.tribunal, 'TRIBUNAL E JUÍZO')]; if ((p.proc || '').trim()) c.push('Processo n.º ' + p.proc.trim()); c.push(''); return c; };
+  var T = { k: 'tribunal', l: 'Tribunal e juízo' }, LOC = { k: 'local', l: 'Local' };
+  var ident = function (pre, quem) { return [{ k: pre + 'nome', l: quem + ' — nome ou firma' }, { k: pre + 'estado', l: quem + ' — estado civil (se pessoa singular)' }, { k: pre + 'prof', l: quem + ' — profissão (se pessoa singular)' }, { k: pre + 'cc', l: quem + ' — n.º de identificação civil ou de pessoa coletiva' }, { k: pre + 'nif', l: quem + ' — NIF / NIPC' }, { k: pre + 'morada', l: quem + ' — morada ou sede' }]; };
+  var assinar = function (p, out, quem) { out.push('', _v(p.local, 'LOCAL') + ', ' + _hoje() + '.', ''); quem.forEach(function (q) { out.push(q, '', '_______________________________', ''); }); return out.join('\n').replace(/\n+$/, ''); };
+  var contrato = function (p, titulo, papeis, intro, cl) {
+    var out = [titulo, '', 'Entre:', ''];
+    papeis.forEach(function (x, i) { out.push((i === 0 ? 'PRIMEIRO' : i === 1 ? 'SEGUNDO' : 'TERCEIRO') + ' OUTORGANTE (' + x[1] + '): ' + _ident(p, x[0]) + ';', ''); });
+    out.push(intro, '');
+    cl.filter(Boolean).forEach(function (c, i) { out.push('Cláusula ' + (i + 1) + '.ª — ' + c[0], c[1], ''); });
+    out.push('Feito em ' + (papeis.length === 2 ? 'dois' : 'três') + ' exemplares de igual valor, ficando cada outorgante com um.');
+    return assinar(p, out, papeis.map(function (x) { return 'O ' + x[1] + ','; }));
+  };
+  var carta = function (dest, morada, assunto, corpo, p, quem, envio) {
+    var out = ['Exmo.(a) Senhor(a)', _v(dest, 'DESTINATÁRIO'), _v(morada, 'MORADA'), '', 'ASSUNTO: ' + assunto, ''].concat(corpo);
+    out.push('', 'Com os melhores cumprimentos,', '', envio || 'Por carta registada com aviso de receção.');
+    return fecho(p, out, quem);
+  };
+
+  /* ===================== ARRENDAMENTO ===================== */
+  MINUTAS.push({
+    id: 'arrend_nh', nome: 'Contrato de arrendamento não habitacional (comércio, serviços)', area: 'Contratos e sociedades',
+    desc: 'Arrendamento para loja, escritório ou armazém, com fim, prazo, renda, obras e transmissão da posição.',
+    base: 'Forma escrita (art. 1069.º do CC). Regime dos arrendamentos não habitacionais: art. 1108.º e seguintes; duração, denúncia e oposição à renovação livremente fixadas; na falta de estipulação, prazo certo de 5 anos, sem denúncia pelo arrendatário com menos de um ano de antecedência (art. 1110.º). Trespasse e cessão a profissional liberal sem autorização do senhorio, por escrito e com comunicação, com preferência do senhorio (art. 1112.º). Cessão de exploração: comunicação ao senhorio em um mês (art. 1109.º, n.º 2).',
+    campos: ident('s_', 'Senhorio').concat(ident('a_', 'Arrendatário')).concat([
+      { k: 'locado', l: 'Locado (morada, fração, artigo matricial, licença de utilização)' }, { k: 'fim', l: 'Fim (atividade a exercer)' },
+      { k: 'prazo', l: 'Prazo (anos)' }, { k: 'inicio', l: 'Data de início' }, { k: 'renda', l: 'Renda mensal (€, indicar se acresce IVA)' }, { k: 'caucao', l: 'Caução / rendas adiantadas (€)' },
+      { k: 'obras', l: 'Obras autorizadas ao arrendatário (se houver)', t: 'area' }, { k: 'carencia', l: 'Período de carência de renda (meses)' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE ARRENDAMENTO URBANO PARA FIM NÃO HABITACIONAL', [['s_', 'Senhorio'], ['a_', 'Arrendatário']], 'É celebrado o presente contrato de arrendamento, que se rege pelas cláusulas seguintes e, no omisso, pelos artigos 1064.º e seguintes do Código Civil:', [
+        ['Objeto', 'O Senhorio dá de arrendamento ao Arrendatário o imóvel ' + _v(p.locado, 'IDENTIFICAÇÃO DO LOCADO E LICENÇA DE UTILIZAÇÃO') + '.'],
+        ['Fim', 'O locado destina-se exclusivamente a ' + _v(p.fim, 'ATIVIDADE') + ', sendo vedada outra utilização sem acordo escrito.'],
+        ['Prazo', 'O contrato é celebrado pelo prazo de ' + _v(p.prazo, 'N.º') + ' anos, com início em ' + _v(p.inicio, 'DATA') + ', renovando-se por períodos iguais se nenhuma das partes se opuser com a antecedência de 180 dias (senhorio) ou 120 dias (arrendatário) em relação ao termo.'],
+        ['Renda', 'A renda mensal é de ' + _v(p.renda, 'VALOR') + ', paga até ao dia 8 do mês anterior a que respeitar, por transferência bancária, sendo atualizada anualmente segundo o coeficiente legal.' + ((p.carencia || '').trim() ? ' O Arrendatário beneficia de ' + p.carencia.trim() + ' meses de carência de renda para instalação.' : '')],
+        ['Caução', 'O Arrendatário entrega ' + _euros(p.caucao) + ' a título de caução, a restituir no fim do contrato, deduzido o que for devido.'],
+        ['Obras', (p.obras || '').trim() ? 'O Arrendatário fica autorizado a realizar as seguintes obras, a expensas suas e sem direito a indemnização: ' + p.obras.trim() + '. Quaisquer outras dependem de autorização escrita.' : 'O Arrendatário não pode realizar obras sem autorização escrita do Senhorio, salvo reparações urgentes.'],
+        ['Licenças e encargos', 'Cabe ao Arrendatário obter as licenças necessárias à atividade e suportar os consumos; o IMI e as obras de conservação estrutural cabem ao Senhorio.'],
+        ['Transmissão', 'O trespasse e a cessão de exploração do estabelecimento seguem a lei, devendo ser comunicados ao Senhorio, que tem direito de preferência se o trespasse for feito por venda ou dação em cumprimento (art. 1109.º e art. 1112.º do CC).'],
+        ['Comunicações', 'As comunicações entre as partes fazem-se por carta registada com aviso de receção para as moradas indicadas.']]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'resp_atualizacao', nome: 'Resposta do arrendatário à atualização da renda', area: 'Cartas e comunicações',
+    desc: 'Carta do inquilino a contestar uma atualização de renda irregular (prazo, coeficiente ou falta de comunicação).',
+    base: 'Na falta de estipulação escrita: atualização anual pelos coeficientes em vigor; a primeira um ano após o início e as seguintes um ano após a anterior; comunicação escrita com 30 dias de antecedência, indicando o coeficiente e a nova renda; aumentos não feitos podem ser aplicados em anos posteriores, até 3 anos (art. 1077.º do CC).',
+    campos: [{ k: 'senh', l: 'Senhorio — nome' }, { k: 's_morada', l: 'Senhorio — morada' }, { k: 'arr', l: 'Arrendatário — nome' }, { k: 'locado', l: 'Locado (morada)' },
+      { k: 'comunic', l: 'Data e conteúdo da comunicação recebida' },
+      { k: 'vicio', l: 'Problema da atualização', t: 'select', o: ['antecedência inferior a 30 dias', 'menos de um ano desde o início ou a última atualização', 'coeficiente superior ao legal', 'falta de indicação do coeficiente e da nova renda'] },
+      { k: 'correto', l: 'Renda que considera correta (€)' }, LOC],
+    gerar: function (p) {
+      return carta(p.senh, p.s_morada, 'Atualização da renda — ' + _v(p.locado, 'LOCADO'), [
+        'Na qualidade de arrendatário(a) do imóvel acima referido, acuso a receção da comunicação de ' + _v(p.comunic, 'DATA E CONTEÚDO') + '.', '',
+        'Não posso aceitar a atualização nos termos propostos, porque se verifica o seguinte: ' + (p.vicio || 'antecedência inferior a 30 dias') + '. Na falta de cláusula escrita diferente, a renda só pode ser atualizada uma vez por ano, segundo o coeficiente legal, mediante comunicação escrita com pelo menos 30 dias de antecedência que indique o coeficiente e a nova renda (art. 1077.º do CC).', '',
+        (p.correto || '').trim() ? 'Continuarei a pagar a renda de ' + _euros(p.correto) + ', que considero devida, até que me seja feita comunicação conforme à lei.' : 'Continuarei a pagar a renda atual até que me seja feita comunicação conforme à lei.', '',
+        'Estou disponível para esclarecer qualquer dúvida.'], p, 'O(A) Arrendatário(a), ' + _v(p.arr, 'NOME') + ',');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'denuncia_arrendatario', nome: 'Denúncia do arrendamento pelo arrendatário (saída antecipada)', area: 'Cartas e comunicações',
+    desc: 'Carta do inquilino para sair antes do fim do prazo, depois de decorrido um terço da duração do contrato.',
+    base: 'Passado um terço do prazo inicial ou da renovação, o arrendatário pode denunciar o contrato a todo o tempo, com antecedência mínima de 120 dias (contratos de um ano ou mais) ou 60 dias (contratos de menos de um ano) em relação ao termo pretendido (art. 1098.º do CC, n.º 3). Para impedir a renovação no termo, valem as antecedências do n.º 1 do mesmo artigo.',
+    campos: [{ k: 'senh', l: 'Senhorio — nome' }, { k: 's_morada', l: 'Senhorio — morada' }, { k: 'arr', l: 'Arrendatário — nome' }, { k: 'locado', l: 'Locado (morada)' },
+      { k: 'inicio', l: 'Início do contrato e prazo' }, { k: 'duracao', l: 'Duração do contrato', t: 'select', o: ['um ano ou mais', 'menos de um ano'] }, { k: 'saida', l: 'Data pretendida para a cessação' }, LOC],
+    gerar: function (p) {
+      var a = /menos/.test(p.duracao || '') ? '60' : '120';
+      return carta(p.senh, p.s_morada, 'Denúncia do contrato de arrendamento', [
+        'Na qualidade de arrendatário(a) do imóvel sito em ' + _v(p.locado, 'MORADA') + ', cujo contrato teve início em ' + _v(p.inicio, 'DATA E PRAZO') + ', comunico a denúncia do contrato, com efeitos a ' + _v(p.saida, 'DATA DE CESSAÇÃO') + '.', '',
+        'Já decorreu um terço do prazo do contrato e é respeitada a antecedência mínima de ' + a + ' dias em relação à data indicada (art. 1098.º do CC (n.º 3)).', '',
+        'Entregarei o locado livre de pessoas e bens, no estado em que o recebi, salvo o desgaste do uso normal, e as respetivas chaves, solicitando a marcação de vistoria e a restituição da caução, deduzido o que for legitimamente devido.'], p, 'O(A) Arrendatário(a), ' + _v(p.arr, 'NOME') + ',');
+    }
+  });
+
+  /* ===================== SOCIEDADES ===================== */
+  MINUTAS.push({
+    id: 'convocatoria_ag', nome: 'Convocatória de assembleia geral (sociedade por quotas)', area: 'Contratos e sociedades',
+    desc: 'Aviso convocatório com ordem do dia, por carta registada, com a antecedência legal.',
+    base: 'Nas sociedades por quotas, a convocação cabe a qualquer gerente, por carta registada expedida com pelo menos 15 dias de antecedência, salvo exigência maior (art. 248.º do CSC, n.º 3); qualquer sócio pode pedir a convocação e a inclusão de assuntos (n.º 2). Documentos de prestação de contas patentes na sede desde a convocação (art. 263.º, n.º 1). Convocatória sem dia, hora ou local, ou assinada por quem não tem competência, equivale a falta de convocação (art. 56.º, n.º 2).',
+    campos: [{ k: 'firma', l: 'Firma, sede e NIPC' }, { k: 'gerente', l: 'Gerente que convoca' }, { k: 'data', l: 'Data e hora da reunião' }, { k: 'lugar', l: 'Local da reunião' },
+      { k: 'ordem', l: 'Ordem do dia (um ponto por linha)', t: 'area', ph: 'Apreciação e aprovação do relatório de gestão e das contas de 2026\nProposta de aplicação de resultados' },
+      { k: 'contas', l: 'A ordem do dia inclui contas do exercício', t: 'check' }, LOC],
+    gerar: function (p) {
+      var o = _linhas(p.ordem), out = ['CONVOCATÓRIA', '', _v(p.firma, 'FIRMA, SEDE E NIPC'), '', 'Nos termos do artigo 248.º, n.º 3, do Código das Sociedades Comerciais, convoco os senhores sócios para a assembleia geral, a realizar no dia ' + _v(p.data, 'DATA E HORA') + ', em ' + _v(p.lugar, 'LOCAL') + ', com a seguinte', '', 'ORDEM DO DIA', ''];
+      (o.length ? o : ['[PONTOS A DELIBERAR]']).forEach(function (x, i) { out.push('Ponto ' + (i + 1) + ' — ' + x); });
+      if (p.contas) out.push('', 'O relatório de gestão e os documentos de prestação de contas encontram-se disponíveis para consulta dos sócios na sede social, durante as horas de expediente, a partir da data de expedição desta convocatória (art. 263.º do CSC (n.º 1)).');
+      out.push('', 'A convocatória é enviada por carta registada a todos os sócios, com a antecedência mínima de 15 dias.');
+      return fecho(p, out, 'O(A) Gerente, ' + _v(p.gerente, 'NOME') + ',');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'ata_contas', nome: 'Ata de aprovação de contas e aplicação de resultados', area: 'Contratos e sociedades',
+    desc: 'Ata da assembleia geral anual de sociedade por quotas: relatório de gestão, contas e destino dos resultados.',
+    base: 'Os gerentes elaboram e submetem aos sócios o relatório de gestão e as contas do exercício (art. 65.º do CSC). Documentos patentes desde a convocação; dispensa de deliberação se todos os sócios forem gerentes e assinarem sem reservas (art. 263.º). Assembleia universal ou deliberação unânime por escrito: art. 54.º.',
+    campos: [{ k: 'firma', l: 'Firma, sede, NIPC e capital' }, { k: 'data', l: 'Data, hora e local' }, { k: 'presentes', l: 'Sócios presentes e quotas (um por linha)', t: 'area' }, { k: 'presidente', l: 'Presidente da mesa' },
+      { k: 'exercicio', l: 'Exercício' }, { k: 'resultado', l: 'Resultado líquido (€, indicar se negativo)' },
+      { k: 'aplicacao', l: 'Aplicação de resultados', ph: 'reserva legal 5 %; resultados transitados o restante' },
+      { k: 'universal', l: 'Assembleia universal (todos presentes, sem convocatória)', t: 'check' }, { k: 'voto', l: 'Votação', t: 'select', o: ['por unanimidade', 'por maioria'] }, LOC],
+    gerar: function (p) {
+      var pr = _linhas(p.presentes), out = ['ATA N.º ____', '', 'Aos ' + _v(p.data, 'DATA, HORA E LOCAL') + ', reuniu a assembleia geral da sociedade ' + _v(p.firma, 'FIRMA, SEDE, NIPC E CAPITAL') + ', estando presentes os seguintes sócios:'];
+      (pr.length ? pr : ['[SÓCIO — QUOTA]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', p.universal ? 'Estando presentes todos os sócios e manifestando todos a vontade de que a assembleia se constituísse e deliberasse sobre a ordem do dia, a reunião realizou-se sem formalidades prévias (art. 54.º, n.º 1, do CSC).' : 'A assembleia foi regularmente convocada por carta registada, com a antecedência legal.', '', 'Presidiu ' + _v(p.presidente, 'PRESIDENTE') + '.', '',
+        'PONTO 1 — Relatório de gestão e contas do exercício de ' + _v(p.exercicio, 'ANO') + '. Apreciados os documentos, que estiveram patentes aos sócios nos termos legais, foram aprovados ' + (p.voto || 'por unanimidade') + '.', '',
+        'PONTO 2 — Aplicação de resultados. Tendo o exercício apresentado um resultado líquido de ' + _v(p.resultado, 'VALOR') + ', foi deliberado ' + (p.voto || 'por unanimidade') + ' aplicá-lo do seguinte modo: ' + _v(p.aplicacao, 'APLICAÇÃO') + '.', '',
+        'Nada mais havendo a tratar, foi encerrada a sessão, lavrando-se a presente ata, que vai ser assinada pelos presentes.');
+      return assinar(p, out, (pr.length ? pr : ['Sócio']).map(function (x) { return 'O(A) Sócio(a) ' + x.split('—')[0].trim() + ','; }));
+    }
+  });
+
+  MINUTAS.push({
+    id: 'deliberacao_escrita', nome: 'Deliberação unânime por escrito', area: 'Contratos e sociedades',
+    desc: 'Deliberação dos sócios tomada por escrito, sem reunião, assinada por todos.',
+    base: 'Em qualquer tipo de sociedade, os sócios podem tomar deliberações unânimes por escrito (art. 54.º do CSC, n.º 1). Exige a assinatura de todos os sócios; a falta de algum torna a deliberação inválida (art. 56.º, n.º 1, al. b)).',
+    campos: [{ k: 'firma', l: 'Firma, sede e NIPC' }, { k: 'socios', l: 'Todos os sócios e quotas (um por linha)', t: 'area' },
+      { k: 'delib', l: 'Deliberações (uma por linha)', t: 'area', ph: 'Nomear gerente Ana Costa, sem remuneração\nAlterar a sede para Rua…' }, LOC],
+    gerar: function (p) {
+      var s = _linhas(p.socios), d = _linhas(p.delib), out = ['DELIBERAÇÃO UNÂNIME POR ESCRITO', '', _v(p.firma, 'FIRMA, SEDE E NIPC'), '', 'Os abaixo assinados, que são todos os sócios da sociedade, titulares da totalidade do capital social:'];
+      (s.length ? s : ['[SÓCIO — QUOTA]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'deliberam, por unanimidade e por escrito, ao abrigo do art. 54.º do CSC (n.º 1), o seguinte:', '');
+      (d.length ? d : ['[DELIBERAÇÃO]']).forEach(function (x, i) { out.push((i + 1) + '. ' + x); });
+      out.push('', 'A presente deliberação só é válida com a assinatura de todos os sócios e será transcrita no livro de atas.');
+      return assinar(p, out, (s.length ? s : ['Sócio']).map(function (x) { return 'O(A) Sócio(a) ' + x.split('—')[0].trim() + ','; }));
+    }
+  });
+
+  MINUTAS.push({
+    id: 'renuncia_gerente', nome: 'Carta de renúncia de gerente', area: 'Contratos e sociedades',
+    desc: 'Comunicação escrita à sociedade da renúncia ao cargo de gerente, com efeitos oito dias após a receção.',
+    base: 'A renúncia de gerente faz-se por escrito dirigido à sociedade e produz efeitos no oitavo dia após a receção; sem justa causa, o renunciante indemniza os prejuízos, salvo se tiver avisado com antecedência conveniente (art. 258.º do CSC). A cessação de funções está sujeita a registo comercial (art. 3.º do CRCom).',
+    campos: [{ k: 'firma', l: 'Sociedade — firma e sede' }, { k: 'gerente', l: 'Gerente — nome' }, { k: 'nomeacao', l: 'Data da nomeação (se conhecida)' },
+      { k: 'motivo', l: 'Motivo (opcional; indicar se houver justa causa)', t: 'area' }, { k: 'registo', l: 'Pedir à sociedade que promova o registo da cessação', t: 'check' }, LOC],
+    gerar: function (p) {
+      var corpo = [_v(p.gerente, 'NOME') + ', gerente da sociedade' + ((p.nomeacao || '').trim() ? ', nomeado(a) em ' + p.nomeacao.trim() : '') + ', vem comunicar a sua renúncia ao cargo, que produzirá efeitos oito dias após a receção desta carta (art. 258.º do CSC (n.º 1)).', ''];
+      if ((p.motivo || '').trim()) corpo.push('A renúncia funda-se no seguinte: ' + p.motivo.trim(), '');
+      corpo.push('Até à data em que a renúncia se torna efetiva, assegurarei a prática dos atos de gestão corrente e a entrega de toda a documentação em meu poder.');
+      if (p.registo) corpo.push('', 'Solicito que a sociedade promova o registo da cessação de funções no prazo legal, reservando-me o direito de o requerer eu próprio(a) se não o fizer.');
+      return carta(p.firma, '(sede social)', 'Renúncia ao cargo de gerente', corpo, p, 'O(A) Gerente renunciante,');
+    }
+  });
+
+  /* ===================== FISCAL ===================== */
+  MINUTAS.push({
+    id: 'revisao_oficiosa', nome: 'Pedido de revisão oficiosa do ato tributário', area: 'Fiscal',
+    desc: 'Pedido de revisão de liquidação por erro imputável aos serviços, dentro de quatro anos.',
+    base: 'Revisão pela entidade que praticou o ato: por iniciativa do contribuinte no prazo da reclamação administrativa, com fundamento em qualquer ilegalidade; ou por iniciativa da própria AT, quando o erro seja dos serviços, durante 4 anos contados da liquidação ou, enquanto o imposto não for pago, sem limite de tempo (art. 78.º da LGT, n.º 1). Juros indemnizatórios: art. 43.º da LGT.',
+    campos: [{ k: 'orgao', l: 'Dirigente do serviço que praticou o ato', ph: 'Diretor de Finanças de…' }, { k: 'req', l: 'Requerente — identificação e NIF' },
+      { k: 'ato', l: 'Ato a rever (imposto, período, n.º e data da liquidação, valor)' }, { k: 'erro', l: 'Erro imputável aos serviços (um facto por linha)', t: 'area' },
+      { k: 'pago', l: 'O imposto já foi pago (pedir reembolso e juros)', t: 'check' }, { k: 'docs', l: 'Documentos (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var e = _linhas(p.erro), out = ['Exmo.(a) Senhor(a)', _v(p.orgao, 'DIRIGENTE DO SERVIÇO'), '', 'ASSUNTO: Pedido de revisão do ato tributário (art. 78.º da LGT)', '', _v(p.req, 'REQUERENTE') + ', vem requerer a revisão do seguinte ato: ' + _v(p.ato, 'ATO TRIBUTÁRIO') + ', com os fundamentos seguintes:', ''];
+      (e.length ? e : ['[DESCRIÇÃO DO ERRO E PROVA]']).forEach(function (x, i) { out.push((i + 1) + '.º', x, ''); });
+      out.push((e.length + 1) + '.º', 'O erro é imputável aos serviços e o pedido é apresentado dentro de quatro anos após a liquidação (art. 78.º da LGT (n.º 1)).', '',
+        'Termos em que requer a revisão e anulação do ato na parte afetada pelo erro' + (p.pago ? ', com o reembolso do imposto pago em excesso e o pagamento de juros indemnizatórios (art. 43.º da LGT)' : '') + '.', '');
+      var d = _linhas(p.docs); out.push('Junta: ' + (d.length ? d.join('; ') : 'nota de liquidação e documentos de prova') + '.');
+      return fecho(p, out, 'O(A) Requerente / O(A) Advogado(a),');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'recurso_hier_fiscal', nome: 'Recurso hierárquico tributário', area: 'Fiscal',
+    desc: 'Recurso para o superior hierárquico da decisão da AT (por exemplo, de indeferimento de reclamação graciosa).',
+    base: 'As decisões da AT admitem recurso hierárquico, dirigido ao mais elevado superior do autor do ato e apresentado perante este no prazo de 30 dias após a notificação; subida em 15 dias, podendo o autor revogar o ato; decisão em 60 dias (art. 66.º do CPPT). É, em regra, facultativo e com efeito devolutivo (art. 67.º).',
+    prazo: { d: 30, tipo: 'subst', juizo: true, ev: 'Data da notificação da decisão', base: 'art. 66.º, n.º 2, do CPPT', nota: 'Contagem contínua; o termo passa ao dia útil seguinte se os serviços estiverem encerrados (art. 20.º do CPPT).' },
+    campos: [{ k: 'dest', l: 'Superior hierárquico', ph: 'Ministro das Finanças / Diretor-Geral da AT' }, { k: 'autor', l: 'Autor do ato recorrido' }, { k: 'rec', l: 'Recorrente — identificação e NIF' },
+      { k: 'decisao', l: 'Decisão recorrida e data da notificação' }, { k: 'fund', l: 'Fundamentos (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var f = _linhas(p.fund), out = ['Exmo.(a) Senhor(a)', _v(p.dest, 'SUPERIOR HIERÁRQUICO'), '(por intermédio de ' + _v(p.autor, 'AUTOR DO ATO') + ')', '', _v(p.rec, 'RECORRENTE') + ', notificado(a) de ' + _v(p.decisao, 'DECISÃO E DATA') + ', vem, nos termos do artigo 66.º do CPPT, interpor', '', 'RECURSO HIERÁRQUICO', '', 'com os fundamentos seguintes:', ''];
+      (f.length ? f : ['[FUNDAMENTOS DE FACTO E DE DIREITO]']).forEach(function (x, i) { out.push((i + 1) + '.º', x, ''); });
+      out.push('Termos em que requer a revogação da decisão recorrida. Requer ainda que o autor do ato, no prazo de que dispõe para fazer subir o recurso, pondere a sua revogação (art. 66.º do CPPT (n.os 3 e 4)).', '', 'Nota: o recurso é, em regra, facultativo e com efeito devolutivo (art. 67.º do CPPT); a via judicial pode ser preferível.');
+      return fecho(p, out, 'O(A) Recorrente / O(A) Advogado(a),');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'prestacoes_ef', nome: 'Pedido de pagamento em prestações na execução fiscal', area: 'Fiscal',
+    desc: 'Requerimento ao órgão da execução fiscal para pagar a dívida exequenda em prestações mensais.',
+    base: 'As dívidas em execução fiscal podem ser pagas em prestações mensais e iguais, a requerer ao órgão da execução fiscal até à marcação da venda; não se aplica, em regra, a retenções na fonte ou impostos repercutidos não entregues (art. 196.º do CPPT). O número de prestações, os limites e a garantia dependem do valor e da situação do executado (art. 196.º e art. 199.º do CPPT) — confirme os limites em vigor.',
+    campos: [{ k: 'orgao', l: 'Órgão da execução fiscal' }, { k: 'proc', l: 'N.º do processo de execução fiscal' }, { k: 'exe', l: 'Executado — identificação e NIF' },
+      { k: 'divida', l: 'Dívida (natureza e valor)' }, { k: 'n', l: 'Número de prestações pretendido' },
+      { k: 'situacao', l: 'Situação económica (rendimentos, encargos; um por linha)', t: 'area' }, { k: 'garantia', l: 'Garantia oferecida ou pedido de dispensa' }, LOC],
+    gerar: function (p) {
+      var s = _linhas(p.situacao), out = ['Exmo.(a) Senhor(a) Chefe do', _v(p.orgao, 'ÓRGÃO DA EXECUÇÃO FISCAL'), 'Processo de execução fiscal n.º ' + _v(p.proc, 'N.º'), '', _v(p.exe, 'EXECUTADO') + ', vem, nos termos do artigo 196.º do CPPT, requerer o', '', 'PAGAMENTO EM PRESTAÇÕES', '', 'da dívida exequenda (' + _v(p.divida, 'NATUREZA E VALOR') + '), em ' + _v(p.n, 'N.º') + ' prestações mensais e iguais, pelos seguintes motivos:', ''];
+      (s.length ? s : ['[SITUAÇÃO ECONÓMICA QUE IMPEDE O PAGAMENTO IMEDIATO]']).forEach(function (x, i) { out.push((i + 1) + '. ' + x); });
+      out.push('', 'Quanto à garantia: ' + _v(p.garantia, 'GARANTIA OFERECIDA OU PEDIDO DE DISPENSA (art. 52.º, n.º 4, da LGT)') + '.', '', 'O pedido é apresentado antes da marcação da venda. Requer a suspensão das diligências executivas enquanto as prestações forem pagas.');
+      return fecho(p, out, 'O(A) Executado(a) / O(A) Advogado(a),');
+    }
+  });
+
+  /* ===================== FAMÍLIA ===================== */
+  MINUTAS.push({
+    id: 'maior_acompanhado', nome: 'Requerimento de acompanhamento de maior', area: 'Família e sucessões',
+    desc: 'Pedido de medidas de acompanhamento para adulto que não consegue exercer os seus direitos sozinho.',
+    base: 'Pode ser acompanhado o adulto que, por motivo de saúde, deficiência ou do seu comportamento, não consiga exercer por si, de forma plena e consciente, os seus direitos ou cumprir os seus deveres (art. 138.º do CC); decisão judicial após audição pessoal (art. 139.º); a medida só tem lugar se os deveres de cooperação não bastarem (art. 140.º); requerida pelo próprio ou, com autorização deste (que o tribunal pode suprir), pelo cônjuge, unido de facto, parente sucessível ou MP (art. 141.º); limita-se ao necessário (art. 145.º). Processo urgente (art. 891.º do CPC); conteúdo do requerimento (art. 892.º).',
+    campos: [T, { k: 'req', l: 'Requerente — identificação e relação com o beneficiário' }, { k: 'benef', l: 'Beneficiário — identificação completa' },
+      { k: 'autoriz', l: 'Autorização do beneficiário', t: 'select', o: ['o beneficiário é o próprio requerente', 'o beneficiário autorizou', 'pede-se o suprimento da autorização'] },
+      { k: 'situacao', l: 'Situação clínica e limitações (um facto por linha)', t: 'area' },
+      { k: 'medidas', l: 'Medidas pedidas', t: 'area', ph: 'Administração total dos bens\nAutorização prévia para atos de disposição de imóveis' },
+      { k: 'acomp', l: 'Acompanhante proposto' }, { k: 'provisorias', l: 'Pedir medidas provisórias urgentes', t: 'check' }, LOC],
+    gerar: function (p) {
+      var n = { v: 0 }, a = p.autoriz || 'o beneficiário autorizou', m = _linhas(p.medidas);
+      var out = cab(p).concat([_v(p.req, 'REQUERENTE') + ', vem, nos termos dos artigos 138.º e seguintes do Código Civil e 891.º e seguintes do Código de Processo Civil, requerer o', '', 'ACOMPANHAMENTO DE MAIOR', '', 'de ' + _v(p.benef, 'BENEFICIÁRIO') + ', nos termos seguintes:', '']);
+      A([/próprio/.test(a) ? 'O requerente é o próprio beneficiário (art. 141.º do CC (n.º 1)).' : /suprimento/.test(a) ? 'O beneficiário não está em condições de dar autorização livre e consciente, requerendo-se o seu suprimento (art. 141.º do CC (n.os 2 e 3)).' : 'O beneficiário autorizou a apresentação deste pedido, como resulta do documento junto (art. 141.º do CC (n.º 1)).'].concat(_linhas(p.situacao)).concat(['O beneficiário não consegue exercer sozinho, com plena consciência, os seus direitos, e os deveres gerais de cooperação e assistência não bastam (art. 138.º e art. 140.º do CC).']), out, n, '[SITUAÇÃO CLÍNICA]');
+      out.push('Termos em que requer que, após audição pessoal do beneficiário (art. 139.º do CC), sejam decretadas as seguintes medidas, limitadas ao necessário (art. 145.º do CC):'); (m.length ? m : ['[MEDIDAS]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'Indica como acompanhante ' + _v(p.acomp, 'ACOMPANHANTE') + '.');
+      if (p.provisorias) out.push('', 'Requer, desde já, a adoção de medidas provisórias e urgentes para proteger a pessoa e os bens do beneficiário (art. 139.º do CC (n.º 2); art. 891.º do CPC (n.º 2)).');
+      out.push('', 'Junta: relatórios médicos e documentos de identificação (art. 892.º do CPC (n.º 1, al. e))).');
+      return fecho(p, out);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'partilha_extra', nome: 'Acordo de partilha extrajudicial (guião)', area: 'Família e sucessões',
+    desc: 'Guião da partilha por acordo de todos os herdeiros, a formalizar no notário ou na conservatória.',
+    base: 'Havendo acordo de todos os interessados, a partilha faz-se nas conservatórias ou por via notarial; sem acordo, ou em certos casos (incapazes, ausentes), por inventário (art. 2102.º do CC). As tornas compensam quem recebe menos do que o seu quinhão. A partilha de imóveis exige escritura ou procedimento equivalente.',
+    campos: [{ k: 'falecido', l: 'Autor da sucessão — nome e data do óbito' }, { k: 'herdeiros', l: 'Herdeiros e quotas (um por linha)', t: 'area' },
+      { k: 'bens', l: 'Bens da herança e valores (um por linha)', t: 'area' }, { k: 'adjud', l: 'Adjudicações (quem fica com o quê; uma por linha)', t: 'area' },
+      { k: 'tornas', l: 'Tornas (quem paga a quem e quanto)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var out = ['ACORDO DE PARTILHA — GUIÃO PARA ESCRITURA OU PROCEDIMENTO NA CONSERVATÓRIA', '', 'Herança aberta por óbito de ' + _v(p.falecido, 'NOME E DATA DO ÓBITO') + '.', '', 'HERDEIROS E QUOTAS:'];
+      var f = function (k, ph) { var l = _linhas(p[k]); (l.length ? l : [ph]).forEach(function (x) { out.push('— ' + x); }); };
+      f('herdeiros', '[HERDEIRO — QUOTA]'); out.push('', 'RELAÇÃO DE BENS:'); f('bens', '[BEM — VALOR]');
+      out.push('', 'ADJUDICAÇÕES:'); f('adjud', '[HERDEIRO — BENS ADJUDICADOS]'); out.push('', 'TORNAS:'); f('tornas', '[QUEM PAGA — A QUEM — VALOR — PRAZO]');
+      out.push('', 'Os herdeiros declaram estar de acordo com a partilha nos termos indicados, que corresponde aos respetivos quinhões, e dão-se por pagos e satisfeitos, sem prejuízo das tornas devidas (art. 2102.º do CC (n.º 1)).', '', 'Documentos habituais: habilitação de herdeiros, certidões de óbito, cadernetas prediais, certidões do registo predial, comprovativo da participação do imposto do selo.');
+      return assinar(p, out, ['Os Herdeiros,']);
+    }
+  });
+
+  /* ===================== CONTRATOS ===================== */
+  MINUTAS.push({
+    id: 'fianca', nome: 'Contrato de fiança', area: 'Contratos e sociedades',
+    desc: 'Garantia pessoal prestada por terceiro, com ou sem renúncia ao benefício da excussão.',
+    base: 'O fiador fica pessoalmente obrigado, e a fiança é acessória da obrigação principal (art. 627.º do CC); a vontade de afiançar é declarada expressamente, na forma exigida para a obrigação principal (art. 628.º); não pode exceder a dívida principal (art. 631.º). Benefício da excussão (art. 638.º), afastado se o fiador renunciar ou se obrigar como principal pagador (art. 640.º).',
+    campos: ident('f_', 'Fiador').concat(ident('c_', 'Credor')).concat([
+      { k: 'devedor', l: 'Devedor principal' }, { k: 'obrigacao', l: 'Obrigação afiançada (contrato, valor, prazo)' }, { k: 'limite', l: 'Limite máximo da fiança (€)' },
+      { k: 'principal', l: 'O fiador assume-se como principal pagador (renuncia à excussão)', t: 'check' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE FIANÇA', [['f_', 'Fiador'], ['c_', 'Credor']], 'É celebrado o presente contrato de fiança, que se rege pelas cláusulas seguintes:', [
+        ['Objeto', 'O Fiador declara expressamente afiançar o cumprimento da seguinte obrigação de ' + _v(p.devedor, 'DEVEDOR PRINCIPAL') + ' perante o Credor: ' + _v(p.obrigacao, 'OBRIGAÇÃO AFIANÇADA') + ' (art. 627.º e art. 628.º do CC).'],
+        ['Limite', 'A fiança garante até ao montante máximo de ' + _euros(p.limite) + ', incluindo juros e despesas, e não excede a dívida principal (art. 631.º do CC).'],
+        ['Excussão', p.principal ? 'O Fiador renuncia ao benefício da excussão e assume a posição de principal pagador, podendo ser demandado antes do devedor (art. 640.º, al. a), do CC).' : 'O Fiador mantém o benefício da excussão, podendo recusar o cumprimento enquanto não forem executados os bens do devedor (art. 638.º do CC).'],
+        ['Informação', 'O Credor informa o Fiador, por escrito, de qualquer incumprimento do devedor no prazo de 30 dias.'],
+        ['Duração', 'A fiança mantém-se enquanto subsistir a obrigação garantida e extingue-se com a sua extinção.']]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'trespasse', nome: 'Contrato de trespasse de estabelecimento comercial', area: 'Contratos e sociedades',
+    desc: 'Transmissão definitiva do estabelecimento comercial, com a posição de arrendatário, sem necessidade de autorização do senhorio.',
+    base: 'O trespasse transmite a posição de arrendatário sem autorização do senhorio; não há trespasse sem transferência conjunta dos elementos do estabelecimento ou se for mudado o ramo de comércio; forma escrita e comunicação ao senhorio, que tem preferência na venda, salvo convenção em contrário (art. 1112.º do CC, n.os 1 a 4).',
+    campos: ident('t_', 'Trespassante').concat(ident('a_', 'Trespassário')).concat([
+      { k: 'estab', l: 'Estabelecimento (designação, ramo, morada)' }, { k: 'elementos', l: 'Elementos transmitidos (um por linha)', t: 'area', ph: 'Equipamento de cozinha\nMobiliário\nMercadorias em stock\nLicenças' },
+      { k: 'preco', l: 'Preço (€)' }, { k: 'senhorio', l: 'Senhorio do locado' }, { k: 'preferencia', l: 'O senhorio já renunciou à preferência', t: 'check' }, LOC]),
+    gerar: function (p) {
+      var e = _linhas(p.elementos);
+      return contrato(p, 'CONTRATO DE TRESPASSE', [['t_', 'Trespassante'], ['a_', 'Trespassário']], 'É celebrado o presente contrato de trespasse, que se rege pelas cláusulas seguintes:', [
+        ['Objeto', 'O Trespassante transmite ao Trespassário, que adquire, o estabelecimento ' + _v(p.estab, 'DESIGNAÇÃO, RAMO E MORADA') + ', como unidade económica, incluindo a posição de arrendatário do local onde se encontra instalado.'],
+        ['Elementos', 'O trespasse abrange, em conjunto, os seguintes elementos: ' + (e.length ? e.join('; ') : '[INSTALAÇÕES, UTENSÍLIOS, MERCADORIAS E OUTROS ELEMENTOS]') + '. O Trespassário mantém o mesmo ramo de atividade (art. 1112.º do CC (n.º 2)).'],
+        ['Preço', 'O preço é de ' + _euros(p.preco) + ', pago na data da assinatura.'],
+        ['Senhorio', 'O trespasse é comunicado ao senhorio, ' + _v(p.senhorio, 'SENHORIO') + ', ' + (p.preferencia ? 'que renunciou ao direito de preferência, conforme declaração anexa.' : 'para exercício, querendo, do direito de preferência, ficando a eficácia do contrato dependente do seu não exercício (art. 1112.º do CC (n.os 3 e 4)).')],
+        ['Dívidas e trabalhadores', 'As dívidas do estabelecimento até à data da transmissão são da responsabilidade do Trespassante. Os contratos de trabalho transmitem-se nos termos do Código do Trabalho.'],
+        ['Não concorrência', 'O Trespassante obriga-se a não exercer atividade concorrente num raio de [DISTÂNCIA] durante [PRAZO], na medida permitida por lei.']]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'cessao_exploracao', nome: 'Contrato de cessão de exploração (locação de estabelecimento)', area: 'Contratos e sociedades',
+    desc: 'Cedência temporária e onerosa da exploração de um estabelecimento comercial ou industrial.',
+    base: 'Ceder por tempo determinado e mediante pagamento o gozo do prédio juntamente com a exploração do estabelecimento segue, com adaptações, o regime do arrendamento não habitacional; se o local for arrendado, o senhorio não tem de autorizar, mas tem de ser avisado no prazo de um mês (art. 1109.º do CC).',
+    campos: ident('c_', 'Cedente').concat(ident('e_', 'Cessionário')).concat([
+      { k: 'estab', l: 'Estabelecimento (designação, ramo, morada)' }, { k: 'prazo', l: 'Prazo' }, { k: 'remun', l: 'Remuneração mensal (€)' },
+      { k: 'inventario', l: 'Inventário de equipamentos (um por linha)', t: 'area' }, { k: 'arrendado', l: 'O local é arrendado (comunicar ao senhorio)', t: 'check' }, LOC]),
+    gerar: function (p) {
+      var i = _linhas(p.inventario);
+      return contrato(p, 'CONTRATO DE CESSÃO DE EXPLORAÇÃO DE ESTABELECIMENTO', [['c_', 'Cedente'], ['e_', 'Cessionário']], 'É celebrado o presente contrato, que se rege pelas cláusulas seguintes e pelo artigo 1109.º do Código Civil:', [
+        ['Objeto', 'O Cedente cede ao Cessionário, temporária e onerosamente, a exploração do estabelecimento ' + _v(p.estab, 'DESIGNAÇÃO, RAMO E MORADA') + ', com o gozo do local e dos bens que o integram.'],
+        ['Inventário', 'Os bens cedidos constam do seguinte inventário: ' + (i.length ? i.join('; ') : '[INVENTÁRIO]') + ', devendo ser restituídos no fim do contrato em bom estado, salvo o desgaste normal.'],
+        ['Prazo', 'O contrato vigora pelo prazo de ' + _v(p.prazo, 'PRAZO') + '.'],
+        ['Remuneração', 'O Cessionário paga ao Cedente ' + _euros(p.remun) + ' por mês, até ao dia 8 de cada mês.'],
+        ['Exploração', 'O Cessionário explora o estabelecimento em nome próprio, no mesmo ramo, suportando os encargos, licenças, impostos e seguros da atividade.'],
+        p.arrendado ? ['Senhorio', 'O Cedente comunica a cessão ao senhorio no prazo de um mês (art. 1109.º do CC (n.º 2)).'] : null]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'promessa_arrend', nome: 'Contrato-promessa de arrendamento', area: 'Contratos e sociedades',
+    desc: 'Promessa de celebrar um arrendamento futuro (por exemplo, enquanto se concluem obras ou licenças), com sinal.',
+    base: 'Ao contrato-promessa aplicam-se as regras do contrato prometido, salvo as de forma e as que não se devam estender (art. 410.º do CC, n.º 1); como o arrendamento urbano exige forma escrita (art. 1069.º), a promessa deve constar de documento assinado pelos promitentes (art. 410.º, n.º 2). Sinal e incumprimento: art. 442.º; execução específica: art. 830.º.',
+    campos: ident('s_', 'Promitente senhorio').concat(ident('a_', 'Promitente arrendatário')).concat([
+      { k: 'locado', l: 'Imóvel' }, { k: 'fim', l: 'Fim do arrendamento' }, { k: 'renda', l: 'Renda mensal (€)' }, { k: 'prazoarr', l: 'Prazo do arrendamento' },
+      { k: 'data', l: 'Data-limite para celebrar o contrato prometido' }, { k: 'condicao', l: 'Condição (ex.: conclusão de obras, licença)' }, { k: 'sinal', l: 'Sinal (€)' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO-PROMESSA DE ARRENDAMENTO', [['s_', 'Promitente Senhorio'], ['a_', 'Promitente Arrendatário']], 'É celebrado o presente contrato-promessa, que se rege pelas cláusulas seguintes:', [
+        ['Objeto', 'O Promitente Senhorio promete dar de arrendamento ao Promitente Arrendatário, que promete tomar, o imóvel ' + _v(p.locado, 'IMÓVEL') + ', para ' + _v(p.fim, 'FIM') + '.'],
+        ['Condições do contrato prometido', 'O arrendamento será celebrado por escrito, pelo prazo de ' + _v(p.prazoarr, 'PRAZO') + ', com a renda mensal de ' + _euros(p.renda) + ', nos termos da minuta anexa, que faz parte deste contrato.'],
+        ['Prazo e condição', 'O contrato prometido será celebrado até ' + _v(p.data, 'DATA') + ((p.condicao || '').trim() ? ', depois de verificada a seguinte condição: ' + p.condicao.trim() : '') + '.'],
+        ['Sinal', 'O Promitente Arrendatário entrega ' + _euros(p.sinal) + ' a título de sinal e antecipação da primeira renda (art. 442.º do CC).'],
+        ['Incumprimento', 'O incumprimento definitivo imputável a uma das partes confere à outra os direitos previstos no art. 442.º do CC, sem prejuízo da execução específica (art. 830.º do CC).']]);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'permuta', nome: 'Contrato de permuta (troca)', area: 'Contratos e sociedades',
+    desc: 'Troca de bens entre as partes, com eventual compensação em dinheiro (tornas).',
+    base: 'As normas da compra e venda aplicam-se aos outros contratos onerosos de alienação de bens, como a permuta, na medida em que sejam compatíveis (art. 939.º do CC). Tratando-se de imóveis, exige escritura pública ou documento particular autenticado, como a compra e venda.',
+    campos: ident('a_', 'Primeiro permutante').concat(ident('b_', 'Segundo permutante')).concat([
+      { k: 'bem1', l: 'Bem entregue pelo primeiro (descrição e valor)' }, { k: 'bem2', l: 'Bem entregue pelo segundo (descrição e valor)' }, { k: 'tornas', l: 'Compensação em dinheiro (quem paga e valor)' },
+      { k: 'imoveis', l: 'Envolve imóveis (exige escritura ou documento autenticado)', t: 'check' }, LOC]),
+    gerar: function (p) {
+      return contrato(p, 'CONTRATO DE PERMUTA', [['a_', 'Primeiro Permutante'], ['b_', 'Segundo Permutante']], 'É celebrado o presente contrato de permuta, que se rege pelas cláusulas seguintes e, no omisso, pelas normas da compra e venda (art. 939.º do CC):', [
+        ['Objeto', 'O Primeiro Permutante transmite ao Segundo ' + _v(p.bem1, 'BEM E VALOR') + ' e o Segundo Permutante transmite ao Primeiro ' + _v(p.bem2, 'BEM E VALOR') + '.'],
+        ['Compensação', (p.tornas || '').trim() ? 'Para equilibrar as prestações, ' + p.tornas.trim() + '.' : 'As partes consideram as prestações equivalentes, não havendo lugar a compensação em dinheiro.'],
+        ['Entrega', 'Os bens são entregues nesta data, livres de ónus e encargos, transmitindo-se a propriedade com o contrato.'],
+        ['Garantia', 'Cada permutante responde pelos vícios e ónus do bem que transmite, nos termos da compra e venda.'],
+        p.imoveis ? ['Forma e registo', 'Envolvendo imóveis, este acordo será formalizado por escritura pública ou documento particular autenticado, promovendo cada adquirente o registo a seu favor.'] : null]);
+    }
+  });
+
+  /* ===================== PROCURAÇÕES E REGISTOS ===================== */
+  MINUTAS.push({
+    id: 'procuracao_imovel', nome: 'Procuração para venda de imóvel', area: 'Geral',
+    desc: 'Procuração com poderes especiais para vender um imóvel determinado, a outorgar com a forma do negócio.',
+    base: 'Procuração: ato pelo qual alguém atribui voluntariamente a outrem poderes representativos; em regra, a procuração segue a forma imposta ao ato que o procurador fica encarregado de praticar (art. 262.º do CC). A venda de imóveis exige escritura ou documento particular autenticado, pelo que a procuração deve ter forma equivalente (outorgada em notário, advogado ou solicitador). Substituição: art. 264.º.',
+    campos: ident('m_', 'Mandante').concat([{ k: 'proc_nome', l: 'Procurador — nome, identificação e morada' },
+      { k: 'imovel', l: 'Imóvel (descrição, artigo matricial, descrição predial)' }, { k: 'precomin', l: 'Preço mínimo (€)' },
+      { k: 'interesse', l: 'Procuração também no interesse do procurador (irrevogável)', t: 'check' }, { k: 'substab', l: 'Permitir substabelecimento', t: 'check' }, LOC]),
+    gerar: function (p) {
+      var out = ['PROCURAÇÃO', '', _ident(p, 'm_') + ', constitui seu bastante procurador ' + _v(p.proc_nome, 'PROCURADOR') + ', a quem confere os poderes necessários para vender, pelo preço e condições que entender, mas por valor não inferior a ' + _euros(p.precomin) + ', o seguinte imóvel: ' + _v(p.imovel, 'IMÓVEL') + '.', '',
+        'Para o efeito, pode assinar contratos-promessa e o título definitivo de venda, seja escritura pública, seja documento autenticado, receber o preço e dar quitação, requerer registos e cancelamentos junto das conservatórias, pedir certidões e documentos junto de quaisquer serviços públicos, incluindo a Autoridade Tributária, e praticar tudo o que for necessário ao fim indicado.', ''];
+      if (p.substab) out.push('Pode substabelecer esta procuração (art. 264.º do CC).', '');
+      if (p.interesse) out.push('A procuração é conferida também no interesse do procurador, não podendo ser revogada sem o seu acordo, salvo justa causa, e não caducando por morte ou incapacidade do mandante.', '');
+      out.push('FORMA: deve ser outorgada com a forma exigida para a venda (art. 262.º, n.º 2, do CC) — perante notário, ou por documento autenticado por advogado ou solicitador.');
+      return assinar(p, out, ['O(A) Mandante,']);
+    }
+  });
+
+  MINUTAS.push({
+    id: 'req_registo', nome: 'Requerimento de registo predial', area: 'Geral',
+    desc: 'Pedido de registo de aquisição, hipoteca ou outro facto, com os documentos que o comprovam.',
+    base: 'O registo efetua-se a pedido de quem tenha legitimidade, salvo casos de oficiosidade (art. 41.º do CRPredial); o facto a registar tem de estar provado por documento legalmente idóneo (art. 43.º). Factos sujeitos a registo obrigatório e prazos: art. 8.º-A e seguintes. Sem registo, o facto não é oponível a terceiros (art. 5.º).',
+    campos: [{ k: 'conserv', l: 'Conservatória' }, { k: 'req', l: 'Requerente — identificação e qualidade' }, { k: 'predio', l: 'Prédio (freguesia, descrição predial, artigo matricial)' },
+      { k: 'facto', l: 'Facto a registar', t: 'select', o: ['aquisição por compra', 'aquisição por doação', 'aquisição por sucessão', 'hipoteca', 'cancelamento de hipoteca', 'outro'] },
+      { k: 'sujeitos', l: 'Sujeitos ativos e passivos do facto' }, { k: 'docs', l: 'Documentos apresentados (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var d = _linhas(p.docs), out = ['Exmo.(a) Senhor(a) Conservador(a)', _v(p.conserv, 'CONSERVATÓRIA DO REGISTO PREDIAL'), '', 'REQUERIMENTO DE REGISTO', '', 'Requerente: ' + _v(p.req, 'IDENTIFICAÇÃO E QUALIDADE'), 'Prédio: ' + _v(p.predio, 'IDENTIFICAÇÃO'), 'Facto a registar: ' + (p.facto || 'aquisição por compra'), 'Sujeitos: ' + _v(p.sujeitos, 'SUJEITOS'), '', 'Documentos:'];
+      (d.length ? d : ['[TÍTULO (ESCRITURA, DPA, HABILITAÇÃO…)]', '[COMPROVATIVO DO IMT E DO IMPOSTO DO SELO, SE DEVIDOS]']).forEach(function (x, i) { out.push((i + 1) + '. ' + x); });
+      out.push('', 'Requer a efetivação do registo, nos termos dos artigos 41.º e 43.º do Código do Registo Predial, e a emissão de certidão permanente após a sua realização.');
+      return fecho(p, out, 'O(A) Requerente,');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'justificacao', nome: 'Escritura de justificação notarial (guião)', area: 'Geral',
+    desc: 'Guião da declaração para obter a primeira inscrição de um prédio sem título (por exemplo, por usucapião).',
+    base: 'Quem não disponha de documento para provar o seu direito pode obter a primeira inscrição por escritura de justificação notarial ou processo de justificação (art. 116.º do CRPredial). O justificante declara-se titular com exclusão de outrem, explicando como adquiriu e porque não consegue prová-lo pelos meios habituais; na usucapião, descreve o início e as características da posse (art. 89.º do CNot). Confirmação por três declarantes (art. 96.º). Publicação de extrato e prazo para impugnação (art. 101.º).',
+    campos: [{ k: 'just', l: 'Justificante — identificação' }, { k: 'predio', l: 'Prédio (localização, áreas, confrontações, artigo matricial)' },
+      { k: 'causa', l: 'Causa da aquisição', t: 'select', o: ['usucapião', 'compra verbal não formalizada seguida de posse', 'partilha verbal'] },
+      { k: 'inicio', l: 'Início da posse (data, como começou)' }, { k: 'posse', l: 'Atos de posse e características (pública, pacífica, contínua, de boa-fé)', t: 'area' },
+      { k: 'razoes', l: 'Razões por que não tem título' }, { k: 'declar', l: 'Três declarantes (um por linha)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var d = _linhas(p.declar), out = ['JUSTIFICAÇÃO NOTARIAL — GUIÃO', '', 'JUSTIFICANTE: ' + _v(p.just, 'IDENTIFICAÇÃO'), '', 'DECLARAÇÃO:', '1. O justificante é dono e legítimo possuidor, com exclusão de outrem, do seguinte prédio: ' + _v(p.predio, 'IDENTIFICAÇÃO COMPLETA') + ', omisso no registo predial (ou registado a favor de [TITULAR]).',
+        '2. O prédio foi adquirido por ' + (p.causa || 'usucapião') + '. A posse iniciou-se ' + _v(p.inicio, 'DATA E MODO') + '.', '3. Desde então, o justificante pratica os seguintes atos: ' + _v(p.posse, 'ATOS DE POSSE: CULTIVO, OBRAS, PAGAMENTO DE IMPOSTOS…') + ', à vista de todos, sem oposição, de forma contínua e na convicção de exercer direito próprio.',
+        '4. Não dispõe de título formal que lhe permita registar o seu direito pelos meios normais, porque ' + _v(p.razoes, 'RAZÕES') + ' (art. 89.º do CNot).', '', 'DECLARANTES (confirmação — art. 96.º do CNot):'];
+      (d.length ? d : ['[DECLARANTE 1]', '[DECLARANTE 2]', '[DECLARANTE 3]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'Após a escritura, é publicado um extrato; só depois de 30 dias sem impugnação são passadas certidões para registo (art. 101.º do CNot (n.º 2)). Documentos: caderneta predial, certidão negativa do registo (se omisso), planta.');
+      return assinar(p, out, ['O(A) Justificante,']);
+    }
+  });
+
+  /* ===================== ADMINISTRAÇÃO PÚBLICA ===================== */
+  MINUTAS.push({
+    id: 'acesso_info', nome: 'Pedido de informação, consulta ou certidão no procedimento administrativo', area: 'Processo Administrativo',
+    desc: 'Requerimento para conhecer o andamento de um procedimento, consultar o processo ou obter certidão.',
+    base: 'Direito dos interessados a serem informados do andamento dos procedimentos (art. 82.º do CPA), a consultar o processo e a obter certidões e reproduções (art. 83.º); certidões passadas sem despacho no prazo de 10 dias (art. 84.º); extensão a quem prove interesse legítimo, mediante despacho (art. 85.º). O acesso a documentos fora de procedimento em curso rege-se por lei própria.',
+    campos: [{ k: 'servico', l: 'Serviço / entidade' }, { k: 'procad', l: 'Procedimento (n.º e assunto)' }, { k: 'req', l: 'Requerente — identificação' },
+      { k: 'qualidade', l: 'Qualidade', t: 'select', o: ['interessado no procedimento', 'terceiro com interesse legítimo'] }, { k: 'interesse', l: 'Interesse legítimo (se terceiro)' },
+      { k: 'pedido', l: 'O que pede', t: 'select', o: ['informação sobre o andamento', 'consulta do processo', 'certidão ou cópia de documentos'] }, { k: 'docs', l: 'Documentos pretendidos (se certidão)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var t = /terceiro/.test(p.qualidade || ''), pd = p.pedido || 'informação sobre o andamento', d = _linhas(p.docs);
+      var out = ['Exmo.(a) Senhor(a) Responsável pela direção do procedimento', _v(p.servico, 'SERVIÇO'), 'Procedimento: ' + _v(p.procad, 'N.º E ASSUNTO'), '', _v(p.req, 'REQUERENTE') + ', ' + (t ? 'com interesse legítimo no conhecimento dos elementos pretendidos, porque ' + _v(p.interesse, 'INTERESSE') + ' (art. 85.º do CPA)' : 'interessado(a) no procedimento acima identificado') + ', vem requerer:', ''];
+      if (/andamento/.test(pd)) out.push('Informação sobre o andamento do procedimento: serviço onde se encontra, atos e diligências praticados, deficiências a suprir e decisões tomadas (art. 82.º do CPA).');
+      else if (/consulta/.test(pd)) out.push('A marcação de data e hora para consulta do processo (art. 83.º do CPA (n.º 1)).');
+      else { out.push('A emissão de certidão (ou reprodução autenticada) dos seguintes documentos, no prazo de 10 dias (art. 83.º do CPA (n.º 3); art. 84.º do CPA):'); (d.length ? d : ['[DOCUMENTOS]']).forEach(function (x) { out.push('— ' + x); }); }
+      if (t) out.push('', 'Junta documentos comprovativos do interesse legítimo invocado.');
+      return fecho(p, out, 'O(A) Requerente,');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'queixa_provedor', nome: 'Queixa ao Provedor de Justiça', area: 'Processo Administrativo',
+    desc: 'Exposição ao Provedor de Justiça sobre ação ou omissão de um serviço público.',
+    base: 'Os cidadãos podem apresentar queixas ao Provedor de Justiça por ações ou omissões dos poderes públicos; o Provedor não decide, mas dirige recomendações; a sua atividade é independente dos meios graciosos e contenciosos (art. 23.º da CRP). Atenção: a queixa não suspende os prazos de impugnação administrativa ou judicial.',
+    campos: [{ k: 'queix', l: 'Queixoso — nome, NIF, morada, contacto' }, { k: 'entidade', l: 'Entidade visada' }, { k: 'factos', l: 'Factos (um por linha)', t: 'area' },
+      { k: 'diligencias', l: 'Diligências já feitas junto da entidade (datas e respostas)', t: 'area' }, { k: 'pretensao', l: 'O que pretende' }, LOC],
+    gerar: function (p) {
+      var out = ['Exmo.(a) Senhor(a) Provedor(a) de Justiça', '', 'QUEIXA', '', 'Queixoso(a): ' + _v(p.queix, 'IDENTIFICAÇÃO'), 'Entidade visada: ' + _v(p.entidade, 'ENTIDADE'), '', 'Ao abrigo do artigo 23.º da Constituição, apresento queixa pelos factos seguintes:', ''];
+      var f = _linhas(p.factos); (f.length ? f : ['[FACTOS]']).forEach(function (x, i) { out.push((i + 1) + '. ' + x); });
+      var d = _linhas(p.diligencias); out.push('', 'Diligências já efetuadas:'); (d.length ? d : ['[CONTACTOS COM A ENTIDADE E RESPOSTAS]']).forEach(function (x) { out.push('— ' + x); });
+      out.push('', 'Pretensão: ' + _v(p.pretensao, 'PRETENSÃO') + '.', '', 'Solicito a intervenção de V. Ex.ª junto da entidade visada, com as recomendações que entender adequadas. Tenho conhecimento de que esta queixa não suspende os prazos dos meios administrativos e judiciais.');
+      return fecho(p, out, 'O(A) Queixoso(a),');
+    }
+  });
+
+  /* ===================== CARTAS ===================== */
+  MINUTAS.push({
+    id: 'interpelacao_admonitoria', nome: 'Interpelação admonitória (prazo final)', area: 'Cartas e comunicações',
+    desc: 'Carta ao devedor em mora fixando um prazo razoável, findo o qual a obrigação se considera definitivamente incumprida.',
+    base: 'Se, em consequência da mora, o credor perder o interesse na prestação (apreciado objetivamente), ou a prestação não for realizada no prazo razoável fixado pelo credor, a obrigação considera-se definitivamente não cumprida (art. 808.º do CC), abrindo caminho à resolução e à indemnização.',
+    campos: [{ k: 'dev', l: 'Devedor' }, { k: 'd_morada', l: 'Morada' }, { k: 'cred', l: 'Credor — nome' }, { k: 'contrato', l: 'Contrato e obrigação em falta' },
+      { k: 'mora', l: 'Desde quando está em mora' }, { k: 'prazo', l: 'Prazo final concedido (dias)' }, { k: 'consequencia', l: 'Consequência anunciada', t: 'select', o: ['resolução do contrato e indemnização', 'recurso aos tribunais para exigir o cumprimento e a indemnização'] }, LOC],
+    gerar: function (p) {
+      return carta(p.dev, p.d_morada, 'Interpelação admonitória — fixação de prazo final', [
+        'No âmbito de ' + _v(p.contrato, 'CONTRATO E OBRIGAÇÃO') + ', V. Ex.ª encontra-se em mora desde ' + _v(p.mora, 'DATA') + ', apesar de interpelado(a).', '',
+        'Fixo-lhe, por isso, o prazo final e improrrogável de ' + _v(p.prazo, '15') + ' dias, a contar da receção desta carta, para cumprir integralmente a sua obrigação.', '',
+        'Findo esse prazo sem cumprimento, a obrigação considerar-se-á definitivamente não cumprida (art. 808.º do CC (n.º 1)), e procederei à ' + (p.consequencia || 'resolução do contrato e indemnização') + ', sem necessidade de nova comunicação.'], p, 'O(A) Credor(a), ' + _v(p.cred, 'NOME') + ',');
+    }
+  });
+
+  MINUTAS.push({
+    id: 'reclamacao_spe', nome: 'Reclamação a prestador de serviços essenciais (luz, água, gás, telecomunicações)', area: 'Consumo',
+    desc: 'Reclamação contra faturação, cobrança de consumos antigos ou ameaça de corte sem pré-aviso.',
+    base: 'Suspensão do serviço só com pré-aviso adequado; por mora, só após advertência escrita com 20 dias de antecedência, que indique o motivo e os meios para a evitar (art. 5.º da Lei n.º 23/96). Direito a fatura mensal discriminada (art. 9.º). O preço prescreve 6 meses após a prestação do serviço; a diferença por erro do prestador caduca 6 meses após o pagamento; exigência de pagamento com 10 dias úteis de antecedência (art. 10.º).',
+    campos: [{ k: 'prest', l: 'Prestador' }, { k: 'p_morada', l: 'Morada ou endereço de reclamações' }, { k: 'utente', l: 'Utente — nome, NIF, n.º de cliente, local de consumo' },
+      { k: 'problema', l: 'Problema', t: 'select', o: ['cobrança de consumos com mais de 6 meses', 'ameaça ou corte sem pré-aviso de 20 dias', 'fatura não discriminada ou com erros', 'acerto por erro do prestador pago há mais de 6 meses'] },
+      { k: 'detalhe', l: 'Detalhes (faturas, datas, valores)', t: 'area' }, LOC],
+    gerar: function (p) {
+      var pb = p.problema || 'cobrança de consumos com mais de 6 meses', fund = /6 meses/.test(pb) && /cobrança/.test(pb) ? 'O prestador só pode exigir o preço de um serviço durante os seis meses seguintes à sua prestação (art. 10.º da LSPE (n.º 1)), pelo que invoco a prescrição quanto aos consumos com mais de seis meses.' : /corte/.test(pb) ? 'A suspensão do serviço por mora só pode ocorrer depois de advertência escrita com pelo menos 20 dias de antecedência, com indicação do motivo e dos meios para a evitar (art. 5.º da Lei n.º 23/96 (n.º 2 e n.º 3)), o que não sucedeu.' : /acerto/.test(pb) ? 'O direito de cobrar a diferença resultante de erro do prestador caduca seis meses após o pagamento (art. 10.º da LSPE (n.º 2)), prazo já decorrido.' : 'Tenho direito a uma fatura mensal que especifique devidamente os serviços e as tarifas (art. 9.º da Lei n.º 23/96).';
+      return carta(p.prest, p.p_morada, 'Reclamação — ' + pb, [
+        _v(p.utente, 'UTENTE, NIF, N.º DE CLIENTE E LOCAL'), '', 'Venho reclamar do seguinte: ' + _v(p.detalhe, 'FATURAS, DATAS E VALORES') + '.', '', fund, '',
+        'Solicito a correção da situação e a resposta por escrito no prazo de 15 dias. Na falta de resposta satisfatória, recorrerei ao centro de arbitragem de consumo competente e à entidade reguladora do setor.'], p, 'O(A) Utente,', 'Por correio eletrónico para o endereço de reclamações e/ou carta registada; pode também registar no Livro de Reclamações eletrónico.');
+    }
+  });
+})();

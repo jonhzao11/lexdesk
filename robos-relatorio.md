@@ -2,7 +2,7 @@
 
 | Conta | Verificações | Problemas |
 |---|---|---|
-| Tomás Ferreira (explorador) | 396 | 0 |
+| Tomás Ferreira (explorador) | 420 | 0 |
 | Inês Carvalho (calculista) | 36 | 0 |
 | Rodrigo Matos (estudante) | 27 | 0 |
 
