@@ -7668,7 +7668,10 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-bv3', data: '2026-12-12', tit: 'Nova página de boas-vindas', txt: 'A página de boas-vindas foi simplificada: um cabeçalho com exemplos animados do simulador, das calculadoras e da jurisprudência, a escolha da fase num toque, um destaque para a comunidade com a agenda jurídica, três razões para usar o LEXDESK e as perguntas frequentes. Os blocos animam-se ao deslizar para baixo e para cima.' },
+  { id: 'n-doutrina2', data: '2026-12-14', tit: 'Autores e doutrinas em Direito Civil', txt: 'As questões controversas de Teoria Geral, Obrigações e Direitos Reais passam a identificar os autores de cada posição: personalidade do nascituro, eficácia externa das obrigações, retenção contra hipoteca, conceito de terceiro para o registo, natureza do arrendamento e venda de coisa defeituosa.' },
+    { id: 'n-doutrina1', data: '2026-12-14', tit: 'Autores e doutrinas', txt: 'Nas questões controversas da matéria explicada de Processo Civil e Processo Penal passa a aparecer quem defende cada posição, com os autores identificados. Os casos práticos relacionados mostram também as posições em jogo. As restantes disciplinas seguem por fases.' },
+    { id: 'n-bv-foto', data: '2026-12-12', tit: 'Boas-vindas mais luminosas', txt: 'O topo da página de boas-vindas passou a ter uma fotografia de uma sala de estudo com um véu claro, e o título em azul-escuro.' },
+    { id: 'n-bv3', data: '2026-12-12', tit: 'Nova página de boas-vindas', txt: 'A página de boas-vindas foi simplificada: um cabeçalho com exemplos animados do simulador, das calculadoras e da jurisprudência, a escolha da fase num toque, um destaque para a comunidade com a agenda jurídica, três razões para usar o LEXDESK e as perguntas frequentes. Os blocos animam-se ao deslizar para baixo e para cima.' },
     { id: 'n-bv-fundo', data: '2026-12-12', tit: 'Página de boas-vindas com fundo claro', txt: 'A página de boas-vindas voltou a ter o fundo claro, igual ao resto do site, em vez do tom bege.' },
     { id: 'n-calc-heranca', data: '2026-12-12', tit: 'Calculadora da herança nas calculadoras', txt: 'A calculadora da herança passou a fazer parte das Calculadoras jurídicas, num novo grupo «Sucessões». Deixou de aparecer em separado no menu Praticar; as ligações antigas abrem-na no novo lugar.' },
     { id: 'n-gerados2', data: '2026-12-12', tit: 'Casos gerados em 26 disciplinas', txt: 'Os casos gerados, as hipóteses em três atos, as consultas no escritório e as respostas a reescrever estão agora organizados por disciplina. Há 16 novos tipos de caso, de Introdução ao Estudo do Direito ao Direito do Consumo. No simulador de exames e nos casos práticos, ao escolher uma disciplina, a página desce logo até às perguntas.' },
@@ -8529,8 +8532,8 @@ vBemvindo = function () {
   if (S.bvModo === 'ola' && !sessaoAtiva() && !S.connecting) S.bvModo = 'escolha';
   var c = lsGet('lexdesk_convite'), conv = c && !sessaoAtiva() ? '<div class="emb-conv bv3-conv">Foi convidado/a por um colega para o LEXDESK. Crie conta e o convite fica registado.</div>' : '';
   var an = !S.bvAnim; S.bvAnim = true;
-  return '<div class="bv3' + (an ? ' an' : '') + '"><header class="bv3-hd"><div class="bv3-in bv3-hd-in"><span class="bv3-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span>' + bvAcc() + '</div></header>' + conv +
-    bv3Hero() + bv3Fase() + bv3Comunidade() + bv3Razoes() + bv3Faq() + bvRodape() + '</div>';
+  return '<div class="bv3' + (an ? ' an' : '') + '"><div class="bv3-top"><header class="bv3-hd"><div class="bv3-in bv3-hd-in"><span class="bv3-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span>' + bvAcc() + '</div></header>' + conv +
+    bv3Hero() + '</div>' + bv3Fase() + bv3Comunidade() + bv3Razoes() + bv3Faq() + bvRodape() + '</div>';
 };
 A['bv-editorial'] = function () { var el = document.getElementById('bv3-razoes'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 A['bv-escolher'] = function () { var el = document.getElementById('bv-escolha'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -9807,6 +9810,176 @@ exrVistaCorrecao = function (x) {
   mult.forEach(function (r) { mmax += r.cot || 0; if (x.correcao && x.correcao.det[r.k] && x.correcao.det[r.k].pct) mtot += r.cot || 0; });
   var notaG = Math.round((tot + mtot) * 2) / 2;
   return h + '<section class="gr-sec"><div class="head"><div><h2>Correção pela grelha da cadeira</h2><p class="sub">Critérios de ' + esc(grelhaDe(x.modelo.disc, 'pratica').nome) + '. Avalie cada resposta com honestidade; a nota é calculada a partir das cotações.</p></div><div class="est-tot"><b>' + String(notaG).replace('.', ',') + '</b><span>' + (todas ? 'nota pela grelha' : 'nota parcial: faltam critérios por avaliar') + ' · máx. ' + String(Math.round((max + mmax) * 2) / 2).replace('.', ',') + '</span></div></div>' + blocos + '</section>';
+};
+
+/* ===== Posições doutrinárias: quem defende o quê nas questões controversas =====
+   Texto original do LEXDESK. As posições são resumidas por palavras próprias; os nomes dos autores
+   só são associados a uma tese quando essa associação foi confirmada numa obra publicada ou num acórdão
+   que a refere. Fase 1: Processo Civil e Processo Penal. */
+var DOUTRINA = [
+  { id: 'pc-factos-compl', d: 'pc', t: 'princ', q: 'Até onde pode ir o juiz na consideração de factos não alegados?',
+    kw: /complementar|concretizador|art\. 5\.º/i,
+    pos: [
+      { tese: 'É precisa a vontade da parte', txt: 'O facto complementar que surge na instrução só pode ser usado se a parte a quem aproveita mostrar que o quer fazer seu. A razão invocada é o princípio do dispositivo: são as partes que delimitam a matéria de facto.', aut: ['Lebre de Freitas', 'Isabel Alexandre'] },
+      { tese: 'Basta o contraditório', txt: 'O juiz pode atender ao facto por iniciativa própria, desde que as partes tenham podido pronunciar-se. A procura da verdade não deixa a parte impedir o tribunal de usar um facto que já conhece.', aut: ['Miguel Teixeira de Sousa', 'Abrantes Geraldes', 'Paulo Pimenta', 'Luís Filipe Pires de Sousa'] }
+    ],
+    nota: 'A letra do art. 5.º do CPC (n.º 2, alínea b)) favorece a segunda leitura, que é hoje a mais seguida.' },
+
+  { id: 'pc-compensacao', d: 'pc', t: 'artic', q: 'A compensação deve ser invocada por exceção ou por reconvenção?',
+    kw: /compensa/i,
+    pos: [
+      { tese: 'Sempre por reconvenção', txt: 'Com o Código de 2013, quem quer opor um crédito para compensar tem de reconvir. Mesmo nas ações especiais para cumprimento de obrigações pecuniárias, a reconvenção deve ser admitida, ajustando-se a tramitação através da gestão processual e da adequação formal.', aut: ['Miguel Teixeira de Sousa'] },
+      { tese: 'Por exceção quando não há reconvenção', txt: 'Nas formas de processo que não admitem reconvenção, o réu não pode ficar privado da compensação: invoca-a então como exceção perentória.', aut: ['Lebre de Freitas'] }
+    ],
+    nota: 'As Relações dividem-se quanto à compensação já declarada fora do processo antes da ação: umas exigem sempre reconvenção, outras aceitam a exceção.' },
+
+  { id: 'pc-decl-parte', d: 'pc', t: 'prova', q: 'As declarações de parte podem, sozinhas, provar um facto favorável ao declarante?',
+    kw: /declara[çc][õo]es de parte/i,
+    pos: [
+      { tese: 'Meio de prova supletivo', txt: 'As declarações servem sobretudo para esclarecer ou completar o que resulta das outras provas, ou para os casos em que não há outras.', aut: ['Paulo Pimenta', 'Lebre de Freitas'] },
+      { tese: 'Simples princípio de prova', txt: 'Por si só não chegam: valem como indício que tem de ser confirmado por outros elementos, dado o interesse do declarante no resultado.', aut: ['Carolina Henriques Martins'] },
+      { tese: 'Livre apreciação plena', txt: 'São um meio de prova autónomo, sujeito à livre apreciação. Se o juiz ficar convencido, podem bastar para dar um facto como provado.', aut: ['Luís Filipe Pires de Sousa'] }
+    ],
+    nota: 'Nos tribunais predomina uma posição intermédia: admite-se que fundamentem a decisão, mas com especial cautela.' },
+
+  { id: 'pc-cj-fundamentos', d: 'pc', t: 'sent', q: 'O caso julgado abrange os fundamentos da sentença?',
+    kw: /caso julgado/i,
+    pos: [
+      { tese: 'Conceção restritiva', txt: 'Só a decisão fica coberta. É errado dar força de caso julgado à resposta a uma questão que é apenas antecedente lógico do dispositivo.', aut: ['Lebre de Freitas', 'Isabel Alexandre'] },
+      { tese: 'Extensão a certos fundamentos', txt: 'Os fundamentos ficam vinculativos quando condicionam o objeto de uma ação posterior, por haver relação de prejudicialidade ou sinalagmática, desde que o primeiro processo tenha dado às partes garantias equivalentes.', aut: ['Miguel Teixeira de Sousa', 'Remédio Marques'] },
+      { tese: 'A nulidade do contrato como desvio', txt: 'A decisão que declara nulo o contrato é apontada como exceção à regra de que as questões prejudiciais não ficam cobertas.', aut: ['Miguel Mesquita'] }
+    ],
+    nota: 'O Supremo tem decisões nos dois sentidos, sobretudo através da figura da autoridade de caso julgado.' },
+
+  { id: 'pc-relacao-prova', d: 'pc', t: 'rec', q: 'A Relação, ao reapreciar a prova, faz um novo julgamento?',
+    kw: /reaprecia|impugna[çc][ãa]o da (decis[ãa]o (da|sobre a) )?mat[ée]ria de facto|art\. 662/i,
+    pos: [
+      { tese: 'Controlo da razoabilidade', txt: 'A Relação limita-se a verificar se a convicção da 1.ª instância é razoável e só a altera perante erro manifesto, em respeito pela imediação.', aut: [], fonte: 'Seguida por alguns acórdãos das Relações' },
+      { tese: 'Convicção própria e autónoma', txt: 'Dentro dos pontos impugnados, a Relação forma a sua própria convicção sobre a prova livremente apreciável, podendo ouvir a gravação, renovar depoimentos e produzir nova prova.', aut: ['Abrantes Geraldes'] }
+    ],
+    nota: 'O Supremo acolhe a segunda posição.' },
+
+  { id: 'pc-legitimidade', d: 'pc', t: 'pressup', q: 'Legitimidade: relação alegada ou relação real?',
+    kw: /legitimidade/i,
+    pos: [
+      { tese: 'Relação real', txt: 'É parte legítima quem é efetivamente titular da relação material controvertida.', aut: ['Alberto dos Reis'] },
+      { tese: 'Relação como o autor a configura', txt: 'A legitimidade afere-se pela relação tal como o autor a descreve na petição. Saber se essa relação existe é já uma questão de mérito.', aut: ['Barbosa de Magalhães'] }
+    ],
+    nota: 'O legislador declarou expressamente seguir uma posição próxima da de Barbosa de Magalhães (hoje art. 30.º do CPC (n.º 3)).' },
+
+  { id: 'pp-in-dubio', d: 'pp', t: 'geral', q: 'O in dubio pro reo aplica-se a questões de direito?',
+    kw: /in dubio/i,
+    pos: [
+      { tese: 'Só na questão de facto', txt: 'O princípio resolve dúvidas sobre a prova dos factos. Perante uma dúvida de interpretação da lei, o juiz escolhe a leitura juridicamente correta e não a mais favorável ao arguido.', aut: ['Figueiredo Dias'] }
+    ],
+    nota: 'É também a orientação constante do Supremo Tribunal de Justiça.' },
+
+  { id: 'pp-indicios', d: 'pp', t: 'inq', q: 'O que são «indícios suficientes»?',
+    kw: /ind[íi]cios suficientes|art\. 283/i,
+    pos: [
+      { tese: 'Probabilidade predominante', txt: 'Só há indícios suficientes quando, perante a prova recolhida, a condenação for mais provável do que a absolvição.', aut: ['Figueiredo Dias'] },
+      { tese: 'Possibilidade razoável', txt: 'Segue-se de perto a letra da lei: basta uma possibilidade razoável de condenação, sem exigir que esta seja mais provável do que a absolvição.', aut: [], fonte: 'Parte da jurisprudência' }
+    ],
+    nota: 'A fórmula legal do art. 283.º do CPP (n.º 2) é lida por muitos tribunais à luz da primeira posição.' },
+
+  { id: 'pp-prova-derivada', d: 'pp', t: 'prova', q: 'A prova derivada de uma prova proibida também é proibida?',
+    kw: /prova proibida|m[ée]todos proibidos|art\. 126|efeito.{0,4}[àa].{0,4}dist[âa]ncia/i,
+    pos: [
+      { tese: 'Efeito-à-distância como regra', txt: 'A proibição estende-se às provas obtidas a partir da prova proibida; de outro modo, entraria por uma porta o que a lei afasta por outra. Admitem-se exceções: fonte independente, descoberta inevitável e quebra do nexo (por exemplo, uma confissão posterior livre e esclarecida).', aut: ['Germano Marques da Silva'] },
+      { tese: 'Ponderação caso a caso', txt: 'O efeito-à-distância não é automático: depende da ligação entre a prova proibida e a derivada e da gravidade da violação.', aut: [], fonte: 'Tribunal Constitucional (Acórdão n.º 198/2004) e parte da jurisprudência' }
+    ] },
+
+  /* ===== Fase 2: Direito Civil ===== */
+  { id: 'tgdc-nascituro', d: 'tgdc', t: 'pess', q: 'O nascituro concebido tem personalidade jurídica?',
+    kw: /nascituro/i,
+    pos: [
+      { tese: 'Personalidade só com o nascimento', txt: 'Segue-se a letra da lei: antes de nascer completo e com vida não há pessoa em sentido jurídico. O concebido tem interesses protegidos, mas não é titular de direitos.', aut: ['Mota Pinto', 'Carvalho Fernandes'] },
+      { tese: 'Tutela do concebido como titular', txt: 'O concebido já é um ser humano e merece ser tratado como titular de posições jurídicas, por caminhos diferentes: um direito ao ressarcimento dos danos sofridos antes de nascer, o reconhecimento de um direito à vida ou uma personalidade que fica sem efeito se não houver nascimento.', aut: ['Oliveira Ascensão', 'Menezes Cordeiro', 'Pedro Pais de Vasconcelos'] }
+    ],
+    nota: 'O art. 66.º do CC (n.º 1) faz começar a personalidade no nascimento completo e com vida; o n.º 2 faz depender desse nascimento os direitos reconhecidos aos nascituros.' },
+
+  { id: 'obr-eficacia-externa', d: 'obr', t: 'conceito', q: 'As obrigações têm eficácia externa?',
+    kw: /efic[áa]cia externa|terceiro c[úu]mplice|indu[çc][ãa]o ao incumprimento/i,
+    pos: [
+      { tese: 'Sim: o crédito deve ser respeitado por todos', txt: 'O contrato só vincula as partes, mas o direito de crédito, como qualquer direito, impõe a terceiros o dever de não o lesar. O terceiro que interfere culposamente responde perante o credor.', aut: ['Pessoa Jorge', 'Eduardo dos Santos Júnior'] },
+      { tese: 'Só através do abuso do direito', txt: 'Em regra o terceiro não responde perante o credor; só haverá responsabilidade quando a sua atuação constitua abuso do direito.', aut: ['Manuel de Andrade', 'Antunes Varela', 'Ribeiro de Faria', 'Menezes Cordeiro'] }
+    ],
+    nota: 'O art. 406.º do CC (n.º 2) é o principal argumento invocado contra a eficácia externa.' },
+
+  { id: 'civ-retencao-hipoteca', d: 'obr', t: 'garant', em: [['obr', 'garant'], ['reais', 'garant']], q: 'O direito de retenção do promitente-comprador deve prevalecer sobre a hipoteca do banco?',
+    kw: /reten[çc][ãa]o/i,
+    pos: [
+      { tese: 'Crítica à prevalência', txt: 'O regime prejudica as expectativas dos credores hipotecários, sobretudo dos bancos que financiam a construção: a retenção não está sujeita a registo e, ainda assim, passa à frente da hipoteca.', aut: ['Margarida Costa Andrade'] },
+      { tese: 'A prevalência é válida', txt: 'O legislador quis proteger quem compra casa e conhecia a crítica quando consagrou a solução. A acusação de inconstitucionalidade tem sido rejeitada.', aut: [], fonte: 'Tribunal Constitucional e Supremo Tribunal de Justiça' }
+    ],
+    nota: 'A prevalência resulta do art. 759.º do CC (n.º 2), conjugado com o art. 755.º do CC (n.º 1, alínea f)).' },
+
+  { id: 'civ-terceiros-registo', d: 'reais', t: 'terc', em: [['reais', 'terc'], ['tgdc', 'aquis', 'Como conciliar os arts. 291.º do CC e 5.º do Código do Registo Predial?']], q: 'Que relação entre o art. 291.º do CC e o art. 17.º do CRPred?',
+    kw: /terceiros? para efeitos de registo|art\. 5\.º do CRPred|art\. 291\.º/i,
+    pos: [
+      { tese: 'Conceito restrito de terceiro', txt: 'Para efeitos de registo, terceiros são apenas os que adquiriram do mesmo autor direitos incompatíveis entre si. Quem obtém uma penhora ou outro direito sem intervenção desse autor não está abrangido.', aut: ['Manuel de Andrade', 'Orlando de Carvalho'] },
+      { tese: 'Conceito amplo de terceiro', txt: 'São terceiros todos os que, tendo registado um direito sobre o prédio, o veriam afastado por um facto anterior não registado, incluindo os credores que penhoraram.', aut: [], fonte: 'STJ, Acórdão uniformizador n.º 15/97 (depois revisto)' }
+    ],
+    nota: 'O Acórdão uniformizador n.º 3/99 adotou o conceito restrito, que o legislador consagrou no art. 5.º do CRPred (n.º 4).' },
+
+  { id: 'reais-arrendamento', d: 'reais', t: 'geral', q: 'O arrendamento é um direito real?',
+    kw: /natureza (jur[íi]dica )?do (direito do )?(arrendat[áa]rio|locat[áa]rio)/i,
+    pos: [
+      { tese: 'Direito real de gozo', txt: 'O arrendatário exerce sobre a coisa um poder que a lei protege mesmo contra o adquirente do prédio, o que aproxima a sua posição dos direitos reais.', aut: ['Vaz Serra', 'Oliveira Ascensão'] },
+      { tese: 'Direito pessoal de gozo', txt: 'O gozo do arrendatário depende da obrigação do senhorio de o proporcionar: é um direito de crédito dirigido à coisa, sem o poder direto e imediato próprio dos direitos reais.', aut: ['Galvão Telles', 'Pinto Furtado', 'Pires de Lima', 'Antunes Varela', 'Menezes Leitão'] }
+    ],
+    nota: 'A segunda posição é a dominante; o art. 407.º do CC trata o direito do locatário como direito pessoal de gozo.' },
+
+  { id: 'obr-venda-defeituosa', d: 'obr', t: 'compra', q: 'Na venda de coisa defeituosa, o regime é de erro ou de incumprimento?',
+    kw: /coisa defeituosa|art\. 913/i,
+    pos: [
+      { tese: 'Regime do erro', txt: 'O art. 913.º manda aplicar as regras dos bens onerados, que conduzem à anulação por erro ou dolo; isso mostra que o problema é tratado como vício da vontade do comprador.', aut: [], fonte: 'Leitura apoiada na letra da lei' },
+      { tese: 'Cumprimento defeituoso', txt: 'Entregar coisa com defeitos é cumprir mal a obrigação: a reparação, a substituição, a redução do preço e a indemnização são remédios de incumprimento e não de invalidade.', aut: ['Romano Martinez'] }
+    ],
+    nota: 'Os tribunais tendem a combinar os dois regimes, aplicando sobretudo os meios próprios do incumprimento.' }
+];
+
+function doutrinaDe(d, t) { return DOUTRINA.filter(function (x) { return (x.em || [[x.d, x.t]]).some(function (p) { return p[0] === d && (!t || p[1] === t); }); }); }
+function doutrinaBox(x, L, titulo) {
+  return '<div class="dt-box"><span class="dt-k">' + (titulo ? esc(x.q) : 'Quem defende o quê') + '</span><div class="dt-pos">' + x.pos.map(function (p) {
+    return '<div class="dt-p"><b>' + esc(p.tese) + '</b><p>' + L(p.txt) + '</p><div class="dt-aut">' +
+      (p.aut.length ? p.aut.map(function (a) { return '<span class="dt-a">' + esc(a) + '</span>'; }).join('') : '<span class="dt-a dt-j">' + esc(p.fonte || 'Jurisprudência') + '</span>') + '</div></div>';
+  }).join('') + '</div>' + (x.nota ? '<p class="dt-nota">' + L(x.nota) + '</p>' : '') + '</div>';
+}
+
+/* Matéria explicada: a caixa aparece por baixo da questão controversa correspondente */
+var _vGuiaDT = vGuia;
+vGuia = function () {
+  var h = _vGuiaDT(), gd = S.guia || {}, xs = doutrinaDe(gd.d, gd.t);
+  if (!xs.length) return h;
+  var L = function (s) { return typeof leiLinkify === 'function' ? leiLinkify(s) : esc(s); }, soltos = [];
+  xs.forEach(function (x) {
+    var lq = ((x.em || []).filter(function (p) { return p[0] === gd.d && p[1] === gd.t; })[0] || [])[2] || x.q, k = '<h3>' + esc(lq) + '</h3>', i = h.indexOf(k);
+    if (i < 0) { soltos.push(x); return; }
+    var j = h.indexOf('</div>', i + k.length);
+    h = h.slice(0, j) + doutrinaBox(x, L) + h.slice(j);
+  });
+  if (soltos.length) {
+    var sec = '<section class="card gu-s gu-ctr" id="gu-dt"><h2>Posições doutrinárias</h2>' + soltos.map(function (x) { return doutrinaBox(x, L, true); }).join('') + '</section>';
+    var m = h.indexOf('<section class="card gu-s" id="gu-c">');
+    h = m >= 0 ? h.slice(0, m) + sec + h.slice(m) : h.replace('</article>', sec + '</article>');
+  }
+  return h;
+};
+
+/* Casos práticos: depois de ver a correção, mostra as posições doutrinárias em jogo */
+var _vCasoDT = vCaso;
+vCaso = function () {
+  var h = _vCasoDT(), c = CASOS.filter(function (x) { return x.id === S.caseId; })[0];
+  if (!c) return h;
+  var st = Store.get('cs_' + c.id) || {}, show = S.caseShow[c.id] || st.done;
+  if (!show) return h;
+  var mod = (typeof CASOS_MODELO !== 'undefined' && CASOS_MODELO[c.id]) || [];
+  var txt = [c.enunciado].concat(c.perguntas || [], c.topicos || [], [].concat.apply([], mod.map ? mod.map(function (x) { return x && x.join ? x : [String(x || '')]; }) : [])).join(' ');
+  var xs = DOUTRINA.filter(function (x) { var ds = (x.em || [[x.d]]).map(function (p) { return p[0]; }); return ds.indexOf(c.d) >= 0 || (c.d === 'pj' && (x.d === 'pc' || x.d === 'pp')); }).filter(function (x) { return x.kw.test(txt); });
+  if (!xs.length) return h;
+  var L = function (s) { return typeof leiLinkify === 'function' ? leiLinkify(s) : esc(s); };
+  return h + '<section class="card dt-caso" data-gl="' + c.d + '"><h2>Posições doutrinárias em jogo</h2><p class="gu-qn">Numa resposta de exame, exponha a divergência, identifique os autores e tome posição fundamentada.</p>' + xs.map(function (x) { return doutrinaBox(x, L, true); }).join('') + '</section>';
 };
 
 /* ---------- TREINO (3): casos gerados, hipóteses em três atos, consulta no escritório e reescrita ---------- */
