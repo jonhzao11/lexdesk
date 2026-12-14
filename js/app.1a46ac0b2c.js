@@ -7668,7 +7668,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-doutrina1', data: '2026-12-14', tit: 'Autores e doutrinas', txt: 'Nas questões controversas da matéria explicada de Processo Civil e Processo Penal passa a aparecer quem defende cada posição, com os autores identificados. Os casos práticos relacionados mostram também as posições em jogo. As restantes disciplinas seguem por fases.' },
+  { id: 'n-doutrina3', data: '2026-12-14', tit: 'Autores e doutrinas em Penal e Constitucional', txt: 'Novas posições identificadas por autor: dolo eventual, consumação do furto, crime continuado, natureza dos direitos sociais e proibição do retrocesso. Só são citados autores portugueses.' },
+    { id: 'n-doutrina2', data: '2026-12-14', tit: 'Autores e doutrinas em Direito Civil', txt: 'As questões controversas de Teoria Geral, Obrigações e Direitos Reais passam a identificar os autores de cada posição: personalidade do nascituro, eficácia externa das obrigações, retenção contra hipoteca, conceito de terceiro para o registo, natureza do arrendamento e venda de coisa defeituosa.' },
+    { id: 'n-doutrina1', data: '2026-12-14', tit: 'Autores e doutrinas', txt: 'Nas questões controversas da matéria explicada de Processo Civil e Processo Penal passa a aparecer quem defende cada posição, com os autores identificados. Os casos práticos relacionados mostram também as posições em jogo. As restantes disciplinas seguem por fases.' },
     { id: 'n-bv-foto', data: '2026-12-12', tit: 'Boas-vindas mais luminosas', txt: 'O topo da página de boas-vindas passou a ter uma fotografia de uma sala de estudo com um véu claro, e o título em azul-escuro.' },
     { id: 'n-bv3', data: '2026-12-12', tit: 'Nova página de boas-vindas', txt: 'A página de boas-vindas foi simplificada: um cabeçalho com exemplos animados do simulador, das calculadoras e da jurisprudência, a escolha da fase num toque, um destaque para a comunidade com a agenda jurídica, três razões para usar o LEXDESK e as perguntas frequentes. Os blocos animam-se ao deslizar para baixo e para cima.' },
     { id: 'n-bv-fundo', data: '2026-12-12', tit: 'Página de boas-vindas com fundo claro', txt: 'A página de boas-vindas voltou a ter o fundo claro, igual ao resto do site, em vez do tom bege.' },
@@ -9886,14 +9888,108 @@ var DOUTRINA = [
     pos: [
       { tese: 'Efeito-à-distância como regra', txt: 'A proibição estende-se às provas obtidas a partir da prova proibida; de outro modo, entraria por uma porta o que a lei afasta por outra. Admitem-se exceções: fonte independente, descoberta inevitável e quebra do nexo (por exemplo, uma confissão posterior livre e esclarecida).', aut: ['Germano Marques da Silva'] },
       { tese: 'Ponderação caso a caso', txt: 'O efeito-à-distância não é automático: depende da ligação entre a prova proibida e a derivada e da gravidade da violação.', aut: [], fonte: 'Tribunal Constitucional (Acórdão n.º 198/2004) e parte da jurisprudência' }
-    ] }
+    ] },
+
+  /* ===== Fase 2: Direito Civil ===== */
+  { id: 'tgdc-nascituro', d: 'tgdc', t: 'pess', q: 'O nascituro concebido tem personalidade jurídica?',
+    kw: /nascituro/i,
+    pos: [
+      { tese: 'Personalidade só com o nascimento', txt: 'Segue-se a letra da lei: antes de nascer completo e com vida não há pessoa em sentido jurídico. O concebido tem interesses protegidos, mas não é titular de direitos.', aut: ['Mota Pinto', 'Carvalho Fernandes'] },
+      { tese: 'Tutela do concebido como titular', txt: 'O concebido já é um ser humano e merece ser tratado como titular de posições jurídicas, por caminhos diferentes: um direito ao ressarcimento dos danos sofridos antes de nascer, o reconhecimento de um direito à vida ou uma personalidade que fica sem efeito se não houver nascimento.', aut: ['Oliveira Ascensão', 'Menezes Cordeiro', 'Pedro Pais de Vasconcelos'] }
+    ],
+    nota: 'O art. 66.º do CC (n.º 1) faz começar a personalidade no nascimento completo e com vida; o n.º 2 faz depender desse nascimento os direitos reconhecidos aos nascituros.' },
+
+  { id: 'obr-eficacia-externa', d: 'obr', t: 'conceito', q: 'As obrigações têm eficácia externa?',
+    kw: /efic[áa]cia externa|terceiro c[úu]mplice|indu[çc][ãa]o ao incumprimento/i,
+    pos: [
+      { tese: 'Sim: o crédito deve ser respeitado por todos', txt: 'O contrato só vincula as partes, mas o direito de crédito, como qualquer direito, impõe a terceiros o dever de não o lesar. O terceiro que interfere culposamente responde perante o credor.', aut: ['Pessoa Jorge', 'Eduardo dos Santos Júnior'] },
+      { tese: 'Só através do abuso do direito', txt: 'Em regra o terceiro não responde perante o credor; só haverá responsabilidade quando a sua atuação constitua abuso do direito.', aut: ['Manuel de Andrade', 'Antunes Varela', 'Ribeiro de Faria', 'Menezes Cordeiro'] }
+    ],
+    nota: 'O art. 406.º do CC (n.º 2) é o principal argumento invocado contra a eficácia externa.' },
+
+  { id: 'civ-retencao-hipoteca', d: 'obr', t: 'garant', em: [['obr', 'garant'], ['reais', 'garant']], q: 'O direito de retenção do promitente-comprador deve prevalecer sobre a hipoteca do banco?',
+    kw: /reten[çc][ãa]o/i,
+    pos: [
+      { tese: 'Crítica à prevalência', txt: 'O regime prejudica as expectativas dos credores hipotecários, sobretudo dos bancos que financiam a construção: a retenção não está sujeita a registo e, ainda assim, passa à frente da hipoteca.', aut: ['Margarida Costa Andrade'] },
+      { tese: 'A prevalência é válida', txt: 'O legislador quis proteger quem compra casa e conhecia a crítica quando consagrou a solução. A acusação de inconstitucionalidade tem sido rejeitada.', aut: [], fonte: 'Tribunal Constitucional e Supremo Tribunal de Justiça' }
+    ],
+    nota: 'A prevalência resulta do art. 759.º do CC (n.º 2), conjugado com o art. 755.º do CC (n.º 1, alínea f)).' },
+
+  { id: 'civ-terceiros-registo', d: 'reais', t: 'terc', em: [['reais', 'terc'], ['tgdc', 'aquis', 'Como conciliar os arts. 291.º do CC e 5.º do Código do Registo Predial?']], q: 'Que relação entre o art. 291.º do CC e o art. 17.º do CRPred?',
+    kw: /terceiros? para efeitos de registo|art\. 5\.º do CRPred|art\. 291\.º/i,
+    pos: [
+      { tese: 'Conceito restrito de terceiro', txt: 'Para efeitos de registo, terceiros são apenas os que adquiriram do mesmo autor direitos incompatíveis entre si. Quem obtém uma penhora ou outro direito sem intervenção desse autor não está abrangido.', aut: ['Manuel de Andrade', 'Orlando de Carvalho'] },
+      { tese: 'Conceito amplo de terceiro', txt: 'São terceiros todos os que, tendo registado um direito sobre o prédio, o veriam afastado por um facto anterior não registado, incluindo os credores que penhoraram.', aut: [], fonte: 'STJ, Acórdão uniformizador n.º 15/97 (depois revisto)' }
+    ],
+    nota: 'O Acórdão uniformizador n.º 3/99 adotou o conceito restrito, que o legislador consagrou no art. 5.º do CRPred (n.º 4).' },
+
+  { id: 'reais-arrendamento', d: 'reais', t: 'geral', q: 'O arrendamento é um direito real?',
+    kw: /natureza (jur[íi]dica )?do (direito do )?(arrendat[áa]rio|locat[áa]rio)/i,
+    pos: [
+      { tese: 'Direito real de gozo', txt: 'O arrendatário exerce sobre a coisa um poder que a lei protege mesmo contra o adquirente do prédio, o que aproxima a sua posição dos direitos reais.', aut: ['Vaz Serra', 'Oliveira Ascensão'] },
+      { tese: 'Direito pessoal de gozo', txt: 'O gozo do arrendatário depende da obrigação do senhorio de o proporcionar: é um direito de crédito dirigido à coisa, sem o poder direto e imediato próprio dos direitos reais.', aut: ['Galvão Telles', 'Pinto Furtado', 'Pires de Lima', 'Antunes Varela', 'Menezes Leitão'] }
+    ],
+    nota: 'A segunda posição é a dominante; o art. 407.º do CC trata o direito do locatário como direito pessoal de gozo.' },
+
+  { id: 'obr-venda-defeituosa', d: 'obr', t: 'compra', q: 'Na venda de coisa defeituosa, o regime é de erro ou de incumprimento?',
+    kw: /coisa defeituosa|art\. 913/i,
+    pos: [
+      { tese: 'Regime do erro', txt: 'O art. 913.º manda aplicar as regras dos bens onerados, que conduzem à anulação por erro ou dolo; isso mostra que o problema é tratado como vício da vontade do comprador.', aut: [], fonte: 'Leitura apoiada na letra da lei' },
+      { tese: 'Cumprimento defeituoso', txt: 'Entregar coisa com defeitos é cumprir mal a obrigação: a reparação, a substituição, a redução do preço e a indemnização são remédios de incumprimento e não de invalidade.', aut: ['Romano Martinez'] }
+    ],
+    nota: 'Os tribunais tendem a combinar os dois regimes, aplicando sobretudo os meios próprios do incumprimento.' },
+
+  /* ===== Fase 3: Direito Penal e Constitucional ===== */
+  { id: 'pen-dolo-eventual', d: 'pen', t: 'facto', q: 'Qual o melhor critério para distinguir dolo eventual de negligência consciente?',
+    kw: /dolo eventual|neglig[êe]ncia consciente/i,
+    pos: [
+      { tese: 'Conformação (critério legal)', txt: 'Há dolo eventual quando o agente, tendo previsto a realização do facto como possível, leva a sério essa possibilidade e decide agir mesmo assim, aceitando a lesão do bem jurídico. Na negligência consciente, confia que o resultado não se produzirá.', aut: ['Paulo Pinto de Albuquerque'] },
+      { tese: 'Critérios de probabilidade', txt: 'A distinção faz-se pelo grau de probabilidade que o agente representou: quanto mais provável o resultado na sua representação, mais perto se está do dolo.', aut: [], fonte: 'Teorias cognitivas, sem acolhimento na lei portuguesa' }
+    ],
+    nota: 'O art. 14.º do CP (n.º 3) adota expressamente a fórmula da conformação.' },
+
+  { id: 'pen-furto-consumacao', d: 'pen', t: 'patr', q: 'Quando se consuma o furto?',
+    kw: /furto/i,
+    pos: [
+      { tese: 'Domínio de facto minimamente estável', txt: 'A subtração só se completa quando o anterior detentor perde o domínio sobre a coisa e esta entra, de modo minimamente estável, no domínio de facto do agente. Antes disso há tentativa.', aut: ['José de Faria Costa'] },
+      { tese: 'Basta a remoção ou o apossamento', txt: 'O furto consuma-se logo que o agente se apodera da coisa ou a retira do lugar onde estava, ainda que por breves instantes.', aut: [], fonte: 'Parte da jurisprudência' }
+    ],
+    nota: 'Nos estabelecimentos comerciais, os tribunais apontam muitas vezes a passagem das caixas sem pagar como o momento decisivo.' },
+
+  { id: 'pen-crime-continuado', d: 'pen', t: 'conc', q: 'O crime continuado ainda se justifica?',
+    kw: /crime continuado/i,
+    pos: [
+      { tese: 'Fundamento: culpa consideravelmente diminuída', txt: 'A figura justifica-se quando uma mesma situação exterior, alheia ao agente, facilita a repetição do crime e torna cada vez menos exigível que ele se comporte de outro modo. A menor culpa justifica tratar a série como um só crime.', aut: ['Eduardo Correia'] },
+      { tese: 'Limitação pelo legislador', txt: 'As críticas ao uso da figura em crimes graves contra a mesma pessoa levaram o legislador a excluí-la nos crimes contra bens eminentemente pessoais.', aut: [], fonte: 'Opção legislativa (art. 30.º, n.º 3, do CP)' }
+    ],
+    nota: 'A conceção de Eduardo Correia está na origem do art. 30.º do CP (n.º 2).' },
+
+  { id: 'con-direitos-sociais', d: 'con', t: 'dir', q: 'Os direitos sociais são verdadeiros direitos subjetivos?',
+    kw: /direitos sociais/i,
+    pos: [
+      { tese: 'Regimes diferentes', txt: 'Os direitos, liberdades e garantias e os direitos sociais diferem na estrutura e no regime: os direitos sociais dependem em larga medida da concretização pelo legislador e não dão, em regra, pretensões imediatamente exigíveis em tribunal.', aut: ['Vieira de Andrade'] },
+      { tese: 'Unidade dogmática', txt: 'Os direitos sociais são direitos fundamentais de pleno direito e devem ter, no essencial, a mesma proteção dos direitos de liberdade; a dependência de recursos financeiros não basta para os distinguir.', aut: ['Jorge Reis Novais'] }
+    ],
+    nota: 'A primeira posição é a maioritária.' },
+
+  { id: 'con-retrocesso', d: 'con', t: 'social', q: 'Os cortes de pensões violam a proibição do retrocesso?',
+    kw: /retrocesso/i,
+    pos: [
+      { tese: 'Existe proibição do retrocesso social', txt: 'Uma vez concretizado pelo legislador, o direito social fica protegido contra supressões que o esvaziem. Com o tempo, a posição foi atenuada: admite-se a redução se houver alternativa ou compensação e se respeitar o núcleo essencial.', aut: ['Gomes Canotilho', 'Vital Moreira'] },
+      { tese: 'Não existe como princípio autónomo', txt: 'A ideia vem da doutrina alemã, onde os direitos sociais não estão na Constituição. Entre nós, as reduções devem ser controladas como restrições a direitos fundamentais, com os critérios da proporcionalidade, da igualdade e da proteção da confiança.', aut: ['Jorge Reis Novais'] }
+    ],
+    nota: 'Nos acórdãos sobre as medidas de austeridade, o Tribunal Constitucional decidiu sobretudo com base na igualdade e na proteção da confiança.' }
 ];
 
-function doutrinaDe(d, t) { return DOUTRINA.filter(function (x) { return x.d === d && (!t || x.t === t); }); }
+/* Só autores portugueses (doutrina jurídica portuguesa). Um nome que não conste desta lista nunca é mostrado. */
+var AUTORES_PT = ['Abrantes Geraldes', 'Alberto dos Reis', 'Antunes Varela', 'Barbosa de Magalhães', 'Carolina Henriques Martins', 'Carvalho Fernandes', 'Eduardo dos Santos Júnior', 'Figueiredo Dias', 'Galvão Telles', 'Germano Marques da Silva', 'Isabel Alexandre', 'Lebre de Freitas', 'Luís Filipe Pires de Sousa', 'Manuel de Andrade', 'Margarida Costa Andrade', 'Menezes Cordeiro', 'Menezes Leitão', 'Miguel Mesquita', 'Miguel Teixeira de Sousa', 'Mota Pinto', 'Oliveira Ascensão', 'Orlando de Carvalho', 'Paulo Pimenta', 'Pedro Pais de Vasconcelos', 'Pessoa Jorge', 'Pinto Furtado', 'Pires de Lima', 'Remédio Marques', 'Ribeiro de Faria', 'Romano Martinez', 'Vaz Serra', 'Paulo Pinto de Albuquerque', 'José de Faria Costa', 'Eduardo Correia', 'Vieira de Andrade', 'Jorge Reis Novais', 'Gomes Canotilho', 'Vital Moreira'];
+function autoresPT(l) { return (l || []).filter(function (a) { return AUTORES_PT.indexOf(a) >= 0; }); }
+
+function doutrinaDe(d, t) { return DOUTRINA.filter(function (x) { return (x.em || [[x.d, x.t]]).some(function (p) { return p[0] === d && (!t || p[1] === t); }); }); }
 function doutrinaBox(x, L, titulo) {
   return '<div class="dt-box"><span class="dt-k">' + (titulo ? esc(x.q) : 'Quem defende o quê') + '</span><div class="dt-pos">' + x.pos.map(function (p) {
     return '<div class="dt-p"><b>' + esc(p.tese) + '</b><p>' + L(p.txt) + '</p><div class="dt-aut">' +
-      (p.aut.length ? p.aut.map(function (a) { return '<span class="dt-a">' + esc(a) + '</span>'; }).join('') : '<span class="dt-a dt-j">' + esc(p.fonte || 'Jurisprudência') + '</span>') + '</div></div>';
+      (autoresPT(p.aut).length ? autoresPT(p.aut).map(function (a) { return '<span class="dt-a">' + esc(a) + '</span>'; }).join('') : '<span class="dt-a dt-j">' + esc(p.fonte || 'Jurisprudência') + '</span>') + '</div></div>';
   }).join('') + '</div>' + (x.nota ? '<p class="dt-nota">' + L(x.nota) + '</p>' : '') + '</div>';
 }
 
@@ -9904,7 +10000,7 @@ vGuia = function () {
   if (!xs.length) return h;
   var L = function (s) { return typeof leiLinkify === 'function' ? leiLinkify(s) : esc(s); }, soltos = [];
   xs.forEach(function (x) {
-    var k = '<h3>' + esc(x.q) + '</h3>', i = h.indexOf(k);
+    var lq = ((x.em || []).filter(function (p) { return p[0] === gd.d && p[1] === gd.t; })[0] || [])[2] || x.q, k = '<h3>' + esc(lq) + '</h3>', i = h.indexOf(k);
     if (i < 0) { soltos.push(x); return; }
     var j = h.indexOf('</div>', i + k.length);
     h = h.slice(0, j) + doutrinaBox(x, L) + h.slice(j);
@@ -9926,7 +10022,7 @@ vCaso = function () {
   if (!show) return h;
   var mod = (typeof CASOS_MODELO !== 'undefined' && CASOS_MODELO[c.id]) || [];
   var txt = [c.enunciado].concat(c.perguntas || [], c.topicos || [], [].concat.apply([], mod.map ? mod.map(function (x) { return x && x.join ? x : [String(x || '')]; }) : [])).join(' ');
-  var xs = DOUTRINA.filter(function (x) { return x.d === c.d || (c.d === 'pj' && (x.d === 'pc' || x.d === 'pp')); }).filter(function (x) { return x.kw.test(txt); });
+  var xs = DOUTRINA.filter(function (x) { var ds = (x.em || [[x.d]]).map(function (p) { return p[0]; }); return ds.indexOf(c.d) >= 0 || (c.d === 'pj' && (x.d === 'pc' || x.d === 'pp')); }).filter(function (x) { return x.kw.test(txt); });
   if (!xs.length) return h;
   var L = function (s) { return typeof leiLinkify === 'function' ? leiLinkify(s) : esc(s); };
   return h + '<section class="card dt-caso" data-gl="' + c.d + '"><h2>Posições doutrinárias em jogo</h2><p class="gu-qn">Numa resposta de exame, exponha a divergência, identifique os autores e tome posição fundamentada.</p>' + xs.map(function (x) { return doutrinaBox(x, L, true); }).join('') + '</section>';
