@@ -7668,7 +7668,10 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-doutrina2', data: '2026-12-14', tit: 'Autores e doutrinas em Direito Civil', txt: 'As questões controversas de Teoria Geral, Obrigações e Direitos Reais passam a identificar os autores de cada posição: personalidade do nascituro, eficácia externa das obrigações, retenção contra hipoteca, conceito de terceiro para o registo, natureza do arrendamento e venda de coisa defeituosa.' },
+  { id: 'n-mestrado3', data: '2026-12-14', tit: 'Mestrado: verificar a tese, normas da faculdade e plano de escrita', txt: 'Na Dissertação há cinco separadores novos. Carregue as normas de formatação da sua faculdade e confirme os valores lidos. Carregue o ficheiro da tese (Word ou PDF) e receba um relatório sobre formatação, estrutura, extensão, citações, acórdãos, artigos de lei e grafia, lido no seu dispositivo. Organize cada secção com objetivo, ideia e fontes, colando ligações da DGSI, do Tribunal Constitucional ou do Diário da República. Veja ainda o cronograma calculado a partir da data de entrega, o caderno de jurisprudência e o simulador de defesa com cronómetro e arguente virtual.' },
+  { id: 'n-doutrina4', data: '2026-12-14', tit: 'Autores em Sucessões, Administrativo e Trabalho', txt: 'Novas posições identificadas por autor: indignidade sucessória, falta de audiência prévia e dever de ocupação efetiva.' },
+    { id: 'n-doutrina3', data: '2026-12-14', tit: 'Autores e doutrinas em Penal e Constitucional', txt: 'Novas posições identificadas por autor: dolo eventual, consumação do furto, crime continuado, natureza dos direitos sociais e proibição do retrocesso. Só são citados autores portugueses.' },
+    { id: 'n-doutrina2', data: '2026-12-14', tit: 'Autores e doutrinas em Direito Civil', txt: 'As questões controversas de Teoria Geral, Obrigações e Direitos Reais passam a identificar os autores de cada posição: personalidade do nascituro, eficácia externa das obrigações, retenção contra hipoteca, conceito de terceiro para o registo, natureza do arrendamento e venda de coisa defeituosa.' },
     { id: 'n-doutrina1', data: '2026-12-14', tit: 'Autores e doutrinas', txt: 'Nas questões controversas da matéria explicada de Processo Civil e Processo Penal passa a aparecer quem defende cada posição, com os autores identificados. Os casos práticos relacionados mostram também as posições em jogo. As restantes disciplinas seguem por fases.' },
     { id: 'n-bv-foto', data: '2026-12-12', tit: 'Boas-vindas mais luminosas', txt: 'O topo da página de boas-vindas passou a ter uma fotografia de uma sala de estudo com um véu claro, e o título em azul-escuro.' },
     { id: 'n-bv3', data: '2026-12-12', tit: 'Nova página de boas-vindas', txt: 'A página de boas-vindas foi simplificada: um cabeçalho com exemplos animados do simulador, das calculadoras e da jurisprudência, a escolha da fase num toque, um destaque para a comunidade com a agenda jurídica, três razões para usar o LEXDESK e as perguntas frequentes. Os blocos animam-se ao deslizar para baixo e para cima.' },
@@ -7956,6 +7959,547 @@ msUCs = function (d) {
   return h.slice(0, i) + '<button class="ms-vm' + (ab ? ' on' : '') + '" data-a="ms-uc-mais" aria-expanded="' + ab + '">' + (ab ? 'Ver menos' : 'Ver mais · ' + plural(n, 'disciplina', 'disciplinas')) + '<span aria-hidden="true">⌄</span></button>' + (ab ? '<div class="ms-vm-l">' + lista + '</div>' : '') + h.slice(j);
 };
 A['ms-uc-mais'] = function () { S.msUcAb = !S.msUcAb; render(); };
+
+/* ===== LEXDESK — Mestrado (3): normas da faculdade, verificação da tese, plano de escrita,
+   cronograma ao contrário, caderno de jurisprudência e simulador de defesa. Texto original do LEXDESK. ===== */
+
+/* ---------- dados ---------- */
+function m3D() {
+  var d = msD();
+  ['normas', 'plano'].forEach(function (k) { if (!Array.isArray(d[k])) d[k] = []; });
+  d.biblio.forEach(function (b) { b.cap = b.cap || ''; });
+  return d;
+}
+function m3Mod(fn) { var d = m3D(); fn(d); msGuardar(d); render(); }
+function m3Norma(d) { return d.normas.filter(function (n) { return n.id === d.normaAtiva; })[0] || d.normas[0] || null; }
+var M3_ELEM = [['capa', 'Capa e folha de rosto'], ['resumo', 'Resumo e abstract'], ['palavras', 'Palavras-chave'], ['abrev', 'Lista de abreviaturas'], ['indice', 'Índice'], ['intro', 'Introdução'], ['concl', 'Conclusões'], ['biblio', 'Bibliografia final'], ['juris', 'Lista de jurisprudência'], ['decl', 'Declaração de originalidade']];
+var M3_FONTES = ['Times New Roman', 'Arial', 'Calibri', 'Cambria', 'Garamond', 'Georgia', 'Book Antiqua', 'Palatino Linotype', 'Verdana', 'Helvetica'];
+function m3NormaVazia() { return { id: uid('nr'), fac: '', curso: '', mt: 3, mb: 2.5, ml: 3, mr: 2.5, fonte: 'Times New Roman', tam: 12, tamNotas: 10, esp: 1.5, espNotas: 1, limite: 0, limUnid: 'car', limNotas: false, cit: 'iso', numer: '', elem: { capa: 1, resumo: 1, palavras: 1, indice: 1, intro: 1, concl: 1, biblio: 1 }, duvida: [] }; }
+
+/* ---------- leitura de ficheiros (Word por dentro, sem enviar nada para servidores) ---------- */
+function m3Unzip(buf) {
+  var dv = new DataView(buf), u8 = new Uint8Array(buf), fim = -1;
+  for (var i = u8.length - 22; i >= Math.max(0, u8.length - 66000); i--) if (dv.getUint32(i, true) === 0x06054b50) { fim = i; break; }
+  if (fim < 0) return Promise.reject(new Error('O ficheiro não parece ser um documento Word (.docx).'));
+  var n = dv.getUint16(fim + 10, true), p = dv.getUint32(fim + 16, true), ents = {};
+  for (var k = 0; k < n; k++) {
+    var met = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), off = dv.getUint32(p + 42, true);
+    var nome = new TextDecoder().decode(u8.subarray(p + 46, p + 46 + nl));
+    ents[nome] = { met: met, csz: csz, off: off };
+    p += 46 + nl + xl + cl;
+  }
+  var ler = function (nome) {
+    var e = ents[nome]; if (!e) return Promise.resolve(null);
+    var lo = e.off, ini = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true), dados = u8.subarray(ini, ini + e.csz);
+    if (e.met === 0) return Promise.resolve(new TextDecoder().decode(dados));
+    if (typeof DecompressionStream === 'undefined') return Promise.reject(new Error('Este navegador não consegue abrir ficheiros Word. Atualize-o ou use o Chrome, o Edge, o Firefox ou o Safari recentes.'));
+    var s = new Blob([dados]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+    return new Response(s).text();
+  };
+  return Promise.resolve({ nomes: Object.keys(ents), ler: ler });
+}
+function m3Xml(t) { return t ? new DOMParser().parseFromString(t, 'application/xml') : null; }
+var M3_W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+function m3A(el, a) { return el ? (el.getAttributeNS(M3_W, a) || el.getAttribute('w:' + a)) : null; }
+function m3Q(el, tag) { return el ? Array.prototype.slice.call(el.getElementsByTagNameNS(M3_W, tag)) : []; }
+function m3Q1(el, tag) { return m3Q(el, tag)[0] || null; }
+function m3TextoP(p) { return m3Q(p, 't').map(function (t) { return t.textContent; }).join(''); }
+
+/* Lê um .docx: parágrafos com estilo, notas de rodapé, margens, letra, espaçamento e numeração */
+function m3LerDocx(buf) {
+  return m3Unzip(buf).then(function (z) {
+    return Promise.all(['word/document.xml', 'word/styles.xml', 'word/footnotes.xml'].map(z.ler)).then(function (r) {
+      var rod = z.nomes.filter(function (n) { return /^word\/footer\d*\.xml$/.test(n); });
+      return Promise.all(rod.map(z.ler)).then(function (fs) { return { doc: m3Xml(r[0]), sty: m3Xml(r[1]), fn: m3Xml(r[2]), rod: fs.join(' ') }; });
+    });
+  }).then(function (x) {
+    if (!x.doc) throw new Error('Não foi possível ler o conteúdo do documento.');
+    // estilos
+    var est = {}, def = { fonte: null, sz: null, line: null, rule: null };
+    if (x.sty) {
+      var dd = m3Q1(x.sty, 'docDefaults');
+      if (dd) { var rf = m3Q1(dd, 'rFonts'), sz = m3Q1(dd, 'sz'), sp = m3Q1(dd, 'spacing'); def.fonte = m3A(rf, 'ascii') || m3A(rf, 'hAnsi'); def.sz = sz ? Number(m3A(sz, 'val')) / 2 : null; if (sp) { def.line = Number(m3A(sp, 'line')) || null; def.rule = m3A(sp, 'lineRule'); } }
+      m3Q(x.sty, 'style').forEach(function (s) {
+        var id = m3A(s, 'styleId'), nm = m3Q1(s, 'name'), b = m3Q1(s, 'basedOn'), rf = m3Q1(s, 'rFonts'), sz = m3Q1(s, 'sz'), sp = m3Q1(s, 'spacing'), ol = m3Q1(s, 'outlineLvl');
+        est[id] = { nome: m3A(nm, 'val') || id, base: m3A(b, 'val'), fonte: m3A(rf, 'ascii') || m3A(rf, 'hAnsi'), sz: sz ? Number(m3A(sz, 'val')) / 2 : null, line: sp && m3A(sp, 'line') ? Number(m3A(sp, 'line')) : null, rule: sp ? m3A(sp, 'lineRule') : null, nivel: ol ? Number(m3A(ol, 'val')) : null };
+      });
+    }
+    var defSid = null; if (x.sty) m3Q(x.sty, 'style').forEach(function (s) { if (m3A(s, 'type') === 'paragraph' && (m3A(s, 'default') === '1' || m3A(s, 'default') === 'true')) defSid = m3A(s, 'styleId'); });
+    var herd = function (id, k) { if (!id) id = defSid; var g = 0; while (id && est[id] && g++ < 10) { if (est[id][k] != null) return est[id][k]; id = est[id].base; } return k === 'fonte' ? def.fonte : k === 'sz' ? def.sz : k === 'line' ? def.line : k === 'rule' ? def.rule : null; };
+    var titulo = function (id) { if (!id) return null; var n = String((est[id] && est[id].nome) || id).toLowerCase(), lv = herd(id, 'nivel'); if (/^(heading|título|titulo|cabeçalho)\s*\d/.test(n)) return Number((n.match(/\d/) || ['1'])[0]); return lv != null && lv < 9 ? lv + 1 : null; };
+    // corpo
+    var body = m3Q1(x.doc, 'body'), pars = [], fontes = {}, tams = {}, esps = {};
+    m3Q(body, 'p').forEach(function (p) {
+      var ppr = m3Q1(p, 'pPr'), ps = m3Q1(ppr, 'pStyle'), sid = ps ? m3A(ps, 'val') : null, sp = ppr ? m3Q1(ppr, 'spacing') : null, txt = m3TextoP(p);
+      var refs = m3Q(p, 'footnoteReference').map(function (f) { return Number(m3A(f, 'id')); });
+      var nv = titulo(sid); if (nv == null && ppr) { var ol = m3Q1(ppr, 'outlineLvl'); if (ol) nv = Number(m3A(ol, 'val')) + 1; }
+      var line = sp && m3A(sp, 'line') ? Number(m3A(sp, 'line')) : herd(sid, 'line'), rule = sp && m3A(sp, 'lineRule') ? m3A(sp, 'lineRule') : herd(sid, 'rule');
+      var rec = { t: txt, nivel: nv, refs: refs, esp: line && (!rule || rule === 'auto') ? Math.round(line / 24) / 10 : null, inst: m3Q(p, 'instrText').map(function (i) { return i.textContent; }).join(' ') };
+      pars.push(rec);
+      if (nv == null && txt.trim().length > 60) {
+        if (rec.esp) esps[rec.esp] = (esps[rec.esp] || 0) + txt.length;
+        m3Q(p, 'r').forEach(function (r) {
+          var rpr = m3Q1(r, 'rPr'), rf = m3Q1(rpr, 'rFonts'), sz = m3Q1(rpr, 'sz'), tt = m3Q(r, 't').map(function (t) { return t.textContent; }).join(''), L = tt.length; if (!L) return;
+          var f = m3A(rf, 'ascii') || m3A(rf, 'hAnsi') || herd(sid, 'fonte') || '?', s = sz ? Number(m3A(sz, 'val')) / 2 : herd(sid, 'sz');
+          fontes[f] = (fontes[f] || 0) + L; if (s) tams[s] = (tams[s] || 0) + L;
+        });
+      }
+    });
+    // notas de rodapé
+    var notas = {}, tamN = {};
+    if (x.fn) m3Q(x.fn, 'footnote').forEach(function (f) {
+      var id = Number(m3A(f, 'id')); if (id <= 0) return;
+      notas[id] = m3Q(f, 'p').map(m3TextoP).join(' ').trim();
+      m3Q(f, 'r').forEach(function (r) { var sz = m3Q1(m3Q1(r, 'rPr'), 'sz'), L = m3Q(r, 't').map(function (t) { return t.textContent; }).join('').length; var s = sz ? Number(m3A(sz, 'val')) / 2 : herd('FootnoteText', 'sz') || herd('Textodenotaderodap', 'sz'); if (L && s) tamN[s] = (tamN[s] || 0) + L; });
+    });
+    var sect = m3Q(body, 'sectPr'), mg = sect.length ? m3Q1(sect[sect.length - 1], 'pgMar') : null, cm = function (v) { return v ? Math.round(Number(v) / 567 * 10) / 10 : null; };
+    var moda = function (o) { var k = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; })[0]; return k == null ? null : k; };
+    return {
+      tipo: 'docx', pars: pars, notas: notas,
+      margens: mg ? { t: cm(m3A(mg, 'top')), b: cm(m3A(mg, 'bottom')), l: cm(m3A(mg, 'left')), r: cm(m3A(mg, 'right')) } : null,
+      fonte: moda(fontes), tam: moda(tams) ? Number(moda(tams)) : null, esp: moda(esps) ? Number(moda(esps)) : null, tamNotas: moda(tamN) ? Number(moda(tamN)) : null,
+      espDesvios: Object.keys(esps).filter(function (e) { return esps[e] > 1500; }).map(Number),
+      numPag: /PAGE/.test(x.rod) || /PAGE/.test(pars.map(function (p) { return p.inst; }).join(' ')),
+      toc: /TOC/.test(pars.map(function (p) { return p.inst; }).join(' '))
+    };
+  });
+}
+/* PDF: só texto (o leitor já existe para os exames) */
+function m3LerPdf(f) {
+  return f.arrayBuffer().then(function (buf) {
+    return exrScript(EXR_LIB.pdf).then(function () { pdfjsLib.GlobalWorkerOptions.workerSrc = EXR_LIB.pdfw; return pdfjsLib.getDocument({ data: buf }).promise; });
+  }).then(function (pdf) {
+    var linhas = [], i = 1, n = pdf.numPages;
+    var uma = function () {
+      if (i > n) return Promise.resolve();
+      m3Estado('A ler a página ' + i + ' de ' + n + '…', i / n);
+      return pdf.getPage(i).then(function (pg) { return pg.getTextContent(); }).then(function (tc) { var y = null, l = ''; tc.items.forEach(function (it) { var yy = Math.round(it.transform[5]); if (y !== null && Math.abs(yy - y) > 3) { linhas.push(l); l = ''; } l += it.str; y = yy; }); if (l) linhas.push(l); i++; return uma(); });
+    };
+    return uma().then(function () {
+      var pars = linhas.map(function (t) { var s = t.trim(), nv = /^(cap[íi]tulo|parte)\s+[ivxlc\d]+/i.test(s) || (/^(introdu[çc][ãa]o|conclus(ão|ões)|bibliografia|refer[êe]ncias bibliogr[áa]ficas|resumo|abstract|[íi]ndice|lista de (abreviaturas|siglas|jurisprud[êe]ncia))\s*$/i.test(s)) ? 1 : null; return { t: s, nivel: nv, refs: [] }; });
+      return { tipo: 'pdf', pars: pars, notas: {}, paginas: n };
+    });
+  });
+}
+function m3Estado(t, p) { S.m3Prog = { t: t, p: p }; var el = $('#m3-prog'); if (el) el.innerHTML = '<span>' + esc(t) + '</span><span class="bar" style="height:6px"><i style="width:' + Math.round((p || 0) * 100) + '%"></i></span>'; }
+
+/* ---------- verificação ---------- */
+var M3_AO = [['acto', 'ato'], ['actos', 'atos'], ['actual', 'atual'], ['actualmente', 'atualmente'], ['efectivo', 'efetivo'], ['efectiva', 'efetiva'], ['acção', 'ação'], ['acções', 'ações'], ['direcção', 'direção'], ['colectivo', 'coletivo'], ['colectiva', 'coletiva'], ['objecto', 'objeto'], ['projecto', 'projeto'], ['excepção', 'exceção'], ['excepcional', 'excecional'], ['protecção', 'proteção'], ['adopção', 'adoção'], ['óptimo', 'ótimo'], ['director', 'diretor'], ['selecção', 'seleção'], ['recepção', 'receção'], ['correcção', 'correção'], ['respectivo', 'respetivo'], ['respectiva', 'respetiva'], ['exacto', 'exato'], ['infracção', 'infração'], ['redacção', 'redação'], ['decisão', null]];
+var M3_TRIB = '(?:STJ|STA|TC|TCAS|TCAN|TRL|TRP|TRC|TRG|TRE|TJUE|TEDH|Supremo Tribunal de Justi[çc]a|Supremo Tribunal Administrativo|Tribunal Constitucional|Tribunal da Rela[çc][ãa]o d[eo] \\w+|Rela[çc][ãa]o d[eo] \\w+|Tribunal Central Administrativo \\w+|Tribunal de Justi[çc]a da Uni[ãa]o Europeia|Tribunal Europeu dos Direitos (?:do Homem|Humanos))';
+function m3Seccoes(pars) {
+  var idx = function (re) { for (var i = 0; i < pars.length; i++) { var p = pars[i]; if (p.t && p.t.length < 90 && re.test(p.t.trim()) && (p.nivel != null || p.t.trim().length < 60)) return i; } return -1; };
+  return {
+    resumo: idx(/^resumo\b/i), abstract: idx(/^abstract\b/i), pc: (function () { for (var i = 0; i < pars.length; i++) if (/^(palavras[- ]chave|keywords)\b/i.test(pars[i].t.trim())) return i; return -1; })(),
+    indice: idx(/^([íi]ndice|sum[áa]rio)\b/i), abrev: idx(/^(lista de )?(abreviaturas|siglas)/i), intro: idx(/^(\d+[\.\s]*)?introdu[çc][ãa]o\b/i),
+    concl: idx(/^(\d+[\.\s]*)?(conclus(ão|ões)|considera[çc][õo]es finais)\b/i), biblio: idx(/^(bibliografia|refer[êe]ncias( bibliogr[áa]ficas)?|fontes)\b/i),
+    juris: idx(/^(lista de |[íi]ndice de )?jurisprud[êe]ncia/i), decl: (function () { for (var i = 0; i < pars.length; i++) if (/declara[çc][ãa]o (de|anti)[- ]?(originalidade|pl[áa]gio|integridade)/i.test(pars[i].t)) return i; return -1; })()
+  };
+}
+function m3Verificar(L, N, d) {
+  var R = [], add = function (area, nivel, txt, det) { R.push({ area: area, nivel: nivel, txt: txt, det: det || '' }); };
+  var pars = L.pars, sec = m3Seccoes(pars), notasTxt = Object.keys(L.notas).map(function (k) { return L.notas[k]; }).join(' ');
+  var num = function (n) { return Number(n).toLocaleString('pt-PT'); };
+  // 1. formatação
+  if (L.tipo === 'docx') {
+    if (N && L.margens) { var dif = [['t', 'superior', 'mt'], ['b', 'inferior', 'mb'], ['l', 'esquerda', 'ml'], ['r', 'direita', 'mr']].filter(function (x) { return N[x[2]] && Math.abs((L.margens[x[0]] || 0) - Number(N[x[2]])) > 0.15; }); if (dif.length) add('Formatação', 'erro', 'Margens diferentes das normas', dif.map(function (x) { return x[1] + ': ' + String(L.margens[x[0]]).replace('.', ',') + ' cm (devia ser ' + String(N[x[2]]).replace('.', ',') + ' cm)'; }).join('; ')); else add('Formatação', 'ok', 'Margens conforme as normas'); }
+    if (N && L.fonte) { if (norm(L.fonte) !== norm(N.fonte)) add('Formatação', 'erro', 'Letra do corpo: ' + L.fonte, 'As normas pedem ' + N.fonte + '.'); else add('Formatação', 'ok', 'Letra do corpo: ' + L.fonte); }
+    if (N && L.tam) { if (Number(L.tam) !== Number(N.tam)) add('Formatação', 'erro', 'Tamanho da letra do corpo: ' + L.tam, 'As normas pedem ' + N.tam + '.'); else add('Formatação', 'ok', 'Tamanho da letra do corpo: ' + L.tam); }
+    if (N && L.tamNotas && N.tamNotas) { if (Number(L.tamNotas) !== Number(N.tamNotas)) add('Formatação', 'aviso', 'Tamanho da letra das notas: ' + L.tamNotas, 'As normas pedem ' + N.tamNotas + '.'); else add('Formatação', 'ok', 'Tamanho da letra das notas: ' + L.tamNotas); }
+    if (N && L.esp) { var outros = L.espDesvios.filter(function (e) { return Math.abs(e - N.esp) > 0.05; }); if (Math.abs(L.esp - N.esp) > 0.05) add('Formatação', 'erro', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ','), 'As normas pedem ' + String(N.esp).replace('.', ',') + '.'); else if (outros.length) add('Formatação', 'aviso', 'Há partes do texto com outro espaçamento', 'Encontrado também: ' + outros.map(function (e) { return String(e).replace('.', ','); }).join(', ') + '. Procure parágrafos com espaçamento diferente.'); else add('Formatação', 'ok', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ',')); }
+    add('Formatação', L.numPag ? 'ok' : 'aviso', L.numPag ? 'As páginas estão numeradas' : 'Não foi encontrada numeração de páginas', L.numPag ? '' : 'Insira o número da página no rodapé ou no cabeçalho.');
+  } else add('Formatação', 'info', 'Formatação não verificada', 'Num PDF não é possível ler margens, letra e espaçamento com segurança. Carregue a versão Word (.docx) para esta parte.');
+  // 2. estrutura
+  var el = N ? N.elem || {} : { resumo: 1, indice: 1, intro: 1, concl: 1, biblio: 1 }, mapa = { resumo: sec.resumo, palavras: sec.pc, abrev: sec.abrev, indice: L.toc ? 0 : sec.indice, intro: sec.intro, concl: sec.concl, biblio: sec.biblio, juris: sec.juris, decl: sec.decl };
+  M3_ELEM.forEach(function (x) { if (!el[x[0]] || x[0] === 'capa') return; var ok = mapa[x[0]] != null && mapa[x[0]] >= 0; add('Estrutura', ok ? 'ok' : 'erro', x[1] + (ok ? ': presente' : ': não encontrado'), ok ? '' : 'As normas exigem este elemento. Se existir com outro título, confirme.'); });
+  if (el.resumo && sec.abstract < 0) add('Estrutura', 'aviso', 'Não foi encontrado o abstract', 'O resumo costuma ser exigido também em inglês.');
+  // 3. extensão
+  var ini = sec.intro >= 0 ? sec.intro : 0, fim = sec.biblio > ini ? sec.biblio : pars.length, corpo = pars.slice(ini, fim), refsCorpo = [];
+  var car = corpo.reduce(function (s, p) { refsCorpo = refsCorpo.concat(p.refs); return s + p.t.length; }, 0), carN = refsCorpo.reduce(function (s, r) { return s + (L.notas[r] || '').length; }, 0);
+  var pal = corpo.reduce(function (s, p) { return s + (p.t.trim() ? p.t.trim().split(/\s+/).length : 0); }, 0);
+  var extDet = num(car) + ' caracteres com espaços sem notas' + (L.tipo === 'docx' ? ', ' + num(car + carN) + ' com notas' : '') + ' · ' + num(pal) + ' palavras' + (sec.intro >= 0 ? ' (da introdução até à bibliografia)' : ' (todo o texto: não foi encontrada a introdução)');
+  if (N && N.limite) {
+    var usado = N.limUnid === 'pal' ? pal : (N.limNotas ? car + carN : car);
+    if (usado > N.limite) add('Extensão', 'erro', 'Acima do limite do regulamento', extDet + '. Limite: ' + num(N.limite) + (N.limUnid === 'pal' ? ' palavras' : ' caracteres') + (N.limNotas ? ' com notas.' : '.'));
+    else add('Extensão', 'ok', 'Dentro do limite (' + Math.round(100 * usado / N.limite) + '%)', extDet + '. Limite: ' + num(N.limite) + (N.limUnid === 'pal' ? ' palavras.' : ' caracteres.'));
+  } else add('Extensão', 'info', 'Contagem', extDet + '. Indique o limite nas normas para comparar.');
+  if (L.tipo === 'pdf') add('Extensão', 'info', 'Contagem aproximada', 'No PDF as notas de rodapé misturam-se com o texto da página, por isso a contagem inclui-as.');
+  // 4. citações e bibliografia
+  var bibTxt = sec.biblio >= 0 ? pars.slice(sec.biblio + 1, sec.juris > sec.biblio ? sec.juris : pars.length).map(function (p) { return p.t; }).join('\n') : '';
+  var apelidos = function (t) { var o = {}; (t.match(/\b[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]{3,}(?:[- ][A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]{2,})*\b/g) || []).forEach(function (w) { if (!/^(STJ|STA|TRL|TRP|TRC|TRG|TRE|TCA|TCAS|TCAN|TJUE|TEDH|CRP|CPC|CPP|CPA|CPTA|CIRE|ECLI|DGSI|ISBN|ISSN|DOI|URL|PORTUGAL|UNIÃO|EUROPEIA|IDEM|IBIDEM|OB|CIT|VOL|DL|DR|AUJ|UE|EU|PDF|LDA|SA|AAFDL)$/.test(w) && !/^[IVXLC]+$/.test(w)) o[w] = 1; }); return o; };
+  if (sec.biblio < 0) add('Citações e bibliografia', 'erro', 'Não foi encontrada a bibliografia', 'Confirme que a secção se chama «Bibliografia» ou «Referências bibliográficas».');
+  else if (L.tipo === 'docx' && Object.keys(L.notas).length) {
+    var bA = apelidos(bibTxt), bW = {}, faltam = {}; Object.keys(bA).forEach(function (a) { a.split(/[- ]/).forEach(function (w) { bW[w] = 1; }); });
+    Object.keys(L.notas).forEach(function (k) { if (/\b(ac[óo]rd[ãa]o|ac\.|proc(esso)?\.?\s*n\.?)/i.test(L.notas[k])) return; Object.keys(apelidos(L.notas[k])).forEach(function (a) { if (bA[a] || a.split(/[- ]/).some(function (w) { return w.length >= 4 && bW[w]; })) return; (faltam[a] = faltam[a] || []).push(k); }); });
+    var fl = Object.keys(faltam);
+    if (fl.length) add('Citações e bibliografia', 'erro', fl.length + (fl.length === 1 ? ' autor citado em nota não consta' : ' autores citados em nota não constam') + ' da bibliografia', fl.slice(0, 12).map(function (a) { return a + ' (nota' + (faltam[a].length > 1 ? 's ' : ' ') + faltam[a].slice(0, 4).join(', ') + ')'; }).join('; ') + (fl.length > 12 ? '…' : '') + '. Verifique se é mesmo um autor ou outra sigla.');
+    else add('Citações e bibliografia', 'ok', 'Os autores citados nas notas constam da bibliografia');
+    var tudo = pars.slice(0, sec.biblio).map(function (p) { return p.t; }).join(' ') + ' ' + notasTxt, nA = apelidos(tudo);
+    var nunca = bibTxt.split('\n').filter(function (l) { return l.trim().length > 20; }).filter(function (l) { var a = Object.keys(apelidos(l))[0]; return a && !nA[a]; });
+    if (nunca.length) add('Citações e bibliografia', 'aviso', nunca.length + (nunca.length === 1 ? ' obra da bibliografia nunca é citada' : ' obras da bibliografia nunca são citadas'), nunca.slice(0, 5).map(function (l) { return l.slice(0, 90); }).join(' · ') + (nunca.length > 5 ? '…' : ''));
+  } else if (L.tipo === 'pdf') add('Citações e bibliografia', 'info', 'Cruzamento das notas com a bibliografia não verificado', 'Precisa da versão Word para separar as notas de rodapé do texto.');
+  // 5. jurisprudência
+  var fontesTxt = L.tipo === 'docx' ? Object.keys(L.notas).map(function (k) { return { ond: 'nota ' + k, t: L.notas[k] }; }).concat(pars.map(function (p, i) { return { ond: 'parágrafo ' + (i + 1), t: p.t }; })) : pars.map(function (p, i) { return { ond: 'linha ' + (i + 1), t: p.t }; });
+  var reAc = new RegExp('(ac[óo]rd[ãa]o|\\bac\\.)\\s+(?:do |da |n\\.?\\s?º\\s*[\\d\\/]+\\s+do\\s+)?' + M3_TRIB, 'gi'), acs = 0, semProc = [], semData = [];
+  fontesTxt.forEach(function (f) {
+    var m; reAc.lastIndex = 0;
+    while ((m = reAc.exec(f.t))) {
+      acs++; var resto = f.t.slice(m.index, m.index + 260);
+      var temProc = /\b\d{1,6}\/\d{2}(?:\.\d)?[A-Z0-9.\-]*\b|processo n\.?\s?º|proc\.\s*n\.?\s?º?\s*\S+|ECLI:/i.test(resto) || /n\.?\s?º\s*\d+\/\d{2,4}/.test(m[0] + resto.slice(0, 40));
+      var temData = /\b\d{1,2}[-./]\d{1,2}[-./]\d{2,4}\b|\b\d{1,2}\s+de\s+(janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)\s+de\s+\d{4}|\b\d{4}-\d{2}-\d{2}\b/i.test(resto);
+      if (!temProc) semProc.push(f.ond); if (!temData) semData.push(f.ond);
+    }
+  });
+  if (!acs) add('Jurisprudência', 'info', 'Não foram encontradas referências a acórdãos', 'Procurámos expressões como «Acórdão do STJ» ou «Ac. do TRL».');
+  else {
+    add('Jurisprudência', 'ok', acs + ' referências a acórdãos encontradas');
+    if (semProc.length) add('Jurisprudência', 'aviso', semProc.length + (semProc.length === 1 ? ' acórdão sem número de processo' : ' acórdãos sem número de processo'), semProc.slice(0, 10).join(', ') + (semProc.length > 10 ? '…' : '') + '. A citação deve indicar tribunal, data e número do processo.');
+    if (semData.length) add('Jurisprudência', 'aviso', semData.length + (semData.length === 1 ? ' acórdão sem data' : ' acórdãos sem data'), semData.slice(0, 10).join(', ') + (semData.length > 10 ? '…' : ''));
+  }
+  // 6. artigos de lei (a confirmação na base de legislação é feita depois, de forma assíncrona)
+  var arts = {}, reArt = /\bart(?:igo|\.)?s?\.?\s*(\d+)\.?\s?[ºo°](?:-([A-Z]))?(?:,?\s*n\.?\s?º\s*\d+)?(?:,?\s*al(?:ínea|\.)\s*[a-z]\))?,?\s*(?:do|da)\s+(CC|CPC|CP|CPP|CRP|CT|CPA|CPTA|CSC|CIRE|CPT|CRPredial|CRPred|LOSJ|RGCO|EOA)\b/g;
+  fontesTxt.forEach(function (f) { var m; reArt.lastIndex = 0; while ((m = reArt.exec(f.t))) { var sig = m[3] === 'CRPredial' ? 'CRPred' : m[3], k = sig + '|' + m[1] + (m[2] ? '-' + m[2] : ''); (arts[k] = arts[k] || []).push(f.ond); } });
+  // 7. língua
+  var corpoTxt = ' ' + pars.map(function (p) { return p.t; }).join(' ') + ' ' + notasTxt + ' ', mist = [];
+  var conta = function (w) { var re = new RegExp('(^|[^A-Za-zÀ-ÿ])' + w + '(?=[^A-Za-zÀ-ÿ]|$)', 'gi'); return (corpoTxt.match(re) || []).length; };
+  var antes = 0, depois = 0;
+  M3_AO.forEach(function (x) { if (!x[1]) return; var a = conta(x[0]), b = conta(x[1]); antes += a; depois += b; if (a && b) mist.push('«' + x[0] + '» ' + a + '×, «' + x[1] + '» ' + b + '×'); });
+  if (mist.length) add('Língua e coerência', 'aviso', 'Grafias de antes e depois do Acordo Ortográfico misturadas', mist.slice(0, 6).join('; ') + '.');
+  else if (antes && depois) add('Língua e coerência', 'aviso', 'Mistura de grafias do Acordo Ortográfico', antes + ' palavras na grafia anterior e ' + depois + ' na atual.');
+  else add('Língua e coerência', 'ok', 'Grafia uniforme' + (antes > depois ? ' (anterior ao Acordo Ortográfico)' : ''));
+  // 8. citações literais
+  var longas = 0, semNota = 0;
+  pars.forEach(function (p) { (p.t.match(/[«“"][^»”"]{20,}[»”"]/g) || []).forEach(function (c) { if (c.split(/\s+/).length > 40) longas++; if (L.tipo === 'docx' && !p.refs.length) semNota++; }); });
+  if (longas) add('Citações literais', 'aviso', longas + (longas === 1 ? ' citação com mais de 40 palavras' : ' citações com mais de 40 palavras') + ' no meio do texto', 'As citações longas costumam ir em bloco destacado, sem aspas e com recuo.');
+  if (semNota) add('Citações literais', 'aviso', semNota + (semNota === 1 ? ' parágrafo com citação entre aspas sem nota de rodapé' : ' parágrafos com citações entre aspas sem nota de rodapé'), 'Confirme que a fonte de cada citação está identificada.');
+  if (!longas && !semNota) add('Citações literais', 'ok', 'Citações entre aspas sem problemas detetados');
+  return { R: R, arts: arts, quando: Date.now(), nome: S.m3Nome || '', tipo: L.tipo, norma: N ? (N.fac || 'Normas sem nome') : '' };
+}
+/* confirma os artigos citados na base de legislação do LEXDESK */
+function m3ConfirmarArtigos(rel) {
+  var ks = Object.keys(rel.arts); if (!ks.length || typeof SB === 'undefined' || !SB) { if (ks.length) rel.R.push({ area: 'Artigos de lei', nivel: 'info', txt: ks.length + ' artigos citados', det: 'Sem ligação à base de legislação: não foi possível confirmá-los.' }); else rel.R.push({ area: 'Artigos de lei', nivel: 'info', txt: 'Não foram encontradas referências a artigos', det: 'Procurámos formas como «art. 483.º do CC».' }); return Promise.resolve(rel); }
+  var porDip = {};
+  ks.forEach(function (k) { var p = k.split('|'), dip = typeof LEI_SIG !== 'undefined' ? LEI_SIG[p[0]] || ({ CRPred: 'crpred', CPT: 'cpt', RGCO: 'rgco', EOA: 'eoa' })[p[0]] : null; if (!dip) return; (porDip[dip] = porDip[dip] || []).push({ k: k, num: p[1] }); });
+  var dips = Object.keys(porDip);
+  return Promise.all(dips.map(function (dip) { try { return SB.from('lei_artigos').select('num').eq('dip', dip).in('num', porDip[dip].map(function (x) { return x.num; })).then(function (r) { if (!r || r.error || !r.data) return null; return { dip: dip, ok: (r && r.data || []).map(function (x) { return String(x.num).toUpperCase(); }) }; }, function () { return null; }); } catch (e) { return Promise.resolve(null); } })).then(function (res) {
+    var falha = [], conf = 0, sem = 0;
+    res.forEach(function (r) { if (!r || !r.ok.length) return; porDip[r.dip].forEach(function (x) { if (r.ok.indexOf(String(x.num).toUpperCase()) >= 0) conf++; else falha.push(x.k); }); });
+    if (res.every(function (r) { return !r || !r.ok.length; })) { rel.R.push({ area: 'Artigos de lei', nivel: 'info', txt: ks.length + ' artigos citados', det: 'Não foi possível ligar à base de legislação para os confirmar. Tente de novo mais tarde.' }); return rel; }
+    sem = ks.length - conf - falha.length;
+    if (falha.length) rel.R.push({ area: 'Artigos de lei', nivel: 'erro', txt: falha.length + (falha.length === 1 ? ' artigo citado não existe' : ' artigos citados não existem') + ' na versão em vigor', det: falha.slice(0, 10).map(function (k) { var p = k.split('|'); return 'art. ' + p[1] + '.º do ' + p[0] + ' (' + rel.arts[k].slice(0, 2).join(', ') + ')'; }).join('; ') + '. Pode ser numeração de uma versão anterior do diploma ou um erro de escrita.' });
+    rel.R.push({ area: 'Artigos de lei', nivel: falha.length ? 'info' : 'ok', txt: conf + ' de ' + ks.length + ' artigos confirmados na base de legislação', det: sem ? sem + ' de diplomas que a base ainda não tem.' : '' });
+    return rel;
+  });
+}
+
+/* ---------- leitura das normas a partir do regulamento ---------- */
+function m3NormasDeTexto(t) {
+  var n = m3NormaVazia(), dv = [], T = ' ' + t.replace(/\s+/g, ' ') + ' ', num = function (s) { return Number(String(s).replace(',', '.')); };
+  var mg = function (nome, k) { var re = new RegExp('margem\\s+' + nome + '[^0-9]{0,40}(\\d+(?:[.,]\\d+)?)\\s*cm', 'i'), m = re.exec(T); if (m) n[k] = num(m[1]); else dv.push(k); };
+  mg('superior', 'mt'); mg('inferior', 'mb'); mg('(?:esquerda|interior)', 'ml'); mg('(?:direita|exterior)', 'mr');
+  var todas = /margens?[^.]{0,60}?(\d+(?:[.,]\d+)?)\s*cm/i.exec(T); if (todas && dv.length === 4) { ['mt', 'mb', 'ml', 'mr'].forEach(function (k) { n[k] = num(todas[1]); }); dv = []; }
+  var f = M3_FONTES.filter(function (x) { return new RegExp(x, 'i').test(T); })[0]; if (f) n.fonte = f; else dv.push('fonte');
+  var tm = /(?:tamanho|corpo|letra)[^.]{0,40}?\b(1[0-4])\b/i.exec(T); if (tm) n.tam = Number(tm[1]); else dv.push('tam');
+  var tn = /notas?(?: de rodap[ée])?[^.]{0,60}?\b(8|9|10|11)\b/i.exec(T); if (tn) n.tamNotas = Number(tn[1]); else dv.push('tamNotas');
+  var es = /espa[çc]amento[^.]{0,40}?(1[.,]5|1[.,]15|2|1)\b/i.exec(T); if (es) n.esp = num(es[1]); else dv.push('esp');
+  var li = /(\d{1,3}(?:[.\s]\d{3})+|\d{4,6})\s*(caracteres|palavras)/i.exec(T); if (li) { n.limite = Number(li[1].replace(/[.\s]/g, '')); n.limUnid = /pal/i.test(li[2]) ? 'pal' : 'car'; n.limNotas = /inclu[ií]\w*\s+(as\s+)?notas|com notas/i.test(T.slice(Math.max(0, li.index - 150), li.index + 250)) && !/(excluindo|sem|não inclu\w*)\s+(as\s+)?notas/i.test(T.slice(Math.max(0, li.index - 150), li.index + 250)); dv.push('limNotas'); } else dv.push('limite');
+  if (/ISO\s*690/i.test(T)) n.cit = 'iso'; else if (/NP\s*405/i.test(T)) n.cit = 'np'; else if (/\bAPA\b/.test(T)) n.cit = 'apa'; else if (/Chicago/i.test(T)) n.cit = 'chicago'; else dv.push('cit');
+  var nm = /numera[çc][ãa]o[^.]{0,120}/i.exec(T); if (nm) n.numer = nm[0].slice(0, 120); else dv.push('numer');
+  n.elem = {}; [['capa', /capa|folha de rosto/i], ['resumo', /resumo/i], ['palavras', /palavras[- ]chave/i], ['abrev', /abreviaturas|siglas/i], ['indice', /[íi]ndice/i], ['intro', /introdu[çc][ãa]o/i], ['concl', /conclus/i], ['biblio', /bibliografia|refer[êe]ncias bibliogr/i], ['juris', /(lista|[íi]ndice) de jurisprud/i], ['decl', /declara[çc][ãa]o (de|anti)/i]].forEach(function (x) { if (x[1].test(T)) n.elem[x[0]] = 1; });
+  n.duvida = dv; return n;
+}
+
+/* ---------- plano de escrita: reconhecimento de ligações ---------- */
+var M3_DGSI = { jstj: 'Supremo Tribunal de Justiça', jsta: 'Supremo Tribunal Administrativo', jtrl: 'Tribunal da Relação de Lisboa', jtrp: 'Tribunal da Relação do Porto', jtrc: 'Tribunal da Relação de Coimbra', jtrg: 'Tribunal da Relação de Guimarães', jtre: 'Tribunal da Relação de Évora', jtca: 'Tribunal Central Administrativo Sul', jtcn: 'Tribunal Central Administrativo Norte', jcon: 'Tribunal dos Conflitos', jtrfaro: 'Tribunal da Relação de Faro' };
+var M3_DRE = { 'lei': 'Lei', 'decreto-lei': 'Decreto-Lei', 'lei-organica': 'Lei Orgânica', 'decreto-regulamentar': 'Decreto Regulamentar', 'portaria': 'Portaria', 'despacho': 'Despacho', 'resolucao-do-conselho-de-ministros': 'Resolução do Conselho de Ministros', 'decreto-lei-rectificacao': 'Declaração de Retificação', 'acordao-do-tribunal-constitucional': 'Acórdão do Tribunal Constitucional', 'acordao': 'Acórdão', 'regulamento': 'Regulamento' };
+function m3Reconhecer(url) {
+  var u = String(url || '').trim(), r = { url: u, tipo: 'web', ref: '', ok: false };
+  if (!/^https?:\/\//i.test(u)) return r;
+  var m;
+  if ((m = /dgsi\.pt\/(j\w+)\.nsf/i.exec(u))) { r.tipo = 'acordao'; r.tribunal = M3_DGSI[m[1].toLowerCase()] || 'Tribunal'; r.ref = 'Acórdão do ' + r.tribunal; r.ok = true; r.falta = 'data e número do processo'; }
+  else if ((m = /tribunalconstitucional\.pt\/tc\/(?:acordaos\/)?(\d{4})0*(\d+)\.html/i.exec(u))) { r.tipo = 'acordao'; r.tribunal = 'Tribunal Constitucional'; r.numero = Number(m[2]) + '/' + m[1]; r.ref = 'Acórdão do Tribunal Constitucional n.º ' + r.numero; r.ok = true; }
+  else if ((m = /diariodarepublica\.pt\/dr\/(?:detalhe|legislacao-consolidada)\/([a-z-]+)\/(\d+)-(\d{4})/i.exec(u))) { var t = M3_DRE[m[1].toLowerCase()] || m[1].replace(/-/g, ' '); r.tipo = /ac[oó]rd/i.test(t) ? 'acordao' : 'legislacao'; r.ref = t.charAt(0).toUpperCase() + t.slice(1) + ' n.º ' + m[2] + '/' + m[3]; r.ok = true; }
+  else if ((m = /curia\.europa\.eu|eur-lex\.europa\.eu/i.exec(u))) { var c = /(?:C|T)[-‑]\d+\/\d{2}/.exec(decodeURIComponent(u)), ce = /(\d{4})([CJ])J(\d{4})/.exec(u); r.tipo = 'acordao'; r.tribunal = 'Tribunal de Justiça da União Europeia'; r.ref = c ? 'TJUE, processo ' + c[0] : ce ? 'TJUE, processo C-' + Number(ce[3]) + '/' + ce[1].slice(2) : 'Decisão ou ato da União Europeia'; r.ok = !!(c || ce); if (!r.ok) r.tipo = 'legislacao'; }
+  else if ((m = /hudoc\.echr\.coe\.int/i.exec(u))) { r.tipo = 'acordao'; r.tribunal = 'Tribunal Europeu dos Direitos Humanos'; r.ref = 'Acórdão do TEDH'; r.ok = true; r.falta = 'nome do caso e data'; }
+  else if (/(repositorio|repositorium|estudogeral|run\.unl|recipp|repositorio-aberto|scielo|revistas\.|dialnet|doi\.org|journals?\.)/i.test(u)) { r.tipo = /scielo|revistas\.|dialnet|doi\.org|journal/i.test(u) ? 'artigo' : 'tese'; r.ref = r.tipo === 'artigo' ? 'Artigo de revista' : 'Tese ou dissertação'; r.ok = true; r.falta = 'autor, título e ano'; }
+  else { try { r.ref = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { r.ref = u; } }
+  var ecli = /ECLI:[A-Z]{2}:[A-Z0-9]+:\d{4}:[A-Z0-9.]+/i.exec(decodeURIComponent(u)); if (ecli) r.ecli = ecli[0].toUpperCase();
+  return r;
+}
+var M3_TIPOS = [['legislacao', 'Lei'], ['acordao', 'Acórdão'], ['doutrina', 'Doutrina'], ['artigo', 'Artigo'], ['tese', 'Tese'], ['comparado', 'Direito comparado'], ['web', 'Outra']];
+var M3_EST = [['porler', 'Por ler'], ['lido', 'Lido'], ['usado', 'Usado no texto']];
+function m3Lacunas(s) {
+  var f = s.fontes || [], l = [];
+  if (!f.some(function (x) { return x.tipo === 'acordao'; })) l.push(['juris', 'Sem jurisprudência', 'Procure decisões dos tribunais superiores sobre este ponto.']);
+  if (f.length < 2) l.push(['uma', f.length ? 'Só uma fonte' : 'Sem fontes', 'Uma secção sustentada por uma única fonte fica frágil perante o júri.']);
+  if (f.length && !f.some(function (x) { return x.contra; })) l.push(['contra', 'Falta a posição contrária', 'Marque pelo menos uma fonte que defenda o entendimento oposto ao seu.']);
+  return l;
+}
+
+/* ---------- cronograma ao contrário ---------- */
+function m3Plano(d) {
+  if (!d.entrega) return null;
+  var hoje = new Date(); hoje.setHours(0, 0, 0, 0); var fim = new Date(d.entrega + 'T00:00:00'), dias = Math.round((fim - hoje) / 864e5); if (dias <= 0) return { passou: true };
+  var ini = d.inicioPlano ? new Date(d.inicioPlano + 'T00:00:00') : hoje, tot = Math.max(14, Math.round((fim - ini) / 864e5));
+  var caps = d.capitulos.filter(function (c) { return c.estado !== 3 || true; }), metaT = caps.reduce(function (s, c) { return s + (Number(c.meta) || 0); }, 0) || caps.length;
+  // reserva final: formatação (7 dias) e revisão do orientador (21 dias), proporcionais se o prazo for curto
+  var form = Math.max(3, Math.round(tot * 0.05)), rev = Math.max(7, Math.round(tot * 0.12)), red = tot - form - rev, t0 = ini.getTime(), dia = 864e5, fases = [], cur = 0;
+  caps.forEach(function (c) { var peso = (Number(c.meta) || 1) / metaT, dur = Math.max(5, Math.round(red * peso)); fases.push({ id: c.id, nome: c.titulo, de: new Date(t0 + cur * dia), ate: new Date(t0 + (cur + dur) * dia), c: c }); cur += dur; });
+  var escala = cur > red ? red / cur : 1; if (escala !== 1) { cur = 0; fases.forEach(function (f) { var dur = Math.max(3, Math.round((f.ate - f.de) / dia * escala)); f.de = new Date(t0 + cur * dia); f.ate = new Date(t0 + (cur + dur) * dia); cur += dur; }); }
+  fases.push({ id: '_rev', nome: 'Revisão do orientador', de: new Date(fim.getTime() - (rev + form) * dia), ate: new Date(fim.getTime() - form * dia) });
+  fases.push({ id: '_form', nome: 'Formatação e entrega', de: new Date(fim.getTime() - form * dia), ate: fim });
+  fases.forEach(function (f) {
+    if (!f.c) { f.st = hoje >= f.ate ? 'ok' : 'por'; return; }
+    var meta = Number(f.c.meta) || 0, pal = Number(f.c.palavras) || 0, frac = hoje <= f.de ? 0 : hoje >= f.ate ? 1 : (hoje - f.de) / (f.ate - f.de);
+    f.esperado = Math.round(meta * frac); f.st = f.c.estado === 3 || (meta && pal >= meta) ? 'ok' : meta && frac > 0 && pal < f.esperado * 0.85 ? 'atraso' : 'por';
+    if (f.st === 'atraso' && meta) { var ritmo = pal / Math.max(1, (hoje - f.de) / dia); f.diasAtraso = ritmo > 0 ? Math.round((f.esperado - pal) / ritmo) : Math.round((hoje - f.de) / dia); }
+  });
+  var faltaPal = caps.reduce(function (s, c) { return s + Math.max(0, (Number(c.meta) || 0) - (Number(c.palavras) || 0)); }, 0), semRed = Math.max(1, Math.ceil(Math.max(1, (fim - hoje) / dia - rev - form) / 7));
+  return { fases: fases, ini: ini, fim: fim, dias: dias, metaSemana: Math.ceil(faltaPal / semRed), faltaPal: faltaPal };
+}
+
+/* ---------- vistas ---------- */
+function m3Kpi(t, v, s, cls) { return '<div class="m3-kpi' + (cls ? ' ' + cls : '') + '"><span>' + t + '</span><b>' + v + '</b><span>' + s + '</span></div>'; }
+function m3VCronograma(d) {
+  var P = m3Plano(d), h = '';
+  if (!d.entrega) return '<section class="card"><h2>Cronograma até à entrega</h2><div class="empty"><span>Indique a data de entrega e o plano é calculado de trás para a frente.</span><button class="btn wine" data-a="m3-entrega">Indicar a data de entrega</button></div></section>';
+  if (P.passou) return '<section class="card"><h2>Cronograma até à entrega</h2><div class="empty"><span>A data de entrega já passou. Atualize-a para recalcular o plano.</span><button class="btn wine" data-a="m3-entrega">Alterar a data</button></div></section>';
+  if (!d.capitulos.length) return '<section class="card"><h2>Cronograma até à entrega</h2><div class="empty"><span>Acrescente os capítulos, com uma meta de palavras para cada um, para distribuir o tempo.</span><button class="btn wine" data-a="ms-abrir-cap">Ir para os capítulos</button></div></section>';
+  var atr = P.fases.filter(function (f) { return f.st === 'atraso'; }), sem = Math.ceil(P.dias / 7);
+  h += '<section class="m3-kpis">' + m3Kpi('Faltam', sem + (sem === 1 ? ' semana' : ' semanas'), 'até ' + dataLonga(d.entrega)) + m3Kpi('Por escrever', P.faltaPal.toLocaleString('pt-PT'), 'palavras até às metas dos capítulos') + m3Kpi('Meta desta semana', P.metaSemana.toLocaleString('pt-PT'), 'palavras, para chegar à revisão a tempo') +
+    (atr.length ? m3Kpi('Atenção', 'Atraso em ' + atr.length + (atr.length === 1 ? ' capítulo' : ' capítulos'), atr.map(function (f) { return f.nome + (f.diasAtraso ? ' (' + f.diasAtraso + ' dias)' : ''); }).join(', '), 'alerta') : m3Kpi('Ritmo', 'Em dia', 'Os capítulos em curso estão dentro do previsto', 'bom')) + '</section>';
+  var t0 = P.ini.getTime(), T = P.fim.getTime() - t0, meses = [], mm = new Date(P.ini.getFullYear(), P.ini.getMonth(), 1);
+  while (mm <= P.fim) { meses.push(new Date(mm)); mm.setMonth(mm.getMonth() + 1); }
+  var pos = function (dt) { return Math.max(0, Math.min(100, 100 * (dt.getTime() - t0) / T)); }, hojeP = pos(new Date());
+  h += '<section class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Plano até à entrega</h2><div class="row" style="gap:8px"><button class="btn sm" data-a="m3-entrega">Data de entrega</button><button class="btn sm" data-a="m3-inicio">Início do plano</button></div></div>' +
+    '<p class="gu-qn">Calculado de trás para a frente: reserva tempo para a revisão do orientador e para a formatação, e distribui o resto pelos capítulos, segundo a meta de palavras de cada um.</p>' +
+    '<div class="m3-gw"><div class="m3-gantt"><div class="m3-gm"><span></span><div class="m3-gtrack">' + meses.map(function (m) { return '<span style="left:' + pos(m) + '%">' + m.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '') + '</span>'; }).join('') + '</div></div>' +
+    P.fases.map(function (f) { return '<div class="m3-gr"><span class="m3-gn">' + esc(f.nome) + '</span><div class="m3-gtrack"><i class="m3-gb ' + f.st + (f.id.charAt(0) === '_' ? ' fixo' : '') + '" style="left:' + pos(f.de) + '%;width:' + Math.max(1.5, pos(f.ate) - pos(f.de)) + '%" title="' + esc(f.de.toLocaleDateString('pt-PT') + ' a ' + f.ate.toLocaleDateString('pt-PT')) + '"></i><i class="m3-hoje" style="left:' + hojeP + '%"></i></div></div>'; }).join('') +
+    '</div></div><div class="m3-leg"><span><i class="ok"></i>Concluído</span><span><i class="atraso"></i>Atrasado</span><span><i class="por"></i>Por fazer</span><span><i class="por fixo"></i>Revisão e entrega</span><span><i class="m3-hl"></i>Hoje</span></div></section>';
+  h += '<section class="card"><h2>Metas por capítulo</h2><div class="m3-metas">' + P.fases.filter(function (f) { return f.c; }).map(function (f) { var meta = Number(f.c.meta) || 0, pal = Number(f.c.palavras) || 0, p = meta ? Math.min(100, Math.round(100 * pal / meta)) : 0; return '<div class="m3-meta"><div class="row" style="justify-content:space-between;gap:8px"><b>' + esc(f.c.titulo) + '</b><span>' + pal.toLocaleString('pt-PT') + (meta ? ' / ' + meta.toLocaleString('pt-PT') : '') + ' palavras</span></div><div class="bar"><i class="' + f.st + '" style="width:' + p + '%"></i></div><span class="m3-sub">' + (meta ? 'Previsto até hoje: ' + (f.esperado || 0).toLocaleString('pt-PT') + ' · prazo ' + f.ate.toLocaleDateString('pt-PT') : 'Sem meta: edite o capítulo e indique as palavras previstas.') + '</span></div>'; }).join('') + '</div></section>';
+  return h;
+}
+function m3VNormas(d) {
+  var N = S.m3NEd, h = '';
+  if (N) return m3NormaForm(N);
+  h += '<section class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Normas da faculdade</h2><button class="btn sm wine" data-a="m3-n-nova">' + I.plus + 'Novas normas</button></div><p class="gu-qn">Carregue o documento oficial com as normas de formatação (PDF ou Word) ou preencha-as à mão. As normas ficam só na sua conta e são usadas na verificação da tese.</p>' +
+    '<label class="m3-drop"><input type="file" accept=".pdf,.docx" data-m3-file="normas">' + I.file + '<span><b>Carregar o documento das normas</b><span>O texto é lido no seu dispositivo. Depois revê cada valor antes de guardar.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
+    (d.normas.length ? '<div class="list">' + d.normas.map(function (n) { var on = n.id === (m3Norma(d) || {}).id; return '<div class="li" style="cursor:default;flex-wrap:wrap"><span class="tx"><b>' + esc(n.fac || 'Normas sem nome') + (on ? ' <span class="chip ok">Em uso</span>' : '') + '</b><span>' + esc([n.curso, n.fonte + ' ' + n.tam, 'espaçamento ' + String(n.esp).replace('.', ','), n.limite ? n.limite.toLocaleString('pt-PT') + (n.limUnid === 'pal' ? ' palavras' : ' caracteres') : ''].filter(Boolean).join(' · ')) + '</span></span><div class="row" style="gap:6px">' + (on ? '' : '<button class="btn sm" data-a="m3-n-usar" data-id="' + n.id + '">Usar</button>') + '<button class="btn sm" data-a="m3-n-edit" data-id="' + n.id + '">Editar</button><button class="icon-btn" data-a="m3-n-del" data-id="' + n.id + '" aria-label="Apagar">' + I.trash + '</button></div></div>'; }).join('') + '</div>' : '<div class="empty"><span>Ainda não tem normas guardadas.</span></div>') + '</section>';
+  return h;
+}
+function m3NormaForm(n) {
+  var dv = n.duvida || [], f = function (k, lbl, v, tipo, extra) { return '<label class="f' + (dv.indexOf(k) >= 0 ? ' m3-dv' : '') + '">' + lbl + (dv.indexOf(k) >= 0 ? ' <span class="m3-conf">confirmar</span>' : '') + '<input class="in" id="m3n-' + k + '" ' + (tipo ? 'type="' + tipo + '" ' : '') + 'value="' + esc(v == null ? '' : String(v)) + '"' + (extra || '') + '></label>'; };
+  var sel = function (k, lbl, v, ops) { return '<label class="f' + (dv.indexOf(k) >= 0 ? ' m3-dv' : '') + '">' + lbl + (dv.indexOf(k) >= 0 ? ' <span class="m3-conf">confirmar</span>' : '') + '<select class="in" id="m3n-' + k + '">' + ops.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (String(v) === String(o[0]) ? ' selected' : '') + '>' + esc(o[1]) + '</option>'; }).join('') + '</select></label>'; };
+  return '<section class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>' + (n._novo ? 'Novas normas' : 'Editar normas') + '</h2>' + (dv.length ? '<span class="chip gold">' + dv.length + (dv.length === 1 ? ' campo por confirmar' : ' campos por confirmar') + '</span>' : '') + '</div>' +
+    (n._origem ? '<p class="gu-qn">Lido de «' + esc(n._origem) + '». Os campos assinalados não foram lidos com segurança: confirme-os no documento oficial.</p>' : '') +
+    '<div class="m3-form">' + f('fac', 'Faculdade', n.fac) + f('curso', 'Mestrado e ano letivo', n.curso) +
+    f('mt', 'Margem superior (cm)', n.mt, 'number', ' step="0.1" min="0"') + f('mb', 'Margem inferior (cm)', n.mb, 'number', ' step="0.1" min="0"') + f('ml', 'Margem esquerda (cm)', n.ml, 'number', ' step="0.1" min="0"') + f('mr', 'Margem direita (cm)', n.mr, 'number', ' step="0.1" min="0"') +
+    sel('fonte', 'Letra', n.fonte, M3_FONTES.map(function (x) { return [x, x]; })) + f('tam', 'Tamanho no corpo', n.tam, 'number', ' min="8" max="16"') + f('tamNotas', 'Tamanho nas notas', n.tamNotas, 'number', ' min="6" max="14"') +
+    sel('esp', 'Espaçamento no corpo', n.esp, [[1, '1'], [1.15, '1,15'], [1.5, '1,5'], [2, '2']]) + sel('espNotas', 'Espaçamento nas notas', n.espNotas, [[1, '1'], [1.15, '1,15'], [1.5, '1,5']]) +
+    f('limite', 'Limite de extensão (0 = sem limite)', n.limite, 'number', ' min="0"') + sel('limUnid', 'Unidade do limite', n.limUnid, [['car', 'Caracteres com espaços'], ['pal', 'Palavras']]) + sel('limNotas', 'O limite inclui as notas?', n.limNotas ? '1' : '0', [['0', 'Não inclui as notas de rodapé'], ['1', 'Inclui as notas de rodapé']]) +
+    sel('cit', 'Norma de citação', n.cit, CIT_NORMAS.map(function (x) { return [x[0], x[1]]; })) + f('numer', 'Numeração das páginas', n.numer) + '</div>' +
+    '<fieldset class="m3-el"><legend>Elementos obrigatórios</legend>' + M3_ELEM.map(function (x) { return '<label><input type="checkbox" data-m3-el="' + x[0] + '"' + (n.elem && n.elem[x[0]] ? ' checked' : '') + '>' + x[1] + '</label>'; }).join('') + '</fieldset>' +
+    '<div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn wine" data-a="m3-n-ok">Guardar normas</button><button class="btn" data-a="m3-n-cancel">Cancelar</button></div></section>';
+}
+function m3VVerificar(d) {
+  var N = m3Norma(d), rel = S.m3Rel || d.ultVerif || null, h = '';
+  h += '<section class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Verificar a tese</h2>' + (N ? '<span class="chip gray">Normas: ' + esc(N.fac || 'sem nome') + '</span>' : '<button class="btn sm" data-a="ds-tab" data-id="normas">Indicar as normas da faculdade</button>') + '</div>' +
+    '<p class="gu-qn">Carregue o ficheiro da dissertação e receba um relatório: formatação, estrutura, extensão, citações, jurisprudência, artigos de lei e coerência da escrita. O ficheiro é lido no seu dispositivo e não é enviado para nenhum servidor.</p>' +
+    '<label class="m3-drop"><input type="file" accept=".docx,.pdf" data-m3-file="tese">' + I.file + '<span><b>Escolher o ficheiro da tese</b><span>Word (.docx) para a verificação completa. PDF: estrutura, extensão, jurisprudência, artigos e língua.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
+    (N ? '' : '<div class="note">Sem normas indicadas, a formatação e a extensão não são comparadas com nenhum regulamento.</div>') + '</section>';
+  if (!rel) return h;
+  var nE = rel.R.filter(function (r) { return r.nivel === 'erro'; }).length, nA = rel.R.filter(function (r) { return r.nivel === 'aviso'; }).length, nO = rel.R.filter(function (r) { return r.nivel === 'ok'; }).length;
+  h += '<section class="m3-res"><div><span>Relatório' + (rel.nome ? ' · ' + esc(rel.nome) : '') + ' · ' + new Date(rel.quando).toLocaleString('pt-PT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</span><b>' + (nE ? 'Há ' + nE + (nE === 1 ? ' ponto a corrigir' : ' pontos a corrigir') : nA ? 'Quase pronta: só avisos' : 'Sem problemas detetados') + '</b></div><div class="m3-cont"><span class="e">' + nE + ' a corrigir</span><span class="a">' + nA + ' avisos</span><span class="o">' + nO + ' em ordem</span></div><button class="btn gold" data-a="m3-rel-desc">Descarregar relatório</button></section>';
+  var areas = []; rel.R.forEach(function (r) { if (areas.indexOf(r.area) < 0) areas.push(r.area); });
+  h += '<div class="m3-areas">' + areas.map(function (a) {
+    var l = rel.R.filter(function (r) { return r.area === a; }), e = l.filter(function (r) { return r.nivel === 'erro'; }).length, av = l.filter(function (r) { return r.nivel === 'aviso'; }).length;
+    return '<article class="card m3-area"><div class="row" style="justify-content:space-between;gap:8px"><h3>' + esc(a) + '</h3><span class="m3-st ' + (e ? 'e' : av ? 'a' : 'o') + '">' + (e ? e + ' a corrigir' : av ? av + (av === 1 ? ' aviso' : ' avisos') : 'em ordem') + '</span></div><ul>' + l.map(function (r) { return '<li class="' + r.nivel + '"><b>' + esc(r.txt) + '</b>' + (r.det ? '<span>' + esc(r.det) + '</span>' : '') + '</li>'; }).join('') + '</ul></article>';
+  }).join('') + '</div><p class="gu-qn">Esta verificação é automática e pode ter falsos alarmes; confirme cada ponto no documento. Não é uma verificação de originalidade: para isso use o antiplágio da faculdade.</p>';
+  return h;
+}
+function m3VPlano(d) {
+  var caps = d.capitulos, secs = d.plano, h = '';
+  var tot = [0, 0, 0]; secs.forEach(function (s) { (s.fontes || []).forEach(function (f) { tot[M3_EST.map(function (x) { return x[0]; }).indexOf(f.est || 'porler')]++; }); });
+  var lac = { juris: 0, uma: 0, contra: 0 }; secs.forEach(function (s) { m3Lacunas(s).forEach(function (l) { lac[l[0]]++; }); });
+  h += '<section class="m3-link card"><label class="f">Colar uma ligação (acórdão, diploma, artigo, tese)<span class="row" style="gap:10px;flex-wrap:wrap"><input class="in" id="m3-url" placeholder="https://www.dgsi.pt/…  ·  https://diariodarepublica.pt/…" style="flex:1 1 280px"><select class="in" id="m3-url-s" style="flex:0 1 240px">' + (secs.length ? secs.map(function (s) { return '<option value="' + s.id + '"' + (S.m3Sec === s.id ? ' selected' : '') + '>' + esc(s.titulo) + '</option>'; }).join('') : '<option value="">Crie primeiro uma secção</option>') + '</select><button class="btn wine" data-a="m3-url-add">Adicionar fonte</button></span></label><span class="gu-qn" style="margin:0">Reconhece ligações da DGSI, do Tribunal Constitucional, do Diário da República, do TJUE, do TEDH e de repositórios e revistas. Guarda só a ligação e os dados da citação.</span></section>';
+  h += '<div class="m3-pl"><div class="m3-pl-main"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2 style="margin:0">Secções</h2><button class="btn sm wine" data-a="m3-sec-nova">' + I.plus + 'Secção</button></div>';
+  if (!secs.length) h += '<section class="card"><div class="empty"><span>Divida cada capítulo em secções: para cada uma, o objetivo, a ideia a defender e as fontes que a sustentam.</span><button class="btn wine" data-a="m3-sec-nova">Criar a primeira secção</button></div></section>';
+  var porCap = {}; secs.forEach(function (s) { (porCap[s.cap || ''] = porCap[s.cap || ''] || []).push(s); });
+  caps.concat([{ id: '', titulo: 'Sem capítulo' }]).forEach(function (c) {
+    var l = porCap[c.id] || []; if (!l.length) return;
+    h += '<h3 class="m3-cap">' + esc(c.titulo) + '</h3>' + l.map(function (s) {
+      var lc = m3Lacunas(s);
+      return '<article class="card m3-sec"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>' + esc(s.titulo) + '</h3><div class="row" style="gap:6px"><span class="m3-st ' + (lc.length > 1 ? 'e' : lc.length ? 'a' : 'o') + '">' + (lc.length ? lc.length + (lc.length === 1 ? ' lacuna' : ' lacunas') : 'Fontes suficientes') + '</span><button class="icon-btn" data-a="m3-sec-edit" data-id="' + s.id + '" aria-label="Editar secção">' + I.pen + '</button></div></div>' +
+        (s.obj || s.ideia ? '<p class="m3-oi">' + (s.obj ? '<b>Objetivo:</b> ' + esc(s.obj) : '') + (s.obj && s.ideia ? '<br>' : '') + (s.ideia ? '<b>Ideia a defender:</b> ' + esc(s.ideia) : '') + '</p>' : '') +
+        ((s.fontes || []).length ? '<ul class="m3-fl">' + s.fontes.map(function (f) { return '<li><span class="m3-tp ' + f.tipo + '">' + esc((M3_TIPOS.filter(function (x) { return x[0] === f.tipo; })[0] || ['', 'Fonte'])[1]) + '</span><span class="m3-fr">' + (f.url ? '<a href="' + esc(f.url) + '" target="_blank" rel="noopener noreferrer">' + esc(f.ref || f.url) + '</a>' : esc(f.ref)) + (f.contra ? ' <span class="chip wine">Posição contrária</span>' : '') + (f.falta ? '<span class="m3-sub">Falta indicar: ' + esc(f.falta) + '</span>' : '') + '</span><select class="in m3-fs" data-m3-fest="' + s.id + '|' + f.id + '" aria-label="Estado da fonte">' + M3_EST.map(function (x) { return '<option value="' + x[0] + '"' + ((f.est || 'porler') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select><button class="icon-btn" data-a="m3-f-edit" data-id="' + s.id + '|' + f.id + '" aria-label="Editar fonte">' + I.pen + '</button></li>'; }).join('') + '</ul>' : '') +
+        (lc.length ? '<div class="m3-lac"><b>Faltam nesta secção</b>' + lc.map(function (x) { return '<span>· ' + x[1] + ': ' + x[2] + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="row" style="gap:8px"><button class="btn sm" data-a="m3-f-nova" data-id="' + s.id + '">' + I.plus + 'Fonte</button></div></article>';
+    }).join('');
+  });
+  h += '</div><aside class="m3-pl-side"><section class="card"><h3>Estado das fontes</h3><div class="m3-tri">' + M3_EST.map(function (x, i) { return '<div><b>' + tot[i] + '</b><span>' + x[1].toLowerCase() + '</span></div>'; }).join('') + '</div></section>' +
+    '<section class="card"><h3>Lacunas no plano</h3><div class="m3-lc"><span>Secções sem jurisprudência</span><b>' + lac.juris + '</b></div><div class="m3-lc"><span>Secções com menos de duas fontes</span><b>' + lac.uma + '</b></div><div class="m3-lc"><span>Sem posição contrária</span><b>' + lac.contra + '</b></div></section></aside></div>';
+  return h;
+}
+function m3VCaderno(d) {
+  var f = S.m3CadF || 'todos', ac = d.biblio.filter(function (b) { return b.tipo === 'acordao'; }), fi = d.biblio.filter(function (b) { return b.tipo !== 'acordao' && b.tipo !== 'legislacao'; });
+  var capN = function (id) { var c = d.capitulos.filter(function (x) { return x.id === id; })[0]; return c ? c.titulo : ''; }, filtra = function (l) { return f === 'todos' ? l : f === 'sem' ? l.filter(function (b) { return !b.cap; }) : l.filter(function (b) { return b.cap === f; }); };
+  var h = '<div class="seg" role="group" aria-label="Filtrar por capítulo">' + [['todos', 'Todos']].concat(d.capitulos.map(function (c) { return [c.id, c.titulo]; })).concat([['sem', 'Por usar']]).map(function (x) { return '<button class="' + (f === x[0] ? 'on' : '') + '" data-a="m3-cad-f" data-id="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div>';
+  var la = filtra(ac), falt = ac.filter(function (b) { return !b.processo || !b.data || !b.tribunal; }).length;
+  h += '<div class="m3-cad"><section class="card" style="flex:999 1 520px;min-width:0"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Jurisprudência</h2><span class="gu-qn" style="margin:0">' + ac.length + (ac.length === 1 ? ' acórdão' : ' acórdãos') + (falt ? ' · ' + falt + ' com dados em falta' : '') + '</span><button class="btn sm wine" data-a="m3-cad-ac">' + I.plus + 'Registar acórdão</button></div>' +
+    (la.length ? '<div class="m3-tw"><table class="m3-tab"><thead><tr><th>Tribunal e data</th><th>Processo</th><th>O que decidiu (nas suas palavras)</th><th>Capítulo</th><th></th></tr></thead><tbody>' + la.map(function (b) { return '<tr><td><b>' + esc(b.tribunal || '—') + '</b><br><span class="m3-sub">' + (b.data ? esc(b.data) : '<span class="m3-falta">Falta a data</span>') + '</span></td><td>' + (b.processo ? esc(b.processo) : '<span class="m3-falta">Falta o número</span>') + '</td><td>' + (b.resumo ? esc(b.resumo) : '<span class="m3-sub">Sem resumo</span>') + '</td><td>' + (b.cap ? '<span class="chip gray">' + esc(capN(b.cap)) + '</span>' : '<span class="chip gold">Por usar</span>') + '</td><td><button class="icon-btn" data-a="m3-cad-edit" data-id="' + b.id + '" aria-label="Editar">' + I.pen + '</button></td></tr>'; }).join('') + '</tbody></table></div>' : '<div class="empty"><span>Registe os acórdãos que vai usar. Cada um sai formatado na norma escolhida e os dados em falta aparecem também no relatório de verificação.</span></div>') + '</section>';
+  var lf = filtra(fi);
+  h += '<section style="flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:12px"><div class="row" style="justify-content:space-between;gap:10px"><h2 style="margin:0">Fichas de leitura</h2><button class="btn sm" data-a="m3-cad-ficha">' + I.plus + 'Ficha</button></div>' +
+    (lf.length ? lf.map(function (b) { return '<article class="card m3-ficha"><div class="row" style="justify-content:space-between;gap:8px"><b>' + esc(b.titulo || b.autores || 'Sem título') + '</b>' + (b.cap ? '<span class="chip gray">' + esc(capN(b.cap)) + '</span>' : '<span class="chip gold">Por usar</span>') + '</div>' + (b.autores ? '<span class="m3-sub">' + esc(b.autores) + (b.ano ? ', ' + esc(b.ano) : '') + '</span>' : '') + '<p>' + (b.resumo ? esc(b.resumo) : '<span class="m3-sub">Escreva a ideia principal da obra, nas suas palavras.</span>') + '</p><button class="lk" data-a="m3-cad-edit" data-id="' + b.id + '">Editar a ficha</button></article>'; }).join('') : '<section class="card"><div class="empty"><span>As obras da bibliografia aparecem aqui como fichas de leitura.</span></div></section>') + '</section></div>';
+  return h;
+}
+function m3VDefesa(d) {
+  var D = S.m3Def || (S.m3Def = { s: 0, on: false, q: 0, dica: false }), Q = m3Perguntas(d), q = Q[D.q % Q.length], s = D.s, mm = Math.floor(s / 60), ss = s % 60;
+  var aviso = s >= 1200 ? 'Passou dos 20 minutos: o júri pode interromper.' : s >= 900 ? 'Chegou aos 15 minutos: termine as conclusões.' : s >= 600 ? 'Passaram 10 minutos: deve estar nos resultados.' : 'Tempo previsto: 15 minutos. Avisos aos 10, 15 e 20.';
+  return '<div class="m3-def"><section class="card m3-crono"><h2>Apresentação</h2><b id="m3-t" class="' + (s >= 900 ? 'tarde' : '') + '">' + (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss + '</b><div class="bar"><i id="m3-tb" style="width:' + Math.min(100, Math.round(s / 9)) + '%"></i></div><span id="m3-ta">' + aviso + '</span><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn gold" data-a="m3-def-t">' + (D.on ? 'Pausar' : 'Começar') + '</button><button class="btn" data-a="m3-def-r">Recomeçar</button></div><ol><li>Problema e pergunta de investigação · 3 min</li><li>Método e fontes · 2 min</li><li>Principais resultados · 7 min</li><li>Contributo e conclusões · 3 min</li></ol></section>' +
+    '<section class="card m3-arg"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Arguente virtual</h2><span class="gu-qn" style="margin:0">Pergunta ' + (D.q % Q.length + 1) + ' de ' + Q.length + (q.sobre ? ' · sobre ' + esc(q.sobre) : '') + '</span></div><p class="m3-q">' + esc(q.t) + '</p><label class="f">A sua resposta (tópicos)<textarea class="in" rows="5" placeholder="Escreva os pontos que diria em voz alta…"></textarea></label><div class="row" style="gap:10px;flex-wrap:wrap"><button class="btn wine" data-a="m3-def-n">Próxima pergunta</button><button class="btn" data-a="m3-def-d">O que o arguente procura</button></div>' + (D.dica ? '<div class="m3-dica">' + esc(q.dica) + '</div>' : '') + '<span class="gu-qn" style="margin:0">As perguntas são geradas a partir dos seus capítulos, das secções do plano de escrita e das palavras-chave do tema.</span></section></div>' +
+    msProvas(d);
+}
+function m3Perguntas(d) {
+  var Q = [];
+  d.plano.filter(function (s) { return s.ideia; }).slice(0, 6).forEach(function (s) { Q.push({ sobre: s.titulo, t: 'Na secção «' + s.titulo + '» defende que ' + s.ideia.replace(/\.$/, '').replace(/^./, function (c) { return c.toLowerCase(); }) + '. Qual é o argumento contrário mais forte e como lhe responde?', dica: 'Quer ver se conhece a posição oposta e se a consegue rebater com fundamento, e não apenas repetir a sua tese.' }); });
+  d.capitulos.slice(0, 6).forEach(function (c) { Q.push({ sobre: c.titulo, t: 'O que acrescenta o capítulo «' + c.titulo + '» ao que já se sabia sobre o tema?', dica: 'Procura o contributo próprio: uma distinção nova, uma crítica fundamentada ou uma proposta, e não um resumo da doutrina.' }); });
+  if (d.temas.length) Q.push({ sobre: d.temas[0], t: 'Que decisão recente dos tribunais sobre «' + d.temas[0] + '» confirma ou contraria a sua conclusão?', dica: 'Mostra que acompanhou a jurisprudência até à data da entrega e que sabe enquadrar decisões novas.' });
+  MS_PERG.forEach(function (t) { Q.push({ sobre: '', t: t, dica: 'Responda de forma direta, em dois ou três minutos, ligando a resposta à pergunta de investigação.' }); });
+  return Q;
+}
+
+/* ---------- integração no ecrã da dissertação ---------- */
+var M3_TABS = [['cronograma', 'Cronograma'], ['plano', 'Plano de escrita'], ['caderno', 'Caderno'], ['verificar', 'Verificar a tese'], ['normas', 'Normas']];
+var _vDissM3 = vDissertacao;
+vDissertacao = function () {
+  var tab = S.dsTab || 'cap', meu = M3_TABS.some(function (t) { return t[0] === tab; });
+  if (meu) S.dsTab = 'cap';
+  var h = _vDissM3(); S.dsTab = tab;
+  h = h.replace(/(<div class="seg">)(<button class="[^"]*" data-a="ds-tab" data-id="cap">)/, '$1' + M3_TABS.slice(0, 3).map(function (t) { return '<button class="' + (tab === t[0] ? 'on' : '') + '" data-a="ds-tab" data-id="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '$2');
+  h = h.replace(/(data-a="ds-tab" data-id="provas">[^<]*<\/button>)/, '$1' + M3_TABS.slice(3).map(function (t) { return '<button class="' + (tab === t[0] ? 'on' : '') + '" data-a="ds-tab" data-id="' + t[0] + '">' + t[1] + '</button>'; }).join(''));
+  if (meu) h = h.replace(/(<div class="seg">[\s\S]*?<\/div>)[\s\S]*$/, function (m, seg) { return seg; });
+  if (tab !== 'cap') h = h.replace(/class="on"( data-a="ds-tab" data-id="cap")/, 'class=""$1');
+  var d = m3D();
+  if (tab === 'cronograma') h += m3VCronograma(d);
+  else if (tab === 'plano') h += m3VPlano(d);
+  else if (tab === 'caderno') h += m3VCaderno(d);
+  else if (tab === 'verificar') h += m3VVerificar(d);
+  else if (tab === 'normas') h += m3VNormas(d);
+  else if (tab === 'provas') h = h.replace(/<section class="card ms-c ms-prov"[\s\S]*$/, '') + m3VDefesa(d);
+  return h;
+};
+
+/* ---------- ações ---------- */
+A['m3-entrega'] = function () { var d = m3D(); openModal('Data de entrega', '<label class="f">Data de entrega da dissertação<input class="in" type="date" id="m3-de" value="' + esc(d.entrega || '') + '"></label>', '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-entrega-ok">Guardar</button>'); };
+A['m3-entrega-ok'] = function () { var v = $('#m3-de').value; m3Mod(function (d) { d.entrega = v; }); closeModal(); toast(v ? 'Plano recalculado até ' + dataLonga(v) + '.' : 'Data retirada.'); };
+A['m3-inicio'] = function () { var d = m3D(); openModal('Início do plano', '<label class="f">Desde quando conta o plano<input class="in" type="date" id="m3-di" value="' + esc(d.inicioPlano || ymd(new Date())) + '"></label><span class="gu-qn">Use a data em que começou a escrever, para medir o ritmo desde o início.</span>', '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-inicio-ok">Guardar</button>'); };
+A['m3-inicio-ok'] = function () { var v = $('#m3-di').value; m3Mod(function (d) { d.inicioPlano = v; }); closeModal(); };
+/* normas */
+A['m3-n-nova'] = function () { S.m3NEd = m3NormaVazia(); S.m3NEd._novo = true; render(); };
+A['m3-n-edit'] = function (el) { var n = m3D().normas.filter(function (x) { return x.id === el.dataset.id; })[0]; if (n) { S.m3NEd = clone(n); render(); } };
+A['m3-n-cancel'] = function () { S.m3NEd = null; render(); };
+A['m3-n-usar'] = function (el) { m3Mod(function (d) { d.normaAtiva = el.dataset.id; }); toast('Normas em uso na verificação.'); };
+A['m3-n-del'] = function (el) { if (!confirm('Apagar estas normas?')) return; m3Mod(function (d) { d.normas = d.normas.filter(function (x) { return x.id !== el.dataset.id; }); if (d.normaAtiva === el.dataset.id) d.normaAtiva = d.normas[0] ? d.normas[0].id : ''; }); };
+A['m3-n-ok'] = function () {
+  var n = S.m3NEd; if (!n) return;
+  var v = function (k) { var e = $('#m3n-' + k); return e ? e.value.trim() : ''; }, nb = function (k) { return Number(String(v(k)).replace(',', '.')) || 0; };
+  n.fac = v('fac'); n.curso = v('curso'); n.mt = nb('mt'); n.mb = nb('mb'); n.ml = nb('ml'); n.mr = nb('mr'); n.fonte = v('fonte'); n.tam = nb('tam'); n.tamNotas = nb('tamNotas'); n.esp = nb('esp'); n.espNotas = nb('espNotas'); n.limite = Math.max(0, Math.round(nb('limite'))); n.limUnid = v('limUnid'); n.limNotas = v('limNotas') === '1'; n.cit = v('cit'); n.numer = v('numer');
+  n.elem = {}; Array.prototype.slice.call(document.querySelectorAll('[data-m3-el]')).forEach(function (c) { if (c.checked) n.elem[c.dataset.m3El] = 1; });
+  if (!n.fac) { toast('Indique a faculdade.'); return; }
+  var novo = n._novo; delete n._novo; delete n._origem; n.duvida = [];
+  m3Mod(function (d) { if (d.normas.some(function (x) { return x.id === n.id; })) d.normas = d.normas.map(function (x) { return x.id === n.id ? n : x; }); else d.normas.push(n); if (!d.normaAtiva || novo) d.normaAtiva = n.id; });
+  S.dsCit = n.cit; S.m3NEd = null; render(); toast('Normas guardadas.');
+};
+/* ficheiros */
+document.addEventListener('change', function (e) {
+  var t = e.target; if (!t || !t.dataset) return;
+  if (t.dataset.m3File) {
+    var f = t.files && t.files[0]; if (!f) return; var tipo = t.dataset.m3File, nome = (f.name || '').toLowerCase();
+    if (f.size > 40 * 1024 * 1024) { toast('O ficheiro tem mais de 40 MB.'); return; }
+    if (!/\.(docx|pdf)$/.test(nome)) { toast(/\.doc$/.test(nome) ? 'Os ficheiros .doc antigos não são suportados: guarde-o como .docx.' : 'Use um ficheiro Word (.docx) ou PDF.'); return; }
+    S.m3Nome = f.name; m3Estado('A ler o ficheiro…', 0.1);
+    var ler = /\.pdf$/.test(nome) ? m3LerPdf(f) : f.arrayBuffer().then(m3LerDocx);
+    ler.then(function (L) {
+      if (tipo === 'normas') {
+        var n = m3NormasDeTexto(L.pars.map(function (p) { return p.t; }).join('\n')); n._novo = true; n._origem = f.name; S.m3NEd = n; S.m3Prog = null; render();
+        toast(n.duvida.length ? 'Normas lidas. Confirme os campos assinalados.' : 'Normas lidas. Reveja os valores e guarde.');
+        return;
+      }
+      m3Estado('A verificar…', 0.8);
+      var d = m3D(), rel = m3Verificar(L, m3Norma(d), d);
+      return m3ConfirmarArtigos(rel).then(function (r) {
+        var ord = ['Formatação', 'Estrutura', 'Extensão', 'Citações e bibliografia', 'Jurisprudência', 'Artigos de lei', 'Língua e coerência', 'Citações literais'];
+        r.R.sort(function (a, b) { return ord.indexOf(a.area) - ord.indexOf(b.area); });
+        delete r.arts; S.m3Rel = r; S.m3Prog = null;
+        m3Mod(function (dd) { dd.ultVerif = r; }); toast('Verificação concluída.');
+      });
+    }).catch(function (err) { S.m3Prog = null; var el = $('#m3-prog'); if (el) el.innerHTML = ''; toast(err && err.message ? err.message : 'Não foi possível ler o ficheiro.'); });
+    t.value = '';
+  } else if (t.dataset.m3Fest) {
+    var p = t.dataset.m3Fest.split('|'); m3Mod(function (d) { d.plano.forEach(function (s) { if (s.id === p[0]) (s.fontes || []).forEach(function (f) { if (f.id === p[1]) f.est = t.value; }); }); });
+  }
+});
+A['m3-rel-desc'] = function () {
+  var rel = S.m3Rel || m3D().ultVerif; if (!rel) return;
+  var lv = { erro: 'A corrigir', aviso: 'Aviso', ok: 'Em ordem', info: 'Informação' }, areas = [];
+  rel.R.forEach(function (r) { if (areas.indexOf(r.area) < 0) areas.push(r.area); });
+  var html = '<!doctype html><html lang="pt-PT"><head><meta charset="utf-8"><title>Relatório de verificação da tese</title><style>body{font-family:Georgia,serif;max-width:760px;margin:40px auto;padding:0 20px;color:#0E1222;line-height:1.5}h1{font-size:26px}h2{font-size:18px;margin-top:28px;border-bottom:1px solid #ddd;padding-bottom:4px}li{margin:6px 0}.erro b{color:#8A1C2B}.aviso b{color:#7A5410}.ok b{color:#0D5C55}small{color:#555}</style></head><body><h1>Relatório de verificação da tese</h1><p><small>' + esc(rel.nome || '') + ' · ' + new Date(rel.quando).toLocaleString('pt-PT') + (rel.norma ? ' · normas: ' + esc(rel.norma) : '') + ' · gerado pelo LEXDESK</small></p>' +
+    areas.map(function (a) { return '<h2>' + esc(a) + '</h2><ul>' + rel.R.filter(function (r) { return r.area === a; }).map(function (r) { return '<li class="' + r.nivel + '"><b>' + lv[r.nivel] + ':</b> ' + esc(r.txt) + (r.det ? '<br><small>' + esc(r.det) + '</small>' : '') + '</li>'; }).join('') + '</ul>'; }).join('') +
+    '<p><small>Verificação automática: confirme cada ponto no documento. Não substitui a verificação de originalidade da faculdade.</small></p></body></html>';
+  var b = new Blob([html], { type: 'text/html' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'relatorio-verificacao-tese-' + ymd(new Date()) + '.html'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+};
+/* plano de escrita */
+function m3SecForm(s) { var d = m3D(); return '<label class="f">Título da secção<input class="in" id="m3s-t" maxlength="160" value="' + esc(s.titulo || '') + '" placeholder="Ex.: II.2 · A convicção segura"></label><label class="f">Capítulo<select class="in" id="m3s-c"><option value="">Sem capítulo</option>' + d.capitulos.map(function (c) { return '<option value="' + c.id + '"' + (s.cap === c.id ? ' selected' : '') + '>' + esc(c.titulo) + '</option>'; }).join('') + '</select></label><label class="f">Objetivo<textarea class="in" id="m3s-o" rows="2" maxlength="400">' + esc(s.obj || '') + '</textarea></label><label class="f">Ideia a defender<textarea class="in" id="m3s-i" rows="2" maxlength="400">' + esc(s.ideia || '') + '</textarea></label>'; }
+A['m3-sec-nova'] = function () { S.m3SEd = { id: '', fontes: [] }; openModal('Nova secção', m3SecForm(S.m3SEd), '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-sec-ok">Guardar</button>'); };
+A['m3-sec-edit'] = function (el) { var s = m3D().plano.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!s) return; S.m3SEd = clone(s); openModal('Editar secção', m3SecForm(s), '<button class="btn danger" data-a="m3-sec-del" style="margin-right:auto">Apagar</button><button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-sec-ok">Guardar</button>'); };
+A['m3-sec-ok'] = function () { var s = S.m3SEd; s.titulo = $('#m3s-t').value.trim(); s.cap = $('#m3s-c').value; s.obj = $('#m3s-o').value.trim(); s.ideia = $('#m3s-i').value.trim(); if (!s.titulo) { toast('Indique o título da secção.'); return; } m3Mod(function (d) { if (s.id) d.plano = d.plano.map(function (x) { return x.id === s.id ? s : x; }); else { s.id = uid('sc'); d.plano.push(s); } S.m3Sec = s.id; }); closeModal(); };
+A['m3-sec-del'] = function () { var id = S.m3SEd.id; if (!confirm('Apagar esta secção e as fontes ligadas?')) return; m3Mod(function (d) { d.plano = d.plano.filter(function (x) { return x.id !== id; }); }); closeModal(); };
+function m3FonteForm(f) { return '<label class="f">Referência<input class="in" id="m3f-r" maxlength="300" value="' + esc(f.ref || '') + '" placeholder="Ex.: Acórdão do STJ de 12-03-2024, proc. n.º 123/20.0T8PRT.P1.S1"></label><label class="f">Ligação (opcional)<input class="in" id="m3f-u" value="' + esc(f.url || '') + '" placeholder="https://…"></label><div class="row" style="gap:10px;flex-wrap:wrap"><label class="f" style="flex:1 1 160px">Tipo<select class="in" id="m3f-t">' + M3_TIPOS.map(function (x) { return '<option value="' + x[0] + '"' + (f.tipo === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label><label class="f" style="flex:1 1 160px">Estado<select class="in" id="m3f-e">' + M3_EST.map(function (x) { return '<option value="' + x[0] + '"' + ((f.est || 'porler') === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('') + '</select></label></div><label class="row" style="gap:8px;font-size:14px"><input type="checkbox" id="m3f-c"' + (f.contra ? ' checked' : '') + '>Defende a posição contrária à minha</label>' + (f.tipo === 'acordao' ? '<label class="row" style="gap:8px;font-size:14px"><input type="checkbox" id="m3f-b">Juntar também ao caderno de jurisprudência</label>' : ''); }
+A['m3-f-nova'] = function (el) { S.m3FEd = { sec: el.dataset.id, f: { tipo: 'doutrina', est: 'porler' } }; openModal('Nova fonte', m3FonteForm(S.m3FEd.f), '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-f-ok">Guardar</button>'); };
+A['m3-f-edit'] = function (el) { var p = el.dataset.id.split('|'), s = m3D().plano.filter(function (x) { return x.id === p[0]; })[0], f = s && (s.fontes || []).filter(function (x) { return x.id === p[1]; })[0]; if (!f) return; S.m3FEd = { sec: p[0], f: clone(f) }; openModal('Editar fonte', m3FonteForm(f), '<button class="btn danger" data-a="m3-f-del" style="margin-right:auto">Apagar</button><button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-f-ok">Guardar</button>'); };
+A['m3-f-ok'] = function () {
+  var E = S.m3FEd, f = E.f; f.ref = $('#m3f-r').value.trim(); f.url = $('#m3f-u').value.trim(); f.tipo = $('#m3f-t').value; f.est = $('#m3f-e').value; f.contra = $('#m3f-c').checked;
+  if (f.url && !/^https?:\/\//i.test(f.url)) { toast('A ligação deve começar por https://'); return; }
+  if (!f.ref && !f.url) { toast('Indique a referência ou a ligação.'); return; }
+  if (!f.ref) f.ref = m3Reconhecer(f.url).ref; if (f.falta && f.ref.length > 30) delete f.falta;
+  var cad = $('#m3f-b') && $('#m3f-b').checked;
+  m3Mod(function (d) { d.plano.forEach(function (s) { if (s.id !== E.sec) return; s.fontes = s.fontes || []; if (f.id) s.fontes = s.fontes.map(function (x) { return x.id === f.id ? f : x; }); else { f.id = uid('fo'); s.fontes.push(f); } if (cad) d.biblio.push({ id: uid('bb'), tipo: 'acordao', tribunal: f.tribunal || '', data: '', processo: '', ano: '', url: f.url, cap: s.cap || '', resumo: '' }); }); });
+  closeModal();
+};
+A['m3-f-del'] = function () { var E = S.m3FEd; m3Mod(function (d) { d.plano.forEach(function (s) { if (s.id === E.sec) s.fontes = (s.fontes || []).filter(function (x) { return x.id !== E.f.id; }); }); }); closeModal(); };
+A['m3-url-add'] = function () {
+  var u = ($('#m3-url') || {}).value || '', sec = ($('#m3-url-s') || {}).value || '';
+  if (!sec) { toast('Crie primeiro uma secção do plano.'); return; }
+  if (!/^https?:\/\//i.test(u.trim())) { toast('Cole uma ligação completa, a começar por https://'); return; }
+  var r = m3Reconhecer(u), f = { id: uid('fo'), tipo: r.tipo === 'web' ? 'web' : r.tipo, ref: r.ref + (r.ecli ? ' · ' + r.ecli : ''), url: r.url, est: 'porler', falta: r.falta || '', tribunal: r.tribunal || '' };
+  S.m3Sec = sec;
+  m3Mod(function (d) { d.plano.forEach(function (s) { if (s.id === sec) { s.fontes = s.fontes || []; s.fontes.push(f); } }); });
+  toast(r.ok ? 'Reconhecido: ' + r.ref + (r.falta ? '. Complete: ' + r.falta + '.' : '.') : 'Ligação guardada. Edite a fonte para indicar a referência.');
+};
+/* caderno */
+A['m3-cad-f'] = function (el) { S.m3CadF = el.dataset.id; render(); };
+function m3CadForm(b) {
+  var d = m3D(), ac = b.tipo === 'acordao', fld = function (id, lbl, v, ph) { return '<label class="f" style="flex:1 1 160px">' + lbl + '<input class="in" id="m3c-' + id + '" value="' + esc(v || '') + '" placeholder="' + esc(ph || '') + '"></label>'; };
+  return (ac ? '<div class="row" style="gap:10px;flex-wrap:wrap">' + fld('tribunal', 'Tribunal', b.tribunal, 'Supremo Tribunal de Justiça') + fld('data', 'Data', b.data, '12 de março de 2024') + '</div><div class="row" style="gap:10px;flex-wrap:wrap">' + fld('processo', 'Processo n.º', b.processo, '123/20.0T8PRT.P1.S1') + fld('url', 'Ligação (opcional)', b.url, 'https://www.dgsi.pt/…') + '</div>'
+    : '<div class="row" style="gap:10px;flex-wrap:wrap">' + fld('autores', 'Autores (Apelido, Nome; separados por ;)', b.autores) + fld('ano', 'Ano', b.ano) + '</div>' + fld('titulo', 'Título', b.titulo)) +
+    '<label class="f">' + (ac ? 'O que decidiu, nas suas palavras' : 'Ideia principal, nas suas palavras') + '<textarea class="in" id="m3c-resumo" rows="3" maxlength="800">' + esc(b.resumo || '') + '</textarea></label><label class="f">Capítulo onde vai usar<select class="in" id="m3c-cap"><option value="">Ainda por usar</option>' + d.capitulos.map(function (c) { return '<option value="' + c.id + '"' + (b.cap === c.id ? ' selected' : '') + '>' + esc(c.titulo) + '</option>'; }).join('') + '</select></label>';
+}
+A['m3-cad-ac'] = function () { S.m3CEd = { tipo: 'acordao' }; openModal('Registar acórdão', m3CadForm(S.m3CEd), '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-cad-ok">Guardar</button>'); };
+A['m3-cad-ficha'] = function () { S.m3CEd = { tipo: 'livro' }; openModal('Nova ficha de leitura', m3CadForm(S.m3CEd), '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-cad-ok">Guardar</button>'); };
+A['m3-cad-edit'] = function (el) { var b = m3D().biblio.filter(function (x) { return x.id === el.dataset.id; })[0]; if (!b) return; S.m3CEd = clone(b); openModal(b.tipo === 'acordao' ? 'Editar acórdão' : 'Editar ficha de leitura', m3CadForm(b), '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="m3-cad-ok">Guardar</button>'); };
+A['m3-cad-ok'] = function () {
+  var b = S.m3CEd; ['tribunal', 'data', 'processo', 'url', 'autores', 'ano', 'titulo', 'resumo', 'cap'].forEach(function (k) { var e = $('#m3c-' + k); if (e) b[k] = e.value.trim(); });
+  if (b.url && !/^https?:\/\//i.test(b.url)) { toast('A ligação deve começar por https://'); return; }
+  if (b.tipo === 'acordao' && !b.tribunal) { toast('Indique o tribunal.'); return; }
+  if (b.tipo !== 'acordao' && !b.titulo && !b.autores) { toast('Indique o título ou os autores.'); return; }
+  if (b.tipo === 'acordao' && !b.ano) { var a = /(\d{4})/.exec(b.data || ''); if (a) b.ano = a[1]; }
+  m3Mod(function (d) { if (b.id) d.biblio = d.biblio.map(function (x) { return x.id === b.id ? b : x; }); else { b.id = uid('bb'); d.biblio.push(b); } }); closeModal();
+};
+/* defesa */
+function m3DefPintar() { var D = S.m3Def; if (!D) return; var s = D.s, mm = Math.floor(s / 60), ss = s % 60, t = $('#m3-t'), b = $('#m3-tb'), a = $('#m3-ta'); if (!t) return; t.textContent = (mm < 10 ? '0' : '') + mm + ':' + (ss < 10 ? '0' : '') + ss; t.className = s >= 900 ? 'tarde' : ''; if (b) b.style.width = Math.min(100, Math.round(s / 9)) + '%'; if (a) a.textContent = s >= 1200 ? 'Passou dos 20 minutos: o júri pode interromper.' : s >= 900 ? 'Chegou aos 15 minutos: termine as conclusões.' : s >= 600 ? 'Passaram 10 minutos: deve estar nos resultados.' : 'Tempo previsto: 15 minutos. Avisos aos 10, 15 e 20.'; if (s === 600 || s === 900 || s === 1200) toast(a ? a.textContent : ''); }
+A['m3-def-t'] = function () { var D = S.m3Def || (S.m3Def = { s: 0, on: false, q: 0 }); if (D.on) { clearInterval(D.iv); D.on = false; } else { D.on = true; D.iv = setInterval(function () { if (S.view !== 'dissertacao' || S.dsTab !== 'provas') { clearInterval(D.iv); D.on = false; return; } D.s++; m3DefPintar(); }, 1000); } render(); };
+A['m3-def-r'] = function () { var D = S.m3Def; if (D) { clearInterval(D.iv); D.s = 0; D.on = false; } render(); };
+A['m3-def-n'] = function () { var D = S.m3Def; D.q++; D.dica = false; render(); };
+A['m3-def-d'] = function () { var D = S.m3Def; D.dica = !D.dica; render(); };
 
 /* ===== LEXDESK — «O meu perfil»: perfil público, fase e percurso académico num só formulário ===== */
 var PU_FASES = [['lic', 'Estudante de licenciatura'], ['licd', 'Licenciado/a'], ['mest', 'Mestrado ou doutoramento'], ['estag', 'Advogado/a estagiário/a'], ['advogado', 'Advogado/a'], ['profissional', 'Profissional do Direito'], ['doc', 'Docente'], ['outro', 'Outro']];
@@ -9936,11 +10480,77 @@ var DOUTRINA = [
       { tese: 'Regime do erro', txt: 'O art. 913.º manda aplicar as regras dos bens onerados, que conduzem à anulação por erro ou dolo; isso mostra que o problema é tratado como vício da vontade do comprador.', aut: [], fonte: 'Leitura apoiada na letra da lei' },
       { tese: 'Cumprimento defeituoso', txt: 'Entregar coisa com defeitos é cumprir mal a obrigação: a reparação, a substituição, a redução do preço e a indemnização são remédios de incumprimento e não de invalidade.', aut: ['Romano Martinez'] }
     ],
-    nota: 'Os tribunais tendem a combinar os dois regimes, aplicando sobretudo os meios próprios do incumprimento.' }
+    nota: 'Os tribunais tendem a combinar os dois regimes, aplicando sobretudo os meios próprios do incumprimento.' },
+
+  /* ===== Fase 3: Direito Penal e Constitucional ===== */
+  { id: 'pen-dolo-eventual', d: 'pen', t: 'facto', q: 'Qual o melhor critério para distinguir dolo eventual de negligência consciente?',
+    kw: /dolo eventual|neglig[êe]ncia consciente/i,
+    pos: [
+      { tese: 'Conformação (critério legal)', txt: 'Há dolo eventual quando o agente, tendo previsto a realização do facto como possível, leva a sério essa possibilidade e decide agir mesmo assim, aceitando a lesão do bem jurídico. Na negligência consciente, confia que o resultado não se produzirá.', aut: ['Paulo Pinto de Albuquerque'] },
+      { tese: 'Critérios de probabilidade', txt: 'A distinção faz-se pelo grau de probabilidade que o agente representou: quanto mais provável o resultado na sua representação, mais perto se está do dolo.', aut: [], fonte: 'Teorias cognitivas, sem acolhimento na lei portuguesa' }
+    ],
+    nota: 'O art. 14.º do CP (n.º 3) adota expressamente a fórmula da conformação.' },
+
+  { id: 'pen-furto-consumacao', d: 'pen', t: 'patr', q: 'Quando se consuma o furto?',
+    kw: /furto/i,
+    pos: [
+      { tese: 'Domínio de facto minimamente estável', txt: 'A subtração só se completa quando o anterior detentor perde o domínio sobre a coisa e esta entra, de modo minimamente estável, no domínio de facto do agente. Antes disso há tentativa.', aut: ['José de Faria Costa'] },
+      { tese: 'Basta a remoção ou o apossamento', txt: 'O furto consuma-se logo que o agente se apodera da coisa ou a retira do lugar onde estava, ainda que por breves instantes.', aut: [], fonte: 'Parte da jurisprudência' }
+    ],
+    nota: 'Nos estabelecimentos comerciais, os tribunais apontam muitas vezes a passagem das caixas sem pagar como o momento decisivo.' },
+
+  { id: 'pen-crime-continuado', d: 'pen', t: 'conc', q: 'O crime continuado ainda se justifica?',
+    kw: /crime continuado/i,
+    pos: [
+      { tese: 'Fundamento: culpa consideravelmente diminuída', txt: 'A figura justifica-se quando uma mesma situação exterior, alheia ao agente, facilita a repetição do crime e torna cada vez menos exigível que ele se comporte de outro modo. A menor culpa justifica tratar a série como um só crime.', aut: ['Eduardo Correia'] },
+      { tese: 'Limitação pelo legislador', txt: 'As críticas ao uso da figura em crimes graves contra a mesma pessoa levaram o legislador a excluí-la nos crimes contra bens eminentemente pessoais.', aut: [], fonte: 'Opção legislativa (art. 30.º, n.º 3, do CP)' }
+    ],
+    nota: 'A conceção de Eduardo Correia está na origem do art. 30.º do CP (n.º 2).' },
+
+  { id: 'con-direitos-sociais', d: 'con', t: 'dir', q: 'Os direitos sociais são verdadeiros direitos subjetivos?',
+    kw: /direitos sociais/i,
+    pos: [
+      { tese: 'Regimes diferentes', txt: 'Os direitos, liberdades e garantias e os direitos sociais diferem na estrutura e no regime: os direitos sociais dependem em larga medida da concretização pelo legislador e não dão, em regra, pretensões imediatamente exigíveis em tribunal.', aut: ['Vieira de Andrade'] },
+      { tese: 'Unidade dogmática', txt: 'Os direitos sociais são direitos fundamentais de pleno direito e devem ter, no essencial, a mesma proteção dos direitos de liberdade; a dependência de recursos financeiros não basta para os distinguir.', aut: ['Jorge Reis Novais'] }
+    ],
+    nota: 'A primeira posição é a maioritária.' },
+
+  { id: 'con-retrocesso', d: 'con', t: 'social', q: 'Os cortes de pensões violam a proibição do retrocesso?',
+    kw: /retrocesso/i,
+    pos: [
+      { tese: 'Existe proibição do retrocesso social', txt: 'Uma vez concretizado pelo legislador, o direito social fica protegido contra supressões que o esvaziem. Com o tempo, a posição foi atenuada: admite-se a redução se houver alternativa ou compensação e se respeitar o núcleo essencial.', aut: ['Gomes Canotilho', 'Vital Moreira'] },
+      { tese: 'Não existe como princípio autónomo', txt: 'A ideia vem da doutrina alemã, onde os direitos sociais não estão na Constituição. Entre nós, as reduções devem ser controladas como restrições a direitos fundamentais, com os critérios da proporcionalidade, da igualdade e da proteção da confiança.', aut: ['Jorge Reis Novais'] }
+    ],
+    nota: 'Nos acórdãos sobre as medidas de austeridade, o Tribunal Constitucional decidiu sobretudo com base na igualdade e na proteção da confiança.' },
+
+  /* ===== Fase 4: Sucessões, Administrativo e Trabalho ===== */
+  { id: 'suc-indignidade', d: 'fam', t: 'indig', q: 'A indignidade opera automaticamente?',
+    kw: /indignidade|indigno/i,
+    pos: [
+      { tese: 'Automática, em certos casos', txt: 'A incapacidade sucessória decorre da própria lei; a ação só é necessária quando o indigno está na posse dos bens da herança e é preciso retirá-los.', aut: ['Oliveira Ascensão'] },
+      { tese: 'Depende sempre de declaração judicial', txt: 'Só a sentença que declara a indignidade afasta o sucessível. Os prazos curtos fixados para a ação servem a certeza: esgotados, o sucessível já não pode ser afastado.', aut: ['Cristina Pimenta Coelho'] }
+    ],
+    nota: 'O art. 2036.º do CC (n.º 3) permite que o juiz do processo penal declare logo a indignidade na sentença condenatória.' },
+
+  { id: 'adm-audiencia-previa', d: 'adm', t: 'proc', q: 'A falta de audiência prévia é sempre invalidante?',
+    kw: /audi[êe]ncia (pr[ée]via|dos interessados)/i,
+    pos: [
+      { tese: 'Garantia de participação com peso próprio', txt: 'A audiência é um direito subjetivo procedimental do interessado e um princípio estruturante do procedimento; a sua omissão afeta a validade da decisão.', aut: ['Pedro Machete', 'Freitas do Amaral'] },
+      { tese: 'Aproveitamento do ato', txt: 'Se se demonstrar que a audiência não podia ter mudado a decisão, o ato não deve ser anulado: a formalidade degrada-se em não essencial.', aut: [], fonte: 'Jurisprudência administrativa e art. 163.º, n.º 5, do CPA' }
+    ],
+    nota: 'A regra é a anulabilidade (art. 163.º do CPA (n.º 1)); o aproveitamento só funciona nos casos previstos no n.º 5.' },
+
+  { id: 'trab-ocupacao-efetiva', d: 'trab', t: 'contr', q: 'O dever de ocupação efetiva é um verdadeiro direito do trabalhador?',
+    kw: /ocupa[çc][ãa]o efe(c)?tiva/i,
+    pos: [
+      { tese: 'Sim, com consagração legal', txt: 'O trabalhador tem interesse próprio em trabalhar, e não só em receber a retribuição. Deixar de lhe dar funções sem justificação viola uma garantia que hoje está expressamente na lei.', aut: ['Monteiro Fernandes'] },
+      { tese: 'Dúvida histórica', txt: 'Antes da consagração expressa, discutia-se se o empregador cumpria pagando a retribuição, sem ter de dar trabalho.', aut: [], fonte: 'Debate anterior ao Código do Trabalho' }
+    ],
+    nota: 'O art. 129.º do CT (n.º 1, alínea b)) proíbe o empregador de obstar injustificadamente à prestação efetiva de trabalho.' }
 ];
 
 /* Só autores portugueses (doutrina jurídica portuguesa). Um nome que não conste desta lista nunca é mostrado. */
-var AUTORES_PT = ['Abrantes Geraldes', 'Alberto dos Reis', 'Antunes Varela', 'Barbosa de Magalhães', 'Carolina Henriques Martins', 'Carvalho Fernandes', 'Eduardo dos Santos Júnior', 'Figueiredo Dias', 'Galvão Telles', 'Germano Marques da Silva', 'Isabel Alexandre', 'Lebre de Freitas', 'Luís Filipe Pires de Sousa', 'Manuel de Andrade', 'Margarida Costa Andrade', 'Menezes Cordeiro', 'Menezes Leitão', 'Miguel Mesquita', 'Miguel Teixeira de Sousa', 'Mota Pinto', 'Oliveira Ascensão', 'Orlando de Carvalho', 'Paulo Pimenta', 'Pedro Pais de Vasconcelos', 'Pessoa Jorge', 'Pinto Furtado', 'Pires de Lima', 'Remédio Marques', 'Ribeiro de Faria', 'Romano Martinez', 'Vaz Serra'];
+var AUTORES_PT = ['Abrantes Geraldes', 'Alberto dos Reis', 'Antunes Varela', 'Barbosa de Magalhães', 'Carolina Henriques Martins', 'Carvalho Fernandes', 'Eduardo dos Santos Júnior', 'Figueiredo Dias', 'Galvão Telles', 'Germano Marques da Silva', 'Isabel Alexandre', 'Lebre de Freitas', 'Luís Filipe Pires de Sousa', 'Manuel de Andrade', 'Margarida Costa Andrade', 'Menezes Cordeiro', 'Menezes Leitão', 'Miguel Mesquita', 'Miguel Teixeira de Sousa', 'Mota Pinto', 'Oliveira Ascensão', 'Orlando de Carvalho', 'Paulo Pimenta', 'Pedro Pais de Vasconcelos', 'Pessoa Jorge', 'Pinto Furtado', 'Pires de Lima', 'Remédio Marques', 'Ribeiro de Faria', 'Romano Martinez', 'Vaz Serra', 'Paulo Pinto de Albuquerque', 'José de Faria Costa', 'Eduardo Correia', 'Vieira de Andrade', 'Jorge Reis Novais', 'Gomes Canotilho', 'Vital Moreira', 'Cristina Pimenta Coelho', 'Pedro Machete', 'Freitas do Amaral', 'Monteiro Fernandes'];
 function autoresPT(l) { return (l || []).filter(function (a) { return AUTORES_PT.indexOf(a) >= 0; }); }
 
 function doutrinaDe(d, t) { return DOUTRINA.filter(function (x) { return (x.em || [[x.d, x.t]]).some(function (p) { return p[0] === d && (!t || p[1] === t); }); }); }
