@@ -7668,7 +7668,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
-  { id: 'n-doutrina2', data: '2026-12-14', tit: 'Autores e doutrinas em Direito Civil', txt: 'As questões controversas de Teoria Geral, Obrigações e Direitos Reais passam a identificar os autores de cada posição: personalidade do nascituro, eficácia externa das obrigações, retenção contra hipoteca, conceito de terceiro para o registo, natureza do arrendamento e venda de coisa defeituosa.' },
+  { id: 'n-doutrina4', data: '2026-12-14', tit: 'Autores em Sucessões, Administrativo e Trabalho', txt: 'Novas posições identificadas por autor: indignidade sucessória, falta de audiência prévia e dever de ocupação efetiva.' },
+    { id: 'n-doutrina3', data: '2026-12-14', tit: 'Autores e doutrinas em Penal e Constitucional', txt: 'Novas posições identificadas por autor: dolo eventual, consumação do furto, crime continuado, natureza dos direitos sociais e proibição do retrocesso. Só são citados autores portugueses.' },
+    { id: 'n-doutrina2', data: '2026-12-14', tit: 'Autores e doutrinas em Direito Civil', txt: 'As questões controversas de Teoria Geral, Obrigações e Direitos Reais passam a identificar os autores de cada posição: personalidade do nascituro, eficácia externa das obrigações, retenção contra hipoteca, conceito de terceiro para o registo, natureza do arrendamento e venda de coisa defeituosa.' },
     { id: 'n-doutrina1', data: '2026-12-14', tit: 'Autores e doutrinas', txt: 'Nas questões controversas da matéria explicada de Processo Civil e Processo Penal passa a aparecer quem defende cada posição, com os autores identificados. Os casos práticos relacionados mostram também as posições em jogo. As restantes disciplinas seguem por fases.' },
     { id: 'n-bv-foto', data: '2026-12-12', tit: 'Boas-vindas mais luminosas', txt: 'O topo da página de boas-vindas passou a ter uma fotografia de uma sala de estudo com um véu claro, e o título em azul-escuro.' },
     { id: 'n-bv3', data: '2026-12-12', tit: 'Nova página de boas-vindas', txt: 'A página de boas-vindas foi simplificada: um cabeçalho com exemplos animados do simulador, das calculadoras e da jurisprudência, a escolha da fase num toque, um destaque para a comunidade com a agenda jurídica, três razões para usar o LEXDESK e as perguntas frequentes. Os blocos animam-se ao deslizar para baixo e para cima.' },
@@ -9936,14 +9938,84 @@ var DOUTRINA = [
       { tese: 'Regime do erro', txt: 'O art. 913.º manda aplicar as regras dos bens onerados, que conduzem à anulação por erro ou dolo; isso mostra que o problema é tratado como vício da vontade do comprador.', aut: [], fonte: 'Leitura apoiada na letra da lei' },
       { tese: 'Cumprimento defeituoso', txt: 'Entregar coisa com defeitos é cumprir mal a obrigação: a reparação, a substituição, a redução do preço e a indemnização são remédios de incumprimento e não de invalidade.', aut: ['Romano Martinez'] }
     ],
-    nota: 'Os tribunais tendem a combinar os dois regimes, aplicando sobretudo os meios próprios do incumprimento.' }
+    nota: 'Os tribunais tendem a combinar os dois regimes, aplicando sobretudo os meios próprios do incumprimento.' },
+
+  /* ===== Fase 3: Direito Penal e Constitucional ===== */
+  { id: 'pen-dolo-eventual', d: 'pen', t: 'facto', q: 'Qual o melhor critério para distinguir dolo eventual de negligência consciente?',
+    kw: /dolo eventual|neglig[êe]ncia consciente/i,
+    pos: [
+      { tese: 'Conformação (critério legal)', txt: 'Há dolo eventual quando o agente, tendo previsto a realização do facto como possível, leva a sério essa possibilidade e decide agir mesmo assim, aceitando a lesão do bem jurídico. Na negligência consciente, confia que o resultado não se produzirá.', aut: ['Paulo Pinto de Albuquerque'] },
+      { tese: 'Critérios de probabilidade', txt: 'A distinção faz-se pelo grau de probabilidade que o agente representou: quanto mais provável o resultado na sua representação, mais perto se está do dolo.', aut: [], fonte: 'Teorias cognitivas, sem acolhimento na lei portuguesa' }
+    ],
+    nota: 'O art. 14.º do CP (n.º 3) adota expressamente a fórmula da conformação.' },
+
+  { id: 'pen-furto-consumacao', d: 'pen', t: 'patr', q: 'Quando se consuma o furto?',
+    kw: /furto/i,
+    pos: [
+      { tese: 'Domínio de facto minimamente estável', txt: 'A subtração só se completa quando o anterior detentor perde o domínio sobre a coisa e esta entra, de modo minimamente estável, no domínio de facto do agente. Antes disso há tentativa.', aut: ['José de Faria Costa'] },
+      { tese: 'Basta a remoção ou o apossamento', txt: 'O furto consuma-se logo que o agente se apodera da coisa ou a retira do lugar onde estava, ainda que por breves instantes.', aut: [], fonte: 'Parte da jurisprudência' }
+    ],
+    nota: 'Nos estabelecimentos comerciais, os tribunais apontam muitas vezes a passagem das caixas sem pagar como o momento decisivo.' },
+
+  { id: 'pen-crime-continuado', d: 'pen', t: 'conc', q: 'O crime continuado ainda se justifica?',
+    kw: /crime continuado/i,
+    pos: [
+      { tese: 'Fundamento: culpa consideravelmente diminuída', txt: 'A figura justifica-se quando uma mesma situação exterior, alheia ao agente, facilita a repetição do crime e torna cada vez menos exigível que ele se comporte de outro modo. A menor culpa justifica tratar a série como um só crime.', aut: ['Eduardo Correia'] },
+      { tese: 'Limitação pelo legislador', txt: 'As críticas ao uso da figura em crimes graves contra a mesma pessoa levaram o legislador a excluí-la nos crimes contra bens eminentemente pessoais.', aut: [], fonte: 'Opção legislativa (art. 30.º, n.º 3, do CP)' }
+    ],
+    nota: 'A conceção de Eduardo Correia está na origem do art. 30.º do CP (n.º 2).' },
+
+  { id: 'con-direitos-sociais', d: 'con', t: 'dir', q: 'Os direitos sociais são verdadeiros direitos subjetivos?',
+    kw: /direitos sociais/i,
+    pos: [
+      { tese: 'Regimes diferentes', txt: 'Os direitos, liberdades e garantias e os direitos sociais diferem na estrutura e no regime: os direitos sociais dependem em larga medida da concretização pelo legislador e não dão, em regra, pretensões imediatamente exigíveis em tribunal.', aut: ['Vieira de Andrade'] },
+      { tese: 'Unidade dogmática', txt: 'Os direitos sociais são direitos fundamentais de pleno direito e devem ter, no essencial, a mesma proteção dos direitos de liberdade; a dependência de recursos financeiros não basta para os distinguir.', aut: ['Jorge Reis Novais'] }
+    ],
+    nota: 'A primeira posição é a maioritária.' },
+
+  { id: 'con-retrocesso', d: 'con', t: 'social', q: 'Os cortes de pensões violam a proibição do retrocesso?',
+    kw: /retrocesso/i,
+    pos: [
+      { tese: 'Existe proibição do retrocesso social', txt: 'Uma vez concretizado pelo legislador, o direito social fica protegido contra supressões que o esvaziem. Com o tempo, a posição foi atenuada: admite-se a redução se houver alternativa ou compensação e se respeitar o núcleo essencial.', aut: ['Gomes Canotilho', 'Vital Moreira'] },
+      { tese: 'Não existe como princípio autónomo', txt: 'A ideia vem da doutrina alemã, onde os direitos sociais não estão na Constituição. Entre nós, as reduções devem ser controladas como restrições a direitos fundamentais, com os critérios da proporcionalidade, da igualdade e da proteção da confiança.', aut: ['Jorge Reis Novais'] }
+    ],
+    nota: 'Nos acórdãos sobre as medidas de austeridade, o Tribunal Constitucional decidiu sobretudo com base na igualdade e na proteção da confiança.' },
+
+  /* ===== Fase 4: Sucessões, Administrativo e Trabalho ===== */
+  { id: 'suc-indignidade', d: 'fam', t: 'indig', q: 'A indignidade opera automaticamente?',
+    kw: /indignidade|indigno/i,
+    pos: [
+      { tese: 'Automática, em certos casos', txt: 'A incapacidade sucessória decorre da própria lei; a ação só é necessária quando o indigno está na posse dos bens da herança e é preciso retirá-los.', aut: ['Oliveira Ascensão'] },
+      { tese: 'Depende sempre de declaração judicial', txt: 'Só a sentença que declara a indignidade afasta o sucessível. Os prazos curtos fixados para a ação servem a certeza: esgotados, o sucessível já não pode ser afastado.', aut: ['Cristina Pimenta Coelho'] }
+    ],
+    nota: 'O art. 2036.º do CC (n.º 3) permite que o juiz do processo penal declare logo a indignidade na sentença condenatória.' },
+
+  { id: 'adm-audiencia-previa', d: 'adm', t: 'proc', q: 'A falta de audiência prévia é sempre invalidante?',
+    kw: /audi[êe]ncia (pr[ée]via|dos interessados)/i,
+    pos: [
+      { tese: 'Garantia de participação com peso próprio', txt: 'A audiência é um direito subjetivo procedimental do interessado e um princípio estruturante do procedimento; a sua omissão afeta a validade da decisão.', aut: ['Pedro Machete', 'Freitas do Amaral'] },
+      { tese: 'Aproveitamento do ato', txt: 'Se se demonstrar que a audiência não podia ter mudado a decisão, o ato não deve ser anulado: a formalidade degrada-se em não essencial.', aut: [], fonte: 'Jurisprudência administrativa e art. 163.º, n.º 5, do CPA' }
+    ],
+    nota: 'A regra é a anulabilidade (art. 163.º do CPA (n.º 1)); o aproveitamento só funciona nos casos previstos no n.º 5.' },
+
+  { id: 'trab-ocupacao-efetiva', d: 'trab', t: 'contr', q: 'O dever de ocupação efetiva é um verdadeiro direito do trabalhador?',
+    kw: /ocupa[çc][ãa]o efe(c)?tiva/i,
+    pos: [
+      { tese: 'Sim, com consagração legal', txt: 'O trabalhador tem interesse próprio em trabalhar, e não só em receber a retribuição. Deixar de lhe dar funções sem justificação viola uma garantia que hoje está expressamente na lei.', aut: ['Monteiro Fernandes'] },
+      { tese: 'Dúvida histórica', txt: 'Antes da consagração expressa, discutia-se se o empregador cumpria pagando a retribuição, sem ter de dar trabalho.', aut: [], fonte: 'Debate anterior ao Código do Trabalho' }
+    ],
+    nota: 'O art. 129.º do CT (n.º 1, alínea b)) proíbe o empregador de obstar injustificadamente à prestação efetiva de trabalho.' }
 ];
+
+/* Só autores portugueses (doutrina jurídica portuguesa). Um nome que não conste desta lista nunca é mostrado. */
+var AUTORES_PT = ['Abrantes Geraldes', 'Alberto dos Reis', 'Antunes Varela', 'Barbosa de Magalhães', 'Carolina Henriques Martins', 'Carvalho Fernandes', 'Eduardo dos Santos Júnior', 'Figueiredo Dias', 'Galvão Telles', 'Germano Marques da Silva', 'Isabel Alexandre', 'Lebre de Freitas', 'Luís Filipe Pires de Sousa', 'Manuel de Andrade', 'Margarida Costa Andrade', 'Menezes Cordeiro', 'Menezes Leitão', 'Miguel Mesquita', 'Miguel Teixeira de Sousa', 'Mota Pinto', 'Oliveira Ascensão', 'Orlando de Carvalho', 'Paulo Pimenta', 'Pedro Pais de Vasconcelos', 'Pessoa Jorge', 'Pinto Furtado', 'Pires de Lima', 'Remédio Marques', 'Ribeiro de Faria', 'Romano Martinez', 'Vaz Serra', 'Paulo Pinto de Albuquerque', 'José de Faria Costa', 'Eduardo Correia', 'Vieira de Andrade', 'Jorge Reis Novais', 'Gomes Canotilho', 'Vital Moreira', 'Cristina Pimenta Coelho', 'Pedro Machete', 'Freitas do Amaral', 'Monteiro Fernandes'];
+function autoresPT(l) { return (l || []).filter(function (a) { return AUTORES_PT.indexOf(a) >= 0; }); }
 
 function doutrinaDe(d, t) { return DOUTRINA.filter(function (x) { return (x.em || [[x.d, x.t]]).some(function (p) { return p[0] === d && (!t || p[1] === t); }); }); }
 function doutrinaBox(x, L, titulo) {
   return '<div class="dt-box"><span class="dt-k">' + (titulo ? esc(x.q) : 'Quem defende o quê') + '</span><div class="dt-pos">' + x.pos.map(function (p) {
     return '<div class="dt-p"><b>' + esc(p.tese) + '</b><p>' + L(p.txt) + '</p><div class="dt-aut">' +
-      (p.aut.length ? p.aut.map(function (a) { return '<span class="dt-a">' + esc(a) + '</span>'; }).join('') : '<span class="dt-a dt-j">' + esc(p.fonte || 'Jurisprudência') + '</span>') + '</div></div>';
+      (autoresPT(p.aut).length ? autoresPT(p.aut).map(function (a) { return '<span class="dt-a">' + esc(a) + '</span>'; }).join('') : '<span class="dt-a dt-j">' + esc(p.fonte || 'Jurisprudência') + '</span>') + '</div></div>';
   }).join('') + '</div>' + (x.nota ? '<p class="dt-nota">' + L(x.nota) + '</p>' : '') + '</div>';
 }
 
