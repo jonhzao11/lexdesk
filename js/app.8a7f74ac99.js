@@ -3377,7 +3377,7 @@ function heroPerfil(t) {
     mest: [['dissertacao', 'Abrir a dissertação', 'gold'], ['biblioteca', 'Biblioteca jurídica', 'ghost']],
     estag: [['prazos', 'Calcular um prazo', 'gold'], ['agenda', 'Agenda de diligências', 'ghost']],
     prof: [['prazos', 'Calcular um prazo', 'gold'], ['agenda', 'Agenda de diligências', 'ghost']],
-    doc: [['docente', 'Criar perguntas e casos', 'gold'], ['salas', 'Salas com alunos', 'ghost']]
+    doc: [['docente', 'Preparar uma aula', 'gold'], ['casos', 'Casos práticos', 'ghost']]
   }[t] || [];
   return '<section class="hero"><div class="hero-l"><span class="hero-d">' + esc(data) + ' · ' + esc(PERFIS[t].nome) + '</span><h1>' + saudacao() + (S.nome ? ', <span class="g">' + esc(S.nome) + '</span>' : '') + '.</h1><p>' + sub + '</p>' +
     '<label class="search hero-s">' + I.search + '<span class="sr">Pesquisar</span><input id="gq" type="search" placeholder="Pesquisar diplomas, artigos…" value="' + esc(S.q) + '" data-in="gq"></label>' +
@@ -3804,7 +3804,7 @@ function hbTiles(t) {
     dilig: function () { return bt('Diligências em 7 dias', sem(), 'julgamentos, audiências e reuniões', 'agenda', 'Agenda'); },
     palavras: function () { var d = Store.get('dissertacao'), tot = d ? d.capitulos.reduce(function (x, c) { return x + (Number(c.palavras) || 0); }, 0) : 0; return bt('Palavras escritas', tot, d && d.metaPalavras ? Math.round(100 * tot / d.metaPalavras) + '% da meta' : 'Defina uma meta', 'dissertacao', 'Escrever'); },
     biblio: function () { var d = Store.get('dissertacao'); return bt('Bibliografia', d ? d.biblio.length : 0, 'referências organizadas', 'dissertacao', 'Citar'); },
-    qprop: function () { return bt('Perguntas próprias', Store.all('qprop').length, 'para usar nas salas', 'docente', 'Criar'); },
+    qprop: function () { return bt('Perguntas próprias', Store.all('qprop').length, 'para usar nas aulas', 'docente', 'Criar'); },
     cprop: function () { return bt('Casos próprios', Store.all('casoprop').length, 'para o julgamento simulado', 'docente', 'Criar'); }
   };
   var L = { lic: ['aulas', 'seq', 'ws'], outro: ['aulas', 'seq', 'ws'], licd: ['quest', 'casos', 'atual', 'ws'], mest: ['palavras', 'biblio', 'atual', 'ws'], estag: ['prazos', 'dilig', 'quest', 'atual'], prof: ['prazos', 'dilig', 'atual', 'ws'], doc: ['qprop', 'cprop', 'atual', 'ws'] }[t] || ['quest', 'casos', 'ws', 'atual'];
@@ -3966,7 +3966,7 @@ function vBemvindo() {
   var h = '<div class="bv' + (an ? ' an' : '') + '">';
   h += '<header class="bv-hd"><span class="bv-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span>' + bvAcc() + '</header>';
   h += '<section class="bv-hero"><div class="bv-hero-in"><span class="bv-k">' + saud + ' ao LEXDESK</span><h1>Estude, pratique e ligue-se <b>a quem vive o Direito.</b></h1><p>' + (nome ? 'Olá, ' + esc(nome) + '. ' : '') + 'Encontre recursos para aprender, testar conhecimentos e aproximar-se de uma comunidade que vive o Direito.</p><div class="bv-hero-acts"><button class="btn wine" data-a="bv-escolher">Começar agora <span aria-hidden="true">↓</span></button><button class="bv-hero-link" data-a="bv-editorial">Conhecer a plataforma</button></div></div><div class="bv-hero-caption"><span>LEXDESK</span><span>Estudo · Prática · Comunidade</span></div></section>';
-  h += '<section class="bv-summary" aria-label="Resumo do LEXDESK"><div class="bv-summary-copy"><span class="eyebrow">Um espaço para o seu percurso jurídico</span><p>O LEXDESK reúne recursos de estudo e prática, e aproxima estudantes, estagiários, docentes e profissionais ligados ao Direito.</p></div><div class="bv-summary-points"><div><b>Estude</b><span>Matérias, exames e legislação</span></div><div><b>Pratique</b><span>Casos, perguntas e simulações</span></div><div><b>Conecte-se</b><span>Pessoas ligadas ao Direito</span></div></div><figure class="bv-summary-image"><img src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=900&q=82" alt="Estudantes a estudar em conjunto numa biblioteca" loading="lazy" decoding="async"></figure></section>';
+  h += '<section class="bv-summary" aria-label="Resumo do LEXDESK"><div class="bv-summary-copy"><span class="eyebrow">Um espaço para o seu percurso jurídico</span><p>O LEXDESK reúne recursos de estudo e prática para estudantes, estagiários, docentes e profissionais, e uma comunidade onde estudantes e estagiários se entreajudam.</p></div><div class="bv-summary-points"><div><b>Estude</b><span>Matérias, exames e legislação</span></div><div><b>Pratique</b><span>Casos, perguntas e simulações</span></div><div><b>Conecte-se</b><span>Pessoas ligadas ao Direito</span></div></div><figure class="bv-summary-image"><img src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=900&q=82" alt="Estudantes a estudar em conjunto numa biblioteca" loading="lazy" decoding="async"></figure></section>';
   h += '<section class="bv-picker" id="bv-escolha" aria-labelledby="bv-pick-h"><div class="bv-picker-head"><span class="eyebrow">A sua experiência começa aqui</span><h2 id="bv-pick-h">Em que fase está?</h2><p>Escolha o seu perfil para adaptarmos o Início a si.</p></div>';
   h += '<div class="bv-list" role="list">' + Object.keys(PERFIS).filter(function (k) { return k !== 'licd' && k !== 'outro'; }).map(function (k, n) {
     var on = t === k, x = '<div class="bv-o' + (on ? ' on' : '') + (on && abre ? ' abre' : '') + '" role="listitem" style="--i:' + n + '"><button class="bv-ob" data-a="onb-tipo" data-id="' + k + '" aria-expanded="' + on + '"><span class="bv-i">' + bvIc(k) + '</span><span class="bv-tx"><b>' + esc(PERFIS[k].nome) + '</b><span>' + esc(PERFIS[k].d) + '</span></span><span class="bv-ch" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4.5 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>';
@@ -4041,7 +4041,7 @@ var BV_FEAT = [
   ['check', 'Simulador de exames', 'Questões de escolha múltipla por cadeira, com correção, explicação e o artigo de referência.'],
   ['scale', 'Casos práticos', 'Hipóteses com perguntas e tópicos de correção, como nos exames.'],
   ['hour', 'Pergunta do dia', 'Uma pergunta por dia, igual para todos, com ranking e sequência de dias.'],
-  ['chat', 'Comunidade', 'Aproxima pessoas ligadas ao Direito: estudantes, estagiários, docentes e profissionais podem trocar dúvidas, ideias e experiências.'],
+  ['chat', 'Comunidade', 'Aproxima estudantes e advogados estagiários, que podem trocar dúvidas, ideias e experiências.'],
   ['users', 'Mentoria e explicações', 'Encontre explicadores ou partilhe o que sabe com outros estudantes.'],
   ['cal', 'Organização académica', 'Calendário de avaliações, horário, cadeiras e apontamentos partilhados.'],
   ['file', 'Ferramentas profissionais', 'Contador de prazos processuais, agenda de diligências, minutas e treino para a Ordem.'],
@@ -7669,6 +7669,8 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-juris1', data: '2026-12-15', tit: 'Jurisprudência na Matéria explicada', txt: 'Os guias de Direito das Obrigações passam a ter uma secção «Jurisprudência» com acórdãos verificados do Supremo e das Relações: tribunal, processo, data, relator, uma síntese própria e ligação para o texto oficial, além de um botão para copiar a referência. As restantes disciplinas seguem por fases; até lá, cada guia indica onde pesquisar.' },
+  { id: 'n-visual1', data: '2026-12-15', tit: 'Novo visual do LEXDESK', txt: 'O site tem uma nova identidade: letra Manrope em todas as páginas, fundo marfim, barra superior em azul-tinta, ações a bordô e pormenores a dourado, botões arredondados e cartões mais leves. O Início ganhou um cabeçalho mais limpo, a pergunta do dia em destaque a bordô e o cartão «Em destaque» em azul-tinta com filete dourado.' },
   { id: 'n-estagio6', data: '2026-12-15', tit: 'Estágio completo: competência, discussão oral, resumo para o patrono e estatísticas', txt: '«O meu estágio» tem agora o separador «O que posso fazer», com a competência do advogado estagiário segundo o Estatuto e uma verificação rápida do patrocínio obrigatório em processo civil; a simulação da discussão oral do trabalho final, com perguntas sobre o tema, o plano, as fontes e um caso prático, cronómetro e autoavaliação; um resumo para o patrono, pronto a copiar para e-mail ou a descarregar em Word; e estatísticas da atividade por mês, por tribunal e face aos mínimos.' },
   { id: 'n-estagio5', data: '2026-12-15', tit: 'Oito minutas do dia a dia do estágio e 16 novos casos de deontologia', txt: 'Novas minutas, também disponíveis no editor de «O meu estágio»: redução ou dispensa da multa por ato fora de prazo, comunicação de impedimento com novas datas, justificação de falta à audiência, cópia ou deficiência da gravação, confiança do processo físico, pedido de certidão, consulta do inquérito e dispensa do defensor nomeado. Nos dias com multa, «Preparar a peça» sugere logo o pedido de redução. Os casos de deontologia passam a 28, com independência, deveres para com a comunidade, testemunhas, provisões, conta-clientes e o papel do patrono.' },
   { id: 'n-estagio4', data: '2026-12-15', tit: 'Estágio: alertas de prazos, cópia de segurança e relatório completo', txt: 'Os prazos que terminam nos próximos dias, os dias com multa e as diligências das oficiosas aparecem agora no sino e num aviso ao abrir o LEXDESK; pode também ativar avisos no dispositivo ou exportar tudo para o calendário do telemóvel, com alarmes. Em «O meu estágio» há uma cópia de segurança para descarregar e restaurar. O rascunho do relatório em Word passou a incluir uma síntese da atividade, as peças entregues, as oficiosas e o trabalho final.' },
@@ -11457,7 +11459,7 @@ function bv3Comunidade() {
     cards += '<button class="bv3-ev bv3-rr" data-a="bv3-meet"><span class="bv3-ev-d"><small>' + esc(d.toLocaleDateString('pt-PT', { weekday: 'short' }).replace('.', '').slice(0, 3)) + '</small><b>' + d.getDate() + '</b><small>' + esc(d.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '').slice(0, 3)) + '</small></span><span class="bv3-ev-t"><span class="bv3-ev-k">◆ ' + esc(o.cidade || 'Agenda jurídica') + '</span><b>' + esc(o.titulo) + '</b><span>' + esc(o.organizador) + '</span></span></button>';
   });
   if (!cards) cards = '<div class="bv3-ev bv3-rr bv3-ev-s"><span class="bv3-ev-k">LexDesk Meet</span><b>Jantares, afterworks, padel e networking</b><span>Encontros organizados pelos membros, num mapa de Portugal.</span></div><div class="bv3-ev bv3-rr bv3-ev-s"><span class="bv3-ev-k">◆ Agenda jurídica</span><b>Conferências e eventos abertos</b><span>Da Ordem dos Advogados, das faculdades e de outras entidades.</span></div>';
-  cards += '<div class="bv3-ev bv3-rr bv3-ev-chat"><span class="bv3-ev-k">Chat da comunidade</span><b>Dúvidas por disciplina, respondidas por colegas</b><span>Estudantes, estagiários, docentes e profissionais no mesmo sítio.</span></div>';
+  cards += '<div class="bv3-ev bv3-rr bv3-ev-chat"><span class="bv3-ev-k">Chat da comunidade</span><b>Dúvidas por disciplina, respondidas por colegas</b><span>Estudantes e advogados estagiários no mesmo sítio.</span></div>';
   return '<section class="bv3-com"><div class="bv3-com-in"><div class="bv3-com-t bv3-rl"><span class="bv3-k">Comunidade LEXDESK</span><h2>O Direito também se faz com pessoas.</h2><p>Conheça estudantes de todo o país em jantares, afterworks e padel, vá em grupo às conferências da Ordem e das faculdades e tire dúvidas no chat com quem já passou pelo mesmo.</p>' +
     '<div class="bv3-acts"><button class="btn bv3-cta" data-a="bv3-meet">Ver encontros perto de mim</button><button class="btn bv3-gh" data-a="bv3-chat">Entrar no chat</button></div></div>' +
     '<div class="bv3-com-c">' + cards + '</div></div></section>';
@@ -11898,7 +11900,7 @@ var N2_PERFIL = {
     { id: 'prep', curto: 'Ordem', nome: 'Preparação', ic: 'target', cor: 'c3', lema: 'Deontologia e estágio na Ordem', v: ['ordem', 'casos', 'exames', 'guias', 'jurisprudencia', 'atualidade'] }],
   prof: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
     { id: 'consulta', nome: 'Consulta', ic: 'book', cor: 'c2', lema: 'Estar a par', v: ['atualidade', 'jurisprudencia', 'guias', 'glossario', 'mapas'] }],
-  doc: [{ id: 'ensino', nome: 'Ensino', ic: 'pen', cor: 'c1', lema: 'Preparar e dar aulas', v: ['docente', 'casos', 'exames', 'salas'] },
+  doc: [{ id: 'ensino', nome: 'Ensino', ic: 'pen', cor: 'c1', lema: 'Preparar e dar aulas', v: ['docente', 'casos', 'exames'] },
     { id: 'aprender', nome: 'Matéria', ic: 'book', cor: 'c2', lema: 'Guias e conceitos', v: ['guias', 'glossario', 'jurisprudencia', 'atualidade'] }]
 };
 function n2Grupos() {
@@ -13862,6 +13864,106 @@ window.lxGuiasProntas = function () {
 };
 if (window.LX_GUIAS_OK) window.lxGuiasProntas();
 
+/* ===== Jurisprudência associada à Matéria explicada =====
+   Cada entrada: [tribunal, processo, data (AAAA-MM-DD), relator, síntese do LEXDESK (palavras próprias), ligação oficial]
+   Todas as decisões foram confirmadas (tribunal, processo, data e relator) na base pública antes de serem incluídas.
+   As sínteses são do LEXDESK; a referência é sempre o texto integral do acórdão. */
+var JT_DGSI = 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/';
+var JURIS_TEMAS = {
+  obr: {
+    fontes: [
+      ['STJ', '2855/14.2TBVFR-B.P1.S1', '2018-10-16', 'Ana Paula Boularot', 'A liberdade negocial do art. 405.º permite escolher um tipo legal (respeitando as suas normas imperativas), criar contratos atípicos, acrescentar cláusulas ao tipo sem desvirtuar a sua função e juntar vários tipos num só contrato misto.', JT_DGSI + 'f091a9fd8b9139398025832a003dd654?OpenDocument']
+    ],
+    conceito: [
+      ['STJ', '81/04.8TBVLF.C1.S1', '2011-02-22', 'Garcia Calejo', 'A obrigação natural assenta num dever moral ou social que corresponde a um dever de justiça; não pode ser exigida em tribunal, mas, fora da execução forçada, aplicam-se-lhe as regras comuns das obrigações (arts. 402.º e 404.º).', JT_DGSI + '5013b99ad8539b8a802578460042d441?OpenDocument']
+    ],
+    contratos: [
+      ['STJ', '1156/12.5TVLSB.L1.S1', '2018-11-22', 'Sousa Lameira', 'A responsabilidade pré-contratual do art. 227.º, n.º 1, nasce da violação da boa-fé nas negociações; no caso, a indemnização ficou limitada ao interesse negativo, isto é, a repor o lesado como estaria se não tivesse negociado.', JT_DGSI + '849ff2e984c337468025834d004d8078?OpenDocument']
+    ],
+    rc: [
+      ['STJ', '5817/07.2TBOER.L1.S1', '2012-02-14', 'Helder Roque', 'Texto de opinião numa revista que insinuava consumo de droga por um governante: o tribunal manteve a condenação por ofensa ao bom nome (art. 484.º) e entendeu que o dever do diretor de controlar o conteúdo faz presumir a sua culpa, que este não afastou.', JT_DGSI + 'bed3c0b9bd5902d3802579ac003389e8?OpenDocument']
+    ],
+    rc2: [
+      ['STJ', '2992/18.4T8AVR.P1.S1', '2021-06-22', 'Pinto de Almeida', 'O Supremo admite hoje que o risco próprio do veículo possa concorrer com a culpa do lesado, lendo o art. 505.º em articulação com o art. 570.º, em vez de a conduta do lesado afastar sempre e por inteiro a responsabilidade pelo risco.', JT_DGSI + '7e7899fbd8fc1916802586fd0030e496?OpenDocument'],
+      ['STJ', '23399/19.0T8PRT.P1.S1', '2022-03-15', 'Ana Paula Boularot', 'Acidente de viação em que se discutiu se a conduta exclusiva da lesada afastava a responsabilidade pelo risco do art. 503.º, n.º 1, por força do art. 505.º: bom exemplo para treinar a articulação entre culpa, risco e facto do lesado.', JT_DGSI + 'cf6eb9a2b4820d7d8025880700329fec?OpenDocument']
+    ],
+    modal: [
+      ['STJ', '828/22.0T8AVR.P1.S1', '2025-10-02', 'Ferreira Lopes', 'Nas obrigações civis com vários devedores a regra é a conjunção; a solidariedade só existe se resultar da lei ou da vontade das partes (art. 513.º) e não se dá por provada convenção tácita sem factos que a revelem com toda a probabilidade.', JT_DGSI + 'a00d312bd4d8aa4c80258d250046a0d6?OpenDocument']
+    ],
+    modal2: [
+      ['STJ', '828/22.0T8AVR.P1.S1', '2025-10-02', 'Ferreira Lopes', 'Confirma a distinção entre obrigação conjunta e solidária (arts. 512.º e 513.º): sem lei ou estipulação, cada devedor responde só pela sua parte; a vontade de solidariedade pode ser tácita, mas tem de ser demonstrada.', JT_DGSI + 'a00d312bd4d8aa4c80258d250046a0d6?OpenDocument']
+    ],
+    cumpr: [
+      ['STJ', '378/14.9TCFUN-A.L1.S2', '2026-07-07', 'Nelson Borges Carneiro', 'Distingue a dação em cumprimento, que extingue logo a dívida e passa para o credor o risco da diferença de valor, da dação pro solvendo (art. 840.º), em que a dívida só se extingue na medida do valor efetivamente obtido com o bem entregue.', JT_DGSI + '6ab46dd909b322fc80258e33003e314d?OpenDocument']
+    ],
+    inc: [
+      ['TRL', '56449/25.1YIPRT.L1-6', '2026-07-09', 'Nuno Gonçalves', 'Aplicação da presunção de culpa do devedor na responsabilidade contratual (art. 799.º, n.º 1): provado o incumprimento ou o cumprimento defeituoso, é ao devedor que cabe demonstrar que não teve culpa.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/78c2183fc7f7439980258e34003e6b66?OpenDocument'],
+      ['STJ', '06A3723', '2006-11-29', 'Alves Velho', 'No contrato-promessa, as sanções do sinal (perda ou restituição em dobro, art. 442.º, n.º 2) pressupõem incumprimento definitivo; a simples mora não basta, devendo antes ser convertida, por exemplo, através de interpelação admonitória (art. 808.º).', JT_DGSI + 'a5e3ceca9dbdd08f80257242004c0ab5?OpenDocument']
+    ],
+    garant: [
+      ['STJ', '98A1006', '1998-11-10', 'Silva Paixão', 'Requisitos da impugnação pauliana (arts. 610.º e 612.º): crédito anterior ao ato (ou ato doloso contra credor futuro) e impossibilidade prática de satisfação integral, sem exigir insolvência; nos atos onerosos, a má-fé é a consciência do prejuízo, não sendo precisa intenção de prejudicar.', JT_DGSI + '05d67a174140d2f2802568fc003b9818?OpenDocument']
+    ],
+    promessa: [
+      ['STJ', '06A3723', '2006-11-29', 'Alves Velho', 'Decisão de referência sobre o sinal: a restituição em dobro só é devida perante incumprimento definitivo do promitente, não perante mero atraso.', JT_DGSI + 'a5e3ceca9dbdd08f80257242004c0ab5?OpenDocument']
+    ],
+    compra: [
+      ['STJ', '03B2372', '2005-05-31', 'Lucas Coelho', 'Venda de imóvel com defeitos: aplica o acórdão uniformizador n.º 2/97 quanto aos prazos de denúncia e de caducidade da ação nos arts. 916.º e 917.º, distinguindo o regime anterior e posterior ao alargamento dos prazos para imóveis (1 e 5 anos).', JT_DGSI + 'fdfa6f7f6e7a894380257034003f8d3c?OpenDocument']
+    ],
+    arrend: [
+      ['TRP', '3648/24.4T8PRT.P1', '2026-02-23', 'Filipe César Osório', 'Atrasos reiterados na renda (mora superior a oito dias, mais de quatro vezes em doze meses, art. 1083.º, n.º 4): o senhorio só pode resolver se, após o terceiro atraso, tiver antes comunicado ao inquilino, por correio registado com AR, a intenção de pôr fim ao contrato (n.º 6).', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/af6bee40e0a91a0c80258db1005e1f23?OpenDocument']
+    ],
+    empreit: [
+      ['STJ', '3231/22.9T8PTM.S1', '2024-11-26', 'Luís Espírito Santo', 'Empreitada de consumo de uma moradia: prazos de denúncia (um ano), de ação (três anos após a denúncia) e de garantia (cinco anos desde a entrega); nos defeitos ocultos a denúncia conta do conhecimento efetivo e, se o empreiteiro vai reconhecendo e adiando a reparação, o prazo da ação só corre com a recusa clara.', JT_DGSI + '9c498ce7384268b580258be20031ae75?OpenDocument']
+    ],
+    mandato: [
+      ['STJ', '080924', '1992-02-13', 'Cabral de Andrade', 'Mútuo nulo por falta de forma: a restituição faz-se ao abrigo do art. 289.º, n.º 1 (e não do enriquecimento sem causa), pelo que a quantia a devolver não é atualizada.', JT_DGSI + '518e20769d212395802568fc0039710e?OpenDocument'],
+      ['TRP', '942/14.6T2AVR.P1', '2021-07-13', 'Carlos Querido', 'Declarada a nulidade do mútuo, os mutuários restituem tudo o que receberam (art. 289.º, n.º 1); essa obrigação não se estende aos fiadores, porque só pode restituir quem efetivamente recebeu.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/88ad63e5ac48b6dd8025872f005588ab?OpenDocument']
+    ],
+    prefer: [
+      ['STJ', '164/09.8TCLRS.L1.S1', '2015-01-08', 'Granja da Fonseca', 'Na ação de preferência (art. 1410.º) o preferente tem dois ónus: propor a ação nos seis meses seguintes ao conhecimento dos elementos essenciais da venda e depositar o preço nos quinze dias seguintes à propositura; ultrapassado o prazo, o direito caduca.', JT_DGSI + '2463f94d2662b8d180257dc8003f2d02?OpenDocument']
+    ],
+    gestesc: [
+      ['STJ', '3149/06.2TBCSC.L1.S1', '2011-09-27', 'Fernandes do Vale', 'Enriquecimento sem causa e o seu caráter subsidiário (art. 474.º): a restituição por esta via só é possível se a lei não puser à disposição de quem ficou empobrecido outra via para recuperar o valor.', JT_DGSI + 'd11eb9631e32413980257918003cd909?OpenDocument']
+    ],
+    extin: [
+      ['STJ', '1320/11.4TVLSB.L1.S1', '2017-03-30', 'João Trindade', 'A crise económica geral, só por si, não preenche o art. 437.º: é preciso provar que mudou de forma anómala a base em que se assentou a decisão de contratar e que a exigência das obrigações ofende gravemente a boa-fé, fora dos riscos próprios do negócio.', 'https://jurisprudencia.pt/acordao/125357/'],
+      ['STJ', '96A470', '1996-12-10', 'Fernandes Magalhães', 'A resolução do contrato com fundamento em alteração anormal das circunstâncias não pode ser feita por simples declaração extrajudicial de uma das partes.', JT_DGSI + 'be444fd553282e43802568fc003b8717?OpenDocument']
+    ],
+    transm: [
+      ['STJ', '703/11.4TBVRS-A.E1.S1', '2016-03-10', 'Tavares de Paiva', 'O devedor pode ficar a saber da cessão (art. 583.º, n.º 1) pela própria citação para a execução movida pelo cessionário; a partir daí o devedor deixa de poder invocar a ineficácia da cessão.', JT_DGSI + '1adefb93d1a034ca80257f73003bd0a1?OpenDocument']
+    ]
+  }
+};
+var JT_TRIB = { STJ: 'Supremo Tribunal de Justiça', TRL: 'Tribunal da Relação de Lisboa', TRP: 'Tribunal da Relação do Porto', TRC: 'Tribunal da Relação de Coimbra', TRG: 'Tribunal da Relação de Guimarães', TRE: 'Tribunal da Relação de Évora', TC: 'Tribunal Constitucional', STA: 'Supremo Tribunal Administrativo', TJUE: 'Tribunal de Justiça da UE' };
+function jtDe(d, t) { return (JURIS_TEMAS[d] && JURIS_TEMAS[d][t]) || []; }
+function jtData(s) { var p = s.split('-'), m = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']; return +p[2] + ' ' + m[+p[1] - 1] + ' ' + p[0]; }
+function jtSecao(d, t) {
+  var js = jtDe(d, t), L = function (x) { return typeof leiLinkify === 'function' ? leiLinkify(x) : esc(x); };
+  var h = '<section class="card gu-s gu-jt" id="gu-jt"><h2>Jurisprudência</h2>';
+  if (js.length) {
+    h += '<p class="gu-jt-i">Decisões dos tribunais portugueses sobre este tema. A síntese é do LEXDESK: leia sempre o acórdão completo antes de o citar.</p><div class="gu-jt-l">' + js.map(function (j) {
+      return '<article class="gu-jt-c"><div class="gu-jt-h"><span class="chip wine" title="' + esc(JT_TRIB[j[0]] || j[0]) + '">' + esc(j[0]) + '</span><b>Proc. ' + esc(j[1]) + '</b><span class="gu-jt-d">' + jtData(j[2]) + ' · Rel. ' + esc(j[3]) + '</span></div><p>' + L(j[4]) + '</p><div class="gu-jt-a"><a class="btn sm" href="' + esc(j[5]) + '" target="_blank" rel="noopener">Ler o acórdão ↗</a><button class="btn sm" data-a="jt-cop" data-id="' + esc((JT_TRIB[j[0]] || j[0]) + ', acórdão de ' + jtData(j[2]).replace(/\./, '') + ', proc. ' + j[1] + ', rel. ' + j[3]) + '">Copiar referência</button></div></article>';
+    }).join('') + '</div>';
+  } else h += '<p class="gu-jt-i">A seleção de jurisprudência para este tema está a ser preparada e verificada. Entretanto, pode pesquisar nas bases oficiais:</p>';
+  h += '<div class="gu-jt-p"><span>Pesquisar mais:</span><a href="https://www.dgsi.pt/" target="_blank" rel="noopener">dgsi.pt (bases do Ministério da Justiça) ↗</a><a href="https://jurisprudencia.pt/" target="_blank" rel="noopener">jurisprudencia.pt ↗</a></div></section>';
+  return h;
+}
+A['jt-cop'] = function (el) { copiar(el.dataset.id); };
+(function () {
+  var vg0 = vGuia;
+  vGuia = function () {
+    var h = vg0.apply(this, arguments), gd = S.guia || {};
+    if (!gd.d || h.indexOf('id="gu-jt"') >= 0) return h;
+    var s = jtSecao(gd.d, gd.t), k = h.indexOf('<section class="card gu-s" id="gu-q">');
+    if (k < 0) k = h.indexOf('<nav class="gu-nav">');
+    if (k < 0) return h;
+    h = h.slice(0, k) + s + h.slice(k);
+    var n = jtDe(gd.d, gd.t).length, tk = '<span class="gu-k">Neste guia</span>', q = h.indexOf(tk);
+    if (q >= 0 && n) { var e = h.indexOf('</div>', q); h = h.slice(0, e) + '<a href="#" data-a="guia-ir" data-id="gu-jt">Jurisprudência (' + n + ')</a>' + h.slice(e); }
+    return h;
+  };
+})();
+
 /* ---------- MODO NOTURNO ---------- */
 /* Gera automaticamente a versão escura de todas as regras CSS (e dos estilos em linha),
    convertendo as cores segundo o papel de cada propriedade: fundo, texto, contorno. */
@@ -14236,6 +14338,59 @@ var _openModal = openModal;
 openModal = function (t, b, a) { _openModal(t, b, a); fxEnhance(); };
 var _itemType = A['item-type'];
 A['item-type'] = function (el, ev) { _itemType(el, ev); fxEnhance(); };
+
+/* ---------- ACESSO: a Comunidade é exclusiva de estudantes e advogados estagiários ---------- */
+var COM_VIEWS = ['chat', 'mensagens', 'salas', 'connect', 'reputacao', 'meet', 'embaixadores'];
+function semComunidade() { var t = typeof tipoPerfil === 'function' ? tipoPerfil() : 'lic'; return t === 'doc' || t === 'prof'; }
+function comBloqueada(v) { return semComunidade() && COM_VIEWS.indexOf(v) >= 0; }
+
+// menus: sem o grupo «Comunidade» e sem atalhos para as suas vistas
+if (typeof n2Grupos === 'function') {
+  var _n2GruposAc = n2Grupos;
+  n2Grupos = function () {
+    var gs = _n2GruposAc.apply(this, arguments); if (!semComunidade()) return gs;
+    return gs.filter(function (g) { return g.id !== 'comunidade'; }).map(function (g) {
+      if (!g.itens) return g; var c = {}; for (var k in g) c[k] = g[k];
+      c.itens = g.itens.filter(function (x) { return COM_VIEWS.indexOf(x[0]) < 0; }); return c;
+    }).filter(function (g) { return g.direto || (g.itens && g.itens.length); });
+  };
+}
+// botão flutuante das mensagens
+if (typeof fabPintar === 'function') {
+  var _fabPintarAc = fabPintar;
+  fabPintar = function () {
+    var b = document.getElementById('lx-fab');
+    if (semComunidade()) { if (b) b.hidden = true; return; }
+    if (b) b.hidden = false; return _fabPintarAc.apply(this, arguments);
+  };
+}
+// navegação: quem tenta abrir uma vista da comunidade volta ao Início
+var _goAc = go;
+go = function (v) {
+  if (comBloqueada(v)) { toast('A Comunidade é exclusiva de estudantes e advogados estagiários.'); return _goAc.call(this, 'painel'); }
+  return _goAc.apply(this, arguments);
+};
+var _renderAc = render;
+render = function () {
+  if (comBloqueada(S.view)) {
+    S.view = 'painel';
+    try { if (location.hash && location.hash !== '#painel') history.replaceState(null, '', '#painel'); } catch (e) { }
+    if (!S.comAviso) { S.comAviso = 1; setTimeout(function () { toast('A Comunidade é exclusiva de estudantes e advogados estagiários.'); }, 300); }
+  }
+  var r = _renderAc.apply(this, arguments);
+  if (semComunidade()) {
+    // retira atalhos que tenham ficado noutras páginas (Início, painéis, rodapé)
+    [].forEach.call(document.querySelectorAll('#main [data-go], #side [data-go], .modal [data-go]'), function (el) {
+      if (COM_VIEWS.indexOf(el.getAttribute('data-go')) < 0) return;
+      var alvo = el.closest('.qa, .li, li, .tn-i, .n2-i') || el; alvo.remove();
+    });
+    [].forEach.call(document.querySelectorAll('.seq-rk'), function (el) { el.remove(); });
+    var b = document.getElementById('lx-fab'); if (b) b.hidden = true;
+  }
+  return r;
+};
+// a pergunta do dia tem ranking entre membros: fica reservada a quem tem Comunidade
+if (typeof vPD === 'function') { var _vPDAc = vPD; vPD = function () { return semComunidade() ? '' : _vPDAc.apply(this, arguments); }; }
 
 /* ---------- arranque ---------- */
 Store.loadLocal();
