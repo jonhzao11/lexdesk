@@ -7669,6 +7669,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-juris3', data: '2026-12-15', tit: 'Jurisprudência em Direito Penal e Processo Penal', txt: 'Os 16 guias de Direito Penal e os 14 de Processo Penal passam a ter acórdãos verificados: lei mais favorável, dolo eventual e negligência consciente, legítima defesa, homicídio qualificado, comissão por omissão, coautoria, crime continuado, suspensão da pena, prescrição, in dubio pro reo, constituição de arguido, prisão preventiva, depoimento indireto, alteração de factos, habeas corpus, buscas e mais.' },
+  { id: 'n-juris2', data: '2026-12-15', tit: 'Jurisprudência em Processo Civil', txt: 'Os 16 guias de Processo Civil passam também a ter acórdãos verificados do Supremo e das Relações: decisão-surpresa, ónus de impugnação, justo impedimento, caso julgado, dupla conforme, impugnação da matéria de facto, audiência prévia, gravação da prova, legitimidade, intervenção de terceiros, custas e mais. O tema «Contratos em especial» de Obrigações ganhou também as suas referências.' },
+  { id: 'n-juris1', data: '2026-12-15', tit: 'Jurisprudência na Matéria explicada', txt: 'Os guias de Direito das Obrigações passam a ter uma secção «Jurisprudência» com acórdãos verificados do Supremo e das Relações: tribunal, processo, data, relator, uma síntese própria e ligação para o texto oficial, além de um botão para copiar a referência. As restantes disciplinas seguem por fases; até lá, cada guia indica onde pesquisar.' },
   { id: 'n-visual1', data: '2026-12-15', tit: 'Novo visual do LEXDESK', txt: 'O site tem uma nova identidade: letra Manrope em todas as páginas, fundo marfim, barra superior em azul-tinta, ações a bordô e pormenores a dourado, botões arredondados e cartões mais leves. O Início ganhou um cabeçalho mais limpo, a pergunta do dia em destaque a bordô e o cartão «Em destaque» em azul-tinta com filete dourado.' },
   { id: 'n-estagio6', data: '2026-12-15', tit: 'Estágio completo: competência, discussão oral, resumo para o patrono e estatísticas', txt: '«O meu estágio» tem agora o separador «O que posso fazer», com a competência do advogado estagiário segundo o Estatuto e uma verificação rápida do patrocínio obrigatório em processo civil; a simulação da discussão oral do trabalho final, com perguntas sobre o tema, o plano, as fontes e um caso prático, cronómetro e autoavaliação; um resumo para o patrono, pronto a copiar para e-mail ou a descarregar em Word; e estatísticas da atividade por mês, por tribunal e face aos mínimos.' },
   { id: 'n-estagio5', data: '2026-12-15', tit: 'Oito minutas do dia a dia do estágio e 16 novos casos de deontologia', txt: 'Novas minutas, também disponíveis no editor de «O meu estágio»: redução ou dispensa da multa por ato fora de prazo, comunicação de impedimento com novas datas, justificação de falta à audiência, cópia ou deficiência da gravação, confiança do processo físico, pedido de certidão, consulta do inquérito e dispensa do defensor nomeado. Nos dias com multa, «Preparar a peça» sugere logo o pedido de redução. Os casos de deontologia passam a 28, com independência, deveres para com a comunidade, testemunhas, provisões, conta-clientes e o papel do patrono.' },
@@ -13862,6 +13865,255 @@ window.lxGuiasProntas = function () {
   render();
 };
 if (window.LX_GUIAS_OK) window.lxGuiasProntas();
+
+/* ===== Jurisprudência associada à Matéria explicada =====
+   Cada entrada: [tribunal, processo, data (AAAA-MM-DD), relator, síntese do LEXDESK (palavras próprias), ligação oficial]
+   Todas as decisões foram confirmadas (tribunal, processo, data e relator) na base pública antes de serem incluídas.
+   As sínteses são do LEXDESK; a referência é sempre o texto integral do acórdão. */
+var JT_DGSI = 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/';
+var JURIS_TEMAS = {
+  pen: {
+    lei: [
+      ['STJ', '736/03.4TOPRT.P2.S1', '2018-03-21', 'Oliveira Mendes', 'Para saber qual a lei penal concretamente mais favorável (art. 2.º, n.º 4), comparam-se os dois regimes em bloco, lei antiga contra lei nova, e não se combinam as partes mais vantajosas de cada um.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/9208ed97398ddb018025825e0044a304?OpenDocument']
+    ],
+    facto: [
+      ['TRG', '325/13.5TABGC.G1', '2020-04-27', 'Armando Azevedo', 'Na negligência consciente o agente prevê o resultado mas confia que não acontecerá; se se conformasse com ele haveria dolo eventual. É a conformação com o resultado que separa as duas figuras (art. 15.º, por contraposição ao n.º 3 do art. 14.º).', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/0b6dbab6da9d8dee802585690036de32?OpenDocument']
+    ],
+    just: [
+      ['TRL', '54/23.1PAVPV.L1-5', '2026-07-09', 'Manuel Advínculo Sequeira', 'A legítima defesa (art. 32.º) não obriga a vítima a fugir ou a submeter-se; o acórdão entende que não se exige animus defendendi nem proporcionalidade entre os bens em confronto, ficando a ponderação dos meios para o regime do excesso (art. 33.º).', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/a3fc16425a6309b880258e6b004ef664?OpenDocument']
+    ],
+    culpa: [
+      ['STJ', '07P3395', '2007-10-17', 'Armindo Monteiro', 'A imputabilidade diminuída (art. 20.º, n.º 2) não leva necessariamente a uma pena atenuada: se as qualidades pessoais reveladas no facto forem especialmente censuráveis, a pena pode manter-se e até agravar-se.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/7c1ab4fa199686f08025738b0037f70d?OpenDocument']
+    ],
+    tent: [
+      ['TRP', '1147/23.0GBOAZ.P1', '2024-12-04', 'Amélia Teixeira', 'Na tentativa de homicídio (art. 22.º) a intenção de matar, sem confissão, deduz-se de factos objetivos: as circunstâncias, as lesões causadas, o instrumento usado e o modo de atuar do agente.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/f4958c4e8511a47f80258bf5004e418c?OpenDocument']
+    ],
+    penas: [
+      ['STJ', '565/19.3PBTMR.E1.S1', '2020-12-03', 'Margarida Blasco', 'As penas visam proteger bens jurídicos e reintegrar o agente (art. 40.º); a culpa não dá a medida da pena, marca o teto que a prevenção nunca pode ultrapassar (art. 71.º).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/112448413bb1d0b680258640004cb89b?OpenDocument']
+    ],
+    esp: [
+      ['STJ', '132/08.7JAGRD.C1.S1', '2011-06-09', 'Arménio Sottomayor', 'No homicídio qualificado (art. 132.º) os exemplos-padrão do n.º 2 apenas indiciam a especial censurabilidade ou perversidade: não qualificam automaticamente e podem ser substituídos por circunstâncias substancialmente análogas.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/04ab2e60ebdca80880257944003b6480?OpenDocument']
+    ],
+    imp: [
+      ['TRP', '510/12.7JAPRT.P3', '2014-09-24', 'Elsa Paixão', 'Ofensa à integridade física agravada pelo resultado: aplica a causalidade adequada, perguntando se o facto, segundo a experiência e as circunstâncias que o agente conhecia ou podia conhecer, era em geral apto a provocar o dano.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/db2804c37516643a80257d6d00503c89?OpenDocument']
+    ],
+    omis: [
+      ['TRC', '92/20.6GAPNI.C1', '2021-11-24', 'João Novais', 'Uma madrasta foi tida como garante da enteada (art. 10.º, n.º 2): o dever resultou da conjugação de obrigações legais com a estreita comunhão de vida, reforçada por ser a única pessoa em condições de intervir.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/00319aa17d1cdf158025879900392a25?OpenDocument']
+    ],
+    erro: [
+      ['STJ', '048495', '1996-12-18', 'Lopes Rocha', 'Saber se o agente atuou sem consciência da ilicitude é matéria de facto; saber se esse erro é ou não censurável é matéria de direito, e só o erro não censurável exclui a culpa (art. 17.º).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/d13b43f8284257b1802568fc003b3b15?OpenDocument']
+    ],
+    part: [
+      ['TRC', '16/19.3GHCTB-C.C1', '2025-10-08', 'Isabel Gaio Ferreira de Castro', 'A coautoria (art. 26.º) exige decisão e execução conjuntas e assenta num domínio funcional do facto: cada coautor assume uma tarefa parcial essencial que o torna corresponsável pelo todo.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/e88fa2526b4768bd80258d2b0054efa2?OpenDocument']
+    ],
+    conc: [
+      ['STJ', '07P0035', '2009-05-14', 'Soares Ramos', 'O crime continuado (art. 30.º, n.º 2) exige repetição homogénea, proximidade temporal e uma mesma solicitação exterior que diminua consideravelmente a culpa; nos bens eminentemente pessoais, a continuação só se admite em relação a cada vítima.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/766e15792f3710f3802575bd00407925?OpenDocument']
+    ],
+    subst: [
+      ['STJ', '1310/17.3T9VIS.C1.S1', '2023-03-15', 'Lopes da Mota', 'A suspensão da execução (art. 50.º) é um poder-dever: com pena até 5 anos, decide-se por um prognóstico favorável feito no momento da decisão, que exige uma esperança fundada, e não certeza, de socialização em liberdade.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/54948c98774fd9a18025897400333cbc?OpenDocument']
+    ],
+    extin: [
+      ['STJ', '143/17.1JGLSB.L1.S1', '2025-04-03', 'Vasques Osório', 'A notificação de uma acusação particular do assistente que o Ministério Público não acompanhou não interrompe nem suspende a prescrição do procedimento criminal (arts. 120.º e 121.º).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/cf38022c8b2164fb80258c750050ecfd?OpenDocument']
+    ],
+    patr: [
+      ['TRL', '7/24.2YTLSB.L1-9', '2024-03-07', 'Maria João Ferreira Lopes', 'A burla (art. 217.º) é de execução vinculada: não basta haver erro da vítima, é preciso que o engano tenha sido astuciosamente provocado pelo agente e que seja essa a causa dos atos que lhe causam o prejuízo.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/565b965125fecf3580258add004df43a?OpenDocument']
+    ],
+    medseg: [
+      ['STJ', '02P2789', '2002-10-10', 'Dinis Alves', 'No internamento de inimputável perigoso, mesmo que a pena mínima do crime em causa seja superior a três anos, não se justifica fixar a duração mínima da medida acima de três anos (art. 91.º, n.º 2).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/574d22235e1274d580256cc2002d2dd5?OpenDocument']
+    ]
+  },
+  pp: {
+    geral: [
+      ['STJ', '341/15.2JDLSB.E1.S1', '2019-01-10', 'Isabel São Marcos', 'O Supremo só controla o in dubio pro reo quando a decisão mostra que o tribunal ficou em dúvida sobre um facto e, mesmo assim, decidiu contra o arguido; a livre apreciação da prova (art. 127.º) tem de ser objetivável e fundamentada.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/6ad324ced72f9fe48025837f00369625?OpenDocument']
+    ],
+    suj: [
+      ['TRP', '6160/19.0T8PRT.P1', '2020-12-16', 'Horácio Correia Pinto', 'Se não se constituiu arguido quem o devia ser (art. 58.º), as suas declarações não podem servir de prova, nem contra si nem para implicar terceiros.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/e141266724aa74be80258695003b579f?OpenDocument']
+    ],
+    comp: [
+      ['TRE', '593/18.6T9ABF-A.E1', '2020-03-20', 'Fernando Ribeiro Cardoso', 'Depois da acusação, a competência, incluindo a territorial (regra da consumação, art. 19.º), afere-se pelos factos nela descritos; não cabem diligências complementares só para decidir essa questão.', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/15bd3ad1b2b796738025857a00391736?OpenDocument']
+    ],
+    queixa: [
+      ['TRL', '991/16.0T9ALM.L1-9', '2024-10-24', 'Ana Marisa Arnêdo', 'Nos crimes semipúblicos e particulares a queixa é pressuposto processual; o prazo de seis meses (art. 115.º do CP) conta do conhecimento de que os factos podem ser crime, mas o queixoso não precisa de identificar os suspeitos.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/45b2e777de2b556780258bcc0035f9be?OpenDocument']
+    ],
+    inq: [
+      ['TRL', '5428/20.7T9CSC.L1-5', '2021-07-06', 'Cid Geraldo', 'Aplica o acórdão de fixação de jurisprudência n.º 1/2006: não interrogar como arguido, no inquérito, a pessoa determinada contra quem ele corre, sendo possível notificá-la, gera a nulidade por insuficiência do inquérito (CPP, 120.º-2-d).', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/d8a5a72c52d0aab480258745005151d6?OpenDocument']
+    ],
+    coac: [
+      ['TRP', '840/25.8KRPRT-J.P1', '2026-07-08', 'Paulo Costa', 'A prisão preventiva é excecional e subsidiária (arts. 193.º e 202.º): só se mantém com fortes indícios, perigos concretos (como perturbação da prova ou continuação da atividade criminosa) e quando as medidas menos graves forem insuficientes.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/68650e34a48c9a5180258e30004eeac8?OpenDocument']
+    ],
+    prova: [
+      ['STJ', '1142/22.7JACBR.C1.S1', '2025-01-29', 'José Carreto', 'O depoimento indireto (art. 129.º) não é prova proibida, mas prova sujeita a regras de admissão; cumpridas essas regras e o contraditório, é valorado livremente pelo tribunal.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/b7d20ceb2909c55d80258c22004a16ce?OpenDocument']
+    ],
+    instr: [
+      ['STJ', '72/18.1TRCBR.S1', '2020-02-19', 'Raul Borges', 'Aplica o acórdão de fixação de jurisprudência n.º 7/2005: o requerimento de abertura de instrução do assistente sem a narração dos factos imputados ao arguido é rejeitado, sem convite ao aperfeiçoamento.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/036b58f6f60b4e318025863b00577557?OpenDocument']
+    ],
+    julg: [
+      ['TRG', '874/20.9GAVNF.G1', '2023-04-17', 'Cândida Martinho', 'A alteração substancial (art. 359.º) transforma o quadro factual da acusação noutro diferente; a não substancial (art. 358.º) só o modifica em parte, obrigando a comunicação ao arguido, tal como a alteração da qualificação jurídica.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/38e83e9d76c91f59802589a60048dc5d?OpenDocument']
+    ],
+    esp: [
+      ['TRC', '16/06', '2006-03-15', 'Orlando Gonçalves', 'O processo sumário pressupõe detenção em flagrante delito feita por autoridade judiciária ou entidade policial; se foi um particular a deter, usar a forma sumária é nulidade insanável (art. 119.º, al. f).', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/7ee7099810f168578025714700473fb0?OpenDocument']
+    ],
+    rec: [
+      ['STJ', '62/21.7GTCBR-A.S1', '2026-09-10', 'João Conde', 'O habeas corpus é uma providência excecional e autónoma contra privações de liberdade ilegais e atuais nos casos taxativos do art. 222.º; não substitui os recursos ordinários nem extraordinários.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/a2c9ed21e078ebb280258e7600528966?OpenDocument']
+    ],
+    nul: [
+      ['TRL', '112/22.0PGOER.L1-9', '2025-05-22', 'Maria de Fátima R. Marques Bessa', 'A omissão de diligências essenciais à descoberta da verdade (CPP, 120.º-2-d) é nulidade dependente de arguição, a fazer nos prazos do n.º 3 desse artigo, sob pena de ficar sanada.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/a61a1cc1cea7d91080258c9900478704?OpenDocument']
+    ],
+    pic: [
+      ['STJ', '765/08.1TDLSB.L1.S1', '2017-11-09', 'Manuel Braz', 'Pelo princípio da adesão (art. 71.º), o pedido civil no processo penal tem de se fundar nos factos criminais que são objeto do processo; mesmo com absolvição penal, só há condenação civil (art. 377.º) se esses factos se provarem na parte que a sustenta.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/cc5e22c030090280802581d8004d8f37?OpenDocument']
+    ],
+    obtprova: [
+      ['TRE', '110/11.9GBGDL.E1', '2012-11-20', 'Fernando Pina', 'Uma busca domiciliária baseada em consentimento é válida se este for dado pela pessoa efetivamente visada e atingida pela diligência (art. 177.º, n.º 2, al. b).', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/6b6b6e991a54ec8280257de10056fa16?OpenDocument']
+    ]
+  },
+  pc: {
+    princ: [
+      ['TRG', '2484/20.1T8VRL.G1', '2025-02-13', 'José Cravo', 'O juiz julgou inepta a petição por falta de factos essenciais e de pedido sem nunca ter posto essa hipótese às partes; a Relação qualificou-o como decisão-surpresa proibida pelo art. 3.º, n.º 3, e anulou a sentença por excesso de pronúncia.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/397cc8b97371a7e580258c350058db4a?OpenDocument']
+    ],
+    artic: [
+      ['TRC', '783/22.7T8PMS.C1', '2023-12-13', 'António Fernando Silva', 'Factos alegados pelo autor que o réu não impugnou ficam admitidos por acordo (art. 574.º, n.º 2); por isso já não podem ser postos em causa invocando falta de prova nem afastados por prova em sentido contrário produzida depois.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/b0821e7a2b0b8ab380258aa60053bbf8?OpenDocument']
+    ],
+    prazos: [
+      ['TRG', '1590/20.7T8BRG-A.G1', '2021-12-02', 'Vera Sottomayor', 'Quem quer valer-se de justo impedimento (art. 140.º) tem de o alegar no próprio momento em que pratica o ato tardio; uma contestação entregue fora do prazo sem essa alegação imediata é extemporânea.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/fbe42f25d841f246802587ae004e2a74?OpenDocument']
+    ],
+    prova: [
+      ['TRG', '412/16.8T8WD.G1', '2019-10-10', 'José Flores', 'A inversão do ónus da prova do art. 344.º, n.º 2, exige que a conduta da contraparte tenha tornado impossível uma prova decisiva para o facto e que essa conduta lhe seja censurável a título de culpa.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/604dc4fc9f3d17b8802584a200597038?OpenDocument']
+    ],
+    sent: [
+      ['TRG', '4550/18.4T8BRG.G1', '2024-06-06', 'Alcides Rodrigues', 'Explica a dupla função do caso julgado: a exceção exige identidade de sujeitos, pedido e causa de pedir e impede uma segunda decisão; a autoridade opera quando os objetos são diferentes mas um é prejudicial do outro, vinculando o segundo tribunal ao que foi decidido.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/b87161960b88156580258b4000456aa4?OpenDocument']
+    ],
+    rec: [
+      ['STJ', '17152/22.1T8LSB.L1.S1', '2026-07-09', 'Isabel Salgado', 'A dupla conforme (art. 671.º, n.º 3) só cede se a Relação, confirmando a sentença, o fizer com um enquadramento jurídico novo e autónomo; responder a argumentos do recurso ou reforçar a fundamentação da 1.ª instância não basta para abrir a revista normal.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/ef7e18c797628a4d80258e3b003315a2?OpenDocument'],
+      ['STJ', '5404/11.0TBVFX.L1.S1', '2021-09-08', 'José Rainho', 'Quem impugna a decisão de facto tem de cumprir os ónus do art. 640.º; a falta não dá lugar a convite ao aperfeiçoamento, mas o Supremo pede que a verificação privilegie a substância sobre a forma, com proporcionalidade.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/1eb9caa6d5eebd738025874c003e906b?OpenDocument']
+    ],
+    caut: [
+      ['TRG', '3178/24.4T8BRG.G1', '2024-11-07', 'Alexandra Rolim Mendes', 'No procedimento cautelar comum (art. 362.º), quando o direito tem expressão em dinheiro, o requerente deve quantificar os prejuízos, mostrar que são relevantes e provar que o requerido não teria meios para o indemnizar.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/3448399751c284ca80258bdb003d4740?OpenDocument']
+    ],
+    comp: [
+      ['STJ', '4981/24.0T8PRT.S1', '2026-07-16', 'Graça Amaral', 'A competência em razão da matéria determina-se pelo modo como o autor apresenta o litígio no articulado inicial, lendo em conjunto o pedido e a causa de pedir, independentemente de a ação vir a proceder.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/428fdfc7f7cc3fcd80258e36003c6272?OpenDocument']
+    ],
+    inst: [
+      ['TRL', '1737/21.6T8CSC-J.L1-7', '2024-09-10', 'Cristina Coelho', 'Sem acordo das partes, mudar ao mesmo tempo pedido e causa de pedir só é possível se não se passar para outra relação jurídica (art. 265.º, n.º 6), por exemplo quando parte dos factos novos coincide com os iniciais ou o novo pedido depende do primeiro.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/f393c9c57d0f874580258b9e0051a047?OpenDocument']
+    ],
+    saneam: [
+      ['TRP', '8743/24.7T8PRT.P1', '2025-03-06', 'Aristides Rodrigues de Almeida', 'Se o juiz pretende decidir o mérito logo no saneador, não pode dispensar a audiência prévia ao abrigo do art. 593.º: as partes têm de poder discutir antes, de facto e de direito, essa decisão.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/f3d096f9ab1fc39980258c5100595ef3?OpenDocument']
+    ],
+    aud: [
+      ['TRG', '17579/15.5T8PRT.G1', '2019-02-14', 'Paulo Reis', 'A falha ou má qualidade da gravação tem de ser invocada nos dez dias seguintes à disponibilização (art. 155.º, n.º 4); passado esse prazo o vício fica sanado e a Relação já não o pode conhecer por iniciativa própria.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/e76b9bb162ce54b0802583bb004b3085?OpenDocument']
+    ],
+    incid: [
+      ['STJ', '22208/18.2T8PRT.S1', '2021-06-02', 'Oliveira Abreu', 'A intervenção principal (art. 316.º) serve para sanar a ilegitimidade plural, juntando uma comparte que faltava num litisconsórcio necessário; não serve para trocar uma parte ilegítima por outra, caso em que há absolvição da instância.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/9193f41266796150802586ed0032a3ce?OpenDocument']
+    ],
+    valor: [
+      ['TRL', '21112/16.3T8LSB-A.L1-6', '2018-06-21', 'Eduardo Petersen Silva', 'Havendo vários pedidos de condenação em quantias diferentes, o valor da causa é a soma de todos (art. 297.º, n.º 2), com reflexo na forma de processo, na competência e na admissibilidade de recurso.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/336c01f61b29e2ab802582ce004826d7?OpenDocument']
+    ],
+    custas: [
+      ['STJ', '13863/21.7T8LSB.L2.S1', '2025-12-16', 'Oliveira Abreu', 'Nas causas acima de 275 000 € o tribunal pode dispensar, total ou parcialmente, o remanescente da taxa de justiça (art. 6.º, n.º 7, do RCP), ponderando a utilidade económica, a complexidade e a conduta processual das partes.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/a9ca162d389004a980258d7a004e50e2?OpenDocument']
+    ],
+    pressup: [
+      ['TRL', '1739/25.3T8LSB.L1-7', '2026-03-24', 'Micaela Sousa', 'A legitimidade processual mede-se pelo interesse em demandar e em contradizer dos sujeitos da relação tal como o autor a descreve na petição (art. 30.º, n.º 3); saber se o direito existe de facto já é questão de mérito.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/e5049d9a7d46c4c780258dd40039cf1b?OpenDocument']
+    ],
+    nulid: [
+      ['TRP', '8225/23.4T8VNG.P1', '2026-09-10', 'Pinto dos Santos', 'O tribunal não se pronunciou, na audiência final, sobre uma inspeção ao local pedida pela autora; como o mandatário estava presente, a nulidade secundária devia ter sido arguida durante o ato (art. 199.º, n.º 1) e, não o tendo sido, ficou sanada.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/0787a99b6c57877980258e80004ad955?OpenDocument']
+    ]
+  },
+  obr: {
+    fontes: [
+      ['STJ', '2855/14.2TBVFR-B.P1.S1', '2018-10-16', 'Ana Paula Boularot', 'A liberdade negocial do art. 405.º permite escolher um tipo legal (respeitando as suas normas imperativas), criar contratos atípicos, acrescentar cláusulas ao tipo sem desvirtuar a sua função e juntar vários tipos num só contrato misto.', JT_DGSI + 'f091a9fd8b9139398025832a003dd654?OpenDocument']
+    ],
+    conceito: [
+      ['STJ', '81/04.8TBVLF.C1.S1', '2011-02-22', 'Garcia Calejo', 'A obrigação natural assenta num dever moral ou social que corresponde a um dever de justiça; não pode ser exigida em tribunal, mas, fora da execução forçada, aplicam-se-lhe as regras comuns das obrigações (arts. 402.º e 404.º).', JT_DGSI + '5013b99ad8539b8a802578460042d441?OpenDocument']
+    ],
+    contratos: [
+      ['STJ', '1156/12.5TVLSB.L1.S1', '2018-11-22', 'Sousa Lameira', 'A responsabilidade pré-contratual do art. 227.º, n.º 1, nasce da violação da boa-fé nas negociações; no caso, a indemnização ficou limitada ao interesse negativo, isto é, a repor o lesado como estaria se não tivesse negociado.', JT_DGSI + '849ff2e984c337468025834d004d8078?OpenDocument']
+    ],
+    rc: [
+      ['STJ', '5817/07.2TBOER.L1.S1', '2012-02-14', 'Helder Roque', 'Texto de opinião numa revista que insinuava consumo de droga por um governante: o tribunal manteve a condenação por ofensa ao bom nome (art. 484.º) e entendeu que o dever do diretor de controlar o conteúdo faz presumir a sua culpa, que este não afastou.', JT_DGSI + 'bed3c0b9bd5902d3802579ac003389e8?OpenDocument']
+    ],
+    rc2: [
+      ['STJ', '2992/18.4T8AVR.P1.S1', '2021-06-22', 'Pinto de Almeida', 'O Supremo admite hoje que o risco próprio do veículo possa concorrer com a culpa do lesado, lendo o art. 505.º em articulação com o art. 570.º, em vez de a conduta do lesado afastar sempre e por inteiro a responsabilidade pelo risco.', JT_DGSI + '7e7899fbd8fc1916802586fd0030e496?OpenDocument'],
+      ['STJ', '23399/19.0T8PRT.P1.S1', '2022-03-15', 'Ana Paula Boularot', 'Acidente de viação em que se discutiu se a conduta exclusiva da lesada afastava a responsabilidade pelo risco do art. 503.º, n.º 1, por força do art. 505.º: bom exemplo para treinar a articulação entre culpa, risco e facto do lesado.', JT_DGSI + 'cf6eb9a2b4820d7d8025880700329fec?OpenDocument']
+    ],
+    modal: [
+      ['STJ', '828/22.0T8AVR.P1.S1', '2025-10-02', 'Ferreira Lopes', 'Nas obrigações civis com vários devedores a regra é a conjunção; a solidariedade só existe se resultar da lei ou da vontade das partes (art. 513.º) e não se dá por provada convenção tácita sem factos que a revelem com toda a probabilidade.', JT_DGSI + 'a00d312bd4d8aa4c80258d250046a0d6?OpenDocument']
+    ],
+    modal2: [
+      ['STJ', '828/22.0T8AVR.P1.S1', '2025-10-02', 'Ferreira Lopes', 'Confirma a distinção entre obrigação conjunta e solidária (arts. 512.º e 513.º): sem lei ou estipulação, cada devedor responde só pela sua parte; a vontade de solidariedade pode ser tácita, mas tem de ser demonstrada.', JT_DGSI + 'a00d312bd4d8aa4c80258d250046a0d6?OpenDocument']
+    ],
+    cumpr: [
+      ['STJ', '378/14.9TCFUN-A.L1.S2', '2026-07-07', 'Nelson Borges Carneiro', 'Distingue a dação em cumprimento, que extingue logo a dívida e passa para o credor o risco da diferença de valor, da dação pro solvendo (art. 840.º), em que a dívida só se extingue na medida do valor efetivamente obtido com o bem entregue.', JT_DGSI + '6ab46dd909b322fc80258e33003e314d?OpenDocument']
+    ],
+    inc: [
+      ['TRL', '56449/25.1YIPRT.L1-6', '2026-07-09', 'Nuno Gonçalves', 'Aplicação da presunção de culpa do devedor na responsabilidade contratual (art. 799.º, n.º 1): provado o incumprimento ou o cumprimento defeituoso, é ao devedor que cabe demonstrar que não teve culpa.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/78c2183fc7f7439980258e34003e6b66?OpenDocument'],
+      ['STJ', '06A3723', '2006-11-29', 'Alves Velho', 'No contrato-promessa, as sanções do sinal (perda ou restituição em dobro, art. 442.º, n.º 2) pressupõem incumprimento definitivo; a simples mora não basta, devendo antes ser convertida, por exemplo, através de interpelação admonitória (art. 808.º).', JT_DGSI + 'a5e3ceca9dbdd08f80257242004c0ab5?OpenDocument']
+    ],
+    garant: [
+      ['STJ', '98A1006', '1998-11-10', 'Silva Paixão', 'Requisitos da impugnação pauliana (arts. 610.º e 612.º): crédito anterior ao ato (ou ato doloso contra credor futuro) e impossibilidade prática de satisfação integral, sem exigir insolvência; nos atos onerosos, a má-fé é a consciência do prejuízo, não sendo precisa intenção de prejudicar.', JT_DGSI + '05d67a174140d2f2802568fc003b9818?OpenDocument']
+    ],
+    contr: [
+      ['STJ', '080924', '1992-02-13', 'Cabral de Andrade', 'Mútuo nulo por falta de forma: a restituição faz-se ao abrigo do art. 289.º, n.º 1 (e não do enriquecimento sem causa), pelo que a quantia a devolver não é atualizada.', JT_DGSI + '518e20769d212395802568fc0039710e?OpenDocument'],
+      ['TRP', '3648/24.4T8PRT.P1', '2026-02-23', 'Filipe César Osório', 'Atrasos reiterados na renda (mora superior a oito dias, mais de quatro vezes em doze meses, art. 1083.º, n.º 4): o senhorio só pode resolver se, após o terceiro atraso, tiver antes comunicado ao inquilino, por correio registado com AR, a intenção de pôr fim ao contrato (n.º 6).', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/af6bee40e0a91a0c80258db1005e1f23?OpenDocument']
+    ],
+    promessa: [
+      ['STJ', '06A3723', '2006-11-29', 'Alves Velho', 'Decisão de referência sobre o sinal: a restituição em dobro só é devida perante incumprimento definitivo do promitente, não perante mero atraso.', JT_DGSI + 'a5e3ceca9dbdd08f80257242004c0ab5?OpenDocument']
+    ],
+    compra: [
+      ['STJ', '03B2372', '2005-05-31', 'Lucas Coelho', 'Venda de imóvel com defeitos: aplica o acórdão uniformizador n.º 2/97 quanto aos prazos de denúncia e de caducidade da ação nos arts. 916.º e 917.º, distinguindo o regime anterior e posterior ao alargamento dos prazos para imóveis (1 e 5 anos).', JT_DGSI + 'fdfa6f7f6e7a894380257034003f8d3c?OpenDocument']
+    ],
+    arrend: [
+      ['TRP', '3648/24.4T8PRT.P1', '2026-02-23', 'Filipe César Osório', 'Atrasos reiterados na renda (mora superior a oito dias, mais de quatro vezes em doze meses, art. 1083.º, n.º 4): o senhorio só pode resolver se, após o terceiro atraso, tiver antes comunicado ao inquilino, por correio registado com AR, a intenção de pôr fim ao contrato (n.º 6).', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/af6bee40e0a91a0c80258db1005e1f23?OpenDocument']
+    ],
+    empreit: [
+      ['STJ', '3231/22.9T8PTM.S1', '2024-11-26', 'Luís Espírito Santo', 'Empreitada de consumo de uma moradia: prazos de denúncia (um ano), de ação (três anos após a denúncia) e de garantia (cinco anos desde a entrega); nos defeitos ocultos a denúncia conta do conhecimento efetivo e, se o empreiteiro vai reconhecendo e adiando a reparação, o prazo da ação só corre com a recusa clara.', JT_DGSI + '9c498ce7384268b580258be20031ae75?OpenDocument']
+    ],
+    mandato: [
+      ['STJ', '080924', '1992-02-13', 'Cabral de Andrade', 'Mútuo nulo por falta de forma: a restituição faz-se ao abrigo do art. 289.º, n.º 1 (e não do enriquecimento sem causa), pelo que a quantia a devolver não é atualizada.', JT_DGSI + '518e20769d212395802568fc0039710e?OpenDocument'],
+      ['TRP', '942/14.6T2AVR.P1', '2021-07-13', 'Carlos Querido', 'Declarada a nulidade do mútuo, os mutuários restituem tudo o que receberam (art. 289.º, n.º 1); essa obrigação não se estende aos fiadores, porque só pode restituir quem efetivamente recebeu.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/88ad63e5ac48b6dd8025872f005588ab?OpenDocument']
+    ],
+    prefer: [
+      ['STJ', '164/09.8TCLRS.L1.S1', '2015-01-08', 'Granja da Fonseca', 'Na ação de preferência (art. 1410.º) o preferente tem dois ónus: propor a ação nos seis meses seguintes ao conhecimento dos elementos essenciais da venda e depositar o preço nos quinze dias seguintes à propositura; ultrapassado o prazo, o direito caduca.', JT_DGSI + '2463f94d2662b8d180257dc8003f2d02?OpenDocument']
+    ],
+    gestesc: [
+      ['STJ', '3149/06.2TBCSC.L1.S1', '2011-09-27', 'Fernandes do Vale', 'Enriquecimento sem causa e o seu caráter subsidiário (art. 474.º): a restituição por esta via só é possível se a lei não puser à disposição de quem ficou empobrecido outra via para recuperar o valor.', JT_DGSI + 'd11eb9631e32413980257918003cd909?OpenDocument']
+    ],
+    extin: [
+      ['STJ', '1320/11.4TVLSB.L1.S1', '2017-03-30', 'João Trindade', 'A crise económica geral, só por si, não preenche o art. 437.º: é preciso provar que mudou de forma anómala a base em que se assentou a decisão de contratar e que a exigência das obrigações ofende gravemente a boa-fé, fora dos riscos próprios do negócio.', 'https://jurisprudencia.pt/acordao/125357/'],
+      ['STJ', '96A470', '1996-12-10', 'Fernandes Magalhães', 'A resolução do contrato com fundamento em alteração anormal das circunstâncias não pode ser feita por simples declaração extrajudicial de uma das partes.', JT_DGSI + 'be444fd553282e43802568fc003b8717?OpenDocument']
+    ],
+    transm: [
+      ['STJ', '703/11.4TBVRS-A.E1.S1', '2016-03-10', 'Tavares de Paiva', 'O devedor pode ficar a saber da cessão (art. 583.º, n.º 1) pela própria citação para a execução movida pelo cessionário; a partir daí o devedor deixa de poder invocar a ineficácia da cessão.', JT_DGSI + '1adefb93d1a034ca80257f73003bd0a1?OpenDocument']
+    ]
+  }
+};
+var JT_TRIB = { STJ: 'Supremo Tribunal de Justiça', TRL: 'Tribunal da Relação de Lisboa', TRP: 'Tribunal da Relação do Porto', TRC: 'Tribunal da Relação de Coimbra', TRG: 'Tribunal da Relação de Guimarães', TRE: 'Tribunal da Relação de Évora', TC: 'Tribunal Constitucional', STA: 'Supremo Tribunal Administrativo', TJUE: 'Tribunal de Justiça da UE' };
+function jtDe(d, t) { return (JURIS_TEMAS[d] && JURIS_TEMAS[d][t]) || []; }
+function jtData(s) { var p = s.split('-'), m = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']; return +p[2] + ' ' + m[+p[1] - 1] + ' ' + p[0]; }
+function jtSecao(d, t) {
+  var js = jtDe(d, t), L = function (x) { return typeof leiLinkify === 'function' ? leiLinkify(x) : esc(x); };
+  var h = '<section class="card gu-s gu-jt" id="gu-jt"><h2>Jurisprudência</h2>';
+  if (js.length) {
+    h += '<p class="gu-jt-i">Decisões dos tribunais portugueses sobre este tema. A síntese é do LEXDESK: leia sempre o acórdão completo antes de o citar.</p><div class="gu-jt-l">' + js.map(function (j) {
+      return '<article class="gu-jt-c"><div class="gu-jt-h"><span class="chip wine" title="' + esc(JT_TRIB[j[0]] || j[0]) + '">' + esc(j[0]) + '</span><b>Proc. ' + esc(j[1]) + '</b><span class="gu-jt-d">' + jtData(j[2]) + ' · Rel. ' + esc(j[3]) + '</span></div><p>' + L(j[4]) + '</p><div class="gu-jt-a"><a class="btn sm" href="' + esc(j[5]) + '" target="_blank" rel="noopener">Ler o acórdão ↗</a><button class="btn sm" data-a="jt-cop" data-id="' + esc((JT_TRIB[j[0]] || j[0]) + ', acórdão de ' + jtData(j[2]).replace(/\./, '') + ', proc. ' + j[1] + ', rel. ' + j[3]) + '">Copiar referência</button></div></article>';
+    }).join('') + '</div>';
+  } else h += '<p class="gu-jt-i">A seleção de jurisprudência para este tema está a ser preparada e verificada. Entretanto, pode pesquisar nas bases oficiais:</p>';
+  h += '<div class="gu-jt-p"><span>Pesquisar mais:</span><a href="https://www.dgsi.pt/" target="_blank" rel="noopener">dgsi.pt (bases do Ministério da Justiça) ↗</a><a href="https://jurisprudencia.pt/" target="_blank" rel="noopener">jurisprudencia.pt ↗</a></div></section>';
+  return h;
+}
+A['jt-cop'] = function (el) { copiar(el.dataset.id); };
+(function () {
+  var vg0 = vGuia;
+  vGuia = function () {
+    var h = vg0.apply(this, arguments), gd = S.guia || {};
+    if (!gd.d || h.indexOf('id="gu-jt"') >= 0) return h;
+    var s = jtSecao(gd.d, gd.t), k = h.indexOf('<section class="card gu-s" id="gu-q">');
+    if (k < 0) k = h.indexOf('<nav class="gu-nav">');
+    if (k < 0) return h;
+    h = h.slice(0, k) + s + h.slice(k);
+    var n = jtDe(gd.d, gd.t).length, tk = '<span class="gu-k">Neste guia</span>', q = h.indexOf(tk);
+    if (q >= 0 && n) { var e = h.indexOf('</div>', q); h = h.slice(0, e) + '<a href="#" data-a="guia-ir" data-id="gu-jt">Jurisprudência (' + n + ')</a>' + h.slice(e); }
+    return h;
+  };
+})();
 
 /* ---------- MODO NOTURNO ---------- */
 /* Gera automaticamente a versão escura de todas as regras CSS (e dos estilos em linha),
