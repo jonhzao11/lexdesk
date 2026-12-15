@@ -2985,6 +2985,39 @@ html.dark #m8-al{background:#0E1222;color:#fff}html.dark .m8a-op,html.dark .m8a-
 #m8-ov h1,#m8-ov h2,#m8-al h1{color:inherit}.m8-s h1{color:#0E1222}.m8-s.m8-capa h1{color:#fff}#m8-ov:focus{outline:none}.m8-ic{font-size:15px!important;letter-spacing:.02em}
 .m8-s.m8-capa{box-shadow:0 0 0 1px #24304A}
 @media (max-width:700px),(max-height:420px){.m8-stage{overflow:auto;align-items:flex-start}.m8-s{aspect-ratio:auto;width:96vw;font-size:13px!important;overflow:visible;min-height:54vw}.m8-cols{grid-auto-flow:row;grid-template-columns:1fr}.m8-s h1{font-size:1.7em}.m8-ctl{padding:8px 10px}.m8-b{padding:0 12px}}
+/* Docente: classificação, pódio e pontos do aluno */
+.m8-mural .m8-mi{background:#FFF4DC;color:#0E1222;border:2px solid transparent;border-radius:12px;padding:.5em .8em;font:inherit;font-size:.95em;max-width:28em;overflow-wrap:anywhere;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:.2em}.m8-mi small{font-size:.75em;font-weight:700;color:#7B1E2B}.m8-mi.on{border-color:#0F766E;background:#E3F5F2}
+.m8-rank{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55em}
+.m8-rank li{display:grid;grid-template-columns:2.2em minmax(6em,14em) 1fr 5.5em 4.5em;gap:.8em;align-items:center;background:#16233A;border-radius:14px;padding:.55em .9em;opacity:0;animation:m8Entra .5s ease forwards;animation-delay:var(--d)}
+.m8-rank li:first-child{background:#3A2C0C;box-shadow:inset 0 0 0 2px #FFB020}
+.m8-rank i{font-style:normal;font-family:var(--serif);font-weight:800;font-size:1.3em;color:#FFB020;text-align:center}
+.m8-nm{background:none;border:0;color:#fff;font:inherit;font-weight:700;font-size:1.05em;text-align:left;cursor:pointer;padding:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m8-rb{height:.7em;background:#0E1222;border-radius:5px;overflow:hidden}.m8-rb span{display:block;height:100%;width:0;background:#FFB020;border-radius:5px;animation:m8Barra 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d) + .2s)}
+.m8-rank b{text-align:right;font-size:1.1em}.m8-rank em{font-style:normal;color:#7FD1C4;font-weight:700;font-size:.9em}
+@keyframes m8Entra{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes m8Barra{to{width:var(--w)}}
+.m8-pod{position:relative;overflow:hidden}.m8-pod h1{text-align:center}
+.m8-podio{flex:1;min-height:16em;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2em;align-items:end;max-width:56em;width:100%;margin:0 auto}
+.m8-pc{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.35em;text-align:center}
+.m8-pn{font-family:var(--serif);font-size:1.5em;line-height:1.15;opacity:0;animation:m8Entra .5s ease forwards;max-width:100%;overflow-wrap:anywhere}.m8-pp{color:#C9CEDB;font-weight:700;opacity:0;animation:m8Entra .5s ease forwards}
+.m8-pb{width:100%;height:0;border-radius:14px 14px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:.6em;box-sizing:border-box;animation:m8Sobe 1s cubic-bezier(.2,.8,.2,1) forwards}
+.m8-pb span{font-family:var(--serif);font-weight:800;font-size:2.4em;color:#0E1222;opacity:0;animation:m8Entra .4s ease forwards}
+.m8-pc.p3 .m8-pb{background:#C98A5B;animation-delay:.2s}.m8-pc.p3 .m8-pb span,.m8-pc.p3 .m8-pn,.m8-pc.p3 .m8-pp{animation-delay:1.1s}
+.m8-pc.p2 .m8-pb{background:#C9CEDB;animation-delay:1.3s}.m8-pc.p2 .m8-pb span,.m8-pc.p2 .m8-pn,.m8-pc.p2 .m8-pp{animation-delay:2.2s}
+.m8-pc.p1 .m8-pb{background:#FFB020;animation-delay:2.5s}.m8-pc.p1 .m8-pb span,.m8-pc.p1 .m8-pn,.m8-pc.p1 .m8-pp{animation-delay:3.4s}.m8-pc.p1 .m8-pn{font-size:1.9em;color:#FFB020}
+@keyframes m8Sobe{to{height:var(--h)}}
+.m8-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden}.m8-conf i{position:absolute;top:-4%;width:.6em;height:1em;border-radius:2px;opacity:0;animation:m8Cai var(--d) linear infinite;animation-delay:calc(3.4s + var(--a))}
+@keyframes m8Cai{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(105vh) rotate(540deg)}}
+.m8a-pts{color:#FFB020}
+.m8a-ganho{display:flex;align-items:baseline;gap:10px;background:#E3F5F2;border-radius:14px;padding:14px 16px;animation:m8Entra .5s ease}.m8a-ganho b{font-family:var(--serif);font-size:32px;color:#0D5C55}.m8a-ganho span{font-size:15px;color:#0D5C55;font-weight:700}.m8a-ganho.zero{background:#F1F3F7}.m8a-ganho.zero b,.m8a-ganho.zero span{color:#4A5068}
+.m8a-lug{display:flex;flex-direction:column;align-items:flex-start;gap:2px;animation:m8Entra .5s ease}.m8a-lug b{font-family:var(--serif);font-size:44px;line-height:1;color:#7B1E2B}.m8a-lug span{font-size:15px;color:#4A5068}
+.m8a-top5{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}.m8a-top5 li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:15px}.m8a-top5 i{font-style:normal;font-weight:800;color:#7B1E2B;min-width:18px}.m8a-top5 span{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m8a-pod{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px 16px}.m8a-pod b{font-family:var(--serif);font-size:26px}.m8a-pod>span:last-child{font-size:15px;color:#4A5068;font-weight:700}
+.m8a-med{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:800;font-size:38px;background:#EEF1F7;color:#16233A;animation:m8Pula .9s cubic-bezier(.2,1.6,.4,1) both}
+.m8a-pod.lugar1 .m8a-med{background:#FFB020;color:#0E1222}.m8a-pod.lugar2 .m8a-med{background:#C9CEDB;color:#0E1222}.m8a-pod.lugar3 .m8a-med{background:#C98A5B;color:#0E1222}
+@keyframes m8Pula{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.m8-rank li,.m8-rb span,.m8-pb,.m8-pb span,.m8-pn,.m8-pp,.m8a-med,.m8a-ganho,.m8a-lug{animation-duration:.01s!important;animation-delay:0s!important}.m8-conf{display:none}}
+html.dark .m8a-top5 li,html.dark .m8a-pod{background:#141925;border-color:#2C3448}html.dark .m8a-ganho.zero{background:#1A1F2B}
 
 </style>
 </head>
@@ -2997,11 +3030,11 @@ html.dark #m8-al{background:#0E1222;color:#fff}html.dark .m8a-op,html.dark .m8a-
 <script src="supabase.js"></script>
 <script src="js/dados.b8819b18f8.js"></script>
 <script src="js/minutas.3ca063b8e3.js"></script>
-<script src="js/app.d28486a40e.js"></script>
+<script src="js/app.46575c69ed.js"></script>
 <script>/* A matéria explicada (o maior bloco) carrega depois de o site aparecer */(function(){var s=document.createElement("script");s.src="js/guias.98845265b3.js";s.async=true;s.onerror=function(){setTimeout(function(){var t=document.createElement("script");t.src="js/guias.98845265b3.js";t.async=true;document.body.appendChild(t);},3000)};document.body.appendChild(s);})();</script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='9c75083d4766';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='3d6cb6829188';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>

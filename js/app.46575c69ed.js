@@ -7668,6 +7668,8 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-docente2', data: '2026-12-15', tit: 'Jogos da aula com classificação e pódio', txt: 'Nos jogos do Modo Aula, cada aluno entra com um nome de jogo e ganha pontos: mais pontos por acertar depressa. Depois de cada pergunta, o ecrã da sala mostra a classificação e, no fim, um pódio animado. Na hipótese em atos, o docente pode dar pontos às melhores respostas do mural. Os nomes e os pontos só existem durante a aula.' },
+  { id: 'n-docente1', data: '2026-12-15', tit: 'Docentes: apresentações e jogos para a aula', txt: 'O painel do docente adapta-se às disciplinas que leciona. Cada tema tem uma apresentação feita a partir da matéria do LEXDESK, para projetar ou descarregar em PowerPoint, e pode ser alterada. Há ainda quiz, debate de doutrina, «Qual é o artigo?», verdadeiro ou falso, ordenar as fases e hipótese em atos: os alunos entram pelo telemóvel com um código, sem conta, e as respostas são anónimas.' },
   { id: 'n-mestrado7', data: '2026-12-15', tit: 'Dissertação: progresso a partir da tese e lembrete semanal', txt: 'Ao carregar a tese, as palavras de cada capítulo passam a ser contadas no próprio ficheiro e o painel mostra quando foi a última versão. Cada nova versão mostra o que mudou: palavras por capítulo, secções novas, notas, acórdãos e artigos. Escolha também um dia da semana para o lembrete e acrescente-o ao seu calendário.' },
   { id: 'n-mestrado6', data: '2026-12-15', tit: 'Verificar a tese: PDF e Word antigo com verificação completa', txt: 'A verificação da tese aceita agora ficheiros Word .docx e .doc e PDF, com as mesmas verificações nos três formatos: margens, letra, tamanho, espaçamento, numeração das páginas, notas de rodapé, citações, acórdãos, artigos de lei e grafia. No PDF, as medidas são calculadas a partir da posição do texto nas páginas.' },
   { id: 'n-mestrado5', data: '2026-12-14', tit: 'Mestrado: verificação mais fina e evolução da tese', txt: 'A verificação da tese passa a detetar remissões como «ob. cit.» usadas antes da citação completa, títulos com a numeração saltada ou repetida e referências a diplomas já revogados. Cada verificação fica registada: veja a evolução dos pontos a corrigir e o que foi resolvido desde a versão anterior.' },
@@ -9208,6 +9210,551 @@ A['m7-ics'] = function () {
   var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'lembrete-tese-lexdesk.ics'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
   toast('Abra o ficheiro para o acrescentar ao calendário.');
 };
+
+/* ===== LEXDESK — Docente: disciplinas lecionadas, apresentações (projetar e PowerPoint)
+   e atividades ao vivo com a turma (quiz, debate de doutrina, qual é o artigo, verdadeiro ou falso,
+   ordenar as fases, hipótese em atos). Os alunos entram com um código, sem conta e sem nome;
+   as respostas são anónimas e só existem durante a atividade. ===== */
+
+var M8_LIB = { pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js', qr: 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js' };
+function m8Cfg() { return Store.get('docente_cfg') || { id: 'docente_cfg', kind: 'meta', discs: [] }; }
+function m8Discs() {
+  return Object.keys(DISC).filter(function (d) { return (TEMAS[d] || []).some(function (t) { return guiasDe(d)[t[0]]; }); })
+    .sort(function (a, b) { return DISC[a].nome.localeCompare(DISC[b].nome, 'pt'); });
+}
+function m8Temas(d) { var G = guiasDe(d); return (TEMAS[d] || []).filter(function (t) { return G[t[0]]; }); }
+function m8TemaNome(d, t) { var x = (TEMAS[d] || []).filter(function (y) { return y[0] === t; })[0]; return x ? x[1] : t; }
+function m8Baralhar(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function m8Curto(t, n) {
+  t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t;
+  var c = t.slice(0, n), k = Math.max(c.lastIndexOf('. '), c.lastIndexOf('; '), c.lastIndexOf('): '));
+  if (k > n * 0.5) return c.slice(0, k + 1).replace(/[;:]$/, '.');
+  c = c.replace(/\s+\S*$/, '');
+  while ((c.match(/\(/g) || []).length > (c.match(/\)/g) || []).length) { var p = c.lastIndexOf('('); if (p < 0) break; c = c.slice(0, p).trim(); }
+  return c.replace(/[,;:\s]+$/, '') + '…';
+}
+
+/* ---------- apresentações a partir dos guias ---------- */
+function m8Doutrinas(d, t) {
+  if (typeof DOUTRINA === 'undefined') return [];
+  return DOUTRINA.filter(function (x) { return (x.d === d && (!t || x.t === t)) || (x.em || []).some(function (e) { return e[0] === d && (!t || e[1] === t); }); });
+}
+function m8Perguntas(d, t) { return QUESTOES.filter(function (q) { return q.d === d && (!t || q.t === t) && q.o && q.o.length >= 2; }); }
+function m8Slides(d, t) {
+  var g = guiasDe(d)[t]; if (!g) return [];
+  var nome = DISC[d].nome, tema = m8TemaNome(d, t), S0 = [], grupo = function (l, n) { var r = []; for (var i = 0; i < l.length; i += n) r.push(l.slice(i, i + n)); return r; };
+  S0.push({ k: 'capa', tipo: 'capa', sup: nome, tit: tema, txt: m8Curto(g.sub || '', 240) });
+  if (g.ideia) S0.push({ k: 'ideia', tipo: 'texto', sup: 'A ideia central', tit: tema, txt: m8Curto(g.ideia, 520) });
+  grupo((g.conceitos || []).slice(0, 6), 3).forEach(function (l, i, a) { S0.push({ k: 'conc' + i, tipo: 'itens', sup: 'Conceitos' + (a.length > 1 ? ' · ' + (i + 1) + '/' + a.length : ''), tit: 'Conceitos-chave', itens: l.map(function (x) { return [x[0], m8Curto(x[1], 280)]; }) }); });
+  grupo((g.regime || []).slice(0, 6), 3).forEach(function (l, i, a) { S0.push({ k: 'reg' + i, tipo: 'itens', sup: 'Regime' + (a.length > 1 ? ' · ' + (i + 1) + '/' + a.length : ''), tit: 'O regime', itens: l.map(function (x) { return [x[0], m8Curto(x[1], 280)]; }) }); });
+  var e = g.esquema;
+  if (e && e.tipo === 'passos') S0.push({ k: 'esq', tipo: 'passos', sup: 'Esquema', tit: 'Passo a passo', itens: e.itens.slice(0, 7).map(function (x) { return [x[0], m8Curto(x[1] || '', 110)]; }), act: e.itens.length >= 3 ? { tipo: 'ordenar', d: d, t: t } : null });
+  else if (e && e.tipo === 'tabela') S0.push({ k: 'esq', tipo: 'tabela', sup: 'Esquema', tit: 'Em quadro', cab: e.cab, linhas: e.linhas.slice(0, 7).map(function (l) { return l.map(function (c) { return m8Curto(c, 90); }); }) });
+  else if (e && e.itens) S0.push({ k: 'esq', tipo: 'itens', sup: 'Esquema', tit: 'Em síntese', itens: e.itens.slice(0, 5).map(function (x) { return [x[0], m8Curto(x[1] || '', 160)]; }) });
+  m8Doutrinas(d, t).slice(0, 2).forEach(function (x, i) { S0.push({ k: 'dout' + i, tipo: 'debate', sup: 'Debate de doutrina', tit: x.q, itens: x.pos.map(function (p) { return [p.tese, m8Curto(p.txt, 200), autoresPT(p.aut || []).join(' · ')]; }), act: { tipo: 'debate', id: x.id } }); });
+  if (g.exemplo && g.exemplo.length) {
+    S0.push({ k: 'caso', tipo: 'texto', sup: 'Caso prático', tit: 'Para resolver na aula', txt: m8Curto(g.exemplo[0], 600) });
+    S0.push({ k: 'res', tipo: 'lista', sup: 'Caso prático', tit: 'Resolução', itens: g.exemplo.slice(1, 5).map(function (x) { return m8Curto(x, 260); }) });
+  }
+  if (g.erros && g.erros.length) S0.push({ k: 'erros', tipo: 'lista', sup: 'Atenção', tit: 'Erros frequentes', itens: g.erros.slice(0, 4).map(function (x) { return m8Curto(x, 220); }) });
+  if (m8Perguntas(d, t).length) S0.push({ k: 'quiz', tipo: 'atividade', sup: 'Pergunta à turma', tit: 'Quiz sobre ' + tema, txt: 'Os alunos respondem no telemóvel. As respostas são anónimas.', act: { tipo: 'quiz', d: d, t: t } });
+  if (g.artigos && g.artigos.length) S0.push({ k: 'arts', tipo: 'artigos', sup: 'Para estudar', tit: 'Artigos essenciais', itens: g.artigos.slice(0, 12) });
+  return S0;
+}
+function m8Apres(d, t) {
+  var base = m8Slides(d, t), o = Store.get('apres_' + d + '_' + t) || {}, ed = o.ed || {}, oc = o.oc || {};
+  return base.map(function (s) { var x = ed[s.k]; s = clone(s); if (x) { if (x.tit != null) s.tit = x.tit; if (x.txt != null) s.txt = x.txt; if (x.itens) s.itens = x.itens; s.notas = x.notas || ''; } s.oculto = !!oc[s.k]; return s; })
+    .concat((o.extra || []).map(function (x) { return { k: x.k, tipo: 'texto', sup: 'Diapositivo próprio', tit: x.tit, txt: x.txt, notas: x.notas || '', proprio: true, oculto: !!oc[x.k] }; }));
+}
+
+/* ---------- desenho de um diapositivo (projeção) ---------- */
+function m8L(t) { return typeof leiLinkify === 'function' ? leiLinkify(t) : esc(t); }
+function m8SlideHtml(s, i, n) {
+  var h = '<div class="m8-s m8-' + s.tipo + '"><div class="m8-sh"><span>' + esc(s.sup || '') + '</span><span>' + (i + 1) + ' / ' + n + '</span></div>';
+  if (s.tipo === 'capa') return h + '<div class="m8-capa"><h1>' + esc(s.tit) + '</h1>' + (s.txt ? '<p>' + esc(s.txt) + '</p>' : '') + '</div></div>';
+  h += '<h1>' + esc(s.tit) + '</h1><div class="m8-sb">';
+  if (s.tipo === 'texto' || s.tipo === 'atividade') h += '<p class="m8-txt">' + esc(s.txt || '') + '</p>';
+  else if (s.tipo === 'itens') h += '<div class="m8-cols">' + s.itens.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>';
+  else if (s.tipo === 'debate') h += '<div class="m8-cols">' + s.itens.map(function (x, k) { return '<div><i>' + 'ABCD'.charAt(k) + '</i><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span>' + (x[2] && S.m8Aut ? '<em>' + esc(x[2]) + '</em>' : '') + '</div>'; }).join('') + '</div>';
+  else if (s.tipo === 'passos') h += '<ol class="m8-passos">' + s.itens.map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + (x[1] ? '<span>' + esc(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ol>';
+  else if (s.tipo === 'tabela') h += '<table class="m8-tab"><thead><tr>' + s.cab.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + s.linhas.map(function (l) { return '<tr>' + l.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  else if (s.tipo === 'lista') h += '<ul class="m8-lista">' + s.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  else if (s.tipo === 'artigos') h += '<div class="m8-arts">' + s.itens.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+  return h + '</div></div>';
+}
+/* ajusta o tamanho da letra para o conteúdo caber no diapositivo */
+function m8Ajustar() {
+  var s = document.querySelector('#m8-ov .m8-s'); if (!s) return;
+  if (innerWidth <= 700 || innerHeight <= 420) { s.style.setProperty('--k', 1); return; }
+  var esc_ = 1; s.style.setProperty('--k', 1);
+  for (var g = 0; g < 10 && s.scrollHeight > s.clientHeight + 2; g++) { esc_ *= 0.9; s.style.setProperty('--k', esc_); }
+}
+
+/* ---------- canal da turma (sem registo: mensagens em tempo real) ---------- */
+function m8Canal(code, onMsg) {
+  var vistos = {}, t = {}, rec = function (m) { if (!m || !m.mid || vistos[m.mid]) return; vistos[m.mid] = 1; onMsg(m); };
+  var bc = null; try { bc = new BroadcastChannel('lexdesk-turma-' + code); bc.onmessage = function (e) { rec(e.data); }; } catch (e) { bc = null; }
+  var ch = null; try { if (typeof SB !== 'undefined' && SB && SB.channel) { ch = SB.channel('turma-' + code, { config: { broadcast: { self: false } } }); ch.on('broadcast', { event: 'm' }, function (p) { rec(p && p.payload); }); ch.subscribe(); } } catch (e) { ch = null; }
+  t.send = function (m) { m.mid = m.mid || uid('mm'); vistos[m.mid] = 1; if (bc) try { bc.postMessage(m); } catch (e) { } if (ch && ch.send) try { ch.send({ type: 'broadcast', event: 'm', payload: m }); } catch (e) { } };
+  t.fechar = function () { try { if (bc) bc.close(); } catch (e) { } try { if (ch && SB.removeChannel) SB.removeChannel(ch); } catch (e) { } };
+  return t;
+}
+function m8Codigo() { var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', N = '23456789', c = ''; for (var i = 0; i < 4; i++) c += L.charAt(Math.floor(Math.random() * L.length)); return c + '-' + N.charAt(Math.floor(Math.random() * N.length)) + N.charAt(Math.floor(Math.random() * N.length)); }
+function m8Link(code) { return location.origin + location.pathname + '#turma=' + code; }
+function m8NomeLimpo(n) { return String(n || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); }
+function m8Sessao() {
+  if (S.m8S) return S.m8S;
+  var s = S.m8S = { code: m8Codigo(), alunos: {}, nomes: {}, act: null };
+  s.canal = m8Canal(s.code, function (m) {
+    if (m.de !== 'aluno' || !m.sid) return;
+    var al = s.alunos[m.sid] || (s.alunos[m.sid] = { t: 0, nome: '', n: Object.keys(s.alunos).length + 1 });
+    al.t = Date.now(); if (m.nome) al.nome = m8NomeLimpo(m.nome);
+    if (m.k === 'ola') { m8Enviar(); var el = document.getElementById('m8-lig'); if (el) el.textContent = m8LigTxt(); }
+    else if (m.k === 'resp' && s.act && m.chave === m8Chave(s.act) && s.act.fase === 'resp' && !(m.sid in s.act.resp)) { s.act.resp[m.sid] = m.v; s.act.tempos[m.sid] = Date.now() - (s.act.t0 || Date.now()); m8PintarDepressa(); }
+  });
+  s.iv = setInterval(function () { m8Enviar(); var el = document.getElementById('m8-lig'); if (el) el.textContent = m8LigTxt(); }, 4000);
+  return s;
+}
+function m8NomeDe(sid) { var s = S.m8S; if (!s) return 'Aluno'; var al = s.alunos[sid] || {}; return s.nomes[sid] || al.nome || 'Aluno ' + (al.n || ''); }
+function m8Ligados() { var s = S.m8S; if (!s) return 0; var n = 0, ag = Date.now(); Object.keys(s.alunos).forEach(function (k) { if (ag - s.alunos[k].t < 45000) n++; }); return n; }
+function m8LigTxt() { var n = m8Ligados(); return n + (n === 1 ? ' aluno ligado' : ' alunos ligados'); }
+function m8Fechar() { var s = S.m8S; if (!s) return; clearInterval(s.iv); s.canal.send({ de: 'prof', k: 'fim' }); s.canal.fechar(); S.m8S = null; }
+function m8Chave(a) { return a.id + ':' + a.i + ':' + (a.ronda || 1); }
+var m8PT = null; function m8PintarDepressa() { clearTimeout(m8PT); m8PT = setTimeout(m8Pintar, 120); }
+
+/* ---------- atividades ---------- */
+function m8NovaAtividade(cfg) {
+  var d = cfg.d, t = cfg.t, a = { id: uid('at'), tipo: cfg.tipo, d: d, t: t, i: 0, fase: 'resp', resp: {}, ronda: 1, hist: {} };
+  if (cfg.tipo === 'quiz' || cfg.tipo === 'vf') {
+    var qs = cfg.qs || m8Baralhar(m8Perguntas(d, t).length >= 3 ? m8Perguntas(d, t) : m8Perguntas(d)).slice(0, cfg.n || 5);
+    if (!qs.length) return null;
+    a.itens = qs.map(function (q) {
+      var ops = q.o.map(function (o, k) { return { t: o, c: k === q.a }; });
+      if (cfg.tipo === 'vf') { var certo = Math.random() < 0.5, op = certo ? ops.filter(function (o) { return o.c; })[0] : m8Baralhar(ops.filter(function (o) { return !o.c; }))[0]; return { q: q.q, prop: op.t, ops: [{ t: 'Verdadeiro', c: certo }, { t: 'Falso', c: !certo }], e: q.e || '' }; }
+      return { q: q.q, ops: m8Baralhar(ops), e: q.e || '' };
+    });
+    a.titulo = cfg.tipo === 'vf' ? 'Verdadeiro ou falso' : 'Quiz';
+  } else if (cfg.tipo === 'debate') {
+    var x = (typeof DOUTRINA !== 'undefined' ? DOUTRINA : []).filter(function (y) { return y.id === cfg.id; })[0] || m8Doutrinas(d, t)[0] || m8Doutrinas(d)[0];
+    if (!x) return null;
+    a.titulo = 'Debate de doutrina'; a.itens = [{ q: x.q, ops: x.pos.map(function (p) { return { t: p.tese, txt: p.txt, aut: autoresPT(p.aut || []).join(' · ') }; }), nota: x.nota || '' }];
+  } else if (cfg.tipo === 'ordenar') {
+    var temas = t ? [t] : m8Baralhar(m8Temas(d).map(function (y) { return y[0]; }));
+    var tt = temas.filter(function (y) { var e = guiasDe(d)[y].esquema; return e && e.tipo === 'passos' && e.itens.length >= 3; })[0];
+    if (!tt) return null;
+    var ps = guiasDe(d)[tt].esquema.itens.slice(0, 6).map(function (y) { return y[0]; });
+    a.titulo = 'Ordenar as fases'; a.itens = [{ q: 'Ponha por ordem: ' + m8TemaNome(d, tt), certo: ps, ops: m8Baralhar(ps.map(function (p, k) { return { t: p, k: k }; })) }];
+  } else if (cfg.tipo === 'atos') {
+    var gs = Object.keys(typeof GERADORES !== 'undefined' ? GERADORES : {}).filter(function (k) { return GERADORES[k].d === d; });
+    if (!gs.length) return null;
+    var cso = GERADORES[gs[Math.floor(Math.random() * gs.length)]].fazer(Math.random);
+    if (!cso || !cso.atos) return null;
+    a.titulo = 'Hipótese em atos'; a.caso = cso.tit; a.itens = cso.atos.map(function (x, k) { return { q: 'Ato ' + (k + 1), txt: x.txt, perg: x.perg || [], res: x.res || '' }; }); a.livre = true;
+  } else if (cfg.tipo === 'artigo') {
+    a.titulo = 'Qual é o artigo?'; a.itens = cfg.itens;
+  }
+  return a;
+}
+/* «Qual é o artigo?»: vai buscar o texto dos artigos do tema à base de legislação */
+function m8PrepArtigos(d, t) {
+  var ls = []; (t ? [t] : m8Temas(d).map(function (y) { return y[0]; })).forEach(function (x) { (guiasDe(d)[x].artigos || []).forEach(function (a) { if (ls.indexOf(a) < 0) ls.push(a); }); });
+  var parse = function (s) { var m = /art\.\s*(\d+)\.?\s?º(?:-([A-Z]))?\s+d[oa]\s+(.+)$/i.exec(s); if (!m) return null; var dip = leiSigDip(m[3].replace(/\s*\(.*$/, '').trim()); return dip ? { lab: s, dip: dip, num: m[1] + (m[2] ? '-' + m[2] : ''), sig: m[3].trim() } : null; };
+  var cand = m8Baralhar(ls.map(parse).filter(Boolean));
+  if (cand.length < 4) return Promise.reject(new Error('Este tema não tem artigos suficientes para o jogo.'));
+  var escolhidos = cand.slice(0, Math.min(6, cand.length));
+  return Promise.all(escolhidos.map(function (c) { return leiArt(c.dip, c.num).then(function (x) { return x && x.texto ? { c: c, txt: x.texto } : null; }, function () { return null; }); })).then(function (r) {
+    var ok = r.filter(Boolean).filter(function (x) { return x.txt.length > 40; }).slice(0, 3);
+    if (!ok.length) throw new Error('Não foi possível obter o texto dos artigos. Verifique a ligação à Internet.');
+    return ok.map(function (x) {
+      var p = x.txt.split(/\n(?=\d+\s*[-–.])/)[0].replace(/^\d+\s*[-–.]\s*/, '');
+      var outros = m8Baralhar(cand.filter(function (c) { return c.lab !== x.c.lab; })).slice(0, 3);
+      return { q: '«' + m8Curto(p, 420) + '»', ops: m8Baralhar([{ t: x.c.lab, c: true }].concat(outros.map(function (o) { return { t: o.lab, c: false }; }))), e: 'Texto do ' + x.c.lab + '.' };
+    });
+  });
+}
+/* o que os alunos veem */
+function m8Pontuar(a) {
+  var it = a.itens[a.i], g = {};
+  Object.keys(a.resp).forEach(function (sid) {
+    var v = a.resp[sid], p = 0, t = a.tempos[sid] || 30000, rap = Math.max(0, 1 - Math.min(t, 30000) / 30000);
+    if (a.tipo === 'quiz' || a.tipo === 'vf' || a.tipo === 'artigo') { if (typeof v === 'number' && it.ops[v] && it.ops[v].c) p = Math.round(500 + 500 * rap); }
+    else if (a.tipo === 'ordenar') { if (Array.isArray(v)) { var ok = 0; v.forEach(function (x, k) { if (it.certo[k] === x) ok++; }); p = ok ? Math.round(1000 * ok / it.certo.length * (0.7 + 0.3 * rap)) : 0; } }
+    else if (a.tipo === 'debate') p = 100;
+    else if (a.tipo === 'atos') p = 100;
+    var e = a.estrelas[m8Chave(a)] || {}; g[sid] = p + (e[sid] ? 300 : 0); a.pts[sid] = (a.pts[sid] || 0) + p;
+  });
+  a.ganhos = g;
+}
+function m8Rank(a) {
+  var ids = Object.keys(a.pts);
+  var r = ids.map(function (sid) { return { sid: sid, nome: m8NomeDe(sid), p: a.pts[sid] || 0 }; }).sort(function (x, y) { return y.p - x.p || x.nome.localeCompare(y.nome, 'pt'); });
+  r.forEach(function (x, k) { x.pos = k && r[k - 1].p === x.p ? r[k - 1].pos : k + 1; });
+  return r;
+}
+function m8Pub(a) {
+  if (!a) return null;
+  var it = a.itens[a.i], p = { id: a.id, tipo: a.tipo, titulo: a.titulo, chave: m8Chave(a), fase: a.fase, i: a.i, n: a.itens.length, ronda: a.ronda };
+  if (a.tipo === 'atos') { p.q = it.q; p.txt = it.txt; p.perg = it.perg; p.caso = a.caso; }
+  else if (a.tipo === 'ordenar') { p.q = it.q; p.ops = it.ops.map(function (o) { return o.t; }); }
+  else { p.q = it.q; p.prop = it.prop || ''; p.ops = it.ops.map(function (o) { return o.t; }); }
+  if (a.fase !== 'resp' && a.tipo !== 'debate' && a.tipo !== 'atos') p.certa = a.tipo === 'ordenar' ? it.certo : it.ops.map(function (o, k) { return o.c ? k : -1; }).filter(function (k) { return k >= 0; });
+  if (a.fase !== 'resp') { var r = m8Rank(a); p.eu = {}; r.forEach(function (x) { p.eu[x.sid] = [x.p, x.pos, a.ganhos[x.sid] || 0]; }); p.total = r.length; p.top = r.slice(0, a.fase === 'podio' ? 3 : 5).map(function (x) { return { n: x.nome, p: x.p, pos: x.pos }; }); }
+  return p;
+}
+function m8Enviar() { var s = S.m8S; if (!s) return; s.canal.send({ de: 'prof', k: 'estado', act: m8Pub(s.act) }); }
+
+/* ---------- ecrã projetado ---------- */
+function m8Abrir(p) {
+  S.m8P = p; var ov = document.getElementById('m8-ov');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'm8-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Projeção para a turma'); document.body.appendChild(ov); }
+  try { if (document.documentElement.requestFullscreen && !document.fullscreenElement && !S.m8SemFS) document.documentElement.requestFullscreen().catch(function () { }); } catch (e) { }
+  m8Sessao(); m8Pintar(); m8Enviar();
+  try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); ov.setAttribute('tabindex', '-1'); ov.focus({ preventScroll: true }); } catch (e) { }
+}
+function m8Sair() {
+  var ov = document.getElementById('m8-ov'); if (ov) ov.remove();
+  S.m8P = null; m8Fechar(); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
+}
+function m8QR(code) {
+  var el = document.getElementById('m8-qr'); if (!el) return;
+  exrScript(M8_LIB.qr).then(function () { try { var q = qrcode(0, 'M'); q.addData(m8Link(code)); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); el.querySelector('svg').setAttribute('aria-label', 'QR code para entrar na aula'); el.querySelector('svg').setAttribute('role', 'img'); } catch (e) { } }, function () { });
+}
+function m8Barra(s) {
+  return '<div class="m8-bar"><div class="m8-ent"><div id="m8-qr" class="m8-qr"></div><div><span>Leia o QR code ou abra <b>' + esc(location.host + location.pathname.replace(/index\.html$/, '')) + '#turma</b> e escreva o código</span><b class="m8-cod">' + esc(s.code) + '</b><span id="m8-lig">' + m8LigTxt() + '</span></div></div>';
+}
+function m8Pintar() {
+  var ov = document.getElementById('m8-ov'); if (!ov || !S.m8P) return;
+  var P = S.m8P, s = m8Sessao(), a = s.act, h = '';
+  if (a) h = m8ActHtml(a);
+  else {
+    var vis = P.slides.filter(function (x) { return !x.oculto; }), i = Math.max(0, Math.min(P.i || 0, vis.length - 1)), sl = vis[i];
+    if (!sl) { ov.innerHTML = '<div class="m8-stage"></div><div class="m8-ctl">' + m8Barra(s) + '<div class="m8-bt"><button class="m8-b" data-a="m8-sair">Sair</button></div></div></div>'; m8QR(s.code); return; }
+    h = '<div class="m8-stage">' + m8SlideHtml(sl, i, vis.length) + '</div>' +
+      '<div class="m8-ctl">' + m8Barra(s) + '<div class="m8-bt"><button class="m8-b" data-a="m8-ant" ' + (i ? '' : 'disabled') + '>Anterior</button><button class="m8-b" data-a="m8-seg" ' + (i < vis.length - 1 ? '' : 'disabled') + '>Seguinte</button>' +
+      (sl.act ? '<button class="m8-b ouro" data-a="m8-lancar-sl">' + (sl.act.tipo === 'debate' ? 'Lançar o debate' : sl.act.tipo === 'ordenar' ? 'Lançar: ordenar as fases' : 'Lançar o quiz') + '</button>' : '') +
+      (sl.tipo === 'debate' ? '<button class="m8-b" data-a="m8-aut">' + (S.m8Aut ? 'Esconder autores' : 'Mostrar autores') + '</button>' : '') +
+      '<button class="m8-b" data-a="m8-sair">Sair</button></div></div></div>';
+  }
+  ov.innerHTML = h; m8QR(s.code); if (!a) setTimeout(m8Ajustar, 0);
+}
+function m8Contagem(a) {
+  var it = a.itens[a.i], r = a.resp, n = Object.keys(r).length, c = it.ops ? it.ops.map(function () { return 0; }) : [];
+  Object.keys(r).forEach(function (k) { var v = r[k]; if (typeof v === 'number' && c[v] != null) c[v]++; });
+  return { n: n, c: c };
+}
+function m8RankHtml(a) {
+  var r = m8Rank(a), max = Math.max(1, r.length ? r[0].p : 1);
+  return '<div class="m8-act m8-rk"><div class="m8-sh"><span>' + esc(a.titulo) + ' · classificação</span><span>' + r.length + (r.length === 1 ? ' jogador' : ' jogadores') + '</span></div><h1>Classificação</h1>' +
+    (r.length ? '<ol class="m8-rank">' + r.slice(0, 8).map(function (x, k) { var g = a.ganhos[x.sid] || 0; return '<li style="--d:' + (k * 0.08) + 's"><i>' + x.pos + '</i><button class="m8-nm" data-a="m8-renomear" data-id="' + esc(x.sid) + '" title="Substituir este nome">' + esc(x.nome) + '</button><div class="m8-rb"><span style="--w:' + (x.p > 0 ? Math.max(4, Math.round(100 * x.p / max)) : 0) + '%"></span></div><b>' + x.p.toLocaleString('pt-PT') + '</b>' + (g ? '<em>+' + g + '</em>' : '<em></em>') + '</li>'; }).join('') + '</ol>' : '<p class="m8-nota">Ainda ninguém pontuou.</p>') + '</div>';
+}
+function m8PodioHtml(a) {
+  var r = m8Rank(a), lug = [r[1], r[0], r[2]], alt = ['62%', '82%', '46%'], cls = ['p2', 'p1', 'p3'], pos = [2, 1, 3], conf = '';
+  for (var i = 0; i < 36; i++) conf += '<i style="left:' + Math.round(Math.random() * 100) + '%;--d:' + (1.6 + Math.random() * 1.8).toFixed(2) + 's;--a:' + (Math.random() * 2).toFixed(2) + 's;background:' + ['#FFB020', '#7FD1C4', '#E8798A', '#fff'][i % 4] + '"></i>';
+  return '<div class="m8-act m8-pod"><div class="m8-conf" aria-hidden="true">' + conf + '</div><div class="m8-sh"><span>' + esc(a.titulo) + ' · pódio</span><span>' + r.length + (r.length === 1 ? ' jogador' : ' jogadores') + '</span></div><h1>Pódio</h1><div class="m8-podio">' +
+    lug.map(function (x, k) { return '<div class="m8-pc ' + cls[k] + '">' + (x ? '<b class="m8-pn">' + esc(x.nome) + '</b><span class="m8-pp">' + x.p.toLocaleString('pt-PT') + ' pontos</span>' : '<b class="m8-pn">—</b>') + '<div class="m8-pb" style="--h:' + alt[k] + '"><span>' + pos[k] + '.º</span></div></div>'; }).join('') + '</div>' +
+    (r.length > 3 ? '<p class="m8-nota">Seguem-se: ' + r.slice(3, 8).map(function (x, k) { return (k + 4) + '.º ' + esc(x.nome); }).join(' · ') + '</p>' : '') + '</div>';
+}
+function m8BotoesAct(a) {
+  var bt = '', ult = a.i >= a.itens.length - 1, fimDeb = a.tipo !== 'debate' || a.ronda === 2;
+  if (a.fase === 'resp') bt += '<button class="m8-b ouro" data-a="m8-rev">' + (a.tipo === 'debate' ? 'Fechar a votação' : a.tipo === 'atos' ? 'Mostrar a resolução' : 'Mostrar a resposta') + '</button>';
+  else if (a.fase === 'rev') {
+    if (a.tipo === 'debate' && a.ronda === 1) bt += '<button class="m8-b ouro" data-a="m8-ronda2">Abrir a 2.ª votação</button>';
+    bt += '<button class="m8-b' + (a.tipo === 'debate' && a.ronda === 1 ? '' : ' ouro') + '" data-a="m8-rank">Classificação</button>';
+  } else if (a.fase === 'rank') {
+    if (!ult) bt += '<button class="m8-b ouro" data-a="m8-prox">' + (a.tipo === 'atos' ? 'Ato seguinte' : 'Pergunta seguinte') + '</button>';
+    else if (fimDeb) bt += '<button class="m8-b ouro" data-a="m8-podio">Ver o pódio</button>';
+    else bt += '<button class="m8-b ouro" data-a="m8-ronda2">Abrir a 2.ª votação</button>';
+  }
+  if (a.fase === 'rev' && ult && fimDeb) bt += '<button class="m8-b" data-a="m8-podio">Ver o pódio</button>';
+  if (a.tipo === 'debate' && (a.fase === 'resp' || a.fase === 'rev')) bt += '<button class="m8-b" data-a="m8-aut">' + (S.m8Aut ? 'Esconder autores' : 'Mostrar autores') + '</button>';
+  if (a.tipo === 'atos' && (a.fase === 'resp' || a.fase === 'rev')) bt += '<button class="m8-b" data-a="m8-mural">' + (S.m8Mural === false ? 'Mostrar o mural' : 'Esconder o mural') + '</button>';
+  bt += '<button class="m8-b" data-a="m8-fim-act">' + (S.m8P && S.m8P.slides && S.m8P.slides.length ? 'Voltar à apresentação' : 'Terminar') + '</button>';
+  return bt;
+}
+function m8ActHtml(a) {
+  if (a.fase === 'rank' || a.fase === 'podio') return (a.fase === 'rank' ? m8RankHtml(a) : m8PodioHtml(a)) + '<div class="m8-ctl">' + m8Barra(S.m8S) + '<div class="m8-bt">' + m8BotoesAct(a) + '</div></div></div>';
+  var s = S.m8S, it = a.itens[a.i], ct = m8Contagem(a), rev = a.fase === 'rev', h = '<div class="m8-act"><div class="m8-sh"><span>' + esc(a.titulo) + (a.n > 1 || a.itens.length > 1 ? ' · ' + (a.i + 1) + ' de ' + a.itens.length : '') + (a.tipo === 'debate' ? ' · ' + a.ronda + '.ª votação' : '') + '</span><span>' + ct.n + (ct.n === 1 ? ' resposta' : ' respostas') + '</span></div>';
+  if (a.tipo === 'atos') {
+    h += (a.i === 0 ? '<p class="m8-caso">' + esc(a.caso) + '</p>' : '') + '<p class="m8-atxt">' + esc(it.txt) + '</p><ol class="m8-perg">' + it.perg.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>';
+    var resp = Object.keys(a.resp).filter(function (k) { return typeof a.resp[k] === 'string' && a.resp[k].trim(); }), est = a.estrelas[m8Chave(a)] || {};
+    h += S.m8Mural === false ? '<p class="m8-nota">' + resp.length + ' respostas recebidas (mural escondido).</p>' : '<div class="m8-mural">' + resp.slice(-18).map(function (k) { return '<button class="m8-mi' + (est[k] ? ' on' : '') + '" data-a="m8-estrela" data-id="' + esc(k) + '" title="' + (est[k] ? 'Retirar os 300 pontos' : 'Dar 300 pontos a esta resposta') + '"><small>' + esc(m8NomeDe(k)) + (est[k] ? ' · +300' : '') + '</small>' + esc(a.resp[k]) + '</button>'; }).join('') + '</div>' + (resp.length ? '<p class="m8-nota">Toque numa resposta para lhe dar 300 pontos.</p>' : '');
+    if (rev) h += '<div class="m8-res"><b>Resolução</b><span>' + m8L(it.res) + '</span></div>';
+  } else if (a.tipo === 'ordenar') {
+    var certos = 0; Object.keys(a.resp).forEach(function (k) { var v = a.resp[k]; if (Array.isArray(v) && v.join('|') === it.certo.join('|')) certos++; });
+    h += '<h1>' + esc(it.q) + '</h1>' + (rev ? '<ol class="m8-ord ok">' + it.certo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="m8-nota">' + (ct.n ? Math.round(100 * certos / ct.n) + '% puseram tudo pela ordem certa.' : 'Sem respostas.') + '</p>' : '<div class="m8-ord">' + it.ops.map(function (o) { return '<span>' + esc(o.t) + '</span>'; }).join('') + '</div>');
+  } else {
+    h += '<h1 class="' + (a.tipo === 'artigo' ? 'm8-lei' : '') + '">' + esc(it.q) + '</h1>' + (it.prop ? '<p class="m8-prop">Resposta proposta: <b>' + esc(it.prop) + '</b></p>' : '');
+    var tot = Math.max(1, ct.n), ant = a.tipo === 'debate' && a.hist[1] ? a.hist[1] : null;
+    h += '<div class="m8-ops' + (it.ops.length === 2 ? ' dois' : '') + '">' + it.ops.map(function (o, k) {
+      var pc = Math.round(100 * ct.c[k] / tot), certo = rev && o.c, mostra = rev || a.tipo === 'debate' && a.fase === 'rev';
+      return '<div class="m8-op' + (certo ? ' certa' : rev && a.tipo !== 'debate' ? ' errada' : '') + '"><i>' + 'ABCDEF'.charAt(k) + '</i><div><b>' + esc(o.t) + '</b>' + (o.txt ? '<span>' + esc(o.txt) + '</span>' : '') + (o.aut && S.m8Aut ? '<em>' + esc(o.aut) + '</em>' : '') +
+        (mostra ? '<div class="m8-barr"><i style="width:' + pc + '%"></i></div><small>' + pc + '%' + (ant ? ' · antes ' + Math.round(100 * ant[k] / Math.max(1, ant.reduce(function (x, y) { return x + y; }, 0))) + '%' : '') + '</small>' : '') + '</div></div>';
+    }).join('') + '</div>';
+    if (rev && it.e) h += '<div class="m8-res"><b>Explicação</b><span>' + m8L(it.e) + '</span></div>';
+    if (a.tipo === 'debate' && a.ronda === 2 && rev && ant) { h += '<p class="m8-nota">Compare as duas votações: as barras mostram a 2.ª votação e, ao lado, a 1.ª.</p>'; }
+    if (a.tipo === 'debate' && rev && it.nota) h += '<div class="m8-res"><b>Nos tribunais</b><span>' + esc(it.nota) + '</span></div>';
+  }
+  var bt = m8BotoesAct(a);
+  return h + '</div><div class="m8-ctl">' + m8Barra(s) + '<div class="m8-bt">' + bt + '</div></div></div>';
+}
+
+/* ---------- PowerPoint ---------- */
+function m8Pptx(d, t) {
+  var sl = m8Apres(d, t).filter(function (x) { return !x.oculto; }), nome = m8TemaNome(d, t);
+  toast('A preparar o PowerPoint…');
+  return exrScript(M8_LIB.pptx).then(function () {
+    var P = new PptxGenJS(); P.layout = 'LAYOUT_WIDE'; P.title = nome; P.author = 'LEXDESK';
+    var NAVY = '0E1222', WINE = '7B1E2B', GOLD = 'FFB020', GREY = '4A5068', F = 'Calibri';
+    var tam = function (txt, base, min) { var n = String(txt || '').length; return Math.max(min, Math.round(base - n / 60)); };
+    sl.forEach(function (s, i) {
+      var p = P.addSlide();
+      if (s.tipo === 'capa') {
+        p.background = { color: NAVY };
+        p.addText(String(s.sup || '').toUpperCase(), { x: 0.7, y: 2.3, w: 12, h: 0.4, fontFace: F, fontSize: 14, bold: true, color: GOLD, charSpacing: 3 });
+        p.addText(s.tit, { x: 0.7, y: 2.8, w: 12, h: 1.6, fontFace: F, fontSize: 40, bold: true, color: 'FFFFFF', valign: 'top' });
+        if (s.txt) p.addText(s.txt, { x: 0.7, y: 4.5, w: 11.5, h: 1.6, fontFace: F, fontSize: 18, color: 'C9CEDB', valign: 'top' });
+      } else {
+        p.background = { color: 'FFFFFF' };
+        p.addText(String(s.sup || '').toUpperCase(), { x: 0.6, y: 0.35, w: 9, h: 0.35, fontFace: F, fontSize: 12, bold: true, color: WINE, charSpacing: 2 });
+        p.addText((i + 1) + ' / ' + sl.length, { x: 10.8, y: 0.35, w: 2, h: 0.35, fontFace: F, fontSize: 11, color: GREY, align: 'right' });
+        p.addText(s.tit, { x: 0.6, y: 0.75, w: 12.1, h: 1.0, fontFace: F, fontSize: tam(s.tit, 32, 22), bold: true, color: NAVY, valign: 'top', fit: 'shrink' });
+        var Y = 1.9, H = 5.2;
+        if (s.tipo === 'texto' || s.tipo === 'atividade') p.addText(s.txt || '', { x: 0.6, y: Y, w: 12.1, h: H, fontFace: F, fontSize: tam(s.txt, 26, 16), color: '1F2537', valign: 'top', fit: 'shrink', paraSpaceAfter: 8 });
+        else if (s.tipo === 'itens' || s.tipo === 'debate') {
+          var n = s.itens.length, w = (12.1 - 0.3 * (n - 1)) / n;
+          s.itens.forEach(function (x, k) {
+            p.addShape(P.ShapeType.rect, { x: 0.6 + k * (w + 0.3), y: Y, w: w, h: H, fill: { color: 'F6F7F8' }, line: { color: 'F6F7F8' } });
+            p.addShape(P.ShapeType.rect, { x: 0.6 + k * (w + 0.3), y: Y, w: w, h: 0.08, fill: { color: k === n - 1 && s.tipo === 'itens' ? WINE : NAVY }, line: { color: NAVY, width: 0 } });
+            var runs = [{ text: (s.tipo === 'debate' ? 'ABCD'.charAt(k) + ' · ' : '') + x[0], options: { bold: true, fontSize: 20, color: NAVY, breakLine: true } }, { text: x[1], options: { fontSize: tam(x[1], 21, 14), color: '3A4256', breakLine: !!x[2] } }];
+            if (x[2]) runs.push({ text: x[2], options: { fontSize: 12, color: WINE, bold: true } });
+            p.addText(runs, { x: 0.75 + k * (w + 0.3), y: Y + 0.2, w: w - 0.3, h: H - 0.35, fontFace: F, valign: 'top', fit: 'shrink', paraSpaceAfter: 6 });
+          });
+        } else if (s.tipo === 'passos') p.addText(s.itens.map(function (x, k) { return { text: x[0] + (x[1] ? ' — ' + x[1] : ''), options: { bullet: { type: 'number' }, breakLine: true } }; }), { x: 0.6, y: Y, w: 12.1, h: H, fontFace: F, fontSize: 18, color: '1F2537', valign: 'top', fit: 'shrink', paraSpaceAfter: 8 });
+        else if (s.tipo === 'tabela') p.addTable([s.cab.map(function (c) { return { text: c, options: { bold: true, color: 'FFFFFF', fill: { color: NAVY } } }; })].concat(s.linhas.map(function (l) { return l.map(function (c) { return { text: c }; }); })), { x: 0.6, y: Y, w: 12.1, fontFace: F, fontSize: 13, color: '1F2537', border: { type: 'solid', color: 'E3E6EC', pt: 1 }, autoPage: false });
+        else if (s.tipo === 'lista') p.addText(s.itens.map(function (x) { return { text: x, options: { bullet: true, breakLine: true } }; }), { x: 0.6, y: Y, w: 12.1, h: H, fontFace: F, fontSize: 18, color: '1F2537', valign: 'top', fit: 'shrink', paraSpaceAfter: 10 });
+        else if (s.tipo === 'artigos') p.addText(s.itens.join('   ·   '), { x: 0.6, y: Y, w: 12.1, h: H, fontFace: F, fontSize: 20, color: '1F2537', valign: 'top', fit: 'shrink' });
+        p.addText('LEXDESK', { x: 0.6, y: 7.05, w: 3, h: 0.3, fontFace: F, fontSize: 10, bold: true, color: 'A7AFC2' });
+      }
+      if (s.notas) p.addNotes(s.notas);
+    });
+    return P.writeFile({ fileName: 'LEXDESK - ' + DISC[d].curto + ' - ' + nome.replace(/[\\/:*?"<>|]/g, '') + '.pptx' });
+  }).then(function () { toast('PowerPoint descarregado.'); }, function (e) { toast('Não foi possível gerar o PowerPoint. Verifique a ligação à Internet.'); });
+}
+
+/* ---------- vistas do docente ---------- */
+function m8VEscolha() {
+  var c = m8Cfg(), sel = S.m8Sel || (S.m8Sel = c.discs.slice()), ds = m8Discs();
+  return '<div class="head"><div><span class="eyebrow">Painel do docente</span><h1>Que disciplinas leciona?</h1><p class="sub">O painel passa a mostrar as apresentações, as perguntas e os jogos dessas disciplinas. Pode mudar a escolha quando quiser.</p></div></div>' +
+    '<section class="card"><div class="m8-dl">' + ds.map(function (d) { var on = sel.indexOf(d) >= 0; return '<button class="m8-dc' + (on ? ' on' : '') + '" data-a="m8-disc-t" data-id="' + d + '" aria-pressed="' + on + '">' + esc(DISC[d].nome) + '<small>' + m8Temas(d).length + ' temas</small></button>'; }).join('') + '</div></section>' +
+    '<div class="m8-fim"><span>' + (sel.length ? sel.length + (sel.length === 1 ? ' disciplina escolhida' : ' disciplinas escolhidas') : 'Escolha pelo menos uma disciplina') + '</span><div class="row" style="gap:8px">' + (c.discs.length ? '<button class="btn" data-a="m8-disc-cancel">Cancelar</button>' : '') + '<button class="btn gold" data-a="m8-disc-ok"' + (sel.length ? '' : ' disabled') + '>Ir para o painel</button></div></div>';
+}
+var M8_JOGOS = [['quiz', 'Quiz', 'Perguntas de escolha múltipla. Depois de cada uma, a explicação e o artigo aplicável.', '?'], ['debate', 'Debate de doutrina', 'A turma vota numa posição doutrinária, discute os argumentos e volta a votar.', 'A|B'], ['artigo', 'Qual é o artigo?', 'Aparece o texto da lei e a turma tenta acertar o artigo e o diploma.', '§'], ['vf', 'Verdadeiro ou falso', 'Rondas rápidas para começar a aula ou rever a anterior.', 'V/F'], ['ordenar', 'Ordenar as fases', 'Os alunos põem por ordem as fases de um processo ou os passos de um regime.', '1·2·3'], ['atos', 'Hipótese em atos', 'Um caso revelado facto a facto; os alunos respondem em poucas palavras.', 'I·II']];
+function m8JogoDisp(d, j) {
+  if (j === 'quiz' || j === 'vf') return m8Perguntas(d).length >= 3;
+  if (j === 'debate') return m8Doutrinas(d).length > 0;
+  if (j === 'ordenar') return m8Temas(d).some(function (t) { var e = guiasDe(d)[t[0]].esquema; return e && e.tipo === 'passos' && e.itens.length >= 3; });
+  if (j === 'atos') return Object.keys(typeof GERADORES !== 'undefined' ? GERADORES : {}).some(function (k) { return GERADORES[k].d === d; });
+  if (j === 'artigo') return m8Temas(d).some(function (t) { return (guiasDe(d)[t[0]].artigos || []).length >= 4; });
+  return false;
+}
+function m8VPainel() {
+  var c = m8Cfg(), d = c.discs.indexOf(S.m8D) >= 0 ? S.m8D : c.discs[0]; S.m8D = d;
+  var temas = m8Temas(d), q = norm(S.m8Q || ''), ft = function (t) { return !q || norm(t[1]).indexOf(q) >= 0; };
+  var h = '<div class="head"><div><span class="eyebrow">Painel do docente</span><h1>Para a aula</h1><p class="sub">Apresentações, perguntas e jogos das disciplinas que leciona, prontos a projetar. Os alunos participam pelo telemóvel com um nome de jogo, sem conta.</p></div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="m8-disc-mudar">' + I.pen + 'Mudar as minhas disciplinas</button><button class="btn sm" data-a="m8-antigo">As minhas perguntas e casos</button></div></div>';
+  h += '<div class="seg m8-seg" role="group" aria-label="As minhas disciplinas">' + c.discs.map(function (x) { return '<button class="' + (x === d ? 'on' : '') + '" data-a="m8-d" data-id="' + x + '">' + esc(DISC[x] ? DISC[x].nome : x) + '</button>'; }).join('') + '</div>';
+  h += '<section class="card m8-pq"><label class="f">Procurar um tema em ' + esc(DISC[d].nome) + '<input class="in" id="m8-q" value="' + esc(S.m8Q || '') + '" placeholder="Ex.: ' + esc(temas.slice(0, 3).map(function (t) { return t[1].toLowerCase(); }).join(', ')) + '"></label></section>';
+  h += '<section class="m8-sec"><div class="m8-sech"><h2>Apresentações</h2><span>Feitas a partir da matéria do LEXDESK · pode alterá-las antes de usar</span></div><div class="m8-grid">' + temas.map(function (t) {
+    var n = m8Apres(d, t[0]).filter(function (x) { return !x.oculto; }).length, ex = m8Slides(d, t[0]).filter(function (x) { return x.act; }).length;
+    return '<article class="m8-ap" data-m8-t="' + esc(norm(t[1])) + '"' + (ft(t) ? '' : ' hidden') + '><div class="m8-apc"><span>' + esc(DISC[d].curto || DISC[d].nome) + '</span><b>' + esc(t[1]) + '</b></div><div class="m8-api"><span>' + n + ' diapositivos' + (ex ? ' · inclui ' + (ex === 1 ? 'uma atividade' : ex + ' atividades') : '') + '</span><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm gold" data-a="m8-proj" data-id="' + d + '|' + t[0] + '">Projetar</button><button class="btn sm" data-a="m8-pptx" data-id="' + d + '|' + t[0] + '">PowerPoint</button><button class="btn sm" data-a="m8-edit" data-id="' + d + '|' + t[0] + '">Editar</button></div></div></article>';
+  }).join('') + '</div></section>';
+  h += '<section class="m8-sec"><div class="m8-sech"><h2>Jogos e atividades</h2><span>Escolha o tema e projete · os alunos entram com um código</span></div><div class="m8-grid">' + M8_JOGOS.map(function (j, k) {
+    var ok = m8JogoDisp(d, j[0]);
+    return '<article class="m8-jg"><span class="m8-ic m8-ic' + (k % 4) + '" aria-hidden="true">' + esc(j[3]) + '</span><b>' + esc(j[1]) + '</b><span>' + esc(j[2]) + '</span>' + (ok ? '<button class="btn sm wine" data-a="m8-jogo" data-id="' + j[0] + '">Lançar</button>' : '<span class="m8-nd">Ainda sem conteúdo nesta disciplina</span>') + '</article>';
+  }).join('') + '</div></section>';
+  var dv = m8Doutrinas(d), qs = m8Perguntas(d), own = Store.all('qprop');
+  h += '<section class="card m8-pl"><div class="m8-sech"><h2>Perguntas para lançar à turma</h2><button class="btn sm" data-a="dc-q-novo">' + I.plus + 'Escrever uma pergunta minha</button></div>' +
+    dv.slice(0, 4).map(function (x) { return '<div class="m8-pr" data-m8-t="' + esc(norm(x.q)) + '"><span><b>' + esc(x.q) + '</b><small>Debate de doutrina · ' + x.pos.length + ' posições</small></span><button class="btn sm" data-a="m8-lancar" data-id="debate|' + x.id + '">Projetar</button></div>'; }).join('') +
+    own.slice(0, 6).map(function (x) { return '<div class="m8-pr"><span><b>' + esc(x.q) + '</b><small>Pergunta sua' + (x.tema ? ' · ' + esc(x.tema) : '') + '</small></span><button class="btn sm" data-a="m8-lancar" data-id="propria|' + x.id + '">Projetar</button></div>'; }).join('') +
+    qs.slice(0, S.m8Mais ? 40 : 6).map(function (x) { return '<div class="m8-pr" data-m8-t="' + esc(norm(x.q + ' ' + m8TemaNome(d, x.t))) + '"><span><b>' + esc(x.q) + '</b><small>Escolha múltipla · ' + esc(m8TemaNome(d, x.t)) + '</small></span><button class="btn sm" data-a="m8-lancar" data-id="questao|' + x.id + '">Projetar</button></div>'; }).join('') +
+    (qs.length > 6 && !S.m8Mais ? '<div><button class="btn sm" data-a="m8-mais" style="margin-top:10px">Ver mais perguntas (' + (qs.length - 6) + ')</button></div>' : '') + '</section>';
+  return h + '<p class="m8-priv">Os nomes de jogo, as respostas e os pontos só existem durante a aula. Nada fica registado.</p>';
+}
+var _vDocenteM8 = vDocente;
+vDocente = function () {
+  if (S.m8Antigo) return _vDocenteM8().replace('<div class="head"><div><h1>Ensino</h1>', '<div class="head"><div><button class="lk" data-a="m8-antigo-sair">← Voltar ao painel do docente</button><h1>As minhas perguntas e casos</h1>');
+  return S.m8Escolher || !m8Cfg().discs.length ? m8VEscolha() : m8VPainel();
+};
+modDocente = function () {
+  var c = m8Cfg();
+  return '<section class="card"><div class="row" style="justify-content:space-between"><h2>Para a aula</h2><button class="btn sm" data-go="docente">Abrir</button></div>' + (c.discs.length ? '<div class="row" style="gap:6px;flex-wrap:wrap">' + c.discs.map(function (d) { return '<button class="btn sm" data-a="m8-ir" data-id="' + d + '">' + esc(DISC[d] ? DISC[d].nome : d) + '</button>'; }).join('') + '</div>' : '<span>Escolha as disciplinas que leciona para ver apresentações, perguntas e jogos prontos a projetar.</span><button class="btn wine" data-go="docente">Escolher disciplinas</button>') + '</section>';
+};
+
+/* ---------- ações do docente ---------- */
+A['m8-disc-t'] = function (el) { var s = S.m8Sel || (S.m8Sel = []), d = el.dataset.id, i = s.indexOf(d); if (i >= 0) s.splice(i, 1); else s.push(d); render(); };
+A['m8-disc-ok'] = function () { var c = clone(m8Cfg()); c.discs = (S.m8Sel || []).filter(function (d) { return DISC[d]; }); if (!c.discs.length) return; Store.put(c); S.m8Escolher = false; S.m8Sel = null; S.m8D = c.discs[0]; render(); };
+A['m8-disc-cancel'] = function () { S.m8Escolher = false; S.m8Sel = null; render(); };
+A['m8-disc-mudar'] = function () { S.m8Escolher = true; S.m8Sel = m8Cfg().discs.slice(); render(); };
+A['m8-d'] = function (el) { S.m8D = el.dataset.id; S.m8Q = ''; S.m8Mais = false; render(); };
+A['m8-ir'] = function (el) { S.m8D = el.dataset.id; go('docente'); };
+A['m8-mais'] = function () { S.m8Mais = true; render(); };
+A['m8-antigo'] = function () { S.m8Antigo = true; render(); };
+A['m8-antigo-sair'] = function () { S.m8Antigo = false; render(); };
+document.addEventListener('input', function (e) {
+  if (!e.target || e.target.id !== 'm8-q') return;
+  S.m8Q = e.target.value; var q = norm(S.m8Q);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-m8-t]'), function (x) { x.hidden = !!q && x.getAttribute('data-m8-t').indexOf(q) < 0; });
+});
+A['m8-proj'] = function (el) { var p = el.dataset.id.split('|'); m8Abrir({ d: p[0], t: p[1], slides: m8Apres(p[0], p[1]), i: 0 }); };
+A['m8-pptx'] = function (el) { var p = el.dataset.id.split('|'); m8Pptx(p[0], p[1]); };
+A['m8-seg'] = function () { if (!S.m8P) return; var n = S.m8P.slides.filter(function (x) { return !x.oculto; }).length; S.m8P.i = Math.min(n - 1, (S.m8P.i || 0) + 1); m8Pintar(); };
+A['m8-ant'] = function () { if (!S.m8P) return; S.m8P.i = Math.max(0, (S.m8P.i || 0) - 1); m8Pintar(); };
+A['m8-sair'] = function () { m8Sair(); };
+A['m8-aut'] = function () { S.m8Aut = !S.m8Aut; m8Pintar(); };
+A['m8-mural'] = function () { S.m8Mural = S.m8Mural === false; m8Pintar(); };
+function m8Iniciar(a) { if (!a) { toast('Não há conteúdo suficiente para esta atividade neste tema.'); return; } a.pts = {}; a.tempos = {}; a.ganhos = {}; a.estrelas = {}; a.t0 = Date.now(); var s = m8Sessao(); s.act = a; m8Pintar(); m8Enviar(); }
+A['m8-lancar-sl'] = function () {
+  var P = S.m8P, vis = P.slides.filter(function (x) { return !x.oculto; }), sl = vis[P.i || 0]; if (!sl || !sl.act) return;
+  m8Iniciar(m8NovaAtividade({ tipo: sl.act.tipo, d: P.d, t: P.t, id: sl.act.id }));
+};
+A['m8-rev'] = function () { var a = S.m8S && S.m8S.act; if (!a || a.fase !== 'resp') return; m8Pontuar(a); a.fase = 'rev'; if (a.tipo === 'debate') a.hist[a.ronda] = m8Contagem(a).c; m8Pintar(); m8Enviar(); };
+A['m8-ronda2'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.ronda = 2; a.fase = 'resp'; a.resp = {}; a.tempos = {}; a.ganhos = {}; a.t0 = Date.now(); m8Pintar(); m8Enviar(); };
+A['m8-prox'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.i++; a.fase = 'resp'; a.resp = {}; a.tempos = {}; a.ganhos = {}; a.ronda = 1; a.t0 = Date.now(); m8Pintar(); m8Enviar(); };
+A['m8-rank'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.fase = 'rank'; m8Pintar(); m8Enviar(); };
+A['m8-podio'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.fase = 'podio'; m8Pintar(); m8Enviar(); };
+A['m8-estrela'] = function (el) { var a = S.m8S && S.m8S.act; if (!a) return; var k = m8Chave(a), sid = el.dataset.id, e = a.estrelas[k] || (a.estrelas[k] = {}); if (e[sid]) { delete e[sid]; a.pts[sid] = (a.pts[sid] || 0) - 300; a.ganhos[sid] = (a.ganhos[sid] || 0) - 300; } else { e[sid] = 1; a.pts[sid] = (a.pts[sid] || 0) + 300; a.ganhos[sid] = (a.ganhos[sid] || 0) + 300; } m8Pintar(); m8Enviar(); };
+A['m8-renomear'] = function (el) { var s = S.m8S; if (!s) return; var sid = el.dataset.id, al = s.alunos[sid] || {}; if (!confirm('Substituir o nome «' + m8NomeDe(sid) + '» por «Aluno ' + (al.n || '') + '»?')) return; s.nomes[sid] = 'Aluno ' + (al.n || ''); m8Pintar(); m8Enviar(); };
+A['m8-fim-act'] = function () { var s = S.m8S; if (!s) return; s.act = null; if (S.m8P && S.m8P.slides && S.m8P.slides.length) { m8Pintar(); m8Enviar(); } else m8Sair(); };
+A['m8-jogo'] = function (el) {
+  var j = el.dataset.id, d = S.m8D, ts = m8Temas(d).filter(function (t) {
+    var g = guiasDe(d)[t[0]];
+    if (j === 'quiz' || j === 'vf') return m8Perguntas(d, t[0]).length >= 1; if (j === 'debate') return m8Doutrinas(d, t[0]).length > 0; if (j === 'ordenar') return g.esquema && g.esquema.tipo === 'passos' && g.esquema.itens.length >= 3; if (j === 'artigo') return (g.artigos || []).length >= 4; return false;
+  });
+  var nome = M8_JOGOS.filter(function (x) { return x[0] === j; })[0][1];
+  openModal(nome, '<label class="f">Tema<select class="in" id="m8-jt">' + (j === 'atos' ? '' : '<option value="">Todos os temas de ' + esc(DISC[d].nome) + '</option>') + (j === 'atos' ? Object.keys(GERADORES).filter(function (k) { return GERADORES[k].d === d; }).map(function (k) { return '<option value="' + k + '">' + esc(GERADORES[k].nome) + '</option>'; }).join('') : ts.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('')) + '</select></label>' + (j === 'quiz' || j === 'vf' ? '<label class="f">Número de perguntas<select class="in" id="m8-jn"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>' : '') + '<p class="gu-qn" style="margin:0">Abre o ecrã de projeção com o código para os alunos entrarem.</p>',
+    '<button class="btn" data-a="close">Cancelar</button><button class="btn gold" data-a="m8-jogo-ok" data-id="' + j + '">Projetar</button>');
+};
+A['m8-jogo-ok'] = function (el) {
+  var j = el.dataset.id, d = S.m8D, t = ($('#m8-jt') || {}).value || '', n = Number(($('#m8-jn') || {}).value || 5); closeModal();
+  if (j === 'artigo') { toast('A preparar os artigos…'); m8PrepArtigos(d, t).then(function (itens) { m8Abrir({ d: d, t: t, slides: [], i: 0 }); m8Iniciar(m8NovaAtividade({ tipo: 'artigo', d: d, t: t, itens: itens })); }, function (e) { toast(e.message); }); return; }
+  if (j === 'atos') { var G0 = GERADORES; GERADORES = {}; GERADORES[t] = G0[t]; var a0 = null; try { a0 = m8NovaAtividade({ tipo: 'atos', d: d }); } finally { GERADORES = G0; } m8Abrir({ d: d, t: '', slides: [], i: 0 }); m8Iniciar(a0); return; }
+  var a = m8NovaAtividade({ tipo: j, d: d, t: t || null, n: n }); if (!a) { toast('Não há conteúdo suficiente para esta atividade.'); return; }
+  m8Abrir({ d: d, t: t, slides: [], i: 0 }); m8Iniciar(a);
+};
+A['m8-lancar'] = function (el) {
+  var p = el.dataset.id.split('|'), d = S.m8D, a = null;
+  if (p[0] === 'debate') a = m8NovaAtividade({ tipo: 'debate', d: d, id: p[1] });
+  else if (p[0] === 'questao') { var q = QUESTOES.filter(function (x) { return x.id === p[1]; })[0]; a = q && m8NovaAtividade({ tipo: 'quiz', d: d, qs: [q] }); }
+  else if (p[0] === 'propria') { var o = Store.get(p[1]); a = o && m8NovaAtividade({ tipo: 'quiz', d: d, qs: [{ q: o.q, o: o.o, a: o.a, e: o.tema ? 'Tema: ' + o.tema : '' }] }); }
+  if (!a) { toast('Não foi possível abrir esta pergunta.'); return; }
+  m8Abrir({ d: d, t: '', slides: [], i: 0 }); m8Iniciar(a);
+};
+document.addEventListener('keydown', function (e) {
+  if (!S.m8P || !document.getElementById('m8-ov')) return;
+  var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+  if (S.m8S && S.m8S.act) { if (e.key === 'Escape') { e.preventDefault(); A['m8-fim-act'](); } return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); A['m8-seg'](); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); A['m8-ant'](); }
+  else if (e.key === 'Escape') { m8Sair(); }
+});
+window.addEventListener('resize', function () { if (S.m8P && !(S.m8S && S.m8S.act)) m8Ajustar(); });
+
+/* ---------- editar uma apresentação ---------- */
+function m8EditHtml(d, t) {
+  var sl = m8Apres(d, t);
+  return '<p class="gu-qn" style="margin:0">Esconda os diapositivos que não quer usar, altere o texto e escreva notas para si (as notas vão para o PowerPoint e não aparecem na projeção).</p><div class="m8-el">' + sl.map(function (s, i) {
+    return '<div class="m8-ei' + (s.oculto ? ' off' : '') + '"><label class="m8-chk"><input type="checkbox" data-m8-oc="' + esc(s.k) + '"' + (s.oculto ? '' : ' checked') + ' aria-label="Mostrar o diapositivo ' + (i + 1) + '"></label><span><b>' + (i + 1) + ' · ' + esc(s.tit) + '</b><small>' + esc(s.sup || '') + (s.notas ? ' · com notas' : '') + '</small></span><button class="btn sm" data-a="m8-ed-sl" data-id="' + esc(d + '|' + t + '|' + s.k) + '">Editar</button></div>';
+  }).join('') + '</div>';
+}
+A['m8-edit'] = function (el) { var p = el.dataset.id.split('|'); S.m8E = { d: p[0], t: p[1] }; openModal('Editar: ' + m8TemaNome(p[0], p[1]), m8EditHtml(p[0], p[1]), '<button class="btn" data-a="m8-ed-novo" style="margin-right:auto">' + I.plus + 'Diapositivo próprio</button><button class="btn" data-a="m8-ed-repor">Repor o original</button><button class="btn wine" data-a="close">Concluído</button>'); };
+function m8EdGuardar(fn) { var E = S.m8E, id = 'apres_' + E.d + '_' + E.t, o = clone(Store.get(id) || { id: id, kind: 'meta', ed: {}, oc: {}, extra: [] }); o.ed = o.ed || {}; o.oc = o.oc || {}; o.extra = o.extra || []; fn(o); Store.put(o); }
+document.addEventListener('change', function (e) {
+  var t = e.target; if (!t || !t.dataset || t.dataset.m8Oc == null) return;
+  var k = t.dataset.m8Oc, on = t.checked; m8EdGuardar(function (o) { if (on) delete o.oc[k]; else o.oc[k] = 1; });
+  var r = t.closest('.m8-ei'); if (r) r.classList.toggle('off', !on);
+});
+A['m8-ed-sl'] = function (el) {
+  var p = el.dataset.id.split('|'), s = m8Apres(p[0], p[1]).filter(function (x) { return x.k === p[2]; })[0]; if (!s) return; S.m8E = { d: p[0], t: p[1], k: p[2] };
+  var corpo = s.tipo === 'texto' || s.tipo === 'atividade' || s.tipo === 'capa' ? '<label class="f">Texto<textarea class="in" id="m8-et" rows="6">' + esc(s.txt || '') + '</textarea></label>' : s.tipo === 'itens' ? s.itens.map(function (x, k) { return '<label class="f">Ponto ' + (k + 1) + '<input class="in" data-m8-it="' + k + '" data-c="0" value="' + esc(x[0]) + '"><textarea class="in" data-m8-it="' + k + '" data-c="1" rows="3">' + esc(x[1]) + '</textarea></label>'; }).join('') : '<p class="gu-qn" style="margin:0">O conteúdo deste diapositivo vem do esquema ou da doutrina do guia; pode alterar o título e as notas.</p>';
+  closeModal(); openModal('Diapositivo', '<label class="f">Título<input class="in" id="m8-etit" value="' + esc(s.tit) + '"></label>' + corpo + '<label class="f">Notas do orador<textarea class="in" id="m8-en" rows="3">' + esc(s.notas || '') + '</textarea></label>', (s.proprio ? '<button class="btn danger" data-a="m8-ed-del" style="margin-right:auto">Apagar</button>' : '') + '<button class="btn" data-a="m8-ed-voltar">Cancelar</button><button class="btn wine" data-a="m8-ed-ok">Guardar</button>');
+};
+A['m8-ed-voltar'] = function () { var E = S.m8E; closeModal(); A['m8-edit']({ dataset: { id: E.d + '|' + E.t } }); };
+A['m8-ed-ok'] = function () {
+  var E = S.m8E, tit = ($('#m8-etit') || {}).value || '', txt = $('#m8-et') ? $('#m8-et').value : null, notas = ($('#m8-en') || {}).value || '', its = null;
+  var cs = document.querySelectorAll('[data-m8-it]'); if (cs.length) { its = []; Array.prototype.forEach.call(cs, function (c) { var k = Number(c.dataset.m8It); its[k] = its[k] || ['', '']; its[k][Number(c.dataset.c)] = c.value; }); }
+  m8EdGuardar(function (o) { var ex = o.extra.filter(function (x) { return x.k === E.k; })[0]; if (ex) { ex.tit = tit; ex.txt = txt || ''; ex.notas = notas; } else { var e = o.ed[E.k] || {}; e.tit = tit; if (txt != null) e.txt = txt; if (its) e.itens = its; e.notas = notas; o.ed[E.k] = e; } });
+  A['m8-ed-voltar'](); render(); toast('Diapositivo guardado.');
+};
+A['m8-ed-novo'] = function () { var E = S.m8E, k = uid('px'); m8EdGuardar(function (o) { o.extra.push({ k: k, tit: 'Novo diapositivo', txt: '', notas: '' }); }); S.m8E.k = k; A['m8-ed-sl']({ dataset: { id: E.d + '|' + E.t + '|' + k } }); };
+A['m8-ed-del'] = function () { var E = S.m8E; m8EdGuardar(function (o) { o.extra = o.extra.filter(function (x) { return x.k !== E.k; }); }); A['m8-ed-voltar'](); render(); };
+A['m8-ed-repor'] = function () { var E = S.m8E; if (!confirm('Repor a apresentação original? As suas alterações a este tema são apagadas.')) return; Store.del('apres_' + E.d + '_' + E.t); closeModal(); A['m8-edit']({ dataset: { id: E.d + '|' + E.t } }); render(); };
+
+/* ---------- ecrã do aluno (entra com #turma=CÓDIGO, sem conta) ---------- */
+function m8Aluno(code) {
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12);
+  var ov = document.getElementById('m8-al'); if (!ov) { ov = document.createElement('div'); ov.id = 'm8-al'; document.body.appendChild(ov); }
+  var sid = null, nome = ''; try { sid = sessionStorage.getItem('lexdesk_turma_sid'); nome = sessionStorage.getItem('lexdesk_turma_nome') || ''; } catch (e) { } if (!sid) { sid = uid('al'); try { sessionStorage.setItem('lexdesk_turma_sid', sid); } catch (e) { } }
+  var velho = S.m8A; if (velho) { if (velho.canal) velho.canal.fechar(); clearInterval(velho.iv); }
+  var A2 = S.m8A = { code: code, sid: sid, nome: nome, act: null, enviado: {}, ord: [], fim: false };
+  if (code && nome) m8AlunoLigar();
+  m8AlunoPintar();
+}
+function m8AlunoLigar() {
+  var A2 = S.m8A; if (!A2 || !A2.code || !A2.nome || A2.canal) return;
+  A2.canal = m8Canal(A2.code, function (m) {
+    if (m.de !== 'prof') return;
+    if (m.k === 'fim') { A2.fim = true; A2.act = null; m8AlunoPintar(); return; }
+    if (m.k === 'estado') {
+      var eu = m.act && m.act.eu ? m.act.eu[A2.sid] : null, mud = !A2.act || !m.act || A2.act.chave !== m.act.chave || A2.act.fase !== m.act.fase || JSON.stringify(eu) !== JSON.stringify(A2.eu);
+      if (m.act && (!A2.act || A2.act.chave !== m.act.chave)) A2.ord = [];
+      if (m.act && (!A2.act || A2.act.id !== m.act.id)) A2.eu = null;
+      A2.act = m.act; if (eu) A2.eu = eu; A2.ok = true; A2.fim = false; if (mud) m8AlunoPintar();
+    }
+  });
+  var ola = function () { if (A2.canal) A2.canal.send({ de: 'aluno', k: 'ola', sid: A2.sid, nome: A2.nome }); };
+  ola(); clearInterval(A2.iv); A2.iv = setInterval(ola, 20000);
+}
+function m8Lugar(n) { return n + '.º lugar'; }
+function m8AlunoPintar() {
+  var ov = document.getElementById('m8-al'), A2 = S.m8A; if (!ov || !A2) return;
+  var a = A2.act, eu = A2.eu, h = '<div class="m8a-top"><span class="m8a-logo">LEX<b>DESK</b></span><span>' + (A2.canal && A2.nome ? esc(A2.nome) + (eu ? ' · <b class="m8a-pts">' + eu[0].toLocaleString('pt-PT') + ' pts</b>' : '') : A2.code ? 'Aula ' + esc(A2.code) : 'Na aula') + '</span></div><div class="m8a-c">';
+  if (!A2.code || !A2.canal) h += '<h1>Entrar na aula</h1><p>' + (A2.code ? 'Aula ' + esc(A2.code) + '. ' : 'Escreva o código que está no ecrã da sala. ') + 'Escolha o nome que aparece na classificação dos jogos. Não precisa de conta.</p>' + (A2.code ? '' : '<label class="f">Código da aula<input class="in m8a-cod" id="m8a-code" autocomplete="off" autocapitalize="characters" placeholder="ABCD-23"></label>') + '<label class="f">O seu nome no jogo<input class="in m8a-nome" id="m8a-nome" maxlength="20" autocomplete="nickname" value="' + esc(A2.nome || '') + '" placeholder="Ex.: Ana M."></label><button class="m8a-b" data-a="m8a-entrar">Entrar</button>';
+  else if (A2.fim) h += '<h1>A atividade terminou</h1><p>Obrigado pela participação. Pode fechar esta página.</p>';
+  else if (!a) h += '<h1>' + (A2.ok ? 'Olhe para o ecrã da sala' : 'À espera do docente…') + '</h1><p>' + (A2.ok ? 'Entrou como <b>' + esc(A2.nome) + '</b>. Quando o docente lançar um jogo, ele aparece aqui.' : 'Está ligado à aula ' + esc(A2.code) + ' como <b>' + esc(A2.nome) + '</b>. Se nada aparecer, confirme o código com o docente.') + '</p><button class="m8a-b sec" data-a="m8a-sair">Mudar de código ou de nome</button>';
+  else if (A2.enviado[a.chave] && a.fase === 'resp') h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>Resposta enviada</h1><p>O resultado da turma aparece no ecrã da sala.</p>';
+  else if (a.fase === 'rank') h += '<span class="m8a-k">' + esc(a.titulo) + ' · classificação</span>' + (eu ? '<div class="m8a-lug"><b>' + m8Lugar(eu[1]) + '</b><span>de ' + a.total + (a.total === 1 ? ' jogador' : ' jogadores') + '</span></div><p>' + eu[0].toLocaleString('pt-PT') + ' pontos no total' + (eu[2] ? ' · +' + eu[2] + ' nesta pergunta' : '') + '.</p>' : '<h1>Veja a classificação no ecrã da sala</h1>') + m8AlunoTop(a);
+  else if (a.fase === 'podio') { var p1 = eu && eu[1] <= 3; h += '<span class="m8a-k">' + esc(a.titulo) + ' · pódio</span>' + (eu ? '<div class="m8a-pod' + (p1 ? ' lugar' + eu[1] : '') + '"><span class="m8a-med" aria-hidden="true">' + eu[1] + '</span><b>' + (p1 ? (eu[1] === 1 ? 'Ganhou!' : 'Ficou no pódio!') : 'Ficou em ' + m8Lugar(eu[1])) + '</b><span>' + eu[0].toLocaleString('pt-PT') + ' pontos</span></div>' : '<h1>Veja o pódio no ecrã da sala</h1>') + m8AlunoTop(a); }
+  else if (a.fase === 'rev') {
+    var mine = A2.enviado[a.chave];
+    h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>' + (a.certa && mine != null && typeof mine === 'number' ? (a.certa.indexOf(mine) >= 0 ? 'Acertou' : 'Não acertou desta vez') : a.certa && Array.isArray(mine) ? (mine.join('|') === a.certa.join('|') ? 'Ordem certa' : 'A ordem não estava certa') : 'Veja o ecrã da sala') + '</h1>' + (a.certa && a.tipo !== 'ordenar' ? '<p>Resposta certa: <b>' + esc(a.ops[a.certa[0]] || '') + '</b></p>' : a.tipo === 'ordenar' && a.certa ? '<ol class="m8a-ol">' + a.certa.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '<p>O docente está a discutir as respostas.</p>') + (eu ? '<div class="m8a-ganho' + (eu[2] ? '' : ' zero') + '"><b>+' + eu[2] + '</b><span>pontos · ' + m8Lugar(eu[1]) + '</span></div>' : '');
+  } else {
+    h += '<span class="m8a-k">' + esc(a.titulo) + (a.tipo === 'debate' ? ' · ' + a.ronda + '.ª votação' : a.n > 1 ? ' · ' + (a.i + 1) + ' de ' + a.n : '') + '</span>';
+    if (a.tipo === 'atos') h += '<h1>' + esc(a.q) + '</h1><p class="m8a-txt">' + esc(a.txt) + '</p><ol class="m8a-ol">' + (a.perg || []).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol><label class="f">A sua resposta, em poucas palavras<textarea class="in" id="m8a-livre" maxlength="140" rows="3"></textarea></label><button class="m8a-b" data-a="m8a-livre">Enviar</button>';
+    else if (a.tipo === 'ordenar') { var esc_ = A2.ord; h += '<h1>' + esc(a.q) + '</h1><p>Toque nas fases pela ordem certa.</p><div class="m8a-ops">' + a.ops.map(function (o, k) { var p = esc_.indexOf(k); return '<button class="m8a-op' + (p >= 0 ? ' on' : '') + '" data-a="m8a-ord" data-id="' + k + '"><i>' + (p >= 0 ? p + 1 : '') + '</i><span>' + esc(o) + '</span></button>'; }).join('') + '</div><div class="row" style="gap:8px"><button class="m8a-b sec" data-a="m8a-ord-limpar">Recomeçar</button><button class="m8a-b" data-a="m8a-ord-env"' + (esc_.length === a.ops.length ? '' : ' disabled') + '>Enviar</button></div>'; }
+    else h += '<h1' + (a.tipo === 'artigo' ? ' class="m8a-lei"' : '') + '>' + esc(a.q) + '</h1>' + (a.prop ? '<p>Resposta proposta: <b>' + esc(a.prop) + '</b></p>' : '') + '<div class="m8a-ops">' + a.ops.map(function (o, k) { return '<button class="m8a-op" data-a="m8a-resp" data-id="' + k + '"><i>' + 'ABCDEF'.charAt(k) + '</i><span>' + esc(o) + '</span></button>'; }).join('') + '</div>';
+  }
+  ov.innerHTML = h + '</div><p class="m8a-priv">O nome e os pontos só existem durante a aula. Nada fica guardado.</p>';
+}
+function m8AlunoTop(a) { return a.top && a.top.length ? '<ol class="m8a-top5">' + a.top.map(function (x, k) { return '<li><i>' + (x.pos || k + 1) + '</i><span>' + esc(x.n) + '</span><b>' + x.p.toLocaleString('pt-PT') + '</b></li>'; }).join('') + '</ol>' : ''; }
+function m8AlunoEnviar(v) { var A2 = S.m8A, a = A2 && A2.act; if (!a) return; A2.enviado[a.chave] = v; A2.canal.send({ de: 'aluno', k: 'resp', sid: A2.sid, nome: A2.nome, chave: a.chave, v: v }); m8AlunoPintar(); }
+A['m8a-resp'] = function (el) { m8AlunoEnviar(Number(el.dataset.id)); };
+A['m8a-livre'] = function () { var v = (($('#m8a-livre') || {}).value || '').trim().slice(0, 140); if (!v) { toast('Escreva a resposta.'); return; } m8AlunoEnviar(v); };
+A['m8a-ord'] = function (el) { var k = Number(el.dataset.id), o = S.m8A.ord, i = o.indexOf(k); if (i >= 0) o.splice(i, 1); else o.push(k); m8AlunoPintar(); };
+A['m8a-ord-limpar'] = function () { S.m8A.ord = []; m8AlunoPintar(); };
+A['m8a-ord-env'] = function () { var A2 = S.m8A, a = A2.act; if (!a || A2.ord.length !== a.ops.length) return; m8AlunoEnviar(A2.ord.map(function (k) { return a.ops[k]; })); };
+A['m8a-entrar'] = function () {
+  var A2 = S.m8A, c = A2 && A2.code ? A2.code : (($('#m8a-code') || {}).value || '').trim().toUpperCase(), n = m8NomeLimpo(($('#m8a-nome') || {}).value);
+  if (!/^[A-Z]{4}-?\d{2}$/.test(c)) { toast('O código tem 4 letras e 2 algarismos, por exemplo ABCD-23.'); return; }
+  if (n.length < 2) { toast('Escreva o seu nome no jogo (pelo menos 2 letras).'); return; }
+  if (c.indexOf('-') < 0) c = c.slice(0, 4) + '-' + c.slice(4);
+  try { sessionStorage.setItem('lexdesk_turma_nome', n); history.replaceState(null, '', '#turma=' + c); } catch (e) { }
+  if (A2 && A2.code === c) { A2.nome = n; m8AlunoLigar(); m8AlunoPintar(); } else m8Aluno(c);
+};
+A['m8a-sair'] = function () { var A2 = S.m8A; if (A2 && A2.canal) A2.canal.fechar(); try { history.replaceState(null, '', '#turma='); } catch (e) { } m8Aluno(''); };
+/* arranque: um link com #turma=CÓDIGO abre só o ecrã do aluno */
+var _bvArranqueM8 = typeof bvArranque === 'function' ? bvArranque : null;
+function m8HashTurma() { var m = /^#turma=?([A-Za-z0-9-]*)$/.exec(location.hash || ''); return m ? m[1] : null; }
+if (_bvArranqueM8) bvArranque = function (h0) { var c = m8HashTurma(); if (c != null) { setTimeout(function () { m8Aluno(c); }, 0); return; } return _bvArranqueM8(h0); };
+window.addEventListener('hashchange', function () { var c = m8HashTurma(); if (c != null && (!S.m8A || S.m8A.code !== c.toUpperCase())) m8Aluno(c); });
 
 /* ===== LEXDESK — «O meu perfil»: perfil público, fase e percurso académico num só formulário ===== */
 var PU_FASES = [['lic', 'Estudante de licenciatura'], ['licd', 'Licenciado/a'], ['mest', 'Mestrado ou doutoramento'], ['estag', 'Advogado/a estagiário/a'], ['advogado', 'Advogado/a'], ['profissional', 'Profissional do Direito'], ['doc', 'Docente'], ['outro', 'Outro']];
