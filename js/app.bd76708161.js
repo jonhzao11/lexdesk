@@ -7668,6 +7668,8 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-mestrado6', data: '2026-12-15', tit: 'Verificar a tese: PDF e Word antigo com verificação completa', txt: 'A verificação da tese aceita agora ficheiros Word .docx e .doc e PDF, com as mesmas verificações nos três formatos: margens, letra, tamanho, espaçamento, numeração das páginas, notas de rodapé, citações, acórdãos, artigos de lei e grafia. No PDF, as medidas são calculadas a partir da posição do texto nas páginas.' },
+  { id: 'n-mestrado5', data: '2026-12-14', tit: 'Mestrado: verificação mais fina e evolução da tese', txt: 'A verificação da tese passa a detetar remissões como «ob. cit.» usadas antes da citação completa, títulos com a numeração saltada ou repetida e referências a diplomas já revogados. Cada verificação fica registada: veja a evolução dos pontos a corrigir e o que foi resolvido desde a versão anterior.' },
   { id: 'n-mestrado4', data: '2026-12-14', tit: 'Mestrado: modelo Word e listas finais', txt: 'No separador Listas finais da Dissertação pode descarregar um modelo Word já formatado segundo as normas da sua faculdade, com capa, elementos obrigatórios, os seus capítulos, índice automático e numeração das páginas. Gere também a bibliografia, a lista de jurisprudência e a lista de abreviaturas, para copiar ou descarregar em Word. A verificação da tese passa a avisar as siglas que faltam na lista de abreviaturas.' },
   { id: 'n-mestrado3', data: '2026-12-14', tit: 'Mestrado: verificar a tese, normas da faculdade e plano de escrita', txt: 'Na Dissertação há cinco separadores novos. Carregue as normas de formatação da sua faculdade e confirme os valores lidos. Carregue o ficheiro da tese (Word ou PDF) e receba um relatório sobre formatação, estrutura, extensão, citações, acórdãos, artigos de lei e grafia, lido no seu dispositivo. Organize cada secção com objetivo, ideia e fontes, colando ligações da DGSI, do Tribunal Constitucional ou do Diário da República. Veja ainda o cronograma calculado a partir da data de entrega, o caderno de jurisprudência e o simulador de defesa com cronómetro e arguente virtual.' },
   { id: 'n-doutrina4', data: '2026-12-14', tit: 'Autores em Sucessões, Administrativo e Trabalho', txt: 'Novas posições identificadas por autor: indignidade sucessória, falta de audiência prévia e dever de ocupação efetiva.' },
@@ -8056,7 +8058,7 @@ function m3LerDocx(buf) {
     var sect = m3Q(body, 'sectPr'), mg = sect.length ? m3Q1(sect[sect.length - 1], 'pgMar') : null, cm = function (v) { return v ? Math.round(Number(v) / 567 * 10) / 10 : null; };
     var moda = function (o) { var k = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; })[0]; return k == null ? null : k; };
     return {
-      tipo: 'docx', pars: pars, notas: notas,
+      tipo: 'docx', completo: true, pars: pars, notas: notas,
       margens: mg ? { t: cm(m3A(mg, 'top')), b: cm(m3A(mg, 'bottom')), l: cm(m3A(mg, 'left')), r: cm(m3A(mg, 'right')) } : null,
       fonte: moda(fontes), tam: moda(tams) ? Number(moda(tams)) : null, esp: moda(esps) ? Number(moda(esps)) : null, tamNotas: moda(tamN) ? Number(moda(tamN)) : null,
       espDesvios: Object.keys(esps).filter(function (e) { return esps[e] > 1500; }).map(Number),
@@ -8101,12 +8103,12 @@ function m3Verificar(L, N, d) {
   var pars = L.pars, sec = m3Seccoes(pars), notasTxt = Object.keys(L.notas).map(function (k) { return L.notas[k]; }).join(' ');
   var num = function (n) { return Number(n).toLocaleString('pt-PT'); };
   // 1. formatação
-  if (L.tipo === 'docx') {
-    if (N && L.margens) { var dif = [['t', 'superior', 'mt'], ['b', 'inferior', 'mb'], ['l', 'esquerda', 'ml'], ['r', 'direita', 'mr']].filter(function (x) { return N[x[2]] && Math.abs((L.margens[x[0]] || 0) - Number(N[x[2]])) > 0.15; }); if (dif.length) add('Formatação', 'erro', 'Margens diferentes das normas', dif.map(function (x) { return x[1] + ': ' + String(L.margens[x[0]]).replace('.', ',') + ' cm (devia ser ' + String(N[x[2]]).replace('.', ',') + ' cm)'; }).join('; ')); else add('Formatação', 'ok', 'Margens conforme as normas'); }
-    if (N && L.fonte) { if (norm(L.fonte) !== norm(N.fonte)) add('Formatação', 'erro', 'Letra do corpo: ' + L.fonte, 'As normas pedem ' + N.fonte + '.'); else add('Formatação', 'ok', 'Letra do corpo: ' + L.fonte); }
+  if (L.completo) {
+    if (N && L.margens) { var dif = [['t', 'superior', 'mt'], ['b', 'inferior', 'mb'], ['l', 'esquerda', 'ml'], ['r', 'direita', 'mr']].filter(function (x) { return N[x[2]] && L.margens[x[0]] != null && Math.abs((L.margens[x[0]] || 0) - Number(N[x[2]])) > (L.tolM || 0.15); }); if (dif.length) add('Formatação', 'erro', 'Margens diferentes das normas', dif.map(function (x) { return x[1] + ': ' + String(L.margens[x[0]]).replace('.', ',') + ' cm (devia ser ' + String(N[x[2]]).replace('.', ',') + ' cm)'; }).join('; ')); else add('Formatação', 'ok', 'Margens conforme as normas'); }
+    if (N && L.fonte) { if (!m6MesmaFonte(L.fonte, N.fonte)) add('Formatação', 'erro', 'Letra do corpo: ' + L.fonte, 'As normas pedem ' + N.fonte + '.'); else add('Formatação', 'ok', 'Letra do corpo: ' + L.fonte); }
     if (N && L.tam) { if (Number(L.tam) !== Number(N.tam)) add('Formatação', 'erro', 'Tamanho da letra do corpo: ' + L.tam, 'As normas pedem ' + N.tam + '.'); else add('Formatação', 'ok', 'Tamanho da letra do corpo: ' + L.tam); }
     if (N && L.tamNotas && N.tamNotas) { if (Number(L.tamNotas) !== Number(N.tamNotas)) add('Formatação', 'aviso', 'Tamanho da letra das notas: ' + L.tamNotas, 'As normas pedem ' + N.tamNotas + '.'); else add('Formatação', 'ok', 'Tamanho da letra das notas: ' + L.tamNotas); }
-    if (N && L.esp) { var outros = L.espDesvios.filter(function (e) { return Math.abs(e - N.esp) > 0.05; }); if (Math.abs(L.esp - N.esp) > 0.05) add('Formatação', 'erro', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ','), 'As normas pedem ' + String(N.esp).replace('.', ',') + '.'); else if (outros.length) add('Formatação', 'aviso', 'Há partes do texto com outro espaçamento', 'Encontrado também: ' + outros.map(function (e) { return String(e).replace('.', ','); }).join(', ') + '. Procure parágrafos com espaçamento diferente.'); else add('Formatação', 'ok', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ',')); }
+    if (N && L.esp) { var outros = L.espDesvios.filter(function (e) { return Math.abs(e - N.esp) > (L.tolE || 0.05); }); if (Math.abs(L.esp - N.esp) > (L.tolE || 0.05)) add('Formatação', 'erro', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ','), 'As normas pedem ' + String(N.esp).replace('.', ',') + '.'); else if (outros.length) add('Formatação', 'aviso', 'Há partes do texto com outro espaçamento', 'Encontrado também: ' + outros.map(function (e) { return String(e).replace('.', ','); }).join(', ') + '. Procure parágrafos com espaçamento diferente.'); else add('Formatação', 'ok', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ',')); }
     add('Formatação', L.numPag ? 'ok' : 'aviso', L.numPag ? 'As páginas estão numeradas' : 'Não foi encontrada numeração de páginas', L.numPag ? '' : 'Insira o número da página no rodapé ou no cabeçalho.');
   } else add('Formatação', 'info', 'Formatação não verificada', 'Num PDF não é possível ler margens, letra e espaçamento com segurança. Carregue a versão Word (.docx) para esta parte.');
   // 2. estrutura
@@ -8117,18 +8119,18 @@ function m3Verificar(L, N, d) {
   var ini = sec.intro >= 0 ? sec.intro : 0, fim = sec.biblio > ini ? sec.biblio : pars.length, corpo = pars.slice(ini, fim), refsCorpo = [];
   var car = corpo.reduce(function (s, p) { refsCorpo = refsCorpo.concat(p.refs); return s + p.t.length; }, 0), carN = refsCorpo.reduce(function (s, r) { return s + (L.notas[r] || '').length; }, 0);
   var pal = corpo.reduce(function (s, p) { return s + (p.t.trim() ? p.t.trim().split(/\s+/).length : 0); }, 0);
-  var extDet = num(car) + ' caracteres com espaços sem notas' + (L.tipo === 'docx' ? ', ' + num(car + carN) + ' com notas' : '') + ' · ' + num(pal) + ' palavras' + (sec.intro >= 0 ? ' (da introdução até à bibliografia)' : ' (todo o texto: não foi encontrada a introdução)');
+  var extDet = num(car) + ' caracteres com espaços sem notas' + (L.completo ? ', ' + num(car + carN) + ' com notas' : '') + ' · ' + num(pal) + ' palavras' + (sec.intro >= 0 ? ' (da introdução até à bibliografia)' : ' (todo o texto: não foi encontrada a introdução)');
   if (N && N.limite) {
     var usado = N.limUnid === 'pal' ? pal : (N.limNotas ? car + carN : car);
     if (usado > N.limite) add('Extensão', 'erro', 'Acima do limite do regulamento', extDet + '. Limite: ' + num(N.limite) + (N.limUnid === 'pal' ? ' palavras' : ' caracteres') + (N.limNotas ? ' com notas.' : '.'));
     else add('Extensão', 'ok', 'Dentro do limite (' + Math.round(100 * usado / N.limite) + '%)', extDet + '. Limite: ' + num(N.limite) + (N.limUnid === 'pal' ? ' palavras.' : ' caracteres.'));
   } else add('Extensão', 'info', 'Contagem', extDet + '. Indique o limite nas normas para comparar.');
-  if (L.tipo === 'pdf') add('Extensão', 'info', 'Contagem aproximada', 'No PDF as notas de rodapé misturam-se com o texto da página, por isso a contagem inclui-as.');
+  if (!L.completo) add('Extensão', 'info', 'Contagem aproximada', 'No PDF as notas de rodapé misturam-se com o texto da página, por isso a contagem inclui-as.');
   // 4. citações e bibliografia
   var bibTxt = sec.biblio >= 0 ? pars.slice(sec.biblio + 1, sec.juris > sec.biblio ? sec.juris : pars.length).map(function (p) { return p.t; }).join('\n') : '';
   var apelidos = function (t) { var o = {}; (t.match(/\b[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]{3,}(?:[- ][A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]{2,})*\b/g) || []).forEach(function (w) { if (!/^(STJ|STA|TRL|TRP|TRC|TRG|TRE|TCA|TCAS|TCAN|TJUE|TEDH|CRP|CPC|CPP|CPA|CPTA|CIRE|ECLI|DGSI|ISBN|ISSN|DOI|URL|PORTUGAL|UNIÃO|EUROPEIA|IDEM|IBIDEM|OB|CIT|VOL|DL|DR|AUJ|UE|EU|PDF|LDA|SA|AAFDL)$/.test(w) && !/^[IVXLC]+$/.test(w)) o[w] = 1; }); return o; };
   if (sec.biblio < 0) add('Citações e bibliografia', 'erro', 'Não foi encontrada a bibliografia', 'Confirme que a secção se chama «Bibliografia» ou «Referências bibliográficas».');
-  else if (L.tipo === 'docx' && Object.keys(L.notas).length) {
+  else if (L.completo && Object.keys(L.notas).length) {
     var bA = apelidos(bibTxt), bW = {}, faltam = {}; Object.keys(bA).forEach(function (a) { a.split(/[- ]/).forEach(function (w) { bW[w] = 1; }); });
     Object.keys(L.notas).forEach(function (k) { if (/\b(ac[óo]rd[ãa]o|ac\.|proc(esso)?\.?\s*n\.?)/i.test(L.notas[k])) return; Object.keys(apelidos(L.notas[k])).forEach(function (a) { if (bA[a] || a.split(/[- ]/).some(function (w) { return w.length >= 4 && bW[w]; })) return; (faltam[a] = faltam[a] || []).push(k); }); });
     var fl = Object.keys(faltam);
@@ -8137,9 +8139,9 @@ function m3Verificar(L, N, d) {
     var tudo = pars.slice(0, sec.biblio).map(function (p) { return p.t; }).join(' ') + ' ' + notasTxt, nA = apelidos(tudo);
     var nunca = bibTxt.split('\n').filter(function (l) { return l.trim().length > 20; }).filter(function (l) { var a = Object.keys(apelidos(l))[0]; return a && !nA[a]; });
     if (nunca.length) add('Citações e bibliografia', 'aviso', nunca.length + (nunca.length === 1 ? ' obra da bibliografia nunca é citada' : ' obras da bibliografia nunca são citadas'), nunca.slice(0, 5).map(function (l) { return l.slice(0, 90); }).join(' · ') + (nunca.length > 5 ? '…' : ''));
-  } else if (L.tipo === 'pdf') add('Citações e bibliografia', 'info', 'Cruzamento das notas com a bibliografia não verificado', 'Precisa da versão Word para separar as notas de rodapé do texto.');
+  } else if (!L.completo) add('Citações e bibliografia', 'info', 'Cruzamento das notas com a bibliografia não verificado', 'Precisa da versão Word para separar as notas de rodapé do texto.');
   // 5. jurisprudência
-  var fontesTxt = L.tipo === 'docx' ? Object.keys(L.notas).map(function (k) { return { ond: 'nota ' + k, t: L.notas[k] }; }).concat(pars.map(function (p, i) { return { ond: 'parágrafo ' + (i + 1), t: p.t }; })) : pars.map(function (p, i) { return { ond: 'linha ' + (i + 1), t: p.t }; });
+  var fontesTxt = L.completo ? Object.keys(L.notas).map(function (k) { return { ond: 'nota ' + k, t: L.notas[k] }; }).concat(pars.map(function (p, i) { return { ond: 'parágrafo ' + (i + 1), t: p.t }; })) : pars.map(function (p, i) { return { ond: 'linha ' + (i + 1), t: p.t }; });
   var reAc = new RegExp('(ac[óo]rd[ãa]o|\\bac\\.)\\s+(?:do |da |n\\.?\\s?º\\s*[\\d\\/]+\\s+do\\s+)?' + M3_TRIB, 'gi'), acs = 0, semProc = [], semData = [];
   fontesTxt.forEach(function (f) {
     var m; reAc.lastIndex = 0;
@@ -8169,7 +8171,7 @@ function m3Verificar(L, N, d) {
   else add('Língua e coerência', 'ok', 'Grafia uniforme' + (antes > depois ? ' (anterior ao Acordo Ortográfico)' : ''));
   // 8. citações literais
   var longas = 0, semNota = 0;
-  pars.forEach(function (p) { (p.t.match(/[«“"][^»”"]{20,}[»”"]/g) || []).forEach(function (c) { if (c.split(/\s+/).length > 40) longas++; if (L.tipo === 'docx' && !p.refs.length) semNota++; }); });
+  pars.forEach(function (p) { (p.t.match(/[«“"][^»”"]{20,}[»”"]/g) || []).forEach(function (c) { if (c.split(/\s+/).length > 40) longas++; if (L.completo && !p.refs.length) semNota++; }); });
   if (longas) add('Citações literais', 'aviso', longas + (longas === 1 ? ' citação com mais de 40 palavras' : ' citações com mais de 40 palavras') + ' no meio do texto', 'As citações longas costumam ir em bloco destacado, sem aspas e com recuo.');
   if (semNota) add('Citações literais', 'aviso', semNota + (semNota === 1 ? ' parágrafo com citação entre aspas sem nota de rodapé' : ' parágrafos com citações entre aspas sem nota de rodapé'), 'Confirme que a fonte de cada citação está identificada.');
   if (!longas && !semNota) add('Citações literais', 'ok', 'Citações entre aspas sem problemas detetados');
@@ -8283,7 +8285,7 @@ function m3VNormas(d) {
   var N = S.m3NEd, h = '';
   if (N) return m3NormaForm(N);
   h += '<section class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Normas da faculdade</h2><button class="btn sm wine" data-a="m3-n-nova">' + I.plus + 'Novas normas</button></div><p class="gu-qn">Carregue o documento oficial com as normas de formatação (PDF ou Word) ou preencha-as à mão. As normas ficam só na sua conta e são usadas na verificação da tese.</p>' +
-    '<label class="m3-drop"><input type="file" accept=".pdf,.docx" data-m3-file="normas">' + I.file + '<span><b>Carregar o documento das normas</b><span>O texto é lido no seu dispositivo. Depois revê cada valor antes de guardar.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
+    '<label class="m3-drop"><input type="file" accept=".pdf,.docx,.doc" data-m3-file="normas">' + I.file + '<span><b>Carregar o documento das normas</b><span>O texto é lido no seu dispositivo. Depois revê cada valor antes de guardar.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
     (d.normas.length ? '<div class="list">' + d.normas.map(function (n) { var on = n.id === (m3Norma(d) || {}).id; return '<div class="li" style="cursor:default;flex-wrap:wrap"><span class="tx"><b>' + esc(n.fac || 'Normas sem nome') + (on ? ' <span class="chip ok">Em uso</span>' : '') + '</b><span>' + esc([n.curso, n.fonte + ' ' + n.tam, 'espaçamento ' + String(n.esp).replace('.', ','), n.limite ? n.limite.toLocaleString('pt-PT') + (n.limUnid === 'pal' ? ' palavras' : ' caracteres') : ''].filter(Boolean).join(' · ')) + '</span></span><div class="row" style="gap:6px">' + (on ? '' : '<button class="btn sm" data-a="m3-n-usar" data-id="' + n.id + '">Usar</button>') + '<button class="btn sm" data-a="m3-n-edit" data-id="' + n.id + '">Editar</button><button class="icon-btn" data-a="m3-n-del" data-id="' + n.id + '" aria-label="Apagar">' + I.trash + '</button></div></div>'; }).join('') + '</div>' : '<div class="empty"><span>Ainda não tem normas guardadas.</span></div>') + '</section>';
   return h;
 }
@@ -8305,7 +8307,7 @@ function m3VVerificar(d) {
   var N = m3Norma(d), rel = S.m3Rel || d.ultVerif || null, h = '';
   h += '<section class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Verificar a tese</h2>' + (N ? '<span class="chip gray">Normas: ' + esc(N.fac || 'sem nome') + '</span>' : '<button class="btn sm" data-a="ds-tab" data-id="normas">Indicar as normas da faculdade</button>') + '</div>' +
     '<p class="gu-qn">Carregue o ficheiro da dissertação e receba um relatório: formatação, estrutura, extensão, citações, jurisprudência, artigos de lei e coerência da escrita. O ficheiro é lido no seu dispositivo e não é enviado para nenhum servidor.</p>' +
-    '<label class="m3-drop"><input type="file" accept=".docx,.pdf" data-m3-file="tese">' + I.file + '<span><b>Escolher o ficheiro da tese</b><span>Word (.docx) para a verificação completa. PDF: estrutura, extensão, jurisprudência, artigos e língua.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
+    '<label class="m3-drop"><input type="file" accept=".docx,.doc,.pdf" data-m3-file="tese">' + I.file + '<span><b>Escolher o ficheiro da tese</b><span>Word (.docx ou .doc) ou PDF. A verificação é completa nos três formatos.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
     (N ? '' : '<div class="note">Sem normas indicadas, a formatação e a extensão não são comparadas com nenhum regulamento.</div>') + '</section>';
   if (!rel) return h;
   var nE = rel.R.filter(function (r) { return r.nivel === 'erro'; }).length, nA = rel.R.filter(function (r) { return r.nivel === 'aviso'; }).length, nO = rel.R.filter(function (r) { return r.nivel === 'ok'; }).length;
@@ -8416,9 +8418,9 @@ document.addEventListener('change', function (e) {
   if (t.dataset.m3File) {
     var f = t.files && t.files[0]; if (!f) return; var tipo = t.dataset.m3File, nome = (f.name || '').toLowerCase();
     if (f.size > 40 * 1024 * 1024) { toast('O ficheiro tem mais de 40 MB.'); return; }
-    if (!/\.(docx|pdf)$/.test(nome)) { toast(/\.doc$/.test(nome) ? 'Os ficheiros .doc antigos não são suportados: guarde-o como .docx.' : 'Use um ficheiro Word (.docx) ou PDF.'); return; }
+    if (!/\.(docx|doc|pdf)$/.test(nome)) { toast('Use um ficheiro Word (.docx ou .doc) ou PDF.'); return; }
     S.m3Nome = f.name; m3Estado('A ler o ficheiro…', 0.1);
-    var ler = /\.pdf$/.test(nome) ? m3LerPdf(f) : f.arrayBuffer().then(m3LerDocx);
+    var ler = f.arrayBuffer().then(function (buf) { var u = new Uint8Array(buf, 0, Math.min(8, buf.byteLength)); if (u[0] === 0x25 && u[1] === 0x50) return m6LerPdf(buf); if (u[0] === 0x50 && u[1] === 0x4B) return m3LerDocx(buf); if (u[0] === 0xD0 && u[1] === 0xCF) return m6LerDoc(buf); throw new Error('O ficheiro não parece ser um documento Word ou PDF válido.'); });
     ler.then(function (L) {
       if (tipo === 'normas') {
         var n = m3NormasDeTexto(L.pars.map(function (p) { return p.t; }).join('\n')); n._novo = true; n._origem = f.name; S.m3NEd = n; S.m3Prog = null; render();
@@ -8709,6 +8711,378 @@ document.addEventListener('change', function (e) {
 /* depois de adicionar uma ligação, limpa o campo */
 var _m3UrlAddM4 = A['m3-url-add'];
 A['m3-url-add'] = function () { _m3UrlAddM4(); setTimeout(function () { var e = $('#m3-url'); if (e) e.value = ''; }, 60); };
+
+/* ===== LEXDESK — Mestrado (5): verificação mais fina (segundas citações, numeração dos títulos,
+   diplomas revogados) e histórico das verificações. ===== */
+
+function m5Romano(s) { var v = { I: 1, V: 5, X: 10, L: 50, C: 100 }, t = 0, u = String(s).toUpperCase(); for (var i = 0; i < u.length; i++) { var a = v[u[i]], b = v[u[i + 1]] || 0; if (!a) return NaN; t += a < b ? -a : a; } return t; }
+var M5_REVOG = [
+  [/c[óo]digo de processo civil de 1961|\bCPC\s*(?:de\s*)?(?:19)?61\b|\bCPC\/61\b/i, 'Código de Processo Civil de 1961', 'substituído pelo CPC de 2013 (Lei n.º 41/2013)'],
+  [/c[óo]digo do trabalho de 2003|\bCT\s*(?:de\s*)?2003\b|lei n\.?\s?º\s*99\/2003/i, 'Código do Trabalho de 2003', 'revogado pela Lei n.º 7/2009, que aprovou o Código do Trabalho em vigor'],
+  [/decreto-lei n\.?\s?º\s*442\/91|\bCPA\s*(?:de\s*)?(?:19)?91\b|\bCPA\/91\b/i, 'Código do Procedimento Administrativo de 1991', 'revogado pelo Decreto-Lei n.º 4/2015'],
+  [/\bRAU\b|decreto-lei n\.?\s?º\s*321-B\/90/i, 'Regime do Arrendamento Urbano (RAU)', 'revogado pela Lei n.º 6/2006 (NRAU)'],
+  [/\bCPEREF\b|decreto-lei n\.?\s?º\s*132\/93/i, 'CPEREF (Decreto-Lei n.º 132/93)', 'substituído pelo CIRE (Decreto-Lei n.º 53/2004)']
+];
+var _m3VerM5 = m3Verificar;
+m3Verificar = function (L, N, d) {
+  var rel = _m3VerM5(L, N, d), pars = L.pars, add = function (area, nivel, txt, det) { rel.R.push({ area: area, nivel: nivel, txt: txt, det: det || '' }); };
+  // 1. segundas citações («ob. cit.», «op. cit.», «idem», «ibidem») sem citação completa anterior
+  if (L.completo) {
+    var ids = Object.keys(L.notas).map(Number).sort(function (a, b) { return a - b; }), vistos = {}, prob = [], ant = null;
+    ids.forEach(function (k) {
+      var t = L.notas[k] || '', segunda = /\b(ob\.?\s*cit|op\.?\s*cit|loc\.?\s*cit|obra citada)\b/i.test(t), idem = /^\s*(idem|ibidem|ibid\.|id\.)\b/i.test(t);
+      var nomes = (t.match(/\b[A-ZÁÂÃÉÊÍÓÔÕÚÇ]{3,}(?:[- ][A-ZÁÂÃÉÊÍÓÔÕÚÇ]{2,})*\b/g) || []).filter(function (w) { return !/^(STJ|STA|TRL|TRP|TRC|TRG|TRE|TCA|TCAS|TCAN|TJUE|TEDH|CRP|CPC|CPP|CPA|CPTA|CIRE|ECLI|DGSI|ISBN|ISSN|DOI|URL|IDEM|IBIDEM|CIT|VOL|AUJ|AAFDL|RLJ|ROA|BMJ)$/.test(w) && !/^[IVXLC]+$/.test(w); });
+      if (idem && ant === null) prob.push('nota ' + k + ': «idem» ou «ibidem» na primeira nota');
+      if (segunda) {
+        if (nomes.length) nomes.forEach(function (n) { var ok = vistos[n] || n.split(/[- ]/).some(function (w) { return w.length >= 4 && vistos[w]; }); if (!ok) prob.push('nota ' + k + ': ' + n + ' com «ob. cit.» antes da citação completa'); });
+        else if (ant === null) prob.push('nota ' + k + ': «ob. cit.» sem autor e sem nota anterior');
+      }
+      if (!segunda && !idem) nomes.forEach(function (n) { if (t.length > n.length + 25) { vistos[n] = 1; n.split(/[- ]/).forEach(function (w) { vistos[w] = 1; }); } });
+      ant = k;
+    });
+    if (prob.length) add('Citações e bibliografia', 'erro', prob.length + (prob.length === 1 ? ' segunda citação sem a citação completa antes' : ' segundas citações sem a citação completa antes'), prob.slice(0, 8).join('; ') + (prob.length > 8 ? '…' : '') + '. A primeira vez que uma obra é citada deve ir por extenso.');
+    else if (ids.some(function (k) { return /\b(ob\.?\s*cit|op\.?\s*cit)\b/i.test(L.notas[k]); })) add('Citações e bibliografia', 'ok', 'As remissões «ob. cit.» seguem uma citação completa');
+  }
+  // 2. numeração dos títulos
+  var tits = pars.filter(function (p) { return p.nivel != null && p.t && p.t.trim().length < 160; }).map(function (p) { return p.t.trim(); }), grupos = {}, falhas = [];
+  tits.forEach(function (t) {
+    var m, chave, num, rot;
+    if ((m = /^(cap[íi]tulo|parte|t[íi]tulo|sec[çc][ãa]o)\s+([IVXLC]+|\d+)\b/i.exec(t))) { chave = norm(m[1]); num = /^\d+$/.test(m[2]) ? Number(m[2]) : m5Romano(m[2]); rot = m[1] + ' ' + m[2]; }
+    else if ((m = /^(\d+(?:\.\d+)*)\.?\s+\S/.exec(t))) { var ps = m[1].split('.'); chave = 'n' + ps.length + ':' + ps.slice(0, -1).join('.'); num = Number(ps[ps.length - 1]); rot = m[1]; }
+    else if ((m = /^([IVXLC]+)[\.\s\-–·]+\S/.exec(t)) && !isNaN(m5Romano(m[1]))) { chave = 'rom'; num = m5Romano(m[1]); rot = m[1]; }
+    else return;
+    if (/^cap|^parte|^tit|^rom$/.test(chave)) Object.keys(grupos).forEach(function (g) { if (/^n\d/.test(g)) delete grupos[g]; });
+    if (/^n1:/.test(chave)) Object.keys(grupos).forEach(function (g) { if (/^n[2-9]/.test(g)) delete grupos[g]; });
+    var g = grupos[chave];
+    if (g) { if (num === g.n) falhas.push(rot + ' repetido'); else if (num !== g.n + 1) falhas.push('depois de ' + g.rot + ' vem ' + rot); }
+    else if (num > 1 && !/^n1:$/.test(chave) && chave !== 'rom' && !/^(cap|parte|tit)/.test(chave)) falhas.push(rot + ' sem o número 1 antes');
+    grupos[chave] = { n: num, rot: rot };
+  });
+  if (L.completo) {
+    if (falhas.length) add('Estrutura', 'aviso', 'Numeração dos títulos com saltos ou repetições', falhas.slice(0, 8).join('; ') + (falhas.length > 8 ? '…' : '') + '. Só é verificada a numeração escrita à mão; a numeração automática do Word não é lida.');
+    else if (tits.length > 2) add('Estrutura', 'ok', 'Numeração dos títulos sem saltos');
+  }
+  // 3. diplomas revogados
+  var tudo = pars.map(function (p) { return p.t; }).join(' ') + ' ' + Object.keys(L.notas).map(function (k) { return L.notas[k]; }).join(' '), rv = [];
+  M5_REVOG.forEach(function (x) { if (x[0].test(tudo)) rv.push(x[1] + ': ' + x[2]); });
+  if (rv.length) add('Artigos de lei', 'aviso', rv.length === 1 ? 'Cita um diploma já revogado' : 'Cita ' + rv.length + ' diplomas já revogados', rv.join('; ') + '. Se a análise é histórica ou de direito transitório, está correto; caso contrário, atualize para o diploma em vigor.');
+  return rel;
+};
+
+/* ---------- histórico ---------- */
+var _m3ConfM5 = m3ConfirmarArtigos;
+m3ConfirmarArtigos = function (rel) {
+  return _m3ConfM5(rel).then(function (r) {
+    var d = m3D(), h = Array.isArray(d.verifHist) ? d.verifHist : [], ar = {};
+    r.R.forEach(function (x) { var a = ar[x.area] || (ar[x.area] = [0, 0]); if (x.nivel === 'erro') a[0]++; else if (x.nivel === 'aviso') a[1]++; });
+    h.push({ id: uid('vh'), quando: r.quando, nome: r.nome, tipo: r.tipo, norma: r.norma, e: r.R.filter(function (x) { return x.nivel === 'erro'; }).length, a: r.R.filter(function (x) { return x.nivel === 'aviso'; }).length, o: r.R.filter(function (x) { return x.nivel === 'ok'; }).length, areas: ar, erros: r.R.filter(function (x) { return x.nivel === 'erro'; }).map(function (x) { return x.txt; }).slice(0, 12) });
+    d.verifHist = h.slice(-20); msGuardar(d);
+    return r;
+  });
+};
+function m5Hist(d) {
+  var h = (d.verifHist || []).slice(); if (!h.length) return '';
+  var ult = h[h.length - 1], ant = h.length > 1 ? h[h.length - 2] : null, max = Math.max.apply(null, h.map(function (x) { return x.e + x.a; }).concat([1]));
+  var dt = function (q) { return new Date(q).toLocaleDateString('pt-PT', { day: 'numeric', month: 'short' }).replace('.', ''); };
+  var dif = '';
+  if (ant) {
+    var de = ult.e - ant.e, da = ult.a - ant.a;
+    dif = de < 0 ? 'Menos ' + (-de) + (de === -1 ? ' ponto a corrigir' : ' pontos a corrigir') + ' do que na verificação de ' + dt(ant.quando) + '.' : de > 0 ? 'Mais ' + de + (de === 1 ? ' ponto a corrigir' : ' pontos a corrigir') + ' do que na verificação de ' + dt(ant.quando) + '.' : 'O mesmo número de pontos a corrigir que na verificação de ' + dt(ant.quando) + (da < 0 ? ', com menos ' + (-da) + ' avisos.' : da > 0 ? ', com mais ' + da + ' avisos.' : '.');
+    var resolvidos = ant.erros.filter(function (t) { return ult.erros.indexOf(t) < 0; }), novos = ult.erros.filter(function (t) { return ant.erros.indexOf(t) < 0; });
+    if (resolvidos.length || novos.length) dif += '<ul class="m5-dl">' + resolvidos.slice(0, 5).map(function (t) { return '<li class="ok">Resolvido: ' + esc(t) + '</li>'; }).join('') + novos.slice(0, 5).map(function (t) { return '<li class="erro">Novo: ' + esc(t) + '</li>'; }).join('') + '</ul>';
+  }
+  return '<section class="card m5-h"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Evolução da tese</h2><span class="gu-qn" style="margin:0">' + h.length + (h.length === 1 ? ' verificação' : ' verificações') + '</span></div>' +
+    (ant ? '<div class="m5-dif' + (ult.e < ant.e ? ' bom' : ult.e > ant.e ? ' mau' : '') + '">' + dif + '</div>' : '<p class="gu-qn" style="margin:0">Volte a verificar depois de corrigir para ver aqui a evolução.</p>') +
+    '<div class="m5-bars" role="img" aria-label="Pontos a corrigir e avisos em cada verificação">' + h.map(function (x) { return '<div class="m5-b" title="' + esc(dt(x.quando) + ': ' + x.e + ' a corrigir, ' + x.a + ' avisos') + '"><span class="m5-st"><i class="a" style="height:' + Math.round(100 * x.a / max) + '%"></i><i class="e" style="height:' + Math.round(100 * x.e / max) + '%"></i></span><b>' + x.e + '</b><small>' + dt(x.quando) + '</small></div>'; }).join('') + '</div>' +
+    '<div class="m3-leg"><span><i style="background:#8A1C2B"></i>A corrigir</span><span><i style="background:#E0B25C"></i>Avisos</span></div>' +
+    '<div class="m5-tw"><table class="m3-tab"><thead><tr><th>Data</th><th>Ficheiro</th><th>A corrigir</th><th>Avisos</th><th></th></tr></thead><tbody>' + h.slice().reverse().map(function (x) { return '<tr><td>' + new Date(x.quando).toLocaleString('pt-PT', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + '</td><td>' + esc(x.nome || '—') + '</td><td><b class="m5-n e">' + x.e + '</b></td><td><b class="m5-n a">' + x.a + '</b></td><td><button class="icon-btn" data-a="m5-h-del" data-id="' + x.id + '" aria-label="Apagar este registo">' + I.trash + '</button></td></tr>'; }).join('') + '</tbody></table></div></section>';
+}
+var _m3VVerM5 = m3VVerificar;
+m3VVerificar = function (d) {
+  var h = _m3VVerM5(d), hist = m5Hist(d); if (!hist) return h;
+  var i = h.indexOf('<div class="m3-areas">');
+  return i >= 0 ? h.slice(0, i) + hist + h.slice(i) : h + hist;
+};
+A['m5-h-del'] = function (el) { m3Mod(function (d) { d.verifHist = (d.verifHist || []).filter(function (x) { return x.id !== el.dataset.id; }); }); };
+
+/* ===== LEXDESK — Mestrado (6): leitura completa de PDF e de Word antigo (.doc).
+   Tudo é lido no dispositivo do utilizador. ===== */
+
+function m6FonteLimpa(n) {
+  var s = String(n || '').replace(/^[A-Z]{6}\+/, '').replace(/[,-](Bold|Italic|Oblique|BoldItalic|BoldOblique|Regular|Roman|Book|Medium|Semibold|SemiBold|Black|Light)+$/i, '').replace(/(PSMT|PS|MT)$/, '');
+  var c = s.replace(/[\s_-]/g, '').toLowerCase();
+  for (var i = 0; i < M3_FONTES.length; i++) if (c.indexOf(M3_FONTES[i].replace(/\s/g, '').toLowerCase()) === 0) return M3_FONTES[i];
+  if (/^times|^liberationserif|^tinos/.test(c)) return 'Times New Roman';
+  if (/^liberationsans|^arimo/.test(c)) return 'Arial';
+  if (/^carlito/.test(c)) return 'Calibri';
+  if (/^caladea/.test(c)) return 'Cambria';
+  return s.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+function m6MesmaFonte(a, b) { return m6FonteLimpa(a).replace(/\s/g, '').toLowerCase() === m6FonteLimpa(b).replace(/\s/g, '').toLowerCase(); }
+function m6Moda(o) { var k = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; })[0]; return k == null ? null : k; }
+/* altura de uma linha simples, em proporção do tamanho da letra (aproximada, por tipo de letra) */
+var M6_LINHA = { 'Times New Roman': 1.15, 'Arial': 1.15, 'Calibri': 1.22, 'Cambria': 1.17, 'Garamond': 1.12, 'Georgia': 1.14, 'Book Antiqua': 1.17, 'Palatino Linotype': 1.32, 'Verdana': 1.22, 'Helvetica': 1.15 };
+function m6Esp(r) { var op = [1, 1.15, 1.5, 2], m = op[0]; op.forEach(function (v) { if (Math.abs(v - r) < Math.abs(m - r)) m = v; }); return m; }
+
+/* ---------- PDF ---------- */
+function m6LerPdf(buf) {
+  return exrScript(EXR_LIB.pdf).then(function () { pdfjsLib.GlobalWorkerOptions.workerSrc = EXR_LIB.pdfw; return pdfjsLib.getDocument({ data: buf }).promise; }).then(function (pdf) {
+    var n = pdf.numPages, pags = [], i = 1, nomes = {};
+    var uma = function () {
+      if (i > n) return Promise.resolve();
+      m3Estado('A ler a página ' + i + ' de ' + n + '…', 0.1 + 0.6 * i / n);
+      var pgI = i;
+      return pdf.getPage(pgI).then(function (pg) {
+        var vp = pg.getViewport({ scale: 1 });
+        var ops = pgI <= 12 ? pg.getOperatorList().catch(function () { return null; }) : Promise.resolve(null);
+        return ops.then(function () { return pg.getTextContent(); }).then(function (tc) {
+          var its = [];
+          tc.items.forEach(function (it) {
+            if (!it.str) return;
+            if (!(it.fontName in nomes)) { var real = null; try { var fo = pg.commonObjs.get(it.fontName); real = fo && (fo.name || fo.loadedName); } catch (e) { } nomes[it.fontName] = real || (tc.styles[it.fontName] && tc.styles[it.fontName].fontFamily) || ''; }
+            var t = it.transform, sz = Math.abs(t[3]) || Math.hypot(t[2], t[3]);
+            its.push({ s: it.str, x: t[4], y: t[5], w: it.width, sz: sz, f: it.fontName });
+          });
+          pags.push({ W: vp.width, H: vp.height, its: its });
+          i++; return uma();
+        });
+      });
+    };
+    return uma().then(function () { return m6PdfAnalisar(pags, nomes); });
+  });
+}
+function m6PdfAnalisar(pags, nomes) {
+  var szC = {};
+  pags.forEach(function (p) { p.its.forEach(function (it) { var k = Math.round(it.sz * 2) / 2; szC[k] = (szC[k] || 0) + it.s.length; }); });
+  var B = Number(m6Moda(szC) || 12);
+  if (!Object.keys(szC).length) throw new Error('Este PDF não tem texto selecionável (parece digitalizado). Exporte a tese do Word para PDF ou carregue o ficheiro Word.');
+  // linhas
+  pags.forEach(function (p) {
+    var its = p.its.slice().sort(function (a, b) { return b.y - a.y || a.x - b.x; }), ls = [];
+    its.forEach(function (it) {
+      var l = ls[ls.length - 1];
+      if (l && Math.abs(it.y - l.y) <= Math.max(2, 0.45 * Math.max(l.sz, it.sz))) { l.its.push(it); if (it.sz > l.sz) { l.sz = it.sz; l.y = it.y; } }
+      else ls.push({ y: it.y, sz: it.sz, its: [it] });
+    });
+    ls.forEach(function (l) {
+      l.its.sort(function (a, b) { return a.x - b.x; });
+      var refs = [], txt = '', fc = {}, ult = null;
+      l.its.forEach(function (it) {
+        var sup = it.sz < l.sz * 0.8 && it.y > l.y + 0.5 && /^\s*\d{1,4}\s*$/.test(it.s);
+        if (sup) { refs.push(Number(it.s.trim())); txt += ''; ult = it; return; }
+        if (ult && it.x - (ult.x + ult.w) > it.sz * 0.15 && !/\s$/.test(txt) && !/^\s/.test(it.s)) txt += ' ';
+        txt += it.s; ult = it; fc[it.f] = (fc[it.f] || 0) + it.s.length;
+      });
+      var ini = l.its[0], fim = l.its[l.its.length - 1];
+      l.t = txt.replace(/\s+/g, ' ').trim(); l.refs = refs; l.x0 = ini.x; l.x1 = fim.x + fim.w; l.f = m6Moda(fc);
+      l.bold = /bold|black|heavy|semibold|,B\b/i.test(nomes[l.f] || '');
+      var szw = {}; l.its.forEach(function (it) { if (it.s.trim() && !(it.sz < l.sz * 0.8 && /^\s*\d{1,4}\s*$/.test(it.s))) { var k = Math.round(it.sz * 2) / 2; szw[k] = (szw[k] || 0) + it.s.trim().length; } }); var ks = Object.keys(szw).sort(function (a, b) { return szw[b] - szw[a]; }); if (ks.length > 1 && /^\d{1,4}$/.test((l.its[0].s || '').trim()) && szw[ks[0]] <= 4) ks.shift(); l.sz = ks.length ? Number(ks[0]) : Math.round(l.sz * 2) / 2;
+    });
+    p.ls = ls.filter(function (l) { return l.t || l.refs.length; });
+  });
+  // números de página e zona das notas
+  var numPag = 0, notasL = [], corpoL = [];
+  pags.forEach(function (p, pi) {
+    var ls = p.ls, ult = ls.length - 1;
+    ls.forEach(function (l) { l.pn = false; l.nota = false; l.pg = pi; });
+    var pn = ls.filter(function (l) { return (l.y < p.H * 0.1 || l.y > p.H * 0.9) && /^(\d{1,4}|[ivxlc]{1,6})$/i.test(l.t); });
+    if (pn.length) { numPag++; pn.forEach(function (l) { l.pn = true; }); }
+    var corpo = ls.filter(function (l) { return !l.pn && l.sz >= B * 0.93; }), baixo = corpo.length ? corpo[corpo.length - 1].y : p.H;
+    ls.forEach(function (l) { if (!l.pn && l.sz < B * 0.93 && l.y < baixo) l.nota = true; });
+    ls.forEach(function (l) { if (l.pn) return; (l.nota ? notasL : corpoL).push(l); });
+  });
+  // notas de rodapé
+  var notas = {}, atual = null, prox = 1;
+  notasL.forEach(function (l) {
+    var m = /^(\d{1,4})\s*(.*)$/.exec(l.t), num = l.refs.length ? l.refs[0] : m ? Number(m[1]) : null;
+    if (num != null && (num === prox || (num > prox && num < prox + 3))) { atual = num; prox = num + 1; notas[atual] = (l.refs.length ? l.t : m[2]).trim(); }
+    else if (atual != null) notas[atual] += ' ' + l.t;
+  });
+  // margens e espaçamento (linhas do corpo)
+  var xs = {}, xe = {}, gaps = {}, tops = [], bots = [], fontes = {};
+  corpoL.forEach(function (l, k) {
+    if (l.sz === B && l.t.length > 40) { var a = Math.round(l.x0), b = Math.round(l.x1); xs[a] = (xs[a] || 0) + 1; xe[b] = (xe[b] || 0) + 1; fontes[l.f] = (fontes[l.f] || 0) + l.t.length; }
+    var nx = corpoL[k + 1];
+    if (nx && nx.pg === l.pg && l.sz === B && nx.sz === B && !l.bold && !nx.bold && l.t.length > 70) { var g = Math.round((l.y - nx.y) * 2) / 2; if (g > 0 && g < B * 3) gaps[g] = (gaps[g] || 0) + 1; }
+  });
+  pags.forEach(function (p) { var c = p.ls.filter(function (l) { return !l.pn && l.sz >= B * 0.93 && l.t.length > 30; }); if (c.length > 8) tops.push(p.H - (c[0].y + c[0].sz * 0.95)); var tudo = p.ls.filter(function (l) { return !l.pn; }); if (tudo.length > 20) bots.push(tudo[tudo.length - 1].y - tudo[tudo.length - 1].sz * 0.3); });
+  var W = pags[0].W, xl = Number(m6Moda(xs)), xr = Object.keys(xe).map(Number).filter(function (v) { return xe[v] >= 2; }).sort(function (a, b) { return b - a; })[0];
+  var cm = function (pt) { return Math.round(pt / 72 * 2.54 * 10) / 10; }, med = function (a) { if (!a.length) return null; a = a.slice().sort(function (x, y) { return x - y; }); return a[Math.floor(a.length / 2)]; };
+  var bmin = bots.length ? bots.slice().sort(function (x, y) { return x - y; })[Math.floor(bots.length * 0.1)] : null;
+  var fNome = m6FonteLimpa(nomes[m6Moda(fontes)] || ''), gMod = Number(m6Moda(gaps)), fator = M6_LINHA[fNome] || 1.15;
+  var espC = {}; Object.keys(gaps).forEach(function (g) { var e = m6Esp(Number(g) / (B * fator)); espC[e] = (espC[e] || 0) + gaps[g]; });
+  var totG = Object.keys(gaps).reduce(function (s, g) { return s + gaps[g]; }, 0);
+  var nsz = {}; notasL.forEach(function (l) { nsz[l.sz] = (nsz[l.sz] || 0) + l.t.length; });
+  // parágrafos e títulos
+  var pars = [], cur = null, colW = xr && xl ? xr - xl : W * 0.6, toc = false, emIndice = false;
+  corpoL.forEach(function (l, k) {
+    var ant = corpoL[k - 1], curto = l.t.length < 150 && !/[.;:,]$/.test(l.t);
+    var tit = curto && ((l.sz >= B + 1) || (l.bold && l.t.length < 120)) && !/^\d+$/.test(l.t);
+    var nv = tit ? (l.sz >= B + 1.5 || /^(cap[íi]tulo|parte|introdu|conclus|bibliograf|refer[êe]ncias|resumo|abstract|[íi]ndice|lista de)/i.test(l.t) ? 1 : 2) : null;
+    if (/\.{4,}\s*\d+$|\s{3,}\d+$/.test(l.t)) { toc = toc || emIndice; }
+    var novo = !cur || nv != null || cur.nivel != null || !ant || ant.pg !== l.pg && false || (ant && ant.pg === l.pg && (ant.y - l.y) > (gMod || B * 1.5) * 1.4) || (ant && ant.x1 < (xr || W) - colW * 0.15 && /[.:;!?»”"]$/.test(ant.t)) || (l.x0 > (xl || 0) + 8 && ant && /[.:;!?»”"]$/.test(ant.t)) || l.sz !== (ant ? ant.sz : l.sz);
+    if (novo) { cur = { t: l.t, nivel: nv, refs: l.refs.slice() }; pars.push(cur); if (nv != null) emIndice = /^([íi]ndice|sum[áa]rio)/i.test(l.t); }
+    else { cur.t = /[a-zà-ú]-$/.test(cur.t) && /^[a-zà-ú]/.test(l.t) ? cur.t.slice(0, -1) + l.t : cur.t + ' ' + l.t; cur.refs = cur.refs.concat(l.refs); }
+  });
+  return {
+    tipo: 'pdf', completo: true, tolM: 0.35, tolE: 0.12, pars: pars, notas: notas, paginas: pags.length,
+    margens: xl ? { l: cm(xl), r: xr ? cm(W - xr) : null, t: tops.length ? cm(tops.slice().sort(function (x, y) { return x - y; })[Math.floor(tops.length * 0.2)]) : null, b: bmin != null ? cm(bmin) : null } : null,
+    fonte: fNome || null, tam: B, esp: totG >= 5 ? Number(m6Moda(espC)) : null, tamNotas: Object.keys(nsz).length ? Number(m6Moda(nsz)) : null,
+    espDesvios: Object.keys(espC).filter(function (e) { return espC[e] > totG * 0.15; }).map(Number),
+    numPag: numPag >= Math.max(1, Math.floor((pags.length - 2) * 0.5)), toc: toc
+  };
+}
+
+/* ---------- Word 97-2003 (.doc) ---------- */
+function m6Cfb(buf) {
+  var dv = new DataView(buf), u8 = new Uint8Array(buf);
+  if (dv.getUint32(0, true) !== 0xE011CFD0) throw new Error('O ficheiro .doc não é válido.');
+  var ss = 1 << dv.getUint16(30, true), mss = 1 << dv.getUint16(32, true), dir0 = dv.getUint32(48, true), cut = dv.getUint32(56, true), mf0 = dv.getUint32(60, true), dif0 = dv.getUint32(68, true), nDif = dv.getUint32(72, true), FIM = 0xFFFFFFFA;
+  var off = function (s) { return (s + 1) * ss; }, difat = [], i, v;
+  for (i = 0; i < 109; i++) { v = dv.getUint32(76 + i * 4, true); if (v < FIM) difat.push(v); }
+  for (var d = dif0, k = 0; k < nDif && d < FIM; k++) { for (i = 0; i < ss / 4 - 1; i++) { v = dv.getUint32(off(d) + i * 4, true); if (v < FIM) difat.push(v); } d = dv.getUint32(off(d) + ss - 4, true); }
+  var fat = []; difat.forEach(function (s) { for (var j = 0; j < ss / 4; j++) fat.push(dv.getUint32(off(s) + j * 4, true)); });
+  var cadeia = function (s, t) { var r = [], g = 0; while (s < FIM && g++ < 1e6) { r.push(s); s = t[s]; } return r; };
+  var ler = function (s, tam) { var c = cadeia(s, fat), o = new Uint8Array(c.length * ss); c.forEach(function (x, j) { o.set(u8.subarray(off(x), off(x) + ss), j * ss); }); return tam != null ? o.subarray(0, tam) : o; };
+  var dir = ler(dir0), dd = new DataView(dir.buffer, dir.byteOffset, dir.byteLength), ents = [];
+  for (var e = 0; e + 128 <= dir.length; e += 128) { var nl = dd.getUint16(e + 64, true), nome = ''; for (var c = 0; c < Math.max(0, nl / 2 - 1); c++) nome += String.fromCharCode(dd.getUint16(e + c * 2, true)); ents.push({ nome: nome, tipo: dir[e + 66], ini: dd.getUint32(e + 116, true), tam: dd.getUint32(e + 120, true) }); }
+  var raiz = ents[0], mini = raiz && raiz.tam ? ler(raiz.ini, raiz.tam) : new Uint8Array(0);
+  var mfat = []; if (mf0 < FIM) { var mb = ler(mf0), md = new DataView(mb.buffer, mb.byteOffset, mb.byteLength); for (i = 0; i < mb.length / 4; i++) mfat.push(md.getUint32(i * 4, true)); }
+  return function (nome) {
+    var en = ents.filter(function (x) { return x.tipo === 2 && x.nome === nome; })[0]; if (!en) return null;
+    if (en.tam >= cut) return ler(en.ini, en.tam);
+    var cc = cadeia(en.ini, mfat), o = new Uint8Array(cc.length * mss); cc.forEach(function (x, j) { o.set(mini.subarray(x * mss, x * mss + mss), j * mss); }); return o.subarray(0, en.tam);
+  };
+}
+function m6Sprms(u8, ini, fim, fn) {
+  var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), p = ini, g = 0;
+  while (p + 2 <= fim && g++ < 4000) {
+    var sp = dv.getUint16(p, true), spra = sp >> 13, o = p + 2, tam;
+    if (spra === 0 || spra === 1) tam = 1; else if (spra === 2 || spra === 4 || spra === 5) tam = 2; else if (spra === 3) tam = 4; else if (spra === 7) tam = 3;
+    else if (sp === 0xD608) { if (o + 2 > fim) break; tam = dv.getUint16(o, true) + 1; } else if (sp === 0xC615) { tam = u8[o] === 255 ? 1 : u8[o] + 1; } else { tam = u8[o] + 1; o; fn(sp, o + 1, u8[o], dv); p = o + tam; continue; }
+    if (o + tam > fim) break;
+    fn(sp, o, tam, dv); p = o + tam;
+  }
+}
+function m6LerDoc(buf) {
+  var st = m6Cfb(buf), wd = st('WordDocument');
+  if (!wd) throw new Error('O ficheiro .doc não contém um documento Word.');
+  var w = new DataView(wd.buffer, wd.byteOffset, wd.byteLength);
+  if (w.getUint16(0, true) !== 0xA5EC) throw new Error('Formato .doc não reconhecido. Guarde o ficheiro como .docx e tente de novo.');
+  var fl = w.getUint16(10, true); if (fl & 0x0100) throw new Error('O documento está protegido por palavra-passe. Retire a proteção no Word e tente de novo.');
+  var tb = st(fl & 0x0200 ? '1Table' : '0Table'); if (!tb) throw new Error('Não foi possível ler a estrutura do documento .doc.');
+  var t = new DataView(tb.buffer, tb.byteOffset, tb.byteLength);
+  var csw = w.getUint16(32, true), rgLw = 34 + csw * 2 + 2, cslw = w.getUint16(34 + csw * 2, true), ccpText = w.getInt32(rgLw + 12, true), ccpFtn = w.getInt32(rgLw + 16, true), ccpHdd = w.getInt32(rgLw + 20, true), blob = rgLw + cslw * 4 + 2;
+  var fcl = function (i) { return [w.getUint32(blob + i * 8, true), w.getUint32(blob + i * 8 + 4, true)]; };
+  // peças de texto
+  var clx = fcl(33), p = clx[0], pecas = [];
+  while (p < clx[0] + clx[1] && tb[p] === 1) p += 3 + t.getUint16(p + 1, true);
+  if (tb[p] !== 2) throw new Error('Não foi possível ler o texto do documento .doc.');
+  var lcb = t.getUint32(p + 1, true), np = (lcb - 4) / 12, base = p + 5;
+  for (var i = 0; i < np; i++) { var fr = t.getUint32(base + (np + 1) * 4 + i * 8 + 2, true), comp = !!(fr & 0x40000000), fc = fr & 0x3FFFFFFF; pecas.push({ cp0: t.getInt32(base + i * 4, true), cp1: t.getInt32(base + i * 4 + 4, true), comp: comp, fc: comp ? fc / 2 : fc }); }
+  var dec1252 = new TextDecoder('windows-1252'), dec16 = new TextDecoder('utf-16le');
+  var texto = function (a, b) { var s = ''; pecas.forEach(function (pc) { var x = Math.max(a, pc.cp0), y = Math.min(b, pc.cp1); if (x >= y) return; if (pc.comp) s += dec1252.decode(wd.subarray(pc.fc + (x - pc.cp0), pc.fc + (y - pc.cp0))); else s += dec16.decode(wd.subarray(pc.fc + (x - pc.cp0) * 2, pc.fc + (y - pc.cp0) * 2)); }); return s; };
+  var cp2fc = function (cp) { for (var j = 0; j < pecas.length; j++) { var pc = pecas[j]; if (cp >= pc.cp0 && cp < pc.cp1) return pc.fc + (cp - pc.cp0) * (pc.comp ? 1 : 2); } return -1; };
+  // campos: guarda as instruções e mantém o resultado
+  var campos = function (s) { var out = '', inst = '', pilha = [], mapa = []; for (var k = 0; k < s.length; k++) { var c = s.charCodeAt(k); if (c === 0x13) { pilha.push(1); continue; } if (c === 0x14) { if (pilha.length) pilha[pilha.length - 1] = 2; continue; } if (c === 0x15) { pilha.pop(); continue; } if (pilha.length && pilha[pilha.length - 1] === 1) { inst += s[k]; continue; } out += s[k]; mapa.push(k); } return { t: out, inst: inst, mapa: mapa }; };
+  var corpoBruto = texto(0, ccpText), C = campos(corpoBruto), fnB = texto(ccpText, ccpText + ccpFtn), hdB = texto(ccpText + ccpFtn, ccpText + ccpFtn + ccpHdd), H = campos(hdB);
+  // estilos (STSH)
+  var est = [], stF = fcl(1), ftcDef = 0;
+  try {
+    var s0 = stF[0], cbStshi = t.getUint16(s0, true), cstd = t.getUint16(s0 + 2, true), cbBase = t.getUint16(s0 + 4, true); ftcDef = t.getUint16(s0 + 2 + 12, true);
+    var q = s0 + 2 + cbStshi;
+    for (var k = 0; k < cstd; k++) {
+      var cb = t.getUint16(q, true), sd = q + 2; q = sd + cb; if (!cb) { est.push(null); continue; }
+      var a = t.getUint16(sd, true), b2 = t.getUint16(sd + 2, true), sti = a & 0x0FFF, stk = b2 & 0x0F, istdBase = b2 >> 4, cch = t.getUint16(sd + cbBase, true), nome = '';
+      for (var c2 = 0; c2 < cch; c2++) nome += String.fromCharCode(t.getUint16(sd + cbBase + 2 + c2 * 2, true));
+      var u = sd + cbBase + 2 + cch * 2 + 2, e = { sti: sti, nome: nome, base: istdBase, chp: {}, pap: {} }; if ((u - sd) % 2) u++;
+      var leChp = function (o, l) { m6Sprms(tb, o, o + l, function (sp, op, n, dv) { if (sp === 0x4A4F) e.chp.ftc = dv.getUint16(op, true); else if (sp === 0x4A43) e.chp.hps = dv.getUint16(op, true); }); };
+      if (stk === 1) { var lp = t.getUint16(u, true); m6Sprms(tb, u + 4, u + 2 + lp, function (sp, op, n, dv) { if (sp === 0x6412) { e.pap.line = dv.getInt16(op, true); e.pap.mult = dv.getInt16(op + 2, true); } }); u += 2 + lp; if ((u - sd) % 2) u++; var lc = t.getUint16(u, true); leChp(u + 2, lc); }
+      else if (stk === 2) { var lc2 = t.getUint16(u, true); leChp(u + 2, lc2); }
+      est.push(e);
+    }
+  } catch (er) { }
+  var herd = function (istd, f) { var g = 0; while (istd != null && istd < est.length && est[istd] && g++ < 12) { var r = f(est[istd]); if (r != null) return r; istd = est[istd].base === 0x0FFF ? null : est[istd].base; } return null; };
+  // tipos de letra
+  var fontesT = [];
+  try { var ff = fcl(15), o2 = ff[0], cData = t.getUint16(o2, true), o3 = o2 + 4; for (var f = 0; f < cData; f++) { var len = tb[o3], nm = '', z = o3 + 1 + 39; while (z + 1 < o3 + 1 + len && t.getUint16(z, true)) { nm += String.fromCharCode(t.getUint16(z, true)); z += 2; } fontesT.push(nm); o3 += 1 + len; } } catch (er) { }
+  // formatação de carácter (CHPX)
+  var faixas = function (cpA, cpB) { var r = []; pecas.forEach(function (pc) { var x = Math.max(cpA, pc.cp0), y = Math.min(cpB, pc.cp1); if (x < y) r.push({ a: pc.fc + (x - pc.cp0) * (pc.comp ? 1 : 2), b: pc.fc + (y - pc.cp0) * (pc.comp ? 1 : 2), u: pc.comp ? 1 : 2 }); }); return r; };
+  var zCorpo = faixas(0, ccpText), zNotas = faixas(ccpText, ccpText + ccpFtn), cont = function (z, a, b) { var n = 0; z.forEach(function (r) { var x = Math.max(a, r.a), y = Math.min(b, r.b); if (x < y) n += (y - x) / r.u; }); return n; };
+  var normal = est[0] || { chp: {}, pap: {} }, ftcN = herd(0, function (e) { return e.chp.ftc; }), hpsN = herd(0, function (e) { return e.chp.hps; }) || 20;
+  var fnEst = est.map(function (e, j) { return e && e.sti === 29 ? j : -1; }).filter(function (j) { return j >= 0; })[0], hpsFn = fnEst != null ? herd(fnEst, function (e) { return e.chp.hps; }) : null;
+  var fC = {}, sC = {}, sN = {};
+  try {
+    var bc = fcl(12), nb = (bc[1] - 4) / 8;
+    for (var j2 = 0; j2 < nb; j2++) {
+      var pn = t.getUint32(bc[0] + (nb + 1) * 4 + j2 * 4, true) & 0x3FFFFF, fk = pn * 512, crun = wd[fk + 511];
+      for (var r = 0; r < crun; r++) {
+        var fa = w.getUint32(fk + r * 4, true), fb = w.getUint32(fk + r * 4 + 4, true), bo = wd[fk + (crun + 1) * 4 + r] * 2, ftc = null, hps = null;
+        if (bo) { var cbx = wd[fk + bo]; m6Sprms(wd, fk + bo + 1, fk + bo + 1 + cbx, function (sp, op, n, dv) { if (sp === 0x4A4F) ftc = dv.getUint16(op, true); else if (sp === 0x4A43) hps = dv.getUint16(op, true); }); }
+        var nc = cont(zCorpo, fa, fb), nn = cont(zNotas, fa, fb);
+        if (nc) { var fn2 = fontesT[ftc != null ? ftc : ftcN != null ? ftcN : ftcDef] || ''; fC[fn2] = (fC[fn2] || 0) + nc; var hz = (hps || hpsN) / 2; sC[hz] = (sC[hz] || 0) + nc; }
+        if (nn) { var hn = (hps || hpsFn || hpsN) / 2; sN[hn] = (sN[hn] || 0) + nn; }
+      }
+    }
+  } catch (er) { }
+  // formatação de parágrafo (PAPX): estilo e espaçamento de cada marca de parágrafo
+  var papx = [];
+  try {
+    var bp = fcl(13), nbp = (bp[1] - 4) / 8;
+    for (var j3 = 0; j3 < nbp; j3++) {
+      var pn2 = t.getUint32(bp[0] + (nbp + 1) * 4 + j3 * 4, true) & 0x3FFFFF, fk2 = pn2 * 512, cr = wd[fk2 + 511];
+      for (var r2 = 0; r2 < cr; r2++) {
+        var a2 = w.getUint32(fk2 + r2 * 4, true), b3 = w.getUint32(fk2 + r2 * 4 + 4, true), bo2 = wd[fk2 + (cr + 1) * 4 + r2 * 13] * 2, istd = 0, line = null, mult = null;
+        if (bo2) { var cb2 = wd[fk2 + bo2], ini = fk2 + bo2 + 1, tamP; if (cb2 === 0) { tamP = wd[ini] * 2; ini++; } else tamP = cb2 * 2 - 1; istd = w.getUint16(ini, true); m6Sprms(wd, ini + 2, ini + tamP, function (sp, op, n, dv) { if (sp === 0x6412) { line = dv.getInt16(op, true); mult = dv.getInt16(op + 2, true); } }); }
+        papx.push({ a: a2, b: b3, istd: istd, line: line, mult: mult });
+      }
+    }
+  } catch (er) { }
+  var papDe = function (fc) { for (var k2 = 0; k2 < papx.length; k2++) if (fc >= papx[k2].a && fc < papx[k2].b) return papx[k2]; return null; };
+  // parágrafos
+  var pars = [], ini2 = 0, nota = 0, eC = {};
+  var parte = function (fimK) {
+    var bruto = C.t.slice(ini2, fimK), refs = [];
+    var txt = bruto.replace(/\u0002/g, function () { nota++; refs.push(nota); return ''; }).replace(/[\u0001\u0008\u0005]/g, '').replace(/[\u000B\u0007\t]/g, ' ').replace(/\u001E/g, '-').replace(/\u001F/g, '').replace(/\s+/g, ' ').trim();
+    var cpFim = C.mapa[fimK] != null ? C.mapa[fimK] : corpoBruto.length - 1, pp = papDe(cp2fc(cpFim)) || { istd: 0 }, e = est[pp.istd];
+    var sti = e ? e.sti : 0, nome = e ? e.nome : '', nv = sti >= 1 && sti <= 9 ? sti : /^(t[íi]tulo|heading)\s*(\d)/i.test(nome) ? Number(/\d/.exec(nome)[0]) : null;
+    if (nv == null && txt && txt.length < 90 && !/[.;:,]$/.test(txt) && /^(cap[íi]tulo|parte\s|introdu[çc][ãa]o$|conclus(ão|ões)$|bibliografia$|refer[êe]ncias|resumo$|abstract$|[íi]ndice$|lista de )/i.test(txt)) nv = 1;
+    var line = pp.line != null ? pp.line : herd(pp.istd, function (x) { return x.pap.line; }), mult = pp.mult != null ? pp.mult : herd(pp.istd, function (x) { return x.pap.mult; }), esp = line != null && mult ? Math.round(line / 24) / 10 : line == null ? 1 : null;
+    if (nv == null && txt.length > 60 && esp) eC[esp] = (eC[esp] || 0) + txt.length;
+    pars.push({ t: txt, nivel: nv, refs: refs, esp: esp });
+  };
+  for (var k3 = 0; k3 < C.t.length; k3++) { var ch = C.t.charCodeAt(k3); if (ch === 13 || ch === 12) { parte(k3); ini2 = k3 + 1; } }
+  if (ini2 < C.t.length) parte(C.t.length);
+  // notas
+  var notas = {}, nn2 = 0; fnB.split('\u0002').slice(1).forEach(function (s) { nn2++; notas[nn2] = campos(s).t.replace(/[\r\u0005\u0001\u0008]/g, ' ').replace(/\s+/g, ' ').trim(); });
+  // margens (última secção)
+  var mg = null;
+  try {
+    var sd2 = fcl(6), ns = (sd2[1] - 4) / 16, sed = sd2[0] + (ns + 1) * 4 + (ns - 1) * 12, fcS = t.getUint32(sed + 2, true), m = { l: 1800, r: 1800, t: 1440, b: 1440 };
+    if (fcS !== 0xFFFFFFFF && fcS < wd.length) { var cbS = w.getUint16(fcS, true); m6Sprms(wd, fcS + 2, fcS + 2 + cbS, function (sp, op, n, dv) { if (sp === 0xB021) m.l = dv.getUint16(op, true); else if (sp === 0xB022) m.r = dv.getUint16(op, true); else if (sp === 0x9023) m.t = Math.abs(dv.getInt16(op, true)); else if (sp === 0x9024) m.b = Math.abs(dv.getInt16(op, true)); }); }
+    var cm2 = function (v) { return Math.round(v / 567 * 10) / 10; }; mg = { t: cm2(m.t), b: cm2(m.b), l: cm2(m.l), r: cm2(m.r) };
+  } catch (er) { }
+  var fonte = m6Moda(fC);
+  return {
+    tipo: 'doc', completo: true, pars: pars, notas: notas, margens: mg,
+    fonte: fonte ? m6FonteLimpa(fonte) : null, tam: m6Moda(sC) ? Number(m6Moda(sC)) : null, tamNotas: m6Moda(sN) ? Number(m6Moda(sN)) : null,
+    esp: m6Moda(eC) ? Number(m6Moda(eC)) : null, espDesvios: Object.keys(eC).filter(function (e) { return eC[e] > 1500; }).map(Number),
+    numPag: /PAGE/.test(H.inst) || /PAGE/.test(C.inst), toc: /TOC/.test(C.inst)
+  };
+}
+
+/* avisos sobre o que não foi possível medir e sobre a precisão no PDF */
+var _m3VerM6 = m3Verificar;
+m3Verificar = function (L, N, d) {
+  var rel = _m3VerM6(L, N, d);
+  if (N && L.completo) {
+    var falta = []; if (!L.margens) falta.push('margens'); else [['t', 'margem superior'], ['b', 'margem inferior'], ['l', 'margem esquerda'], ['r', 'margem direita']].forEach(function (x) { if (L.margens[x[0]] == null) falta.push(x[1]); }); if (!L.fonte) falta.push('letra'); if (!L.tam) falta.push('tamanho da letra'); if (!L.esp) falta.push('espaçamento');
+    if (falta.length) rel.R.push({ area: 'Formatação', nivel: 'info', txt: 'Não foi possível medir: ' + falta.join(', '), det: 'Confirme estes pontos no próprio documento.' });
+  }
+  if (L.tipo === 'pdf') rel.R.push({ area: 'Formatação', nivel: 'info', txt: 'Valores medidos no PDF', det: 'Margens e espaçamento são calculados a partir da posição do texto nas páginas, com uma margem de erro de cerca de 3 mm. Num documento com muitas páginas incompletas, a margem inferior pode parecer maior.' });
+  if (L.tipo === 'doc') rel.R.push({ area: 'Formatação', nivel: 'info', txt: 'Ficheiro Word antigo (.doc)', det: 'Foi lido por completo. Se algum valor parecer errado, guarde o ficheiro como .docx no Word e volte a verificar.' });
+  return rel;
+};
 
 /* ===== LEXDESK — «O meu perfil»: perfil público, fase e percurso académico num só formulário ===== */
 var PU_FASES = [['lic', 'Estudante de licenciatura'], ['licd', 'Licenciado/a'], ['mest', 'Mestrado ou doutoramento'], ['estag', 'Advogado/a estagiário/a'], ['advogado', 'Advogado/a'], ['profissional', 'Profissional do Direito'], ['doc', 'Docente'], ['outro', 'Outro']];
