@@ -7668,6 +7668,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-docente1', data: '2026-12-15', tit: 'Docentes: apresentações e jogos para a aula', txt: 'O painel do docente adapta-se às disciplinas que leciona. Cada tema tem uma apresentação feita a partir da matéria do LEXDESK, para projetar ou descarregar em PowerPoint, e pode ser alterada. Há ainda quiz, debate de doutrina, «Qual é o artigo?», verdadeiro ou falso, ordenar as fases e hipótese em atos: os alunos entram pelo telemóvel com um código, sem conta, e as respostas são anónimas.' },
+  { id: 'n-mestrado7', data: '2026-12-15', tit: 'Dissertação: progresso a partir da tese e lembrete semanal', txt: 'Ao carregar a tese, as palavras de cada capítulo passam a ser contadas no próprio ficheiro e o painel mostra quando foi a última versão. Cada nova versão mostra o que mudou: palavras por capítulo, secções novas, notas, acórdãos e artigos. Escolha também um dia da semana para o lembrete e acrescente-o ao seu calendário.' },
+  { id: 'n-mestrado6', data: '2026-12-15', tit: 'Verificar a tese: PDF e Word antigo com verificação completa', txt: 'A verificação da tese aceita agora ficheiros Word .docx e .doc e PDF, com as mesmas verificações nos três formatos: margens, letra, tamanho, espaçamento, numeração das páginas, notas de rodapé, citações, acórdãos, artigos de lei e grafia. No PDF, as medidas são calculadas a partir da posição do texto nas páginas.' },
   { id: 'n-mestrado5', data: '2026-12-14', tit: 'Mestrado: verificação mais fina e evolução da tese', txt: 'A verificação da tese passa a detetar remissões como «ob. cit.» usadas antes da citação completa, títulos com a numeração saltada ou repetida e referências a diplomas já revogados. Cada verificação fica registada: veja a evolução dos pontos a corrigir e o que foi resolvido desde a versão anterior.' },
   { id: 'n-mestrado4', data: '2026-12-14', tit: 'Mestrado: modelo Word e listas finais', txt: 'No separador Listas finais da Dissertação pode descarregar um modelo Word já formatado segundo as normas da sua faculdade, com capa, elementos obrigatórios, os seus capítulos, índice automático e numeração das páginas. Gere também a bibliografia, a lista de jurisprudência e a lista de abreviaturas, para copiar ou descarregar em Word. A verificação da tese passa a avisar as siglas que faltam na lista de abreviaturas.' },
   { id: 'n-mestrado3', data: '2026-12-14', tit: 'Mestrado: verificar a tese, normas da faculdade e plano de escrita', txt: 'Na Dissertação há cinco separadores novos. Carregue as normas de formatação da sua faculdade e confirme os valores lidos. Carregue o ficheiro da tese (Word ou PDF) e receba um relatório sobre formatação, estrutura, extensão, citações, acórdãos, artigos de lei e grafia, lido no seu dispositivo. Organize cada secção com objetivo, ideia e fontes, colando ligações da DGSI, do Tribunal Constitucional ou do Diário da República. Veja ainda o cronograma calculado a partir da data de entrega, o caderno de jurisprudência e o simulador de defesa com cronómetro e arguente virtual.' },
@@ -8057,7 +8060,7 @@ function m3LerDocx(buf) {
     var sect = m3Q(body, 'sectPr'), mg = sect.length ? m3Q1(sect[sect.length - 1], 'pgMar') : null, cm = function (v) { return v ? Math.round(Number(v) / 567 * 10) / 10 : null; };
     var moda = function (o) { var k = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; })[0]; return k == null ? null : k; };
     return {
-      tipo: 'docx', pars: pars, notas: notas,
+      tipo: 'docx', completo: true, pars: pars, notas: notas,
       margens: mg ? { t: cm(m3A(mg, 'top')), b: cm(m3A(mg, 'bottom')), l: cm(m3A(mg, 'left')), r: cm(m3A(mg, 'right')) } : null,
       fonte: moda(fontes), tam: moda(tams) ? Number(moda(tams)) : null, esp: moda(esps) ? Number(moda(esps)) : null, tamNotas: moda(tamN) ? Number(moda(tamN)) : null,
       espDesvios: Object.keys(esps).filter(function (e) { return esps[e] > 1500; }).map(Number),
@@ -8102,12 +8105,12 @@ function m3Verificar(L, N, d) {
   var pars = L.pars, sec = m3Seccoes(pars), notasTxt = Object.keys(L.notas).map(function (k) { return L.notas[k]; }).join(' ');
   var num = function (n) { return Number(n).toLocaleString('pt-PT'); };
   // 1. formatação
-  if (L.tipo === 'docx') {
-    if (N && L.margens) { var dif = [['t', 'superior', 'mt'], ['b', 'inferior', 'mb'], ['l', 'esquerda', 'ml'], ['r', 'direita', 'mr']].filter(function (x) { return N[x[2]] && Math.abs((L.margens[x[0]] || 0) - Number(N[x[2]])) > 0.15; }); if (dif.length) add('Formatação', 'erro', 'Margens diferentes das normas', dif.map(function (x) { return x[1] + ': ' + String(L.margens[x[0]]).replace('.', ',') + ' cm (devia ser ' + String(N[x[2]]).replace('.', ',') + ' cm)'; }).join('; ')); else add('Formatação', 'ok', 'Margens conforme as normas'); }
-    if (N && L.fonte) { if (norm(L.fonte) !== norm(N.fonte)) add('Formatação', 'erro', 'Letra do corpo: ' + L.fonte, 'As normas pedem ' + N.fonte + '.'); else add('Formatação', 'ok', 'Letra do corpo: ' + L.fonte); }
+  if (L.completo) {
+    if (N && L.margens) { var dif = [['t', 'superior', 'mt'], ['b', 'inferior', 'mb'], ['l', 'esquerda', 'ml'], ['r', 'direita', 'mr']].filter(function (x) { return N[x[2]] && L.margens[x[0]] != null && Math.abs((L.margens[x[0]] || 0) - Number(N[x[2]])) > (L.tolM || 0.15); }); if (dif.length) add('Formatação', 'erro', 'Margens diferentes das normas', dif.map(function (x) { return x[1] + ': ' + String(L.margens[x[0]]).replace('.', ',') + ' cm (devia ser ' + String(N[x[2]]).replace('.', ',') + ' cm)'; }).join('; ')); else add('Formatação', 'ok', 'Margens conforme as normas'); }
+    if (N && L.fonte) { if (!m6MesmaFonte(L.fonte, N.fonte)) add('Formatação', 'erro', 'Letra do corpo: ' + L.fonte, 'As normas pedem ' + N.fonte + '.'); else add('Formatação', 'ok', 'Letra do corpo: ' + L.fonte); }
     if (N && L.tam) { if (Number(L.tam) !== Number(N.tam)) add('Formatação', 'erro', 'Tamanho da letra do corpo: ' + L.tam, 'As normas pedem ' + N.tam + '.'); else add('Formatação', 'ok', 'Tamanho da letra do corpo: ' + L.tam); }
     if (N && L.tamNotas && N.tamNotas) { if (Number(L.tamNotas) !== Number(N.tamNotas)) add('Formatação', 'aviso', 'Tamanho da letra das notas: ' + L.tamNotas, 'As normas pedem ' + N.tamNotas + '.'); else add('Formatação', 'ok', 'Tamanho da letra das notas: ' + L.tamNotas); }
-    if (N && L.esp) { var outros = L.espDesvios.filter(function (e) { return Math.abs(e - N.esp) > 0.05; }); if (Math.abs(L.esp - N.esp) > 0.05) add('Formatação', 'erro', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ','), 'As normas pedem ' + String(N.esp).replace('.', ',') + '.'); else if (outros.length) add('Formatação', 'aviso', 'Há partes do texto com outro espaçamento', 'Encontrado também: ' + outros.map(function (e) { return String(e).replace('.', ','); }).join(', ') + '. Procure parágrafos com espaçamento diferente.'); else add('Formatação', 'ok', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ',')); }
+    if (N && L.esp) { var outros = L.espDesvios.filter(function (e) { return Math.abs(e - N.esp) > (L.tolE || 0.05); }); if (Math.abs(L.esp - N.esp) > (L.tolE || 0.05)) add('Formatação', 'erro', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ','), 'As normas pedem ' + String(N.esp).replace('.', ',') + '.'); else if (outros.length) add('Formatação', 'aviso', 'Há partes do texto com outro espaçamento', 'Encontrado também: ' + outros.map(function (e) { return String(e).replace('.', ','); }).join(', ') + '. Procure parágrafos com espaçamento diferente.'); else add('Formatação', 'ok', 'Espaçamento do corpo: ' + String(L.esp).replace('.', ',')); }
     add('Formatação', L.numPag ? 'ok' : 'aviso', L.numPag ? 'As páginas estão numeradas' : 'Não foi encontrada numeração de páginas', L.numPag ? '' : 'Insira o número da página no rodapé ou no cabeçalho.');
   } else add('Formatação', 'info', 'Formatação não verificada', 'Num PDF não é possível ler margens, letra e espaçamento com segurança. Carregue a versão Word (.docx) para esta parte.');
   // 2. estrutura
@@ -8118,18 +8121,18 @@ function m3Verificar(L, N, d) {
   var ini = sec.intro >= 0 ? sec.intro : 0, fim = sec.biblio > ini ? sec.biblio : pars.length, corpo = pars.slice(ini, fim), refsCorpo = [];
   var car = corpo.reduce(function (s, p) { refsCorpo = refsCorpo.concat(p.refs); return s + p.t.length; }, 0), carN = refsCorpo.reduce(function (s, r) { return s + (L.notas[r] || '').length; }, 0);
   var pal = corpo.reduce(function (s, p) { return s + (p.t.trim() ? p.t.trim().split(/\s+/).length : 0); }, 0);
-  var extDet = num(car) + ' caracteres com espaços sem notas' + (L.tipo === 'docx' ? ', ' + num(car + carN) + ' com notas' : '') + ' · ' + num(pal) + ' palavras' + (sec.intro >= 0 ? ' (da introdução até à bibliografia)' : ' (todo o texto: não foi encontrada a introdução)');
+  var extDet = num(car) + ' caracteres com espaços sem notas' + (L.completo ? ', ' + num(car + carN) + ' com notas' : '') + ' · ' + num(pal) + ' palavras' + (sec.intro >= 0 ? ' (da introdução até à bibliografia)' : ' (todo o texto: não foi encontrada a introdução)');
   if (N && N.limite) {
     var usado = N.limUnid === 'pal' ? pal : (N.limNotas ? car + carN : car);
     if (usado > N.limite) add('Extensão', 'erro', 'Acima do limite do regulamento', extDet + '. Limite: ' + num(N.limite) + (N.limUnid === 'pal' ? ' palavras' : ' caracteres') + (N.limNotas ? ' com notas.' : '.'));
     else add('Extensão', 'ok', 'Dentro do limite (' + Math.round(100 * usado / N.limite) + '%)', extDet + '. Limite: ' + num(N.limite) + (N.limUnid === 'pal' ? ' palavras.' : ' caracteres.'));
   } else add('Extensão', 'info', 'Contagem', extDet + '. Indique o limite nas normas para comparar.');
-  if (L.tipo === 'pdf') add('Extensão', 'info', 'Contagem aproximada', 'No PDF as notas de rodapé misturam-se com o texto da página, por isso a contagem inclui-as.');
+  if (!L.completo) add('Extensão', 'info', 'Contagem aproximada', 'No PDF as notas de rodapé misturam-se com o texto da página, por isso a contagem inclui-as.');
   // 4. citações e bibliografia
   var bibTxt = sec.biblio >= 0 ? pars.slice(sec.biblio + 1, sec.juris > sec.biblio ? sec.juris : pars.length).map(function (p) { return p.t; }).join('\n') : '';
   var apelidos = function (t) { var o = {}; (t.match(/\b[A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]{3,}(?:[- ][A-ZÁÂÃÀÉÊÍÓÔÕÚÇ]{2,})*\b/g) || []).forEach(function (w) { if (!/^(STJ|STA|TRL|TRP|TRC|TRG|TRE|TCA|TCAS|TCAN|TJUE|TEDH|CRP|CPC|CPP|CPA|CPTA|CIRE|ECLI|DGSI|ISBN|ISSN|DOI|URL|PORTUGAL|UNIÃO|EUROPEIA|IDEM|IBIDEM|OB|CIT|VOL|DL|DR|AUJ|UE|EU|PDF|LDA|SA|AAFDL)$/.test(w) && !/^[IVXLC]+$/.test(w)) o[w] = 1; }); return o; };
   if (sec.biblio < 0) add('Citações e bibliografia', 'erro', 'Não foi encontrada a bibliografia', 'Confirme que a secção se chama «Bibliografia» ou «Referências bibliográficas».');
-  else if (L.tipo === 'docx' && Object.keys(L.notas).length) {
+  else if (L.completo && Object.keys(L.notas).length) {
     var bA = apelidos(bibTxt), bW = {}, faltam = {}; Object.keys(bA).forEach(function (a) { a.split(/[- ]/).forEach(function (w) { bW[w] = 1; }); });
     Object.keys(L.notas).forEach(function (k) { if (/\b(ac[óo]rd[ãa]o|ac\.|proc(esso)?\.?\s*n\.?)/i.test(L.notas[k])) return; Object.keys(apelidos(L.notas[k])).forEach(function (a) { if (bA[a] || a.split(/[- ]/).some(function (w) { return w.length >= 4 && bW[w]; })) return; (faltam[a] = faltam[a] || []).push(k); }); });
     var fl = Object.keys(faltam);
@@ -8138,9 +8141,9 @@ function m3Verificar(L, N, d) {
     var tudo = pars.slice(0, sec.biblio).map(function (p) { return p.t; }).join(' ') + ' ' + notasTxt, nA = apelidos(tudo);
     var nunca = bibTxt.split('\n').filter(function (l) { return l.trim().length > 20; }).filter(function (l) { var a = Object.keys(apelidos(l))[0]; return a && !nA[a]; });
     if (nunca.length) add('Citações e bibliografia', 'aviso', nunca.length + (nunca.length === 1 ? ' obra da bibliografia nunca é citada' : ' obras da bibliografia nunca são citadas'), nunca.slice(0, 5).map(function (l) { return l.slice(0, 90); }).join(' · ') + (nunca.length > 5 ? '…' : ''));
-  } else if (L.tipo === 'pdf') add('Citações e bibliografia', 'info', 'Cruzamento das notas com a bibliografia não verificado', 'Precisa da versão Word para separar as notas de rodapé do texto.');
+  } else if (!L.completo) add('Citações e bibliografia', 'info', 'Cruzamento das notas com a bibliografia não verificado', 'Precisa da versão Word para separar as notas de rodapé do texto.');
   // 5. jurisprudência
-  var fontesTxt = L.tipo === 'docx' ? Object.keys(L.notas).map(function (k) { return { ond: 'nota ' + k, t: L.notas[k] }; }).concat(pars.map(function (p, i) { return { ond: 'parágrafo ' + (i + 1), t: p.t }; })) : pars.map(function (p, i) { return { ond: 'linha ' + (i + 1), t: p.t }; });
+  var fontesTxt = L.completo ? Object.keys(L.notas).map(function (k) { return { ond: 'nota ' + k, t: L.notas[k] }; }).concat(pars.map(function (p, i) { return { ond: 'parágrafo ' + (i + 1), t: p.t }; })) : pars.map(function (p, i) { return { ond: 'linha ' + (i + 1), t: p.t }; });
   var reAc = new RegExp('(ac[óo]rd[ãa]o|\\bac\\.)\\s+(?:do |da |n\\.?\\s?º\\s*[\\d\\/]+\\s+do\\s+)?' + M3_TRIB, 'gi'), acs = 0, semProc = [], semData = [];
   fontesTxt.forEach(function (f) {
     var m; reAc.lastIndex = 0;
@@ -8170,7 +8173,7 @@ function m3Verificar(L, N, d) {
   else add('Língua e coerência', 'ok', 'Grafia uniforme' + (antes > depois ? ' (anterior ao Acordo Ortográfico)' : ''));
   // 8. citações literais
   var longas = 0, semNota = 0;
-  pars.forEach(function (p) { (p.t.match(/[«“"][^»”"]{20,}[»”"]/g) || []).forEach(function (c) { if (c.split(/\s+/).length > 40) longas++; if (L.tipo === 'docx' && !p.refs.length) semNota++; }); });
+  pars.forEach(function (p) { (p.t.match(/[«“"][^»”"]{20,}[»”"]/g) || []).forEach(function (c) { if (c.split(/\s+/).length > 40) longas++; if (L.completo && !p.refs.length) semNota++; }); });
   if (longas) add('Citações literais', 'aviso', longas + (longas === 1 ? ' citação com mais de 40 palavras' : ' citações com mais de 40 palavras') + ' no meio do texto', 'As citações longas costumam ir em bloco destacado, sem aspas e com recuo.');
   if (semNota) add('Citações literais', 'aviso', semNota + (semNota === 1 ? ' parágrafo com citação entre aspas sem nota de rodapé' : ' parágrafos com citações entre aspas sem nota de rodapé'), 'Confirme que a fonte de cada citação está identificada.');
   if (!longas && !semNota) add('Citações literais', 'ok', 'Citações entre aspas sem problemas detetados');
@@ -8284,7 +8287,7 @@ function m3VNormas(d) {
   var N = S.m3NEd, h = '';
   if (N) return m3NormaForm(N);
   h += '<section class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Normas da faculdade</h2><button class="btn sm wine" data-a="m3-n-nova">' + I.plus + 'Novas normas</button></div><p class="gu-qn">Carregue o documento oficial com as normas de formatação (PDF ou Word) ou preencha-as à mão. As normas ficam só na sua conta e são usadas na verificação da tese.</p>' +
-    '<label class="m3-drop"><input type="file" accept=".pdf,.docx" data-m3-file="normas">' + I.file + '<span><b>Carregar o documento das normas</b><span>O texto é lido no seu dispositivo. Depois revê cada valor antes de guardar.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
+    '<label class="m3-drop"><input type="file" accept=".pdf,.docx,.doc" data-m3-file="normas">' + I.file + '<span><b>Carregar o documento das normas</b><span>O texto é lido no seu dispositivo. Depois revê cada valor antes de guardar.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
     (d.normas.length ? '<div class="list">' + d.normas.map(function (n) { var on = n.id === (m3Norma(d) || {}).id; return '<div class="li" style="cursor:default;flex-wrap:wrap"><span class="tx"><b>' + esc(n.fac || 'Normas sem nome') + (on ? ' <span class="chip ok">Em uso</span>' : '') + '</b><span>' + esc([n.curso, n.fonte + ' ' + n.tam, 'espaçamento ' + String(n.esp).replace('.', ','), n.limite ? n.limite.toLocaleString('pt-PT') + (n.limUnid === 'pal' ? ' palavras' : ' caracteres') : ''].filter(Boolean).join(' · ')) + '</span></span><div class="row" style="gap:6px">' + (on ? '' : '<button class="btn sm" data-a="m3-n-usar" data-id="' + n.id + '">Usar</button>') + '<button class="btn sm" data-a="m3-n-edit" data-id="' + n.id + '">Editar</button><button class="icon-btn" data-a="m3-n-del" data-id="' + n.id + '" aria-label="Apagar">' + I.trash + '</button></div></div>'; }).join('') + '</div>' : '<div class="empty"><span>Ainda não tem normas guardadas.</span></div>') + '</section>';
   return h;
 }
@@ -8306,11 +8309,11 @@ function m3VVerificar(d) {
   var N = m3Norma(d), rel = S.m3Rel || d.ultVerif || null, h = '';
   h += '<section class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><h2>Verificar a tese</h2>' + (N ? '<span class="chip gray">Normas: ' + esc(N.fac || 'sem nome') + '</span>' : '<button class="btn sm" data-a="ds-tab" data-id="normas">Indicar as normas da faculdade</button>') + '</div>' +
     '<p class="gu-qn">Carregue o ficheiro da dissertação e receba um relatório: formatação, estrutura, extensão, citações, jurisprudência, artigos de lei e coerência da escrita. O ficheiro é lido no seu dispositivo e não é enviado para nenhum servidor.</p>' +
-    '<label class="m3-drop"><input type="file" accept=".docx,.pdf" data-m3-file="tese">' + I.file + '<span><b>Escolher o ficheiro da tese</b><span>Word (.docx) para a verificação completa. PDF: estrutura, extensão, jurisprudência, artigos e língua.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
+    '<label class="m3-drop"><input type="file" accept=".docx,.doc,.pdf" data-m3-file="tese">' + I.file + '<span><b>Escolher o ficheiro da tese</b><span>Word (.docx ou .doc) ou PDF. A verificação é completa nos três formatos.</span></span></label><div id="m3-prog" class="exr-prog"></div>' +
     (N ? '' : '<div class="note">Sem normas indicadas, a formatação e a extensão não são comparadas com nenhum regulamento.</div>') + '</section>';
   if (!rel) return h;
   var nE = rel.R.filter(function (r) { return r.nivel === 'erro'; }).length, nA = rel.R.filter(function (r) { return r.nivel === 'aviso'; }).length, nO = rel.R.filter(function (r) { return r.nivel === 'ok'; }).length;
-  h += '<section class="m3-res"><div><span>Relatório' + (rel.nome ? ' · ' + esc(rel.nome) : '') + ' · ' + new Date(rel.quando).toLocaleString('pt-PT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</span><b>' + (nE ? 'Há ' + nE + (nE === 1 ? ' ponto a corrigir' : ' pontos a corrigir') : nA ? 'Quase pronta: só avisos' : 'Sem problemas detetados') + '</b></div><div class="m3-cont"><span class="e">' + nE + ' a corrigir</span><span class="a">' + nA + ' avisos</span><span class="o">' + nO + ' em ordem</span></div><button class="btn gold" data-a="m3-rel-desc">Descarregar relatório</button></section>';
+  h += '<section class="m3-res"><div><span>Relatório' + (rel.nome ? ' · ' + esc(rel.nome) : '') + ' · ' + new Date(rel.quando).toLocaleString('pt-PT', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) + '</span><b>' + (nE ? 'Há ' + nE + (nE === 1 ? ' ponto a corrigir' : ' pontos a corrigir') : nA ? 'Quase pronta: só avisos' : 'Sem problemas detetados') + '</b></div><div class="m3-cont"><span class="e">' + nE + ' a corrigir</span><span class="a">' + nA + (nA === 1 ? ' aviso' : ' avisos') + '</span><span class="o">' + nO + ' em ordem</span></div><button class="btn gold" data-a="m3-rel-desc">Descarregar relatório</button></section>';
   var areas = []; rel.R.forEach(function (r) { if (areas.indexOf(r.area) < 0) areas.push(r.area); });
   h += '<div class="m3-areas">' + areas.map(function (a) {
     var l = rel.R.filter(function (r) { return r.area === a; }), e = l.filter(function (r) { return r.nivel === 'erro'; }).length, av = l.filter(function (r) { return r.nivel === 'aviso'; }).length;
@@ -8417,9 +8420,9 @@ document.addEventListener('change', function (e) {
   if (t.dataset.m3File) {
     var f = t.files && t.files[0]; if (!f) return; var tipo = t.dataset.m3File, nome = (f.name || '').toLowerCase();
     if (f.size > 40 * 1024 * 1024) { toast('O ficheiro tem mais de 40 MB.'); return; }
-    if (!/\.(docx|pdf)$/.test(nome)) { toast(/\.doc$/.test(nome) ? 'Os ficheiros .doc antigos não são suportados: guarde-o como .docx.' : 'Use um ficheiro Word (.docx) ou PDF.'); return; }
+    if (!/\.(docx|doc|pdf)$/.test(nome)) { toast('Use um ficheiro Word (.docx ou .doc) ou PDF.'); return; }
     S.m3Nome = f.name; m3Estado('A ler o ficheiro…', 0.1);
-    var ler = /\.pdf$/.test(nome) ? m3LerPdf(f) : f.arrayBuffer().then(m3LerDocx);
+    var ler = f.arrayBuffer().then(function (buf) { var u = new Uint8Array(buf, 0, Math.min(8, buf.byteLength)); if (u[0] === 0x25 && u[1] === 0x50) return m6LerPdf(buf); if (u[0] === 0x50 && u[1] === 0x4B) return m3LerDocx(buf); if (u[0] === 0xD0 && u[1] === 0xCF) return m6LerDoc(buf); throw new Error('O ficheiro não parece ser um documento Word ou PDF válido.'); });
     ler.then(function (L) {
       if (tipo === 'normas') {
         var n = m3NormasDeTexto(L.pars.map(function (p) { return p.t; }).join('\n')); n._novo = true; n._origem = f.name; S.m3NEd = n; S.m3Prog = null; render();
@@ -8726,7 +8729,7 @@ var _m3VerM5 = m3Verificar;
 m3Verificar = function (L, N, d) {
   var rel = _m3VerM5(L, N, d), pars = L.pars, add = function (area, nivel, txt, det) { rel.R.push({ area: area, nivel: nivel, txt: txt, det: det || '' }); };
   // 1. segundas citações («ob. cit.», «op. cit.», «idem», «ibidem») sem citação completa anterior
-  if (L.tipo === 'docx') {
+  if (L.completo) {
     var ids = Object.keys(L.notas).map(Number).sort(function (a, b) { return a - b; }), vistos = {}, prob = [], ant = null;
     ids.forEach(function (k) {
       var t = L.notas[k] || '', segunda = /\b(ob\.?\s*cit|op\.?\s*cit|loc\.?\s*cit|obra citada)\b/i.test(t), idem = /^\s*(idem|ibidem|ibid\.|id\.)\b/i.test(t);
@@ -8757,7 +8760,7 @@ m3Verificar = function (L, N, d) {
     else if (num > 1 && !/^n1:$/.test(chave) && chave !== 'rom' && !/^(cap|parte|tit)/.test(chave)) falhas.push(rot + ' sem o número 1 antes');
     grupos[chave] = { n: num, rot: rot };
   });
-  if (L.tipo === 'docx') {
+  if (L.completo) {
     if (falhas.length) add('Estrutura', 'aviso', 'Numeração dos títulos com saltos ou repetições', falhas.slice(0, 8).join('; ') + (falhas.length > 8 ? '…' : '') + '. Só é verificada a numeração escrita à mão; a numeração automática do Word não é lida.');
     else if (tits.length > 2) add('Estrutura', 'ok', 'Numeração dos títulos sem saltos');
   }
@@ -8774,7 +8777,7 @@ m3ConfirmarArtigos = function (rel) {
   return _m3ConfM5(rel).then(function (r) {
     var d = m3D(), h = Array.isArray(d.verifHist) ? d.verifHist : [], ar = {};
     r.R.forEach(function (x) { var a = ar[x.area] || (ar[x.area] = [0, 0]); if (x.nivel === 'erro') a[0]++; else if (x.nivel === 'aviso') a[1]++; });
-    h.push({ id: uid('vh'), quando: r.quando, nome: r.nome, tipo: r.tipo, norma: r.norma, e: r.R.filter(function (x) { return x.nivel === 'erro'; }).length, a: r.R.filter(function (x) { return x.nivel === 'aviso'; }).length, o: r.R.filter(function (x) { return x.nivel === 'ok'; }).length, areas: ar, erros: r.R.filter(function (x) { return x.nivel === 'erro'; }).map(function (x) { return x.txt; }).slice(0, 12) });
+    h.push({ id: uid('vh'), quando: r.quando, nome: r.nome, tipo: r.tipo, norma: r.norma, e: r.R.filter(function (x) { return x.nivel === 'erro'; }).length, a: r.R.filter(function (x) { return x.nivel === 'aviso'; }).length, o: r.R.filter(function (x) { return x.nivel === 'ok'; }).length, areas: ar, erros: r.R.filter(function (x) { return x.nivel === 'erro'; }).map(function (x) { return x.txt; }).slice(0, 12), snap: r.snap || null });
     d.verifHist = h.slice(-20); msGuardar(d);
     return r;
   });
@@ -8803,6 +8806,886 @@ m3VVerificar = function (d) {
   return i >= 0 ? h.slice(0, i) + hist + h.slice(i) : h + hist;
 };
 A['m5-h-del'] = function (el) { m3Mod(function (d) { d.verifHist = (d.verifHist || []).filter(function (x) { return x.id !== el.dataset.id; }); }); };
+
+/* ===== LEXDESK — Mestrado (6): leitura completa de PDF e de Word antigo (.doc).
+   Tudo é lido no dispositivo do utilizador. ===== */
+
+function m6FonteLimpa(n) {
+  var s = String(n || '').replace(/^[A-Z]{6}\+/, '').replace(/[,-](Bold|Italic|Oblique|BoldItalic|BoldOblique|Regular|Roman|Book|Medium|Semibold|SemiBold|Black|Light)+$/i, '').replace(/(PSMT|PS|MT)$/, '');
+  var c = s.replace(/[\s_-]/g, '').toLowerCase();
+  for (var i = 0; i < M3_FONTES.length; i++) if (c.indexOf(M3_FONTES[i].replace(/\s/g, '').toLowerCase()) === 0) return M3_FONTES[i];
+  if (/^times|^liberationserif|^tinos/.test(c)) return 'Times New Roman';
+  if (/^liberationsans|^arimo/.test(c)) return 'Arial';
+  if (/^carlito/.test(c)) return 'Calibri';
+  if (/^caladea/.test(c)) return 'Cambria';
+  return s.replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+function m6MesmaFonte(a, b) { return m6FonteLimpa(a).replace(/\s/g, '').toLowerCase() === m6FonteLimpa(b).replace(/\s/g, '').toLowerCase(); }
+function m6Moda(o) { var k = Object.keys(o).sort(function (a, b) { return o[b] - o[a]; })[0]; return k == null ? null : k; }
+/* altura de uma linha simples, em proporção do tamanho da letra (aproximada, por tipo de letra) */
+var M6_LINHA = { 'Times New Roman': 1.15, 'Arial': 1.15, 'Calibri': 1.22, 'Cambria': 1.17, 'Garamond': 1.12, 'Georgia': 1.14, 'Book Antiqua': 1.17, 'Palatino Linotype': 1.32, 'Verdana': 1.22, 'Helvetica': 1.15 };
+function m6Esp(r) { var op = [1, 1.15, 1.5, 2], m = op[0]; op.forEach(function (v) { if (Math.abs(v - r) < Math.abs(m - r)) m = v; }); return m; }
+
+/* ---------- PDF ---------- */
+function m6LerPdf(buf) {
+  return exrScript(EXR_LIB.pdf).then(function () { pdfjsLib.GlobalWorkerOptions.workerSrc = EXR_LIB.pdfw; return pdfjsLib.getDocument({ data: buf }).promise; }).then(function (pdf) {
+    var n = pdf.numPages, pags = [], i = 1, nomes = {};
+    var uma = function () {
+      if (i > n) return Promise.resolve();
+      m3Estado('A ler a página ' + i + ' de ' + n + '…', 0.1 + 0.6 * i / n);
+      var pgI = i;
+      return pdf.getPage(pgI).then(function (pg) {
+        var vp = pg.getViewport({ scale: 1 });
+        var ops = pgI <= 12 ? pg.getOperatorList().catch(function () { return null; }) : Promise.resolve(null);
+        return ops.then(function () { return pg.getTextContent(); }).then(function (tc) {
+          var its = [];
+          tc.items.forEach(function (it) {
+            if (!it.str) return;
+            if (!(it.fontName in nomes)) { var real = null; try { var fo = pg.commonObjs.get(it.fontName); real = fo && (fo.name || fo.loadedName); } catch (e) { } nomes[it.fontName] = real || (tc.styles[it.fontName] && tc.styles[it.fontName].fontFamily) || ''; }
+            var t = it.transform, sz = Math.abs(t[3]) || Math.hypot(t[2], t[3]);
+            its.push({ s: it.str, x: t[4], y: t[5], w: it.width, sz: sz, f: it.fontName });
+          });
+          pags.push({ W: vp.width, H: vp.height, its: its });
+          i++; return uma();
+        });
+      });
+    };
+    return uma().then(function () { return m6PdfAnalisar(pags, nomes); });
+  });
+}
+function m6PdfAnalisar(pags, nomes) {
+  var szC = {};
+  pags.forEach(function (p) { p.its.forEach(function (it) { var k = Math.round(it.sz * 2) / 2; szC[k] = (szC[k] || 0) + it.s.length; }); });
+  var B = Number(m6Moda(szC) || 12);
+  if (!Object.keys(szC).length) throw new Error('Este PDF não tem texto selecionável (parece digitalizado). Exporte a tese do Word para PDF ou carregue o ficheiro Word.');
+  // linhas
+  pags.forEach(function (p) {
+    var its = p.its.slice().sort(function (a, b) { return b.y - a.y || a.x - b.x; }), ls = [];
+    its.forEach(function (it) {
+      var l = ls[ls.length - 1];
+      if (l && Math.abs(it.y - l.y) <= Math.max(2, 0.45 * Math.max(l.sz, it.sz))) { l.its.push(it); if (it.sz > l.sz) { l.sz = it.sz; l.y = it.y; } }
+      else ls.push({ y: it.y, sz: it.sz, its: [it] });
+    });
+    ls.forEach(function (l) {
+      l.its.sort(function (a, b) { return a.x - b.x; });
+      var refs = [], txt = '', fc = {}, ult = null;
+      l.its.forEach(function (it) {
+        var sup = it.sz < l.sz * 0.8 && it.y > l.y + 0.5 && /^\s*\d{1,4}\s*$/.test(it.s);
+        if (sup) { refs.push(Number(it.s.trim())); txt += ''; ult = it; return; }
+        if (ult && it.x - (ult.x + ult.w) > it.sz * 0.15 && !/\s$/.test(txt) && !/^\s/.test(it.s)) txt += ' ';
+        txt += it.s; ult = it; fc[it.f] = (fc[it.f] || 0) + it.s.length;
+      });
+      var ini = l.its[0], fim = l.its[l.its.length - 1];
+      l.t = txt.replace(/\s+/g, ' ').trim(); l.refs = refs; l.x0 = ini.x; l.x1 = fim.x + fim.w; l.f = m6Moda(fc);
+      l.bold = /bold|black|heavy|semibold|,B\b/i.test(nomes[l.f] || '');
+      var szw = {}; l.its.forEach(function (it) { if (it.s.trim() && !(it.sz < l.sz * 0.8 && /^\s*\d{1,4}\s*$/.test(it.s))) { var k = Math.round(it.sz * 2) / 2; szw[k] = (szw[k] || 0) + it.s.trim().length; } }); var ks = Object.keys(szw).sort(function (a, b) { return szw[b] - szw[a]; }); if (ks.length > 1 && /^\d{1,4}$/.test((l.its[0].s || '').trim()) && szw[ks[0]] <= 4) ks.shift(); l.sz = ks.length ? Number(ks[0]) : Math.round(l.sz * 2) / 2;
+    });
+    p.ls = ls.filter(function (l) { return l.t || l.refs.length; });
+  });
+  // números de página e zona das notas
+  var numPag = 0, notasL = [], corpoL = [];
+  pags.forEach(function (p, pi) {
+    var ls = p.ls, ult = ls.length - 1;
+    ls.forEach(function (l) { l.pn = false; l.nota = false; l.pg = pi; });
+    var pn = ls.filter(function (l) { return (l.y < p.H * 0.1 || l.y > p.H * 0.9) && /^(\d{1,4}|[ivxlc]{1,6})$/i.test(l.t); });
+    if (pn.length) { numPag++; pn.forEach(function (l) { l.pn = true; }); }
+    var corpo = ls.filter(function (l) { return !l.pn && l.sz >= B * 0.93; }), baixo = corpo.length ? corpo[corpo.length - 1].y : p.H;
+    ls.forEach(function (l) { if (!l.pn && l.sz < B * 0.93 && l.y < baixo) l.nota = true; });
+    ls.forEach(function (l) { if (l.pn) return; (l.nota ? notasL : corpoL).push(l); });
+  });
+  // notas de rodapé
+  var notas = {}, atual = null, prox = 1;
+  notasL.forEach(function (l) {
+    var m = /^(\d{1,4})\s*(.*)$/.exec(l.t), num = l.refs.length ? l.refs[0] : m ? Number(m[1]) : null;
+    if (num != null && (num === prox || (num > prox && num < prox + 3))) { atual = num; prox = num + 1; notas[atual] = (l.refs.length ? l.t : m[2]).trim(); }
+    else if (atual != null) notas[atual] += ' ' + l.t;
+  });
+  // margens e espaçamento (linhas do corpo)
+  var xs = {}, xe = {}, gaps = {}, tops = [], bots = [], fontes = {};
+  corpoL.forEach(function (l, k) {
+    if (l.sz === B && l.t.length > 40) { var a = Math.round(l.x0), b = Math.round(l.x1); xs[a] = (xs[a] || 0) + 1; xe[b] = (xe[b] || 0) + 1; fontes[l.f] = (fontes[l.f] || 0) + l.t.length; }
+    var nx = corpoL[k + 1];
+    if (nx && nx.pg === l.pg && l.sz === B && nx.sz === B && !l.bold && !nx.bold && l.t.length > 70) { var g = Math.round((l.y - nx.y) * 2) / 2; if (g > 0 && g < B * 3) gaps[g] = (gaps[g] || 0) + 1; }
+  });
+  pags.forEach(function (p) { var c = p.ls.filter(function (l) { return !l.pn && l.sz >= B * 0.93 && l.t.length > 30; }); if (c.length > 8) tops.push(p.H - (c[0].y + c[0].sz * 0.95)); var tudo = p.ls.filter(function (l) { return !l.pn; }); if (tudo.length > 20) bots.push(tudo[tudo.length - 1].y - tudo[tudo.length - 1].sz * 0.3); });
+  var W = pags[0].W, xl = Number(m6Moda(xs)), xr = Object.keys(xe).map(Number).filter(function (v) { return xe[v] >= 2; }).sort(function (a, b) { return b - a; })[0];
+  var cm = function (pt) { return Math.round(pt / 72 * 2.54 * 10) / 10; }, med = function (a) { if (!a.length) return null; a = a.slice().sort(function (x, y) { return x - y; }); return a[Math.floor(a.length / 2)]; };
+  var bmin = bots.length ? bots.slice().sort(function (x, y) { return x - y; })[Math.floor(bots.length * 0.1)] : null;
+  var fNome = m6FonteLimpa(nomes[m6Moda(fontes)] || ''), gMod = Number(m6Moda(gaps)), fator = M6_LINHA[fNome] || 1.15;
+  var espC = {}; Object.keys(gaps).forEach(function (g) { var e = m6Esp(Number(g) / (B * fator)); espC[e] = (espC[e] || 0) + gaps[g]; });
+  var totG = Object.keys(gaps).reduce(function (s, g) { return s + gaps[g]; }, 0);
+  var nsz = {}; notasL.forEach(function (l) { nsz[l.sz] = (nsz[l.sz] || 0) + l.t.length; });
+  // parágrafos e títulos
+  var pars = [], cur = null, colW = xr && xl ? xr - xl : W * 0.6, toc = false, emIndice = false;
+  corpoL.forEach(function (l, k) {
+    var ant = corpoL[k - 1], curto = l.t.length < 150 && !/[.;:,]$/.test(l.t);
+    var tit = curto && ((l.sz >= B + 1) || (l.bold && l.t.length < 120)) && !/^\d+$/.test(l.t);
+    var nv = tit ? (l.sz >= B + 1.5 || /^(cap[íi]tulo|parte|introdu|conclus|bibliograf|refer[êe]ncias|resumo|abstract|[íi]ndice|lista de)/i.test(l.t) ? 1 : 2) : null;
+    if (/\.{4,}\s*\d+$|\s{3,}\d+$/.test(l.t)) { toc = toc || emIndice; }
+    var novo = !cur || nv != null || cur.nivel != null || !ant || ant.pg !== l.pg && false || (ant && ant.pg === l.pg && (ant.y - l.y) > (gMod || B * 1.5) * 1.4) || (ant && ant.x1 < (xr || W) - colW * 0.15 && /[.:;!?»”"]$/.test(ant.t)) || (l.x0 > (xl || 0) + 8 && ant && /[.:;!?»”"]$/.test(ant.t)) || l.sz !== (ant ? ant.sz : l.sz);
+    if (novo) { cur = { t: l.t, nivel: nv, refs: l.refs.slice() }; pars.push(cur); if (nv != null) emIndice = /^([íi]ndice|sum[áa]rio)/i.test(l.t); }
+    else { cur.t = /[a-zà-ú]-$/.test(cur.t) && /^[a-zà-ú]/.test(l.t) ? cur.t.slice(0, -1) + l.t : cur.t + ' ' + l.t; cur.refs = cur.refs.concat(l.refs); }
+  });
+  return {
+    tipo: 'pdf', completo: true, tolM: 0.35, tolE: 0.12, pars: pars, notas: notas, paginas: pags.length,
+    margens: xl ? { l: cm(xl), r: xr ? cm(W - xr) : null, t: tops.length ? cm(tops.slice().sort(function (x, y) { return x - y; })[Math.floor(tops.length * 0.2)]) : null, b: bmin != null ? cm(bmin) : null } : null,
+    fonte: fNome || null, tam: B, esp: totG >= 5 ? Number(m6Moda(espC)) : null, tamNotas: Object.keys(nsz).length ? Number(m6Moda(nsz)) : null,
+    espDesvios: Object.keys(espC).filter(function (e) { return espC[e] > totG * 0.15; }).map(Number),
+    numPag: numPag >= Math.max(1, Math.floor((pags.length - 2) * 0.5)), toc: toc
+  };
+}
+
+/* ---------- Word 97-2003 (.doc) ---------- */
+function m6Cfb(buf) {
+  var dv = new DataView(buf), u8 = new Uint8Array(buf);
+  if (dv.getUint32(0, true) !== 0xE011CFD0) throw new Error('O ficheiro .doc não é válido.');
+  var ss = 1 << dv.getUint16(30, true), mss = 1 << dv.getUint16(32, true), dir0 = dv.getUint32(48, true), cut = dv.getUint32(56, true), mf0 = dv.getUint32(60, true), dif0 = dv.getUint32(68, true), nDif = dv.getUint32(72, true), FIM = 0xFFFFFFFA;
+  var off = function (s) { return (s + 1) * ss; }, difat = [], i, v;
+  for (i = 0; i < 109; i++) { v = dv.getUint32(76 + i * 4, true); if (v < FIM) difat.push(v); }
+  for (var d = dif0, k = 0; k < nDif && d < FIM; k++) { for (i = 0; i < ss / 4 - 1; i++) { v = dv.getUint32(off(d) + i * 4, true); if (v < FIM) difat.push(v); } d = dv.getUint32(off(d) + ss - 4, true); }
+  var fat = []; difat.forEach(function (s) { for (var j = 0; j < ss / 4; j++) fat.push(dv.getUint32(off(s) + j * 4, true)); });
+  var cadeia = function (s, t) { var r = [], g = 0; while (s < FIM && g++ < 1e6) { r.push(s); s = t[s]; } return r; };
+  var ler = function (s, tam) { var c = cadeia(s, fat), o = new Uint8Array(c.length * ss); c.forEach(function (x, j) { o.set(u8.subarray(off(x), off(x) + ss), j * ss); }); return tam != null ? o.subarray(0, tam) : o; };
+  var dir = ler(dir0), dd = new DataView(dir.buffer, dir.byteOffset, dir.byteLength), ents = [];
+  for (var e = 0; e + 128 <= dir.length; e += 128) { var nl = dd.getUint16(e + 64, true), nome = ''; for (var c = 0; c < Math.max(0, nl / 2 - 1); c++) nome += String.fromCharCode(dd.getUint16(e + c * 2, true)); ents.push({ nome: nome, tipo: dir[e + 66], ini: dd.getUint32(e + 116, true), tam: dd.getUint32(e + 120, true) }); }
+  var raiz = ents[0], mini = raiz && raiz.tam ? ler(raiz.ini, raiz.tam) : new Uint8Array(0);
+  var mfat = []; if (mf0 < FIM) { var mb = ler(mf0), md = new DataView(mb.buffer, mb.byteOffset, mb.byteLength); for (i = 0; i < mb.length / 4; i++) mfat.push(md.getUint32(i * 4, true)); }
+  return function (nome) {
+    var en = ents.filter(function (x) { return x.tipo === 2 && x.nome === nome; })[0]; if (!en) return null;
+    if (en.tam >= cut) return ler(en.ini, en.tam);
+    var cc = cadeia(en.ini, mfat), o = new Uint8Array(cc.length * mss); cc.forEach(function (x, j) { o.set(mini.subarray(x * mss, x * mss + mss), j * mss); }); return o.subarray(0, en.tam);
+  };
+}
+function m6Sprms(u8, ini, fim, fn) {
+  var dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), p = ini, g = 0;
+  while (p + 2 <= fim && g++ < 4000) {
+    var sp = dv.getUint16(p, true), spra = sp >> 13, o = p + 2, tam;
+    if (spra === 0 || spra === 1) tam = 1; else if (spra === 2 || spra === 4 || spra === 5) tam = 2; else if (spra === 3) tam = 4; else if (spra === 7) tam = 3;
+    else if (sp === 0xD608) { if (o + 2 > fim) break; tam = dv.getUint16(o, true) + 1; } else if (sp === 0xC615) { tam = u8[o] === 255 ? 1 : u8[o] + 1; } else { tam = u8[o] + 1; o; fn(sp, o + 1, u8[o], dv); p = o + tam; continue; }
+    if (o + tam > fim) break;
+    fn(sp, o, tam, dv); p = o + tam;
+  }
+}
+function m6LerDoc(buf) {
+  var st = m6Cfb(buf), wd = st('WordDocument');
+  if (!wd) throw new Error('O ficheiro .doc não contém um documento Word.');
+  var w = new DataView(wd.buffer, wd.byteOffset, wd.byteLength);
+  if (w.getUint16(0, true) !== 0xA5EC) throw new Error('Formato .doc não reconhecido. Guarde o ficheiro como .docx e tente de novo.');
+  var fl = w.getUint16(10, true); if (fl & 0x0100) throw new Error('O documento está protegido por palavra-passe. Retire a proteção no Word e tente de novo.');
+  var tb = st(fl & 0x0200 ? '1Table' : '0Table'); if (!tb) throw new Error('Não foi possível ler a estrutura do documento .doc.');
+  var t = new DataView(tb.buffer, tb.byteOffset, tb.byteLength);
+  var csw = w.getUint16(32, true), rgLw = 34 + csw * 2 + 2, cslw = w.getUint16(34 + csw * 2, true), ccpText = w.getInt32(rgLw + 12, true), ccpFtn = w.getInt32(rgLw + 16, true), ccpHdd = w.getInt32(rgLw + 20, true), blob = rgLw + cslw * 4 + 2;
+  var fcl = function (i) { return [w.getUint32(blob + i * 8, true), w.getUint32(blob + i * 8 + 4, true)]; };
+  // peças de texto
+  var clx = fcl(33), p = clx[0], pecas = [];
+  while (p < clx[0] + clx[1] && tb[p] === 1) p += 3 + t.getUint16(p + 1, true);
+  if (tb[p] !== 2) throw new Error('Não foi possível ler o texto do documento .doc.');
+  var lcb = t.getUint32(p + 1, true), np = (lcb - 4) / 12, base = p + 5;
+  for (var i = 0; i < np; i++) { var fr = t.getUint32(base + (np + 1) * 4 + i * 8 + 2, true), comp = !!(fr & 0x40000000), fc = fr & 0x3FFFFFFF; pecas.push({ cp0: t.getInt32(base + i * 4, true), cp1: t.getInt32(base + i * 4 + 4, true), comp: comp, fc: comp ? fc / 2 : fc }); }
+  var dec1252 = new TextDecoder('windows-1252'), dec16 = new TextDecoder('utf-16le');
+  var texto = function (a, b) { var s = ''; pecas.forEach(function (pc) { var x = Math.max(a, pc.cp0), y = Math.min(b, pc.cp1); if (x >= y) return; if (pc.comp) s += dec1252.decode(wd.subarray(pc.fc + (x - pc.cp0), pc.fc + (y - pc.cp0))); else s += dec16.decode(wd.subarray(pc.fc + (x - pc.cp0) * 2, pc.fc + (y - pc.cp0) * 2)); }); return s; };
+  var cp2fc = function (cp) { for (var j = 0; j < pecas.length; j++) { var pc = pecas[j]; if (cp >= pc.cp0 && cp < pc.cp1) return pc.fc + (cp - pc.cp0) * (pc.comp ? 1 : 2); } return -1; };
+  // campos: guarda as instruções e mantém o resultado
+  var campos = function (s) { var out = '', inst = '', pilha = [], mapa = []; for (var k = 0; k < s.length; k++) { var c = s.charCodeAt(k); if (c === 0x13) { pilha.push(1); continue; } if (c === 0x14) { if (pilha.length) pilha[pilha.length - 1] = 2; continue; } if (c === 0x15) { pilha.pop(); continue; } if (pilha.length && pilha[pilha.length - 1] === 1) { inst += s[k]; continue; } out += s[k]; mapa.push(k); } return { t: out, inst: inst, mapa: mapa }; };
+  var corpoBruto = texto(0, ccpText), C = campos(corpoBruto), fnB = texto(ccpText, ccpText + ccpFtn), hdB = texto(ccpText + ccpFtn, ccpText + ccpFtn + ccpHdd), H = campos(hdB);
+  // estilos (STSH)
+  var est = [], stF = fcl(1), ftcDef = 0;
+  try {
+    var s0 = stF[0], cbStshi = t.getUint16(s0, true), cstd = t.getUint16(s0 + 2, true), cbBase = t.getUint16(s0 + 4, true); ftcDef = t.getUint16(s0 + 2 + 12, true);
+    var q = s0 + 2 + cbStshi;
+    for (var k = 0; k < cstd; k++) {
+      var cb = t.getUint16(q, true), sd = q + 2; q = sd + cb; if (!cb) { est.push(null); continue; }
+      var a = t.getUint16(sd, true), b2 = t.getUint16(sd + 2, true), sti = a & 0x0FFF, stk = b2 & 0x0F, istdBase = b2 >> 4, cch = t.getUint16(sd + cbBase, true), nome = '';
+      for (var c2 = 0; c2 < cch; c2++) nome += String.fromCharCode(t.getUint16(sd + cbBase + 2 + c2 * 2, true));
+      var u = sd + cbBase + 2 + cch * 2 + 2, e = { sti: sti, nome: nome, base: istdBase, chp: {}, pap: {} }; if ((u - sd) % 2) u++;
+      var leChp = function (o, l) { m6Sprms(tb, o, o + l, function (sp, op, n, dv) { if (sp === 0x4A4F) e.chp.ftc = dv.getUint16(op, true); else if (sp === 0x4A43) e.chp.hps = dv.getUint16(op, true); }); };
+      if (stk === 1) { var lp = t.getUint16(u, true); m6Sprms(tb, u + 4, u + 2 + lp, function (sp, op, n, dv) { if (sp === 0x6412) { e.pap.line = dv.getInt16(op, true); e.pap.mult = dv.getInt16(op + 2, true); } }); u += 2 + lp; if ((u - sd) % 2) u++; var lc = t.getUint16(u, true); leChp(u + 2, lc); }
+      else if (stk === 2) { var lc2 = t.getUint16(u, true); leChp(u + 2, lc2); }
+      est.push(e);
+    }
+  } catch (er) { }
+  var herd = function (istd, f) { var g = 0; while (istd != null && istd < est.length && est[istd] && g++ < 12) { var r = f(est[istd]); if (r != null) return r; istd = est[istd].base === 0x0FFF ? null : est[istd].base; } return null; };
+  // tipos de letra
+  var fontesT = [];
+  try { var ff = fcl(15), o2 = ff[0], cData = t.getUint16(o2, true), o3 = o2 + 4; for (var f = 0; f < cData; f++) { var len = tb[o3], nm = '', z = o3 + 1 + 39; while (z + 1 < o3 + 1 + len && t.getUint16(z, true)) { nm += String.fromCharCode(t.getUint16(z, true)); z += 2; } fontesT.push(nm); o3 += 1 + len; } } catch (er) { }
+  // formatação de carácter (CHPX)
+  var faixas = function (cpA, cpB) { var r = []; pecas.forEach(function (pc) { var x = Math.max(cpA, pc.cp0), y = Math.min(cpB, pc.cp1); if (x < y) r.push({ a: pc.fc + (x - pc.cp0) * (pc.comp ? 1 : 2), b: pc.fc + (y - pc.cp0) * (pc.comp ? 1 : 2), u: pc.comp ? 1 : 2 }); }); return r; };
+  var zCorpo = faixas(0, ccpText), zNotas = faixas(ccpText, ccpText + ccpFtn), cont = function (z, a, b) { var n = 0; z.forEach(function (r) { var x = Math.max(a, r.a), y = Math.min(b, r.b); if (x < y) n += (y - x) / r.u; }); return n; };
+  var normal = est[0] || { chp: {}, pap: {} }, ftcN = herd(0, function (e) { return e.chp.ftc; }), hpsN = herd(0, function (e) { return e.chp.hps; }) || 20;
+  var fnEst = est.map(function (e, j) { return e && e.sti === 29 ? j : -1; }).filter(function (j) { return j >= 0; })[0], hpsFn = fnEst != null ? herd(fnEst, function (e) { return e.chp.hps; }) : null;
+  var fC = {}, sC = {}, sN = {};
+  try {
+    var bc = fcl(12), nb = (bc[1] - 4) / 8;
+    for (var j2 = 0; j2 < nb; j2++) {
+      var pn = t.getUint32(bc[0] + (nb + 1) * 4 + j2 * 4, true) & 0x3FFFFF, fk = pn * 512, crun = wd[fk + 511];
+      for (var r = 0; r < crun; r++) {
+        var fa = w.getUint32(fk + r * 4, true), fb = w.getUint32(fk + r * 4 + 4, true), bo = wd[fk + (crun + 1) * 4 + r] * 2, ftc = null, hps = null;
+        if (bo) { var cbx = wd[fk + bo]; m6Sprms(wd, fk + bo + 1, fk + bo + 1 + cbx, function (sp, op, n, dv) { if (sp === 0x4A4F) ftc = dv.getUint16(op, true); else if (sp === 0x4A43) hps = dv.getUint16(op, true); }); }
+        var nc = cont(zCorpo, fa, fb), nn = cont(zNotas, fa, fb);
+        if (nc) { var fn2 = fontesT[ftc != null ? ftc : ftcN != null ? ftcN : ftcDef] || ''; fC[fn2] = (fC[fn2] || 0) + nc; var hz = (hps || hpsN) / 2; sC[hz] = (sC[hz] || 0) + nc; }
+        if (nn) { var hn = (hps || hpsFn || hpsN) / 2; sN[hn] = (sN[hn] || 0) + nn; }
+      }
+    }
+  } catch (er) { }
+  // formatação de parágrafo (PAPX): estilo e espaçamento de cada marca de parágrafo
+  var papx = [];
+  try {
+    var bp = fcl(13), nbp = (bp[1] - 4) / 8;
+    for (var j3 = 0; j3 < nbp; j3++) {
+      var pn2 = t.getUint32(bp[0] + (nbp + 1) * 4 + j3 * 4, true) & 0x3FFFFF, fk2 = pn2 * 512, cr = wd[fk2 + 511];
+      for (var r2 = 0; r2 < cr; r2++) {
+        var a2 = w.getUint32(fk2 + r2 * 4, true), b3 = w.getUint32(fk2 + r2 * 4 + 4, true), bo2 = wd[fk2 + (cr + 1) * 4 + r2 * 13] * 2, istd = 0, line = null, mult = null;
+        if (bo2) { var cb2 = wd[fk2 + bo2], ini = fk2 + bo2 + 1, tamP; if (cb2 === 0) { tamP = wd[ini] * 2; ini++; } else tamP = cb2 * 2 - 1; istd = w.getUint16(ini, true); m6Sprms(wd, ini + 2, ini + tamP, function (sp, op, n, dv) { if (sp === 0x6412) { line = dv.getInt16(op, true); mult = dv.getInt16(op + 2, true); } }); }
+        papx.push({ a: a2, b: b3, istd: istd, line: line, mult: mult });
+      }
+    }
+  } catch (er) { }
+  var papDe = function (fc) { for (var k2 = 0; k2 < papx.length; k2++) if (fc >= papx[k2].a && fc < papx[k2].b) return papx[k2]; return null; };
+  // parágrafos
+  var pars = [], ini2 = 0, nota = 0, eC = {};
+  var parte = function (fimK) {
+    var bruto = C.t.slice(ini2, fimK), refs = [];
+    var txt = bruto.replace(/\u0002/g, function () { nota++; refs.push(nota); return ''; }).replace(/[\u0001\u0008\u0005]/g, '').replace(/[\u000B\u0007\t]/g, ' ').replace(/\u001E/g, '-').replace(/\u001F/g, '').replace(/\s+/g, ' ').trim();
+    var cpFim = C.mapa[fimK] != null ? C.mapa[fimK] : corpoBruto.length - 1, pp = papDe(cp2fc(cpFim)) || { istd: 0 }, e = est[pp.istd];
+    var sti = e ? e.sti : 0, nome = e ? e.nome : '', nv = sti >= 1 && sti <= 9 ? sti : /^(t[íi]tulo|heading)\s*(\d)/i.test(nome) ? Number(/\d/.exec(nome)[0]) : null;
+    if (nv == null && txt && txt.length < 90 && !/[.;:,]$/.test(txt) && /^(cap[íi]tulo|parte\s|introdu[çc][ãa]o$|conclus(ão|ões)$|bibliografia$|refer[êe]ncias|resumo$|abstract$|[íi]ndice$|lista de )/i.test(txt)) nv = 1;
+    var line = pp.line != null ? pp.line : herd(pp.istd, function (x) { return x.pap.line; }), mult = pp.mult != null ? pp.mult : herd(pp.istd, function (x) { return x.pap.mult; }), esp = line != null && mult ? Math.round(line / 24) / 10 : line == null ? 1 : null;
+    if (nv == null && txt.length > 60 && esp) eC[esp] = (eC[esp] || 0) + txt.length;
+    pars.push({ t: txt, nivel: nv, refs: refs, esp: esp });
+  };
+  for (var k3 = 0; k3 < C.t.length; k3++) { var ch = C.t.charCodeAt(k3); if (ch === 13 || ch === 12) { parte(k3); ini2 = k3 + 1; } }
+  if (ini2 < C.t.length) parte(C.t.length);
+  // notas
+  var notas = {}, nn2 = 0; fnB.split('\u0002').slice(1).forEach(function (s) { nn2++; notas[nn2] = campos(s).t.replace(/[\r\u0005\u0001\u0008]/g, ' ').replace(/\s+/g, ' ').trim(); });
+  // margens (última secção)
+  var mg = null;
+  try {
+    var sd2 = fcl(6), ns = (sd2[1] - 4) / 16, sed = sd2[0] + (ns + 1) * 4 + (ns - 1) * 12, fcS = t.getUint32(sed + 2, true), m = { l: 1800, r: 1800, t: 1440, b: 1440 };
+    if (fcS !== 0xFFFFFFFF && fcS < wd.length) { var cbS = w.getUint16(fcS, true); m6Sprms(wd, fcS + 2, fcS + 2 + cbS, function (sp, op, n, dv) { if (sp === 0xB021) m.l = dv.getUint16(op, true); else if (sp === 0xB022) m.r = dv.getUint16(op, true); else if (sp === 0x9023) m.t = Math.abs(dv.getInt16(op, true)); else if (sp === 0x9024) m.b = Math.abs(dv.getInt16(op, true)); }); }
+    var cm2 = function (v) { return Math.round(v / 567 * 10) / 10; }; mg = { t: cm2(m.t), b: cm2(m.b), l: cm2(m.l), r: cm2(m.r) };
+  } catch (er) { }
+  var fonte = m6Moda(fC);
+  return {
+    tipo: 'doc', completo: true, pars: pars, notas: notas, margens: mg,
+    fonte: fonte ? m6FonteLimpa(fonte) : null, tam: m6Moda(sC) ? Number(m6Moda(sC)) : null, tamNotas: m6Moda(sN) ? Number(m6Moda(sN)) : null,
+    esp: m6Moda(eC) ? Number(m6Moda(eC)) : null, espDesvios: Object.keys(eC).filter(function (e) { return eC[e] > 1500; }).map(Number),
+    numPag: /PAGE/.test(H.inst) || /PAGE/.test(C.inst), toc: /TOC/.test(C.inst)
+  };
+}
+
+/* avisos sobre o que não foi possível medir e sobre a precisão no PDF */
+var _m3VerM6 = m3Verificar;
+m3Verificar = function (L, N, d) {
+  var rel = _m3VerM6(L, N, d);
+  if (N && L.completo) {
+    var falta = []; if (!L.margens) falta.push('margens'); else [['t', 'margem superior'], ['b', 'margem inferior'], ['l', 'margem esquerda'], ['r', 'margem direita']].forEach(function (x) { if (L.margens[x[0]] == null) falta.push(x[1]); }); if (!L.fonte) falta.push('letra'); if (!L.tam) falta.push('tamanho da letra'); if (!L.esp) falta.push('espaçamento');
+    if (falta.length) rel.R.push({ area: 'Formatação', nivel: 'info', txt: 'Não foi possível medir: ' + falta.join(', '), det: 'Confirme estes pontos no próprio documento.' });
+  }
+  if (L.tipo === 'pdf') rel.R.push({ area: 'Formatação', nivel: 'info', txt: 'Valores medidos no PDF', det: 'Margens e espaçamento são calculados a partir da posição do texto nas páginas, com uma margem de erro de cerca de 3 mm. Num documento com muitas páginas incompletas, a margem inferior pode parecer maior.' });
+  if (L.tipo === 'doc') rel.R.push({ area: 'Formatação', nivel: 'info', txt: 'Ficheiro Word antigo (.doc)', det: 'Foi lido por completo. Se algum valor parecer errado, guarde o ficheiro como .docx no Word e volte a verificar.' });
+  return rel;
+};
+
+/* ===== LEXDESK — Mestrado (7): progresso calculado a partir da tese, o que mudou entre versões
+   e lembrete semanal para submeter a versão da semana. ===== */
+
+var M7_STOP = { de: 1, da: 1, do: 1, das: 1, dos: 1, e: 1, a: 1, o: 1, as: 1, os: 1, em: 1, na: 1, no: 1, nas: 1, nos: 1, um: 1, uma: 1, por: 1, para: 1, com: 1 };
+function m7Chave(t) {
+  var s = norm(t || '').replace(/^(cap[ií]tulo|capitulo|parte|t[ií]tulo|titulo)\s+[ivxlc\d]+\s*[·.:\-–—]?\s*/, '').replace(/^[ivxlc]+\s*[·.:\-–—]\s*/, '').replace(/^\d+(\.\d+)*\.?\s*[·\-–—]?\s*/, '');
+  return s.replace(/[^a-z0-9à-ú\s]/g, ' ').split(/\s+/).filter(function (w) { return w && !M7_STOP[w]; });
+}
+function m7Igual(a, b) { var A = m7Chave(a), B = m7Chave(b); if (!A.length || !B.length) return false; var n = A.filter(function (w) { return B.indexOf(w) >= 0; }).length; return n / Math.min(A.length, B.length) >= 0.75; }
+function m7Pal(t) { t = String(t || '').trim(); return t ? t.split(/\s+/).length : 0; }
+
+/* retrato da versão: palavras por capítulo, secções, notas, acórdãos e artigos */
+var _m3VerM7 = m3Verificar;
+m3Verificar = function (L, N, d) {
+  var rel = _m3VerM7(L, N, d), pars = L.pars, sec = m3Seccoes(pars), ini = sec.intro >= 0 ? sec.intro : 0, fim = sec.biblio > ini ? sec.biblio : pars.length;
+  var caps = [], secs = [], cur = null;
+  pars.slice(ini, fim).forEach(function (p) {
+    if (p.nivel === 1) { cur = { t: p.t.trim().slice(0, 160), p: 0 }; caps.push(cur); return; }
+    if (p.nivel != null && p.nivel >= 2) { secs.push({ c: cur ? cur.t : '', t: p.t.trim().slice(0, 160) }); return; }
+    if (!cur) { cur = { t: 'Texto inicial', p: 0 }; caps.push(cur); }
+    cur.p += m7Pal(p.t);
+  });
+  var notasTxt = Object.keys(L.notas).map(function (k) { return L.notas[k]; }).join(' '), tudo = pars.slice(0, fim).map(function (p) { return p.t; }).join(' ') + ' ' + notasTxt;
+  rel.snap = { caps: caps, secs: secs.slice(0, 300), pal: caps.reduce(function (s, c) { return s + c.p; }, 0), notas: Object.keys(L.notas).length, acs: (tudo.match(/\bac[óo]rd[ãa]o\b|\bac\.\s+(do|da|n\.?\s?º)/gi) || []).length, arts: Object.keys(rel.arts || {}).length };
+  return rel;
+};
+/* depois de cada verificação: atualiza as palavras dos capítulos a partir do ficheiro */
+var _m3ConfM7 = m3ConfirmarArtigos;
+m3ConfirmarArtigos = function (rel) {
+  return _m3ConfM7(rel).then(function (r) {
+    var s = r.snap; if (!s) return r;
+    var d = m3D(), usados = {}, sug = [];
+    s.caps.forEach(function (c) {
+      var m = d.capitulos.filter(function (x) { return !usados[x.id] && m7Igual(x.titulo, c.t); })[0];
+      if (m) { usados[m.id] = 1; m.palavras = c.p; m.daTese = r.quando; }
+      else if (c.p > 0 && !/^texto inicial$/i.test(c.t)) sug.push(c);
+    });
+    var antes = d.ultVersao ? Number(d.ultVersao.pal) || 0 : null, hoje = ymd(new Date());
+    d.escrita = d.escrita || { meta: 0, log: {} }; d.escrita.log = d.escrita.log || {};
+    if (antes != null && s.pal > antes) d.escrita.log[hoje] = (Number(d.escrita.log[hoje]) || 0) + (s.pal - antes);
+    d.capSugest = sug; d.ultVersao = { quando: r.quando, nome: r.nome, pal: s.pal, ligados: Object.keys(usados).length };
+    msGuardar(d); return r;
+  });
+};
+function m7Dias(q) { return Math.floor((Date.now() - q) / 864e5); }
+function m7Semana(t) { var d = new Date(t); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); return d.getTime(); }
+function m7Serie(d) {
+  var h = d.verifHist || []; if (!h.length) return 0;
+  var sem = {}; h.forEach(function (x) { sem[m7Semana(x.quando)] = 1; });
+  var s = m7Semana(Date.now()), n = 0, wk = 7 * 864e5;
+  if (!sem[s]) s -= wk; // a semana atual ainda pode ser cumprida
+  while (sem[s]) { n++; s -= wk; }
+  return n;
+}
+var M7_DIAS = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+function m7Devido(d) {
+  var lb = d.lembrete; if (!lb) return false;
+  var agora = new Date(), feita = (d.verifHist || []).some(function (x) { return m7Semana(x.quando) === m7Semana(Date.now()); });
+  if (feita) return false;
+  var hoje = (agora.getDay() + 6) % 7, alvo = (Number(lb.dia) + 6) % 7;
+  return hoje > alvo || (hoje === alvo && (agora.getHours() * 60 + agora.getMinutes()) >= m7Min(lb.hora));
+}
+function m7Min(h) { var m = /^(\d{1,2}):(\d{2})/.exec(h || '21:00'); return m ? Number(m[1]) * 60 + Number(m[2]) : 1260; }
+function m7Faixa(d) {
+  var u = d.ultVersao, serie = m7Serie(d), devido = m7Devido(d), lb = d.lembrete;
+  var bt = '<button class="btn sm ' + (devido || !u ? 'gold' : '') + '" data-a="m7-carregar">' + I.file + (u ? 'Carregar nova versão' : 'Carregar a tese') + '</button><button class="btn sm m7-lb" data-a="m7-lembrete">' + I.clock + (lb ? 'Lembrete: ' + M7_DIAS[lb.dia].replace('-feira', '') + ', ' + lb.hora : 'Lembrete semanal') + '</button>';
+  if (!u) return '<section class="m7-faixa m7-ini"><div><b>O progresso passa a ser calculado a partir da sua tese</b><span>Carregue o ficheiro Word ou PDF: as palavras de cada capítulo, o cronograma e o relatório atualizam-se sozinhos. O ficheiro é lido no seu dispositivo.</span></div><div class="row" style="gap:8px;flex-wrap:wrap">' + bt + '</div></section>';
+  var dias = m7Dias(u.quando), quando = dias === 0 ? 'hoje' : dias === 1 ? 'ontem' : 'há ' + dias + ' dias', velho = dias >= 8;
+  return '<section class="m7-faixa' + (devido ? ' devido' : velho ? ' velho' : '') + '"><div><b>' + (devido ? 'É dia de submeter a versão desta semana' : velho ? 'O progresso está desatualizado' : 'Progresso atualizado a partir da tese') + '</b><span>Última versão ' + quando + (u.nome ? ' · ' + esc(u.nome) : '') + ' · ' + Number(u.pal || 0).toLocaleString('pt-PT') + ' palavras' + (serie ? ' · <span class="m7-serie">' + serie + (serie === 1 ? ' semana seguida' : ' semanas seguidas') + '</span>' : '') + '</span></div><div class="row" style="gap:8px;flex-wrap:wrap">' + bt + '</div></section>' +
+    ((d.capSugest || []).length ? '<section class="m7-sug"><span>' + d.capSugest.length + (d.capSugest.length === 1 ? ' capítulo da tese não corresponde' : ' capítulos da tese não correspondem') + ' a nenhum capítulo do plano: ' + d.capSugest.slice(0, 4).map(function (c) { return '«' + esc(c.t) + '»'; }).join(', ') + (d.capSugest.length > 4 ? '…' : '') + '</span><button class="btn sm" data-a="m7-cap-add">Acrescentar ao plano</button><button class="lk" data-a="m7-cap-ign">Ignorar</button></section>' : '');
+}
+/* página da Dissertação e painel */
+var _vDissM7 = vDissertacao;
+vDissertacao = function () { var h = _vDissM7(), d = m3D(), f = m7Faixa(d), i = h.indexOf('<section class="grid">'); return i >= 0 ? h.slice(0, i) + f + h.slice(i) : h; };
+var _msPainelM7 = msPainel;
+msPainel = function () { var d = m3D(); return '<div class="m7-painel">' + m7Faixa(d) + '</div>' + _msPainelM7(); };
+/* indica nos capítulos que o valor veio da tese */
+var _vDissM7b = vDissertacao;
+vDissertacao = function () {
+  var h = _vDissM7b(), d = m3D();
+  d.capitulos.forEach(function (c) { if (!c.daTese) return; var marca = esc(c.titulo) + '</b>'; var k = h.indexOf(marca); if (k >= 0) h = h.slice(0, k + marca.length) + '<span class="m7-dt" title="Palavras contadas na versão carregada">da tese</span>' + h.slice(k + marca.length); });
+  return h;
+};
+
+/* o que mudou entre as duas últimas versões */
+function m7Dif(a, b) {
+  if (!a || !b || !a.snap || !b.snap) return '';
+  var A = a.snap, B = b.snap, it = [], sg = function (n) { return (n > 0 ? '+' : '') + n.toLocaleString('pt-PT'); };
+  var dp = B.pal - A.pal;
+  B.caps.forEach(function (c) { var o = A.caps.filter(function (x) { return m7Igual(x.t, c.t); })[0], v = c.p - (o ? o.p : 0); if (!o) it.push(['novo', 'Capítulo novo: ' + c.t, sg(c.p) + ' palavras']); else if (v) it.push([v > 0 ? 'mais' : 'menos', c.t, sg(v) + ' palavras']); });
+  var novas = B.secs.filter(function (s) { return !A.secs.some(function (x) { return m7Igual(x.t, s.t) && norm(x.t) === norm(s.t); }); });
+  var kp = function (t, v) { return v ? '<span class="m7-k ' + (v > 0 ? 'mais' : 'menos') + '"><b>' + sg(v) + '</b>' + t + '</span>' : ''; };
+  return '<div class="m7-dif"><div class="m7-ks"><span class="m7-k ' + (dp > 0 ? 'mais' : dp < 0 ? 'menos' : '') + ' grande"><b>' + sg(dp) + '</b>palavras</span>' + kp('notas de rodapé', B.notas - A.notas) + kp('referências a acórdãos', B.acs - A.acs) + kp('artigos citados', B.arts - A.arts) + kp('secções novas', novas.length) + '</div>' +
+    (it.length ? '<ul class="m7-dl">' + it.slice(0, 12).map(function (x) { return '<li class="' + x[0] + '"><span>' + esc(x[1]) + '</span><b>' + esc(x[2]) + '</b></li>'; }).join('') + '</ul>' : '') +
+    (novas.length ? '<div class="m7-ns"><b>Secções novas</b>' + novas.slice(0, 8).map(function (s) { return '<span>' + esc(s.t) + (s.c ? ' <small>em ' + esc(s.c) + '</small>' : '') + '</span>'; }).join('') + (novas.length > 8 ? '<span>…</span>' : '') + '</div>' : '') + '</div>';
+}
+var _m5HistM7 = m5Hist;
+m5Hist = function (d) {
+  var h = _m5HistM7(d), hs = d.verifHist || []; if (hs.length < 2) return h;
+  var dif = m7Dif(hs[hs.length - 2], hs[hs.length - 1]); if (!dif) return h;
+  return h.replace('<div class="m5-bars"', '<h3 class="m7-h">O que mudou desde a versão anterior</h3>' + dif + '<div class="m5-bars"');
+};
+
+/* ações */
+A['m7-carregar'] = function () { S.dsTab = 'verificar'; if (S.view !== 'dissertacao') go('dissertacao'); else render(); setTimeout(function () { var i = document.querySelector('[data-m3-file=tese]'); if (i) { i.closest('.m3-drop').scrollIntoView({ block: 'center' }); i.click(); } }, 250); };
+A['m7-cap-add'] = function () { m3Mod(function (d) { (d.capSugest || []).forEach(function (c) { d.capitulos.push({ id: uid('cp'), titulo: c.t, estado: 1, palavras: c.p, meta: 0, daTese: Date.now() }); }); d.capSugest = []; }); toast('Capítulos acrescentados. Indique a meta de palavras de cada um.'); };
+A['m7-cap-ign'] = function () { m3Mod(function (d) { d.capSugest = []; }); };
+A['m7-lembrete'] = function () {
+  var lb = m3D().lembrete || { dia: 0, hora: '21:00' };
+  openModal('Lembrete semanal', '<p class="gu-qn" style="margin:0">Escolha o dia em que costuma rever a semana. Nesse dia, se ainda não tiver submetido a versão da semana, o LEXDESK mostra o aviso no painel e na Dissertação.</p><div class="row" style="gap:10px;flex-wrap:wrap"><label class="f" style="flex:1 1 180px">Dia<select class="in" id="m7-dia">' + M7_DIAS.map(function (n, i) { return '<option value="' + i + '"' + (Number(lb.dia) === i ? ' selected' : '') + '>' + n + '</option>'; }).join('') + '</select></label><label class="f" style="flex:1 1 120px">Hora<input class="in" type="time" id="m7-hora" value="' + esc(lb.hora || '21:00') + '"></label></div><p class="gu-qn" style="margin:0">Para receber o lembrete no telemóvel ou no computador, mesmo com o site fechado, acrescente-o ao seu calendário.</p>',
+    (m3D().lembrete ? '<button class="btn danger" data-a="m7-lb-off" style="margin-right:auto">Desligar</button>' : '') + '<button class="btn" data-a="m7-ics">' + I.cal + 'Acrescentar ao calendário</button><button class="btn wine" data-a="m7-lb-ok">Guardar</button>');
+};
+A['m7-lb-ok'] = function () { var dia = Number($('#m7-dia').value), hora = $('#m7-hora').value || '21:00'; m3Mod(function (d) { d.lembrete = { dia: dia, hora: hora }; }); closeModal(); toast('Lembrete guardado: ' + M7_DIAS[dia] + ', ' + hora + '.'); };
+A['m7-lb-off'] = function () { m3Mod(function (d) { d.lembrete = null; }); closeModal(); toast('Lembrete desligado.'); };
+A['m7-ics'] = function () {
+  var dia = Number(($('#m7-dia') || {}).value || 0), hora = (($('#m7-hora') || {}).value || '21:00').split(':'), ini = new Date(); ini.setHours(Number(hora[0]) || 21, Number(hora[1]) || 0, 0, 0);
+  while (ini.getDay() !== dia || ini < new Date()) ini.setDate(ini.getDate() + 1);
+  var p2 = function (n) { return (n < 10 ? '0' : '') + n; }, loc = function (t) { return t.getFullYear() + p2(t.getMonth() + 1) + p2(t.getDate()) + 'T' + p2(t.getHours()) + p2(t.getMinutes()) + '00'; }, fim = new Date(ini.getTime() + 15 * 60000);
+  var url = location.origin + location.pathname + '#dissertacao', BYD = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][dia];
+  var ics = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//LEXDESK//Dissertacao//PT', 'CALSCALE:GREGORIAN', 'BEGIN:VEVENT', 'UID:lexdesk-tese-' + Date.now() + '@lexdesk', 'DTSTAMP:' + new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z'), 'DTSTART:' + loc(ini), 'DTEND:' + loc(fim), 'RRULE:FREQ=WEEKLY;BYDAY=' + BYD, 'SUMMARY:Submeter a versão da tese no LEXDESK', 'DESCRIPTION:Carregue a versão desta semana para atualizar o progresso e ver o que mudou. ' + url, 'URL:' + url, 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Submeter a versão da tese no LEXDESK', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+  var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'lembrete-tese-lexdesk.ics'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  toast('Abra o ficheiro para o acrescentar ao calendário.');
+};
+
+/* ===== LEXDESK — Docente: disciplinas lecionadas, apresentações (projetar e PowerPoint)
+   e atividades ao vivo com a turma (quiz, debate de doutrina, qual é o artigo, verdadeiro ou falso,
+   ordenar as fases, hipótese em atos). Os alunos entram com um código, sem conta e sem nome;
+   as respostas são anónimas e só existem durante a atividade. ===== */
+
+var M8_LIB = { pptx: 'https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js', qr: 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js' };
+function m8Cfg() { return Store.get('docente_cfg') || { id: 'docente_cfg', kind: 'meta', discs: [] }; }
+function m8Discs() {
+  return Object.keys(DISC).filter(function (d) { return (TEMAS[d] || []).some(function (t) { return guiasDe(d)[t[0]]; }); })
+    .sort(function (a, b) { return DISC[a].nome.localeCompare(DISC[b].nome, 'pt'); });
+}
+function m8Temas(d) { var G = guiasDe(d); return (TEMAS[d] || []).filter(function (t) { return G[t[0]]; }); }
+function m8TemaNome(d, t) { var x = (TEMAS[d] || []).filter(function (y) { return y[0] === t; })[0]; return x ? x[1] : t; }
+function m8Baralhar(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+function m8Curto(t, n) {
+  t = String(t || '').replace(/\s+/g, ' ').trim(); if (t.length <= n) return t;
+  var c = t.slice(0, n), k = Math.max(c.lastIndexOf('. '), c.lastIndexOf('; '), c.lastIndexOf('): '));
+  if (k > n * 0.5) return c.slice(0, k + 1).replace(/[;:]$/, '.');
+  c = c.replace(/\s+\S*$/, '');
+  while ((c.match(/\(/g) || []).length > (c.match(/\)/g) || []).length) { var p = c.lastIndexOf('('); if (p < 0) break; c = c.slice(0, p).trim(); }
+  return c.replace(/[,;:\s]+$/, '') + '…';
+}
+
+/* ---------- apresentações a partir dos guias ---------- */
+function m8Doutrinas(d, t) {
+  if (typeof DOUTRINA === 'undefined') return [];
+  return DOUTRINA.filter(function (x) { return (x.d === d && (!t || x.t === t)) || (x.em || []).some(function (e) { return e[0] === d && (!t || e[1] === t); }); });
+}
+function m8Perguntas(d, t) { return QUESTOES.filter(function (q) { return q.d === d && (!t || q.t === t) && q.o && q.o.length >= 2; }); }
+function m8Slides(d, t) {
+  var g = guiasDe(d)[t]; if (!g) return [];
+  var nome = DISC[d].nome, tema = m8TemaNome(d, t), S0 = [], grupo = function (l, n) { var r = []; for (var i = 0; i < l.length; i += n) r.push(l.slice(i, i + n)); return r; };
+  S0.push({ k: 'capa', tipo: 'capa', sup: nome, tit: tema, txt: m8Curto(g.sub || '', 240) });
+  if (g.ideia) S0.push({ k: 'ideia', tipo: 'texto', sup: 'A ideia central', tit: tema, txt: m8Curto(g.ideia, 520) });
+  grupo((g.conceitos || []).slice(0, 6), 3).forEach(function (l, i, a) { S0.push({ k: 'conc' + i, tipo: 'itens', sup: 'Conceitos' + (a.length > 1 ? ' · ' + (i + 1) + '/' + a.length : ''), tit: 'Conceitos-chave', itens: l.map(function (x) { return [x[0], m8Curto(x[1], 280)]; }) }); });
+  grupo((g.regime || []).slice(0, 6), 3).forEach(function (l, i, a) { S0.push({ k: 'reg' + i, tipo: 'itens', sup: 'Regime' + (a.length > 1 ? ' · ' + (i + 1) + '/' + a.length : ''), tit: 'O regime', itens: l.map(function (x) { return [x[0], m8Curto(x[1], 280)]; }) }); });
+  var e = g.esquema;
+  if (e && e.tipo === 'passos') S0.push({ k: 'esq', tipo: 'passos', sup: 'Esquema', tit: 'Passo a passo', itens: e.itens.slice(0, 7).map(function (x) { return [x[0], m8Curto(x[1] || '', 110)]; }), act: e.itens.length >= 3 ? { tipo: 'ordenar', d: d, t: t } : null });
+  else if (e && e.tipo === 'tabela') S0.push({ k: 'esq', tipo: 'tabela', sup: 'Esquema', tit: 'Em quadro', cab: e.cab, linhas: e.linhas.slice(0, 7).map(function (l) { return l.map(function (c) { return m8Curto(c, 90); }); }) });
+  else if (e && e.itens) S0.push({ k: 'esq', tipo: 'itens', sup: 'Esquema', tit: 'Em síntese', itens: e.itens.slice(0, 5).map(function (x) { return [x[0], m8Curto(x[1] || '', 160)]; }) });
+  m8Doutrinas(d, t).slice(0, 2).forEach(function (x, i) { S0.push({ k: 'dout' + i, tipo: 'debate', sup: 'Debate de doutrina', tit: x.q, itens: x.pos.map(function (p) { return [p.tese, m8Curto(p.txt, 200), autoresPT(p.aut || []).join(' · ')]; }), act: { tipo: 'debate', id: x.id } }); });
+  if (g.exemplo && g.exemplo.length) {
+    S0.push({ k: 'caso', tipo: 'texto', sup: 'Caso prático', tit: 'Para resolver na aula', txt: m8Curto(g.exemplo[0], 600) });
+    S0.push({ k: 'res', tipo: 'lista', sup: 'Caso prático', tit: 'Resolução', itens: g.exemplo.slice(1, 5).map(function (x) { return m8Curto(x, 260); }) });
+  }
+  if (g.erros && g.erros.length) S0.push({ k: 'erros', tipo: 'lista', sup: 'Atenção', tit: 'Erros frequentes', itens: g.erros.slice(0, 4).map(function (x) { return m8Curto(x, 220); }) });
+  if (m8Perguntas(d, t).length) S0.push({ k: 'quiz', tipo: 'atividade', sup: 'Pergunta à turma', tit: 'Quiz sobre ' + tema, txt: 'Os alunos respondem no telemóvel. As respostas são anónimas.', act: { tipo: 'quiz', d: d, t: t } });
+  if (g.artigos && g.artigos.length) S0.push({ k: 'arts', tipo: 'artigos', sup: 'Para estudar', tit: 'Artigos essenciais', itens: g.artigos.slice(0, 12) });
+  return S0;
+}
+function m8Apres(d, t) {
+  var base = m8Slides(d, t), o = Store.get('apres_' + d + '_' + t) || {}, ed = o.ed || {}, oc = o.oc || {};
+  return base.map(function (s) { var x = ed[s.k]; s = clone(s); if (x) { if (x.tit != null) s.tit = x.tit; if (x.txt != null) s.txt = x.txt; if (x.itens) s.itens = x.itens; s.notas = x.notas || ''; } s.oculto = !!oc[s.k]; return s; })
+    .concat((o.extra || []).map(function (x) { return { k: x.k, tipo: 'texto', sup: 'Diapositivo próprio', tit: x.tit, txt: x.txt, notas: x.notas || '', proprio: true, oculto: !!oc[x.k] }; }));
+}
+
+/* ---------- desenho de um diapositivo (projeção) ---------- */
+function m8L(t) { return typeof leiLinkify === 'function' ? leiLinkify(t) : esc(t); }
+function m8SlideHtml(s, i, n) {
+  var h = '<div class="m8-s m8-' + s.tipo + '"><div class="m8-sh"><span>' + esc(s.sup || '') + '</span><span>' + (i + 1) + ' / ' + n + '</span></div>';
+  if (s.tipo === 'capa') return h + '<div class="m8-capa"><h1>' + esc(s.tit) + '</h1>' + (s.txt ? '<p>' + esc(s.txt) + '</p>' : '') + '</div></div>';
+  h += '<h1>' + esc(s.tit) + '</h1><div class="m8-sb">';
+  if (s.tipo === 'texto' || s.tipo === 'atividade') h += '<p class="m8-txt">' + esc(s.txt || '') + '</p>';
+  else if (s.tipo === 'itens') h += '<div class="m8-cols">' + s.itens.map(function (x) { return '<div><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span></div>'; }).join('') + '</div>';
+  else if (s.tipo === 'debate') h += '<div class="m8-cols">' + s.itens.map(function (x, k) { return '<div><i>' + 'ABCD'.charAt(k) + '</i><b>' + esc(x[0]) + '</b><span>' + esc(x[1]) + '</span>' + (x[2] && S.m8Aut ? '<em>' + esc(x[2]) + '</em>' : '') + '</div>'; }).join('') + '</div>';
+  else if (s.tipo === 'passos') h += '<ol class="m8-passos">' + s.itens.map(function (x) { return '<li><b>' + esc(x[0]) + '</b>' + (x[1] ? '<span>' + esc(x[1]) + '</span>' : '') + '</li>'; }).join('') + '</ol>';
+  else if (s.tipo === 'tabela') h += '<table class="m8-tab"><thead><tr>' + s.cab.map(function (c) { return '<th>' + esc(c) + '</th>'; }).join('') + '</tr></thead><tbody>' + s.linhas.map(function (l) { return '<tr>' + l.map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  else if (s.tipo === 'lista') h += '<ul class="m8-lista">' + s.itens.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  else if (s.tipo === 'artigos') h += '<div class="m8-arts">' + s.itens.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+  return h + '</div></div>';
+}
+/* ajusta o tamanho da letra para o conteúdo caber no diapositivo */
+function m8Ajustar() {
+  var s = document.querySelector('#m8-ov .m8-s'); if (!s) return;
+  if (innerWidth <= 700 || innerHeight <= 420) { s.style.setProperty('--k', 1); return; }
+  var esc_ = 1; s.style.setProperty('--k', 1);
+  for (var g = 0; g < 10 && s.scrollHeight > s.clientHeight + 2; g++) { esc_ *= 0.9; s.style.setProperty('--k', esc_); }
+}
+
+/* ---------- canal da turma (sem registo: mensagens em tempo real) ---------- */
+function m8Canal(code, onMsg) {
+  var vistos = {}, t = {}, rec = function (m) { if (!m || !m.mid || vistos[m.mid]) return; vistos[m.mid] = 1; onMsg(m); };
+  var bc = null; try { bc = new BroadcastChannel('lexdesk-turma-' + code); bc.onmessage = function (e) { rec(e.data); }; } catch (e) { bc = null; }
+  var ch = null; try { if (typeof SB !== 'undefined' && SB && SB.channel) { ch = SB.channel('turma-' + code, { config: { broadcast: { self: false } } }); ch.on('broadcast', { event: 'm' }, function (p) { rec(p && p.payload); }); ch.subscribe(); } } catch (e) { ch = null; }
+  t.send = function (m) { m.mid = m.mid || uid('mm'); vistos[m.mid] = 1; if (bc) try { bc.postMessage(m); } catch (e) { } if (ch && ch.send) try { ch.send({ type: 'broadcast', event: 'm', payload: m }); } catch (e) { } };
+  t.fechar = function () { try { if (bc) bc.close(); } catch (e) { } try { if (ch && SB.removeChannel) SB.removeChannel(ch); } catch (e) { } };
+  return t;
+}
+function m8Codigo() { var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', N = '23456789', c = ''; for (var i = 0; i < 4; i++) c += L.charAt(Math.floor(Math.random() * L.length)); return c + '-' + N.charAt(Math.floor(Math.random() * N.length)) + N.charAt(Math.floor(Math.random() * N.length)); }
+function m8Link(code) { return location.origin + location.pathname + '#turma=' + code; }
+function m8Sessao() {
+  if (S.m8S) return S.m8S;
+  var s = S.m8S = { code: m8Codigo(), alunos: {}, act: null };
+  s.canal = m8Canal(s.code, function (m) {
+    if (m.de !== 'aluno') return;
+    s.alunos[m.sid] = Date.now();
+    if (m.k === 'ola') m8Enviar();
+    else if (m.k === 'resp' && s.act && m.chave === m8Chave(s.act) && s.act.fase === 'resp') { s.act.resp[m.sid] = m.v; m8PintarDepressa(); }
+  });
+  s.iv = setInterval(function () { m8Enviar(); var el = document.getElementById('m8-lig'); if (el) el.textContent = m8LigTxt(); }, 4000);
+  return s;
+}
+function m8Ligados() { var s = S.m8S; if (!s) return 0; var n = 0, ag = Date.now(); Object.keys(s.alunos).forEach(function (k) { if (ag - s.alunos[k] < 45000) n++; }); return n; }
+function m8LigTxt() { var n = m8Ligados(); return n + (n === 1 ? ' aluno ligado' : ' alunos ligados'); }
+function m8Fechar() { var s = S.m8S; if (!s) return; clearInterval(s.iv); s.canal.send({ de: 'prof', k: 'fim' }); s.canal.fechar(); S.m8S = null; }
+function m8Chave(a) { return a.id + ':' + a.i + ':' + (a.ronda || 1); }
+var m8PT = null; function m8PintarDepressa() { clearTimeout(m8PT); m8PT = setTimeout(m8Pintar, 120); }
+
+/* ---------- atividades ---------- */
+function m8NovaAtividade(cfg) {
+  var d = cfg.d, t = cfg.t, a = { id: uid('at'), tipo: cfg.tipo, d: d, t: t, i: 0, fase: 'resp', resp: {}, ronda: 1, hist: {} };
+  if (cfg.tipo === 'quiz' || cfg.tipo === 'vf') {
+    var qs = cfg.qs || m8Baralhar(m8Perguntas(d, t).length >= 3 ? m8Perguntas(d, t) : m8Perguntas(d)).slice(0, cfg.n || 5);
+    if (!qs.length) return null;
+    a.itens = qs.map(function (q) {
+      var ops = q.o.map(function (o, k) { return { t: o, c: k === q.a }; });
+      if (cfg.tipo === 'vf') { var certo = Math.random() < 0.5, op = certo ? ops.filter(function (o) { return o.c; })[0] : m8Baralhar(ops.filter(function (o) { return !o.c; }))[0]; return { q: q.q, prop: op.t, ops: [{ t: 'Verdadeiro', c: certo }, { t: 'Falso', c: !certo }], e: q.e || '' }; }
+      return { q: q.q, ops: m8Baralhar(ops), e: q.e || '' };
+    });
+    a.titulo = cfg.tipo === 'vf' ? 'Verdadeiro ou falso' : 'Quiz';
+  } else if (cfg.tipo === 'debate') {
+    var x = (typeof DOUTRINA !== 'undefined' ? DOUTRINA : []).filter(function (y) { return y.id === cfg.id; })[0] || m8Doutrinas(d, t)[0] || m8Doutrinas(d)[0];
+    if (!x) return null;
+    a.titulo = 'Debate de doutrina'; a.itens = [{ q: x.q, ops: x.pos.map(function (p) { return { t: p.tese, txt: p.txt, aut: autoresPT(p.aut || []).join(' · ') }; }), nota: x.nota || '' }];
+  } else if (cfg.tipo === 'ordenar') {
+    var temas = t ? [t] : m8Baralhar(m8Temas(d).map(function (y) { return y[0]; }));
+    var tt = temas.filter(function (y) { var e = guiasDe(d)[y].esquema; return e && e.tipo === 'passos' && e.itens.length >= 3; })[0];
+    if (!tt) return null;
+    var ps = guiasDe(d)[tt].esquema.itens.slice(0, 6).map(function (y) { return y[0]; });
+    a.titulo = 'Ordenar as fases'; a.itens = [{ q: 'Ponha por ordem: ' + m8TemaNome(d, tt), certo: ps, ops: m8Baralhar(ps.map(function (p, k) { return { t: p, k: k }; })) }];
+  } else if (cfg.tipo === 'atos') {
+    var gs = Object.keys(typeof GERADORES !== 'undefined' ? GERADORES : {}).filter(function (k) { return GERADORES[k].d === d; });
+    if (!gs.length) return null;
+    var cso = GERADORES[gs[Math.floor(Math.random() * gs.length)]].fazer(Math.random);
+    if (!cso || !cso.atos) return null;
+    a.titulo = 'Hipótese em atos'; a.caso = cso.tit; a.itens = cso.atos.map(function (x, k) { return { q: 'Ato ' + (k + 1), txt: x.txt, perg: x.perg || [], res: x.res || '' }; }); a.livre = true;
+  } else if (cfg.tipo === 'artigo') {
+    a.titulo = 'Qual é o artigo?'; a.itens = cfg.itens;
+  }
+  return a;
+}
+/* «Qual é o artigo?»: vai buscar o texto dos artigos do tema à base de legislação */
+function m8PrepArtigos(d, t) {
+  var ls = []; (t ? [t] : m8Temas(d).map(function (y) { return y[0]; })).forEach(function (x) { (guiasDe(d)[x].artigos || []).forEach(function (a) { if (ls.indexOf(a) < 0) ls.push(a); }); });
+  var parse = function (s) { var m = /art\.\s*(\d+)\.?\s?º(?:-([A-Z]))?\s+d[oa]\s+(.+)$/i.exec(s); if (!m) return null; var dip = leiSigDip(m[3].replace(/\s*\(.*$/, '').trim()); return dip ? { lab: s, dip: dip, num: m[1] + (m[2] ? '-' + m[2] : ''), sig: m[3].trim() } : null; };
+  var cand = m8Baralhar(ls.map(parse).filter(Boolean));
+  if (cand.length < 4) return Promise.reject(new Error('Este tema não tem artigos suficientes para o jogo.'));
+  var escolhidos = cand.slice(0, Math.min(6, cand.length));
+  return Promise.all(escolhidos.map(function (c) { return leiArt(c.dip, c.num).then(function (x) { return x && x.texto ? { c: c, txt: x.texto } : null; }, function () { return null; }); })).then(function (r) {
+    var ok = r.filter(Boolean).filter(function (x) { return x.txt.length > 40; }).slice(0, 3);
+    if (!ok.length) throw new Error('Não foi possível obter o texto dos artigos. Verifique a ligação à Internet.');
+    return ok.map(function (x) {
+      var p = x.txt.split(/\n(?=\d+\s*[-–.])/)[0].replace(/^\d+\s*[-–.]\s*/, '');
+      var outros = m8Baralhar(cand.filter(function (c) { return c.lab !== x.c.lab; })).slice(0, 3);
+      return { q: '«' + m8Curto(p, 420) + '»', ops: m8Baralhar([{ t: x.c.lab, c: true }].concat(outros.map(function (o) { return { t: o.lab, c: false }; }))), e: 'Texto do ' + x.c.lab + '.' };
+    });
+  });
+}
+/* o que os alunos veem */
+function m8Pub(a) {
+  if (!a) return null;
+  var it = a.itens[a.i], p = { id: a.id, tipo: a.tipo, titulo: a.titulo, chave: m8Chave(a), fase: a.fase, i: a.i, n: a.itens.length, ronda: a.ronda };
+  if (a.tipo === 'atos') { p.q = it.q; p.txt = it.txt; p.perg = it.perg; p.caso = a.caso; }
+  else if (a.tipo === 'ordenar') { p.q = it.q; p.ops = it.ops.map(function (o) { return o.t; }); }
+  else { p.q = it.q; p.prop = it.prop || ''; p.ops = it.ops.map(function (o) { return o.t; }); }
+  if (a.fase === 'rev' && a.tipo !== 'debate' && a.tipo !== 'atos') p.certa = a.tipo === 'ordenar' ? it.certo : it.ops.map(function (o, k) { return o.c ? k : -1; }).filter(function (k) { return k >= 0; });
+  return p;
+}
+function m8Enviar() { var s = S.m8S; if (!s) return; s.canal.send({ de: 'prof', k: 'estado', act: m8Pub(s.act) }); }
+
+/* ---------- ecrã projetado ---------- */
+function m8Abrir(p) {
+  S.m8P = p; var ov = document.getElementById('m8-ov');
+  if (!ov) { ov = document.createElement('div'); ov.id = 'm8-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Projeção para a turma'); document.body.appendChild(ov); }
+  try { if (document.documentElement.requestFullscreen && !document.fullscreenElement && !S.m8SemFS) document.documentElement.requestFullscreen().catch(function () { }); } catch (e) { }
+  m8Sessao(); m8Pintar(); m8Enviar();
+  try { if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); ov.setAttribute('tabindex', '-1'); ov.focus({ preventScroll: true }); } catch (e) { }
+}
+function m8Sair() {
+  var ov = document.getElementById('m8-ov'); if (ov) ov.remove();
+  S.m8P = null; m8Fechar(); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { }
+}
+function m8QR(code) {
+  var el = document.getElementById('m8-qr'); if (!el) return;
+  exrScript(M8_LIB.qr).then(function () { try { var q = qrcode(0, 'M'); q.addData(m8Link(code)); q.make(); el.innerHTML = q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); el.querySelector('svg').setAttribute('aria-label', 'QR code para entrar na aula'); el.querySelector('svg').setAttribute('role', 'img'); } catch (e) { } }, function () { });
+}
+function m8Barra(s) {
+  return '<div class="m8-bar"><div class="m8-ent"><div id="m8-qr" class="m8-qr"></div><div><span>Entrar em <b>' + esc(location.host + location.pathname.replace(/index\.html$/, '')) + '</b> · código</span><b class="m8-cod">' + esc(s.code) + '</b><span id="m8-lig">' + m8LigTxt() + '</span></div></div>';
+}
+function m8Pintar() {
+  var ov = document.getElementById('m8-ov'); if (!ov || !S.m8P) return;
+  var P = S.m8P, s = m8Sessao(), a = s.act, h = '';
+  if (a) h = m8ActHtml(a);
+  else {
+    var vis = P.slides.filter(function (x) { return !x.oculto; }), i = Math.max(0, Math.min(P.i || 0, vis.length - 1)), sl = vis[i];
+    if (!sl) { ov.innerHTML = '<div class="m8-stage"></div><div class="m8-ctl">' + m8Barra(s) + '<div class="m8-bt"><button class="m8-b" data-a="m8-sair">Sair</button></div></div></div>'; m8QR(s.code); return; }
+    h = '<div class="m8-stage">' + m8SlideHtml(sl, i, vis.length) + '</div>' +
+      '<div class="m8-ctl">' + m8Barra(s) + '<div class="m8-bt"><button class="m8-b" data-a="m8-ant" ' + (i ? '' : 'disabled') + '>Anterior</button><button class="m8-b" data-a="m8-seg" ' + (i < vis.length - 1 ? '' : 'disabled') + '>Seguinte</button>' +
+      (sl.act ? '<button class="m8-b ouro" data-a="m8-lancar-sl">' + (sl.act.tipo === 'debate' ? 'Lançar o debate' : sl.act.tipo === 'ordenar' ? 'Lançar: ordenar as fases' : 'Lançar o quiz') + '</button>' : '') +
+      (sl.tipo === 'debate' ? '<button class="m8-b" data-a="m8-aut">' + (S.m8Aut ? 'Esconder autores' : 'Mostrar autores') + '</button>' : '') +
+      '<button class="m8-b" data-a="m8-sair">Sair</button></div></div></div>';
+  }
+  ov.innerHTML = h; m8QR(s.code); if (!a) setTimeout(m8Ajustar, 0);
+}
+function m8Contagem(a) {
+  var it = a.itens[a.i], r = a.resp, n = Object.keys(r).length, c = it.ops ? it.ops.map(function () { return 0; }) : [];
+  Object.keys(r).forEach(function (k) { var v = r[k]; if (typeof v === 'number' && c[v] != null) c[v]++; });
+  return { n: n, c: c };
+}
+function m8ActHtml(a) {
+  var s = S.m8S, it = a.itens[a.i], ct = m8Contagem(a), rev = a.fase === 'rev', h = '<div class="m8-act"><div class="m8-sh"><span>' + esc(a.titulo) + (a.n > 1 || a.itens.length > 1 ? ' · ' + (a.i + 1) + ' de ' + a.itens.length : '') + (a.tipo === 'debate' ? ' · ' + a.ronda + '.ª votação' : '') + '</span><span>' + ct.n + (ct.n === 1 ? ' resposta' : ' respostas') + '</span></div>';
+  if (a.tipo === 'atos') {
+    h += (a.i === 0 ? '<p class="m8-caso">' + esc(a.caso) + '</p>' : '') + '<p class="m8-atxt">' + esc(it.txt) + '</p><ol class="m8-perg">' + it.perg.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>';
+    var resp = Object.keys(a.resp).map(function (k) { return a.resp[k]; }).filter(function (v) { return typeof v === 'string' && v.trim(); });
+    h += S.m8Mural === false ? '<p class="m8-nota">' + resp.length + ' respostas recebidas (mural escondido).</p>' : '<div class="m8-mural">' + resp.slice(-18).map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>';
+    if (rev) h += '<div class="m8-res"><b>Resolução</b><span>' + m8L(it.res) + '</span></div>';
+  } else if (a.tipo === 'ordenar') {
+    var certos = 0; Object.keys(a.resp).forEach(function (k) { var v = a.resp[k]; if (Array.isArray(v) && v.join('|') === it.certo.join('|')) certos++; });
+    h += '<h1>' + esc(it.q) + '</h1>' + (rev ? '<ol class="m8-ord ok">' + it.certo.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol><p class="m8-nota">' + (ct.n ? Math.round(100 * certos / ct.n) + '% puseram tudo pela ordem certa.' : 'Sem respostas.') + '</p>' : '<div class="m8-ord">' + it.ops.map(function (o) { return '<span>' + esc(o.t) + '</span>'; }).join('') + '</div>');
+  } else {
+    h += '<h1 class="' + (a.tipo === 'artigo' ? 'm8-lei' : '') + '">' + esc(it.q) + '</h1>' + (it.prop ? '<p class="m8-prop">Resposta proposta: <b>' + esc(it.prop) + '</b></p>' : '');
+    var tot = Math.max(1, ct.n), ant = a.tipo === 'debate' && a.hist[1] ? a.hist[1] : null;
+    h += '<div class="m8-ops' + (it.ops.length === 2 ? ' dois' : '') + '">' + it.ops.map(function (o, k) {
+      var pc = Math.round(100 * ct.c[k] / tot), certo = rev && o.c, mostra = rev || a.tipo === 'debate' && a.fase === 'rev';
+      return '<div class="m8-op' + (certo ? ' certa' : rev && a.tipo !== 'debate' ? ' errada' : '') + '"><i>' + 'ABCDEF'.charAt(k) + '</i><div><b>' + esc(o.t) + '</b>' + (o.txt ? '<span>' + esc(o.txt) + '</span>' : '') + (o.aut && S.m8Aut ? '<em>' + esc(o.aut) + '</em>' : '') +
+        (mostra ? '<div class="m8-barr"><i style="width:' + pc + '%"></i></div><small>' + pc + '%' + (ant ? ' · antes ' + Math.round(100 * ant[k] / Math.max(1, ant.reduce(function (x, y) { return x + y; }, 0))) + '%' : '') + '</small>' : '') + '</div></div>';
+    }).join('') + '</div>';
+    if (rev && it.e) h += '<div class="m8-res"><b>Explicação</b><span>' + m8L(it.e) + '</span></div>';
+    if (a.tipo === 'debate' && a.ronda === 2 && rev && ant) { var mud = 0; h += '<p class="m8-nota">Compare as duas votações: as barras mostram a 2.ª votação e, ao lado, a 1.ª.</p>'; }
+    if (a.tipo === 'debate' && rev && it.nota) h += '<div class="m8-res"><b>Nos tribunais</b><span>' + esc(it.nota) + '</span></div>';
+  }
+  var bt = '';
+  if (!rev) bt += '<button class="m8-b ouro" data-a="m8-rev">' + (a.tipo === 'debate' ? 'Fechar a votação' : a.tipo === 'atos' ? 'Mostrar a resolução' : 'Mostrar a resposta') + '</button>';
+  else {
+    if (a.tipo === 'debate' && a.ronda === 1) bt += '<button class="m8-b ouro" data-a="m8-ronda2">Abrir a 2.ª votação</button>';
+    if (a.i < a.itens.length - 1) bt += '<button class="m8-b ouro" data-a="m8-prox">' + (a.tipo === 'atos' ? 'Ato seguinte' : 'Pergunta seguinte') + '</button>';
+  }
+  if (a.tipo === 'debate') bt += '<button class="m8-b" data-a="m8-aut">' + (S.m8Aut ? 'Esconder autores' : 'Mostrar autores') + '</button>';
+  if (a.tipo === 'atos') bt += '<button class="m8-b" data-a="m8-mural">' + (S.m8Mural === false ? 'Mostrar o mural' : 'Esconder o mural') + '</button>';
+  bt += '<button class="m8-b" data-a="m8-fim-act">' + (S.m8P && S.m8P.slides && S.m8P.slides.length ? 'Voltar à apresentação' : 'Terminar') + '</button>';
+  return h + '</div><div class="m8-ctl">' + m8Barra(s) + '<div class="m8-bt">' + bt + '</div></div></div>';
+}
+
+/* ---------- PowerPoint ---------- */
+function m8Pptx(d, t) {
+  var sl = m8Apres(d, t).filter(function (x) { return !x.oculto; }), nome = m8TemaNome(d, t);
+  toast('A preparar o PowerPoint…');
+  return exrScript(M8_LIB.pptx).then(function () {
+    var P = new PptxGenJS(); P.layout = 'LAYOUT_WIDE'; P.title = nome; P.author = 'LEXDESK';
+    var NAVY = '0E1222', WINE = '7B1E2B', GOLD = 'FFB020', GREY = '4A5068', F = 'Calibri';
+    var tam = function (txt, base, min) { var n = String(txt || '').length; return Math.max(min, Math.round(base - n / 60)); };
+    sl.forEach(function (s, i) {
+      var p = P.addSlide();
+      if (s.tipo === 'capa') {
+        p.background = { color: NAVY };
+        p.addText(String(s.sup || '').toUpperCase(), { x: 0.7, y: 2.3, w: 12, h: 0.4, fontFace: F, fontSize: 14, bold: true, color: GOLD, charSpacing: 3 });
+        p.addText(s.tit, { x: 0.7, y: 2.8, w: 12, h: 1.6, fontFace: F, fontSize: 40, bold: true, color: 'FFFFFF', valign: 'top' });
+        if (s.txt) p.addText(s.txt, { x: 0.7, y: 4.5, w: 11.5, h: 1.6, fontFace: F, fontSize: 18, color: 'C9CEDB', valign: 'top' });
+      } else {
+        p.background = { color: 'FFFFFF' };
+        p.addText(String(s.sup || '').toUpperCase(), { x: 0.6, y: 0.35, w: 9, h: 0.35, fontFace: F, fontSize: 12, bold: true, color: WINE, charSpacing: 2 });
+        p.addText((i + 1) + ' / ' + sl.length, { x: 10.8, y: 0.35, w: 2, h: 0.35, fontFace: F, fontSize: 11, color: GREY, align: 'right' });
+        p.addText(s.tit, { x: 0.6, y: 0.75, w: 12.1, h: 1.0, fontFace: F, fontSize: tam(s.tit, 32, 22), bold: true, color: NAVY, valign: 'top', fit: 'shrink' });
+        var Y = 1.9, H = 5.2;
+        if (s.tipo === 'texto' || s.tipo === 'atividade') p.addText(s.txt || '', { x: 0.6, y: Y, w: 12.1, h: H, fontFace: F, fontSize: tam(s.txt, 26, 16), color: '1F2537', valign: 'top', fit: 'shrink', paraSpaceAfter: 8 });
+        else if (s.tipo === 'itens' || s.tipo === 'debate') {
+          var n = s.itens.length, w = (12.1 - 0.3 * (n - 1)) / n;
+          s.itens.forEach(function (x, k) {
+            p.addShape(P.ShapeType.rect, { x: 0.6 + k * (w + 0.3), y: Y, w: w, h: H, fill: { color: 'F6F7F8' }, line: { color: 'F6F7F8' } });
+            p.addShape(P.ShapeType.rect, { x: 0.6 + k * (w + 0.3), y: Y, w: w, h: 0.08, fill: { color: k === n - 1 && s.tipo === 'itens' ? WINE : NAVY }, line: { color: NAVY, width: 0 } });
+            var runs = [{ text: (s.tipo === 'debate' ? 'ABCD'.charAt(k) + ' · ' : '') + x[0], options: { bold: true, fontSize: 20, color: NAVY, breakLine: true } }, { text: x[1], options: { fontSize: tam(x[1], 21, 14), color: '3A4256', breakLine: !!x[2] } }];
+            if (x[2]) runs.push({ text: x[2], options: { fontSize: 12, color: WINE, bold: true } });
+            p.addText(runs, { x: 0.75 + k * (w + 0.3), y: Y + 0.2, w: w - 0.3, h: H - 0.35, fontFace: F, valign: 'top', fit: 'shrink', paraSpaceAfter: 6 });
+          });
+        } else if (s.tipo === 'passos') p.addText(s.itens.map(function (x, k) { return { text: x[0] + (x[1] ? ' — ' + x[1] : ''), options: { bullet: { type: 'number' }, breakLine: true } }; }), { x: 0.6, y: Y, w: 12.1, h: H, fontFace: F, fontSize: 18, color: '1F2537', valign: 'top', fit: 'shrink', paraSpaceAfter: 8 });
+        else if (s.tipo === 'tabela') p.addTable([s.cab.map(function (c) { return { text: c, options: { bold: true, color: 'FFFFFF', fill: { color: NAVY } } }; })].concat(s.linhas.map(function (l) { return l.map(function (c) { return { text: c }; }); })), { x: 0.6, y: Y, w: 12.1, fontFace: F, fontSize: 13, color: '1F2537', border: { type: 'solid', color: 'E3E6EC', pt: 1 }, autoPage: false });
+        else if (s.tipo === 'lista') p.addText(s.itens.map(function (x) { return { text: x, options: { bullet: true, breakLine: true } }; }), { x: 0.6, y: Y, w: 12.1, h: H, fontFace: F, fontSize: 18, color: '1F2537', valign: 'top', fit: 'shrink', paraSpaceAfter: 10 });
+        else if (s.tipo === 'artigos') p.addText(s.itens.join('   ·   '), { x: 0.6, y: Y, w: 12.1, h: H, fontFace: F, fontSize: 20, color: '1F2537', valign: 'top', fit: 'shrink' });
+        p.addText('LEXDESK', { x: 0.6, y: 7.05, w: 3, h: 0.3, fontFace: F, fontSize: 10, bold: true, color: 'A7AFC2' });
+      }
+      if (s.notas) p.addNotes(s.notas);
+    });
+    return P.writeFile({ fileName: 'LEXDESK - ' + DISC[d].curto + ' - ' + nome.replace(/[\\/:*?"<>|]/g, '') + '.pptx' });
+  }).then(function () { toast('PowerPoint descarregado.'); }, function (e) { toast('Não foi possível gerar o PowerPoint. Verifique a ligação à Internet.'); });
+}
+
+/* ---------- vistas do docente ---------- */
+function m8VEscolha() {
+  var c = m8Cfg(), sel = S.m8Sel || (S.m8Sel = c.discs.slice()), ds = m8Discs();
+  return '<div class="head"><div><span class="eyebrow">Painel do docente</span><h1>Que disciplinas leciona?</h1><p class="sub">O painel passa a mostrar as apresentações, as perguntas e os jogos dessas disciplinas. Pode mudar a escolha quando quiser.</p></div></div>' +
+    '<section class="card"><div class="m8-dl">' + ds.map(function (d) { var on = sel.indexOf(d) >= 0; return '<button class="m8-dc' + (on ? ' on' : '') + '" data-a="m8-disc-t" data-id="' + d + '" aria-pressed="' + on + '">' + esc(DISC[d].nome) + '<small>' + m8Temas(d).length + ' temas</small></button>'; }).join('') + '</div></section>' +
+    '<div class="m8-fim"><span>' + (sel.length ? sel.length + (sel.length === 1 ? ' disciplina escolhida' : ' disciplinas escolhidas') : 'Escolha pelo menos uma disciplina') + '</span><div class="row" style="gap:8px">' + (c.discs.length ? '<button class="btn" data-a="m8-disc-cancel">Cancelar</button>' : '') + '<button class="btn gold" data-a="m8-disc-ok"' + (sel.length ? '' : ' disabled') + '>Ir para o painel</button></div></div>';
+}
+var M8_JOGOS = [['quiz', 'Quiz', 'Perguntas de escolha múltipla. Depois de cada uma, a explicação e o artigo aplicável.', '?'], ['debate', 'Debate de doutrina', 'A turma vota numa posição doutrinária, discute os argumentos e volta a votar.', 'A|B'], ['artigo', 'Qual é o artigo?', 'Aparece o texto da lei e a turma tenta acertar o artigo e o diploma.', '§'], ['vf', 'Verdadeiro ou falso', 'Rondas rápidas para começar a aula ou rever a anterior.', 'V/F'], ['ordenar', 'Ordenar as fases', 'Os alunos põem por ordem as fases de um processo ou os passos de um regime.', '1·2·3'], ['atos', 'Hipótese em atos', 'Um caso revelado facto a facto; os alunos respondem em poucas palavras.', 'I·II']];
+function m8JogoDisp(d, j) {
+  if (j === 'quiz' || j === 'vf') return m8Perguntas(d).length >= 3;
+  if (j === 'debate') return m8Doutrinas(d).length > 0;
+  if (j === 'ordenar') return m8Temas(d).some(function (t) { var e = guiasDe(d)[t[0]].esquema; return e && e.tipo === 'passos' && e.itens.length >= 3; });
+  if (j === 'atos') return Object.keys(typeof GERADORES !== 'undefined' ? GERADORES : {}).some(function (k) { return GERADORES[k].d === d; });
+  if (j === 'artigo') return m8Temas(d).some(function (t) { return (guiasDe(d)[t[0]].artigos || []).length >= 4; });
+  return false;
+}
+function m8VPainel() {
+  var c = m8Cfg(), d = c.discs.indexOf(S.m8D) >= 0 ? S.m8D : c.discs[0]; S.m8D = d;
+  var temas = m8Temas(d), q = norm(S.m8Q || ''), ft = function (t) { return !q || norm(t[1]).indexOf(q) >= 0; };
+  var h = '<div class="head"><div><span class="eyebrow">Painel do docente</span><h1>Para a aula</h1><p class="sub">Apresentações, perguntas e jogos das disciplinas que leciona, prontos a projetar. Os alunos participam pelo telemóvel, sem conta e sem registo.</p></div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="m8-disc-mudar">' + I.pen + 'Mudar as minhas disciplinas</button><button class="btn sm" data-a="m8-antigo">As minhas perguntas e casos</button></div></div>';
+  h += '<div class="seg m8-seg" role="group" aria-label="As minhas disciplinas">' + c.discs.map(function (x) { return '<button class="' + (x === d ? 'on' : '') + '" data-a="m8-d" data-id="' + x + '">' + esc(DISC[x] ? DISC[x].nome : x) + '</button>'; }).join('') + '</div>';
+  h += '<section class="card m8-pq"><label class="f">Procurar um tema em ' + esc(DISC[d].nome) + '<input class="in" id="m8-q" value="' + esc(S.m8Q || '') + '" placeholder="Ex.: ' + esc(temas.slice(0, 3).map(function (t) { return t[1].toLowerCase(); }).join(', ')) + '"></label></section>';
+  h += '<section class="m8-sec"><div class="m8-sech"><h2>Apresentações</h2><span>Feitas a partir da matéria do LEXDESK · pode alterá-las antes de usar</span></div><div class="m8-grid">' + temas.map(function (t) {
+    var n = m8Apres(d, t[0]).filter(function (x) { return !x.oculto; }).length, ex = m8Slides(d, t[0]).filter(function (x) { return x.act; }).length;
+    return '<article class="m8-ap" data-m8-t="' + esc(norm(t[1])) + '"' + (ft(t) ? '' : ' hidden') + '><div class="m8-apc"><span>' + esc(DISC[d].curto || DISC[d].nome) + '</span><b>' + esc(t[1]) + '</b></div><div class="m8-api"><span>' + n + ' diapositivos' + (ex ? ' · inclui ' + (ex === 1 ? 'uma atividade' : ex + ' atividades') : '') + '</span><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm gold" data-a="m8-proj" data-id="' + d + '|' + t[0] + '">Projetar</button><button class="btn sm" data-a="m8-pptx" data-id="' + d + '|' + t[0] + '">PowerPoint</button><button class="btn sm" data-a="m8-edit" data-id="' + d + '|' + t[0] + '">Editar</button></div></div></article>';
+  }).join('') + '</div></section>';
+  h += '<section class="m8-sec"><div class="m8-sech"><h2>Jogos e atividades</h2><span>Escolha o tema e projete · os alunos entram com um código</span></div><div class="m8-grid">' + M8_JOGOS.map(function (j, k) {
+    var ok = m8JogoDisp(d, j[0]);
+    return '<article class="m8-jg"><span class="m8-ic m8-ic' + (k % 4) + '" aria-hidden="true">' + esc(j[3]) + '</span><b>' + esc(j[1]) + '</b><span>' + esc(j[2]) + '</span>' + (ok ? '<button class="btn sm wine" data-a="m8-jogo" data-id="' + j[0] + '">Lançar</button>' : '<span class="m8-nd">Ainda sem conteúdo nesta disciplina</span>') + '</article>';
+  }).join('') + '</div></section>';
+  var dv = m8Doutrinas(d), qs = m8Perguntas(d), own = Store.all('qprop');
+  h += '<section class="card m8-pl"><div class="m8-sech"><h2>Perguntas para lançar à turma</h2><button class="btn sm" data-a="dc-q-novo">' + I.plus + 'Escrever uma pergunta minha</button></div>' +
+    dv.slice(0, 4).map(function (x) { return '<div class="m8-pr" data-m8-t="' + esc(norm(x.q)) + '"><span><b>' + esc(x.q) + '</b><small>Debate de doutrina · ' + x.pos.length + ' posições</small></span><button class="btn sm" data-a="m8-lancar" data-id="debate|' + x.id + '">Projetar</button></div>'; }).join('') +
+    own.slice(0, 6).map(function (x) { return '<div class="m8-pr"><span><b>' + esc(x.q) + '</b><small>Pergunta sua' + (x.tema ? ' · ' + esc(x.tema) : '') + '</small></span><button class="btn sm" data-a="m8-lancar" data-id="propria|' + x.id + '">Projetar</button></div>'; }).join('') +
+    qs.slice(0, S.m8Mais ? 40 : 6).map(function (x) { return '<div class="m8-pr" data-m8-t="' + esc(norm(x.q + ' ' + m8TemaNome(d, x.t))) + '"><span><b>' + esc(x.q) + '</b><small>Escolha múltipla · ' + esc(m8TemaNome(d, x.t)) + '</small></span><button class="btn sm" data-a="m8-lancar" data-id="questao|' + x.id + '">Projetar</button></div>'; }).join('') +
+    (qs.length > 6 && !S.m8Mais ? '<div><button class="btn sm" data-a="m8-mais" style="margin-top:10px">Ver mais perguntas (' + (qs.length - 6) + ')</button></div>' : '') + '</section>';
+  return h + '<p class="m8-priv">As respostas dos alunos são anónimas e só aparecem no ecrã durante a atividade. Nada fica registado por aluno.</p>';
+}
+var _vDocenteM8 = vDocente;
+vDocente = function () {
+  if (S.m8Antigo) return _vDocenteM8().replace('<div class="head"><div><h1>Ensino</h1>', '<div class="head"><div><button class="lk" data-a="m8-antigo-sair">← Voltar ao painel do docente</button><h1>As minhas perguntas e casos</h1>');
+  return S.m8Escolher || !m8Cfg().discs.length ? m8VEscolha() : m8VPainel();
+};
+modDocente = function () {
+  var c = m8Cfg();
+  return '<section class="card"><div class="row" style="justify-content:space-between"><h2>Para a aula</h2><button class="btn sm" data-go="docente">Abrir</button></div>' + (c.discs.length ? '<div class="row" style="gap:6px;flex-wrap:wrap">' + c.discs.map(function (d) { return '<button class="btn sm" data-a="m8-ir" data-id="' + d + '">' + esc(DISC[d] ? DISC[d].nome : d) + '</button>'; }).join('') + '</div>' : '<span>Escolha as disciplinas que leciona para ver apresentações, perguntas e jogos prontos a projetar.</span><button class="btn wine" data-go="docente">Escolher disciplinas</button>') + '</section>';
+};
+
+/* ---------- ações do docente ---------- */
+A['m8-disc-t'] = function (el) { var s = S.m8Sel || (S.m8Sel = []), d = el.dataset.id, i = s.indexOf(d); if (i >= 0) s.splice(i, 1); else s.push(d); render(); };
+A['m8-disc-ok'] = function () { var c = clone(m8Cfg()); c.discs = (S.m8Sel || []).filter(function (d) { return DISC[d]; }); if (!c.discs.length) return; Store.put(c); S.m8Escolher = false; S.m8Sel = null; S.m8D = c.discs[0]; render(); };
+A['m8-disc-cancel'] = function () { S.m8Escolher = false; S.m8Sel = null; render(); };
+A['m8-disc-mudar'] = function () { S.m8Escolher = true; S.m8Sel = m8Cfg().discs.slice(); render(); };
+A['m8-d'] = function (el) { S.m8D = el.dataset.id; S.m8Q = ''; S.m8Mais = false; render(); };
+A['m8-ir'] = function (el) { S.m8D = el.dataset.id; go('docente'); };
+A['m8-mais'] = function () { S.m8Mais = true; render(); };
+A['m8-antigo'] = function () { S.m8Antigo = true; render(); };
+A['m8-antigo-sair'] = function () { S.m8Antigo = false; render(); };
+document.addEventListener('input', function (e) {
+  if (!e.target || e.target.id !== 'm8-q') return;
+  S.m8Q = e.target.value; var q = norm(S.m8Q);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-m8-t]'), function (x) { x.hidden = !!q && x.getAttribute('data-m8-t').indexOf(q) < 0; });
+});
+A['m8-proj'] = function (el) { var p = el.dataset.id.split('|'); m8Abrir({ d: p[0], t: p[1], slides: m8Apres(p[0], p[1]), i: 0 }); };
+A['m8-pptx'] = function (el) { var p = el.dataset.id.split('|'); m8Pptx(p[0], p[1]); };
+A['m8-seg'] = function () { if (!S.m8P) return; var n = S.m8P.slides.filter(function (x) { return !x.oculto; }).length; S.m8P.i = Math.min(n - 1, (S.m8P.i || 0) + 1); m8Pintar(); };
+A['m8-ant'] = function () { if (!S.m8P) return; S.m8P.i = Math.max(0, (S.m8P.i || 0) - 1); m8Pintar(); };
+A['m8-sair'] = function () { m8Sair(); };
+A['m8-aut'] = function () { S.m8Aut = !S.m8Aut; m8Pintar(); };
+A['m8-mural'] = function () { S.m8Mural = S.m8Mural === false; m8Pintar(); };
+function m8Iniciar(a) { if (!a) { toast('Não há conteúdo suficiente para esta atividade neste tema.'); return; } var s = m8Sessao(); s.act = a; m8Pintar(); m8Enviar(); }
+A['m8-lancar-sl'] = function () {
+  var P = S.m8P, vis = P.slides.filter(function (x) { return !x.oculto; }), sl = vis[P.i || 0]; if (!sl || !sl.act) return;
+  m8Iniciar(m8NovaAtividade({ tipo: sl.act.tipo, d: P.d, t: P.t, id: sl.act.id }));
+};
+A['m8-rev'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.fase = 'rev'; if (a.tipo === 'debate') a.hist[a.ronda] = m8Contagem(a).c; m8Pintar(); m8Enviar(); };
+A['m8-ronda2'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.ronda = 2; a.fase = 'resp'; a.resp = {}; m8Pintar(); m8Enviar(); };
+A['m8-prox'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.i++; a.fase = 'resp'; a.resp = {}; a.ronda = 1; m8Pintar(); m8Enviar(); };
+A['m8-fim-act'] = function () { var s = S.m8S; if (!s) return; s.act = null; if (S.m8P && S.m8P.slides && S.m8P.slides.length) { m8Pintar(); m8Enviar(); } else m8Sair(); };
+A['m8-jogo'] = function (el) {
+  var j = el.dataset.id, d = S.m8D, ts = m8Temas(d).filter(function (t) {
+    var g = guiasDe(d)[t[0]];
+    if (j === 'quiz' || j === 'vf') return m8Perguntas(d, t[0]).length >= 1; if (j === 'debate') return m8Doutrinas(d, t[0]).length > 0; if (j === 'ordenar') return g.esquema && g.esquema.tipo === 'passos' && g.esquema.itens.length >= 3; if (j === 'artigo') return (g.artigos || []).length >= 4; return false;
+  });
+  var nome = M8_JOGOS.filter(function (x) { return x[0] === j; })[0][1];
+  openModal(nome, '<label class="f">Tema<select class="in" id="m8-jt">' + (j === 'atos' ? '' : '<option value="">Todos os temas de ' + esc(DISC[d].nome) + '</option>') + (j === 'atos' ? Object.keys(GERADORES).filter(function (k) { return GERADORES[k].d === d; }).map(function (k) { return '<option value="' + k + '">' + esc(GERADORES[k].nome) + '</option>'; }).join('') : ts.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('')) + '</select></label>' + (j === 'quiz' || j === 'vf' ? '<label class="f">Número de perguntas<select class="in" id="m8-jn"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>' : '') + '<p class="gu-qn" style="margin:0">Abre o ecrã de projeção com o código para os alunos entrarem.</p>',
+    '<button class="btn" data-a="close">Cancelar</button><button class="btn gold" data-a="m8-jogo-ok" data-id="' + j + '">Projetar</button>');
+};
+A['m8-jogo-ok'] = function (el) {
+  var j = el.dataset.id, d = S.m8D, t = ($('#m8-jt') || {}).value || '', n = Number(($('#m8-jn') || {}).value || 5); closeModal();
+  if (j === 'artigo') { toast('A preparar os artigos…'); m8PrepArtigos(d, t).then(function (itens) { m8Abrir({ d: d, t: t, slides: [], i: 0 }); m8Iniciar(m8NovaAtividade({ tipo: 'artigo', d: d, t: t, itens: itens })); }, function (e) { toast(e.message); }); return; }
+  if (j === 'atos') { var G0 = GERADORES; GERADORES = {}; GERADORES[t] = G0[t]; var a0 = null; try { a0 = m8NovaAtividade({ tipo: 'atos', d: d }); } finally { GERADORES = G0; } m8Abrir({ d: d, t: '', slides: [], i: 0 }); m8Iniciar(a0); return; }
+  var a = m8NovaAtividade({ tipo: j, d: d, t: t || null, n: n }); if (!a) { toast('Não há conteúdo suficiente para esta atividade.'); return; }
+  m8Abrir({ d: d, t: t, slides: [], i: 0 }); m8Iniciar(a);
+};
+A['m8-lancar'] = function (el) {
+  var p = el.dataset.id.split('|'), d = S.m8D, a = null;
+  if (p[0] === 'debate') a = m8NovaAtividade({ tipo: 'debate', d: d, id: p[1] });
+  else if (p[0] === 'questao') { var q = QUESTOES.filter(function (x) { return x.id === p[1]; })[0]; a = q && m8NovaAtividade({ tipo: 'quiz', d: d, qs: [q] }); }
+  else if (p[0] === 'propria') { var o = Store.get(p[1]); a = o && m8NovaAtividade({ tipo: 'quiz', d: d, qs: [{ q: o.q, o: o.o, a: o.a, e: o.tema ? 'Tema: ' + o.tema : '' }] }); }
+  if (!a) { toast('Não foi possível abrir esta pergunta.'); return; }
+  m8Abrir({ d: d, t: '', slides: [], i: 0 }); m8Iniciar(a);
+};
+document.addEventListener('keydown', function (e) {
+  if (!S.m8P || !document.getElementById('m8-ov')) return;
+  var tg = e.target && e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT') return;
+  if (S.m8S && S.m8S.act) { if (e.key === 'Escape') { e.preventDefault(); A['m8-fim-act'](); } return; }
+  if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); A['m8-seg'](); }
+  else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); A['m8-ant'](); }
+  else if (e.key === 'Escape') { m8Sair(); }
+});
+window.addEventListener('resize', function () { if (S.m8P && !(S.m8S && S.m8S.act)) m8Ajustar(); });
+
+/* ---------- editar uma apresentação ---------- */
+function m8EditHtml(d, t) {
+  var sl = m8Apres(d, t);
+  return '<p class="gu-qn" style="margin:0">Esconda os diapositivos que não quer usar, altere o texto e escreva notas para si (as notas vão para o PowerPoint e não aparecem na projeção).</p><div class="m8-el">' + sl.map(function (s, i) {
+    return '<div class="m8-ei' + (s.oculto ? ' off' : '') + '"><label class="m8-chk"><input type="checkbox" data-m8-oc="' + esc(s.k) + '"' + (s.oculto ? '' : ' checked') + ' aria-label="Mostrar o diapositivo ' + (i + 1) + '"></label><span><b>' + (i + 1) + ' · ' + esc(s.tit) + '</b><small>' + esc(s.sup || '') + (s.notas ? ' · com notas' : '') + '</small></span><button class="btn sm" data-a="m8-ed-sl" data-id="' + esc(d + '|' + t + '|' + s.k) + '">Editar</button></div>';
+  }).join('') + '</div>';
+}
+A['m8-edit'] = function (el) { var p = el.dataset.id.split('|'); S.m8E = { d: p[0], t: p[1] }; openModal('Editar: ' + m8TemaNome(p[0], p[1]), m8EditHtml(p[0], p[1]), '<button class="btn" data-a="m8-ed-novo" style="margin-right:auto">' + I.plus + 'Diapositivo próprio</button><button class="btn" data-a="m8-ed-repor">Repor o original</button><button class="btn wine" data-a="close">Concluído</button>'); };
+function m8EdGuardar(fn) { var E = S.m8E, id = 'apres_' + E.d + '_' + E.t, o = clone(Store.get(id) || { id: id, kind: 'meta', ed: {}, oc: {}, extra: [] }); o.ed = o.ed || {}; o.oc = o.oc || {}; o.extra = o.extra || []; fn(o); Store.put(o); }
+document.addEventListener('change', function (e) {
+  var t = e.target; if (!t || !t.dataset || t.dataset.m8Oc == null) return;
+  var k = t.dataset.m8Oc, on = t.checked; m8EdGuardar(function (o) { if (on) delete o.oc[k]; else o.oc[k] = 1; });
+  var r = t.closest('.m8-ei'); if (r) r.classList.toggle('off', !on);
+});
+A['m8-ed-sl'] = function (el) {
+  var p = el.dataset.id.split('|'), s = m8Apres(p[0], p[1]).filter(function (x) { return x.k === p[2]; })[0]; if (!s) return; S.m8E = { d: p[0], t: p[1], k: p[2] };
+  var corpo = s.tipo === 'texto' || s.tipo === 'atividade' || s.tipo === 'capa' ? '<label class="f">Texto<textarea class="in" id="m8-et" rows="6">' + esc(s.txt || '') + '</textarea></label>' : s.tipo === 'itens' ? s.itens.map(function (x, k) { return '<label class="f">Ponto ' + (k + 1) + '<input class="in" data-m8-it="' + k + '" data-c="0" value="' + esc(x[0]) + '"><textarea class="in" data-m8-it="' + k + '" data-c="1" rows="3">' + esc(x[1]) + '</textarea></label>'; }).join('') : '<p class="gu-qn" style="margin:0">O conteúdo deste diapositivo vem do esquema ou da doutrina do guia; pode alterar o título e as notas.</p>';
+  closeModal(); openModal('Diapositivo', '<label class="f">Título<input class="in" id="m8-etit" value="' + esc(s.tit) + '"></label>' + corpo + '<label class="f">Notas do orador<textarea class="in" id="m8-en" rows="3">' + esc(s.notas || '') + '</textarea></label>', (s.proprio ? '<button class="btn danger" data-a="m8-ed-del" style="margin-right:auto">Apagar</button>' : '') + '<button class="btn" data-a="m8-ed-voltar">Cancelar</button><button class="btn wine" data-a="m8-ed-ok">Guardar</button>');
+};
+A['m8-ed-voltar'] = function () { var E = S.m8E; closeModal(); A['m8-edit']({ dataset: { id: E.d + '|' + E.t } }); };
+A['m8-ed-ok'] = function () {
+  var E = S.m8E, tit = ($('#m8-etit') || {}).value || '', txt = $('#m8-et') ? $('#m8-et').value : null, notas = ($('#m8-en') || {}).value || '', its = null;
+  var cs = document.querySelectorAll('[data-m8-it]'); if (cs.length) { its = []; Array.prototype.forEach.call(cs, function (c) { var k = Number(c.dataset.m8It); its[k] = its[k] || ['', '']; its[k][Number(c.dataset.c)] = c.value; }); }
+  m8EdGuardar(function (o) { var ex = o.extra.filter(function (x) { return x.k === E.k; })[0]; if (ex) { ex.tit = tit; ex.txt = txt || ''; ex.notas = notas; } else { var e = o.ed[E.k] || {}; e.tit = tit; if (txt != null) e.txt = txt; if (its) e.itens = its; e.notas = notas; o.ed[E.k] = e; } });
+  A['m8-ed-voltar'](); render(); toast('Diapositivo guardado.');
+};
+A['m8-ed-novo'] = function () { var E = S.m8E, k = uid('px'); m8EdGuardar(function (o) { o.extra.push({ k: k, tit: 'Novo diapositivo', txt: '', notas: '' }); }); S.m8E.k = k; A['m8-ed-sl']({ dataset: { id: E.d + '|' + E.t + '|' + k } }); };
+A['m8-ed-del'] = function () { var E = S.m8E; m8EdGuardar(function (o) { o.extra = o.extra.filter(function (x) { return x.k !== E.k; }); }); A['m8-ed-voltar'](); render(); };
+A['m8-ed-repor'] = function () { var E = S.m8E; if (!confirm('Repor a apresentação original? As suas alterações a este tema são apagadas.')) return; Store.del('apres_' + E.d + '_' + E.t); closeModal(); A['m8-edit']({ dataset: { id: E.d + '|' + E.t } }); render(); };
+
+/* ---------- ecrã do aluno (entra com #turma=CÓDIGO, sem conta) ---------- */
+function m8Aluno(code) {
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12);
+  var ov = document.getElementById('m8-al'); if (!ov) { ov = document.createElement('div'); ov.id = 'm8-al'; document.body.appendChild(ov); }
+  var sid = null; try { sid = sessionStorage.getItem('lexdesk_turma_sid'); } catch (e) { } if (!sid) { sid = uid('al'); try { sessionStorage.setItem('lexdesk_turma_sid', sid); } catch (e) { } }
+  var A2 = S.m8A = { code: code, sid: sid, act: null, enviado: {}, ord: [], fim: false };
+  if (A2.canal) A2.canal.fechar();
+  A2.canal = code ? m8Canal(code, function (m) {
+    if (m.de !== 'prof') return;
+    if (m.k === 'fim') { A2.fim = true; A2.act = null; m8AlunoPintar(); return; }
+    if (m.k === 'estado') { var mud = !A2.act || !m.act || A2.act.chave !== m.act.chave || A2.act.fase !== m.act.fase; if (m.act && (!A2.act || A2.act.chave !== m.act.chave)) A2.ord = []; A2.act = m.act; A2.ok = true; A2.fim = false; if (mud) m8AlunoPintar(); }
+  }) : null;
+  var ola = function () { if (A2.canal) A2.canal.send({ de: 'aluno', k: 'ola', sid: sid }); };
+  ola(); clearInterval(A2.iv); A2.iv = setInterval(ola, 20000);
+  m8AlunoPintar();
+}
+function m8AlunoPintar() {
+  var ov = document.getElementById('m8-al'), A2 = S.m8A; if (!ov || !A2) return;
+  var a = A2.act, h = '<div class="m8a-top"><span class="m8a-logo">LEX<b>DESK</b></span><span>' + (A2.code ? 'Aula ' + esc(A2.code) : 'Na aula') + '</span></div><div class="m8a-c">';
+  if (!A2.code) h += '<h1>Entrar na aula</h1><p>Escreva o código que está no ecrã da sala. Não precisa de conta nem de nome: as respostas são anónimas.</p><label class="f">Código da aula<input class="in m8a-cod" id="m8a-code" autocomplete="off" autocapitalize="characters" placeholder="ABCD-23"></label><button class="m8a-b" data-a="m8a-entrar">Entrar</button>';
+  else if (A2.fim) h += '<h1>A atividade terminou</h1><p>Obrigado pela participação. Pode fechar esta página.</p>';
+  else if (!a) h += '<h1>' + (A2.ok ? 'Olhe para o ecrã da sala' : 'À espera do docente…') + '</h1><p>' + (A2.ok ? 'Quando o docente lançar uma pergunta, ela aparece aqui.' : 'Está ligado à aula ' + esc(A2.code) + '. Se nada aparecer, confirme o código com o docente.') + '</p><button class="m8a-b sec" data-a="m8a-sair">Mudar de código</button>';
+  else if (A2.enviado[a.chave] && a.fase === 'resp') h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>Resposta enviada</h1><p>O resultado da turma aparece no ecrã da sala.</p>';
+  else if (a.fase === 'rev') {
+    var mine = A2.enviado[a.chave];
+    h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>' + (a.certa && mine != null && typeof mine === 'number' ? (a.certa.indexOf(mine) >= 0 ? 'Acertou' : 'Não acertou desta vez') : a.certa && Array.isArray(mine) ? (mine.join('|') === a.certa.join('|') ? 'Ordem certa' : 'A ordem não estava certa') : 'Veja o ecrã da sala') + '</h1>' + (a.certa && a.tipo !== 'ordenar' ? '<p>Resposta certa: <b>' + esc(a.ops[a.certa[0]] || '') + '</b></p>' : a.tipo === 'ordenar' && a.certa ? '<ol class="m8a-ol">' + a.certa.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '<p>O docente está a discutir as respostas.</p>');
+  } else {
+    h += '<span class="m8a-k">' + esc(a.titulo) + (a.tipo === 'debate' ? ' · ' + a.ronda + '.ª votação' : a.n > 1 ? ' · ' + (a.i + 1) + ' de ' + a.n : '') + '</span>';
+    if (a.tipo === 'atos') h += '<h1>' + esc(a.q) + '</h1><p class="m8a-txt">' + esc(a.txt) + '</p><ol class="m8a-ol">' + (a.perg || []).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol><label class="f">A sua resposta, em poucas palavras<textarea class="in" id="m8a-livre" maxlength="140" rows="3"></textarea></label><button class="m8a-b" data-a="m8a-livre">Enviar</button>';
+    else if (a.tipo === 'ordenar') { var esc_ = A2.ord; h += '<h1>' + esc(a.q) + '</h1><p>Toque nas fases pela ordem certa.</p><div class="m8a-ops">' + a.ops.map(function (o, k) { var p = esc_.indexOf(k); return '<button class="m8a-op' + (p >= 0 ? ' on' : '') + '" data-a="m8a-ord" data-id="' + k + '"><i>' + (p >= 0 ? p + 1 : '') + '</i><span>' + esc(o) + '</span></button>'; }).join('') + '</div><div class="row" style="gap:8px"><button class="m8a-b sec" data-a="m8a-ord-limpar">Recomeçar</button><button class="m8a-b" data-a="m8a-ord-env"' + (esc_.length === a.ops.length ? '' : ' disabled') + '>Enviar</button></div>'; }
+    else h += '<h1' + (a.tipo === 'artigo' ? ' class="m8a-lei"' : '') + '>' + esc(a.q) + '</h1>' + (a.prop ? '<p>Resposta proposta: <b>' + esc(a.prop) + '</b></p>' : '') + '<div class="m8a-ops">' + a.ops.map(function (o, k) { return '<button class="m8a-op" data-a="m8a-resp" data-id="' + k + '"><i>' + 'ABCDEF'.charAt(k) + '</i><span>' + esc(o) + '</span></button>'; }).join('') + '</div>';
+  }
+  ov.innerHTML = h + '</div><p class="m8a-priv">Respostas anónimas. Nada fica guardado.</p>';
+}
+function m8AlunoEnviar(v) { var A2 = S.m8A, a = A2 && A2.act; if (!a) return; A2.enviado[a.chave] = v; A2.canal.send({ de: 'aluno', k: 'resp', sid: A2.sid, chave: a.chave, v: v }); m8AlunoPintar(); }
+A['m8a-resp'] = function (el) { m8AlunoEnviar(Number(el.dataset.id)); };
+A['m8a-livre'] = function () { var v = (($('#m8a-livre') || {}).value || '').trim().slice(0, 140); if (!v) { toast('Escreva a resposta.'); return; } m8AlunoEnviar(v); };
+A['m8a-ord'] = function (el) { var k = Number(el.dataset.id), o = S.m8A.ord, i = o.indexOf(k); if (i >= 0) o.splice(i, 1); else o.push(k); m8AlunoPintar(); };
+A['m8a-ord-limpar'] = function () { S.m8A.ord = []; m8AlunoPintar(); };
+A['m8a-ord-env'] = function () { var A2 = S.m8A, a = A2.act; if (!a || A2.ord.length !== a.ops.length) return; m8AlunoEnviar(A2.ord.map(function (k) { return a.ops[k]; })); };
+A['m8a-entrar'] = function () { var c = (($('#m8a-code') || {}).value || '').trim().toUpperCase(); if (!/^[A-Z]{4}-?\d{2}$/.test(c)) { toast('O código tem 4 letras e 2 algarismos, por exemplo ABCD-23.'); return; } if (c.indexOf('-') < 0) c = c.slice(0, 4) + '-' + c.slice(4); try { history.replaceState(null, '', '#turma=' + c); } catch (e) { } m8Aluno(c); };
+A['m8a-sair'] = function () { var A2 = S.m8A; if (A2 && A2.canal) A2.canal.fechar(); try { history.replaceState(null, '', '#turma='); } catch (e) { } m8Aluno(''); };
+/* arranque: um link com #turma=CÓDIGO abre só o ecrã do aluno */
+var _bvArranqueM8 = typeof bvArranque === 'function' ? bvArranque : null;
+function m8HashTurma() { var m = /^#turma=?([A-Za-z0-9-]*)$/.exec(location.hash || ''); return m ? m[1] : null; }
+if (_bvArranqueM8) bvArranque = function (h0) { var c = m8HashTurma(); if (c != null) { setTimeout(function () { m8Aluno(c); }, 0); return; } return _bvArranqueM8(h0); };
+window.addEventListener('hashchange', function () { var c = m8HashTurma(); if (c != null && (!S.m8A || S.m8A.code !== c.toUpperCase())) m8Aluno(c); });
 
 /* ===== LEXDESK — «O meu perfil»: perfil público, fase e percurso académico num só formulário ===== */
 var PU_FASES = [['lic', 'Estudante de licenciatura'], ['licd', 'Licenciado/a'], ['mest', 'Mestrado ou doutoramento'], ['estag', 'Advogado/a estagiário/a'], ['advogado', 'Advogado/a'], ['profissional', 'Profissional do Direito'], ['doc', 'Docente'], ['outro', 'Outro']];
