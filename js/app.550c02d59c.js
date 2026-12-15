@@ -224,7 +224,7 @@ Store.attach = function (session) {
 };
 
 /* ---------- estado da interface ---------- */
-var VIEWS = ['painel', 'reputacao', 'flashcards', 'aula', 'lei', 'guias', 'guia', 'glossario', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc', 'mapas', 'mapa', 'meet', 'instituicoes', 'atualidade', 'connect', 'chat', 'mensagens', 'salas', 'legal', 'bemvindo', 'prazos', 'agenda', 'dissertacao', 'ordem', 'docente', 'apontamentos', 'cadeiras', 'workspaces', 'biblioteca', 'exames', 'casos', 'minutas', 'embaixadores', 'jurisprudencia'];
+var VIEWS = ['painel', 'reputacao', 'flashcards', 'aula', 'lei', 'guias', 'guia', 'glossario', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc', 'mapas', 'mapa', 'meet', 'instituicoes', 'atualidade', 'connect', 'chat', 'mensagens', 'salas', 'legal', 'bemvindo', 'prazos', 'agenda', 'dissertacao', 'ordem', 'docente', 'estagio', 'apontamentos', 'cadeiras', 'workspaces', 'biblioteca', 'exames', 'casos', 'minutas', 'embaixadores', 'jurisprudencia'];
 var S = {
   view: 'painel', wsId: null, wsTab: '01', wsQ: '', q: '',
   libQ: '', libArea: 'Todas', libOpen: { cpc: true },
@@ -363,6 +363,7 @@ function render() {
   else if (v === 'dissertacao') h = vDissertacao();
   else if (v === 'ordem') h = vOrdem();
   else if (v === 'docente') h = vDocente();
+  else if (v === 'estagio') h = vEstagio();
   else if (v === 'apontamentos') h = vApontamentos();
   else if (v === 'instituicoes') h = vInstituicoes();
   else if (v === 'workspaces') h = S.wsId && Store.get(S.wsId) ? vWorkspace() : vWorkspaces();
@@ -3315,18 +3316,18 @@ var MOD_PERFIL = {
   lic: ['kpis', 'progresso', 'calendario', 'horario', 'atualidade', 'continuar', 'ferramentas'],
   licd: ['atualidade', 'ordem', 'prazosag', 'continuar', 'ferramentas'],
   mest: ['dissertacao', 'atualidade', 'continuar'],
-  estag: ['prazosag', 'ordem', 'atualidade', 'continuar', 'ferramentas'],
+  estag: ['estagio', 'prazosag', 'ordem', 'atualidade', 'continuar', 'ferramentas'],
   prof: ['prazosag', 'atualidade', 'continuar'],
   doc: ['docente', 'atualidade'],
   outro: ['kpis', 'progresso', 'calendario', 'horario', 'atualidade', 'continuar', 'ferramentas']
 };
-var NAV = { painel: ['Início', 'grid'], guias: ['Matéria explicada', 'book'], glossario: ['Glossário jurídico', 'book'], calcheranca: ['Calculadora da herança', 'grid'], calculadoras: ['Calculadoras jurídicas', 'grid'], mapas: ['Mapas mentais', 'book'], mapapp: ['Mapa do processo penal', 'book'], mapapc: ['Mapa do processo declarativo', 'book'], aula: ['Sala de aula', 'aula'], flashcards: ['Flashcards', 'layers'], atualidade: ['Atualidade jurídica', 'news'], jurisprudencia: ['Jurisprudência essencial', 'scale'], biblioteca: ['Biblioteca jurídica', 'book'], instituicoes: ['Instituições', 'uni'], workspaces: ['Legal Workspaces', 'folder'], minutas: ['Gerador de minutas', 'file'], cadeiras: ['Cadeiras', 'layers'], apontamentos: ['Apontamentos', 'note'], exames: ['Estudar e praticar', 'check'], casos: ['Casos práticos', 'scale'], prazos: ['Contador de prazos', 'hour'], agenda: ['Agenda de diligências', 'cal'], dissertacao: ['Dissertação', 'cap'], ordem: ['Treino para a Ordem', 'badge'], docente: ['Ensino', 'pen'] };
+var NAV = { painel: ['Início', 'grid'], guias: ['Matéria explicada', 'book'], glossario: ['Glossário jurídico', 'book'], calcheranca: ['Calculadora da herança', 'grid'], calculadoras: ['Calculadoras jurídicas', 'grid'], mapas: ['Mapas mentais', 'book'], mapapp: ['Mapa do processo penal', 'book'], mapapc: ['Mapa do processo declarativo', 'book'], aula: ['Sala de aula', 'aula'], flashcards: ['Flashcards', 'layers'], atualidade: ['Atualidade jurídica', 'news'], jurisprudencia: ['Jurisprudência essencial', 'scale'], biblioteca: ['Biblioteca jurídica', 'book'], instituicoes: ['Instituições', 'uni'], workspaces: ['Legal Workspaces', 'folder'], minutas: ['Gerador de minutas', 'file'], cadeiras: ['Cadeiras', 'layers'], apontamentos: ['Apontamentos', 'note'], exames: ['Estudar e praticar', 'check'], casos: ['Casos práticos', 'scale'], prazos: ['Contador de prazos', 'hour'], agenda: ['Agenda de diligências', 'cal'], dissertacao: ['Dissertação', 'cap'], ordem: ['Treino para a Ordem', 'badge'], docente: ['Ensino', 'pen'], estagio: ['O meu estágio', 'scale'] };
 var COMUN = ['chat', 'mensagens', 'salas', 'connect'];
 var NAV_PERFIL = {
   lic: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calculadoras', 'mapas']], ['Trabalho', ['workspaces', 'minutas']]],
   licd: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Próximo passo', ['ordem', 'prazos', 'calculadoras', 'minutas', 'workspaces']]],
   mest: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Investigação', ['dissertacao', 'workspaces', 'apontamentos']]],
-  estag: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Prática', ['prazos', 'calculadoras', 'agenda', 'minutas', 'workspaces']], ['Preparação', ['ordem', 'casos']]],
+  estag: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Prática', ['estagio', 'prazos', 'calculadoras', 'agenda', 'minutas', 'workspaces']], ['Preparação', ['ordem', 'casos']]],
   prof: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Prática', ['prazos', 'calculadoras', 'agenda', 'minutas', 'workspaces']]],
   doc: [['Geral', ['painel', 'atualidade', 'biblioteca']], ['Ensino', ['docente', 'casos', 'exames']]],
   outro: [['Geral', ['painel', 'atualidade', 'biblioteca', 'instituicoes']], ['Estudo', ['guias', 'glossario', 'aula', 'cadeiras', 'apontamentos', 'exames', 'flashcards', 'casos', 'calculadoras', 'mapas']], ['Trabalho', ['workspaces', 'minutas', 'prazos', 'agenda']]]
@@ -3357,7 +3358,7 @@ function modsAtivos() {
 /* ----- painel composto por módulos ----- */
 function painelCompor(P, pf) {
   var t = tipoPerfil(), m = modsAtivos(), h = (t === 'lic' || t === 'outro' ? P.hero : heroPerfil(t)) + P.busca;
-  var gen = { prazosag: modPrazos, dissertacao: modDiss, ordem: modOrdem, docente: modDocente };
+  var gen = { prazosag: modPrazos, dissertacao: modDiss, ordem: modOrdem, docente: modDocente, estagio: modEstagio };
   m.ordem.forEach(function (k) { if (m.hidden.indexOf(k) >= 0) return; var x = P[k] != null ? P[k] : (gen[k] ? gen[k]() : ''); h += x; });
   h += '<div class="row" style="justify-content:center"><button class="btn sm" data-a="painel-pers">' + I.gear + 'Personalizar Início</button><button class="btn sm" data-a="onb-abrir">' + PERFIS[t].ic + ' Perfil: ' + esc(PERFIS[t].curto) + ' · alterar</button></div>';
   return h;
@@ -3820,7 +3821,7 @@ var _painelComporA = painelCompor;
 painelCompor = function (P, pf) {
   var t = tipoPerfil(), m = modsAtivos();
   var h = heroB(t) + '<section class="bento" aria-label="Indicadores">' + hbDestaque() + hbTiles(t) + '</section>' + P.busca;
-  var gen = { prazosag: modPrazos, dissertacao: modDiss, ordem: modOrdem, docente: modDocente };
+  var gen = { prazosag: modPrazos, dissertacao: modDiss, ordem: modOrdem, docente: modDocente, estagio: modEstagio };
   m.ordem.forEach(function (k) { if (k === 'kpis' || m.hidden.indexOf(k) >= 0) return; h += P[k] != null ? P[k] : (gen[k] ? gen[k]() : ''); });
   h += '<div class="row" style="justify-content:center"><button class="btn sm" data-a="painel-pers">' + I.gear + 'Personalizar Início</button><button class="btn sm" data-a="onb-abrir">' + PERFIS[t].ic + ' Perfil: ' + esc(PERFIS[t].curto) + ' · alterar</button></div>';
   return h;
@@ -7668,6 +7669,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-estagio1', data: '2026-12-15', tit: 'Estagiários: O meu estágio', txt: 'Nova área para advogados estagiários: indique a data de inscrição e o regime, e o LEXDESK calcula a data-limite, acompanha as intervenções orais e escritas, as sessões de formação, o trabalho final e os relatórios, e avisa quando o ritmo não chega. O caderno de intervenções regista cada diligência, com cuidado de sigilo, e gera o rascunho do relatório de estágio em Word. Confirme sempre as regras no seu centro de estágio.' },
+  { id: 'n-docente3', data: '2026-12-15', tit: 'Jogos da aula: cronómetro e retoma', txt: 'Cada pergunta tem agora um tempo para responder, visível no ecrã da sala e no telemóvel, que o docente escolhe ao lançar o jogo e pode prolongar 10 segundos. A pergunta fecha sozinha quando o tempo acaba ou quando todos respondem. Se a página do docente recarregar, o jogo pode ser retomado com o mesmo código, e os alunos mantêm o nome e os pontos; se a ligação de um aluno falhar, o site volta a ligar sozinho.' },
+  { id: 'n-docente2', data: '2026-12-15', tit: 'Jogos da aula com classificação e pódio', txt: 'Nos jogos do Modo Aula, cada aluno entra com um nome de jogo e ganha pontos: mais pontos por acertar depressa. Depois de cada pergunta, o ecrã da sala mostra a classificação e, no fim, um pódio animado. Na hipótese em atos, o docente pode dar pontos às melhores respostas do mural. Os nomes e os pontos só existem durante a aula.' },
   { id: 'n-docente1', data: '2026-12-15', tit: 'Docentes: apresentações e jogos para a aula', txt: 'O painel do docente adapta-se às disciplinas que leciona. Cada tema tem uma apresentação feita a partir da matéria do LEXDESK, para projetar ou descarregar em PowerPoint, e pode ser alterada. Há ainda quiz, debate de doutrina, «Qual é o artigo?», verdadeiro ou falso, ordenar as fases e hipótese em atos: os alunos entram pelo telemóvel com um código, sem conta, e as respostas são anónimas.' },
   { id: 'n-mestrado7', data: '2026-12-15', tit: 'Dissertação: progresso a partir da tese e lembrete semanal', txt: 'Ao carregar a tese, as palavras de cada capítulo passam a ser contadas no próprio ficheiro e o painel mostra quando foi a última versão. Cada nova versão mostra o que mudou: palavras por capítulo, secções novas, notas, acórdãos e artigos. Escolha também um dia da semana para o lembrete e acrescente-o ao seu calendário.' },
   { id: 'n-mestrado6', data: '2026-12-15', tit: 'Verificar a tese: PDF e Word antigo com verificação completa', txt: 'A verificação da tese aceita agora ficheiros Word .docx e .doc e PDF, com as mesmas verificações nos três formatos: margens, letra, tamanho, espaçamento, numeração das páginas, notas de rodapé, citações, acórdãos, artigos de lei e grafia. No PDF, as medidas são calculadas a partir da posição do texto nas páginas.' },
@@ -9300,21 +9304,50 @@ function m8Canal(code, onMsg) {
 }
 function m8Codigo() { var L = 'ABCDEFGHJKLMNPQRSTUVWXYZ', N = '23456789', c = ''; for (var i = 0; i < 4; i++) c += L.charAt(Math.floor(Math.random() * L.length)); return c + '-' + N.charAt(Math.floor(Math.random() * N.length)) + N.charAt(Math.floor(Math.random() * N.length)); }
 function m8Link(code) { return location.origin + location.pathname + '#turma=' + code; }
-function m8Sessao() {
+function m8NomeLimpo(n) { return String(n || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); }
+var M8_LIM = { quiz: 20, vf: 15, artigo: 25, ordenar: 40, debate: 30, atos: 90 };
+function m8Sessao(ret) {
   if (S.m8S) return S.m8S;
-  var s = S.m8S = { code: m8Codigo(), alunos: {}, act: null };
+  var s = S.m8S = ret ? { code: ret.code, alunos: ret.alunos || {}, nomes: ret.nomes || {}, act: ret.act || null } : { code: m8Codigo(), alunos: {}, nomes: {}, act: null };
   s.canal = m8Canal(s.code, function (m) {
-    if (m.de !== 'aluno') return;
-    s.alunos[m.sid] = Date.now();
-    if (m.k === 'ola') m8Enviar();
-    else if (m.k === 'resp' && s.act && m.chave === m8Chave(s.act) && s.act.fase === 'resp') { s.act.resp[m.sid] = m.v; m8PintarDepressa(); }
+    if (m.de !== 'aluno' || !m.sid) return;
+    var al = s.alunos[m.sid] || (s.alunos[m.sid] = { t: 0, nome: '', n: Object.keys(s.alunos).length + 1 });
+    al.t = Date.now(); if (m.nome) al.nome = m8NomeLimpo(m.nome);
+    if (m.k === 'ola') { m8Enviar(); var el = document.getElementById('m8-lig'); if (el) el.textContent = m8LigTxt(); if (s.act && s.act.fase === 'resp') m8PintarDepressa(); }
+    else if (m.k === 'resp' && s.act && m.chave === m8Chave(s.act) && s.act.fase === 'resp' && !(m.sid in s.act.resp)) { s.act.resp[m.sid] = m.v; s.act.tempos[m.sid] = Date.now() - (s.act.t0 || Date.now()); m8PintarDepressa(); }
   });
   s.iv = setInterval(function () { m8Enviar(); var el = document.getElementById('m8-lig'); if (el) el.textContent = m8LigTxt(); }, 4000);
+  s.tk = setInterval(m8Tique, 250);
   return s;
 }
-function m8Ligados() { var s = S.m8S; if (!s) return 0; var n = 0, ag = Date.now(); Object.keys(s.alunos).forEach(function (k) { if (ag - s.alunos[k] < 45000) n++; }); return n; }
+/* cronómetro: atualiza o número e fecha a pergunta quando o tempo acaba ou todos responderam */
+function m8Resta(a) { return a && a.lim ? Math.max(0, a.lim * 1000 - (Date.now() - a.t0)) : null; }
+function m8Tique() {
+  var s = S.m8S, a = s && s.act; if (!a || a.fase !== 'resp') return;
+  var r = m8Resta(a), el = document.getElementById('m8-tm');
+  if (el && r != null) { var seg = Math.ceil(r / 1000); el.textContent = seg; el.classList.toggle('pouco', seg <= 5); var c = document.getElementById('m8-tmc'); if (c) c.style.setProperty('--p', (r / (a.lim * 1000)).toFixed(3)); }
+  var n = Object.keys(a.resp).length, lig = m8Ligados();
+  if ((r != null && r <= 0) || (n > 0 && lig > 0 && n >= lig)) A['m8-rev']();
+}
+/* guarda o jogo em curso neste navegador, para retomar se a página recarregar */
+function m8Guardar() {
+  var s = S.m8S; if (!s) return;
+  try { localStorage.setItem('lexdesk_aula', JSON.stringify({ t: Date.now(), code: s.code, alunos: s.alunos, nomes: s.nomes, act: s.act, P: S.m8P ? { d: S.m8P.d, t: S.m8P.t, i: S.m8P.i || 0, ap: !!(S.m8P.slides && S.m8P.slides.length) } : null })); } catch (e) { }
+}
+function m8Guardado() { try { var x = JSON.parse(localStorage.getItem('lexdesk_aula') || 'null'); if (x && Date.now() - x.t < 4 * 3600e3 && x.code) return x; } catch (e) { } return null; }
+function m8Esquecer() { try { localStorage.removeItem('lexdesk_aula'); } catch (e) { } }
+function m8Retomar() {
+  var x = m8Guardado(); if (!x || S.m8S) return;
+  if (x.act && x.act.fase === 'resp') x.act.t0 = Date.now();
+  m8Sessao(x);
+  var P = x.P || { d: S.m8D, t: '', i: 0, ap: false };
+  m8Abrir({ d: P.d, t: P.t, i: P.i, slides: P.ap && P.t ? m8Apres(P.d, P.t) : [] });
+  toast('Aula retomada. Os alunos continuam com o mesmo código e os mesmos pontos.');
+}
+function m8NomeDe(sid) { var s = S.m8S; if (!s) return 'Aluno'; var al = s.alunos[sid] || {}; return s.nomes[sid] || al.nome || 'Aluno ' + (al.n || ''); }
+function m8Ligados() { var s = S.m8S; if (!s) return 0; var n = 0, ag = Date.now(); Object.keys(s.alunos).forEach(function (k) { if (ag - s.alunos[k].t < 45000) n++; }); return n; }
 function m8LigTxt() { var n = m8Ligados(); return n + (n === 1 ? ' aluno ligado' : ' alunos ligados'); }
-function m8Fechar() { var s = S.m8S; if (!s) return; clearInterval(s.iv); s.canal.send({ de: 'prof', k: 'fim' }); s.canal.fechar(); S.m8S = null; }
+function m8Fechar() { var s = S.m8S; if (!s) return; clearInterval(s.iv); clearInterval(s.tk); m8Esquecer(); s.canal.send({ de: 'prof', k: 'fim' }); s.canal.fechar(); S.m8S = null; }
 function m8Chave(a) { return a.id + ':' + a.i + ':' + (a.ronda || 1); }
 var m8PT = null; function m8PintarDepressa() { clearTimeout(m8PT); m8PT = setTimeout(m8Pintar, 120); }
 
@@ -9369,16 +9402,35 @@ function m8PrepArtigos(d, t) {
   });
 }
 /* o que os alunos veem */
+function m8Pontuar(a) {
+  var it = a.itens[a.i], g = {};
+  Object.keys(a.resp).forEach(function (sid) {
+    var L = (a.lim || 30) * 1000, v = a.resp[sid], p = 0, t = a.tempos[sid] || L, rap = Math.max(0, 1 - Math.min(t, L) / L);
+    if (a.tipo === 'quiz' || a.tipo === 'vf' || a.tipo === 'artigo') { if (typeof v === 'number' && it.ops[v] && it.ops[v].c) p = Math.round(500 + 500 * rap); }
+    else if (a.tipo === 'ordenar') { if (Array.isArray(v)) { var ok = 0; v.forEach(function (x, k) { if (it.certo[k] === x) ok++; }); p = ok ? Math.round(1000 * ok / it.certo.length * (0.7 + 0.3 * rap)) : 0; } }
+    else if (a.tipo === 'debate') p = 100;
+    else if (a.tipo === 'atos') p = 100;
+    var e = a.estrelas[m8Chave(a)] || {}; g[sid] = p + (e[sid] ? 300 : 0); a.pts[sid] = (a.pts[sid] || 0) + p;
+  });
+  a.ganhos = g;
+}
+function m8Rank(a) {
+  var ids = Object.keys(a.pts); if (S.m8S) Object.keys(S.m8S.alunos).forEach(function (k) { if (ids.indexOf(k) < 0 && S.m8S.alunos[k].nome) ids.push(k); });
+  var r = ids.map(function (sid) { return { sid: sid, nome: m8NomeDe(sid), p: a.pts[sid] || 0 }; }).sort(function (x, y) { return y.p - x.p || x.nome.localeCompare(y.nome, 'pt'); });
+  r.forEach(function (x, k) { x.pos = k && r[k - 1].p === x.p ? r[k - 1].pos : k + 1; });
+  return r;
+}
 function m8Pub(a) {
   if (!a) return null;
-  var it = a.itens[a.i], p = { id: a.id, tipo: a.tipo, titulo: a.titulo, chave: m8Chave(a), fase: a.fase, i: a.i, n: a.itens.length, ronda: a.ronda };
+  var it = a.itens[a.i], p = { id: a.id, tipo: a.tipo, titulo: a.titulo, chave: m8Chave(a), fase: a.fase, i: a.i, n: a.itens.length, ronda: a.ronda, lim: a.lim || 0, rest: a.fase === 'resp' ? m8Resta(a) : null };
   if (a.tipo === 'atos') { p.q = it.q; p.txt = it.txt; p.perg = it.perg; p.caso = a.caso; }
   else if (a.tipo === 'ordenar') { p.q = it.q; p.ops = it.ops.map(function (o) { return o.t; }); }
   else { p.q = it.q; p.prop = it.prop || ''; p.ops = it.ops.map(function (o) { return o.t; }); }
-  if (a.fase === 'rev' && a.tipo !== 'debate' && a.tipo !== 'atos') p.certa = a.tipo === 'ordenar' ? it.certo : it.ops.map(function (o, k) { return o.c ? k : -1; }).filter(function (k) { return k >= 0; });
+  if (a.fase !== 'resp' && a.tipo !== 'debate' && a.tipo !== 'atos') p.certa = a.tipo === 'ordenar' ? it.certo : it.ops.map(function (o, k) { return o.c ? k : -1; }).filter(function (k) { return k >= 0; });
+  if (a.fase !== 'resp') { var r = m8Rank(a); p.eu = {}; r.forEach(function (x) { p.eu[x.sid] = [x.p, x.pos, a.ganhos[x.sid] || 0]; }); p.total = r.length; p.top = r.slice(0, a.fase === 'podio' ? 3 : 5).map(function (x) { return { n: x.nome, p: x.p, pos: x.pos }; }); }
   return p;
 }
-function m8Enviar() { var s = S.m8S; if (!s) return; s.canal.send({ de: 'prof', k: 'estado', act: m8Pub(s.act) }); }
+function m8Enviar() { var s = S.m8S; if (!s) return; s.canal.send({ de: 'prof', k: 'estado', act: m8Pub(s.act) }); m8Guardar(); }
 
 /* ---------- ecrã projetado ---------- */
 function m8Abrir(p) {
@@ -9419,12 +9471,42 @@ function m8Contagem(a) {
   Object.keys(r).forEach(function (k) { var v = r[k]; if (typeof v === 'number' && c[v] != null) c[v]++; });
   return { n: n, c: c };
 }
+function m8RankHtml(a) {
+  var r = m8Rank(a), max = Math.max(1, r.length ? r[0].p : 1);
+  return '<div class="m8-act m8-rk"><div class="m8-sh"><span>' + esc(a.titulo) + ' · classificação</span><span>' + r.length + (r.length === 1 ? ' jogador' : ' jogadores') + '</span></div><h1>Classificação</h1>' +
+    (r.length ? '<ol class="m8-rank">' + r.slice(0, 8).map(function (x, k) { var g = a.ganhos[x.sid] || 0; return '<li style="--d:' + (k * 0.08) + 's"><i>' + x.pos + '</i><button class="m8-nm" data-a="m8-renomear" data-id="' + esc(x.sid) + '" title="Substituir este nome">' + esc(x.nome) + '</button><div class="m8-rb"><span style="--w:' + (x.p > 0 ? Math.max(4, Math.round(100 * x.p / max)) : 0) + '%"></span></div><b>' + x.p.toLocaleString('pt-PT') + '</b>' + (g ? '<em>+' + g + '</em>' : '<em></em>') + '</li>'; }).join('') + '</ol>' : '<p class="m8-nota">Ainda ninguém pontuou.</p>') + '</div>';
+}
+function m8PodioHtml(a) {
+  var r = m8Rank(a), lug = [r[1], r[0], r[2]], alt = ['62%', '82%', '46%'], cls = ['p2', 'p1', 'p3'], pos = [2, 1, 3], conf = '';
+  for (var i = 0; i < 36; i++) conf += '<i style="left:' + Math.round(Math.random() * 100) + '%;--d:' + (1.6 + Math.random() * 1.8).toFixed(2) + 's;--a:' + (Math.random() * 2).toFixed(2) + 's;background:' + ['#FFB020', '#7FD1C4', '#E8798A', '#fff'][i % 4] + '"></i>';
+  return '<div class="m8-act m8-pod"><div class="m8-conf" aria-hidden="true">' + conf + '</div><div class="m8-sh"><span>' + esc(a.titulo) + ' · pódio</span><span>' + r.length + (r.length === 1 ? ' jogador' : ' jogadores') + '</span></div><h1>Pódio</h1><div class="m8-podio">' +
+    lug.map(function (x, k) { return '<div class="m8-pc ' + cls[k] + '">' + (x ? '<b class="m8-pn">' + esc(x.nome) + '</b><span class="m8-pp">' + x.p.toLocaleString('pt-PT') + ' pontos</span>' : '<b class="m8-pn">—</b>') + '<div class="m8-pb" style="--h:' + alt[k] + '"><span>' + pos[k] + '.º</span></div></div>'; }).join('') + '</div>' +
+    (r.length > 3 ? '<p class="m8-nota">Seguem-se: ' + r.slice(3, 8).map(function (x, k) { return (k + 4) + '.º ' + esc(x.nome); }).join(' · ') + '</p>' : '') + '</div>';
+}
+function m8BotoesAct(a) {
+  var bt = '', ult = a.i >= a.itens.length - 1, fimDeb = a.tipo !== 'debate' || a.ronda === 2;
+  if (a.fase === 'resp') bt += '<button class="m8-b ouro" data-a="m8-rev">' + (a.tipo === 'debate' ? 'Fechar a votação' : a.tipo === 'atos' ? 'Mostrar a resolução' : 'Mostrar a resposta') + '</button>' + (a.lim ? '<button class="m8-b" data-a="m8-mais10">+10 segundos</button>' : '');
+  else if (a.fase === 'rev') {
+    if (a.tipo === 'debate' && a.ronda === 1) bt += '<button class="m8-b ouro" data-a="m8-ronda2">Abrir a 2.ª votação</button>';
+    bt += '<button class="m8-b' + (a.tipo === 'debate' && a.ronda === 1 ? '' : ' ouro') + '" data-a="m8-rank">Classificação</button>';
+  } else if (a.fase === 'rank') {
+    if (!ult) bt += '<button class="m8-b ouro" data-a="m8-prox">' + (a.tipo === 'atos' ? 'Ato seguinte' : 'Pergunta seguinte') + '</button>';
+    else if (fimDeb) bt += '<button class="m8-b ouro" data-a="m8-podio">Ver o pódio</button>';
+    else bt += '<button class="m8-b ouro" data-a="m8-ronda2">Abrir a 2.ª votação</button>';
+  }
+  if (a.fase === 'rev' && ult && fimDeb) bt += '<button class="m8-b" data-a="m8-podio">Ver o pódio</button>';
+  if (a.tipo === 'debate' && (a.fase === 'resp' || a.fase === 'rev')) bt += '<button class="m8-b" data-a="m8-aut">' + (S.m8Aut ? 'Esconder autores' : 'Mostrar autores') + '</button>';
+  if (a.tipo === 'atos' && (a.fase === 'resp' || a.fase === 'rev')) bt += '<button class="m8-b" data-a="m8-mural">' + (S.m8Mural === false ? 'Mostrar o mural' : 'Esconder o mural') + '</button>';
+  bt += '<button class="m8-b" data-a="m8-fim-act">' + (S.m8P && S.m8P.slides && S.m8P.slides.length ? 'Voltar à apresentação' : 'Terminar') + '</button>';
+  return bt;
+}
 function m8ActHtml(a) {
-  var s = S.m8S, it = a.itens[a.i], ct = m8Contagem(a), rev = a.fase === 'rev', h = '<div class="m8-act"><div class="m8-sh"><span>' + esc(a.titulo) + (a.n > 1 || a.itens.length > 1 ? ' · ' + (a.i + 1) + ' de ' + a.itens.length : '') + (a.tipo === 'debate' ? ' · ' + a.ronda + '.ª votação' : '') + '</span><span>' + ct.n + (ct.n === 1 ? ' resposta' : ' respostas') + '</span></div>';
+  if (a.fase === 'rank' || a.fase === 'podio') return (a.fase === 'rank' ? m8RankHtml(a) : m8PodioHtml(a)) + '<div class="m8-ctl">' + m8Barra(S.m8S) + '<div class="m8-bt">' + m8BotoesAct(a) + '</div></div></div>';
+  var s = S.m8S, it = a.itens[a.i], ct = m8Contagem(a), rev = a.fase === 'rev', h = '<div class="m8-act"><div class="m8-sh"><span>' + esc(a.titulo) + (a.n > 1 || a.itens.length > 1 ? ' · ' + (a.i + 1) + ' de ' + a.itens.length : '') + (a.tipo === 'debate' ? ' · ' + a.ronda + '.ª votação' : '') + '</span><span class="m8-shr">' + (a.fase === 'resp' && a.lim ? '<span class="m8-tmc" id="m8-tmc" style="--p:1" role="timer" aria-label="Segundos restantes"><b id="m8-tm">' + Math.ceil(m8Resta(a) / 1000) + '</b></span>' : '') + ct.n + (ct.n === 1 ? ' resposta' : ' respostas') + (a.fase === 'resp' ? ' · ' + m8LigTxt() : '') + '</span></div>';
   if (a.tipo === 'atos') {
     h += (a.i === 0 ? '<p class="m8-caso">' + esc(a.caso) + '</p>' : '') + '<p class="m8-atxt">' + esc(it.txt) + '</p><ol class="m8-perg">' + it.perg.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol>';
-    var resp = Object.keys(a.resp).map(function (k) { return a.resp[k]; }).filter(function (v) { return typeof v === 'string' && v.trim(); });
-    h += S.m8Mural === false ? '<p class="m8-nota">' + resp.length + ' respostas recebidas (mural escondido).</p>' : '<div class="m8-mural">' + resp.slice(-18).map(function (v) { return '<span>' + esc(v) + '</span>'; }).join('') + '</div>';
+    var resp = Object.keys(a.resp).filter(function (k) { return typeof a.resp[k] === 'string' && a.resp[k].trim(); }), est = a.estrelas[m8Chave(a)] || {};
+    h += S.m8Mural === false ? '<p class="m8-nota">' + resp.length + ' respostas recebidas (mural escondido).</p>' : '<div class="m8-mural">' + resp.slice(-18).map(function (k) { return '<button class="m8-mi' + (est[k] ? ' on' : '') + '" data-a="m8-estrela" data-id="' + esc(k) + '" title="' + (est[k] ? 'Retirar os 300 pontos' : 'Dar 300 pontos a esta resposta') + '"><small>' + esc(m8NomeDe(k)) + (est[k] ? ' · +300' : '') + '</small>' + esc(a.resp[k]) + '</button>'; }).join('') + '</div>' + (resp.length ? '<p class="m8-nota">Toque numa resposta para lhe dar 300 pontos.</p>' : '');
     if (rev) h += '<div class="m8-res"><b>Resolução</b><span>' + m8L(it.res) + '</span></div>';
   } else if (a.tipo === 'ordenar') {
     var certos = 0; Object.keys(a.resp).forEach(function (k) { var v = a.resp[k]; if (Array.isArray(v) && v.join('|') === it.certo.join('|')) certos++; });
@@ -9438,18 +9520,10 @@ function m8ActHtml(a) {
         (mostra ? '<div class="m8-barr"><i style="width:' + pc + '%"></i></div><small>' + pc + '%' + (ant ? ' · antes ' + Math.round(100 * ant[k] / Math.max(1, ant.reduce(function (x, y) { return x + y; }, 0))) + '%' : '') + '</small>' : '') + '</div></div>';
     }).join('') + '</div>';
     if (rev && it.e) h += '<div class="m8-res"><b>Explicação</b><span>' + m8L(it.e) + '</span></div>';
-    if (a.tipo === 'debate' && a.ronda === 2 && rev && ant) { var mud = 0; h += '<p class="m8-nota">Compare as duas votações: as barras mostram a 2.ª votação e, ao lado, a 1.ª.</p>'; }
+    if (a.tipo === 'debate' && a.ronda === 2 && rev && ant) { h += '<p class="m8-nota">Compare as duas votações: as barras mostram a 2.ª votação e, ao lado, a 1.ª.</p>'; }
     if (a.tipo === 'debate' && rev && it.nota) h += '<div class="m8-res"><b>Nos tribunais</b><span>' + esc(it.nota) + '</span></div>';
   }
-  var bt = '';
-  if (!rev) bt += '<button class="m8-b ouro" data-a="m8-rev">' + (a.tipo === 'debate' ? 'Fechar a votação' : a.tipo === 'atos' ? 'Mostrar a resolução' : 'Mostrar a resposta') + '</button>';
-  else {
-    if (a.tipo === 'debate' && a.ronda === 1) bt += '<button class="m8-b ouro" data-a="m8-ronda2">Abrir a 2.ª votação</button>';
-    if (a.i < a.itens.length - 1) bt += '<button class="m8-b ouro" data-a="m8-prox">' + (a.tipo === 'atos' ? 'Ato seguinte' : 'Pergunta seguinte') + '</button>';
-  }
-  if (a.tipo === 'debate') bt += '<button class="m8-b" data-a="m8-aut">' + (S.m8Aut ? 'Esconder autores' : 'Mostrar autores') + '</button>';
-  if (a.tipo === 'atos') bt += '<button class="m8-b" data-a="m8-mural">' + (S.m8Mural === false ? 'Mostrar o mural' : 'Esconder o mural') + '</button>';
-  bt += '<button class="m8-b" data-a="m8-fim-act">' + (S.m8P && S.m8P.slides && S.m8P.slides.length ? 'Voltar à apresentação' : 'Terminar') + '</button>';
+  var bt = m8BotoesAct(a);
   return h + '</div><div class="m8-ctl">' + m8Barra(s) + '<div class="m8-bt">' + bt + '</div></div></div>';
 }
 
@@ -9515,7 +9589,8 @@ function m8JogoDisp(d, j) {
 function m8VPainel() {
   var c = m8Cfg(), d = c.discs.indexOf(S.m8D) >= 0 ? S.m8D : c.discs[0]; S.m8D = d;
   var temas = m8Temas(d), q = norm(S.m8Q || ''), ft = function (t) { return !q || norm(t[1]).indexOf(q) >= 0; };
-  var h = '<div class="head"><div><span class="eyebrow">Painel do docente</span><h1>Para a aula</h1><p class="sub">Apresentações, perguntas e jogos das disciplinas que leciona, prontos a projetar. Os alunos participam pelo telemóvel, sem conta e sem registo.</p></div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="m8-disc-mudar">' + I.pen + 'Mudar as minhas disciplinas</button><button class="btn sm" data-a="m8-antigo">As minhas perguntas e casos</button></div></div>';
+  var h = '<div class="head"><div><span class="eyebrow">Painel do docente</span><h1>Para a aula</h1><p class="sub">Apresentações, perguntas e jogos das disciplinas que leciona, prontos a projetar. Os alunos participam pelo telemóvel com um nome de jogo, sem conta.</p></div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="m8-disc-mudar">' + I.pen + 'Mudar as minhas disciplinas</button><button class="btn sm" data-a="m8-antigo">As minhas perguntas e casos</button></div></div>';
+  var gd = !S.m8S && m8Guardado(); if (gd) h += '<section class="m8-ret"><div><b>Há um jogo em curso</b><span>Código ' + esc(gd.code) + (gd.act ? ' · ' + esc(gd.act.titulo) : '') + ' · ' + Object.keys(gd.alunos || {}).length + ' alunos. Se a página recarregou, retome: os alunos mantêm o nome e os pontos.</span></div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn gold" data-a="m8-retomar">Retomar</button><button class="btn" data-a="m8-descartar">Terminar</button></div></section>';
   h += '<div class="seg m8-seg" role="group" aria-label="As minhas disciplinas">' + c.discs.map(function (x) { return '<button class="' + (x === d ? 'on' : '') + '" data-a="m8-d" data-id="' + x + '">' + esc(DISC[x] ? DISC[x].nome : x) + '</button>'; }).join('') + '</div>';
   h += '<section class="card m8-pq"><label class="f">Procurar um tema em ' + esc(DISC[d].nome) + '<input class="in" id="m8-q" value="' + esc(S.m8Q || '') + '" placeholder="Ex.: ' + esc(temas.slice(0, 3).map(function (t) { return t[1].toLowerCase(); }).join(', ')) + '"></label></section>';
   h += '<section class="m8-sec"><div class="m8-sech"><h2>Apresentações</h2><span>Feitas a partir da matéria do LEXDESK · pode alterá-las antes de usar</span></div><div class="m8-grid">' + temas.map(function (t) {
@@ -9532,7 +9607,7 @@ function m8VPainel() {
     own.slice(0, 6).map(function (x) { return '<div class="m8-pr"><span><b>' + esc(x.q) + '</b><small>Pergunta sua' + (x.tema ? ' · ' + esc(x.tema) : '') + '</small></span><button class="btn sm" data-a="m8-lancar" data-id="propria|' + x.id + '">Projetar</button></div>'; }).join('') +
     qs.slice(0, S.m8Mais ? 40 : 6).map(function (x) { return '<div class="m8-pr" data-m8-t="' + esc(norm(x.q + ' ' + m8TemaNome(d, x.t))) + '"><span><b>' + esc(x.q) + '</b><small>Escolha múltipla · ' + esc(m8TemaNome(d, x.t)) + '</small></span><button class="btn sm" data-a="m8-lancar" data-id="questao|' + x.id + '">Projetar</button></div>'; }).join('') +
     (qs.length > 6 && !S.m8Mais ? '<div><button class="btn sm" data-a="m8-mais" style="margin-top:10px">Ver mais perguntas (' + (qs.length - 6) + ')</button></div>' : '') + '</section>';
-  return h + '<p class="m8-priv">As respostas dos alunos são anónimas e só aparecem no ecrã durante a atividade. Nada fica registado por aluno.</p>';
+  return h + '<p class="m8-priv">Os nomes de jogo, as respostas e os pontos só existem durante a aula. Nada fica registado.</p>';
 }
 var _vDocenteM8 = vDocente;
 vDocente = function () {
@@ -9566,14 +9641,21 @@ A['m8-ant'] = function () { if (!S.m8P) return; S.m8P.i = Math.max(0, (S.m8P.i |
 A['m8-sair'] = function () { m8Sair(); };
 A['m8-aut'] = function () { S.m8Aut = !S.m8Aut; m8Pintar(); };
 A['m8-mural'] = function () { S.m8Mural = S.m8Mural === false; m8Pintar(); };
-function m8Iniciar(a) { if (!a) { toast('Não há conteúdo suficiente para esta atividade neste tema.'); return; } var s = m8Sessao(); s.act = a; m8Pintar(); m8Enviar(); }
-A['m8-lancar-sl'] = function () {
+function m8Iniciar(a) { if (!a) { toast('Não há conteúdo suficiente para esta atividade neste tema.'); return; } if (a.lim == null) a.lim = S.m8Lim == null ? M8_LIM[a.tipo] || 20 : S.m8Lim === -1 ? 0 : S.m8Lim; a.pts = {}; a.tempos = {}; a.ganhos = {}; a.estrelas = {}; a.t0 = Date.now(); var s = m8Sessao(); s.act = a; m8Pintar(); m8Enviar(); }
+A['m8-lancar-sl'] = function () { S.m8Lim = null;
   var P = S.m8P, vis = P.slides.filter(function (x) { return !x.oculto; }), sl = vis[P.i || 0]; if (!sl || !sl.act) return;
   m8Iniciar(m8NovaAtividade({ tipo: sl.act.tipo, d: P.d, t: P.t, id: sl.act.id }));
 };
-A['m8-rev'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.fase = 'rev'; if (a.tipo === 'debate') a.hist[a.ronda] = m8Contagem(a).c; m8Pintar(); m8Enviar(); };
-A['m8-ronda2'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.ronda = 2; a.fase = 'resp'; a.resp = {}; m8Pintar(); m8Enviar(); };
-A['m8-prox'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.i++; a.fase = 'resp'; a.resp = {}; a.ronda = 1; m8Pintar(); m8Enviar(); };
+A['m8-rev'] = function () { var a = S.m8S && S.m8S.act; if (!a || a.fase !== 'resp') return; m8Pontuar(a); a.fase = 'rev'; if (a.tipo === 'debate') a.hist[a.ronda] = m8Contagem(a).c; m8Pintar(); m8Enviar(); };
+A['m8-ronda2'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.ronda = 2; a.fase = 'resp'; a.resp = {}; a.tempos = {}; a.ganhos = {}; a.t0 = Date.now(); m8Pintar(); m8Enviar(); };
+A['m8-prox'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.i++; a.fase = 'resp'; a.resp = {}; a.tempos = {}; a.ganhos = {}; a.ronda = 1; a.t0 = Date.now(); m8Pintar(); m8Enviar(); };
+A['m8-mais10'] = function () { var a = S.m8S && S.m8S.act; if (!a || a.fase !== 'resp' || !a.lim) return; a.lim += 10; m8Enviar(); m8Tique(); };
+A['m8-retomar'] = function () { m8Retomar(); };
+A['m8-descartar'] = function () { var x = m8Guardado(); if (x) { var c = m8Canal(x.code, function () { }); c.send({ de: 'prof', k: 'fim' }); setTimeout(function () { c.fechar(); }, 1500); } m8Esquecer(); render(); };
+A['m8-rank'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.fase = 'rank'; m8Pintar(); m8Enviar(); };
+A['m8-podio'] = function () { var a = S.m8S && S.m8S.act; if (!a) return; a.fase = 'podio'; m8Pintar(); m8Enviar(); };
+A['m8-estrela'] = function (el) { var a = S.m8S && S.m8S.act; if (!a) return; var k = m8Chave(a), sid = el.dataset.id, e = a.estrelas[k] || (a.estrelas[k] = {}); if (e[sid]) { delete e[sid]; a.pts[sid] = (a.pts[sid] || 0) - 300; a.ganhos[sid] = (a.ganhos[sid] || 0) - 300; } else { e[sid] = 1; a.pts[sid] = (a.pts[sid] || 0) + 300; a.ganhos[sid] = (a.ganhos[sid] || 0) + 300; } m8Pintar(); m8Enviar(); };
+A['m8-renomear'] = function (el) { var s = S.m8S; if (!s) return; var sid = el.dataset.id, al = s.alunos[sid] || {}; if (!confirm('Substituir o nome «' + m8NomeDe(sid) + '» por «Aluno ' + (al.n || '') + '»?')) return; s.nomes[sid] = 'Aluno ' + (al.n || ''); m8Pintar(); m8Enviar(); };
 A['m8-fim-act'] = function () { var s = S.m8S; if (!s) return; s.act = null; if (S.m8P && S.m8P.slides && S.m8P.slides.length) { m8Pintar(); m8Enviar(); } else m8Sair(); };
 A['m8-jogo'] = function (el) {
   var j = el.dataset.id, d = S.m8D, ts = m8Temas(d).filter(function (t) {
@@ -9581,17 +9663,17 @@ A['m8-jogo'] = function (el) {
     if (j === 'quiz' || j === 'vf') return m8Perguntas(d, t[0]).length >= 1; if (j === 'debate') return m8Doutrinas(d, t[0]).length > 0; if (j === 'ordenar') return g.esquema && g.esquema.tipo === 'passos' && g.esquema.itens.length >= 3; if (j === 'artigo') return (g.artigos || []).length >= 4; return false;
   });
   var nome = M8_JOGOS.filter(function (x) { return x[0] === j; })[0][1];
-  openModal(nome, '<label class="f">Tema<select class="in" id="m8-jt">' + (j === 'atos' ? '' : '<option value="">Todos os temas de ' + esc(DISC[d].nome) + '</option>') + (j === 'atos' ? Object.keys(GERADORES).filter(function (k) { return GERADORES[k].d === d; }).map(function (k) { return '<option value="' + k + '">' + esc(GERADORES[k].nome) + '</option>'; }).join('') : ts.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('')) + '</select></label>' + (j === 'quiz' || j === 'vf' ? '<label class="f">Número de perguntas<select class="in" id="m8-jn"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>' : '') + '<p class="gu-qn" style="margin:0">Abre o ecrã de projeção com o código para os alunos entrarem.</p>',
+  openModal(nome, '<label class="f">Tema<select class="in" id="m8-jt">' + (j === 'atos' ? '' : '<option value="">Todos os temas de ' + esc(DISC[d].nome) + '</option>') + (j === 'atos' ? Object.keys(GERADORES).filter(function (k) { return GERADORES[k].d === d; }).map(function (k) { return '<option value="' + k + '">' + esc(GERADORES[k].nome) + '</option>'; }).join('') : ts.map(function (t) { return '<option value="' + t[0] + '">' + esc(t[1]) + '</option>'; }).join('')) + '</select></label>' + (j === 'quiz' || j === 'vf' ? '<label class="f">Número de perguntas<select class="in" id="m8-jn"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></label>' : '') + '<label class="f">Tempo para responder<select class="in" id="m8-jl">' + [[0, 'Normal (' + (M8_LIM[j] || 20) + ' segundos)'], [10, '10 segundos'], [20, '20 segundos'], [30, '30 segundos'], [60, '1 minuto'], [120, '2 minutos'], [-1, 'Sem limite']].map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('') + '</select></label>' + '<p class="gu-qn" style="margin:0">Abre o ecrã de projeção com o código para os alunos entrarem.</p>',
     '<button class="btn" data-a="close">Cancelar</button><button class="btn gold" data-a="m8-jogo-ok" data-id="' + j + '">Projetar</button>');
 };
 A['m8-jogo-ok'] = function (el) {
-  var j = el.dataset.id, d = S.m8D, t = ($('#m8-jt') || {}).value || '', n = Number(($('#m8-jn') || {}).value || 5); closeModal();
+  var j = el.dataset.id, d = S.m8D, t = ($('#m8-jt') || {}).value || '', n = Number(($('#m8-jn') || {}).value || 5), lv = Number(($('#m8-jl') || {}).value || 0); S.m8Lim = lv === 0 ? null : lv; closeModal();
   if (j === 'artigo') { toast('A preparar os artigos…'); m8PrepArtigos(d, t).then(function (itens) { m8Abrir({ d: d, t: t, slides: [], i: 0 }); m8Iniciar(m8NovaAtividade({ tipo: 'artigo', d: d, t: t, itens: itens })); }, function (e) { toast(e.message); }); return; }
   if (j === 'atos') { var G0 = GERADORES; GERADORES = {}; GERADORES[t] = G0[t]; var a0 = null; try { a0 = m8NovaAtividade({ tipo: 'atos', d: d }); } finally { GERADORES = G0; } m8Abrir({ d: d, t: '', slides: [], i: 0 }); m8Iniciar(a0); return; }
   var a = m8NovaAtividade({ tipo: j, d: d, t: t || null, n: n }); if (!a) { toast('Não há conteúdo suficiente para esta atividade.'); return; }
   m8Abrir({ d: d, t: t, slides: [], i: 0 }); m8Iniciar(a);
 };
-A['m8-lancar'] = function (el) {
+A['m8-lancar'] = function (el) { S.m8Lim = null;
   var p = el.dataset.id.split('|'), d = S.m8D, a = null;
   if (p[0] === 'debate') a = m8NovaAtividade({ tipo: 'debate', d: d, id: p[1] });
   else if (p[0] === 'questao') { var q = QUESTOES.filter(function (x) { return x.id === p[1]; })[0]; a = q && m8NovaAtividade({ tipo: 'quiz', d: d, qs: [q] }); }
@@ -9643,49 +9725,288 @@ A['m8-ed-repor'] = function () { var E = S.m8E; if (!confirm('Repor a apresenta�
 function m8Aluno(code) {
   code = String(code || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 12);
   var ov = document.getElementById('m8-al'); if (!ov) { ov = document.createElement('div'); ov.id = 'm8-al'; document.body.appendChild(ov); }
-  var sid = null; try { sid = sessionStorage.getItem('lexdesk_turma_sid'); } catch (e) { } if (!sid) { sid = uid('al'); try { sessionStorage.setItem('lexdesk_turma_sid', sid); } catch (e) { } }
-  var A2 = S.m8A = { code: code, sid: sid, act: null, enviado: {}, ord: [], fim: false };
-  if (A2.canal) A2.canal.fechar();
-  A2.canal = code ? m8Canal(code, function (m) {
-    if (m.de !== 'prof') return;
-    if (m.k === 'fim') { A2.fim = true; A2.act = null; m8AlunoPintar(); return; }
-    if (m.k === 'estado') { var mud = !A2.act || !m.act || A2.act.chave !== m.act.chave || A2.act.fase !== m.act.fase; if (m.act && (!A2.act || A2.act.chave !== m.act.chave)) A2.ord = []; A2.act = m.act; A2.ok = true; A2.fim = false; if (mud) m8AlunoPintar(); }
-  }) : null;
-  var ola = function () { if (A2.canal) A2.canal.send({ de: 'aluno', k: 'ola', sid: sid }); };
-  ola(); clearInterval(A2.iv); A2.iv = setInterval(ola, 20000);
+  var sid = null, nome = ''; try { sid = sessionStorage.getItem('lexdesk_turma_sid'); nome = sessionStorage.getItem('lexdesk_turma_nome') || ''; } catch (e) { } if (!sid) { sid = uid('al'); try { sessionStorage.setItem('lexdesk_turma_sid', sid); } catch (e) { } }
+  var velho = S.m8A; if (velho) { if (velho.canal) velho.canal.fechar(); clearInterval(velho.iv); }
+  var A2 = S.m8A = { code: code, sid: sid, nome: nome, act: null, enviado: {}, ord: [], fim: false };
+  if (code && nome) m8AlunoLigar();
   m8AlunoPintar();
 }
+function m8AlunoLigar() {
+  var A2 = S.m8A; if (!A2 || !A2.code || !A2.nome || A2.canal) return;
+  A2.religou = A2.religou || 0;
+  A2.ultimo = Date.now();
+  A2.canal = m8Canal(A2.code, function (m) {
+    if (m.de !== 'prof') return;
+    A2.ultimo = Date.now(); if (A2.perdida) { A2.perdida = false; m8AlunoPintar(); }
+    if (m.k === 'fim') { A2.fim = true; A2.act = null; m8AlunoPintar(); return; }
+    if (m.k === 'estado') {
+      var eu = m.act && m.act.eu ? m.act.eu[A2.sid] : null, mud = !A2.act || !m.act || A2.act.chave !== m.act.chave || A2.act.fase !== m.act.fase || JSON.stringify(eu) !== JSON.stringify(A2.eu);
+      if (m.act && (!A2.act || A2.act.chave !== m.act.chave)) A2.ord = [];
+      if (m.act && (!A2.act || A2.act.id !== m.act.id)) A2.eu = null;
+      if (m.act && m.act.rest != null) A2.fimEm = Date.now() + m.act.rest; else A2.fimEm = null;
+      if (mud) A2.esgotou = false;
+      A2.act = m.act; if (eu) A2.eu = eu; A2.ok = true; A2.fim = false; if (mud) m8AlunoPintar();
+    }
+  });
+  var ola = function () { if (A2.canal) A2.canal.send({ de: 'aluno', k: 'ola', sid: A2.sid, nome: A2.nome }); };
+  ola(); clearInterval(A2.iv); A2.iv = setInterval(ola, 20000);
+  clearInterval(A2.tk); A2.tk = setInterval(m8AlunoTique, 250);
+}
+function m8AlunoTique() {
+  var A2 = S.m8A; if (!A2 || !A2.canal) return;
+  var semSinal = Date.now() - (A2.ultimo || 0) > 15000;
+  if (semSinal && A2.act !== undefined && A2.ok && !A2.fim) {
+    if (!A2.perdida) { A2.perdida = true; m8AlunoPintar(); }
+    if (Date.now() - (A2.religou || 0) > 12000) { A2.religou = Date.now(); var c = A2.canal; A2.canal = null; try { c.fechar(); } catch (e) { } clearInterval(A2.iv); clearInterval(A2.tk); m8AlunoLigar(); A2.perdida = true; }
+    return;
+  }
+  var a = A2.act; if (!a || a.fase !== 'resp' || !A2.fimEm) return;
+  var r = Math.max(0, A2.fimEm - Date.now()), el = document.getElementById('m8a-tm'), b = document.getElementById('m8a-tmb');
+  if (el) el.textContent = Math.ceil(r / 1000) + ' s'; if (b && a.lim) b.style.width = Math.min(100, 100 * r / (a.lim * 1000)) + '%';
+  if (r <= 0 && !A2.esgotou && A2.enviado[a.chave] == null) { A2.esgotou = true; m8AlunoPintar(); }
+}
+function m8Lugar(n) { return n + '.º lugar'; }
 function m8AlunoPintar() {
   var ov = document.getElementById('m8-al'), A2 = S.m8A; if (!ov || !A2) return;
-  var a = A2.act, h = '<div class="m8a-top"><span class="m8a-logo">LEX<b>DESK</b></span><span>' + (A2.code ? 'Aula ' + esc(A2.code) : 'Na aula') + '</span></div><div class="m8a-c">';
-  if (!A2.code) h += '<h1>Entrar na aula</h1><p>Escreva o código que está no ecrã da sala. Não precisa de conta nem de nome: as respostas são anónimas.</p><label class="f">Código da aula<input class="in m8a-cod" id="m8a-code" autocomplete="off" autocapitalize="characters" placeholder="ABCD-23"></label><button class="m8a-b" data-a="m8a-entrar">Entrar</button>';
+  var a = A2.act, eu = A2.eu, h = '<div class="m8a-top"><span class="m8a-logo">LEX<b>DESK</b></span><span>' + (A2.canal && A2.nome ? esc(A2.nome) + (eu ? ' · <b class="m8a-pts">' + eu[0].toLocaleString('pt-PT') + ' pts</b>' : '') : A2.code ? 'Aula ' + esc(A2.code) : 'Na aula') + '</span></div><div class="m8a-c">';
+  if (!A2.code || !A2.canal) h += '<h1>Entrar na aula</h1><p>' + (A2.code ? 'Aula ' + esc(A2.code) + '. ' : 'Escreva o código que está no ecrã da sala. ') + 'Escolha o nome que aparece na classificação dos jogos. Não precisa de conta.</p>' + (A2.code ? '' : '<label class="f">Código da aula<input class="in m8a-cod" id="m8a-code" autocomplete="off" autocapitalize="characters" placeholder="ABCD-23"></label>') + '<label class="f">O seu nome no jogo<input class="in m8a-nome" id="m8a-nome" maxlength="20" autocomplete="nickname" value="' + esc(A2.nome || '') + '" placeholder="Ex.: Ana M."></label><button class="m8a-b" data-a="m8a-entrar">Entrar</button>';
   else if (A2.fim) h += '<h1>A atividade terminou</h1><p>Obrigado pela participação. Pode fechar esta página.</p>';
-  else if (!a) h += '<h1>' + (A2.ok ? 'Olhe para o ecrã da sala' : 'À espera do docente…') + '</h1><p>' + (A2.ok ? 'Quando o docente lançar uma pergunta, ela aparece aqui.' : 'Está ligado à aula ' + esc(A2.code) + '. Se nada aparecer, confirme o código com o docente.') + '</p><button class="m8a-b sec" data-a="m8a-sair">Mudar de código</button>';
-  else if (A2.enviado[a.chave] && a.fase === 'resp') h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>Resposta enviada</h1><p>O resultado da turma aparece no ecrã da sala.</p>';
+  else if (!a) h += '<h1>' + (A2.ok ? 'Olhe para o ecrã da sala' : 'À espera do docente…') + '</h1><p>' + (A2.ok ? 'Entrou como <b>' + esc(A2.nome) + '</b>. Quando o docente lançar um jogo, ele aparece aqui.' : 'Está ligado à aula ' + esc(A2.code) + ' como <b>' + esc(A2.nome) + '</b>. Se nada aparecer, confirme o código com o docente.') + '</p><button class="m8a-b sec" data-a="m8a-sair">Mudar de código ou de nome</button>';
+  else if (a.fase === 'resp' && A2.esgotou && A2.enviado[a.chave] == null) h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>O tempo acabou</h1><p>Esta pergunta já não aceita respostas. Olhe para o ecrã da sala.</p>';
+  else if (A2.enviado[a.chave] != null && a.fase === 'resp') h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>Resposta enviada</h1><p>O resultado da turma aparece no ecrã da sala.</p>';
+  else if (a.fase === 'rank') h += '<span class="m8a-k">' + esc(a.titulo) + ' · classificação</span>' + (eu ? '<div class="m8a-lug"><b>' + m8Lugar(eu[1]) + '</b><span>de ' + a.total + (a.total === 1 ? ' jogador' : ' jogadores') + '</span></div><p>' + eu[0].toLocaleString('pt-PT') + ' pontos no total' + (eu[2] ? ' · +' + eu[2] + ' nesta pergunta' : '') + '.</p>' : '<h1>Veja a classificação no ecrã da sala</h1>') + m8AlunoTop(a);
+  else if (a.fase === 'podio') { var p1 = eu && eu[1] <= 3; h += '<span class="m8a-k">' + esc(a.titulo) + ' · pódio</span>' + (eu ? '<div class="m8a-pod' + (p1 ? ' lugar' + eu[1] : '') + '"><span class="m8a-med" aria-hidden="true">' + eu[1] + '</span><b>' + (p1 ? (eu[1] === 1 ? 'Ganhou!' : 'Ficou no pódio!') : 'Ficou em ' + m8Lugar(eu[1])) + '</b><span>' + eu[0].toLocaleString('pt-PT') + ' pontos</span></div>' : '<h1>Veja o pódio no ecrã da sala</h1>') + m8AlunoTop(a); }
   else if (a.fase === 'rev') {
     var mine = A2.enviado[a.chave];
-    h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>' + (a.certa && mine != null && typeof mine === 'number' ? (a.certa.indexOf(mine) >= 0 ? 'Acertou' : 'Não acertou desta vez') : a.certa && Array.isArray(mine) ? (mine.join('|') === a.certa.join('|') ? 'Ordem certa' : 'A ordem não estava certa') : 'Veja o ecrã da sala') + '</h1>' + (a.certa && a.tipo !== 'ordenar' ? '<p>Resposta certa: <b>' + esc(a.ops[a.certa[0]] || '') + '</b></p>' : a.tipo === 'ordenar' && a.certa ? '<ol class="m8a-ol">' + a.certa.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '<p>O docente está a discutir as respostas.</p>');
+    h += '<span class="m8a-k">' + esc(a.titulo) + '</span><h1>' + (a.certa && mine == null ? 'Não respondeu a tempo' : a.certa && typeof mine === 'number' ? (a.certa.indexOf(mine) >= 0 ? 'Acertou' : 'Não acertou desta vez') : a.certa && Array.isArray(mine) ? (mine.join('|') === a.certa.join('|') ? 'Ordem certa' : 'A ordem não estava certa') : 'Veja o ecrã da sala') + '</h1>' + (a.certa && a.tipo !== 'ordenar' ? '<p>Resposta certa: <b>' + esc(a.ops[a.certa[0]] || '') + '</b></p>' : a.tipo === 'ordenar' && a.certa ? '<ol class="m8a-ol">' + a.certa.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' : '<p>O docente está a discutir as respostas.</p>') + (eu ? '<div class="m8a-ganho' + (eu[2] ? '' : ' zero') + '"><b>+' + eu[2] + '</b><span>pontos · ' + m8Lugar(eu[1]) + '</span></div>' : '');
   } else {
-    h += '<span class="m8a-k">' + esc(a.titulo) + (a.tipo === 'debate' ? ' · ' + a.ronda + '.ª votação' : a.n > 1 ? ' · ' + (a.i + 1) + ' de ' + a.n : '') + '</span>';
+    h += '<div class="m8a-kt"><span class="m8a-k">' + esc(a.titulo) + (a.tipo === 'debate' ? ' · ' + a.ronda + '.ª votação' : a.n > 1 ? ' · ' + (a.i + 1) + ' de ' + a.n : '') + '</span>' + (A2.fimEm ? '<b id="m8a-tm" class="m8a-tm" role="timer">' + Math.ceil(Math.max(0, A2.fimEm - Date.now()) / 1000) + ' s</b>' : '') + '</div>' + (A2.fimEm ? '<div class="m8a-tmbar"><i id="m8a-tmb" style="width:' + (a.lim ? Math.min(100, 100 * Math.max(0, A2.fimEm - Date.now()) / (a.lim * 1000)) : 100) + '%"></i></div>' : '');
     if (a.tipo === 'atos') h += '<h1>' + esc(a.q) + '</h1><p class="m8a-txt">' + esc(a.txt) + '</p><ol class="m8a-ol">' + (a.perg || []).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol><label class="f">A sua resposta, em poucas palavras<textarea class="in" id="m8a-livre" maxlength="140" rows="3"></textarea></label><button class="m8a-b" data-a="m8a-livre">Enviar</button>';
     else if (a.tipo === 'ordenar') { var esc_ = A2.ord; h += '<h1>' + esc(a.q) + '</h1><p>Toque nas fases pela ordem certa.</p><div class="m8a-ops">' + a.ops.map(function (o, k) { var p = esc_.indexOf(k); return '<button class="m8a-op' + (p >= 0 ? ' on' : '') + '" data-a="m8a-ord" data-id="' + k + '"><i>' + (p >= 0 ? p + 1 : '') + '</i><span>' + esc(o) + '</span></button>'; }).join('') + '</div><div class="row" style="gap:8px"><button class="m8a-b sec" data-a="m8a-ord-limpar">Recomeçar</button><button class="m8a-b" data-a="m8a-ord-env"' + (esc_.length === a.ops.length ? '' : ' disabled') + '>Enviar</button></div>'; }
     else h += '<h1' + (a.tipo === 'artigo' ? ' class="m8a-lei"' : '') + '>' + esc(a.q) + '</h1>' + (a.prop ? '<p>Resposta proposta: <b>' + esc(a.prop) + '</b></p>' : '') + '<div class="m8a-ops">' + a.ops.map(function (o, k) { return '<button class="m8a-op" data-a="m8a-resp" data-id="' + k + '"><i>' + 'ABCDEF'.charAt(k) + '</i><span>' + esc(o) + '</span></button>'; }).join('') + '</div>';
   }
-  ov.innerHTML = h + '</div><p class="m8a-priv">Respostas anónimas. Nada fica guardado.</p>';
+  if (A2.perdida) h = h.replace('<div class="m8a-c">', '<div class="m8a-c"><div class="m8a-perd" role="status">A ligação à aula falhou. A tentar de novo… O seu nome e os pontos mantêm-se.</div>');
+  ov.innerHTML = h + '</div><p class="m8a-priv">O nome e os pontos só existem durante a aula. Nada fica guardado.</p>';
 }
-function m8AlunoEnviar(v) { var A2 = S.m8A, a = A2 && A2.act; if (!a) return; A2.enviado[a.chave] = v; A2.canal.send({ de: 'aluno', k: 'resp', sid: A2.sid, chave: a.chave, v: v }); m8AlunoPintar(); }
+function m8AlunoTop(a) { return a.top && a.top.length ? '<ol class="m8a-top5">' + a.top.map(function (x, k) { return '<li><i>' + (x.pos || k + 1) + '</i><span>' + esc(x.n) + '</span><b>' + x.p.toLocaleString('pt-PT') + '</b></li>'; }).join('') + '</ol>' : ''; }
+function m8AlunoEnviar(v) { var A2 = S.m8A, a = A2 && A2.act; if (!a) return; A2.enviado[a.chave] = v; A2.canal.send({ de: 'aluno', k: 'resp', sid: A2.sid, nome: A2.nome, chave: a.chave, v: v }); m8AlunoPintar(); }
 A['m8a-resp'] = function (el) { m8AlunoEnviar(Number(el.dataset.id)); };
 A['m8a-livre'] = function () { var v = (($('#m8a-livre') || {}).value || '').trim().slice(0, 140); if (!v) { toast('Escreva a resposta.'); return; } m8AlunoEnviar(v); };
 A['m8a-ord'] = function (el) { var k = Number(el.dataset.id), o = S.m8A.ord, i = o.indexOf(k); if (i >= 0) o.splice(i, 1); else o.push(k); m8AlunoPintar(); };
 A['m8a-ord-limpar'] = function () { S.m8A.ord = []; m8AlunoPintar(); };
 A['m8a-ord-env'] = function () { var A2 = S.m8A, a = A2.act; if (!a || A2.ord.length !== a.ops.length) return; m8AlunoEnviar(A2.ord.map(function (k) { return a.ops[k]; })); };
-A['m8a-entrar'] = function () { var c = (($('#m8a-code') || {}).value || '').trim().toUpperCase(); if (!/^[A-Z]{4}-?\d{2}$/.test(c)) { toast('O código tem 4 letras e 2 algarismos, por exemplo ABCD-23.'); return; } if (c.indexOf('-') < 0) c = c.slice(0, 4) + '-' + c.slice(4); try { history.replaceState(null, '', '#turma=' + c); } catch (e) { } m8Aluno(c); };
+A['m8a-entrar'] = function () {
+  var A2 = S.m8A, c = A2 && A2.code ? A2.code : (($('#m8a-code') || {}).value || '').trim().toUpperCase(), n = m8NomeLimpo(($('#m8a-nome') || {}).value);
+  if (!/^[A-Z]{4}-?\d{2}$/.test(c)) { toast('O código tem 4 letras e 2 algarismos, por exemplo ABCD-23.'); return; }
+  if (n.length < 2) { toast('Escreva o seu nome no jogo (pelo menos 2 letras).'); return; }
+  if (c.indexOf('-') < 0) c = c.slice(0, 4) + '-' + c.slice(4);
+  try { sessionStorage.setItem('lexdesk_turma_nome', n); history.replaceState(null, '', '#turma=' + c); } catch (e) { }
+  if (A2 && A2.code === c) { A2.nome = n; m8AlunoLigar(); m8AlunoPintar(); } else m8Aluno(c);
+};
 A['m8a-sair'] = function () { var A2 = S.m8A; if (A2 && A2.canal) A2.canal.fechar(); try { history.replaceState(null, '', '#turma='); } catch (e) { } m8Aluno(''); };
 /* arranque: um link com #turma=CÓDIGO abre só o ecrã do aluno */
 var _bvArranqueM8 = typeof bvArranque === 'function' ? bvArranque : null;
 function m8HashTurma() { var m = /^#turma=?([A-Za-z0-9-]*)$/.exec(location.hash || ''); return m ? m[1] : null; }
 if (_bvArranqueM8) bvArranque = function (h0) { var c = m8HashTurma(); if (c != null) { setTimeout(function () { m8Aluno(c); }, 0); return; } return _bvArranqueM8(h0); };
 window.addEventListener('hashchange', function () { var c = m8HashTurma(); if (c != null && (!S.m8A || S.m8A.code !== c.toUpperCase())) m8Aluno(c); });
+
+window.addEventListener('beforeunload', function (e) { if (S.m8S && S.m8S.act) { m8Guardar(); e.preventDefault(); e.returnValue = ''; } });
+
+/* ===== LEXDESK — Advogado estagiário: «O meu estágio» (configuração, painel de obrigações,
+   caderno de intervenções e rascunho do relatório final em Word). Os dados ficam só na conta do estagiário. ===== */
+
+MODS.estagio = 'O meu estágio';
+var _modsAtivosE = modsAtivos;
+modsAtivos = function () { var m = _modsAtivosE(); if (tipoPerfil() === 'estag' && m.ordem.indexOf('estagio') < 0) m.ordem.unshift('estagio'); return m; };
+
+var ES_PORTAL = 'https://portal.oa.pt';
+var ES_TIPOS = [['oral', 'Intervenção oral'], ['escrita', 'Intervenção escrita'], ['assist', 'Assisti'], ['formacao', 'Sessão de formação']];
+var ES_EST = [['por', 'Por começar'], ['curso', 'Em curso'], ['rasc', 'Rascunho'], ['entregue', 'Entregue']];
+var ES_PAT = [['por', 'Por pedir'], ['pedido', 'Pedido ao patrono'], ['recebido', 'Recebido']];
+function esCfg() { return Store.get('estagio_cfg') || null; }
+function esNovaCfg() { return { id: 'estagio_cfg', kind: 'meta', regime: 'novo', inscricao: '', meses: 12, centro: '', patrono: '', min: { oral: 5, escrita: 6, formacao: 0 }, trab: { estado: 'por', tema: '' }, rel: { estado: 'por' }, relPat: { estado: 'por', lembrete: '' } }; }
+function esDils() { return Store.all('estag_dil').sort(function (a, b) { return (b.data || '').localeCompare(a.data || '') || (b.createdAt || 0) - (a.createdAt || 0); }); }
+function esConta(l) { var c = { oral: 0, escrita: 0, assist: 0, formacao: 0 }; l.forEach(function (x) { if (c[x.tipo] != null) c[x.tipo]++; }); return c; }
+function esData(s) { return s ? new Date(s + 'T00:00:00') : null; }
+function esFim(c) { var d = esData(c.inscricao); if (!d || !c.meses) return null; var f = new Date(d); f.setMonth(f.getMonth() + Number(c.meses)); return f; }
+function esDias(a, b) { return Math.round((b - a) / 864e5); }
+function esLonga(d) { return d ? d.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'; }
+var ES_MES = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.'];
+function esCurta(s) { var d = esData(s); return d ? d.getDate() + ' ' + ES_MES[d.getMonth()] : ''; }
+function esDecorrido(ini, hoje) {
+  var m = (hoje.getFullYear() - ini.getFullYear()) * 12 + hoje.getMonth() - ini.getMonth(); if (hoje.getDate() < ini.getDate()) m--;
+  var base = new Date(ini); base.setMonth(base.getMonth() + m); var d = esDias(base, hoje);
+  if (m <= 0) return d + (d === 1 ? ' dia' : ' dias');
+  if (d > 20) return 'quase ' + (m + 1) + ' meses';
+  return m + (m === 1 ? ' mês' : ' meses') + (d >= 10 ? ' e meio' : '');
+}
+/* aviso de deficiência de sigilo: número de processo completo (ex.: 123/24.0T8PRT) */
+var ES_PROC = /\b\d{1,6}\/\d{2}\.\d[A-Z0-9]{1,4}[A-Z]{2,6}(\.[A-Z0-9]+)*\b/i;
+
+/* ---------- painel ---------- */
+function vEstagio() {
+  var c = esCfg(), tab = S.esTab || 'painel';
+  if (!c || S.esCfgEd) return esVCfg(c ? clone(c) : esNovaCfg(), !c);
+  var h = '<div class="head"><div><span class="eyebrow">Advocacia · estágio na Ordem dos Advogados</span><h1>O meu estágio</h1><p class="sub">' + (c.regime === 'novo' ? 'Regime atual' : 'Regime anterior') + (c.centro ? ' · Centro de estágio: ' + esc(c.centro) : '') + (c.patrono ? ' · Patrono: ' + esc(c.patrono) : '') + '</p></div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="es-cfg">' + I.gear + 'Configurar</button><button class="btn sm wine" data-a="es-nova">' + I.plus + 'Registar diligência</button></div></div>';
+  h += '<div class="seg" role="group" aria-label="Secções do estágio"><button class="' + (tab === 'painel' ? 'on' : '') + '" data-a="es-tab" data-id="painel">Painel</button><button class="' + (tab === 'caderno' ? 'on' : '') + '" data-a="es-tab" data-id="caderno">Caderno de intervenções</button></div>';
+  return h + (tab === 'caderno' ? esVCaderno(c) : esVPainel(c));
+}
+function esVPainel(c) {
+  var l = esDils(), n = esConta(l), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  var ini = esData(c.inscricao), fim = esFim(c), h = '';
+  if (ini && fim) {
+    var tot = Math.max(1, esDias(ini, fim)), dec = Math.max(0, esDias(ini, hoje)), falta = esDias(hoje, fim), pc = Math.max(0, Math.min(100, Math.round(100 * dec / tot)));
+    h += '<section class="es-tempo"><div class="es-tl"><div><span>Tempo decorrido</span><b>' + esDecorrido(ini, hoje) + '</b></div><div class="es-tr"><span>Data-limite' + (c.regime === 'novo' ? ' para o trabalho final' : ' do estágio') + '</span><b>' + esLonga(fim) + ' · ' + (falta > 0 ? 'faltam ' + falta + (falta === 1 ? ' dia' : ' dias') : falta === 0 ? 'é hoje' : 'passou há ' + (-falta) + ' dias') + '</b></div></div>' +
+      '<div class="es-bar" role="img" aria-label="' + pc + '% do tempo de estágio decorrido"><i style="width:' + pc + '%"></i><span style="left:' + pc + '%"></span></div><div class="es-tm"><span>Inscrição · ' + esLonga(ini) + '</span><span>Hoje · ' + esLonga(hoje) + '</span><span>Duração máxima · ' + c.meses + ' meses</span></div></section>';
+  }
+  var linha = function (k, nome, ult) {
+    var min = Number(c.min[k]) || 0, v = n[k], pc = min ? Math.min(100, Math.round(100 * v / min)) : 0;
+    return '<div class="es-ob"><div class="es-obh"><b>' + nome + '</b><span>' + (min ? v + ' de ' + min : v + (v === 1 ? ' registada' : ' registadas')) + '</span></div>' + (min ? '<div class="bar es-pb"><i class="' + (v >= min ? 'ok' : '') + '" style="width:' + pc + '%"></i></div>' : '') + '<span class="es-sub">' + (ult ? 'Última: ' + esc(ult.titulo) + ', ' + esCurta(ult.data) : min ? 'Ainda sem registos no caderno.' : 'Indique o número exigido pelo seu centro em «Configurar» para ver o progresso.') + '</span></div>';
+  };
+  var ultimo = function (t) { return l.filter(function (x) { return x.tipo === t; })[0]; };
+  var est = function (lst, v) { return (lst.filter(function (x) { return x[0] === v; })[0] || lst[0])[1]; }, chip = function (v) { return v === 'entregue' || v === 'recebido' ? 'ok' : v === 'por' ? 'gray' : 'gold'; };
+  var ob = '<section class="card es-obs"><div class="es-sech"><h2>Obrigações</h2><span>Números editáveis · confirme-os no seu centro de estágio</span></div>' +
+    linha('oral', 'Intervenções orais', ultimo('oral')) + linha('escrita', 'Intervenções escritas', ultimo('escrita')) + linha('formacao', 'Sessões de formação', ultimo('formacao')) +
+    '<div class="es-docs">' +
+    (c.regime === 'novo' ? '<div class="es-doc"><span><b>Trabalho final de deontologia</b><small>' + (c.trab.tema ? 'Tema: ' + esc(c.trab.tema) : 'Tema por escolher') + '</small></span><span class="row" style="gap:8px"><span class="chip ' + chip(c.trab.estado) + '">' + est(ES_EST, c.trab.estado) + '</span><button class="es-lk" data-a="es-doc" data-id="trab">Alterar</button></span></div>' : '<div class="es-doc"><span><b>Prova de agregação</b><small>Segundo o regulamento aplicável à sua inscrição</small></span><span class="row" style="gap:8px"><span class="chip ' + chip(c.trab.estado) + '">' + est(ES_EST, c.trab.estado) + '</span><button class="es-lk" data-a="es-doc" data-id="trab">Alterar</button></span></div>') +
+    '<div class="es-doc"><span><b>Relatório final do estagiário</b><small>' + (l.length ? 'O rascunho junta as ' + (n.oral + n.escrita + n.assist) + ' diligências do caderno' : 'Registe diligências no caderno para gerar o rascunho') + '</small></span><span class="row" style="gap:8px"><span class="chip ' + chip(c.rel.estado) + '">' + est(ES_EST, c.rel.estado) + '</span><button class="es-lk" data-a="es-word">Rascunho em Word</button><button class="es-lk" data-a="es-doc" data-id="rel">Alterar</button></span></div>' +
+    '<div class="es-doc"><span><b>Relatório do patrono</b><small>Feito pelo patrono' + (c.relPat.lembrete ? ' · lembrete para ' + esc(esCurta(c.relPat.lembrete)) : '') + '</small></span><span class="row" style="gap:8px"><span class="chip ' + chip(c.relPat.estado) + '">' + est(ES_PAT, c.relPat.estado) + '</span><button class="es-lk" data-a="es-doc" data-id="pat">Alterar</button></span></div></div></section>';
+  // alertas
+  var al = [];
+  if (ini && fim) {
+    var faltaD = esDias(hoje, fim), dec2 = Math.max(1, esDias(ini, hoje)), fO = Math.max(0, (Number(c.min.oral) || 0) - n.oral), fE = Math.max(0, (Number(c.min.escrita) || 0) - n.escrita), feitas = n.oral + n.escrita, ritmo = feitas / dec2;
+    if ((fO || fE) && faltaD > 0) { var prev = Math.floor(ritmo * faltaD), sem = feitas ? Math.max(1, Math.round(dec2 / feitas / 7)) : 0; al.push('Faltam ' + (fO ? '<b>' + fO + (fO === 1 ? ' intervenção oral' : ' intervenções orais') + '</b>' : '') + (fO && fE ? ' e ' : '') + (fE ? '<b>' + fE + (fE === 1 ? ' escrita' : ' escritas') + '</b>' : '') + ' em ' + faltaD + ' dias.' + (prev < fO + fE ? (feitas ? ' Ao ritmo atual (uma a cada ' + sem + (sem === 1 ? ' semana' : ' semanas') + ') não chega a tempo.' : ' Ainda não registou nenhuma intervenção.') : ' Ao ritmo atual chega a tempo.')); }
+    if (faltaD <= 75 && c.relPat.estado === 'por') al.push('Faltam ' + faltaD + ' dias: peça ao patrono o seu relatório.');
+    if (c.regime === 'novo' && faltaD <= 90 && c.trab.estado === 'por') al.push('O trabalho final de deontologia ainda não foi começado.');
+    if (faltaD < 0) al.push('A data-limite calculada já passou. Confirme a sua situação no centro de estágio.');
+  }
+  var ag = proxAgenda().slice(0, 4);
+  var lado = (al.length ? '<section class="card es-al"><h2>Atenção</h2>' + al.map(function (t) { return '<p>' + t + '</p>'; }).join('') + '</section>' : '<section class="card es-ok"><h2>Em dia</h2><p>As obrigações registadas estão dentro do previsto.</p></section>') +
+    '<section class="card es-px"><h2>Próximos</h2>' + (ag.length ? ag.map(function (a) { var pode = /julgamento|audi[êe]ncia|dilig[êe]ncia|interrogat|inquiri|alega/i.test((a.titulo || '') + ' ' + (a.tipo || '')); return '<div class="es-pxi"><b>' + esc(esCurta(a.data)) + '</b><span>' + esc(a.titulo) + (a.local ? ' · ' + esc(a.local) : '') + (pode ? ' · <em>pode contar como intervenção oral</em>' : '') + '</span></div>'; }).join('') : '<p class="es-sub">Sem prazos nem diligências marcados.</p>') + '<button class="es-lk" data-go="agenda">Ver a agenda</button></section>' +
+    '<section class="card es-rg"><h2>Regras do estágio</h2><p>' + (c.regime === 'novo' ? 'Os valores pré-preenchidos seguem o regime do Estatuto alterado pela Lei n.º 6/2024. O regulamento de estágio ainda pode mudar: confirme-os no seu centro de estágio.' : 'No regime anterior, os números dependem do regulamento aplicável à data da sua inscrição.') + '</p><a href="' + ES_PORTAL + '" target="_blank" rel="noopener noreferrer">Abrir o portal da Ordem dos Advogados</a></section>';
+  return h + '<div class="es-grid"><div class="es-main">' + ob + '</div><aside class="es-side">' + lado + '</aside></div>';
+}
+
+/* ---------- caderno ---------- */
+function esVCaderno(c) {
+  var l = esDils(), n = esConta(l), f = S.esF || 'todas', ls = f === 'todas' ? l : l.filter(function (x) { return x.tipo === f; });
+  var h = '<section class="es-kp"><div><span>Intervenções orais</span><b>' + n.oral + (c.min.oral ? ' <small>de ' + c.min.oral + '</small>' : '') + '</b></div><div><span>Intervenções escritas</span><b>' + n.escrita + (c.min.escrita ? ' <small>de ' + c.min.escrita + '</small>' : '') + '</b></div><div><span>Diligências a que assistiu</span><b>' + n.assist + '</b></div><div><span>Sessões de formação</span><b>' + n.formacao + (c.min.formacao ? ' <small>de ' + c.min.formacao + '</small>' : '') + '</b></div><div class="es-sig"><span>Sigilo profissional</span><b>Sem nomes de clientes nem números de processo completos</b></div></section>';
+  h += '<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><div class="seg" role="group" aria-label="Filtrar">' + [['todas', 'Todas · ' + l.length]].concat(ES_TIPOS.map(function (t) { return [t[0], t[1].replace('Intervenção ', '').replace(/^./, function (x) { return x.toUpperCase(); }) + ' · ' + n[t[0]]]; })).map(function (x) { return '<button class="' + (f === x[0] ? 'on' : '') + '" data-a="es-f" data-id="' + x[0] + '">' + esc(x[1]) + '</button>'; }).join('') + '</div><div class="row" style="gap:8px"><button class="btn sm" data-a="es-word"' + (l.length ? '' : ' disabled') + '>' + I.file + 'Rascunho do relatório (Word)</button><button class="btn sm wine" data-a="es-nova">' + I.plus + 'Registar diligência</button></div></div>';
+  if (!ls.length) return h + '<section class="card"><div class="empty"><span>' + (l.length ? 'Nenhuma diligência deste tipo.' : 'Registe aqui cada julgamento, audiência, peça ou sessão de formação. A contagem alimenta o painel e o rascunho do relatório.') + '</span>' + (l.length ? '' : '<button class="btn wine" data-a="es-nova">Registar a primeira</button>') + '</div></section>';
+  var cor = { oral: 'navy', escrita: 'wine', assist: 'gray', formacao: 'gold' };
+  return h + '<section class="card es-lista">' + ls.map(function (x) {
+    var d = esData(x.data);
+    return '<article class="es-it"><div class="es-dt"><b>' + (d ? esCurta(x.data) : '—') + '</b><span>' + (d ? d.getFullYear() : '') + '</span></div><div class="es-ix"><div class="row" style="gap:8px;flex-wrap:wrap"><b>' + esc(x.titulo) + '</b><span class="es-tp ' + cor[x.tipo] + '">' + esc((ES_TIPOS.filter(function (t) { return t[0] === x.tipo; })[0] || ['', ''])[1]) + '</span>' + (x.patrono === false ? '<span class="es-sub">sem o patrono</span>' : '') + '</div>' + (x.onde ? '<span class="es-sub">' + esc(x.onde) + '</span>' : '') + (x.nota ? '<p>' + esc(x.nota) + '</p>' : '') + '</div><button class="btn sm" data-a="es-ed" data-id="' + x.id + '">Editar</button></article>';
+  }).join('') + '</section><p class="es-sub">O caderno fica só na sua conta. O rascunho do relatório organiza as diligências por tipo e por data, para completar com a sua reflexão.</p>';
+}
+function esForm(x) {
+  return '<div class="es-tps" role="group" aria-label="Tipo">' + ES_TIPOS.map(function (t) { return '<button class="es-tb' + (x.tipo === t[0] ? ' on' : '') + '" data-a="es-ft" data-id="' + t[0] + '" aria-pressed="' + (x.tipo === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+    '<label class="f">Diligência, peça ou sessão<input class="in" id="es-t" maxlength="120" value="' + esc(x.titulo || '') + '" placeholder="Ex.: Audiência de julgamento"></label>' +
+    '<div class="row" style="gap:10px;flex-wrap:wrap"><label class="f" style="flex:1 1 150px">Data<input class="in" type="date" id="es-d" value="' + esc(x.data || ymd(new Date())) + '"></label><label class="f" style="flex:1 1 150px">Patrono presente<select class="in" id="es-p"><option value="1"' + (x.patrono !== false ? ' selected' : '') + '>Sim</option><option value="0"' + (x.patrono === false ? ' selected' : '') + '>Não</option></select></label></div>' +
+    '<label class="f">Tribunal ou entidade<input class="in" id="es-o" maxlength="140" value="' + esc(x.onde || '') + '" placeholder="Ex.: Juízo Local Cível · proc. …/26"></label>' +
+    '<div class="es-sigil">Sigilo profissional: não escreva nomes de clientes nem o número completo do processo.</div>' +
+    '<label class="f">O que fez e o que aprendeu<textarea class="in" id="es-n" rows="4" maxlength="1200">' + esc(x.nota || '') + '</textarea></label>';
+}
+function esAbrirForm(x) {
+  S.esD = x;
+  openModal(x.id ? 'Editar diligência' : 'Nova diligência', esForm(x), (x.id ? '<button class="btn danger" data-a="es-del" style="margin-right:auto">Apagar</button>' : '') + '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="es-ok">Guardar no caderno</button>');
+}
+
+/* ---------- configuração ---------- */
+function esVCfg(c, primeira) {
+  S.esCfgTmp = c;
+  return '<div class="head"><div><span class="eyebrow">Advocacia · estágio na Ordem dos Advogados</span><h1>' + (primeira ? 'Configurar o meu estágio' : 'Configurar o estágio') + '</h1><p class="sub">Com estes dados, o LEXDESK calcula a data-limite e acompanha as obrigações. Pode alterá-los quando quiser.</p></div></div>' +
+    '<section class="card es-cfg"><span class="es-lb">Regime do seu estágio</span><div class="es-rg2">' + [['novo', 'Regime atual', 'Estatuto alterado pela Lei n.º 6/2024: estágio de duração máxima de 12 meses, com trabalho final de deontologia e relatório final.'], ['ant', 'Regime anterior', 'Para quem se inscreveu ao abrigo das regras antigas, com fases de formação e prova de agregação.']].map(function (r) { return '<button class="es-rb' + (c.regime === r[0] ? ' on' : '') + '" data-a="es-reg" data-id="' + r[0] + '" aria-pressed="' + (c.regime === r[0]) + '"><b>' + r[1] + '</b><span>' + r[2] + '</span></button>'; }).join('') + '</div>' +
+    '<div class="es-g2"><label class="f">Data de inscrição<input class="in" type="date" id="es-c-i" value="' + esc(c.inscricao || '') + '"></label><label class="f">Duração máxima (meses)<input class="in" type="number" min="1" max="60" id="es-c-m" value="' + esc(String(c.meses || '')) + '"></label><label class="f">Centro de estágio<input class="in" id="es-c-c" maxlength="80" value="' + esc(c.centro || '') + '" placeholder="Ex.: Porto"></label><label class="f">Patrono<input class="in" id="es-c-p" maxlength="80" value="' + esc(c.patrono || '') + '"></label></div>' +
+    '<span class="es-lb">Mínimos a acompanhar (0 = sem mínimo)</span><div class="es-g3">' + [['oral', 'Intervenções orais'], ['escrita', 'Intervenções escritas'], ['formacao', 'Sessões de formação']].map(function (x) { return '<label class="f">' + x[1] + '<input class="in" type="number" min="0" max="200" id="es-c-' + x[0] + '" value="' + esc(String(c.min[x[0]] || 0)) + '"></label>'; }).join('') + '</div>' +
+    '<div class="es-avi">' + (c.regime === 'novo' ? 'Valores pré-preenchidos com o regime descrito pela Ordem após a Lei n.º 6/2024 (5 intervenções orais e 6 escritas). O novo regulamento de estágio ainda não está estabilizado: confirme estes números no seu centro de estágio e altere-os se for preciso.' : 'No regime anterior, os números dependem do regulamento aplicável à data da sua inscrição. Preencha-os com a informação do seu centro de estágio.') + ' <a href="' + ES_PORTAL + '" target="_blank" rel="noopener noreferrer">Portal da Ordem dos Advogados</a></div>' +
+    '<div class="row" style="justify-content:flex-end;gap:8px">' + (primeira ? '' : '<button class="btn" data-a="es-cfg-cancel">Cancelar</button>') + '<button class="btn wine" data-a="es-cfg-ok">Guardar</button></div></section>';
+}
+function esLerCfg() {
+  var c = S.esCfgTmp, v = function (id) { var e = $('#' + id); return e ? e.value.trim() : ''; };
+  c.inscricao = v('es-c-i'); c.meses = Number(v('es-c-m')) || 0; c.centro = v('es-c-c'); c.patrono = v('es-c-p');
+  ['oral', 'escrita', 'formacao'].forEach(function (k) { c.min[k] = Math.max(0, Math.round(Number(v('es-c-' + k)) || 0)); });
+  return c;
+}
+
+/* ---------- módulo no Início ---------- */
+function modEstagio() {
+  var c = esCfg();
+  if (!c) return '<section class="card"><div class="row" style="justify-content:space-between"><h2>O meu estágio</h2><button class="btn sm" data-go="estagio">Abrir</button></div><span>Indique a data de inscrição e o regime para acompanhar a data-limite, as intervenções e os relatórios.</span><button class="btn wine" data-go="estagio">Configurar o estágio</button></section>';
+  var n = esConta(esDils()), fim = esFim(c), hoje = new Date(); hoje.setHours(0, 0, 0, 0); var f = fim ? esDias(hoje, fim) : null;
+  return '<section class="card"><div class="row" style="justify-content:space-between"><h2>O meu estágio</h2><button class="btn sm" data-go="estagio">Abrir</button></div>' + (f != null ? '<span>' + (f >= 0 ? 'Faltam <b>' + f + ' dias</b> para a data-limite (' + esLonga(fim) + ').' : 'A data-limite calculada já passou.') + '</span>' : '') +
+    '<div class="row" style="gap:16px;flex-wrap:wrap"><span>Orais: <b>' + n.oral + (c.min.oral ? '/' + c.min.oral : '') + '</b></span><span>Escritas: <b>' + n.escrita + (c.min.escrita ? '/' + c.min.escrita : '') + '</b></span><span>Formação: <b>' + n.formacao + (c.min.formacao ? '/' + c.min.formacao : '') + '</b></span></div><button class="btn wine" data-a="es-nova">' + I.plus + 'Registar diligência</button></section>';
+}
+
+/* ---------- rascunho do relatório em Word ---------- */
+function esRelatorio() {
+  var c = esCfg(), l = esDils().slice().reverse(), ini = esData(c.inscricao), hoje = new Date();
+  var N = { fonte: 'Times New Roman', tam: 12, tamNotas: 10, esp: 1.5, espNotas: 1, mt: 2.5, mb: 2.5, ml: 3, mr: 2.5 }, P = m4P, h = '';
+  h += P('Ordem dos Advogados' + (c.centro ? ' · Centro de estágio: ' + esc(c.centro) : ''), 'Capa') + '<w:p><w:pPr><w:pStyle w:val="Capa"/><w:spacing w:before="2400"/></w:pPr></w:p>' + P('Relatório de estágio', 'Title') + P('[Nome do advogado estagiário] · cédula n.º [número]', 'Capa') + P('Patrono: ' + (c.patrono ? esc(c.patrono) : '[nome do patrono]'), 'Capa') + P('Período: ' + (ini ? esLonga(ini) : '[data de inscrição]') + ' a ' + esLonga(hoje), 'Capa') + M4_QUEBRA;
+  h += P('Introdução', 'Heading1') + P('[Apresente o escritório onde fez o estágio, as áreas de prática e a forma como o patrono acompanhou o trabalho.]');
+  var sec = function (tipo, tit, intro) {
+    var ls = l.filter(function (x) { return x.tipo === tipo; }); if (!ls.length) return '';
+    return P(tit + ' (' + ls.length + ')', 'Heading1') + (intro ? P(intro) : '') + ls.map(function (x, k) { return P((k + 1) + '. ' + esc(x.titulo) + ' — ' + esLonga(esData(x.data)), 'Heading2') + (x.onde || tipo !== 'formacao' ? P((x.onde ? '<i>' + esc(x.onde) + '</i>' : '') + (tipo === 'formacao' ? '' : (x.onde ? ' · ' : '') + (x.patrono === false ? 'sem a presença do patrono' : 'com o patrono'))) : '') + P(x.nota ? esc(x.nota) : '[Descreva o que fez, as questões jurídicas e o que aprendeu.]'); }).join('');
+  };
+  h += sec('oral', 'Intervenções orais') + sec('escrita', 'Intervenções escritas') + sec('assist', 'Diligências a que assistiu') + sec('formacao', 'Sessões de formação');
+  h += P('Reflexão final', 'Heading1') + P('[Balanço do estágio: competências adquiridas, dificuldades, questões deontológicas com que se deparou e aspetos a melhorar.]');
+  h += P('Rascunho gerado pelo LEXDESK a partir do caderno de intervenções. Confirme a estrutura e os elementos exigidos pelo seu centro de estágio antes de entregar.', 'Citacao');
+  return m4Docx(h, N, { notas: [], capa: true, titulo: 'Relatório de estágio' });
+}
+
+/* ---------- ações ---------- */
+A['es-tab'] = function (el) { S.esTab = el.dataset.id; render(); };
+A['es-f'] = function (el) { S.esF = el.dataset.id; render(); };
+A['es-cfg'] = function () { S.esCfgEd = true; render(); };
+A['es-cfg-cancel'] = function () { S.esCfgEd = false; render(); };
+A['es-reg'] = function (el) {
+  var c = esLerCfg(), r = el.dataset.id; if (c.regime === r) return; c.regime = r;
+  if (r === 'novo') { c.meses = c.meses || 12; if (!c.min.oral) c.min.oral = 5; if (!c.min.escrita) c.min.escrita = 6; }
+  S.esCfgTmp = c; var p = $('.es-cfg'); render(); if (p) { var q = $('.es-cfg'); if (q) q.scrollIntoView({ block: 'start' }); }
+};
+A['es-cfg-ok'] = function () {
+  var c = esLerCfg();
+  if (!c.inscricao) { toast('Indique a data de inscrição.'); return; }
+  if (c.inscricao > ymd(new Date())) { toast('A data de inscrição não pode ser no futuro.'); return; }
+  if (!c.meses) { toast('Indique a duração máxima em meses.'); return; }
+  Store.put(c); S.esCfgEd = false; S.esCfgTmp = null; render(); toast('Estágio configurado.');
+};
+A['es-nova'] = function () { if (!esCfg()) { go('estagio'); return; } esAbrirForm({ tipo: 'oral', data: ymd(new Date()), patrono: true }); };
+A['es-ed'] = function (el) { var x = Store.get(el.dataset.id); if (x) esAbrirForm(clone(x)); };
+A['es-ft'] = function (el) { var x = S.esD; x.tipo = el.dataset.id; Array.prototype.forEach.call(document.querySelectorAll('.es-tb'), function (b) { var on = b.dataset.id === x.tipo; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); };
+A['es-ok'] = function () {
+  var x = S.esD; x.titulo = ($('#es-t').value || '').trim(); x.data = $('#es-d').value; x.patrono = $('#es-p').value === '1'; x.onde = ($('#es-o').value || '').trim(); x.nota = ($('#es-n').value || '').trim();
+  if (!x.titulo) { toast('Indique a diligência, peça ou sessão.'); return; }
+  if (!x.data) { toast('Indique a data.'); return; }
+  if ((ES_PROC.test(x.onde) || ES_PROC.test(x.nota)) && !confirm('Parece ter escrito um número de processo completo. Por sigilo profissional, é preferível escrever só o fim (ex.: proc. …/26). Guardar mesmo assim?')) return;
+  if (!x.id) { x.id = uid('ed'); x.kind = 'estag_dil'; }
+  Store.put(x); closeModal(); render();
+  var c = esCfg(), n = esConta(esDils()), min = c && c.min[x.tipo];
+  toast(x.tipo === 'assist' ? 'Guardado. Fica no relatório como diligência assistida.' : min ? 'Guardado: ' + n[x.tipo] + ' de ' + min + '.' : 'Guardado no caderno.');
+};
+A['es-del'] = function () { var x = S.esD; if (!x || !x.id || !confirm('Apagar esta diligência do caderno?')) return; Store.del(x.id); closeModal(); render(); };
+A['es-doc'] = function (el) {
+  var k = el.dataset.id, c = esCfg(); if (!c) return; S.esDoc = k;
+  var lst = k === 'pat' ? ES_PAT : ES_EST, cur = k === 'trab' ? c.trab.estado : k === 'rel' ? c.rel.estado : c.relPat.estado;
+  openModal(k === 'trab' ? (c.regime === 'novo' ? 'Trabalho final de deontologia' : 'Prova de agregação') : k === 'rel' ? 'Relatório final do estagiário' : 'Relatório do patrono',
+    '<label class="f">Estado<select class="in" id="es-de">' + lst.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === cur ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>' +
+    (k === 'trab' && c.regime === 'novo' ? '<label class="f">Tema<input class="in" id="es-dt" maxlength="140" value="' + esc(c.trab.tema || '') + '" placeholder="Ex.: segredo profissional"></label>' : '') +
+    (k === 'pat' ? '<label class="f">Lembrete para pedir o relatório<input class="in" type="date" id="es-dl" value="' + esc(c.relPat.lembrete || '') + '"></label><span class="gu-qn" style="margin:0">O lembrete é acrescentado à sua agenda.</span>' : ''),
+    '<button class="btn" data-a="close">Cancelar</button><button class="btn wine" data-a="es-doc-ok">Guardar</button>');
+};
+A['es-doc-ok'] = function () {
+  var c = clone(esCfg()), k = S.esDoc, e = $('#es-de').value;
+  if (k === 'trab') { c.trab.estado = e; if ($('#es-dt')) c.trab.tema = $('#es-dt').value.trim(); }
+  else if (k === 'rel') c.rel.estado = e;
+  else { c.relPat.estado = e; var d = ($('#es-dl') || {}).value || ''; if (d && d !== c.relPat.lembrete) Store.put({ id: uid('ag'), kind: 'agenda', tipo: 'Lembrete', titulo: 'Pedir ao patrono o relatório de estágio', data: d, hora: '', local: '' }); c.relPat.lembrete = d; }
+  Store.put(c); closeModal(); render();
+};
+A['es-word'] = function () {
+  if (!esDils().length) { toast('Registe primeiro diligências no caderno.'); return; }
+  var b = esRelatorio(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'relatorio-de-estagio-rascunho.docx'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  var c = esCfg(); if (c && c.rel.estado === 'por') { c = clone(c); c.rel.estado = 'rasc'; Store.put(c); render(); }
+  toast('Rascunho do relatório descarregado.');
+};
 
 /* ===== LEXDESK — «O meu perfil»: perfil público, fase e percurso académico num só formulário ===== */
 var PU_FASES = [['lic', 'Estudante de licenciatura'], ['licd', 'Licenciado/a'], ['mest', 'Mestrado ou doutoramento'], ['estag', 'Advogado/a estagiário/a'], ['advogado', 'Advogado/a'], ['profissional', 'Profissional do Direito'], ['doc', 'Docente'], ['outro', 'Outro']];
@@ -10663,19 +10984,19 @@ var N2_DESC = {
   guias: 'Guias por tema, com esquemas e exemplos resolvidos', glossario: 'Os conceitos explicados em linguagem simples', atualidade: 'Novas leis, acórdãos e notícias', jurisprudencia: 'Acórdãos de referência resumidos',
   mapas: 'A matéria em árvore e os mapas do processo', mapapp: 'Fases, prazos e reações num só ecrã', mapapc: 'Da petição ao recurso, com prazos', exames: 'Perguntas com correção e base legal', casos: 'Hipóteses com método e resolução-modelo',
   flashcards: 'Repetição espaçada para memorizar', calcheranca: 'Legítima e quota disponível, passo a passo', calculadoras: 'Herança, custas, juros, prazos, crédito, penas, IMT',
-  minutas: 'Peças processuais, cartas e contratos', prazos: 'Contagem com férias judiciais, feriados e multa', agenda: 'Julgamentos, audiências, reuniões e lembretes',
+  minutas: 'Peças processuais, cartas e contratos', prazos: 'Contagem com férias judiciais, feriados e multa', agenda: 'Julgamentos, audiências, reuniões e lembretes', estagio: 'Obrigações, intervenções e relatório do estágio',
   workspaces: 'Reúna legislação, notas e documentos por assunto', ordem: 'Perguntas de deontologia e processo para o exame', dissertacao: 'Capítulos, prazos de entrega e bibliografia',
   apontamentos: 'Partilhe e descarregue resumos', docente: 'Crie perguntas e casos para as turmas', cadeiras: 'O plano de estudos, as aulas e as avaliações',
   aula: 'Tire notas, grave e transcreva as aulas', instituicoes: 'Faculdades, planos de estudos e contactos', biblioteca: 'Códigos e diplomas consolidados', salas: 'Estude em grupo, com temporizador'
 };
-var N2_IC = { prazos: 'hour', agenda: 'cal', ordem: 'badge', dissertacao: 'cap', docente: 'pen', calculadoras: 'calc', calcheranca: 'calc', glossario: 'glos', mapapp: 'layers', mapapc: 'layers', mapas: 'layers' };
+var N2_IC = { estagio: 'scale', prazos: 'hour', agenda: 'cal', ordem: 'badge', dissertacao: 'cap', docente: 'pen', calculadoras: 'calc', calcheranca: 'calc', glossario: 'glos', mapapp: 'layers', mapapc: 'layers', mapas: 'layers' };
 function n2It(k) { if (k === 'salas') return ['salas', 'Salas de estudo', N2_DESC.salas, 'door']; return [k, NAV[k] ? NAV[k][0] : k, N2_DESC[k] || '', N2_IC[k] || (NAV[k] ? NAV[k][1] : 'grid')]; }
 var N2_PERFIL = {
   licd: [{ id: 'passo', curto: 'Próximo', nome: 'Próximo passo', ic: 'target', cor: 'c1', lema: 'Estágio, mestrado ou concursos', v: ['ordem', 'prazos', 'calculadoras', 'minutas', 'workspaces'] },
     { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Rever a matéria', v: ['guias', 'glossario', 'casos', 'exames', 'jurisprudencia', 'atualidade'] }],
   mest: [{ id: 'invest', curto: 'Investigação', nome: 'Investigação', ic: 'cap', cor: 'c1', lema: 'A sua dissertação', v: ['dissertacao', 'workspaces', 'apontamentos', 'atualidade'] },
     { id: 'aprender', nome: 'Aprender', ic: 'book', cor: 'c2', lema: 'Consultar a matéria', v: ['guias', 'glossario', 'casos', 'jurisprudencia'] }],
-  estag: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
+  estag: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Estágio, processos, prazos e peças', v: ['estagio', 'prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
     { id: 'prep', curto: 'Ordem', nome: 'Preparação', ic: 'target', cor: 'c3', lema: 'Exame de acesso à Ordem', v: ['ordem', 'casos', 'exames', 'guias', 'jurisprudencia', 'atualidade'] }],
   prof: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
     { id: 'consulta', nome: 'Consulta', ic: 'book', cor: 'c2', lema: 'Estar a par', v: ['atualidade', 'jurisprudencia', 'guias', 'glossario', 'mapas'] }],
@@ -10688,7 +11009,7 @@ function n2Grupos() {
   var gs = def.map(function (g) { return { id: g.id, curto: g.curto, nome: g.nome, ic: I[g.ic] ? g.ic : 'grid', cor: g.cor, lema: g.lema, itens: g.v.filter(function (k) { return NAV[k] || k === 'salas'; }).map(n2It) }; });
   var usados = ['painel', 'biblioteca', 'lei'];
   gs.concat(base).forEach(function (g) { (g.itens || []).forEach(function (x) { usados.push(x[0]); }); });
-  var fora = { docente: t !== 'doc', ordem: t === 'mest', agenda: t === 'mest' };
+  var fora = { estagio: t !== 'estag', docente: t !== 'doc', ordem: t === 'mest', agenda: t === 'mest' };
   var mais = Object.keys(NAV).filter(function (k) { return usados.indexOf(k) < 0 && !fora[k]; }).map(n2It);
   var r = [gs[0], gs[1], base[0], base[1]].filter(Boolean);
   if (mais.length) r.push({ id: 'mais', nome: 'Mais', ic: 'grid', cor: 'c4', lema: 'Todas as outras ferramentas', itens: mais });
