@@ -3018,6 +3018,18 @@ html.dark #m8-al{background:#0E1222;color:#fff}html.dark .m8a-op,html.dark .m8a-
 @keyframes m8Pula{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.m8-rank li,.m8-rb span,.m8-pb,.m8-pb span,.m8-pn,.m8-pp,.m8a-med,.m8a-ganho,.m8a-lug{animation-duration:.01s!important;animation-delay:0s!important}.m8-conf{display:none}}
 html.dark .m8a-top5 li,html.dark .m8a-pod{background:#141925;border-color:#2C3448}html.dark .m8a-ganho.zero{background:#1A1F2B}
+/* Docente: cronómetro, retoma e ligação */
+.m8-shr{display:inline-flex;align-items:center;gap:.8em}
+.m8-tmc{--p:1;width:3.4em;height:3.4em;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:conic-gradient(#FFB020 calc(var(--p) * 360deg),#24304A 0);letter-spacing:0}
+.m8-tmc b{width:2.7em;height:2.7em;border-radius:50%;background:#0B0F1C;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.15em;color:#fff}
+.m8-tmc b.pouco{color:#FF8A8A;animation:m8Pisca 1s steps(2) infinite}
+@keyframes m8Pisca{50%{opacity:.55}}
+.m8-ret{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#FFF4DC;border:1px solid #E0B25C;border-radius:16px;padding:14px 18px}.m8-ret>div:first-child{display:flex;flex-direction:column;gap:3px;flex:1 1 320px}.m8-ret b{color:#7A5410}.m8-ret span{font-size:13.5px;color:#7A5410;line-height:1.5}
+.m8a-kt{display:flex;justify-content:space-between;align-items:center;gap:10px}.m8a-tm{font-family:var(--serif);font-size:20px;color:#0E1222;min-width:3ch;text-align:right}
+.m8a-tmbar{height:8px;background:#E3E6EC;border-radius:4px;overflow:hidden;margin-top:-6px}.m8a-tmbar i{display:block;height:100%;background:#FFB020;transition:width .25s linear}
+.m8a-perd{background:#FBE9EC;color:#8A1C2B;border-radius:12px;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.45}
+@media (prefers-reduced-motion:reduce){.m8-tmc b.pouco{animation:none}.m8a-tmbar i{transition:none}}
+html.dark .m8a-tm{color:#fff}html.dark .m8a-tmbar{background:#24304A}html.dark .m8-ret{background:#2A2210;border-color:#5A4718}html.dark .m8-ret b,html.dark .m8-ret span{color:#FFD27A}
 
 </style>
 </head>
@@ -3030,11 +3042,11 @@ html.dark .m8a-top5 li,html.dark .m8a-pod{background:#141925;border-color:#2C344
 <script src="supabase.js"></script>
 <script src="js/dados.b8819b18f8.js"></script>
 <script src="js/minutas.3ca063b8e3.js"></script>
-<script src="js/app.46575c69ed.js"></script>
+<script src="js/app.7dd67ba12d.js"></script>
 <script>/* A matéria explicada (o maior bloco) carrega depois de o site aparecer */(function(){var s=document.createElement("script");s.src="js/guias.98845265b3.js";s.async=true;s.onerror=function(){setTimeout(function(){var t=document.createElement("script");t.src="js/guias.98845265b3.js";t.async=true;document.body.appendChild(t);},3000)};document.body.appendChild(s);})();</script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='3d6cb6829188';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='18553b1ea1eb';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
