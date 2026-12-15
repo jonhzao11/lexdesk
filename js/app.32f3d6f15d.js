@@ -3377,7 +3377,7 @@ function heroPerfil(t) {
     mest: [['dissertacao', 'Abrir a dissertação', 'gold'], ['biblioteca', 'Biblioteca jurídica', 'ghost']],
     estag: [['prazos', 'Calcular um prazo', 'gold'], ['agenda', 'Agenda de diligências', 'ghost']],
     prof: [['prazos', 'Calcular um prazo', 'gold'], ['agenda', 'Agenda de diligências', 'ghost']],
-    doc: [['docente', 'Criar perguntas e casos', 'gold'], ['salas', 'Salas com alunos', 'ghost']]
+    doc: [['docente', 'Preparar uma aula', 'gold'], ['casos', 'Casos práticos', 'ghost']]
   }[t] || [];
   return '<section class="hero"><div class="hero-l"><span class="hero-d">' + esc(data) + ' · ' + esc(PERFIS[t].nome) + '</span><h1>' + saudacao() + (S.nome ? ', <span class="g">' + esc(S.nome) + '</span>' : '') + '.</h1><p>' + sub + '</p>' +
     '<label class="search hero-s">' + I.search + '<span class="sr">Pesquisar</span><input id="gq" type="search" placeholder="Pesquisar diplomas, artigos…" value="' + esc(S.q) + '" data-in="gq"></label>' +
@@ -3804,7 +3804,7 @@ function hbTiles(t) {
     dilig: function () { return bt('Diligências em 7 dias', sem(), 'julgamentos, audiências e reuniões', 'agenda', 'Agenda'); },
     palavras: function () { var d = Store.get('dissertacao'), tot = d ? d.capitulos.reduce(function (x, c) { return x + (Number(c.palavras) || 0); }, 0) : 0; return bt('Palavras escritas', tot, d && d.metaPalavras ? Math.round(100 * tot / d.metaPalavras) + '% da meta' : 'Defina uma meta', 'dissertacao', 'Escrever'); },
     biblio: function () { var d = Store.get('dissertacao'); return bt('Bibliografia', d ? d.biblio.length : 0, 'referências organizadas', 'dissertacao', 'Citar'); },
-    qprop: function () { return bt('Perguntas próprias', Store.all('qprop').length, 'para usar nas salas', 'docente', 'Criar'); },
+    qprop: function () { return bt('Perguntas próprias', Store.all('qprop').length, 'para usar nas aulas', 'docente', 'Criar'); },
     cprop: function () { return bt('Casos próprios', Store.all('casoprop').length, 'para o julgamento simulado', 'docente', 'Criar'); }
   };
   var L = { lic: ['aulas', 'seq', 'ws'], outro: ['aulas', 'seq', 'ws'], licd: ['quest', 'casos', 'atual', 'ws'], mest: ['palavras', 'biblio', 'atual', 'ws'], estag: ['prazos', 'dilig', 'quest', 'atual'], prof: ['prazos', 'dilig', 'atual', 'ws'], doc: ['qprop', 'cprop', 'atual', 'ws'] }[t] || ['quest', 'casos', 'ws', 'atual'];
@@ -3966,7 +3966,7 @@ function vBemvindo() {
   var h = '<div class="bv' + (an ? ' an' : '') + '">';
   h += '<header class="bv-hd"><span class="bv-logo"><span class="mark logo">' + I.logo + '</span><span><b>LEX</b>DESK</span></span>' + bvAcc() + '</header>';
   h += '<section class="bv-hero"><div class="bv-hero-in"><span class="bv-k">' + saud + ' ao LEXDESK</span><h1>Estude, pratique e ligue-se <b>a quem vive o Direito.</b></h1><p>' + (nome ? 'Olá, ' + esc(nome) + '. ' : '') + 'Encontre recursos para aprender, testar conhecimentos e aproximar-se de uma comunidade que vive o Direito.</p><div class="bv-hero-acts"><button class="btn wine" data-a="bv-escolher">Começar agora <span aria-hidden="true">↓</span></button><button class="bv-hero-link" data-a="bv-editorial">Conhecer a plataforma</button></div></div><div class="bv-hero-caption"><span>LEXDESK</span><span>Estudo · Prática · Comunidade</span></div></section>';
-  h += '<section class="bv-summary" aria-label="Resumo do LEXDESK"><div class="bv-summary-copy"><span class="eyebrow">Um espaço para o seu percurso jurídico</span><p>O LEXDESK reúne recursos de estudo e prática, e aproxima estudantes, estagiários, docentes e profissionais ligados ao Direito.</p></div><div class="bv-summary-points"><div><b>Estude</b><span>Matérias, exames e legislação</span></div><div><b>Pratique</b><span>Casos, perguntas e simulações</span></div><div><b>Conecte-se</b><span>Pessoas ligadas ao Direito</span></div></div><figure class="bv-summary-image"><img src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=900&q=82" alt="Estudantes a estudar em conjunto numa biblioteca" loading="lazy" decoding="async"></figure></section>';
+  h += '<section class="bv-summary" aria-label="Resumo do LEXDESK"><div class="bv-summary-copy"><span class="eyebrow">Um espaço para o seu percurso jurídico</span><p>O LEXDESK reúne recursos de estudo e prática para estudantes, estagiários, docentes e profissionais, e uma comunidade onde estudantes e estagiários se entreajudam.</p></div><div class="bv-summary-points"><div><b>Estude</b><span>Matérias, exames e legislação</span></div><div><b>Pratique</b><span>Casos, perguntas e simulações</span></div><div><b>Conecte-se</b><span>Pessoas ligadas ao Direito</span></div></div><figure class="bv-summary-image"><img src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=900&q=82" alt="Estudantes a estudar em conjunto numa biblioteca" loading="lazy" decoding="async"></figure></section>';
   h += '<section class="bv-picker" id="bv-escolha" aria-labelledby="bv-pick-h"><div class="bv-picker-head"><span class="eyebrow">A sua experiência começa aqui</span><h2 id="bv-pick-h">Em que fase está?</h2><p>Escolha o seu perfil para adaptarmos o Início a si.</p></div>';
   h += '<div class="bv-list" role="list">' + Object.keys(PERFIS).filter(function (k) { return k !== 'licd' && k !== 'outro'; }).map(function (k, n) {
     var on = t === k, x = '<div class="bv-o' + (on ? ' on' : '') + (on && abre ? ' abre' : '') + '" role="listitem" style="--i:' + n + '"><button class="bv-ob" data-a="onb-tipo" data-id="' + k + '" aria-expanded="' + on + '"><span class="bv-i">' + bvIc(k) + '</span><span class="bv-tx"><b>' + esc(PERFIS[k].nome) + '</b><span>' + esc(PERFIS[k].d) + '</span></span><span class="bv-ch" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M4.5 3l3 3-3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span></button>';
@@ -4041,7 +4041,7 @@ var BV_FEAT = [
   ['check', 'Simulador de exames', 'Questões de escolha múltipla por cadeira, com correção, explicação e o artigo de referência.'],
   ['scale', 'Casos práticos', 'Hipóteses com perguntas e tópicos de correção, como nos exames.'],
   ['hour', 'Pergunta do dia', 'Uma pergunta por dia, igual para todos, com ranking e sequência de dias.'],
-  ['chat', 'Comunidade', 'Aproxima pessoas ligadas ao Direito: estudantes, estagiários, docentes e profissionais podem trocar dúvidas, ideias e experiências.'],
+  ['chat', 'Comunidade', 'Aproxima estudantes e advogados estagiários, que podem trocar dúvidas, ideias e experiências.'],
   ['users', 'Mentoria e explicações', 'Encontre explicadores ou partilhe o que sabe com outros estudantes.'],
   ['cal', 'Organização académica', 'Calendário de avaliações, horário, cadeiras e apontamentos partilhados.'],
   ['file', 'Ferramentas profissionais', 'Contador de prazos processuais, agenda de diligências, minutas e treino para a Ordem.'],
@@ -7669,6 +7669,8 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-estagio6', data: '2026-12-15', tit: 'Estágio completo: competência, discussão oral, resumo para o patrono e estatísticas', txt: '«O meu estágio» tem agora o separador «O que posso fazer», com a competência do advogado estagiário segundo o Estatuto e uma verificação rápida do patrocínio obrigatório em processo civil; a simulação da discussão oral do trabalho final, com perguntas sobre o tema, o plano, as fontes e um caso prático, cronómetro e autoavaliação; um resumo para o patrono, pronto a copiar para e-mail ou a descarregar em Word; e estatísticas da atividade por mês, por tribunal e face aos mínimos.' },
+  { id: 'n-estagio5', data: '2026-12-15', tit: 'Oito minutas do dia a dia do estágio e 16 novos casos de deontologia', txt: 'Novas minutas, também disponíveis no editor de «O meu estágio»: redução ou dispensa da multa por ato fora de prazo, comunicação de impedimento com novas datas, justificação de falta à audiência, cópia ou deficiência da gravação, confiança do processo físico, pedido de certidão, consulta do inquérito e dispensa do defensor nomeado. Nos dias com multa, «Preparar a peça» sugere logo o pedido de redução. Os casos de deontologia passam a 28, com independência, deveres para com a comunidade, testemunhas, provisões, conta-clientes e o papel do patrono.' },
   { id: 'n-estagio4', data: '2026-12-15', tit: 'Estágio: alertas de prazos, cópia de segurança e relatório completo', txt: 'Os prazos que terminam nos próximos dias, os dias com multa e as diligências das oficiosas aparecem agora no sino e num aviso ao abrir o LEXDESK; pode também ativar avisos no dispositivo ou exportar tudo para o calendário do telemóvel, com alarmes. Em «O meu estágio» há uma cópia de segurança para descarregar e restaurar. O rascunho do relatório em Word passou a incluir uma síntese da atividade, as peças entregues, as oficiosas e o trabalho final.' },
   { id: 'n-estagio3', data: '2026-12-15', tit: 'Estágio: minutas editáveis, oficiosas e trabalho final', txt: 'Em «O meu estágio» pode agora preparar peças a partir de um prazo ou de um modelo, já com a assinatura e a localidade preenchidas, e editar o texto livremente, com os campos por preencher assinalados e exportação para Word. As oficiosas ficam registadas com a próxima diligência na agenda e o estado dos honorários. O trabalho final de deontologia tem cronograma, plano, modelo Word e verificação do ficheiro. No gerador de minutas, o botão «Editar o texto» abre o mesmo editor. O Treino para a Ordem foi revisto para o regime atual, com mais perguntas de deontologia.' },
   { id: 'n-estagio2', data: '2026-12-15', tit: 'Estágio: prazos com multa e casos de deontologia', txt: 'Em «O meu estágio» há dois separadores novos. Prazos: indique a data de envio da notificação eletrónica ou a data da notificação, e o LEXDESK calcula o termo com as férias judiciais, mostra os 3 dias úteis com multa e o respetivo valor, coloca o termo na agenda e avisa no painel. Casos de deontologia: doze situações práticas sobre segredo profissional, conflito de interesses, honorários e relações com colegas e com o tribunal, com resolução fundamentada no Estatuto da Ordem dos Advogados.' },
@@ -10500,10 +10502,10 @@ function vEstagio() {
   if (!c || S.esCfgEd) return esVCfg(c ? clone(c) : esNovaCfg(), !c);
   if (tab !== 'minutas' && S.esMeId) { S.esMeId = null; }
   var nPz = esPrazos().filter(function (p) { var e = esPzEstado(p); return e !== 'feito' && e !== 'fora'; }).length, nOf = Store.all('estag_of').filter(function (x) { return x.estado !== 'concl'; }).length;
-  var btn = tab === 'prazos' ? '<button class="btn sm wine" data-a="es-pz-novo">' + I.plus + 'Novo prazo</button>' : tab === 'minutas' ? (S.esMeId ? '' : '<button class="btn sm wine" data-a="es-me-nova">' + I.plus + 'Nova minuta</button>') : tab === 'oficiosas' ? '<button class="btn sm wine" data-a="es-of-nova">' + I.plus + 'Nova oficiosa</button>' : tab === 'trab' || tab === 'deont' ? '' : '<button class="btn sm wine" data-a="es-nova">' + I.plus + 'Registar diligência</button>';
+  var btn = tab === 'prazos' ? '<button class="btn sm wine" data-a="es-pz-novo">' + I.plus + 'Novo prazo</button>' : tab === 'minutas' ? (S.esMeId ? '' : '<button class="btn sm wine" data-a="es-me-nova">' + I.plus + 'Nova minuta</button>') : tab === 'oficiosas' ? '<button class="btn sm wine" data-a="es-of-nova">' + I.plus + 'Nova oficiosa</button>' : tab === 'trab' || tab === 'deont' || tab === 'comp' || tab === 'stats' ? '' : '<button class="btn sm wine" data-a="es-nova">' + I.plus + 'Registar diligência</button>';
   var h = '<div class="head"><div><span class="eyebrow">Advocacia · estágio na Ordem dos Advogados</span><h1>O meu estágio</h1><p class="sub">' + (c.regime === 'novo' ? 'Regime atual' : 'Regime anterior') + (c.centro ? ' · Centro de estágio: ' + esc(c.centro) : '') + (c.patrono ? ' · Patrono: ' + esc(c.patrono) : '') + '</p></div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="es-cfg">' + I.gear + 'Configurar</button>' + btn + '</div></div>';
-  h += '<div class="seg es-tabs" role="group" aria-label="Secções do estágio">' + [['painel', 'Painel'], ['caderno', 'Caderno'], ['prazos', 'Prazos' + (nPz ? ' · ' + nPz : '')], ['minutas', 'Minutas'], ['oficiosas', 'Oficiosas' + (nOf ? ' · ' + nOf : '')], ['trab', c.regime === 'novo' ? 'Trabalho final' : 'Avaliação final'], ['deont', 'Casos de deontologia']].map(function (t) { return '<button class="' + (tab === t[0] ? 'on' : '') + '" data-a="es-tab" data-id="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
-  var corpo = tab === 'caderno' ? esVCaderno(c) : tab === 'prazos' ? esVPrazos() : tab === 'minutas' ? esVMinutas() : tab === 'oficiosas' ? esVOficiosas() : tab === 'trab' ? esVTrab(c) : tab === 'deont' ? esVDeont() : esVPainel(c);
+  h += '<div class="seg es-tabs" role="group" aria-label="Secções do estágio">' + [['painel', 'Painel'], ['caderno', 'Caderno'], ['prazos', 'Prazos' + (nPz ? ' · ' + nPz : '')], ['minutas', 'Minutas'], ['oficiosas', 'Oficiosas' + (nOf ? ' · ' + nOf : '')], ['trab', c.regime === 'novo' ? 'Trabalho final' : 'Avaliação final'], ['deont', 'Casos de deontologia'], ['comp', 'O que posso fazer'], ['stats', 'Estatísticas']].map(function (t) { return '<button class="' + (tab === t[0] ? 'on' : '') + '" data-a="es-tab" data-id="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
+  var corpo = tab === 'caderno' ? esVCaderno(c) : tab === 'prazos' ? esVPrazos() : tab === 'minutas' ? esVMinutas() : tab === 'oficiosas' ? esVOficiosas() : tab === 'trab' ? esVTrab(c) : tab === 'deont' ? esVDeont() : tab === 'comp' ? esVComp() : tab === 'stats' ? esVStats(c) : esVPainel(c);
   return h + corpo;
 }
 // no painel, o trabalho final abre o separador próprio
@@ -10710,6 +10712,199 @@ esVPainel = function (c) {
   if (aviso) return h.replace('<section class="card es-px">', esBkCard().replace('class="card es-bk"', 'class="card es-bk es-bkal"').replace('<h2>Cópia de segurança</h2>', '<h2>Faça uma cópia de segurança</h2>') + '<section class="card es-px">');
   return h.replace('<section class="card es-rg">', esBkCard() + '<section class="card es-rg">');
 };
+
+/* ---------- O MEU ESTÁGIO (5): mais casos de deontologia (enunciados e resoluções próprios; nomes fictícios) ---------- */
+[
+  { id: 'd13', tema: 'Independência', t: 'O cliente que dita a estratégia',
+    e: 'Um cliente importante do escritório exige que o advogado alegue factos que este sabe serem falsos, ameaçando levar todos os processos para outro escritório se não o fizer.',
+    q: 'Como deve o advogado agir?', o: ['Seguir a instrução, porque o cliente é quem decide', 'Recusar alegar factos falsos, mesmo que perca o cliente', 'Alegar os factos, mas sem os provar'], c: 1,
+    r: 'O advogado deve manter sempre a independência e não pode descurar a deontologia para agradar ao cliente (art. 89.º do EOA). A honestidade, a probidade e a lealdade são deveres profissionais (art. 88.º, n.º 2), e o advogado não deve recorrer a meios ilícitos nem advogar contra a lei (art. 90.º, n.º 2, alínea a)). Se o cliente insistir, o advogado pode cessar o patrocínio, respeitando o art. 100.º, n.º 2.', a: 'Arts. 88.º, 89.º e 90.º, n.º 2, alínea a), do EOA' },
+  { id: 'd14', tema: 'Deveres para com a comunidade', t: 'O incidente para ganhar tempo',
+    e: 'Para atrasar uma execução, o patrono de Bruno Vaz pede ao estagiário que apresente uma série de requerimentos sem fundamento, sabendo que serão indeferidos, só para adiar a venda de um imóvel.',
+    q: 'Este comportamento é admissível?', o: ['Sim, é uma estratégia de defesa legítima', 'Só se o cliente o pedir por escrito', 'Não: o advogado não deve promover diligências que sabe serem dilatórias ou inúteis'], c: 2,
+    r: 'Entre os deveres para com a comunidade está o de não usar expedientes que saiba servirem só para atrasar, que sejam inúteis ou que prejudiquem a aplicação certa do direito e o apuramento dos factos (art. 90.º, n.º 2, alínea a), do EOA). O dever de lealdade na condução do processo vai no mesmo sentido (art. 108.º, n.º 1). O estagiário deve expor a questão ao patrono.', a: 'Art. 90.º, n.º 2, alínea a), e art. 108.º do EOA' },
+  { id: 'd15', tema: 'Deveres para com a comunidade', t: 'O cliente sem rosto',
+    e: 'Uma pessoa contacta o escritório por e-mail e pede que se constitua uma sociedade e se abra uma conta, mas recusa identificar-se e indicar quem são os verdadeiros beneficiários, dizendo que paga o dobro dos honorários.',
+    q: 'O que deve fazer o advogado?', o: ['Aceitar, porque o pagamento é generoso', 'Verificar a identidade do cliente e dos representantes e recusar se houver suspeita séria de fim ilícito', 'Aceitar e identificar o cliente só no fim'], c: 1,
+    r: 'O advogado deve verificar a identidade do cliente, dos representantes e os respetivos poderes (art. 90.º, n.º 2, al. c), do EOA) e recusar o serviço quando tenha fortes suspeitas de que visa um fim ilícito e o interessado mantenha esse propósito (alínea d)). A recusa de identificação e a oferta de honorários anormais são sinais de alerta.', a: 'Art. 90.º, n.º 2, als. c) e d), do EOA' },
+  { id: 'd16', tema: 'Deveres para com a comunidade', t: 'A transferência sem processo',
+    e: 'Um cliente pede ao advogado que receba na sua conta uma quantia de um terceiro e a transfira para uma conta no estrangeiro, sem relação com qualquer assunto que lhe tenha confiado.',
+    q: 'Pode o advogado fazê-lo?', o: ['Sim, como favor ao cliente', 'Não: deve recusar receber e movimentar fundos que não correspondam estritamente a uma questão que lhe esteja confiada', 'Sim, se cobrar honorários pelo serviço'], c: 1,
+    r: 'O advogado deve recusar-se a receber e movimentar fundos que não correspondam estritamente a uma questão que lhe tenha sido confiada (art. 90.º, n.º 2, alínea e), do EOA). Os fundos dos clientes ligados a uma questão confiada são depositados em conta própria, separada dos fundos do advogado (art. 102.º, n.º 1).', a: 'Art. 90.º, n.º 2, alínea e), e art. 102.º do EOA' },
+  { id: 'd17', tema: 'Deveres para com a comunidade', t: 'Os cartões à porta do tribunal',
+    e: 'Um advogado recém-inscrito, Rodrigo Leal, pede a um amigo que distribua os seus cartões às pessoas que saem do tribunal, oferecendo uma primeira consulta gratuita a quem tenha perdido um processo.',
+    q: 'Esta prática é admissível?', o: ['Sim, é publicidade normal', 'Não: o advogado não deve solicitar clientes, por si ou por interposta pessoa', 'Sim, se os cartões tiverem informação verdadeira'], c: 1,
+    r: 'Angariar clientes, pessoalmente ou através de terceiros, está vedado ao advogado (art. 90.º, n.º 2, alínea h), do EOA). Abordar pessoas à saída do tribunal através de terceiro é angariação. A informação sobre a atividade profissional é permitida quando objetiva, verdadeira e digna, nos termos das regras sobre publicidade, mas não substitui a proibição de angariar clientes.', a: 'Art. 90.º, n.º 2, alínea h), do EOA' },
+  { id: 'd18', tema: 'Testemunhas', t: 'O ensaio do depoimento',
+    e: 'Na véspera do julgamento, o cliente sugere que o estagiário telefone à testemunha Sara Nunes para lhe «lembrar» a versão que mais convém, incluindo pormenores que ela não presenciou.',
+    q: 'O estagiário pode fazer esse contacto?', o: ['Sim, para preparar a testemunha', 'Sim, desde que o patrono esteja presente', 'Não: é proibido contactar testemunhas para as instruir ou alterar o depoimento'], c: 2,
+    r: 'É vedado ao advogado contactar testemunhas ou outros intervenientes no processo, diretamente ou através de outrem, para lhes ensinar o que dizer, condicionar ou mudar o que vão declarar (art. 109.º do EOA). Sugerir factos que a testemunha não presenciou é exatamente o que a norma proíbe.', a: 'Art. 109.º do EOA' },
+  { id: 'd19', tema: 'Relações entre advogados', t: 'A queixa contra o colega',
+    e: 'Um advogado entende que um colega da parte contrária ofendeu a sua honra numa peça processual e decide apresentar participação disciplinar contra ele, sem lhe dizer nada.',
+    q: 'Há algum dever prévio a cumprir?', o: ['Não, a participação pode ser feita sem aviso', 'Sim: comunicar-lhe por escrito, antes, a intenção de o fazer, com as explicações que entenda necessárias', 'Sim: pedir autorização ao juiz do processo'], c: 1,
+    r: 'Antes de promover procedimento disciplinar, judicial ou de outra natureza contra um colega ou um magistrado, o advogado comunica-lhe por escrito essa intenção, com as explicações que entenda necessárias, salvo tratando-se de procedimentos secretos ou urgentes por natureza (art. 96.º do EOA). O dever geral de urbanidade aplica-se também nestas situações (art. 95.º).', a: 'Arts. 95.º e 96.º do EOA' },
+  { id: 'd20', tema: 'Relações entre advogados', t: 'A crítica na audiência',
+    e: 'Durante as alegações, o estagiário Tomás Pires diz que o advogado da parte contrária «claramente não estudou o processo» e que a sua peça é «uma vergonha para a profissão».',
+    q: 'Como avaliar este comportamento?', o: ['É aceitável na defesa do cliente', 'Viola o dever de correção e urbanidade para com os colegas', 'Só é censurável se o juiz o advertir'], c: 1,
+    r: 'O advogado deve tratar os colegas com a maior correção, evitando ataques pessoais, alusões depreciativas ou críticas desprimorosas, de fundo ou de forma (art. 112.º, n.º 1, alínea a), do EOA), e agir com urbanidade para com os intervenientes no processo (art. 95.º). A defesa firme dos argumentos do cliente faz-se discutindo as questões, não desconsiderando o colega.', a: 'Art. 95.º e art. 112.º, n.º 1, alínea a), do EOA' },
+  { id: 'd21', tema: 'Relações entre advogados', t: 'A peça assinada por favor',
+    e: 'Uma colega pede ao advogado Nuno Faria que assine uma petição inicial que ela redigiu sozinha, porque está suspensa por falta de pagamento de quotas.',
+    q: 'Pode Nuno assinar?', o: ['Sim, entre colegas é normal', 'Não: o advogado não deve assinar peças que não tenha feito nem em que não tenha colaborado', 'Sim, se rever a peça depois de entregue'], c: 1,
+    r: 'O advogado não deve assinar pareceres, peças processuais ou outros escritos profissionais que não tenha feito ou em que não tenha colaborado (art. 112.º, n.º 1, alínea f), do EOA). No caso, a assinatura serviria ainda para contornar a suspensão da colega, o que agrava a falta.', a: 'Art. 112.º, n.º 1, alínea f), do EOA' },
+  { id: 'd22', tema: 'Relações entre advogados', t: 'A falta não avisada',
+    e: 'O advogado sabe desde a véspera que não vai poder comparecer a uma tentativa de conciliação, por estar doente, mas não avisa ninguém e os colegas deslocam-se ao tribunal em vão.',
+    q: 'Que dever foi violado?', o: ['Nenhum, a falta pode ser justificada depois', 'O dever de avisar prontamente os colegas intervenientes de que não pode comparecer', 'Apenas o dever para com o tribunal'], c: 1,
+    r: 'Entre os deveres recíprocos dos advogados está o de informar prontamente os outros advogados intervenientes quando não possa comparecer a uma diligência (art. 112.º, n.º 1, alínea g), do EOA). A justificação da falta perante o tribunal segue as regras processuais, mas não dispensa este dever de lealdade entre colegas.', a: 'Art. 112.º, n.º 1, alínea g), do EOA' },
+  { id: 'd23', tema: 'Honorários', t: 'A provisão inicial',
+    e: 'Antes de aceitar uma ação complexa, o advogado pede à cliente Rita Barros uma provisão de 20 000 €, quando prevê que os honorários e despesas de todo o processo não ultrapassem 4 000 €.',
+    q: 'O pedido é correto?', o: ['Sim, o advogado pode pedir o que entender', 'Não: as provisões não podem exceder uma estimativa razoável dos honorários e despesas prováveis', 'Sim, se devolver o excesso no fim'], c: 1,
+    r: 'O advogado pode pedir provisões para honorários ou despesas, mas estas não devem exceder uma estimativa razoável dos honorários e despesas prováveis (art. 103.º, n.º 1, do EOA). Se a provisão razoável não for paga, pode renunciar ao patrocínio ou recusá-lo (n.º 2).', a: 'Art. 103.º do EOA' },
+  { id: 'd24', tema: 'Honorários', t: 'O dinheiro na conta pessoal',
+    e: 'O advogado recebe de um cliente 3 000 € para pagar taxas de justiça e custos de peritagem e deposita-os na sua conta pessoal, onde recebe também o ordenado.',
+    q: 'O que devia ter feito?', o: ['Nada, a conta pessoal serve', 'Depositá-los numa conta de clientes, separada, e registar todos os movimentos', 'Entregá-los à Ordem até serem usados'], c: 1,
+    r: 'Os fundos que o advogado detenha para pagar despesas por conta de clientes ou de terceiros devem ser depositados numa conta própria, denominada conta-clientes, e o advogado deve manter registos completos e precisos dos movimentos, separados dos seus próprios fundos, à disposição do cliente (art. 102.º, n.º 1, do EOA). A regra não se aplica a provisões para honorários de que o cliente tenha dado quitação (n.º 3).', a: 'Art. 102.º do EOA' },
+  { id: 'd25', tema: 'Deveres para com o cliente', t: 'A causa perdida',
+    e: 'Um cliente quer intentar uma ação cujo prazo de caducidade já passou. O advogado não lhe diz nada, aceita o mandato e cobra a primeira provisão.',
+    q: 'O advogado cumpriu os seus deveres?', o: ['Sim, o cliente é que decide avançar', 'Não: devia dar uma opinião conscienciosa sobre o merecimento da pretensão', 'Sim, desde que a ação seja bem redigida'], c: 1,
+    r: 'O advogado deve dar ao cliente a sua opinião conscienciosa sobre o merecimento do direito ou pretensão que este invoca (art. 100.º, n.º 1, alínea a), do EOA) e informá-lo, quando pedido, sobre os critérios dos honorários. A relação assenta na confiança recíproca (art. 97.º, n.º 1). Esconder que a pretensão está condenada viola estes deveres.', a: 'Art. 97.º e art. 100.º, n.º 1, alínea a), do EOA' },
+  { id: 'd26', tema: 'Deveres para com o cliente', t: 'O acordo que o advogado não quer',
+    e: 'A parte contrária propõe um acordo justo e equilibrado. O advogado desaconselha-o ao cliente porque, se o processo continuar, receberá mais honorários.',
+    q: 'Como avaliar a conduta?', o: ['É legítima, o advogado tem direito a ser pago', 'Viola o dever de aconselhar toda a composição que ache justa e equitativa', 'Só é censurável se o cliente perder a ação'], c: 1,
+    r: 'O advogado deve aconselhar toda a composição que ache justa e equitativa (art. 100.º, n.º 1, alínea c), do EOA) e agir com independência face aos seus interesses pessoais (art. 89.º). Desaconselhar um acordo justo por interesse próprio na continuação do processo viola esses deveres.', a: 'Art. 89.º e art. 100.º, n.º 1, alínea c), do EOA' },
+  { id: 'd27', tema: 'Deveres para com o cliente', t: 'A compra do imóvel litigioso',
+    e: 'O advogado patrocina um cliente numa ação de reivindicação de um terreno. A meio do processo, propõe comprar o terreno ao cliente por um preço baixo, «para lhe aliviar a preocupação».',
+    q: 'Pode o advogado fazer esse negócio?', o: ['Sim, se o cliente aceitar', 'Não: não deve celebrar, em proveito próprio, contratos sobre o objeto das questões que lhe estão confiadas', 'Sim, depois de pagar os honorários'], c: 1,
+    r: 'O advogado não deve celebrar, em proveito próprio, contratos sobre o objeto das questões confiadas (art. 100.º, n.º 1, alínea d), do EOA). A regra protege a confiança do cliente e evita que o advogado tire partido da informação e da posição que tem no processo.', a: 'Art. 100.º, n.º 1, alínea d), do EOA' },
+  { id: 'd28', tema: 'Estágio e Ordem', t: 'O patrono ausente',
+    e: 'A estagiária Beatriz Almeida está inscrita há quatro meses. O patrono nunca reviu nenhuma peça dela, não a leva a diligências e responde-lhe apenas por mensagem, semanas depois.',
+    q: 'Que dever do patrono está em causa?', o: ['Nenhum, o estágio é da responsabilidade da estagiária', 'O dever de exercer de forma efetiva a orientação do estágio', 'Apenas o dever de urbanidade'], c: 1,
+    r: 'Entre os deveres do advogado para com a Ordem está o de exercer de forma efetiva a orientação dos estágios de que seja patrono (art. 91.º, alínea f), do EOA). A estagiária deve expor a situação ao patrono e, se nada mudar, ao centro de estágio, que pode intervir.', a: 'Art. 91.º, alínea f), do EOA' }
+].forEach(function (k) { if (!ES_DEONT.some(function (x) { return x.id === k.id; })) ES_DEONT.push(k); });
+// nos dias com multa, «Preparar a peça» sugere o pedido de redução ou dispensa da multa
+var _esPzMin6 = A['es-pz-min'];
+A['es-pz-min'] = function (el) { var p = Store.get(el.dataset.id); if (p && /^m[123]$/.test(esPzEstado(p))) { esMeAbrir({ modelo: 'reducao_multa', pzId: p.id, assina: 'pat' }); return; } _esPzMin6(el); };
+
+/* ---------- O MEU ESTÁGIO (6): competência, discussão oral, resumo para o patrono, estatísticas ---------- */
+
+/* ===== O que posso fazer (competência do advogado estagiário) ===== */
+function esVComp() {
+  var q = S.esComp || { tipo: 'decl', valor: '', sempre: false, sup: false };
+  var h = '<section class="card es-cp1"><span class="eyebrow">Estatuto da Ordem dos Advogados · art. 196.º</span><h2>A competência do advogado estagiário</h2>' +
+    '<div class="es-cpg"><div class="es-cpb ok"><b>Pode praticar, sempre sob orientação do patrono</b><ul><li>Todos os atos da competência dos solicitadores.</li><li>Consulta jurídica.</li></ul></div>' +
+    '<div class="es-cpb"><b>Deveres próprios do estagiário</b><ul><li>Indicar sempre a qualidade de advogado estagiário nos atos em que intervém.</li><li>Lealdade e respeito para com o patrono e cumprimento do plano de estágio.</li><li>Segredo profissional, como qualquer advogado.</li><li>Comunicar ao serviço de estágio o que possa comprometer o cumprimento das regras.</li></ul></div></div>' +
+    '<p class="es-sub" style="margin:0">Para atos próprios de advogado fora destes limites, confirme com o patrono e com o centro de estágio em que termos os pode praticar. O regulamento de estágio pode trazer regras complementares.</p></section>';
+  h += '<section class="card es-cp2"><h2>Posso representar a parte neste processo civil?</h2><p class="es-sub" style="margin:0">Indique os dados da causa. A resposta aplica as regras do patrocínio obrigatório do Código de Processo Civil e as alçadas da LOSJ.</p>' +
+    '<div class="es-tps" role="group" aria-label="Tipo de processo">' + [['decl', 'Ação declarativa'], ['exec', 'Execução']].map(function (t) { return '<button class="es-tb' + (q.tipo === t[0] ? ' on' : '') + '" data-a="es-cp-t" data-id="' + t[0] + '" aria-pressed="' + (q.tipo === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="row" style="gap:10px;flex-wrap:wrap;align-items:flex-end"><label class="f" style="flex:1 1 180px">Valor da causa (€)<input class="in" type="number" min="0" step="0.01" id="es-cp-v" value="' + esc(String(q.valor || '')) + '"></label>' +
+    (q.tipo === 'decl' ? '<label class="check" style="flex:2 1 260px"><input type="checkbox" id="es-cp-s"' + (q.sempre ? ' checked' : '') + '>Causa em que o recurso é sempre admissível, qualquer que seja o valor</label><label class="check" style="flex:2 1 220px"><input type="checkbox" id="es-cp-r"' + (q.sup ? ' checked' : '') + '>Recurso ou causa proposta num tribunal superior</label>' : '<label class="check" style="flex:2 1 300px"><input type="checkbox" id="es-cp-s"' + (q.sempre ? ' checked' : '') + '>Há um incidente com tramitação de ação declarativa (ex.: embargos)</label>') +
+    '<button class="btn wine" data-a="es-cp-ok">Ver a resposta</button></div><div id="es-cp-res">' + (q.res ? esCompRes(q) : '') + '</div></section>';
+  h += '<section class="card es-cp3"><h2>Lembretes práticos</h2><ul class="es-cpl"><li>Mesmo quando a constituição de advogado é obrigatória, o estagiário pode fazer requerimentos que não levantem questões de direito (art. 40.º, n.º 2, do CPC).</li><li>Nas causas em que o advogado não é obrigatório, a parte pode ser representada por advogado estagiário (art. 42.º do CPC).</li><li>Em processo penal não há alçada (art. 44.º, n.º 2, da LOSJ). A defesa obrigatória segue o art. 64.º do CPP: fale com o patrono antes de intervir sozinho.</li><li>Nas peças e na procuração, identifique-se sempre como advogado estagiário, com o número da cédula.</li></ul></section>';
+  return h + '<p class="es-sub">Ferramenta de apoio, com base no Estatuto da Ordem dos Advogados (redação da Lei n.º 6/2024), no CPC e na LOSJ. Confirme sempre o caso concreto com o patrono.</p>';
+}
+function esCompRes(q) {
+  var v = Number(q.valor) || 0, ALC1 = 5000, ALCR = 30000, cls, tit, txt;
+  if (q.tipo === 'decl') {
+    if (q.sup) { cls = 'no'; tit = 'Advogado obrigatório'; txt = 'Em recurso, ou numa ação que corre num tribunal superior, a parte precisa sempre de advogado (art. 40.º, n.º 1, al. c), do CPC).'; }
+    else if (q.sempre) { cls = 'no'; tit = 'Advogado obrigatório'; txt = 'Nas causas em que o recurso é sempre admissível, independentemente do valor, a constituição de advogado é obrigatória (art. 40.º, n.º 1, alínea b), do CPC).'; }
+    else if (v > ALC1) { cls = 'no'; tit = 'Advogado obrigatório'; txt = 'O valor ultrapassa a alçada da primeira instância (' + ALC1.toLocaleString('pt-PT') + ' €, art. 44.º, n.º 1, da LOSJ), pelo que, em regra, a decisão admite recurso ordinário e a parte precisa de advogado (art. 40.º do CPC, al. a) do n.º 1).'; }
+    else { cls = 'ok'; tit = 'Pode representar a parte'; txt = 'Como aqui a lei não exige advogado, a parte pode ser representada por um advogado estagiário (art. 42.º do CPC), sempre sob orientação do patrono.'; }
+  } else {
+    if (v > ALCR) { cls = 'no'; tit = 'Advogado obrigatório'; txt = 'Acima da alçada da Relação (' + ALCR.toLocaleString('pt-PT') + ' €), a execução exige representação por advogado (art. 58.º, n.º 1, do CPC).'; }
+    else if (v > ALC1 && q.sempre) { cls = 'no'; tit = 'Advogado obrigatório'; txt = 'Entre as alçadas da primeira instância e da Relação, se houver um incidente com tramitação de ação declarativa, a execução exige advogado (art. 58.º, n.º 1, do CPC).'; }
+    else if (v > ALC1) { cls = 'ok'; tit = 'Pode representar a parte'; txt = 'Nestas execuções a parte pode fazer-se representar por advogado, advogado estagiário ou solicitador (art. 58.º, n.º 3, do CPC).'; }
+    else { cls = 'ok'; tit = 'Patrocínio não obrigatório'; txt = 'Até à alçada da primeira instância o patrocínio não é obrigatório; a parte pode ser representada por advogado estagiário (art. 42.º do CPC).'; }
+  }
+  return '<div class="es-cpr ' + cls + '"><b>' + tit + '</b><p>' + txt + '</p>' + (cls === 'no' ? '<p>O estagiário pode, ainda assim, fazer requerimentos em que não se levantem questões de direito (art. 40.º, n.º 2, do CPC). Para o resto, a peça deve ser subscrita pelo patrono ou por outro advogado.</p>' : '') + '</div>';
+}
+A['es-cp-t'] = function (el) { var q = S.esComp || {}; if (q.tipo !== el.dataset.id) { q.sempre = false; q.sup = false; } q.tipo = el.dataset.id; q.res = false; S.esComp = q; render(); };
+A['es-cp-ok'] = function () { var q = S.esComp || { tipo: 'decl' }; q.valor = ($('#es-cp-v') || {}).value || ''; q.sempre = !!($('#es-cp-s') || {}).checked; q.sup = !!($('#es-cp-r') || {}).checked; q.res = true; S.esComp = q; var r = $('#es-cp-res'); if (r) r.innerHTML = esCompRes(q); else render(); };
+
+/* ===== Simulação da discussão oral do trabalho final ===== */
+var ES_ORAL_GERAIS = ['Que deveres deontológicos estão em conflito no seu tema e como os hierarquiza?', 'Que consequências disciplinares podem resultar da violação das regras que estudou?', 'Como aplicaria as conclusões do trabalho no dia a dia de um escritório?', 'Que situação vivida no estágio se relaciona com o tema?', 'Se o cliente insistisse numa conduta contrária às regras que analisou, o que faria?', 'Que alteração ao Estatuto ou aos regulamentos proporia nesta matéria, e porquê?', 'Qual a maior dificuldade que encontrou na elaboração do trabalho?', 'Como se relaciona o seu tema com o segredo profissional?'];
+function esOralPerguntas(t) {
+  var tema = t.tema || 'o seu tema', l = ['Apresente o trabalho em dois minutos: tema, pergunta de partida e conclusão.', 'Porque escolheu «' + tema + '»?', 'Qual é o artigo do Estatuto central em «' + tema + '» e o que estabelece?'];
+  (t.plano || []).filter(function (s) { return !/^(introdu|fontes|conclus)/i.test(norm(s.t)); }).slice(0, 3).forEach(function (s) { l.push('Resuma a secção «' + s.t + '» e diga qual é o seu argumento principal.'); });
+  (t.fontes || []).slice(0, 2).forEach(function (f) { l.push('Porque recorreu a «' + f + '» e o que retira dessa fonte?'); });
+  var g = ES_ORAL_GERAIS.slice().sort(function () { return Math.random() - 0.5; }), casos = ES_DEONT.slice().sort(function () { return Math.random() - 0.5; });
+  l = l.concat(g.slice(0, 3)); l.push('Caso prático: ' + casos[0].e + ' ' + casos[0].q);
+  return l.slice(0, 10);
+}
+var _esOralT = null;
+function esOralPintar() { var O = S.esOral, el = $('#es-or-t'); if (!O || !el) return; var mm = Math.floor(O.s / 60), ss = O.s % 60; el.textContent = mm + ':' + (ss < 10 ? '0' : '') + ss; el.classList.toggle('al', O.s <= 20); }
+function esOralTique() { clearInterval(_esOralT); _esOralT = setInterval(function () { var O = S.esOral; if (!O || O.fim || !$('#es-or-t')) { clearInterval(_esOralT); _esOralT = null; return; } if (O.s > 0) O.s--; esOralPintar(); }, 1000); }
+function esVOral() {
+  var O = S.esOral; if (!O) return '';
+  if (O.fim) {
+    var med = O.notas.filter(function (x) { return x; }).length ? (O.notas.reduce(function (a, b) { return a + (b || 0); }, 0) / O.notas.filter(function (x) { return x; }).length) : 0;
+    return '<section class="card es-or"><span class="eyebrow">Simulação terminada</span><h2>Autoavaliação média: ' + (med ? med.toFixed(1).replace('.', ',') + ' em 5' : 'sem avaliação') + '</h2><ol class="es-orl">' + O.qs.map(function (q, i) { return '<li><b>' + esc(q) + '</b><span class="es-sub">' + (O.notas[i] ? O.notas[i] + ' em 5' : 'sem avaliação') + (O.tempos[i] != null ? ' · ' + O.tempos[i] + ' s' : '') + '</span>' + (O.obs[i] ? '<p>' + esc(O.obs[i]) + '</p>' : '') + '</li>'; }).join('') + '</ol><div class="row" style="gap:8px"><button class="btn wine" data-a="es-or-ini">Nova simulação</button><button class="btn" data-a="es-or-fechar">Fechar</button></div></section>';
+  }
+  return '<section class="card es-or"><div class="es-pzh"><span class="eyebrow">Discussão oral · pergunta ' + (O.i + 1) + ' de ' + O.qs.length + '</span><span class="es-ort" id="es-or-t">2:00</span></div><p class="es-orq">' + esc(O.qs[O.i]) + '</p>' +
+    '<label class="f">Tópicos da resposta (opcional)<textarea class="in" id="es-or-o" rows="3" maxlength="800">' + esc(O.obs[O.i] || '') + '</textarea></label>' +
+    '<div class="row" style="gap:6px;flex-wrap:wrap;align-items:center"><span class="es-sub" style="margin:0">Como correu?</span>' + [1, 2, 3, 4, 5].map(function (n) { return '<button class="es-orn' + (O.notas[O.i] === n ? ' on' : '') + '" data-a="es-or-n" data-i="' + n + '" aria-label="' + n + ' em 5">' + n + '</button>'; }).join('') + '</div>' +
+    '<div class="row" style="gap:8px;justify-content:space-between;flex-wrap:wrap"><button class="btn sm" data-a="es-or-fim">Terminar</button><button class="btn wine" data-a="es-or-seg">' + (O.i + 1 < O.qs.length ? 'Pergunta seguinte' : 'Ver o resultado') + '</button></div></section>';
+}
+function esOralGuardarAtual() { var O = S.esOral; if (!O || O.fim) return; var o = $('#es-or-o'); if (o) O.obs[O.i] = o.value.trim(); O.tempos[O.i] = 120 - O.s; }
+function esOralFim() {
+  var O = S.esOral; O.fim = true; clearInterval(_esOralT); _esOralT = null;
+  var ns = O.notas.filter(function (x) { return x; }), med = ns.length ? ns.reduce(function (a, b) { return a + b; }, 0) / ns.length : 0;
+  var c = clone(esCfg()); c.trab = esTf(c); c.trab.orais = (c.trab.orais || []).concat([{ data: esHoje(), n: O.qs.length, med: Math.round(med * 10) / 10 }]).slice(-10); Store.put(c);
+}
+A['es-or-ini'] = function () { var t = esTf(clone(esCfg())); S.esOral = { qs: esOralPerguntas(t), i: 0, s: 120, notas: [], obs: [], tempos: [], fim: false }; render(); esOralTique(); var e = document.querySelector('.es-or'); if (e && e.scrollIntoView) e.scrollIntoView({ block: 'start' }); };
+A['es-or-n'] = function (el) { var O = S.esOral; if (!O) return; O.notas[O.i] = Number(el.dataset.i); document.querySelectorAll('.es-orn').forEach(function (b) { b.classList.toggle('on', Number(b.dataset.i) === O.notas[O.i]); }); };
+A['es-or-seg'] = function () { var O = S.esOral; if (!O) return; esOralGuardarAtual(); if (O.i + 1 >= O.qs.length) { esOralFim(); render(); return; } O.i++; O.s = 120; render(); esOralTique(); };
+A['es-or-fim'] = function () { esOralGuardarAtual(); esOralFim(); render(); };
+A['es-or-fechar'] = function () { S.esOral = null; render(); };
+var _esVTrab7 = esVTrab;
+esVTrab = function (c) {
+  var h = _esVTrab7(c); if (c.regime !== 'novo') return h;
+  var t = esTf(clone(c)), hist = t.orais || [];
+  var card = S.esOral ? esVOral() : '<section class="card es-or"><h2>Simular a discussão oral</h2><p class="es-sub" style="margin:0">Até dez perguntas sobre o seu tema, o plano, as fontes e um caso prático, com dois minutos para cada resposta. No fim, vê a sua autoavaliação.</p>' + (hist.length ? '<span class="es-sub">Últimas simulações: ' + hist.slice(-3).reverse().map(function (x) { return esc(dataCurta(x.data)) + (x.med ? ' (' + String(x.med).replace('.', ',') + ' em 5)' : ''); }).join(' · ') + '</span>' : '') + '<button class="btn wine" data-a="es-or-ini"' + (t.tema ? '' : ' disabled title="Indique primeiro o tema"') + '>Começar a simulação</button>' + (t.tema ? '' : '<span class="es-sub">Indique primeiro o tema do trabalho.</span>') + '</section>';
+  return h.replace('<div class="es-grid">', card + '<div class="es-grid">');
+};
+// retomar o cronómetro depois de cada desenho
+var _renderEsOral = render;
+render = function () { var r = _renderEsOral.apply(this, arguments); if (S.esOral && !S.esOral.fim && $('#es-or-t')) { esOralPintar(); if (!_esOralT) esOralTique(); } return r; };
+
+/* ===== Resumo para o patrono ===== */
+function esResumoTxt() {
+  var c = esCfg(), l = esDils(), n = esConta(l), fim = esFim(c), hoje = esHoje(), um = ymd(somaDias(new Date(), -31));
+  var rec = l.filter(function (x) { return x.data >= um; }), pz = esPrazos().filter(function (p) { return !p.feito && p.multa[2] >= hoje; }), ofs = Store.all('estag_of').filter(function (x) { return x.estado !== 'concl'; }), t = c.trab || {};
+  var L = ['RESUMO DO ESTÁGIO · ' + dataCurta(hoje), '', 'Advogado estagiário: ' + (c.nome || '[nome]') + (c.cedula ? ' · cédula n.º ' + c.cedula : ''), 'Patrono: ' + (c.patrono || '[patrono]') + (c.centro ? ' · Centro de estágio: ' + c.centro : ''), 'Inscrição: ' + (c.inscricao ? dataCurta(c.inscricao) : '—') + (fim ? ' · data-limite: ' + dataCurta(ymd(fim)) + ' (' + Math.max(0, diasAte(ymd(fim))) + ' dias)' : ''), '',
+    'OBRIGAÇÕES', 'Intervenções orais: ' + n.oral + (c.min.oral ? ' de ' + c.min.oral : ''), 'Intervenções escritas: ' + n.escrita + (c.min.escrita ? ' de ' + c.min.escrita : ''), 'Diligências assistidas: ' + n.assist, 'Sessões de formação: ' + n.formacao + (c.min.formacao ? ' de ' + c.min.formacao : ''),
+    'Trabalho final: ' + (t.tema || 'tema por escolher') + ' · ' + (ES_EST.filter(function (x) { return x[0] === t.estado; })[0] || ES_EST[0])[1].toLowerCase(), 'Relatório do estagiário: ' + (ES_EST.filter(function (x) { return x[0] === c.rel.estado; })[0] || ES_EST[0])[1].toLowerCase(), 'Relatório do patrono: ' + (ES_PAT.filter(function (x) { return x[0] === c.relPat.estado; })[0] || ES_PAT[0])[1].toLowerCase(), ''];
+  L.push('ÚLTIMOS 30 DIAS (' + rec.length + ')'); if (rec.length) rec.forEach(function (x) { L.push('— ' + dataCurta(x.data) + ' · ' + (ES_TIPOS.filter(function (k) { return k[0] === x.tipo; })[0] || ['', ''])[1] + ': ' + x.titulo + (x.onde ? ' (' + x.onde + ')' : '')); }); else L.push('— sem registos');
+  L.push('', 'PRAZOS EM CURSO (' + pz.length + ')'); if (pz.length) pz.forEach(function (p) { L.push('— ' + p.ato + (p.ref ? ' · ' + p.ref : '') + ': termo ' + dataCurta(p.termo)); }); else L.push('— nenhum');
+  L.push('', 'OFICIOSAS EM CURSO (' + ofs.length + ')'); if (ofs.length) ofs.forEach(function (x) { L.push('— ' + x.ref + (x.prox ? ': ' + (x.proxTit || 'diligência') + ' a ' + dataCurta(x.prox) : '')); }); else L.push('— nenhuma');
+  if ((S.esRsNota || '').trim()) L.push('', 'QUESTÕES PARA O PATRONO', S.esRsNota.trim());
+  L.push('', 'Resumo gerado no LEXDESK. Sem nomes de clientes nem números completos de processo.');
+  return L.join('\n');
+}
+A['es-rs'] = function () { openModal('Resumo para o patrono', '<p class="es-sub" style="margin:0">Um resumo do estado do estágio para enviar ao patrono. Usa apenas referências internas, sem nomes de clientes.</p><label class="f">Questões para discutir com o patrono (opcional)<textarea class="in" id="es-rs-n" rows="3" maxlength="800">' + esc(S.esRsNota || '') + '</textarea></label><div class="doc es-rsp" id="es-rs-p">' + esc(esResumoTxt()) + '</div>', '<button class="btn" data-a="close">Fechar</button><button class="btn" data-a="es-rs-word">Word</button><button class="btn wine" data-a="es-rs-cp">Copiar para e-mail</button>'); };
+document.addEventListener('input', function (e) { if (e.target && e.target.id === 'es-rs-n') { S.esRsNota = e.target.value; var p = $('#es-rs-p'); if (p) p.textContent = esResumoTxt(); } });
+A['es-rs-cp'] = function () { copiar(esResumoTxt()); };
+A['es-rs-word'] = function () { m4Descarregar(docx(esResumoTxt()), 'resumo-do-estagio-' + esHoje() + '.docx'); toast('Resumo descarregado em Word.'); };
+var _esVPainel7 = esVPainel;
+esVPainel = function (c) { return _esVPainel7(c).replace('<section class="card es-rg">', '<section class="card es-rsc"><h2>Partilhar com o patrono</h2><p class="es-sub" style="margin:0">Resumo das obrigações, do último mês, dos prazos e das oficiosas, pronto a copiar para e-mail ou a descarregar.</p><button class="btn sm wine" data-a="es-rs">Preparar o resumo</button></section><section class="card es-rg">'); };
+
+/* ===== Estatísticas ===== */
+function esVStats(c) {
+  var l = esDils(), n = esConta(l), pz = esPrazos().filter(function (p) { return p.feito && p.quando !== 'nao'; }), st = esDeontR(), nd = Object.keys(st.r).length, ok = ES_DEONT.filter(function (k) { return st.r[k.id] === k.c; }).length;
+  if (!l.length && !pz.length && !nd) return '<section class="card"><div class="empty"><span>As estatísticas aparecem quando registar diligências no caderno, concluir prazos ou resolver casos de deontologia.</span><button class="btn wine" data-a="es-nova">Registar uma diligência</button></div></section>';
+  var meses = [], d0 = new Date(); d0.setDate(1);
+  for (var i = 11; i >= 0; i--) { var d = new Date(d0.getFullYear(), d0.getMonth() - i, 1); meses.push({ k: ymd(d).slice(0, 7), r: ES_MES[d.getMonth()].replace('.', ''), c: { oral: 0, escrita: 0, assist: 0, formacao: 0 } }); }
+  l.forEach(function (x) { var m = meses.filter(function (m) { return m.k === (x.data || '').slice(0, 7); })[0]; if (m && m.c[x.tipo] != null) m.c[x.tipo]++; });
+  var ini = c.inscricao ? c.inscricao.slice(0, 7) : '', vis = meses.filter(function (m) { return !ini || m.k >= ini; }); if (!vis.length) vis = meses.slice(-6);
+  var max = Math.max(1, Math.max.apply(null, vis.map(function (m) { return m.c.oral + m.c.escrita + m.c.assist + m.c.formacao; })));
+  var cor = { oral: 'navy', escrita: 'wine', assist: 'gray', formacao: 'gold' };
+  var h = '<section class="es-kp es-kp4"><div><span>Diligências registadas</span><b>' + l.length + '</b></div><div><span>Com o patrono presente</span><b>' + (l.length ? Math.round(100 * l.filter(function (x) { return x.patrono !== false; }).length / l.length) : 0) + '%</b></div><div><span>Prazos cumpridos sem multa</span><b>' + (pz.length ? Math.round(100 * pz.filter(function (p) { return p.quando === 'prazo'; }).length / pz.length) + '%' : '—') + '</b></div><div><span>Casos de deontologia certos</span><b>' + (nd ? ok + ' <small>de ' + nd + '</small>' : '—') + '</b></div></section>';
+  h += '<section class="card"><div class="es-sech"><h2>Atividade por mês</h2><span class="es-leg">' + ES_TIPOS.map(function (t) { return '<i class="' + cor[t[0]] + '"></i>' + esc(t[1].replace('Intervenção ', '').replace(/^./, function (x) { return x.toUpperCase(); })); }).join('') + '</span></div><div class="es-bars" role="img" aria-label="Diligências por mês">' + vis.map(function (m) { var tot = m.c.oral + m.c.escrita + m.c.assist + m.c.formacao; return '<div class="es-bc" title="' + esc(m.r) + ': ' + tot + '"><span class="es-bn">' + (tot || '') + '</span><div class="es-bs" style="height:' + Math.round(150 * tot / max) + 'px">' + ['formacao', 'assist', 'escrita', 'oral'].map(function (k) { return m.c[k] ? '<i class="' + cor[k] + '" style="flex:' + m.c[k] + '"></i>' : ''; }).join('') + '</div><span class="es-bl">' + esc(m.r) + '</span></div>'; }).join('') + '</div></section>';
+  var porEnt = {}; l.forEach(function (x) { var e = (x.onde || '').split('·')[0].trim(); if (e) porEnt[e] = (porEnt[e] || 0) + 1; });
+  var ents = Object.keys(porEnt).sort(function (a, b) { return porEnt[b] - porEnt[a]; }).slice(0, 6), mx = ents.length ? porEnt[ents[0]] : 1;
+  var obr = [['oral', 'Intervenções orais'], ['escrita', 'Intervenções escritas'], ['formacao', 'Sessões de formação']].filter(function (k) { return Number(c.min[k[0]]) > 0; });
+  h += '<div class="es-mel"><section class="card"><h2>Por tribunal ou entidade</h2>' + (ents.length ? ents.map(function (e) { return '<div class="es-hb"><span>' + esc(e) + '</span><div><i style="width:' + Math.round(100 * porEnt[e] / mx) + '%"></i></div><b>' + porEnt[e] + '</b></div>'; }).join('') : '<p class="es-sub">Preencha o campo «Tribunal ou entidade» no caderno.</p>') + '</section>' +
+    '<section class="card"><h2>Mínimos do estágio</h2>' + (obr.length ? obr.map(function (k) { var m = Number(c.min[k[0]]), v = n[k[0]]; return '<div class="es-hb"><span>' + k[1] + '</span><div><i class="' + (v >= m ? 'ok' : '') + '" style="width:' + Math.min(100, Math.round(100 * v / m)) + '%"></i></div><b>' + v + '/' + m + '</b></div>'; }).join('') : '<p class="es-sub">Defina os mínimos em «Configurar».</p>') + '</section></div>';
+  return h + '<p class="es-sub">Útil para o relatório final e para a conversa com o patrono. Os dados ficam só na sua conta.</p>';
+}
 
 /* ===== LEXDESK — «O meu perfil»: perfil público, fase e percurso académico num só formulário ===== */
 var PU_FASES = [['lic', 'Estudante de licenciatura'], ['licd', 'Licenciado/a'], ['mest', 'Mestrado ou doutoramento'], ['estag', 'Advogado/a estagiário/a'], ['advogado', 'Advogado/a'], ['profissional', 'Profissional do Direito'], ['doc', 'Docente'], ['outro', 'Outro']];
@@ -11262,7 +11457,7 @@ function bv3Comunidade() {
     cards += '<button class="bv3-ev bv3-rr" data-a="bv3-meet"><span class="bv3-ev-d"><small>' + esc(d.toLocaleDateString('pt-PT', { weekday: 'short' }).replace('.', '').slice(0, 3)) + '</small><b>' + d.getDate() + '</b><small>' + esc(d.toLocaleDateString('pt-PT', { month: 'short' }).replace('.', '').slice(0, 3)) + '</small></span><span class="bv3-ev-t"><span class="bv3-ev-k">◆ ' + esc(o.cidade || 'Agenda jurídica') + '</span><b>' + esc(o.titulo) + '</b><span>' + esc(o.organizador) + '</span></span></button>';
   });
   if (!cards) cards = '<div class="bv3-ev bv3-rr bv3-ev-s"><span class="bv3-ev-k">LexDesk Meet</span><b>Jantares, afterworks, padel e networking</b><span>Encontros organizados pelos membros, num mapa de Portugal.</span></div><div class="bv3-ev bv3-rr bv3-ev-s"><span class="bv3-ev-k">◆ Agenda jurídica</span><b>Conferências e eventos abertos</b><span>Da Ordem dos Advogados, das faculdades e de outras entidades.</span></div>';
-  cards += '<div class="bv3-ev bv3-rr bv3-ev-chat"><span class="bv3-ev-k">Chat da comunidade</span><b>Dúvidas por disciplina, respondidas por colegas</b><span>Estudantes, estagiários, docentes e profissionais no mesmo sítio.</span></div>';
+  cards += '<div class="bv3-ev bv3-rr bv3-ev-chat"><span class="bv3-ev-k">Chat da comunidade</span><b>Dúvidas por disciplina, respondidas por colegas</b><span>Estudantes e advogados estagiários no mesmo sítio.</span></div>';
   return '<section class="bv3-com"><div class="bv3-com-in"><div class="bv3-com-t bv3-rl"><span class="bv3-k">Comunidade LEXDESK</span><h2>O Direito também se faz com pessoas.</h2><p>Conheça estudantes de todo o país em jantares, afterworks e padel, vá em grupo às conferências da Ordem e das faculdades e tire dúvidas no chat com quem já passou pelo mesmo.</p>' +
     '<div class="bv3-acts"><button class="btn bv3-cta" data-a="bv3-meet">Ver encontros perto de mim</button><button class="btn bv3-gh" data-a="bv3-chat">Entrar no chat</button></div></div>' +
     '<div class="bv3-com-c">' + cards + '</div></div></section>';
@@ -11703,7 +11898,7 @@ var N2_PERFIL = {
     { id: 'prep', curto: 'Ordem', nome: 'Preparação', ic: 'target', cor: 'c3', lema: 'Deontologia e estágio na Ordem', v: ['ordem', 'casos', 'exames', 'guias', 'jurisprudencia', 'atualidade'] }],
   prof: [{ id: 'pratica', nome: 'Prática', ic: 'scale', cor: 'c1', lema: 'Processos, prazos e peças', v: ['prazos', 'agenda', 'minutas', 'calculadoras', 'workspaces'] },
     { id: 'consulta', nome: 'Consulta', ic: 'book', cor: 'c2', lema: 'Estar a par', v: ['atualidade', 'jurisprudencia', 'guias', 'glossario', 'mapas'] }],
-  doc: [{ id: 'ensino', nome: 'Ensino', ic: 'pen', cor: 'c1', lema: 'Preparar e dar aulas', v: ['docente', 'casos', 'exames', 'salas'] },
+  doc: [{ id: 'ensino', nome: 'Ensino', ic: 'pen', cor: 'c1', lema: 'Preparar e dar aulas', v: ['docente', 'casos', 'exames'] },
     { id: 'aprender', nome: 'Matéria', ic: 'book', cor: 'c2', lema: 'Guias e conceitos', v: ['guias', 'glossario', 'jurisprudencia', 'atualidade'] }]
 };
 function n2Grupos() {
@@ -14041,6 +14236,59 @@ var _openModal = openModal;
 openModal = function (t, b, a) { _openModal(t, b, a); fxEnhance(); };
 var _itemType = A['item-type'];
 A['item-type'] = function (el, ev) { _itemType(el, ev); fxEnhance(); };
+
+/* ---------- ACESSO: a Comunidade é exclusiva de estudantes e advogados estagiários ---------- */
+var COM_VIEWS = ['chat', 'mensagens', 'salas', 'connect', 'reputacao', 'meet', 'embaixadores'];
+function semComunidade() { var t = typeof tipoPerfil === 'function' ? tipoPerfil() : 'lic'; return t === 'doc' || t === 'prof'; }
+function comBloqueada(v) { return semComunidade() && COM_VIEWS.indexOf(v) >= 0; }
+
+// menus: sem o grupo «Comunidade» e sem atalhos para as suas vistas
+if (typeof n2Grupos === 'function') {
+  var _n2GruposAc = n2Grupos;
+  n2Grupos = function () {
+    var gs = _n2GruposAc.apply(this, arguments); if (!semComunidade()) return gs;
+    return gs.filter(function (g) { return g.id !== 'comunidade'; }).map(function (g) {
+      if (!g.itens) return g; var c = {}; for (var k in g) c[k] = g[k];
+      c.itens = g.itens.filter(function (x) { return COM_VIEWS.indexOf(x[0]) < 0; }); return c;
+    }).filter(function (g) { return g.direto || (g.itens && g.itens.length); });
+  };
+}
+// botão flutuante das mensagens
+if (typeof fabPintar === 'function') {
+  var _fabPintarAc = fabPintar;
+  fabPintar = function () {
+    var b = document.getElementById('lx-fab');
+    if (semComunidade()) { if (b) b.hidden = true; return; }
+    if (b) b.hidden = false; return _fabPintarAc.apply(this, arguments);
+  };
+}
+// navegação: quem tenta abrir uma vista da comunidade volta ao Início
+var _goAc = go;
+go = function (v) {
+  if (comBloqueada(v)) { toast('A Comunidade é exclusiva de estudantes e advogados estagiários.'); return _goAc.call(this, 'painel'); }
+  return _goAc.apply(this, arguments);
+};
+var _renderAc = render;
+render = function () {
+  if (comBloqueada(S.view)) {
+    S.view = 'painel';
+    try { if (location.hash && location.hash !== '#painel') history.replaceState(null, '', '#painel'); } catch (e) { }
+    if (!S.comAviso) { S.comAviso = 1; setTimeout(function () { toast('A Comunidade é exclusiva de estudantes e advogados estagiários.'); }, 300); }
+  }
+  var r = _renderAc.apply(this, arguments);
+  if (semComunidade()) {
+    // retira atalhos que tenham ficado noutras páginas (Início, painéis, rodapé)
+    [].forEach.call(document.querySelectorAll('#main [data-go], #side [data-go], .modal [data-go]'), function (el) {
+      if (COM_VIEWS.indexOf(el.getAttribute('data-go')) < 0) return;
+      var alvo = el.closest('.qa, .li, li, .tn-i, .n2-i') || el; alvo.remove();
+    });
+    [].forEach.call(document.querySelectorAll('.seq-rk'), function (el) { el.remove(); });
+    var b = document.getElementById('lx-fab'); if (b) b.hidden = true;
+  }
+  return r;
+};
+// a pergunta do dia tem ranking entre membros: fica reservada a quem tem Comunidade
+if (typeof vPD === 'function') { var _vPDAc = vPD; vPD = function () { return semComunidade() ? '' : _vPDAc.apply(this, arguments); }; }
 
 /* ---------- arranque ---------- */
 Store.loadLocal();
