@@ -3178,6 +3178,42 @@ html.dark .es-tfr li.al,html.dark .es-kpal{background:rgba(245,194,107,.1)!impor
 .es-bk{gap:8px}
 .es-bkal{border-color:#F5C26B;background:#FFF8E6;gap:8px}.es-bkal p{margin:0;font-size:14px}
 html.dark .es-bkal{background:rgba(245,194,107,.08)}
+/* ---- Estágio: competência, oral, resumo, estatísticas ---- */
+.es-cp1,.es-cp2,.es-cp3{gap:10px;margin-bottom:14px}
+.es-cpg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.es-cpb{border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.es-cpb.ok{background:#EAF7EF;border-color:#BFE6CF}
+.es-cpb ul,.es-cpl{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:14.5px}
+.es-cpr{border-radius:14px;padding:12px 14px;margin-top:6px}
+.es-cpr p{margin:4px 0 0;font-size:14.5px}
+.es-cpr.ok{background:#EAF7EF;color:#14532D}.es-cpr.no{background:#FFF8E6;color:#7A4B00}
+.es-or{gap:12px;margin-bottom:14px;border-color:var(--wine)}
+.es-ort{font:800 24px var(--sans);color:var(--wine);font-variant-numeric:tabular-nums}
+.es-ort.al{color:#D64545}
+.es-orq{margin:0;font-size:18px;font-weight:700;line-height:1.45}
+.es-orn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line2);background:#fff;font:700 15px var(--sans);cursor:pointer;color:inherit}
+.es-orn.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.es-orl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.es-orl li b{display:block}.es-orl p{margin:2px 0 0;font-size:14px}
+.es-rsc{gap:8px}
+.es-rsp{max-height:40vh;overflow:auto;white-space:pre-wrap;font-size:13.5px}
+.es-kp4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.es-leg{display:flex;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);align-items:center}
+.es-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.es-leg i.navy,.es-bs i.navy{background:#1F3050}.es-leg i.wine,.es-bs i.wine{background:#802030}.es-leg i.gray,.es-bs i.gray{background:#A0A6B8}.es-leg i.gold,.es-bs i.gold{background:#E0A93B}
+.es-bars{display:flex;align-items:flex-end;gap:8px;height:200px;padding-top:10px;overflow-x:auto}
+.es-bc{flex:1 0 34px;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
+.es-bs{width:100%;max-width:44px;display:flex;flex-direction:column;border-radius:6px 6px 0 0;overflow:hidden;min-height:0}
+.es-bs i{display:block;width:100%}
+.es-bn{font-size:12px;font-weight:700}.es-bl{font-size:12px;color:var(--muted)}
+.es-hb{display:grid;grid-template-columns:minmax(0,1.2fr) 2fr auto;gap:10px;align-items:center;font-size:14px;padding:4px 0}
+.es-hb>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.es-hb>div{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.es-hb i{display:block;height:100%;background:#1F3050;border-radius:99px}.es-hb i.ok{background:#2E9E62}
+html.dark .es-cpb.ok,html.dark .es-cpr.ok{background:rgba(46,158,98,.14);color:#9FE3BB}
+html.dark .es-cpr.no{background:rgba(245,194,107,.1);color:#F6D58F}
+html.dark .es-orn{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.15)}
+@media (max-width:760px){.es-cpg{grid-template-columns:1fr}.es-kp4{grid-template-columns:repeat(2,minmax(0,1fr))}.es-hb{grid-template-columns:minmax(0,1fr) 1.2fr auto}}
 
 </style>
 </head>
@@ -3190,11 +3226,11 @@ html.dark .es-bkal{background:rgba(245,194,107,.08)}
 <script src="supabase.js"></script>
 <script src="js/dados.b8819b18f8.js"></script>
 <script src="js/minutas.e0a44a43d0.js"></script>
-<script src="js/app.c5c7d06d4b.js"></script>
+<script src="js/app.a4faa57660.js"></script>
 <script>/* A matéria explicada (o maior bloco) carrega depois de o site aparecer */(function(){var s=document.createElement("script");s.src="js/guias.98845265b3.js";s.async=true;s.onerror=function(){setTimeout(function(){var t=document.createElement("script");t.src="js/guias.98845265b3.js";t.async=true;document.body.appendChild(t);},3000)};document.body.appendChild(s);})();</script>
 <script>
 /* Atualização automática: garante que se vê sempre a versão mais recente (o GitHub Pages guarda cópias em cache) */
-(function(){var B='05c622b4d266';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
+(function(){var B='4f18a867a761';window.__LXV=B;function ver(){if(!window.fetch)return;fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.v||j.v===B)return;var k='lx_upd_'+j.v;try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}var a=document.activeElement;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)&&a.value)return;fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()},function(){location.reload()})}).catch(function(){})}ver();document.addEventListener('visibilitychange',function(){if(!document.hidden)ver()});setInterval(ver,600000)})();
 </script>
 </body>
 </html>
