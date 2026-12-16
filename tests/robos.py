@@ -340,10 +340,10 @@ async def estudante(b):
                 break
             await pg.locator('[data-a="fc-virar"]').first.click()
             await pg.wait_for_timeout(120)
-            if await pg.locator('[data-a="fc-nota"]').count():
-                await pg.locator('[data-a="fc-nota"]').last.click()
-                await pg.wait_for_timeout(120)
+            if await pg.locator('.fcx-card.vir').count():
                 feito['estudante'] += 1
+            await pg.keyboard.press('ArrowRight')
+            await pg.wait_for_timeout(150)
     for e in tirar_erros(pg):
         problema('estudante', 'flashcards', 'erro de JavaScript', e)
     # casos práticos
