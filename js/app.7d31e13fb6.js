@@ -7669,6 +7669,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-juris10', data: '2026-12-16', tit: 'Jurisprudência em Direito Bancário e Contratos em Especial', txt: 'Os 11 guias de Direito Bancário e Segurador (cessão de créditos bancários, intermediação financeira, contas solidárias, revogação do cheque, juros, crédito à habitação, locação financeira, garantia autónoma, declaração do risco, regresso da seguradora, seguro-caução) e os 11 de Contratos em Especial (risco e reserva de propriedade, negócio consigo mesmo, venda a prestações, venda de bens alheios, coisa defeituosa, empreitada, mútuo nulo, mandato sem representação, comodato, doação e oposição à renovação do arrendamento) passam a ter acórdãos verificados.' },
+  { id: 'n-juris9', data: '2026-12-16', tit: 'Jurisprudência em Direito Constitucional e Direito Fiscal', txt: 'Os 12 guias de Direito Constitucional passam a ter acórdãos do Tribunal Constitucional (igualdade e cortes de subsídios, morte medicamente assistida, metadados, mínimo de existência condigna, reserva da Assembleia, omissão, primado do direito da União, referendo) e os 12 de Direito Fiscal acórdãos do STA (taxa e imposto, reversão, audição prévia, juros indemnizatórios, manifestações de fortuna, revisão do ato tributário, impugnação, arbitragem e oposição à execução).' },
+  { id: 'n-juris8', data: '2026-12-16', tit: 'Jurisprudência em Introdução ao Estudo do Direito e Registos e Notariado', txt: 'Os 14 guias de Introdução ao Estudo do Direito e os 14 de Registos e Notariado passam a ter acórdãos verificados: boa-fé, segurança jurídica, equidade, revogação da lei especial, interpretação, ação direta, prescrição e caducidade, presunções, direito de resistência, leis interpretativas; fé pública, força probatória da escritura, presunção registal, testemunhas instrumentárias, habilitação, justificação notarial, testamento cerrado, procuração irrevogável, venda a filhos, doação, partilha e terceiros para efeitos de registo.' },
   { id: 'n-juris7', data: '2026-12-16', tit: 'Jurisprudência em Direito Internacional Privado e Processo Executivo', txt: 'Os 19 guias de Direito Internacional Privado e os 14 de Processo Executivo passam a ter acórdãos verificados: forma do testamento e reenvio, qualificação, direito estrangeiro, Roma I e Roma II, competência internacional, revisão de sentenças, contrato de trabalho plurilocalizado, Regulamento das Sucessões; proporcionalidade da penhora, título executivo, exigibilidade, incompetência territorial, penhora de bens comuns, salário mínimo, embargos de terceiro e direito de retenção.' },
   { id: 'n-juris6', data: '2026-12-16', tit: 'Jurisprudência em Teoria Geral do Direito Civil e Direito Administrativo', txt: 'Os 19 guias de Teoria Geral e os 17 de Direito Administrativo passam a ter acórdãos verificados: nascituro, partes integrantes, declaração tácita, simulação, efeitos da nulidade, representação sem poderes, prescrição, inalegabilidade formal, direito à imagem, maior acompanhado, cláusulas contratuais gerais, erro, usura, cláusula penal; audiência prévia, fundamentação, nulidade do ato, discricionariedade, delegação de poderes, competência dos tribunais administrativos, contratos administrativos e indemnização pelo sacrifício.' },
   { id: 'n-juris5', data: '2026-12-15', tit: 'Jurisprudência em Direitos Reais e Direito Comercial', txt: 'Os 16 guias de Direitos Reais e os 19 de Direito Comercial passam a ter acórdãos verificados: posse e usucapião, inversão do título, preferência do comproprietário, servidões, relações de vizinhança, registo e terceiros, reserva de propriedade, reivindicação, propriedade horizontal, direito de retenção; atos de comércio, livranças em branco, desconsideração da personalidade, vinculação pelos gerentes, deliberações abusivas, exclusão de sócio, lucros, insolvência culposa, firma e trespasse.' },
@@ -13876,6 +13879,240 @@ if (window.LX_GUIAS_OK) window.lxGuiasProntas();
    As sínteses são do LEXDESK; a referência é sempre o texto integral do acórdão. */
 var JT_DGSI = 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/';
 var JURIS_TEMAS = {
+  banc: {
+    sist: [
+      ['STJ', '7740/24.7T8LRS-A.L1.S1', '2026-09-17', 'Nuno Pinto Oliveira', 'A cessão de créditos é proibida quando a mudança de credor altera o conteúdo da relação: cedido o crédito de um mútuo a uma entidade que não é instituição de crédito e não pode exercer atividade bancária (art. 8.º do RGICSF), o devedor ficou impedido de utilizar o capital ainda por disponibilizar, pelo que a cessão é inválida.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/3d07cbd76eddf8c380258e7a003aebd0?OpenDocument']
+    ],
+    mercados: [
+      ['TRL', '10226/24.6T8LRS.L1-6', '2026-07-09', 'Carlos Marques', 'Na linha do AUJ n.º 8/2022, cabe ao investidor, mesmo não qualificado, provar a violação dos deveres de informação do intermediário financeiro e o nexo causal com o dano; este afere-se caso a caso, considerando o perfil do investidor e se, bem informado, não teria investido.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/cff4ba019f27ff2680258e3400372367?OpenDocument']
+    ],
+    conta: [
+      ['STJ', '4482/20.6T8LSB.L1.S1', '2022-05-24', 'António Barateiro Martins', 'Na conta coletiva solidária, qualquer titular pode movimentar sozinho os fundos perante o banco, mas esse direito não determina a propriedade do dinheiro, que se presume igual entre os titulares (art. 516.º do CC); o herdeiro que reclama a totalidade tem de ilidir essa presunção.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/4037d5cb89e5cdee8025884d00378aee?OpenDocument']
+    ],
+    cheque: [
+      ['TRP', '197/11.4TBAMT.P2', '2013-11-12', 'Vieira e Cunha', 'Mantém-se a doutrina do AUJ n.º 4/2008: o banco sacado que recusa pagar um cheque apresentado no prazo do art. 29.º da LUCh, com fundamento em revogação do sacador, viola o art. 32.º e responde por perdas e danos perante o portador legítimo.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/3285671dfa695cbc80257c6300363230?OpenDocument']
+    ],
+    credito: [
+      ['TRL', '2383/19.0T8LSB.L1-2', '2024-05-09', 'Rute Sobral', 'Numa dívida de cartão de crédito, a integração do cliente no PERSI pode provar-se pela conduta e comunicações das partes; e as taxas de juro das operações ativas bancárias, liberalizadas desde 1993, não estão sujeitas aos limites da usura dos arts. 559.º-A e 1146.º do CC.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/ffbf51945a56fdda80258b1e00517d46?OpenDocument']
+    ],
+    habit: [
+      ['STJ', '5920/22.9T8MAI-A.P1.S1', '2024-10-29', 'Fátima Gomes', 'No crédito à habitação sujeito ao DL n.º 74-A/2017, é nula a cessão do crédito a entidade que não seja instituição de crédito enquanto o consumidor ainda puder exercer o direito à retoma do contrato (art. 28.º), porque o cessionário não o pode assegurar.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/93ff823ddf52ac2980258bc5005c70c4?OpenDocument']
+    ],
+    financ: [
+      ['TRL', '5016/22.3T8ALM-A.L1-2', '2025-04-10', 'João Paulo Raposo', 'Na locação financeira imobiliária, não é manifestamente excessiva a cláusula penal que, além da restituição do imóvel, impõe uma sobretaxa de juro de 20% sobre as obrigações vencidas.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/987e9c708ef6a9ea80258c7b0047e3a7?OpenDocument']
+    ],
+    garant: [
+      ['TRL', '5007/21.1T8FNC-A.L1-7', '2022-10-11', 'Luís Filipe Pires de Sousa', 'Na garantia bancária à primeira solicitação, o banco pode recusar pagar perante fraude ou abuso patentes do beneficiário, mas não tem o ónus de investigar se tais factos existem: perante o pedido do beneficiário, cabe-lhe apenas avisar o ordenante.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/61169492c4c101a1802588df003c152d?OpenDocument']
+    ],
+    seguro: [
+      ['TRC', '3576/18.2T8CBR.C2', '2024-04-23', 'Vítor Amaral', 'Cabe ao segurador provar a omissão dolosa na declaração inicial do risco; provado que a pessoa segura ocultou uma doença cardíaca e que, conhecendo-a, a seguradora não teria contratado, o contrato é anulável (art. 25.º do RJCS).', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/aeb54aa1318c9a2080258b1d0047842d?OpenDocument']
+    ],
+    auto: [
+      ['TRE', '1554/23.9T8EVR.E1', '2025-09-18', 'Ana Margarida Leite', 'Para que a seguradora possa exercer o regresso contra o condutor (DL n.º 291/2007, art. 27.º, n.º 1, al. c)) basta provar que o condutor deu causa ao acidente e conduzia com taxa de alcoolemia superior à permitida; não é necessário demonstrar o nexo causal entre o álcool e o acidente.', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/33a59ed3c69e277a80258d18004791e0?OpenDocument']
+    ],
+    segfin: [
+      ['STJ', '02A3025', '2002-11-05', 'Lopes Pinto', 'A função do seguro-caução é indemnizar o beneficiário e não exonerar o tomador: reforça o crédito, sem excluir a responsabilidade do devedor, e a responsabilidade da seguradora mede-se pela dívida do tomador perante o beneficiário.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/ab1a1d9b27c042bc80256c8a002f1622?OpenDocument']
+    ],
+  },
+  ce: {
+    cv: [
+      ['TRP', '366/17.3T8STS.P1', '2022-09-26', 'Carlos Gil', 'Na venda com reserva de propriedade, entregue a coisa ao comprador, o risco do seu perecimento corre por conta deste (art. 796.º do CC); o seguro de danos próprios feito pelo comprador é seguro por conta própria.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/0a8dfa00357a1198802588ee0057bfd3?OpenDocument']
+    ],
+    proib: [
+      ['STJ', '878/15.3T8VRL.G2.S1', '2018-03-01', 'António Piçarra', 'O negócio do representante consigo mesmo é, em regra, anulável (art. 261.º, n.º 1, do CC), mas não o é quando o representado consentiu especificamente nesse tipo de negócio, como sucedia com a procuração que o autorizava a vender a si próprio.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/93ad464999ff673c80258243005c94c6?OpenDocument']
+    ],
+    modal: [
+      ['TRL', '2979/10.5TBFUN.L1-8', '2010-09-16', 'Luís Correia de Mendonça', 'Na venda a prestações com reserva de propriedade, o art. 934.º do CC só impede a resolução e a perda do benefício do prazo quando esteja em falta só uma prestação de valor até um oitavo do preço; estando mais de uma em atraso, foi decretada a apreensão do veículo.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/ef885204d507b49a802577bc005403ea?OpenDocument']
+    ],
+    alheios: [
+      ['STJ', '346/22.7T8GMR.G1.S1', '2024-05-28', 'Fernando Baptista', 'Perante o verdadeiro titular, a venda de coisa alheia é ineficaz; entre as partes, a nulidade do art. 892.º do CC é atípica, pois o vendedor não a pode opor ao comprador de boa-fé; já a promessa de venda de bem alheio é válida.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/b94650a66f3acb3580258b2b00555281?OpenDocument']
+    ],
+    defeit: [
+      ['TRL', '1500/12.5TBSCR.L2-1', '2024-10-01', 'Pedro Brighton', 'Na venda de imóvel defeituoso, a denúncia faz-se até um ano após o conhecimento do defeito e até cinco anos após a entrega (art. 916.º, n.º 3, do CC); a ação caduca seis meses após a denúncia (art. 917.º), aplicado por analogia ao pedido de reparação.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/bfb42be3cf4fe90180258bb00055f218?OpenDocument']
+    ],
+    empr: [
+      ['TRC', '3077/18.9T8CBR.C1', '2025-05-13', 'Hugo Meireles', 'Os direitos do dono da obra defeituosa (arts. 1221.º e 1222.º do CC) exercem-se pela ordem legal e não alternativamente; mas, em urgência manifesta ou recusa perentória do empreiteiro, o dono pode eliminar os defeitos por si ou por terceiro e exigir o custo.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/a830dd3d111695c380258c990053683a?OpenDocument']
+    ],
+    mutuo: [
+      ['TRP', '942/14.6T2AVR.P1', '2021-07-13', 'Carlos Querido', 'Declarado nulo o mútuo por falta de forma, os mutuários têm de restituir tudo o que receberam (art. 289.º, n.º 1, do CC); essa obrigação não se estende aos fiadores, porque só restitui quem recebeu.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/88ad63e5ac48b6dd8025872f005588ab?OpenDocument']
+    ],
+    mandato: [
+      ['TRP', '9240855', '1992-11-03', 'Cardoso Lopes', 'O mandato sem representação tem eficácia apenas obrigacional: o mandatário que adquire em nome próprio fica obrigado a transferir o direito para o mandante (art. 1181.º do CC), e o herdeiro deste não pode reivindicar o prédio, só exigir essa transferência.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/137324ce97ed55a98025686b006656f6?OpenDocument']
+    ],
+    depcom: [
+      ['STJ', '3233/18.0T8FAR.E1.S1', '2020-11-26', 'Maria da Graça Trigo', 'O comodato de um imóvel para habitação sem uso temporalmente delimitado é de duração indeterminada e cessa a todo o tempo, por exigência do comodante (art. 1137.º, n.º 2, do CC).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/1101bfc8cfe13908802586400068a746?OpenDocument']
+    ],
+    doacao: [
+      ['STJ', '865/13.6TBDL.L1.S1', '2016-06-16', 'Tomé Gomes', 'Na doação verbal de dinheiro, se a doadora transforma a sua conta singular em conta solidária com a donatária e aí deposita os valores, esses atos, acompanhados do espírito de liberalidade, valem como entrega simbólica para efeitos do art. 947.º, n.º 2, do CC.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/4dab2371734f22fa80257fd5003039eb?OpenDocument']
+    ],
+    arrend: [
+      ['TRP', '1504/24.5T8VLG.P1', '2025-10-27', 'Filipe César Osório', 'A oposição à renovação do arrendamento habitacional com prazo certo, feita pelo senhorio com a antecedência legal (art. 1097.º do CC), é um direito potestativo que não depende de motivo; a idade superior a 65 anos dos inquilinos não a impede.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/280022cc6482a13880258d3e0035bc5f?OpenDocument']
+    ],
+  },
+  con: {
+    princ: [
+      ['TC', '40/12 (Ac. 353/2012)', '2012-07-05', 'João Cura Mariano', 'Declarou inconstitucionais, com força obrigatória geral, as normas do Orçamento de 2012 que suspendiam os subsídios de férias e de Natal dos trabalhadores públicos e pensionistas, por violação da igualdade na repartição dos encargos públicos (art. 13.º da CRP), mas restringiu os efeitos para não abranger 2012 (art. 282.º, n.º 4).', 'https://www.tribunalconstitucional.pt/tc/acordaos/20120353.html']
+    ],
+    dir: [
+      ['TC', '173/2021 (Ac. 123/2021)', '2021-03-15', 'Pedro Machete', 'A Constituição não impede, de forma absoluta, que o legislador regule a antecipação da morte medicamente assistida; mas a norma que a permitia com base em «lesão definitiva de gravidade extrema de acordo com o consenso científico» era demasiado indeterminada, pelo que o Tribunal se pronunciou pela sua inconstitucionalidade.', 'https://www.tribunalconstitucional.pt/tc/acordaos/20210123.html']
+    ],
+    org: [
+      ['TC', '532/97 (Ac. 709/97)', '1997-12-10', 'Bravo Serra', 'A pedido do Presidente da República, em fiscalização preventiva, o Tribunal pronunciou-se pela inconstitucionalidade de normas da lei de criação das regiões administrativas, por violação dos arts. 255.º e 256.º da CRP, ilustrando o papel do Presidente e do Tribunal no controlo dos decretos da Assembleia.', 'https://www.tribunalconstitucional.pt/tc/acordaos/19970709.html']
+    ],
+    leg: [
+      ['TC', '194/2021 (Ac. 477/2022)', '2022-07-05', 'José João Abrantes', 'Julgou inconstitucional a norma de um decreto do Governo que agravava penas sem autorização legislativa: definir crimes, penas e respetivos pressupostos pertence à reserva relativa da Assembleia da República (art. 165.º, n.º 1, al. c), da CRP).', 'https://www.tribunalconstitucional.pt/tc/acordaos/20220477.html']
+    ],
+    fisc: [
+      ['TC', '828/2019 (Ac. 268/2022)', '2022-04-19', 'Afonso Patrão', 'Em fiscalização abstrata sucessiva requerida pela Provedora de Justiça, declarou inconstitucionais, com força obrigatória geral, normas da lei sobre conservação de metadados das comunicações, por restrição desproporcionada da reserva da vida privada e da autodeterminação informativa (arts. 18.º, 26.º e 35.º da CRP).', 'https://www.tribunalconstitucional.pt/tc/acordaos/20220268.html']
+    ],
+    rev: [
+      ['TC', '409/12 (Ac. 86/2013)', '2013-02-05', 'Maria José Rangel de Mesquita', 'A autonomia das autarquias locais integra os limites materiais de revisão (art. 288.º, al. n), da CRP); ainda assim, o Tribunal não declarou inconstitucionais as normas da lei de reorganização das freguesias que lhe foram submetidas.', 'https://www.tribunalconstitucional.pt/tc/acordaos/20130086.html']
+    ],
+    teoria: [
+      ['TC', '298/87 (Ac. 182/89)', '1989-02-01', 'Mário de Brito', 'Verificou o incumprimento da Constituição por omissão da lei exigida pelo art. 35.º, n.º 4, necessária para tornar exequível a garantia do n.º 2 (dados pessoais): as normas constitucionais não exequíveis por si mesmas vinculam o legislador a concretizá-las.', 'https://www.tribunalconstitucional.pt/tc/acordaos/19890182.html']
+    ],
+    restr: [
+      ['TC', '504/2021 (Ac. 88/2022)', '2022-02-01', 'José António Teles Pereira', 'Julgou inconstitucional a norma de uma resolução do Conselho de Ministros que permitia privar administrativamente da liberdade um grupo indeterminado de pessoas durante 13 dias, sem controlo judicial: fora do estado de emergência, só lei da Assembleia (ou decreto-lei autorizado) pode restringir o direito à liberdade (arts. 27.º e 165.º, n.º 1, al. b)).', 'https://www.tribunalconstitucional.pt/tc/acordaos/20220088.html']
+    ],
+    social: [
+      ['TC', '768/02 (Ac. 509/2002)', '2002-12-19', 'Luís Nunes de Almeida', 'Pronunciou-se pela inconstitucionalidade da norma que excluía os jovens dos 18 aos 25 anos do rendimento social de inserção, por violar o direito a um mínimo de existência condigna, extraído da dignidade da pessoa humana e dos arts. 2.º e 63.º da CRP.', 'https://www.tribunalconstitucional.pt/tc/acordaos/20020509.html']
+    ],
+    sistgov: [
+      ['TC', '356/2021 (Ac. 545/2021)', '2021-07-14', 'Fernando Vaz Ventura', 'Apreciou alterações feitas pela Assembleia, em apreciação parlamentar de decretos-leis do Governo, à luz da norma-travão (art. 167.º, n.º 2, da CRP), que protege a execução orçamental do ano em curso; declarou inconstitucionalidades e restringiu os seus efeitos à data da publicação.', 'https://www.tribunalconstitucional.pt/tc/acordaos/20210545.html']
+    ],
+    intue: [
+      ['TC', '528/2017 (Ac. 422/2020)', '2020-07-15', 'José António Teles Pereira', 'O primado do direito da União (art. 8.º, n.º 4, da CRP) tem como limite os princípios fundamentais do Estado de direito democrático; o Tribunal Constitucional só sindica normas europeias quando esses princípios não tenham, na ordem da União, proteção materialmente equivalente, e por isso não conheceu do recurso.', 'https://www.tribunalconstitucional.pt/tc/acordaos/20200422.html']
+    ],
+    refer: [
+      ['TC', '756/98 (Ac. 531/98)', '1998-07-29', 'Maria Helena Brito', 'Em fiscalização preventiva obrigatória, considerou que a pergunta da proposta de referendo aprovada pela Assembleia não respeitava as exigências de objetividade, clareza e precisão do art. 115.º, n.º 6, da CRP, pelo que não teve por verificada a constitucionalidade e legalidade do referendo.', 'https://www.tribunalconstitucional.pt/tc/acordaos/19980531.html']
+    ],
+  },
+  fisc: {
+    princ: [
+      ['STA', '0300/22.9BEFUN', '2026-09-09', 'Jorge Cortês', 'A taxa de recursos hídricos pela rejeição de efluentes no mar é um tributo bilateral, assente num sinalagma (uso privativo da água e atividade administrativa de gestão e fiscalização), distinguindo-se do imposto.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/8df869ee479bf60080258e6e000ec4fc?OpenDocument']
+    ],
+    rel: [
+      ['STA', '040/07', '2007-04-11', 'António Calhau', 'Não há presunção legal de que quem é gerente de direito exerceu a gerência de facto; cabe à Fazenda Pública provar os pressupostos da responsabilidade subsidiária, e a falta dessa prova é valorada contra ela.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/e3b88034bbaa7424802572c1004a102f?OpenDocument']
+    ],
+    proc: [
+      ['STA', '0502/16.7BEAVR', '2025-07-02', 'Anabela Russo', 'O direito de audição (art. 60.º da LGT) aplica-se ao procedimento de inspeção, incluindo a prorrogação do prazo por complexidade; foi ilegal indeferir o pedido de prorrogação com fundamento na alegada falta de colaboração dos contribuintes.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/4fbaf081edad83b480258cc20037fcda?OpenDocument']
+    ],
+    cont: [
+      ['STA', '01498/15', '2016-04-13', 'Aragão Seia', 'Só se indefere liminarmente a oposição por erro na forma de processo quando a inadequação aos fundamentos típicos da oposição à execução fiscal seja total e evidente.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/50d232becb1a78f780257f9900505443?OpenDocument']
+    ],
+    imp: [
+      ['STA', '0116/07.2BECTB 01243/17', '2020-02-12', 'Francisco Rothes', 'A exclusão de tributação em IRS das mais-valias por reinvestimento em habitação própria e permanente abrange apenas o reinvestimento do produto da alienação, e não o dinheiro obtido por empréstimo bancário.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/cb6fed35f0040a6780258514004d0397?OpenDocument']
+    ],
+    garnimp: [
+      ['STA', '0410/12', '2012-05-30', 'Francisco Rothes', 'Anulada a liquidação por caducidade do direito de liquidar (notificação fora de prazo), não há erro imputável aos serviços sobre os pressupostos do ato, pelo que não são devidos juros indemnizatórios ao abrigo do art. 43.º, n.º 1, da LGT.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/efa02eac2d99b1a780257a17004629a6?OpenDocument']
+    ],
+    aval: [
+      ['STA', '0656/25.1BEVIS.SA1', '2026-03-04', 'Jorge Cortês', 'Na avaliação indireta por acréscimo patrimonial não justificado, cabe ao contribuinte provar que os fundos não são tributáveis (art. 89.º-A, n.º 3, da LGT), movimento a movimento; e a pendência de inquérito-crime sobre os mesmos factos alarga o prazo de caducidade (art. 45.º, n.º 5).', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/7aba380ed9b8f60d80258db50069585c?OpenDocument']
+    ],
+    recl: [
+      ['STA', '02683/14.5BELRS 0181/18', '2021-02-03', 'Joaquim Condesso', 'Nas autoliquidações, o termo inicial dos prazos conta-se da entrega da declaração, à semelhança do art. 131.º do CPPT para a reclamação graciosa necessária; o mesmo critério vale para o prazo de quatro anos do art. 78.º, n.º 1, da LGT.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/d4434f98bb9fff7080258674006de9f5?OpenDocument']
+    ],
+    rev: [
+      ['STA', '01183/12', '2013-03-13', 'Valente Torrão', 'A revisão por iniciativa da Administração com fundamento em erro imputável aos serviços só é possível no prazo de quatro anos após a liquidação, ou a todo o tempo se o tributo não tiver sido pago (art. 78.º, n.º 1, da LGT); um pedido relativo a um reembolso de IRC de 2005 foi extemporâneo.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/99f16e8cc06a9c8580257b43002e42e3?OpenDocument']
+    ],
+    impug: [
+      ['STA', '0571/12', '2012-11-28', 'Ascensão Lopes', 'Em cobrança coerciva, o prazo de impugnação conta-se da citação (art. 102.º, n.º 1, al. c), do CPPT) e não do termo do prazo de pagamento voluntário; trata-se de prazo substantivo de caducidade.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/a36a703b634970e580257acd003bac3d?OpenDocument']
+    ],
+    arb: [
+      ['STA', '09/24.9BALSB', '2026-04-29', 'Joaquim Condesso', 'O recurso para uniformização de jurisprudência de uma decisão arbitral do CAAD pressupõe oposição sobre a mesma questão fundamental de direito (art. 25.º, n.º 2, do RJAT); seguindo a decisão arbitral a jurisprudência mais recente do STA, não se conhece do mérito.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/9fe3323324d4115380258de9002e97ec?OpenDocument']
+    ],
+    exec: [
+      ['STA', '0281/15', '2015-12-16', 'Casimiro Gonçalves', 'Nos tributos cuja incidência assenta na posse ou propriedade de bens, é fundamento admissível da oposição à execução fiscal a ilegitimidade substantiva de quem, figurando no título, não era possuidor dos bens no período da dívida (art. 204.º, n.º 1, al. b), do CPPT).', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/e64177d4692575e180257f310051f120?OpenDocument']
+    ],
+  },
+  ied: {
+    noc: [
+      ['STJ', '17431/19.5T8LSB.L1.S1', '2021-11-04', 'Jorge Dias', 'A boa-fé exprime a relevância que a ordem jurídica dá às considerações éticas dominantes na sociedade e atravessa todo o Direito; mas não há abuso do direito (art. 334.º do CC) quando nada nos factos permitia criar a confiança de que o autor não cobraria os honorários.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/f35c9f1f4f425d5f80258783005bc0e2?OpenDocument']
+    ],
+    fins: [
+      ['TRE', '445/14.9T8STR-H.E1', '2020-01-30', 'Tomé de Carvalho', 'A norma de 2012 que torna os gerentes culpados solidariamente responsáveis perante os credores da insolvente não pode atingir créditos anteriores à sua vigência: a proteção da confiança e a segurança jurídica limitam a chamada retroatividade inautêntica.', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/3a64135334fdd71f8025850a00361389?OpenDocument']
+    ],
+    norma: [
+      ['TRP', '2879/22.6T8AGD.P1', '2023-05-18', 'Paulo Duarte Teixeira', 'A norma especial que conferia força executiva aos contratos de certas instituições de crédito (art. 9.º, n.º 4, do DL n.º 287/93) não pode aplicar-se a um banco na sua atual configuração sem violar o princípio da igualdade, pelo que a execução foi rejeitada.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/33c5e332cccb543a802589d40033e29c?OpenDocument']
+    ],
+    fontes: [
+      ['TRG', '2677/24.2T8GMR.G1', '2026-07-13', 'Fernando Barroso Cabanelas', 'Os tribunais só podem decidir segundo a equidade nos casos do art. 4.º do CC (lei que o permita, acordo das partes em relação disponível ou convenção prévia); fora disso, não se fixa por equidade a restituição por enriquecimento sem causa entre ex-unidos de facto.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/5a36c6d7b907bcb180258e48004b23a8?OpenDocument']
+    ],
+    vig: [
+      ['TRE', '109/23.2T9OLH.E1', '2023-10-24', 'João Carrola', 'O art. 89.º do RGCO, enquanto lei especial, mantém-se em vigor e não foi tacitamente revogado pela Lei n.º 27/2019: uma regra geral posterior não afasta a especial anterior sem vontade inequívoca nesse sentido (art. 7.º, n.º 3, do CC).', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/166dba8e277f7b1e80258a5f003107e9?OpenDocument']
+    ],
+    interp: [
+      ['TRC', '141/23.6GGCVL-D.C1', '2025-01-22', 'Sandra Ferreira', 'A interpretação não se cinge à letra, mas o pensamento legislativo tem de ter nela um mínimo de correspondência e presume-se que o legislador se exprimiu adequadamente (art. 9.º do CC); pelos elementos literal e histórico, o prazo do art. 68.º, n.º 3, al. c), do CPP refere-se só ao recurso da sentença.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/d967f71752a0dc7980258c29004af05d?OpenDocument']
+    ],
+    ramos: [
+      ['STJ', '45758/21.9YIPRT.L1.S1', '2024-02-08', 'Nuno Ataíde das Neves', 'A relação jurídica administrativa é a que se estabelece sob a égide de normas de direito público (art. 212.º, n.º 3, da CRP); a cobrança de uma fatura entre uma entidade gestora de resíduos de embalagens e um produtor é relação de direito privado, da competência dos tribunais judiciais.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/f892e5d253deab6f80258abd005ffb07?OpenDocument']
+    ],
+    tutela: [
+      ['STJ', '6524/18.9T8LRS-A.L1.S1', '2021-04-08', 'Ilídio Sacarrão Martins', 'A ação direta (art. 336.º do CC) exige, cumulativamente, direito próprio, inviabilidade de obter a tempo a tutela das autoridades, indispensabilidade, não excesso e não sacrifício de interesses superiores; a retenção de quantias pelo vendedor não os preenche e é autotutela ilícita.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/41f176924b076794802586d8003735f2?OpenDocument']
+    ],
+    dsubj: [
+      ['STJ', '273/13.9YHLSB.L1.S1', '2015-10-22', 'Maria dos Prazeres Pizarro Beleza', 'É indispensável qualificar um prazo como de prescrição ou de caducidade; na falta de qualificação legal, aplicam-se as regras da caducidade (art. 298.º, n.º 2, do CC), o que não afasta o prazo geral de prescrição de 20 anos, salvo se a lei declarar o direito imprescritível.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/32f441c49a047c8a80257ee6005813ff?OpenDocument']
+    ],
+    estado: [
+      ['TRE', '3558/24.5T9STB.E1', '2025-06-25', 'J. F. Moreira das Neves', 'O princípio da legalidade sancionatória decorre do Estado de direito, do princípio democrático e da separação de poderes (arts. 2.º e 29.º da CRP): a infração tem de constar de lei suficientemente precisa para que os destinatários conheçam a conduta proibida.', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/0cf951321c7286d980258cf80039c927?OpenDocument']
+    ],
+    relj: [
+      ['TRG', '364/12.3TCGMR.G1', '2017-02-16', 'Higina Castelo', 'As pessoas coletivas gozam de tutela de direitos afins dos de personalidade, como o crédito e o bom nome; mas essa tutela é condicionada pela natureza instrumental da personalidade coletiva e pelos fins prosseguidos (princípio da especialidade, art. 160.º do CC).', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/90dffd2d5ed95c99802580eb005ada18?OpenDocument']
+    ],
+    tecn: [
+      ['TRP', '84/23.3T8BAQ-B.P1', '2025-09-15', 'Anabela Morais', 'Na presunção legal relativa, a lei tem por certo o facto presumido até prova em contrário (art. 350.º do CC): o réu não ilidiu a presunção de que recebeu a carta de citação entregue à irmã, pelo que não houve falta de citação.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/0bb80af92076226980258d160048fef6?OpenDocument']
+    ],
+    heter: [
+      ['TRE', '657/25.0GHSTC.E1', '2026-06-18', 'Beatriz Marques Borges', 'O direito de resistência (art. 21.º da CRP) exige uma ordem ilegítima ou uma atuação abusiva da autoridade; não basta a discordância perante uma fiscalização rodoviária legítima.', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/0893a5499cee1eff80258e8400515775?OpenDocument']
+    ],
+    aplt: [
+      ['TRC', '288554/08.0YIPRT.C1', '2012-04-24', 'Carlos Querido', 'A lei interpretativa vale como parte da lei que interpreta (art. 13.º do CC), ressalvados os efeitos já produzidos; e a lei que encurta um prazo aplica-se aos prazos em curso, contando-se o novo prazo desde a sua entrada em vigor (art. 297.º, n.º 1).', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/dd8fbcb0f492801780257a050036cc5c?OpenDocument']
+    ],
+  },
+  rn: {
+    func: [
+      ['TRE', '1146/16.9T8FAR.E1', '2018-03-08', 'Francisco Matos', 'Por gozarem de fé pública, os documentos autênticos fazem prova plena das ações e perceções do documentador; os seus juízos pessoais, incluindo apreensões que envolvam raciocínio, ficam sujeitos à livre apreciação do julgador (art. 371.º do CC).', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/6d853cfa2fbd2d108025824e0035da94?OpenDocument']
+    ],
+    org: [
+      ['TRP', '159/16.5T8PRT-B.P1', '2024-03-04', 'Carlos Gil', 'A força probatória plena do documento autêntico cinge-se aos factos praticados ou percecionados pelo oficial público; nada impede que se prove que o declarado não corresponde à realidade, por erro ou coação (arts. 347.º e 371.º do CC).', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/8917d0dbe30613d680258afc00344ad3?OpenDocument']
+    ],
+    exec: [
+      ['TRG', '4504/16.5T8VNF-A.G1', '2021-06-15', 'Paulo Reis', 'A prova plena da escritura abrange a leitura em voz alta e a explicação do conteúdo aos outorgantes, bem como a declaração de que conheciam o documento complementar e dispensavam a sua leitura, factos atestados pelo notário com base nas suas perceções.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/20660e3d0b2c12a88025870c004f0294?OpenDocument']
+    ],
+    esp: [
+      ['TRP', '3633/23.3T8AVR.P1', '2025-01-09', 'Paulo Dias da Silva', 'A presunção do art. 7.º do Código do Registo Predial não abrange áreas, limites ou confrontações; e as inscrições matriciais não fazem prova plena da localização, área ou composição do prédio, por não assentarem em perceções da autoridade.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/15bdfd494a8ce9fe80258c1f003aad68?OpenDocument']
+    ],
+    interv: [
+      ['TRG', '330/13.1TBCHV.G1', '2017-11-16', 'José Amaral', 'A falta de assinatura das testemunhas instrumentárias num testamento é causa de nulidade formal, mas o vício ficou sanado: as testemunhas, identificadas, declararam perante o notário ter assistido ao ato, e o testamento foi revalidado.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/af2356487c8d22608025821d0053c70c?OpenDocument']
+    ],
+    nul: [
+      ['TRL', '2991/20.6T8OER-A.L1-6', '2023-04-27', 'Vera Antunes', 'Sendo o título uma confissão de dívida em documento particular autenticado, não é necessária a assinatura do credor, pelo que não ocorre a nulidade por vício de forma do art. 70.º, n.º 1, do Código do Notariado e o documento vale como título executivo.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/9a851fdba0dda7e7802589a9003cfb81?OpenDocument']
+    ],
+    habil: [
+      ['STJ', '180/2000.E1.S1', '2012-03-01', 'Granja da Fonseca', 'A escritura de habilitação de herdeiros é documento autêntico, mas o notário não garante a veracidade das declarações dos outorgantes; a sua falsidade afeta apenas a força probatória e não gera nulidade ou anulabilidade da escritura.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/b61fbf48c3b55fe5802579e30051a317?OpenDocument']
+    ],
+    just: [
+      ['TRE', '1895/22.2T8TMR.E1', '2025-06-05', 'Ricardo Miranda Peixoto', 'A impugnação da justificação notarial é ação de simples apreciação negativa: cabe ao réu provar os factos constitutivos do direito justificado; não provados os atos de aquisição e de posse declarados, as escrituras são ineficazes.', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/473792bb161a814980258cbd002c7a35?OpenDocument']
+    ],
+    avul: [
+      ['STJ', '08A244', '2008-03-13', 'Garcia Calejo', 'A validade do testamento cerrado depende da lavratura, pelo notário, do instrumento de aprovação (arts. 2206.º do CC e Código do Notariado); sem ele, a declaração não vale como testamento.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/60614321fd01a25d8025740f0052a7c5?OpenDocument']
+    ],
+    repr: [
+      ['TRL', '2532/22.0T8VFX.L1-1', '2023-12-14', 'Nuno Teixeira', 'Uma procuração não é irrevogável (art. 265.º, n.º 3, do CC) só porque nela se declara passada também no interesse do procurador: é preciso que esse interesse exista na relação subjacente.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/e510c112175e4b9180258a9a0051ca3d?OpenDocument']
+    ],
+    instr: [
+      ['TRL', '924/20.9T8VFX-G.L1-1', '2025-03-11', 'Fátima Reis Silva', 'Na venda a filhos ou netos, a falta de consentimento dos outros descendentes é facto constitutivo do direito de anular; o consentimento não está sujeito a forma e pode ser tácito, sendo a proibição do art. 877.º do CC preventiva de liberalidades simuladas.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/6d34a94421b2f37580258c5900538f41?OpenDocument']
+    ],
+    doac: [
+      ['TRL', '7215/04.0TCLRS.L1-7', '2009-06-16', 'Ana Resende', 'Aceite, a doação torna-se irrevogável, salvo ingratidão do donatário nos casos taxativos do art. 974.º do CC (indignidade sucessória ou causas de deserdação); a conduta censurável do filho não os preenchia, pelo que a revogação improcedeu.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/2f29db9189b34823802575f90049a15d?OpenDocument']
+    ],
+    part: [
+      ['TRP', '1440/17.1T8VFR.P1', '2020-06-16', 'Vieira e Cunha', 'A partilha extrajudicial só é impugnável nos termos dos contratos (art. 2121.º do CC); a preterição de um herdeiro não gera nulidade, mas ineficácia em sentido estrito em relação a ele, sem os requisitos da anulação da partilha judicial.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/882cc59f56eec154802585c70049d681?OpenDocument']
+    ],
+    regp: [
+      ['TRP', '413/17.9T8ILH.P1', '2023-12-19', 'Rui Moreira', 'O comprador de uma fração ao executado e os adquirentes do mesmo bem em venda judicial após penhora não são terceiros entre si para efeitos do art. 5.º do Código do Registo Predial, ainda que a penhora tenha sido registada antes da aquisição.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/d4305726344ac18180258aba004a9fdd?OpenDocument']
+    ],
+  },
   dipr: {
     geral: [
       ['STJ', '991/10.3TBTVD-B.L1.S1', '2012-10-16', 'Gregório Silva Jesus', 'Num inventário em Portugal após divórcio aqui decretado, os bens situados no estrangeiro devem, em regra, ser relacionados: a mera possibilidade abstrata de conflito de jurisdições ou de não reconhecimento da sentença no estrangeiro não basta para os excluir.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/8703baa16b50141b80257a9f004d1221?OpenDocument']
