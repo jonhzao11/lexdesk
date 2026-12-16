@@ -7669,6 +7669,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-juris6', data: '2026-12-16', tit: 'Jurisprudência em Teoria Geral do Direito Civil e Direito Administrativo', txt: 'Os 19 guias de Teoria Geral e os 17 de Direito Administrativo passam a ter acórdãos verificados: nascituro, partes integrantes, declaração tácita, simulação, efeitos da nulidade, representação sem poderes, prescrição, inalegabilidade formal, direito à imagem, maior acompanhado, cláusulas contratuais gerais, erro, usura, cláusula penal; audiência prévia, fundamentação, nulidade do ato, discricionariedade, delegação de poderes, competência dos tribunais administrativos, contratos administrativos e indemnização pelo sacrifício.' },
+  { id: 'n-juris5', data: '2026-12-15', tit: 'Jurisprudência em Direitos Reais e Direito Comercial', txt: 'Os 16 guias de Direitos Reais e os 19 de Direito Comercial passam a ter acórdãos verificados: posse e usucapião, inversão do título, preferência do comproprietário, servidões, relações de vizinhança, registo e terceiros, reserva de propriedade, reivindicação, propriedade horizontal, direito de retenção; atos de comércio, livranças em branco, desconsideração da personalidade, vinculação pelos gerentes, deliberações abusivas, exclusão de sócio, lucros, insolvência culposa, firma e trespasse.' },
+  { id: 'n-juris4', data: '2026-12-15', tit: 'Jurisprudência em Direito do Trabalho e Direito da Família e Sucessões', txt: 'Os 17 guias de Trabalho e os 21 de Família e Sucessões passam a ter acórdãos verificados: presunção de laboralidade e estafetas de plataformas, termo, justa causa, nota de culpa, assédio, abandono, resolução pelo trabalhador; promessa de casamento, bens próprios, dívidas comuns, divórcio por rutura, residência alternada, união de facto, legítima, colação, interpretação do testamento, indignidade, aceitação da herança e partilha.' },
   { id: 'n-juris3', data: '2026-12-15', tit: 'Jurisprudência em Direito Penal e Processo Penal', txt: 'Os 16 guias de Direito Penal e os 14 de Processo Penal passam a ter acórdãos verificados: lei mais favorável, dolo eventual e negligência consciente, legítima defesa, homicídio qualificado, comissão por omissão, coautoria, crime continuado, suspensão da pena, prescrição, in dubio pro reo, constituição de arguido, prisão preventiva, depoimento indireto, alteração de factos, habeas corpus, buscas e mais.' },
   { id: 'n-juris2', data: '2026-12-15', tit: 'Jurisprudência em Processo Civil', txt: 'Os 16 guias de Processo Civil passam também a ter acórdãos verificados do Supremo e das Relações: decisão-surpresa, ónus de impugnação, justo impedimento, caso julgado, dupla conforme, impugnação da matéria de facto, audiência prévia, gravação da prova, legitimidade, intervenção de terceiros, custas e mais. O tema «Contratos em especial» de Obrigações ganhou também as suas referências.' },
   { id: 'n-juris1', data: '2026-12-15', tit: 'Jurisprudência na Matéria explicada', txt: 'Os guias de Direito das Obrigações passam a ter uma secção «Jurisprudência» com acórdãos verificados do Supremo e das Relações: tribunal, processo, data, relator, uma síntese própria e ligação para o texto oficial, além de um botão para copiar a referência. As restantes disciplinas seguem por fases; até lá, cada guia indica onde pesquisar.' },
@@ -13872,6 +13875,345 @@ if (window.LX_GUIAS_OK) window.lxGuiasProntas();
    As sínteses são do LEXDESK; a referência é sempre o texto integral do acórdão. */
 var JT_DGSI = 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/';
 var JURIS_TEMAS = {
+  tgdc: {
+    pess: [
+      ['STJ', '436/07.6TBVRL.P1.S1', '2014-04-03', 'Álvaro Rodrigues', 'O filho que nasceu dias depois da morte do pai tem direito a ser compensado pelo desgosto próprio dessa perda; tratá-lo pior do que o irmão já nascido violaria a igualdade, e a questão da personalidade do nascituro não o impede.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/28aff17cdabb90e880257cb00034dcc2?OpenDocument']
+    ],
+    coisas: [
+      ['TRG', '1633/12.8TBVVD.G1', '2014-12-17', 'Manuela Fialho', 'O pavimento aplicado num prédio urbano liga-se a ele com carácter de permanência: é parte integrante e, por isso, coisa imóvel (art. 204.º, n.º 3).', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/bf1f6b38705311d680257dcd005bacbc?OpenDocument']
+    ],
+    neg: [
+      ['TRP', '18512/21.0T8PRT.P1', '2023-03-23', 'Isoleta de Almeida Costa', 'A declaração tácita exige uma vontade negocial exteriorizada de forma indireta, através de factos concludentes que se interpretam pelo critério do art. 236.º; o silêncio só vale como declaração quando a lei, o uso ou a convenção o determinem (art. 218.º).', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/ce2019cdc7413c81802589b100395af5?OpenDocument']
+    ],
+    vic: [
+      ['STJ', '05B200', '2005-03-03', 'Ferreira de Almeida', 'A simulação requer três elementos: divergência entre o querido e o declarado, intenção de enganar terceiros e acordo entre as partes (art. 240.º); o negócio simulado é nulo e a nulidade opera com efeito retroativo.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/d81e09e75f08e5e680256fcb005ec4bb?OpenDocument']
+    ],
+    inval: [
+      ['TRP', '128269/23.9YIPRT.P1', '2025-01-09', 'Paulo Dias da Silva', 'Declarado nulo o negócio, nasce entre as partes uma relação de liquidação: cada uma devolve o que recebeu ou o seu valor (art. 289.º, n.º 1), ainda que haja prestações já cumpridas que não se podem restituir em espécie.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/ec186faf97b63e0a80258c1f003c8a31?OpenDocument']
+    ],
+    repr: [
+      ['TRL', '945/23.0T8MTJ.L1-7', '2026-03-24', 'Micaela Sousa', 'O negócio feito sem poderes de representação é ineficaz para o representado (art. 268.º), mas pode ser ratificado, também tacitamente, por exemplo pagando as quantias exigidas com base nele.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/4c8c7ea8502f4fd980258dd300568fa2?OpenDocument']
+    ],
+    tempo: [
+      ['TRL', '1291/23.4T8BRR.L1-4', '2024-06-05', 'Maria José Costa Pinto', 'Para beneficiar da interrupção ficcionada do art. 323.º, n.º 2, basta requerer a citação pelo menos cinco dias antes de a prescrição se completar e não causar o atraso; não é preciso pedir citação urgente.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/4dac8e10f492f61080258b3f0050dfa2?OpenDocument']
+    ],
+    exerc: [
+      ['TRG', '3142/21.5T8BCL-B.G1', '2025-03-20', 'José Carlos Duarte', 'Quem, com a sua conduta, criou na outra parte a confiança de que nunca invocaria o vício de forma do contrato-promessa não o pode depois invocar: é a inalegabilidade formal, figura do abuso do direito próxima do venire contra factum proprium (art. 334.º).', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/5739af9b6a333ad680258c61004ccd09?OpenDocument']
+    ],
+    perso: [
+      ['TRC', '302/19.2T8MGL.C1', '2021-06-29', 'Sílvia Pires', 'O direito à imagem é autónomo e protege a pessoa contra a exposição ou publicação do seu retrato sem consentimento (art. 79.º, n.º 1), incluindo o uso para fins comerciais.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/141b49e56fb1bbc280258707003588fa?OpenDocument']
+    ],
+    acomp: [
+      ['TRL', '3429/24.5T8FNC.L1-6', '2025-04-24', 'Anabela Calafate', 'A sentença que decreta o acompanhamento tem de dizer em concreto quais as medidas aplicadas; não basta declarar a pessoa sujeita ao regime do maior acompanhado (art. 145.º).', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/b406655cdcc0d5df80258c85003d2943?OpenDocument']
+    ],
+    patr: [
+      ['STJ', '6649/23.6T8PRT.P1.S1', '2026-09-17', 'Nuno Pinto Oliveira', 'Ninguém é obrigado a permanecer na indivisão (art. 1412.º): o direito potestativo de pedir a divisão pode ser exercido contra uma herança indivisa, desde que representada por todos os herdeiros.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/779e427316f41b1380258e81003e40c3?OpenDocument']
+    ],
+    facto: [
+      ['TRL', '216/10.1TYLSB-Y.L1-1', '2024-11-26', 'Susana Santos Silva', 'A liberdade contratual (art. 405.º) permite contratos mistos, que fundem elementos de vários tipos num todo unitário; quando um tipo predomina, aplica-se o seu regime, que absorve os restantes.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/f6449f0523c2f7e780258bf5004fb3d9?OpenDocument']
+    ],
+    aquis: [
+      ['STJ', '5800/12.6TBOER.L1-A.S1', '2016-04-19', 'Maria Clara Sottomayor', 'O art. 291.º só protege o terceiro de boa-fé quando a cadeia de negócios inválidos começou no verdadeiro proprietário e este não agiu nos três anos seguintes; não cobre registos obtidos com títulos falsos por quem nunca foi dono.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/b060fce87cbd05b580257f9b00346a6d?OpenDocument']
+    ],
+    contr: [
+      ['TRC', '404/21.5T8ANS-A.C2', '2024-10-08', 'Vítor Amaral', 'Nas cláusulas contratuais gerais, o aderente tem de alegar que não lhe foram comunicadas; feito isso, é o predisponente quem prova que as comunicou e informou, sob pena de exclusão do contrato (arts. 5.º e 8.º da LCCG).', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/84808dd13cf24e3180258bbf003cd794?OpenDocument']
+    ],
+    vic2: [
+      ['STJ', '11570/19.0T8PRT.P1.S1', '2021-10-14', 'Fernando Baptista', 'Para anular por erro na declaração (art. 247.º), quem errou tem de provar que o elemento era essencial para si e que a outra parte conhecia ou devia conhecer essa essencialidade.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/c6d61cd939c3ca5e8025876f004a66bd?OpenDocument']
+    ],
+    obj: [
+      ['TRC', '1602/19.7T8CTB.C1', '2020-11-03', 'Barateiro Martins', 'A usura (art. 282.º) exige benefício excessivo ou injustificado, uma situação de inferioridade do lesado e a sua exploração, bastando que o usurário a conheça e se aproveite dela; juros usurários num mútuo são reduzidos.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/9ccbd53c2270b10580258646004fcc2e?OpenDocument']
+    ],
+    clau: [
+      ['TRL', '1724/18.1T8CSC.L2-8', '2026-05-14', 'Amélia Puna Loupo', 'A redução equitativa da cláusula penal (art. 812.º) só ocorre se ela for manifestamente excessiva: não basta um excesso, é preciso uma desproporção substancial e evidente.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/d541a767867174d680258dfe0051243e?OpenDocument']
+    ],
+    pcol: [
+      ['STJ', '68/03.8TVLSB.S1', '2010-03-09', 'Azevedo Ramos', 'Nas deliberações de associações vale a prova da resistência: a deliberação mantém-se se, descontados os votos ineficazes, os restantes ainda formarem a maioria exigida; os demais vícios geram anulabilidade (art. 177.º).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/bd4b731ce043fb80802576e8004ee288?OpenDocument']
+    ],
+    interp: [
+      ['STJ', '084993', '1994-05-26', 'Miranda Gusmão', 'O art. 236.º, n.º 1, adota a impressão do destinatário: prevalece o sentido que alguém razoável, colocado no lugar de quem recebeu a declaração, nela leria; o STJ pode controlar o uso que as instâncias fizeram desse critério.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/b160122d282f093b802568fc003a89da?OpenDocument']
+    ]
+  },
+  adm: {
+    org: [
+      ['STJ', '294/13.1TTLSB.L1.S1', '2016-03-03', 'António Leones Dantas', 'Os institutos públicos pertencem à administração indireta do Estado e ficam sujeitos a poderes de supervisão e tutela do Governo; sem base legal, o pagamento indevido a uns trabalhadores não gera direito igual aos outros.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/f3b9ee271aa06ecc80257f6c00348687?OpenDocument']
+    ],
+    princ: [
+      ['STA', '0185/08', '2008-05-28', 'Políbio Henriques', 'Um ato ilegal não impugnado a tempo estabiliza-se; quem se conformou com ele pode ficar em pior posição do que quem o impugnou com êxito, sem que isso viole a igualdade.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/0c14983d4c4940b68025745e005457a8?OpenDocument']
+    ],
+    proc: [
+      ['STJ', '89/18.6YFLSB', '2019-10-24', 'Maria da Graça Trigo', 'Omitida a audiência prévia (art. 121.º do CPA) e não estando reunidas as hipóteses de aproveitamento do art. 163.º, n.º 5, a decisão é anulável; justificações dadas só no processo judicial não suprem a falta.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/26034fc69deb06a18025849e00351da2?OpenDocument']
+    ],
+    ato: [
+      ['STJ', '1/15.4YFLSB', '2015-11-24', 'Mário Belo Morgado', 'A fundamentação do ato tem de ser clara, congruente e suficiente, embora sucinta; é suficiente quando um destinatário normal consegue perceber o percurso de raciocínio do autor do ato.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/ea9669a0e847f78580257f3a0053f0b3?OpenDocument']
+    ],
+    inval: [
+      ['STJ', '52/19.0YFLSB', '2020-05-27', 'Chambel Mourisco', 'A nulidade prevista no CPA (161.º-2-d) para atos que atinjam um direito fundamental exige que seja tocado o núcleo desse direito; uma deliberação que não exclui o direito à pensão não o faz.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/615ad589f28f3985802586650034d882?OpenDocument']
+    ],
+    regul: [
+      ['STJ', '13/21.9YFLSB', '2021-09-23', 'Ilídio Sacarrão Martins', 'Se a norma regulamentar só produz efeitos através de um ato de aplicação, a sua ilegalidade é suscitada incidentalmente na impugnação desse ato, pedindo a desaplicação (art. 73.º, n.º 3, do CPTA).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/ea41545c1b1b9b848025875e004a7ebd?OpenDocument']
+    ],
+    cont: [
+      ['TRC', '474/23.1T9GRD-A.C1', '2025-02-11', 'Maria João Areias', 'O ETAF não usa só o critério do contrato administrativo: litígios sobre contratos submetidos a regras de contratação pública pertencem aos tribunais administrativos (ETAF, 4.º-1).', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/c0849f81a5dbf21780258c3c00405d5c?OpenDocument']
+    ],
+    funcao: [
+      ['STJ', '34/23.7YFLSB', '2024-01-30', 'João Cura Mariano', 'Nos juízos discricionários, o tribunal só intervém perante erro manifesto de apreciação, isto é, um erro crasso e ostensivo que conduza a uma avaliação claramente errada.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/afbe54e44a39eb4280258ab6003e7bb8?OpenDocument']
+    ],
+    relac: [
+      ['TRL', '1297/20.5T8PDL-A.L1-7', '2021-07-06', 'Micaela Sousa', 'A relação jurídica administrativa é o critério central da competência, que as alíneas do ETAF (4.º-1) concretizam; neste caso, o litígio sobre a venda das participações sociais cabia aos tribunais administrativos.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/0f5abbc5ee3e7e588025871800304370?OpenDocument']
+    ],
+    hierar: [
+      ['TRC', '726/05.2TAGRD.C1', '2007-09-19', 'Jorge Dias', 'Uma competência própria do presidente da câmara só pode ser exercida pelo vereador se houver delegação e esta for mencionada; sem isso, o ato vem de órgão incompetente e a ordem não vincula.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/6ff2b03ea3859c708025735c0051ceed?OpenDocument']
+    ],
+    regul2: [
+      ['STA', '076/21.7BALSB', '2021-07-13', 'Ana Paula Portela', 'Nem tudo o que o Governo aprova por resolução é regulamento: normas de conteúdo político-legislativo ficam fora da jurisdição administrativa (art. 4.º, n.º 3, al. a), do ETAF).', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/b5f8cfa829b94f8480258717002f03da?OpenDocument']
+    ],
+    efic: [
+      ['STJ', '3/25.2YFLSB', '2025-06-26', 'Jorge Leal', 'A notificação é condição para o ato ser oponível e para correr o prazo de impugnação; uma decisão meramente instrumental, que não define situações jurídicas, nem tem de ser notificada nem é impugnável.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/07a084a67665da9c80258cbb0051122a?OpenDocument']
+    ],
+    contr: [
+      ['STA', '0553/10.5BECTB', '2026-05-06', 'Catarina Almeida e Sousa', 'Os contratos de concessão de incentivos financeiros são contratos administrativos; as dívidas deles resultantes não são tributárias, aplicando-se prazos próprios à parte comunitária e à parte nacional.', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/990daf46c3b5b96680258df50036b16e?OpenDocument']
+    ],
+    resp: [
+      ['TRP', '344/18.5T8PTL.P3', '2022-12-14', 'Isoleta de Almeida Costa', 'A indemnização pelo sacrifício (art. 16.º do RRCEE) exige ato lícito de interesse público, dano especial e anormal e nexo causal; especial é o dano que não recai sobre a generalidade das pessoas.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/bda803024444caa080258933003af0c4?OpenDocument']
+    ],
+    exame: [
+      ['STJ', '21/25.0YFLSB', '2025-07-08', 'Jorge Leal', 'A escolha da sanção disciplinar é margem de livre decisão da Administração; o tribunal só a censura por erro grosseiro ou violação de princípios como a justiça e a proporcionalidade.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/54611289a522e1ca80258cce003a13cf?OpenDocument']
+    ],
+    classif: [
+      ['STJ', '9919/19.4T8LSB.L1.S1', '2021-01-14', 'Maria dos Prazeres Pizarro Beleza', 'As ordens profissionais são pessoas coletivas de direito público; as relações com os seus membros são administrativas e os litígios cabem aos tribunais administrativos (art. 212.º, n.º 3, da CRP).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/e64e73fedc325a3c8025867a00028cb3?OpenDocument']
+    ],
+    exame2: [
+      ['STA', '059/22.0BELRA', '2026-02-05', 'Frederico Macedo Branco', 'A inimpugnabilidade do ato é exceção dilatória de conhecimento oficioso; o pedido de anulação tem de entrar em juízo nos três meses seguintes a ser notificado o ato (CPTA).', 'https://www.dgsi.pt/jsta.nsf/35fbbbf22e1bb1e680256f8e003ea931/837e9dddf1ed594d80258d99004d081e?OpenDocument']
+    ]
+  },
+  reais: {
+    geral: [
+      ['STJ', '1448/12.3TBTMR.E1.S1', '2016-09-22', 'Maria dos Prazeres Pizarro Beleza', 'Um comodato não vincula quem depois adquire o imóvel: as partes não podem dar-lhe eficácia real, porque a tipicidade do art. 1306.º só admite as restrições à propriedade que a lei prevê.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/234e61f41f32f6b1802580360056e1b1?OpenDocument']
+    ],
+    posse: [
+      ['TRG', '619/18.3T8FAF.G2', '2021-06-15', 'Raquel Baptista Tavares', 'A posse junta o poder de facto (corpus) e a intenção de agir como titular (animus); provado o corpus, presume-se a posse em nome próprio, e só a posse pública e pacífica serve para usucapir.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/69b099a562dfe8a28025870b004bfd6b?OpenDocument']
+    ],
+    aquis: [
+      ['TRE', '1317/22.9T8PTM.E1', '2026-04-23', 'Ana Margarida Leite', 'Sem registo do título nem da mera posse, uma posse de boa-fé, pacífica e pública conduz à usucapião ao fim de 15 anos (art. 1296.º); de má-fé, só ao fim de 20.', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/90d50bfeb7bd766580258de90043878f?OpenDocument']
+    ],
+    compr: [
+      ['TRP', '111/18.6T8PVZ-B.P1', '2020-02-20', 'Aristides Rodrigues de Almeida', 'O art. 1409.º dá preferência ao consorte quando outro vende a sua quota a estranhos; não a dá quando, na ação de divisão de coisa comum, se vende o bem inteiro por falta de acordo na adjudicação.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/e9fb2ff4ccb86a6e802585510034d53b?OpenDocument']
+    ],
+    menores: [
+      ['STJ', '4097/22.4T8GMR.G1.S1', '2024-06-18', 'Fernando Baptista', 'A servidão por destinação do pai de família (art. 1549.º) exige que os prédios tenham sido do mesmo dono, que sinais visíveis e permanentes revelem a serventia e que a separação de domínios ocorra sem declaração em contrário.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/d5a74475bb6cd9b680258b40005f64ba?OpenDocument']
+    ],
+    viz: [
+      ['TRC', '856/22.6T8GRD.C1', '2022-12-13', 'Rui Moura', 'Cheiros e latidos de cães que impedem o vizinho de dormir e lhe afetam o bem-estar justificam ordenar a retirada dos animais, em tutela do direito ao sossego (arts. 1346.º e 70.º).', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/c0755ed37f4d4abc80258932004e3691?OpenDocument']
+    ],
+    reg: [
+      ['STJ', '5562/09.4TBVNG.P2.S1', '2016-05-05', 'Paulo Sá', 'A presunção do registo (art. 7.º do CRPredial) cobre a titularidade do direito, mas não a área, os limites ou as confrontações descritas, porque o registo não garante esses elementos de identificação do prédio.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/f9c1f475a617a1ac80257fab002d12b4?OpenDocument']
+    ],
+    coisas: [
+      ['TRL', '23105/19.0T8LSB.L1-2', '2021-07-12', 'Laurinda Gemas', 'Morto um cão de companhia por outro animal mal guardado, o dono tem direito a ser compensado pelo desgosto, com montante fixado por equidade (art. 493.º-A, n.º 3).', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/c13a09cf605c0dcd8025871a004897a6?OpenDocument']
+    ],
+    princ: [
+      ['STJ', '03B1568', '2003-09-18', 'Lucas Coelho', 'A compra e venda transmite a propriedade pelo próprio contrato (arts. 408.º e 879.º): forma-se pelo acordo na forma legal e produz de imediato o efeito real, a par das obrigações de entregar e de pagar.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/d7796770eea2223c80256e14003b6325?OpenDocument']
+    ],
+    terc: [
+      ['STJ', '5481/19.6T8VNF.G1.S1', '2023-03-28', 'Manuel Aguiar Pereira', 'Sendo o registo da aquisição obrigatório, a compra anterior não registada cede perante o segundo adquirente de boa-fé que registou primeiro; dois compradores em vendas executivas sucessivas do mesmo bem são terceiros entre si.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/c39023f8ab8f999b80258983003119a3?OpenDocument']
+    ],
+    posse2: [
+      ['STJ', '04B1343', '2004-05-06', 'Bettencourt de Faria', 'A inversão do título por oposição tem de ser dirigida a quem constituiu a posse precária; mas o promitente-comprador que recebeu a coisa e pagou todo o preço possui desde o início como dono.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/126037dff297f97880256ea90058b2ae?OpenDocument']
+    ],
+    transm: [
+      ['TRL', '4791/22.0T8OER.L1-2', '2026-07-09', 'Arlindo Crua', 'A propriedade de um automóvel passa com o contrato (arts. 408.º e 879.º); o registo é meramente declarativo e não sana uma inscrição feita com base em cláusula nula.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/f44c31dd85e3024e80258e41004ee35f?OpenDocument']
+    ],
+    prop: [
+      ['TRL', '19864/15.7T8LSB.L1-7', '2022-02-08', 'Carlos Oliveira', 'A reivindicação (art. 1311.º) junta dois pedidos inseparáveis: reconhecer a propriedade e restituir a coisa; um arrendamento ainda em vigor é facto impeditivo da restituição.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/8922fa8bd62f613a802587f7003964f9?OpenDocument']
+    ],
+    fiduc: [
+      ['TRP', '310/21.3T8PRD.P2', '2024-11-11', 'Fernanda Almeida', 'O mutuante que só financiou a compra do veículo não pode reservar para si a propriedade: o art. 409.º apenas permite a reserva ao alienante, no contrato de alienação.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/d4626bc29e9bf05480258be4003933a3?OpenDocument']
+    ],
+    phoriz: [
+      ['STJ', '3424/07.9TBVNG.P1.S1', '2013-05-15', 'Garcia Calejo', 'O fim fixado no título constitutivo delimita o uso da fração (art. 1422.º, n.º 2, al. c)); uma pastelaria com fabrico próprio cabe no destino «restauração» e não é uso diverso.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/fce8414a7956266a80257b6c004a3c64?OpenDocument']
+    ],
+    garant: [
+      ['STJ', '1012/15.5T8VRL-AM.G1.S2', '2019-10-01', 'Raimundo Queirós', 'Na insolvência do promitente-vendedor, só o promitente-comprador consumidor que obteve a entrega da coisa goza do direito de retenção (art. 755.º, n.º 1, al. f), e acórdãos uniformizadores 4/2014 e 4/2019).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/146bac6a9f94799780258486004d6224?OpenDocument']
+    ]
+  },
+  com: {
+    atos: [
+      ['TRP', '102477/19.5YIPRT.P1', '2020-10-08', 'João Venade', 'A compra e venda entre duas sociedades comerciais é, à partida, ato de comércio subjetivo (art. 2.º do CCom); comprar uma peça para uma máquina usada na atividade não lhe retira essa natureza.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/177d1b647ab152e58025863200357d28?OpenDocument']
+    ],
+    tit: [
+      ['TRL', '18924/23.5T8SNT-A.L1-7', '2025-01-21', 'Diogo Ravara', 'Livrança subscrita e avalizada em branco: cabe ao avalista alegar e provar o pacto de preenchimento, o seu conteúdo e a forma como foi desrespeitado.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/bc4fc8fcb795dbe280258c28004aea2b?OpenDocument']
+    ],
+    socg: [
+      ['TRP', '3980/07.1TBPRD.P1', '2010-03-25', 'Teles de Menezes', 'A desconsideração da personalidade coletiva é subsidiária e excecional; serve para casos como confusão de patrimónios, subcapitalização, domínio de grupo ou uso abusivo da sociedade.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/ccf0bcd0ac303c5e8025771f00469e0a?OpenDocument']
+    ],
+    tipos: [
+      ['TRL', '5495/19.6T8LSB.L1-1', '2021-04-27', 'Fernando Barroso Cabanelas', 'Na transformação de sociedade anónima em por quotas, as prestações suplementares não caracterizam o novo tipo; impô-las ou aumentá-las é ineficaz para os sócios que não consentiram (art. 86.º, n.º 2, do CSC).', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/2e3dea0ebea78dff802586d5003852c9?OpenDocument']
+    ],
+    orgs: [
+      ['STJ', '17107/17.8T8LSB.L2.S1', '2021-02-23', 'Maria Olinda Garcia', 'Eleger administradores destituídos judicialmente por factos de há quinze anos não torna, só por isso, a deliberação anulável ao abrigo das als. a) ou b) do art. 58.º, n.º 1, do CSC.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/f103c2ba3200255c80258685003b04e0?OpenDocument']
+    ],
+    insolv: [
+      ['TRP', '908/12.0TYVNG-A.P1', '2021-09-06', 'Eugénia Cunha', 'As alíneas do art. 186.º, n.º 2, do CIRE são presunções inilidíveis de culpa grave e de causalidade; a qualificação culposa atinge o gerente de direito, mesmo que outro gerisse de facto.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/2c903a3fb4f34abc802587640055808a?OpenDocument']
+    ],
+    nocao: [
+      ['STJ', '03B1729', '2003-09-18', 'Luís Fonseca', 'Na associação em participação, alguém associa-se à atividade económica de outrem; essencial é participar nos lucros, podendo ser dispensada a participação nas perdas, o que a afasta da sociedade.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/abf26556442aae6380256e620055e402?OpenDocument']
+    ],
+    const: [
+      ['STJ', '16416/15.5T8SNT.L1.S1', '2025-06-17', 'Emídio Santos', 'Um negócio celebrado antes do registo só passa para a sociedade nos termos do art. 19.º do CSC (ratificação no próprio contrato ou decisão da administração em 90 dias); sem isso, quem o celebrou continua responsável.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/d121cdcdc5e3a69480258cad00579934?OpenDocument']
+    ],
+    pers: [
+      ['TRG', '8749/18.8YIPRT.G1', '2020-05-28', 'António Figueiredo de Almeida', 'Os atos dos gerentes dentro dos poderes legais vinculam a sociedade apesar das limitações do pacto (art. 260.º do CSC); para recusar um ato estranho ao objeto, a sociedade tem de provar que o terceiro o sabia ou não podia ignorar.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/47b9e41cf485c3e98025858a003a7fff?OpenDocument']
+    ],
+    partic: [
+      ['TRL', '101/22.4T8LSB.L1-1', '2022-06-21', 'Amélia Sofia Rebelo', 'As prestações suplementares são financiamento com capitais próprios, distinto do capital social: têm de estar previstas no contrato e ser depois exigidas por deliberação dos sócios.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/3e1e84c88126c5a380258887004d2aa5?OpenDocument']
+    ],
+    delib: [
+      ['TRP', '2337/24.4T8STS.P1', '2025-11-26', 'Rodrigues Pires', 'Para haver deliberação abusiva, anulável nos termos do CSC (58.º-1-b), o conteúdo aprovado tem de ser anormal ou excessivo; aumentar a remuneração dos gerentes não basta por si.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/3f35d8d0e6e9441b80258d5c004b9f63?OpenDocument']
+    ],
+    saida: [
+      ['STJ', '1197/22.4T8CBR.C1.S1', '2023-05-31', 'António Barateiro Martins', 'A exclusão judicial (art. 242.º do CSC) exige conduta desleal ou gravemente perturbadora e prejuízos relevantes, causados ou prováveis; sem prova desses prejuízos, a exclusão não é decretada.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/7fcd948971846110802589c000533e1d?OpenDocument']
+    ],
+    capital: [
+      ['TRL', '1163/21.7T8BRR.L1-1', '2022-11-22', 'Nuno Teixeira', 'O regime de distribuição de metade do lucro (art. 217.º do CSC) só cede perante cláusula do pacto ou deliberação por três quartos; um acordo parassocial que obrigue a votar sempre contra dividendos contorna-o ilicitamente.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/7f6ce1a433ae6db980258918003df026?OpenDocument']
+    ],
+    admin: [
+      ['TRP', '1918/10.8TJPRT.P1', '2013-06-13', 'Freitas Vieira', 'A responsabilidade dos gerentes perante os credores sociais (art. 78.º do CSC) é delitual: o credor prova todos os pressupostos, sem presunção de culpa, e tem de mostrar que a conduta tornou o património insuficiente.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/6885c1bb57edb78980257b9d005283b5?OpenDocument']
+    ],
+    introd: [
+      ['TRP', '1999/24.7T8PRD.P1', '2026-09-10', 'Patrícia Costa', 'Comprar para revender entre dois comerciantes é compra e venda comercial e segue o Código Comercial; o direito civil só entra na falta de solução na lei comercial, incluindo por analogia (art. 3.º do CCom).', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/8a79f8686ab7c8b180258e7d003c1032?OpenDocument']
+    ],
+    qualif: [
+      ['TRG', '2848/19.3T8VNF-A.G1', '2020-06-04', 'Fernanda Proença Fernandes', 'Ser sócio e gerente de uma sociedade por quotas não faz de alguém comerciante (art. 13.º do CCom), pois atua em nome da sociedade; por isso não se aplica a comunicabilidade das dívidas de cônjuge comerciante.', 'https://www.dgsi.pt/jtrg.nsf/86c25a698e4e7cb7802579ec004d3832/5ab865af723143a48025858a003bfd66?OpenDocument']
+    ],
+    estatuto: [
+      ['TRL', '418/11.3TBALQ.L1-7', '2012-12-18', 'Dina Monteiro', 'Pelo princípio da novidade, a firma tem de ser distintiva e não pode causar confusão com outra já registada no mesmo âmbito de exclusividade, ainda que use elementos permitidos.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/50c538f49ed4981380257bfd004953d1?OpenDocument']
+    ],
+    estab: [
+      ['STJ', '239/07.8TBSTS.P1.S1', '2012-01-24', 'Gregório Silva Jesus', 'Pode haver trespasse de um estabelecimento ainda incompleto ou não explorado, e até parcial; a licença é elemento importante, mas basta que a organização esteja apta a funcionar.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/506188cc46f1365f8025799100565763?OpenDocument']
+    ],
+    letra: [
+      ['TRC', '2550/20.3T8SRE-A.C1', '2021-12-15', 'Cristina Neves', 'Dada a autonomia do título e a função do aval, o avalista só se defende com o preenchimento abusivo ou a relação causal se estiver nas relações imediatas com o portador (art. 17.º da LULL), e cabe-lhe a prova.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/3fa153ee627c7aed802587b1005361e3?OpenDocument']
+    ]
+  },
+  trab: {
+    fontes: [
+      ['TRL', '22038/23.0T8LSB.L1-4', '2025-11-19', 'Carmencita Quadrado', 'Desde o Código de 2003, a convenção coletiva pode afastar as normas dispositivas do Código mesmo em sentido menos favorável ao trabalhador; nas matérias reservadas (CT, 3.º-3), só pode afastá-las em sentido mais favorável.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/713cb07148e0719d80258d54004b5375?OpenDocument']
+    ],
+    contr: [
+      ['STJ', '603/22.2T8PTG.E1.S1', '2024-05-22', 'José Eduardo Sapateiro', 'A presunção do art. 12.º do CT inverte o ónus da prova: basta ao trabalhador demonstrar duas ou mais das características do n.º 1 para se presumir o contrato de trabalho, cabendo ao empregador afastá-la.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/3af505b02d32436280258b26003230ea?OpenDocument']
+    ],
+    temp: [
+      ['STJ', '07S3790', '2008-01-16', 'Pinto Hespanhol', 'Se o trabalho suplementar foi pago com regularidade e periodicidade, a sua média conta para calcular o que se paga nas férias e nos subsídios de férias e de Natal.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/e8cf5f17154c71f5802573d9005a6f43?OpenDocument']
+    ],
+    disc: [
+      ['TRP', '192/14.1TTVLG.P1', '2015-11-16', 'Maria José Costa Pinto', 'O prazo de 60 dias para iniciar o procedimento disciplinar (art. 329.º, n.º 2, do CT) é de caducidade e só começa a correr quando o empregador tem conhecimento cabal dos factos; é ao empregador que cabe provar que agiu a tempo.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/0c392c286c502fb980257f2a0055d6e1?OpenDocument']
+    ],
+    cess: [
+      ['TRC', '1627/20.0T8CVL.C1', '2022-01-28', 'Joaquim José Felizardo Paiva', 'A declaração de resolução do trabalhador é recetícia: conta a data em que o empregador a recebe. O atraso no salário sem culpa do empregador pode justificar a resolução, mas não dá direito a indemnização.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/9e2040459e410862802587f300478b83?OpenDocument']
+    ],
+    colet: [
+      ['STJ', '07S3656', '2007-12-05', 'Sousa Grandão', 'O âmbito pessoal de uma convenção coletiva assenta na dupla filiação (trabalhador no sindicato outorgante, empregador na associação ou empresa outorgante); pode ser alargado depois por acordo de adesão ou portaria de extensão.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/7d237172433650b4802573f60038739f?OpenDocument']
+    ],
+    qualif: [
+      ['TRC', '167/24.2T8LRA.C1', '2025-06-13', 'Mário Rodrigues da Silva', 'Estafeta de plataforma digital: verificados dois indícios do art. 12.º-A do CT, presume-se o contrato de trabalho; a plataforma só a afasta provando que o estafeta trabalha com verdadeira autonomia, sem direção, controlo nem poder disciplinar.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/7a62f6d49139445a80258cb9003c6a07?OpenDocument']
+    ],
+    perexp: [
+      ['TRL', '2157/20.5T8SNT.L1-4', '2021-02-24', 'Alves Duarte', 'A denúncia no período experimental (art. 114.º do CT) não precisa de ser motivada, mas não pode ser abusiva.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/1914166cc4b90ae98025868f00416d00?OpenDocument']
+    ],
+    termo: [
+      ['TRP', '847/21.4T8VLG-A.P1', '2024-03-18', 'Rita Romeira', 'O motivo do termo é formalidade ad substantiam: tem de constar do próprio contrato e a sua insuficiência não se supre com outras provas, valendo então o contrato como celebrado por tempo indeterminado (CT, 147.º-1-c).', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/6876560ed4bd6e0680258b0e00351435?OpenDocument']
+    ],
+    espec: [
+      ['TRL', '1542/23.5T8LSB.L1-4', '2024-05-08', 'Maria Luzia Carvalho', 'Comissão de serviço: o direito à indemnização prevista no CT (164.º-1-b) só pode ser alterado por convenção coletiva para melhor, nunca para o reduzir ou suprimir.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/fd1090570dd383a380258b240038c900?OpenDocument']
+    ],
+    pers: [
+      ['STJ', '712/12.6TTPRT.P1.S1', '2014-12-03', 'Mário Belo Morgado', 'No assédio (art. 29.º do CT) não é preciso provar a intenção de atingir a vítima: basta que esse resultado seja efeito do comportamento do assediante.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/69229bc0cd4f4f5280257da3005c886d?OpenDocument']
+    ],
+    poderes: [
+      ['STJ', '07S4478', '2008-05-07', 'Sousa Grandão', 'Na transferência individual, o prejuízo sério é o pressuposto da reação do trabalhador: permite-lhe recusar a ordem, por ilegítima, ou resolver o contrato com direito a indemnização.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/6034d5fde5ef31a58025747f0047892a?OpenDocument']
+    ],
+    horario: [
+      ['STJ', '06S2188', '2007-01-17', 'Sousa Peixoto', 'Quem pede o pagamento de trabalho suplementar tem de alegar e provar que trabalhou fora do horário e que o fez por determinação ou com conhecimento do empregador.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/bf4c3d50c5ce6dea8025726f0051bb35?OpenDocument']
+    ],
+    faltas: [
+      ['STJ', '499/10.7TTFUN.L1.S1', '2012-11-28', 'Fernandes da Silva', 'Provada a ausência de pelo menos 10 dias úteis seguidos sem que o empregador conheça o motivo, funciona a presunção de abandono do trabalho do art. 403.º, n.º 2, do CT.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/551ffcceffa2362c80257acc0040e58c?OpenDocument']
+    ],
+    procdisc: [
+      ['TRP', '9906/24.0T8PRT.P1', '2025-04-28', 'Nelson Fernandes', 'A nota de culpa tem de descrever os factos de forma completa e circunstanciada; imputações genéricas ou conclusivas impedem a defesa e tornam o procedimento inválido (art. 382.º, n.º 2, do CT).', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/3c2227d3b7ee808b80258c9e003a15b9?OpenDocument']
+    ],
+    justa: [
+      ['STJ', '3390/13.1TTLSB.L1.S1', '2015-02-11', 'Melo Lima', 'Na justa causa (art. 351.º do CT) a conduta do trabalhador tem de ser tão grave que, num juízo de proporcionalidade, torne inexigível ao empregador manter a relação.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/ad8cf09a01cfa33780257dea003a7a82?OpenDocument']
+    ],
+    saida: [
+      ['TRC', '700/22.4T8CVL.C1', '2024-03-15', 'Mário Rodrigues da Silva', 'Um atraso de mais de 60 dias no pagamento presume a culpa do empregador (art. 394.º, n.º 5, do CT), mas não chega, por si só, para haver justa causa de resolução: é preciso ponderar a gravidade no caso.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/68f37965346a032a80258afa00477d06?OpenDocument']
+    ]
+  },
+  fam: {
+    prom: [
+      ['STJ', '078925', '1990-03-14', 'Eliseu Figueira', 'O rompimento da promessa de casamento não permite exigir o casamento; dá apenas direito à restituição dos donativos e à indemnização das despesas e obrigações assumidas a pensar nele (art. 1594.º), ficando de fora danos morais e lucros cessantes.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/4d48bdae21acd003802568fc003941e1?OpenDocument']
+    ],
+    casam: [
+      ['TRL', '287/21.5T8CSC.L1-6', '2024-10-24', 'Nuno Gonçalves', 'Só o cônjuge cuja vontade faltou ou que foi vítima de erro ou coação tem legitimidade para pedir a anulação do casamento com esse fundamento; o outro cônjuge não pode invocar o vício alheio.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/ac8ff7ae7656d61d80258bd3005a85c1?OpenDocument']
+    ],
+    conv: [
+      ['STJ', '083628', '1993-05-26', 'José Magalhães', 'O princípio da imutabilidade do art. 1714.º (convenção antenupcial e regime de bens) abrange também a situação concreta dos bens dos cônjuges, razão pela qual estes não podem celebrar entre si compras e vendas.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/3f7933533cfca714802568fc003aa0a0?OpenDocument']
+    ],
+    regimes: [
+      ['STJ', '1413/16.1T8PTG.E1.S1', '2020-12-15', 'Ricardo Costa', 'Aplica o acórdão uniformizador n.º 12/2015: entre os cônjuges, sem terceiros envolvidos, pode provar-se por qualquer meio que um bem foi pago só com dinheiro próprio, mesmo sem a menção exigida pelo art. 1723.º, al. c), e ele mantém-se próprio.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/4eb69a4882ae3329802586400058c80f?OpenDocument']
+    ],
+    admin: [
+      ['TRL', '2399/2003-2', '2003-07-03', 'Graça Amaral', 'Atribuir a um promitente-comprador o uso do imóvel exige o consentimento do outro cônjuge (art. 1682.º-A); sem ele, o ato é anulável a pedido deste no prazo do art. 1687.º, n.º 2, sanando-se o vício depois do limite de três anos.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/a254060ff199053480256eba004a8088?OpenDocument']
+    ],
+    divid: [
+      ['STJ', '419/07.6TVLSB.S1', '2009-10-22', 'Santos Bernardino', 'Para a dívida ser comum por ter sido contraída em benefício do casal (CC, 1691.º-1-c) não basta os réus serem casados: o credor tem de provar que foi contraída na constância do casamento e que o dinheiro serviu interesses do casal.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/7ce62ad8e6a0ffd2802576580037613e?OpenDocument']
+    ],
+    div: [
+      ['TRP', '7052/24.6T8VNG.P1', '2025-01-27', 'Manuel Domingos Fernandes', 'A rutura definitiva do casamento (art. 1781.º, al. d)) é uma cláusula geral: qualquer facto grave ou reiterado que mostre o fim consolidado da vida em comum serve, independentemente da culpa de cada cônjuge.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/b3ad9fb568fa681580258c28003cf21f?OpenDocument']
+    ],
+    sucg: [
+      ['STJ', '03B1412', '2003-05-22', 'Salvador da Costa', 'Os direitos relativos à herança indivisa exercem-se em regra por todos os herdeiros em conjunto (art. 2091.º); os poderes do cabeça-de-casal limitam-se à administração ordinária e não chegam para celebrar um arrendamento por mais de seis anos.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/d1ac96901c41057080256d4700491df6?OpenDocument']
+    ],
+    sleg: [
+      ['TRE', '225/20.2T8PTM.E1', '2021-11-11', 'Anabela Luna de Carvalho', 'Concorrendo cônjuge e filhos, a herança reparte-se por cabeça, mas o cônjuge nunca recebe menos de um quarto (art. 2139.º); os netos sucedem em representação do filho pré-falecido.', 'https://www.dgsi.pt/jtre.nsf/134973db04f39bf2802579bf005f080b/7538d790d49affb4802587d50037ad1a?OpenDocument']
+    ],
+    legit: [
+      ['STJ', '05B3239', '2005-11-03', 'Salvador da Costa', 'Há inoficiosidade quando as liberalidades, em vida ou por morte, excedem a quota disponível e ofendem a legítima; o cálculo soma os bens deixados, o valor do que foi doado e as despesas colacionáveis, deduzindo as dívidas (art. 2162.º).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/70b5cec9e62cb02d802570c400404d9d?OpenDocument']
+    ],
+    imput: [
+      ['TRP', '0832820', '2008-07-03', 'José Ferraz', 'A colação não é imperativa, mas a sua dispensa não se presume: tem de resultar de declaração do doador, expressa ou tácita mas concludente, feita pela forma da doação; havendo dispensa, a doação imputa-se na quota disponível.', 'https://www.dgsi.pt/jtrp.nsf/56a6e7121657f91e80257cda00381fdf/84e414014248e253802574b8004eea48?OpenDocument']
+    ],
+    test: [
+      ['STJ', '5882/21.0T8STB.E1.S1', '2025-03-11', 'Nelson Borges Carneiro', 'O art. 2187.º adota uma interpretação subjetivista do testamento: procura-se a vontade real do testador, com o texto e prova complementar; se essa vontade não tiver um mínimo de correspondência no contexto, não vale.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/48519a1ba0bf250480258c4a00540d87?OpenDocument']
+    ],
+    pacto: [
+      ['STJ', '2044/08.5TBPVZ.P1.S1', '2013-04-16', 'Nuno Cameira', 'É válida a promessa de compra de um quinhão hereditário feita em vida do autor da herança, porque o negócio prometido só se celebra depois de aberta e aceite a herança; a proibição dos pactos sucessórios (art. 2028.º, n.º 2) protege a liberdade de testar e de suceder.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/37dcb3550c54ccac80257b5c002f734e?OpenDocument']
+    ],
+    indig: [
+      ['STJ', '5564/17.7T8ALM.S1', '2021-02-23', 'Maria João Vaz Tomé', 'A indignidade é uma incapacidade sucessória de natureza sancionatória; declarada com base em homicídio doloso do autor da sucessão (art. 2034.º, al. a)), estende-se também à sucessão do seu cônjuge e familiares próximos.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/e827c7c50a621d9c802586b60055881d?OpenDocument']
+    ],
+    chamam: [
+      ['TRL', '5480/09.6TBCSC.L1-2', '2021-06-17', 'Maria José Mouro', 'Os sobrinhos sucedem sempre por representação dos irmãos do falecido, nunca por direito próprio; a representação pode nascer de pré-morte, indignidade ou repúdio do representado (arts. 2039.º e 2042.º).', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/57bf4426aef06e1a80258702002b506e?OpenDocument']
+    ],
+    acei: [
+      ['STJ', '384/17.1T8GMR-A.G1.S1', '2019-03-19', 'Graça Amaral', 'A lei não define aceitação tácita da herança: aplica-se o art. 217.º, valendo como tal os comportamentos de onde essa vontade se deduz com grande probabilidade; o direito de aceitar caduca dez anos após o conhecimento do chamamento (art. 2059.º).', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/55e18e7dc3171e2d802583c2005ea806?OpenDocument']
+    ],
+    cabeca: [
+      ['TRL', '249/23.8T8MTA-B.L1-7', '2025-03-11', 'Diogo Ravara', 'O dever de informação do cabeça-de-casal cumpre-se pela prestação anual de contas (art. 2093.º); a remoção do cargo é uma sanção e só se justifica perante falta grave.', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/e847d322e767af6880258c5b00565b45?OpenDocument']
+    ],
+    partilha: [
+      ['STJ', '2135/04.1TBPVZ.P1.S1', '2010-11-30', 'Helder Roque', 'A partilha extrajudicial impugna-se como os contratos (art. 2121.º): aplicam-se as regras gerais da nulidade e anulabilidade, e não as de um contrato especial como a venda de pais a filhos.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/929387f98c2c7898802577f4004f7793?OpenDocument']
+    ],
+    filia: [
+      ['STJ', '2886/12.7TBBCL.G1.S1', '2017-05-04', 'Tavares de Paiva', 'O prazo de dez anos do art. 1817.º (aplicável à paternidade pelo art. 1873.º), na versão introduzida em 2009, não foi considerado inconstitucional, caducando a ação proposta depois dele.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/70b16feb82d941d88025811700533247?OpenDocument']
+    ],
+    uniao: [
+      ['TRC', '4262/24.0T8LRA.C1', '2026-09-15', 'Luís Miguel Caldas', 'A união de facto exige mais de dois anos de vida em comum como se de um casal casado se tratasse (Lei n.º 7/2001) e, salvo exigência legal específica, prova-se por qualquer meio admissível.', 'https://www.dgsi.pt/jtrc.nsf/8fe0e606d8f56b22802576c0005637dc/d282a1e63466a8e780258e7a004ec75b?OpenDocument']
+    ],
+    respar: [
+      ['TRL', '1271/25.5T8SXL-C.L1-2', '2026-07-09', 'Higina Castelo', 'A residência alternada não é um modelo legalmente preferencial: só se fixa quando, ponderadas todas as circunstâncias, corresponda ao superior interesse da criança (art. 1906.º, n.º 6).', 'https://www.dgsi.pt/jtrl.nsf/33182fc732316039802565fa00497eec/65a627775587825280258e42003afd31?OpenDocument']
+    ]
+  },
   pen: {
     lei: [
       ['STJ', '736/03.4TOPRT.P2.S1', '2018-03-21', 'Oliveira Mendes', 'Para saber qual a lei penal concretamente mais favorável (art. 2.º, n.º 4), comparam-se os dois regimes em bloco, lei antiga contra lei nova, e não se combinam as partes mais vantajosas de cada um.', 'https://www.dgsi.pt/jstj.nsf/954f0ce6ad9dd8b980256b5f003fa814/9208ed97398ddb018025825e0044a304?OpenDocument']
