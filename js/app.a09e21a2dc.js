@@ -4443,6 +4443,13 @@ vCadeiras = function () {
   if (oc) h += '<p class="cadp-rep">Retirou ' + plural(oc, 'cadeira', 'cadeiras') + ' do plano oficial deste ano. <button class="lk" data-a="cadp-repor" data-id="' + ano + '">Repor o plano oficial</button></p>';
   return h;
 };
+/* Cadeiras e horário: o horário semanal aparece por baixo do plano de estudos */
+var _vCadeirasH = vCadeiras;
+vCadeiras = function () {
+  var h = _vCadeirasH();
+  return h.replace('<h1>Cadeiras</h1>', '<h1>Cadeiras e horário</h1>').replace('Adicionar cadeira</button></div>', 'Adicionar cadeira</button><button class="btn" data-a="cad-ir-hor">Ver horário</button></div>') + '<div class="cad-hor">' + vHorario() + '</div>';
+};
+A['cad-ir-hor'] = function () { var e = document.getElementById('hor-h'); if (e) e.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 function cadRowPL(c) {
   var key = c.ano + '|' + c.nome, row;
   if (c._v) {
@@ -5186,13 +5193,81 @@ A['fc-nota'] = function (el) {
   s.i++; s.virado = false; render();
 };
 A['fc-sair'] = function () { FC.sess = null; render(); };
-document.addEventListener('keydown', function (ev) {
-  if (S.view !== 'flashcards' || !FC.sess || /input|textarea|select/i.test((ev.target && ev.target.tagName) || '') || document.getElementById('ov')) return;
-  if (ev.key === ' ') { ev.preventDefault(); A['fc-virar'](); }
-  else if (FC.sess.virado && /^[1-4]$/.test(ev.key)) { A['fc-nota']({ dataset: { id: String(Number(ev.key) - 1) } }); }
-});
 
 A['fc-meu-del'] = function (el) { Store.del(el.dataset.id); Store.del('fc_' + el.dataset.id); var s = FC.sess; if (s) { s.fila.splice(s.i, 1); s.virado = false; } render(); toast('Cartão apagado.'); };
+/* ---------- FLASHCARDS v2: baralhos, cartão com setas e navegação pelo teclado ---------- */
+function fcxDiscNome(q) { return q.d === 'meus' ? 'Os meus cartões' : (DISC[q.d] ? DISC[q.d].curto : ''); }
+vFlashcards = function () {
+  var c = S.fcCfg || (S.fcCfg = { disc: 'todas', tema: 'todos' });
+  var h = '<div class="head"><div><h1>Flashcards</h1><p class="sub">Escolha um baralho, vire cada cartão para ver a resposta e avance com as setas. Os cartões que já viu voltam mais tarde para os rever.</p></div></div>';
+  if (FC.sess) return h + vFcSessao();
+  var ds = discsAtivas(), temas = c.disc !== 'todas' && c.disc !== 'meus' && TEMAS[c.disc];
+  var decks = [['todas', 'Todas as disciplinas']].concat(Store.all('cartao').length ? [['meus', 'Os meus cartões']] : []).concat(ds.map(function (k) { return [k, DISC[k].nome || DISC[k].curto]; }));
+  var hd = '<h2 class="fcx-h2">Baralhos</h2><section class="fcx-decks">' + decks.map(function (d) {
+    var r = fcResumo(d[0], 'todos');
+    return '<button class="fcx-dk' + (c.disc === d[0] ? ' on' : '') + '" data-a="fc-disc" data-id="' + d[0] + '"><span class="fcx-dk-s"></span><span class="fcx-dk-b"><b>' + esc(d[1]) + '</b><span>' + plural(r.total, 'cartão', 'cartões') + '</span>' +
+      '<span class="fcx-dk-c">' + (r.due ? '<em class="fcx-due">' + r.due + ' para rever</em>' : '') + (r.novos ? '<em>' + r.novos + ' novos</em>' : '') + (!r.due && !r.novos && r.total ? '<em class="fcx-ok">Em dia</em>' : '') + '</span></span></button>';
+  }).join('') + '</section>';
+  var r = fcResumo(c.disc, c.tema), n = Math.min(r.due + Math.min(r.novos, 15), r.due + r.novos);
+  h += '<section class="card fcx-go">' +
+    (temas ? '<div class="fcx-ts"><span class="eyebrow">Tema</span><div class="est-ts">' + [['todos', 'Todos os temas']].concat(temas).map(function (t) { return '<button class="est-t' + (c.tema === t[0] ? ' on' : '') + '" data-a="fc-tema" data-id="' + t[0] + '"><span>' + esc(t[1]) + '</span></button>'; }).join('') + '</div></div>' : '') +
+    '<div class="fcx-go-r"><div class="fcx-go-n"><span class="fcx-go-d">' + esc((decks.filter(function (x) { return x[0] === c.disc; })[0] || decks[0])[1]) + '</span><b>' + n + '</b><span>' + (n === 1 ? 'cartão nesta sessão' : 'cartões nesta sessão') + '</span></div>' +
+    '<button class="btn pri fcx-go-b" data-a="fc-ini"' + (n ? '' : ' disabled') + '>' + (n ? 'Começar' : 'Tudo em dia ✓') + '</button></div>' +
+    '<div class="fcx-keys"><span><kbd>←</kbd><kbd>→</kbd> mudar de cartão</span><span><kbd>espaço</kbd> ou <kbd>↑</kbd><kbd>↓</kbd> virar</span></div></section>';
+  return h + hd;
+};
+vFcSessao = function () {
+  var s = FC.sess;
+  if (s.i >= s.fila.length) {
+    var nv = Object.keys(s.vistos || {}).length;
+    return '<section class="card fcx-fim"><span class="fcx-fim-i">✓</span><h2>Baralho concluído</h2><p>Viu a resposta de ' + plural(nv, 'cartão', 'cartões') + '. Voltam para revisão nos próximos dias.</p><div class="row" style="justify-content:center"><button class="btn" data-a="fc-ant">Voltar ao último cartão</button><button class="btn" data-a="fc-sair">Escolher outro baralho</button>' + (fcFila(S.fcCfg.disc, S.fcCfg.tema).length ? '<button class="btn pri" data-a="fc-ini">Nova sessão</button>' : '') + '</div></section>';
+  }
+  var q = fcQ(s.fila[s.i]); if (!q) { s.fila.splice(s.i, 1); return vFcSessao(); }
+  var vir = s.virado, tema = q.t ? temaNome(q.d, q.t) : '', dir = s.dir || '';
+  var tools = function (lado) {
+    return '<span class="fcx-tools">' + (q.d === 'meus' ? '<button class="fcx-tl" data-a="fc-meu-del" data-id="' + q.id + '" title="Apagar este cartão" aria-label="Apagar este cartão" tabindex="' + (lado === vir ? 0 : -1) + '">' + I.trash + '</button>' :
+      '<button class="fcx-tl" data-a="q-reportar" data-id="' + q.id + '" title="Reportar erro neste cartão" aria-label="Reportar erro neste cartão" tabindex="' + (lado === vir ? 0 : -1) + '">⚑</button>') + '</span>';
+  };
+  return '<div class="fcx">' +
+    '<div class="fcx-top"><div class="fcx-meta"><b>' + esc(fcxDiscNome(q)) + '</b>' + (tema ? '<span>' + esc(tema) + '</span>' : '') + '</div><span class="fcx-n">' + (s.i + 1) + ' <i>de</i> ' + s.fila.length + '</span><button class="btn sm" data-a="fc-sair">Terminar</button></div>' +
+    '<div class="fcx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + s.fila.length + '" aria-valuenow="' + (s.i + 1) + '"><i style="width:' + Math.round(100 * (s.i + 1) / s.fila.length) + '%"></i></div>' +
+    '<div class="fcx-stage">' +
+    '<button class="fcx-nav prev" data-a="fc-ant" aria-label="Cartão anterior"' + (s.i ? '' : ' disabled') + '>‹</button>' +
+    '<div class="fcx-deck' + (dir ? ' in-' + dir : '') + '"><span class="fcx-gh g2"></span><span class="fcx-gh g1"></span>' +
+    '<div class="fcx-card' + (vir ? ' vir' : '') + '" data-a="fc-virar" role="button" tabindex="0" aria-label="' + (vir ? 'Mostrar a pergunta' : 'Mostrar a resposta') + '">' +
+    '<div class="fcx-face fcx-fr" aria-hidden="' + vir + '"><div class="fcx-hd"><span class="fcx-tag">Pergunta</span>' + tools(false) + '</div><div class="fcx-q">' + esc(q.q) + '</div><span class="fcx-turn" aria-hidden="true">↻</span></div>' +
+    '<div class="fcx-face fcx-vs" aria-hidden="' + !vir + '"><div class="fcx-hd"><span class="fcx-tag">Resposta</span>' + tools(true) + '</div><div class="fcx-a">' + esc(q.o[q.a]) + '</div>' + (q.e ? '<div class="fcx-e">' + esc(q.e) + '</div>' : '') + '</div>' +
+    '</div></div>' +
+    '<button class="fcx-nav next" data-a="fc-seg" aria-label="' + (s.i + 1 < s.fila.length ? 'Cartão seguinte' : 'Terminar o baralho') + '">›</button>' +
+    '</div></div>';
+};
+function fcxMarcar() { var s = FC.sess; if (!s || !s.virado) return; var id = s.fila[s.i]; s.vistos = s.vistos || {}; if (!s.vistos[id]) { s.vistos[id] = 1; fcAvaliar(id, 2); s.feitos++; } }
+A['fc-ini'] = function () { var f = fcFila(S.fcCfg.disc, S.fcCfg.tema); if (!f.length) { toast('Não há cartões para rever agora.'); return; } FC.sess = { fila: f, i: 0, virado: false, feitos: 0, certos: 0, vistos: {}, dir: '' }; render(); };
+A['fc-virar'] = function () {
+  var s = FC.sess; if (!s || s.i >= s.fila.length) return; s.virado = !s.virado;
+  if (s.virado) fcxMarcar();
+  var el = document.querySelector('.fcx-card');
+  if (!el) { render(); return; }
+  el.classList.toggle('vir', s.virado); el.setAttribute('aria-label', s.virado ? 'Mostrar a pergunta' : 'Mostrar a resposta');
+  var fr = el.querySelector('.fcx-fr'), vs = el.querySelector('.fcx-vs');
+  if (fr) fr.setAttribute('aria-hidden', String(s.virado)); if (vs) vs.setAttribute('aria-hidden', String(!s.virado));
+  Array.prototype.forEach.call(el.querySelectorAll('.fcx-fr .fcx-tl'), function (b) { b.tabIndex = s.virado ? -1 : 0; });
+  Array.prototype.forEach.call(el.querySelectorAll('.fcx-vs .fcx-tl'), function (b) { b.tabIndex = s.virado ? 0 : -1; });
+  var d = el.closest('.fcx-deck'); if (d) d.classList.remove('in-seg', 'in-ant');
+};
+A['fc-seg'] = function () { var s = FC.sess; if (!s || s.i >= s.fila.length) return; s.i++; s.virado = false; s.dir = 'seg'; render(); fcxFoco(); };
+A['fc-ant'] = function () { var s = FC.sess; if (!s || s.i <= 0) return; s.i = Math.min(s.i, s.fila.length) - 1; s.virado = false; s.dir = 'ant'; render(); fcxFoco(); };
+A['fc-nota'] = function () {};
+var _fcDiscX = A['fc-disc']; A['fc-disc'] = function (el) { _fcDiscX(el); var g = document.querySelector('.fcx-go'); if (g && g.getBoundingClientRect().top < 0) g.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+function fcxFoco() { setTimeout(function () { var a = document.activeElement; if (a && a !== document.body && !(a.classList && (a.classList.contains('fcx-nav') || a.classList.contains('fcx-card')))) return; var c = document.querySelector('.fcx-card'); if (c) c.focus({ preventScroll: true }); }, 0); }
+A['fc-meu-del'] = function (el) { Store.del(el.dataset.id); Store.del('fc_' + el.dataset.id); var s = FC.sess; if (s) { s.fila.splice(s.i, 1); s.virado = false; s.dir = ''; } render(); toast('Cartão apagado.'); };
+document.addEventListener('keydown', function (ev) {
+  if (S.view !== 'flashcards' || !FC.sess || /input|textarea|select/i.test((ev.target && ev.target.tagName) || '') || document.getElementById('ov') || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+  if (ev.key === 'ArrowRight') { ev.preventDefault(); A['fc-seg'](); }
+  else if (ev.key === 'ArrowLeft') { ev.preventDefault(); A['fc-ant'](); }
+  else if (ev.key === ' ' || ev.key === 'ArrowUp' || ev.key === 'ArrowDown') { ev.preventDefault(); A['fc-virar'](); }
+  else if (ev.key === 'Enter' && ev.target && ev.target.classList && ev.target.classList.contains('fcx-card')) { ev.preventDefault(); A['fc-virar'](); }
+});
 
 /* ---------- SALA DE AULA: notas com tempo, gravação, transcrição, fotografias ---------- */
 I.aula = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 20l3-4M17 20l-3-4M7 9h6M7 12h4"/></svg>';
@@ -7669,6 +7744,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-app1', data: '2026-12-29', tit: 'O LEXDESK no ecrã principal do telemóvel', txt: 'Pode agora pôr o LEXDESK no ecrã principal, com ícone próprio, e abri-lo em ecrã inteiro como uma aplicação. No iPhone: no Safari, toque em Partilhar e depois em «Adicionar ao ecrã principal». No Android: no Chrome, abra o menu ⋮ e escolha «Instalar aplicação» ou «Adicionar ao ecrã principal». Mantendo o ícone premido, tem atalhos diretos para Praticar, Matéria, Lei e Flashcards (Android).' },
+  { id: 'n-anim1', data: '2026-12-22', tit: 'Página de entrada animada', txt: 'A página de entrada ganhou movimento: o título aparece palavra a palavra, o simulador mostra a escolha da resposta certa, a calculadora faz a conta à sua frente e os cartões acompanham o rato. Quem prefere menos movimento (definição do sistema) continua a ver a página estática.' },
+  { id: 'n-fc2', data: '2026-12-16', tit: 'Flashcards renovados e horário nas Cadeiras', txt: 'Os flashcards têm um novo aspeto: escolhe um baralho por disciplina, vira o cartão com um clique ou com a barra de espaço e muda de cartão com as setas do ecrã ou com as setas ← → do teclado. Deixa de ser preciso classificar cada resposta. A página «Cadeiras e horário» passa também a mostrar o horário semanal por baixo do plano de estudos.' },
   { id: 'n-juris12', data: '2026-12-16', tit: 'Jurisprudência nas restantes disciplinas', txt: 'Processo Administrativo, Processo do Trabalho, Direito do Consumo, Direito da União Europeia (com os grandes acórdãos do Tribunal de Justiça), Direito Internacional Público e Ciência Política passam a ter acórdãos verificados em todos os guias; Economia, História do Direito e Direito Romano têm decisões nos temas em que os tribunais tratam a matéria.' },
   { id: 'n-juris11', data: '2026-12-16', tit: 'Jurisprudência em Direito da Insolvência e Prática Judiciária', txt: 'Os 11 guias de Direito da Insolvência (factos-índice, insuficiência da massa, destituição do administrador, créditos subordinados, contrato-promessa, resolução em benefício da massa, verificação ulterior, insolvência culposa, PER, exoneração e plano de pagamentos) e os 11 de Prática Judiciária (petição inicial, contestação, réplica, articulado superveniente, acusação do Ministério Público, do assistente e particular, pedido cível, queixa, instrução e contestação penal) passam a ter acórdãos verificados.' },
   { id: 'n-juris10', data: '2026-12-16', tit: 'Jurisprudência em Direito Bancário e Contratos em Especial', txt: 'Os 11 guias de Direito Bancário e Segurador (cessão de créditos bancários, intermediação financeira, contas solidárias, revogação do cheque, juros, crédito à habitação, locação financeira, garantia autónoma, declaração do risco, regresso da seguradora, seguro-caução) e os 11 de Contratos em Especial (risco e reserva de propriedade, negócio consigo mesmo, venda a prestações, venda de bens alheios, coisa defeituosa, empreitada, mútuo nulo, mandato sem representação, comodato, doação e oposição à renovação do arrendamento) passam a ter acórdãos verificados.' },
@@ -11504,6 +11582,56 @@ A['bv3-chat'] = function () { go('chat'); window.scrollTo(0, 0); };
 (function () {
   var t0 = A['onb-tipo'];
   A['onb-tipo'] = function (el) { t0(el); if (S.view !== 'bemvindo') return; setTimeout(function () { var d = document.querySelector('.bv3-det') || document.querySelector('.bv3-f.on'); if (d) { var b = d.getBoundingClientRect(); if (b.bottom > window.innerHeight - 20) d.scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 120); };
+})();
+
+/* ===== Página de entrada: animações (fundo, título, demonstração do simulador, contadores, paralaxe, revelação ao descer) ===== */
+var _vBemvindoANI = vBemvindo;
+vBemvindo = function () {
+  var h = _vBemvindoANI.apply(this, arguments);
+  if (h.indexOf('<div class="bv3') !== 0) return h;
+  if (!S.bvAniT0) S.bvAniT0 = performance.now();
+  var ani = performance.now() - S.bvAniT0 < 8000;
+  var w = function (t) { return '<span class="bv3-w"><span>' + t + '</span></span>'; };
+  return h
+    .replace(/^<div class="bv3( an)?"/, '<div class="bv3$1' + (ani ? ' bv3-ani' : '') + '"')
+    .replace('<section class="bv3-hero">', '<section class="bv3-hero"><div class="bv3-bg" aria-hidden="true"><i></i><i></i><i></i></div>')
+    .replace('<h1>O Direito,<br>num só lugar.</h1>', '<h1 aria-label="O Direito, num só lugar.">' + w('O') + ' ' + w('Direito,') + '<br>' + w('num') + ' ' + w('só') + ' ' + w('<span class="bv3-ul">lugar.</span>') + '</h1>')
+    .replace(/<p class="bv3-num">([\s\S]*?)<\/p>/, function (m, x) { return '<p class="bv3-num">' + x.replace(/<b>(\d+)<\/b>/g, '<b data-count="$1">$1</b>') + '</p>'; });
+};
+function bv3Fmt(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+function bv3Animar() {
+  var root = document.querySelector('.bv3'); if (!root || bv3Animar.feito === root) return; bv3Animar.feito = root;
+  var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // revelação ao descer, para navegadores sem animation-timeline (Safari, Firefox)
+  if (!(window.CSS && CSS.supports && CSS.supports('animation-timeline: view()')) && 'IntersectionObserver' in window) {
+    root.classList.add('bv3-io');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+    [].forEach.call(root.querySelectorAll('.bv3-rv,.bv3-rl,.bv3-rr'), function (el) { io.observe(el); });
+  }
+  if (calmo) return;
+  // total da calculadora a contar
+  if (!root.classList.contains('bv3-ani')) return;
+  var tot = root.querySelector('.bv3-calc .bv3-tot b');
+  if (tot) {
+    var m = tot.textContent.replace(/\s/g, '').match(/^(\d+)(.*)$/);
+    if (m) {
+      var to = Number(m[1]), suf = m[2] ? ' ' + m[2] : '', t0 = 0;
+      tot.textContent = '0' + suf;
+      setTimeout(function () { t0 = performance.now(); requestAnimationFrame(function st(t) { var p = Math.min(1, (t - t0) / 1300), e = 1 - Math.pow(1 - p, 3); if (!tot.isConnected) return; tot.textContent = bv3Fmt(Math.round(to * e / 10) * 10) + suf; if (p < 1) requestAnimationFrame(st); else tot.textContent = bv3Fmt(to) + suf; }); }, 900);
+    }
+  }
+}
+var _renderANI = render;
+render = function () { var r = _renderANI.apply(this, arguments); if (S.view === 'bemvindo') { try { bv3Animar(); } catch (e) { } } return r; };
+// paralaxe suave dos cartões do topo, só com rato
+(function () {
+  var raf = 0, px = 0, py = 0;
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || S.view !== 'bemvindo') return;
+    var v = document.querySelector('.bv3-hero .bv3-vis'); if (!v) return;
+    px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5;
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; v.style.setProperty('--px', px.toFixed(3)); v.style.setProperty('--py', py.toFixed(3)); });
+  }, { passive: true });
 })();
 
 /* ===== LEXDESK — Jurisprudência essencial (sumários em texto original do LEXDESK, com ligação ao texto oficial) ===== */
