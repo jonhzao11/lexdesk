@@ -7744,6 +7744,9 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-conta2', data: '2026-12-29', tit: 'Criar conta passa a ser feito com email', txt: 'As contas novas criam-se com email e palavra-passe. Quem já entrou com Google ou Apple continua a poder iniciar sessão da mesma forma. O primeiro contacto (fase, faculdade, ano e cadeiras) passa a ser feito por todos os novos utilizadores, para que o Início mostre logo as cadeiras certas.' },
+  { id: 'n-pc1', data: '2026-12-29', tit: 'Novo primeiro contacto: faculdade, ano e cadeiras', txt: 'Ao começar, o LEXDESK pergunta agora quem é, onde estuda e em que ano está, e preenche as suas cadeiras a partir do plano de estudos da faculdade. Logo a seguir responde à primeira pergunta de uma cadeira do seu ano. No Início, a lista «Primeiros passos» mostra o que experimentar a seguir, e cada secção explica-se a si própria na primeira visita. Para mudar faculdade, ano ou cadeiras, use o assistente rápido no seu perfil.' },
+  { id: 'n-app1', data: '2026-12-29', tit: 'O LEXDESK no ecrã principal do telemóvel', txt: 'Pode agora pôr o LEXDESK no ecrã principal, com ícone próprio, e abri-lo em ecrã inteiro como uma aplicação. No iPhone: no Safari, toque em Partilhar e depois em «Adicionar ao ecrã principal». No Android: no Chrome, abra o menu ⋮ e escolha «Instalar aplicação» ou «Adicionar ao ecrã principal». Mantendo o ícone premido, tem atalhos diretos para Praticar, Matéria, Lei e Flashcards (Android).' },
   { id: 'n-anim1', data: '2026-12-22', tit: 'Página de entrada animada', txt: 'A página de entrada ganhou movimento: o título aparece palavra a palavra, o simulador mostra a escolha da resposta certa, a calculadora faz a conta à sua frente e os cartões acompanham o rato. Quem prefere menos movimento (definição do sistema) continua a ver a página estática.' },
   { id: 'n-fc2', data: '2026-12-16', tit: 'Flashcards renovados e horário nas Cadeiras', txt: 'Os flashcards têm um novo aspeto: escolhe um baralho por disciplina, vira o cartão com um clique ou com a barra de espaço e muda de cartão com as setas do ecrã ou com as setas ← → do teclado. Deixa de ser preciso classificar cada resposta. A página «Cadeiras e horário» passa também a mostrar o horário semanal por baixo do plano de estudos.' },
   { id: 'n-juris12', data: '2026-12-16', tit: 'Jurisprudência nas restantes disciplinas', txt: 'Processo Administrativo, Processo do Trabalho, Direito do Consumo, Direito da União Europeia (com os grandes acórdãos do Tribunal de Justiça), Direito Internacional Público e Ciência Política passam a ter acórdãos verificados em todos os guias; Economia, História do Direito e Direito Romano têm decisões nos temas em que os tribunais tratam a matéria.' },
@@ -11352,6 +11355,7 @@ function oauthEstado() {
 var _loginBodyRF = loginBody;
 loginBody = function (modo) {
   var h = _loginBodyRF(modo), reg = modo === 'registo';
+  if (reg) return h;
   var bts = '<div class="oa">' + [['google', 'Google', I.google], ['apple', 'Apple', I.apple]].map(function (p) { return '<button type="button" class="oa-b oa-' + p[0] + '" data-a="oauth" data-id="' + p[0] + '">' + p[2] + '<span>Continuar com ' + p[1] + '</span></button>'; }).join('') + '</div><div class="oa-ou"><span>ou com email</span></div>';
   var marca = '<div style="display:flex;flex-direction:column;gap:12px;width:100%;text-align:left">';
   return h.replace(marca, marca + bts + '<span class="oa-nota">Ao continuar com Google ou Apple' + (reg ? '' : ' pela primeira vez') + ' confirma que tem pelo menos ' + LEGAL.idade + ' anos e aceita os Termos e a Política de privacidade.</span>');
@@ -11632,6 +11636,310 @@ render = function () { var r = _renderANI.apply(this, arguments); if (S.view ===
     if (!raf) raf = requestAnimationFrame(function () { raf = 0; v.style.setProperty('--px', px.toFixed(3)); v.style.setProperty('--py', py.toFixed(3)); });
   }, { passive: true });
 })();
+
+/* ===== PRIMEIRO CONTACTO: quem é, universidade, ano, cadeiras e primeira pergunta; primeiros passos e dicas ===== */
+var PC = null;
+var PC_SIG = { fduc: 'UC', fdul: 'UL', uminho: 'UM', nova: 'NOVA', fdup: 'UP', iscte: 'ISCTE', 'ucp-lx': 'UCP', 'ucp-porto': 'UCP', 'lusofona-lx': 'ULHT', 'lusofona-porto': 'ULP', 'lusiada-lx': 'ULL', 'lusiada-norte': 'ULN', upt: 'UPT', autonoma: 'UAL', europeia: 'UE', ismat: 'ISMAT' };
+var PC_TIPOS = [['lic', 'Estudante de Direito', 'Licenciatura ou mestrado', 'cap'], ['estag', 'Advogado estagiário', 'A preparar o exame da Ordem', 'mala'], ['prof', 'Jurista', 'Advogado, solicitador, magistrado ou outro', 'bal'], ['doc', 'Docente', 'Ensino numa faculdade de Direito', 'pen']];
+var PC_IC = {
+  cap: '<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>',
+  mala: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+  bal: '<path d="M12 3v18M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/>',
+  pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>'
+};
+function pcSvg(k, cor) { return '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="' + (cor || 'currentColor') + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + PC_IC[k] + '</svg>'; }
+function pcEstado() { var p = perfilUser(); return (p && p.pc) || lsGet('lexdesk_pc') || ''; }
+function pcSig(i) { return PC_SIG[i.id] || i.nome.split(/\s+/).filter(function (w) { return /^[A-ZÁÉÍÓÚ]/.test(w); }).map(function (w) { return w[0]; }).join('').slice(0, 4); }
+function pcEstudante() { return PC && (PC.tipo === 'lic' || PC.tipo === 'mest'); }
+function pcSeq() { return pcEstudante() ? (PC.tipo === 'mest' ? ['uni', 'ano'] : ['uni', 'ano', 'cads']) : []; }
+function pcPlano() {
+  if (!PC.ano || PC.tipo !== 'lic') return null;
+  var P = PLANOS[PC.inst];
+  if (P) return { obr: (P.p[PC.ano] || []), opc: ((P.o || {})[PC.ano] || []), fonte: P.fonte, aprox: false };
+  return { obr: PLANO_EXEMPLO[PC.ano] || [], opc: [], fonte: '', aprox: true };
+}
+function pcAbrir(passo) {
+  var p = perfilUser(), pf = perfil(), t = p && p.tipo && p.tipo !== 'outro' ? p.tipo : null;
+  if (t === 'licd') t = 'lic';
+  PC = { passo: passo || 'quem', tipo: t, inst: (pf && pf.instId) || '', ano: t === 'lic' ? ((pf && pf.ano) || (p && p.ano) || null) : null, q: '', sel: null, k: null, qid: null, resp: null, vistas: {} };
+  if (PC.passo !== 'quem' && !PC.tipo) PC.passo = 'quem';
+  if ((PC.passo === 'uni' || PC.passo === 'ano' || PC.passo === 'cads') && !pcEstudante()) PC.passo = 'pergunta';
+  S.pcFoco = null; pcPintar(); pcFocar();
+}
+function pcFechar() { var o = document.getElementById('pcx'); if (o) o.parentNode.removeChild(o); document.documentElement.classList.remove('pcx-on'); PC = null; }
+function pcCab(i, n) {
+  var h = '<div class="pcx-cab">' + (i > 0 || PC.passo !== 'quem' ? '<button class="pcx-volta" data-a="pc-ant" aria-label="Voltar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>' : '<span class="pcx-logo">' + (I.scale || '') + '<b>LEX<i>DESK</i></b></span>') +
+    (n ? '<span class="pcx-np">Passo ' + i + ' de ' + n + '</span>' : '<span></span>') + '<span class="pcx-esp"></span></div>';
+  if (n) { h += '<div class="pcx-prog" aria-hidden="true">'; for (var j = 1; j <= n; j++) h += '<span' + (j <= i ? ' class="on"' : '') + '></span>'; h += '</div>'; }
+  return h;
+}
+function pcQuem() {
+  return '<div class="pcx-in pcx-esc">' + pcCab(0, 0) + '<div class="pcx-corpo"><p class="pcx-k">Bem-vindo</p><h1 class="pcx-h1" id="pcx-t">Vamos preparar o LEXDESK para si.</h1><p class="pcx-sub">Três perguntas rápidas e mostramos-lhe a matéria, as questões e o horário das suas cadeiras.</p>' +
+    '<p class="pcx-lab">Quem é?</p><div class="pcx-ops" role="radiogroup" aria-labelledby="pcx-t">' + PC_TIPOS.map(function (t) {
+      var on = PC.tipo === t[0] || (t[0] === 'lic' && PC.tipo === 'mest');
+      return '<button class="pcx-op' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="pc-tipo" data-id="' + t[0] + '"><span class="pcx-op-i">' + pcSvg(t[3]) + '</span><span class="pcx-op-t"><b>' + t[1] + '</b><span>' + t[2] + '</span></span></button>';
+    }).join('') + '</div></div>' +
+    '<div class="pcx-pe"><button class="pcx-bt ouro" data-a="pc-seg"' + (PC.tipo ? '' : ' disabled') + '>Continuar</button>' + (sessaoAtiva() ? '' : '<p class="pcx-ja">Já tem conta? <button data-a="pc-entrar">Iniciar sessão</button></p>') + '</div></div>';
+}
+function pcUni() {
+  var q = norm(PC.q).trim(), lista = INSTITUICOES.filter(function (i) { return !q || norm(i.nome + ' ' + (i.uo || '') + ' ' + (i.local || '') + ' ' + pcSig(i)).indexOf(q) >= 0; });
+  var item = function (i) {
+    var on = PC.inst === i.id;
+    return '<button class="pcx-uni' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="pc-inst" data-id="' + i.id + '"><span class="pcx-sig">' + esc(pcSig(i)) + '</span><span class="pcx-op-t"><b>' + esc(i.nome) + '</b><span>' + esc((i.local || '') + ' · ' + (i.tipo === 'Público' ? 'Pública' : 'Privada') + (PLANOS[i.id] ? '' : ' · plano aproximado')) + '</span></span>' + (on ? '<span class="pcx-ok" aria-hidden="true">✓</span>' : '') + '</button>';
+  };
+  var pub = lista.filter(function (i) { return i.tipo === 'Público'; }), pri = lista.filter(function (i) { return i.tipo !== 'Público'; });
+  var grupo = function (t, l) { return l.length ? '<p class="pcx-gr">' + t + '</p>' + l.map(item).join('') : ''; };
+  return '<div class="pcx-in">' + pcCab(1, pcSeq().length) + '<div class="pcx-corpo"><h1 class="pcx-h1" id="pcx-t">Onde estuda?</h1><p class="pcx-sub">Com a sua faculdade preenchemos as cadeiras do seu plano de estudos.</p>' +
+    '<label class="pcx-pesq"><span class="sr-only">Pesquisar universidade</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pcx-q" type="search" autocomplete="off" placeholder="Nome ou cidade, por exemplo «Porto»" value="' + esc(PC.q) + '"></label>' +
+    '<div class="pcx-lista" role="radiogroup" aria-labelledby="pcx-t">' + (lista.length ? grupo('Públicas', pub) + grupo('Privadas', pri) : '<p class="pcx-vazio">Nenhuma faculdade com esse nome.</p>') + '</div>' +
+    '<button class="pcx-lk" data-a="pc-inst" data-id="">A minha faculdade não está na lista</button></div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-seg"' + (PC.inst || PC.semInst ? '' : ' disabled') + '>Continuar</button></div></div>';
+}
+function pcAno() {
+  var i = instById(PC.inst), b = function (v, t) { var on = v === 'mest' ? PC.tipo === 'mest' : (PC.tipo === 'lic' && PC.ano === v); return '<button class="pcx-ano' + (v === 'mest' ? ' larg' : '') + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="pc-ano" data-id="' + v + '">' + t + '</button>'; };
+  return '<div class="pcx-in">' + pcCab(2, pcSeq().length) + '<div class="pcx-corpo">' + (i ? '<span class="pcx-chip"><span class="pcx-sig sm">' + esc(pcSig(i)) + '</span>' + esc(i.nome) + '</span>' : '') +
+    '<h1 class="pcx-h1" id="pcx-t">Em que ano está?</h1><p class="pcx-sub">Pode mudar mais tarde no seu perfil.</p><div class="pcx-anos" role="radiogroup" aria-labelledby="pcx-t">' +
+    b(1, '<b>1.º</b><span>ano</span>') + b(2, '<b>2.º</b><span>ano</span>') + b(3, '<b>3.º</b><span>ano</span>') + b(4, '<b>4.º</b><span>ano</span>') + b('mest', 'Mestrado') + '</div>' +
+    (PC.tipo === 'mest' ? '' : '<p class="pcx-info">Tem cadeiras em atraso de anos anteriores? Pode juntá-las no passo seguinte.</p>') + '</div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-seg"' + ((PC.tipo === 'lic' && PC.ano) || PC.tipo === 'mest' ? '' : ' disabled') + '>' + (PC.tipo === 'mest' ? 'Continuar' : 'Ver as minhas cadeiras') + '</button></div></div>';
+}
+function pcCads() {
+  var pl = pcPlano(); if (!pl) return pcAno();
+  if (!PC.sel) { PC.sel = {}; pl.obr.forEach(function (x) { PC.sel[x[0]] = true; }); pl.opc.forEach(function (x) { PC.sel[x[0]] = false; }); (PC.extra || []).forEach(function (n) { PC.sel[n] = true; }); }
+  var linha = function (x) { var n = x[0], k = cadParaDisc(n), on = !!PC.sel[n]; return '<label class="pcx-cad' + (on ? '' : ' off') + '"><input type="checkbox" data-pc-cad="' + esc(n) + '"' + (on ? ' checked' : '') + '><span>' + esc(n) + '</span>' + (k && DISC[k] ? '<em>' + esc(DISC[k].curto || DISC[k].nome) + '</em>' : '') + '</label>'; };
+  var sem = function (s) { var l = pl.obr.filter(function (x) { return (x[1] || 1) === s; }), n = l.filter(function (x) { return PC.sel[x[0]]; }).length; return l.length ? '<div class="pcx-sem"><span>' + s + '.º semestre</span><span>' + n + ' de ' + l.length + '</span></div><div class="pcx-cads">' + l.map(linha).join('') + '</div>' : ''; };
+  var extra = (PC.extra || []).map(function (n) { return [n, 1]; });
+  var tot = Object.keys(PC.sel).filter(function (n) { return PC.sel[n]; }).length, i = instById(PC.inst);
+  return '<div class="pcx-in">' + pcCab(3, 3) + '<div class="pcx-corpo"><h1 class="pcx-h1" id="pcx-t">As suas cadeiras do ' + PC.ano + '.º ano</h1><p class="pcx-sub">' + (pl.aprox ? 'Ainda não temos o plano ' + (i ? 'da ' + esc(i.nome) : 'da sua faculdade') + ': estas são as cadeiras mais comuns deste ano. Ajuste às suas.' : 'Preenchidas com o plano de estudos ' + (i ? 'da ' + esc(i.nome) : '') + '. Desmarque as que já fez.') + '</p>' +
+    sem(1) + sem(2) + (pl.opc.length ? '<div class="pcx-sem"><span>Optativas</span><span>escolha as suas</span></div><div class="pcx-cads">' + pl.opc.map(linha).join('') + '</div>' : '') +
+    (extra.length ? '<div class="pcx-sem"><span>Acrescentadas por si</span><span></span></div><div class="pcx-cads">' + extra.map(linha).join('') + '</div>' : '') +
+    '<div class="pcx-add"><label for="pcx-nova" class="sr-only">Nome da cadeira</label><input id="pcx-nova" placeholder="Juntar cadeira em atraso ou optativa" autocomplete="off"><button class="pcx-add-b" data-a="pc-cad-add" aria-label="Juntar cadeira">+</button></div>' +
+    (pl.fonte ? '<p class="pcx-fonte">Fonte: ' + esc(pl.fonte) + '</p>' : '') + '</div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-seg"' + (tot ? '' : ' disabled') + '>Confirmar ' + tot + (tot === 1 ? ' cadeira' : ' cadeiras') + '</button></div></div>';
+}
+function pcDiscPergunta() {
+  if (PC.k) return PC.k;
+  var cand = [];
+  if (PC.tipo === 'lic' && PC.sel) {
+    var pl = pcPlano(), s = semAtual(), semDe = {};
+    if (pl) pl.obr.concat(pl.opc).forEach(function (x) { semDe[x[0]] = x[1] || 1; });
+    var nomes = Object.keys(PC.sel).filter(function (n) { return PC.sel[n]; });
+    nomes.sort(function (a, b) { return (semDe[a] === s ? 0 : 1) - (semDe[b] === s ? 0 : 1); });
+    nomes.forEach(function (n) { var k = cadParaDisc(n); if (k && cand.indexOf(k) < 0) cand.push(k); });
+  }
+  cand = cand.concat(PC.tipo === 'estag' ? ['pp', 'pc'] : ['pc', 'tgdc', 'const']);
+  for (var i = 0; i < cand.length; i++) if (QUESTOES.some(function (q) { return q.d === cand[i] && q.o && q.e; })) return (PC.k = cand[i]);
+  return (PC.k = QUESTOES[0].d);
+}
+function pcNovaQ() {
+  var k = pcDiscPergunta(), feitas = estUltimo(), l = QUESTOES.filter(function (q) { return q.d === k && q.o && q.o.length <= 5 && q.e && q.q.length < 260 && q.id !== PC.qid && feitas[q.id] == null; });
+  if (!l.length) l = QUESTOES.filter(function (q) { return q.d === k && q.o && q.e && q.id !== PC.qid; });
+  PC.qid = l[Math.floor(Math.random() * l.length)].id; PC.resp = null;
+}
+function pcPergunta() {
+  if (!PC.qid) pcNovaQ();
+  var q = QUESTOES.filter(function (x) { return x.id === PC.qid; })[0], r = PC.resp, k = q.d;
+  var ops = q.o.map(function (o, i) {
+    var cl = r == null ? '' : i === q.a ? ' certa' : i === r ? ' errada' : ' apagada';
+    return '<button class="pcx-r' + cl + '" data-a="pc-resp" data-id="' + i + '"' + (r == null ? '' : ' disabled') + '><span>' + esc(o) + '</span>' + (r != null && i === q.a ? '<b>✓ Certo</b>' : r === i ? '<b>✗</b>' : '') + '</button>';
+  }).join('');
+  var fb = r == null ? '' : '<div class="pcx-porq" role="status"><p class="pcx-k">Porquê</p><p>' + esc(q.e) + '</p></div>' +
+    '<div class="pcx-parab"><span aria-hidden="true">' + (r === q.a ? '🏆' : '💡') + '</span><p>' + (r === q.a ? '<b>Muito bem, resposta certa.</b> Há muitas mais das suas cadeiras à sua espera.' : '<b>Quase.</b> É assim que se aprende: esta questão volta mais tarde para a rever.') + '</p></div>';
+  return '<div class="pcx-in">' + '<div class="pcx-cab"><span class="pcx-k" style="margin:0">⚡ A sua primeira pergunta</span><span></span><span class="pcx-esp"></span></div>' +
+    '<div class="pcx-corpo"><span class="pcx-chip vinho">' + esc(DISC[k] ? DISC[k].nome : '') + '</span><h1 class="pcx-h1 q" id="pcx-t">' + esc(q.q) + '</h1><div class="pcx-rs">' + ops + '</div>' + fb + '</div>' +
+    '<div class="pcx-pe">' + (r == null ? '<p class="pcx-dica">Escolha uma resposta.</p>' : '<button class="pcx-bt" data-a="pc-fim">Ir para o meu painel</button><button class="pcx-lk c" data-a="pc-outra">Responder a mais uma</button>') + '</div></div>';
+}
+function pcPintar() {
+  if (!PC) return;
+  var o = document.getElementById('pcx');
+  if (!o) { o = document.createElement('div'); o.id = 'pcx'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'pcx-t'); o.className = 'pcx-novo'; setTimeout(function () { o.classList.remove('pcx-novo'); }, 450); document.body.appendChild(o); document.documentElement.classList.add('pcx-on'); }
+  var f = { quem: pcQuem, uni: pcUni, ano: pcAno, cads: pcCads, pergunta: pcPergunta }[PC.passo] || pcQuem;
+  var ae = document.activeElement, fid = ae && ae.id === 'pcx-q' ? ae.selectionStart : null, c0 = o.querySelector('.pcx-corpo'), st = c0 ? c0.scrollTop : 0, mesmo = o.dataset.passo === PC.passo;
+  o.innerHTML = f(); o.dataset.passo = PC.passo;
+  if (mesmo) { var c1 = o.querySelector('.pcx-corpo'); if (c1) c1.scrollTop = st; }
+  if (fid != null) { var inp = document.getElementById('pcx-q'); if (inp) { inp.focus(); try { inp.setSelectionRange(fid, fid); } catch (e) { } } }
+  if (S.pcFoco) { var b = o.querySelector('[data-a="' + S.pcFoco[0] + '"][data-id="' + S.pcFoco[1] + '"]'); if (b) b.focus({ preventScroll: true }); S.pcFoco = null; }
+}
+function pcFocar() { setTimeout(function () { var o = document.getElementById('pcx'); if (!o) return; var c = o.querySelector('.pcx-corpo'); if (c) c.scrollTop = 0; var t = o.querySelector('#pcx-t'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); } }, 30); }
+function pcIr(passo) { PC.passo = passo; pcPintar(); pcFocar(); }
+function pcGuardar() {
+  var antes = perfilUser(), t = PC.tipo || 'outro', mudou = !antes || antes.tipo !== t;
+  guardarPerfilUser({ tipo: t, ano: t === 'lic' ? (PC.ano || 1) : (antes && antes.ano) || 1, hidden: mudou ? null : antes.hidden, ordem: mudou ? null : antes.ordem, pc: 'feito' });
+  lsSet('lexdesk_pc', 'feito'); lsSet('lexdesk_onb', 'feito');
+  if (!pcEstudante()) return;
+  var pa = clone(perfil() || { id: 'perfil', kind: 'perfil', ano: 1, disciplinas: [] }), i = instById(PC.inst);
+  pa.id = 'perfil'; pa.kind = 'perfil'; pa.instId = PC.inst || ''; if (i) pa.curso = i.cursos[0].nome;
+  if (PC.tipo === 'lic' && PC.ano) {
+    pa.ano = PC.ano;
+    var nomes = Object.keys(PC.sel || {}).filter(function (n) { return PC.sel[n]; });
+    pa.disciplinas = nomes;
+    if (PLANOS[PC.inst]) importarPlanoInst(PC.inst);
+    var pl = pcPlano(), semDe = {};
+    if (pl) pl.obr.concat(pl.opc).forEach(function (x) { semDe[x[0]] = x[1] || 1; });
+    Object.keys(PC.sel || {}).forEach(function (n, ix) {
+      var c = cads().filter(function (x) { return x.nome === n; })[0], est = PC.sel[n] ? 'Em curso' : (pl && pl.obr.some(function (x) { return x[0] === n; }) ? 'Aprovada' : null);
+      if (!est) return;
+      if (!c) { if (PC.sel[n]) Store.put({ id: uid('cad'), kind: 'cad', ano: PC.ano, sem: semDe[n] || 1, ordem: 50 + ix, nome: n, estado: est, nota: '', docente: '' }); return; }
+      if (c.estado !== est && (c.estado === 'Por fazer' || c.estado === 'Em curso')) { c = clone(c); c.estado = est; Store.put(c); }
+    });
+    S.ano = PC.ano; S.apAno = PC.ano;
+  }
+  Store.put(pa);
+}
+function ppFlags() { var p = perfilUser(), l = {}; try { l = JSON.parse(lsGet('lexdesk_pp') || '{}') || {}; } catch (e) { } var s = (p && p.pp) || {}; Object.keys(s).forEach(function (k) { l[k] = l[k] || s[k]; }); return l; }
+function ppMarcar(k) { var f = ppFlags(); if (f[k]) return; f[k] = 1; lsSet('lexdesk_pp', JSON.stringify(f)); if (perfilUser()) guardarPerfilUser({ pp: f }); }
+function ppItens() {
+  var f = ppFlags(), pf = perfil();
+  return [
+    ['cads', 'Escolher as suas cadeiras', pf && pf.instId ? (pf.disciplinas || []).length + ' cadeiras do ' + (pf.ano || 1) + '.º ano' : 'Faculdade, ano e cadeiras, em 30 segundos', !!(pf && (pf.instId || (pf.disciplinas || []).length)) || !!(perfilUser() && ['estag', 'prof', 'doc', 'licd'].indexOf(perfilUser().tipo) >= 0), 'data-a="pc-abrir" data-id="uni"'],
+    ['q', 'Responder à primeira questão', 'Com explicação e o artigo da lei', Object.keys(estUltimo()).length > 0, 'data-go="exames"'],
+    ['guia', 'Abrir um tema da matéria explicada', 'A ideia central, os artigos e os erros comuns', !!f.guia, 'data-go="guias"'],
+    ['fc', 'Experimentar os flashcards', 'Vire o cartão e avance com as setas', !!f.fc, 'data-go="flashcards"'],
+    ['conta', 'Criar conta para guardar o progresso', 'Grátis, em menos de um minuto', sessaoAtiva(), 'data-a="login-open" data-id="registo"']
+  ];
+}
+function ppCartao() {
+  if (!pcEstado() || lsGet('lexdesk_pp_fim')) return '';
+  var it = ppItens(), n = it.filter(function (x) { return x[3]; }).length;
+  if (n === it.length) return '<section class="card pp pp-fim"><div class="pp-cel" aria-hidden="true">🎉</div><div class="pp-ct"><h2>Tudo pronto</h2><p>Já conhece o essencial do LEXDESK. Bom estudo!</p></div><button class="btn sm" data-a="pp-fechar">Fechar</button></section>';
+  return '<section class="card pp" aria-labelledby="pp-h"><div class="pp-hd"><h2 id="pp-h">Primeiros passos</h2><span class="pp-n">' + n + ' de ' + it.length + '</span><button class="pp-x" data-a="pp-fechar" aria-label="Esconder os primeiros passos" title="Esconder">×</button></div>' +
+    '<div class="pp-bar" role="progressbar" aria-label="Progresso dos primeiros passos" aria-valuemin="0" aria-valuemax="' + it.length + '" aria-valuenow="' + n + '"><i style="width:' + Math.round(100 * n / it.length) + '%"></i></div><ol class="pp-l">' +
+    it.map(function (x) { return '<li class="' + (x[3] ? 'ok' : '') + '">' + (x[3] ? '<span class="pp-i" aria-hidden="true">✓</span><span class="pp-t"><b>' + x[1] + '</b><span>' + esc(x[2]) + '</span></span><span class="sr-only">(feito)</span>' : '<button class="pp-b" ' + x[4] + '><span class="pp-i" aria-hidden="true"></span><span class="pp-t"><b>' + x[1] + '</b><span>' + esc(x[2]) + '</span></span><span class="pp-s" aria-hidden="true">›</span></button>') + '</li>'; }).join('') + '</ol></section>';
+}
+var _vPainelPC = vPainel;
+vPainel = function () {
+  var h = _vPainelPC.apply(this, arguments), c = ppCartao();
+  if (!c) return h;
+  var novo = c.indexOf('pp-fim') < 0 && Object.keys(estUltimo()).length < 3;
+  var i = h.indexOf('<section class="bento"');
+  if (i >= 0) { var j = h.indexOf('</section>', i); return h.slice(0, i) + c + (novo && j > 0 ? h.slice(j + 10) : h.slice(i)); }
+  var k = h.indexOf('</section>'); return k > 0 ? h.slice(0, k + 10) + c + h.slice(k + 10) : c + h;
+};
+/* tutorial obrigatório: a página de entrada não tem «Saltar» e a escolha de fase continua no primeiro contacto */
+var _vBemvindoSK = vBemvindo;
+vBemvindo = function () { return _vBemvindoSK.apply(this, arguments).replace('<div class="bv3-skip"><button data-a="onb-saltar">Saltar por agora</button></div>', '').replace('<div class="bv-f"><button class="bv-skip" data-a="onb-saltar">Saltar por agora</button></div>', ''); };
+var _onbFimPC = A['onb-fim'];
+A['onb-fim'] = function (el) {
+  if (pcEstado() === 'feito' || !ONB.tipo) return _onbFimPC.apply(this, arguments);
+  var t = ONB.tipo === 'licd' ? 'lic' : ONB.tipo;
+  if (t === 'doc') return _onbFimPC.apply(this, arguments);
+  pcAbrir('quem'); PC.tipo = t; if (t === 'lic') PC.ano = ONB.ano || null;
+  pcIr(t === 'lic' || t === 'mest' ? 'uni' : 'quem');
+};
+A['onb-saltar'] = function () { pcAbrir('quem'); };
+A['pc-saltar'] = function () { };
+var _vMinhasDiscPC = vMinhasDisc;
+vMinhasDisc = function (pf) { return _vMinhasDiscPC.apply(this, arguments).replace('<button class="btn wine" data-a="perfil-edit">Definir perfil</button>', '<button class="btn wine" data-a="pc-abrir" data-id="uni">Escolher faculdade e cadeiras</button>'); };
+var _modCadeirasPC = modCadeiras;
+modCadeiras = function () { return _modCadeirasPC.apply(this, arguments).replace('<button class="btn sm wine" data-go="cadeiras">Escolher cadeiras</button>', '<button class="btn sm wine" data-a="pc-abrir" data-id="uni">Escolher cadeiras</button>'); };
+var _openPerfilPC = openPerfil;
+openPerfil = function () {
+  var r = _openPerfilPC.apply(this, arguments), m = document.querySelector('#ov .modal p.sub');
+  if (m) { var d = document.createElement('div'); d.innerHTML = '<button class="btn sm gold" data-a="pc-abrir" data-id="uni" style="margin-top:10px">Assistente rápido: faculdade, ano e cadeiras</button>'; m.parentNode.insertBefore(d.firstChild, m.nextSibling); }
+  return r;
+};
+A['pc-abrir'] = function (el) { closeModal(); pcAbrir(el && el.dataset && el.dataset.id); };
+A['bv-escolher'] = function () { pcAbrir('quem'); };
+A['pc-tipo'] = function (el) { PC.tipo = el.dataset.id; S.pcFoco = ['pc-tipo', PC.tipo]; pcPintar(); };
+A['pc-explorar'] = function () { PC.tipo = 'outro'; pcGuardar(); pcFechar(); lsSet('lexdesk_pc', 'feito'); go('painel'); toast('Tem acesso a tudo. Pode personalizar mais tarde no seu perfil.'); };
+A['pc-entrar'] = function (el) { pcFechar(); A['login-open']({ dataset: { id: 'entrar' } }); };
+A['pc-inst'] = function (el) { PC.inst = el.dataset.id; PC.semInst = !el.dataset.id; PC.sel = null; PC.k = null; if (!el.dataset.id) { pcIr('ano'); return; } S.pcFoco = ['pc-inst', PC.inst]; pcPintar(); };
+A['pc-ano'] = function (el) { var v = el.dataset.id; if (v === 'mest') { PC.tipo = 'mest'; PC.ano = null; } else { PC.tipo = 'lic'; PC.ano = Number(v); } PC.sel = null; PC.k = null; S.pcFoco = ['pc-ano', v]; pcPintar(); };
+A['pc-seg'] = function () {
+  var p = PC.passo;
+  if (p === 'quem') { if (!PC.tipo) return; if (pcEstudante()) pcIr('uni'); else if (PC.tipo === 'doc') { pcGuardar(); pcFechar(); go('painel'); toast('Início adaptado ao perfil «Docente».'); } else { pcGuardar(); pcIr('pergunta'); } return; }
+  if (p === 'uni') { pcIr('ano'); return; }
+  if (p === 'ano') { if (PC.tipo === 'mest') { pcGuardar(); pcIr('pergunta'); } else if (PC.ano) pcIr('cads'); return; }
+  if (p === 'cads') { pcGuardar(); pcIr('pergunta'); }
+};
+A['pc-ant'] = function () { var p = PC.passo; pcIr(p === 'cads' ? 'ano' : p === 'ano' ? 'uni' : 'quem'); };
+A['pc-cad-add'] = function () { var i = document.getElementById('pcx-nova'), v = i && i.value.trim(); if (!v) { if (i) i.focus(); return; } PC.extra = (PC.extra || []).concat([v]); if (PC.sel) PC.sel[v] = true; pcPintar(); var n = document.getElementById('pcx-nova'); if (n) n.focus(); };
+A['pc-resp'] = function (el) {
+  var q = QUESTOES.filter(function (x) { return x.id === PC.qid; })[0]; if (!q || PC.resp != null) return;
+  PC.resp = Number(el.dataset.id); var ok = PC.resp === q.a;
+  Store.put({ id: uid('at'), kind: 'attempt', discLabel: DISC[q.d] ? DISC[q.d].nome : '', mode: 'primeira', total: 1, correct: ok ? 1 : 0, ms: 0, answers: [{ id: q.id, ok: ok }], createdAt: Date.now() });
+  pcPintar(); setTimeout(function () { var f = document.querySelector('#pcx .pcx-porq'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 40);
+};
+A['pc-outra'] = function () { pcNovaQ(); pcPintar(); pcFocar(); };
+A['pc-fim'] = function () { if (!pcEstado()) pcGuardar(); pcFechar(); go('painel'); window.scrollTo(0, 0); };
+A['pc-saltar'] = function () {
+  lsSet('lexdesk_pc', 'saltado'); lsSet('lexdesk_onb', 'saltado');
+  if (!perfilUser()) guardarPerfilUser({ tipo: 'outro', pc: 'saltado' }); else if (!perfilUser().pc) guardarPerfilUser({ pc: 'saltado' });
+  pcFechar(); go('painel'); toast('Pode personalizar quando quiser nos «Primeiros passos».');
+};
+A['pp-fechar'] = function () { lsSet('lexdesk_pp_fim', '1'); render(); };
+document.addEventListener('input', function (ev) { if (ev.target && ev.target.id === 'pcx-q' && PC) { PC.q = ev.target.value; pcPintar(); } });
+document.addEventListener('change', function (ev) { var t = ev.target; if (t && t.dataset && t.dataset.pcCad != null && PC && PC.sel) { PC.sel[t.dataset.pcCad] = t.checked; S.pcFocoCad = t.dataset.pcCad; pcPintar(); var n = document.querySelector('#pcx [data-pc-cad="' + (window.CSS && CSS.escape ? CSS.escape(S.pcFocoCad) : S.pcFocoCad) + '"]'); if (n) n.focus({ preventScroll: true }); } });
+document.addEventListener('keydown', function (ev) {
+  if (!document.getElementById('pcx')) return;
+  if (ev.key === 'Enter' && ev.target && ev.target.id === 'pcx-nova') { ev.preventDefault(); A['pc-cad-add'](); }
+  if (ev.key === 'Tab') { var f = [].filter.call(document.querySelectorAll('#pcx button:not([disabled]),#pcx input'), function (x) { return x.offsetParent !== null; }); if (!f.length) return; var a = f[0], z = f[f.length - 1]; if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); } }
+}, true);
+/* primeira visita: a página de entrada só abre sozinha a quem chega pela entrada principal; quem chega por um link lê o que procurava */
+var _onbVerificarPC = onbVerificar;
+onbVerificar = function () {
+  var h = (location.hash || '').replace('#', '');
+  if (h && h !== 'painel' && h !== 'bemvindo') return;
+  return _onbVerificarPC.apply(this, arguments);
+};
+var _bvArranquePC = bvArranque;
+bvArranque = function (h0) {
+  var lig = h0 && h0 !== 'painel' && h0 !== 'bemvindo' && VIEWS.indexOf(h0) >= 0;
+  if (lig && lsGet('lexdesk_sessao') !== 'on' && !S.salaConvite) return;
+  return _bvArranquePC.apply(this, arguments);
+};
+/* conta nova sem primeiro contacto: abre-o logo após o registo */
+var _carregarMeuPerfilPC = carregarMeuPerfil;
+carregarMeuPerfil = function () {
+  return _carregarMeuPerfilPC.apply(this, arguments).then(function (p) {
+    setTimeout(function () {
+      try {
+        var u = S.user && S.user.session && S.user.session.user, nova = u && u.created_at && Date.now() - new Date(u.created_at).getTime() < 20 * 60 * 1000;
+        if (!sessaoAtiva() || !nova || pcEstado() || (perfil() && perfil().instId) || document.getElementById('pcx') || document.getElementById('ov')) return;
+        var t = perfilUser() && perfilUser().tipo; pcAbrir(t === 'lic' || t === 'mest' ? 'uni' : t && t !== 'outro' ? 'pergunta' : 'quem');
+      } catch (e) { }
+    }, 1500);
+    return p;
+  });
+};
+/* sugestão discreta para quem chegou por um link e já viu algumas páginas */
+var PC_DICAS = {
+  flashcards: ['Como usar os flashcards', [['👆', '<b>Toque no cartão</b> (ou prima espaço) para ver a resposta.'], ['‹ ›', '<b>Use as setas</b> para mudar de cartão. No computador, também as teclas ← →.'], ['↻', 'Os cartões que viu <b>voltam mais tarde</b> para os rever.']]],
+  guias: ['Como usar a matéria explicada', [['📖', 'Cada tema tem <b>a ideia central</b>, o regime com os artigos e os erros que mais tiram valores.'], ['🔎', 'Filtre pela disciplina no topo, ou pesquise com <b>Ctrl K</b>.'], ['✓', 'Os temas que abre ficam marcados como estudados.']]],
+  exames: ['Como praticar', [['🎯', 'Escolha uma disciplina e responda: cada questão tem <b>explicação e artigo</b>.'], ['🔁', 'As que errar <b>voltam na revisão do dia</b>, até as dominar.'], ['⏱️', 'A <b>frequência simulada</b> treina como no dia do exame.']]],
+  lei: ['Como consultar a lei', [['§', 'Escolha o diploma e <b>salte para um artigo</b> pelo número.'], ['🔗', 'Os artigos citados na matéria e nas questões <b>abrem aqui</b>.'], ['⭐', 'Guarde os artigos que mais usa.']]]
+};
+function pcDica(v) {
+  var d = PC_DICAS[v]; if (!d || lsGet('lexdesk_dicas_off') || lsGet('lexdesk_dica_' + v) || document.getElementById('ov') || document.getElementById('pcx') || document.getElementById('pcd')) return;
+  lsSet('lexdesk_dica_' + v, '1');
+  var o = document.createElement('div'); o.id = 'pcd';
+  o.innerHTML = '<div class="pcd-fundo" data-a="pcd-ok"></div><div class="pcd-c" role="dialog" aria-modal="true" aria-labelledby="pcd-t"><p class="pcd-k"><span aria-hidden="true">💡</span> Primeira vez aqui</p><h2 id="pcd-t">' + d[0] + '</h2><ul>' + d[1].map(function (x) { return '<li><span class="pcd-i" aria-hidden="true">' + x[0] + '</span><span>' + x[1] + '</span></li>'; }).join('') + '</ul><button class="pcx-bt" data-a="pcd-ok">Percebi</button></div>';
+  document.body.appendChild(o); setTimeout(function () { var b = o.querySelector('.pcx-bt'); if (b) b.focus({ preventScroll: true }); }, 30);
+}
+A['pcd-ok'] = function () { var o = document.getElementById('pcd'); if (o) o.parentNode.removeChild(o); };
+document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') { if (document.getElementById('pcd')) A['pcd-ok'](); } });
+var _renderPC = render;
+render = function () {
+  var r = _renderPC.apply(this, arguments);
+  try {
+    var v = S.view;
+    if (v === 'guia') ppMarcar('guia');
+    if (v === 'flashcards' && typeof FC !== 'undefined' && FC.sess) ppMarcar('fc');
+    if (PC_DICAS[v] && v !== S.pcDicaUlt) { S.pcDicaUlt = v; setTimeout(function () { if (S.view === v) pcDica(v); }, 600); }
+    if (v !== 'bemvindo' && !sessaoAtiva() && !pcEstado() && !lsGet('lexdesk_onb') && !lsGet('lexdesk_pc_sug')) {
+      S.pcVistas = S.pcVistas || {}; S.pcVistas[v] = 1;
+      if (Object.keys(S.pcVistas).length >= 3 && !document.getElementById('pcs')) {
+        lsSet('lexdesk_pc_sug', '1');
+        var s = document.createElement('div'); s.id = 'pcs'; s.setAttribute('role', 'status');
+        s.innerHTML = '<span>Quer ver a matéria e as questões das suas cadeiras?</span><button class="btn sm gold" data-a="pcs-sim">Personalizar</button><button class="pcs-x" data-a="pcs-nao" aria-label="Fechar">×</button>';
+        document.body.appendChild(s);
+      }
+    }
+  } catch (e) { }
+  return r;
+};
+A['pcs-sim'] = function () { A['pcs-nao'](); pcAbrir('quem'); };
+A['pcs-nao'] = function () { var s = document.getElementById('pcs'); if (s) s.parentNode.removeChild(s); };
 
 /* ===== LEXDESK — Jurisprudência essencial (sumários em texto original do LEXDESK, com ligação ao texto oficial) ===== */
 var JURIS = [];
