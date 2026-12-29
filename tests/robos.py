@@ -16,7 +16,7 @@ AQUI = pathlib.Path(__file__).resolve().parent
 INDEX = pathlib.Path(next((a for a in sys.argv[1:] if not a.startswith('--')), AQUI.parent / 'index.html')).resolve()
 RAPIDO = '--rapido' in sys.argv
 MOCK = (AQUI / 'mock_supabase.js').read_text(encoding='utf-8')
-INIT = "localStorage.setItem('lexdesk_sessao','on'); localStorage.setItem('lexdesk_onb','feito');"
+INIT = "localStorage.setItem('lexdesk_sessao','on'); localStorage.setItem('lexdesk_onb','feito'); localStorage.setItem('lexdesk_dicas_off','1');"
 
 VISTAS = ['painel', 'reputacao', 'flashcards', 'aula', 'lei', 'guias', 'glossario', 'calcheranca', 'calculadoras', 'mapapp', 'mapapc',
           'meet', 'instituicoes', 'atualidade', 'connect', 'chat', 'mensagens', 'salas', 'legal', 'prazos', 'agenda', 'dissertacao', 'ordem',
