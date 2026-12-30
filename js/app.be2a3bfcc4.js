@@ -7744,6 +7744,10 @@ var NOVIDADES = [
   { id: 'n-fil', data: '2026-12-01', tit: 'Nova cadeira: Filosofia do Direito', txt: 'Onze temas (conceito de filosofia do direito, justiça na tradição aristotélica, jusnaturalismo clássico e moderno, Kant, positivismo, correntes antiformalistas, direito e moral, teorias da justiça, direitos humanos e argumentação jurídica), três casos de reflexão e 46 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-adm-exame', data: '2026-12-01', tit: 'Administrativo: esquemas de resposta para exame', txt: 'Dois temas novos em Direito Administrativo — «Esquemas de resposta para exame» (delegação, imparcialidade, discricionariedade, audiência prévia, proporcionalidade, igualdade) e «Classificar entidades administrativas» —, dois casos práticos com resolução e 12 perguntas.', go: 'guias', bt: 'Ver a matéria' },
   { id: 'n-exm', data: '2026-12-02', tit: 'Exames-modelo em 12 disciplinas', txt: 'Novos exames-modelo completos, ao estilo dos exames de faculdade: uma hipótese longa com várias perguntas, uma pergunta teórica, cotações de 20 valores, grelha de correção e resolução-modelo. Disponíveis em Constitucional, Teoria Geral, Obrigações, Reais, Família, Penal, Administrativo, Processo Civil, Processo Penal, Trabalho, Comercial e Introdução ao Estudo do Direito.', go: 'casos', bt: 'Ver exames-modelo' },
+  { id: 'n-juris13', data: '2026-12-30', tit: 'Mais jurisprudência: acórdãos de uniformização', txt: 'Obrigações, Direito da Família e Processo Civil recebem acórdãos de uniformização de jurisprudência do Supremo, os que mais saem em exame: fiança omnibus, juros sobre indemnização atualizada, retenção do promitente-comprador consumidor, arrendamento e insolvência, prescrição das quotas do mútuo, casa construída em terreno próprio e impugnação da matéria de facto.' },
+  { id: 'n-pc3', data: '2026-12-30', tit: 'Escolha da faculdade e do ano mais simples', txt: 'As faculdades aparecem agora numa única lista por ordem alfabética, com pesquisa por nome ou cidade. No modo escuro, o ano e a faculdade escolhidos passam a ficar bem destacados.' },
+  { id: 'n-pc2', data: '2026-12-29', tit: 'Primeiro contacto para cada fase', txt: 'Estagiários indicam o regime e a data de inscrição do estágio e respondem a uma pergunta de Deontologia. Juristas escolhem a área de prática e veem logo um prazo calculado, a jurisprudência mais recente dessa área e as minutas. No mestrado, a área e a data de entrega da dissertação dão uma sugestão de calendário. Docentes indicam a cadeira e começam por criar questões ou um quiz ao vivo.' },
+  { id: 'n-conta2', data: '2026-12-29', tit: 'Criar conta passa a ser feito com email', txt: 'As contas novas criam-se com email e palavra-passe. Quem já entrou com Google ou Apple continua a poder iniciar sessão da mesma forma. O primeiro contacto (fase, faculdade, ano e cadeiras) passa a ser feito por todos os novos utilizadores, para que o Início mostre logo as cadeiras certas.' },
   { id: 'n-pc1', data: '2026-12-29', tit: 'Novo primeiro contacto: faculdade, ano e cadeiras', txt: 'Ao começar, o LEXDESK pergunta agora quem é, onde estuda e em que ano está, e preenche as suas cadeiras a partir do plano de estudos da faculdade. Logo a seguir responde à primeira pergunta de uma cadeira do seu ano. No Início, a lista «Primeiros passos» mostra o que experimentar a seguir, e cada secção explica-se a si própria na primeira visita. Para mudar faculdade, ano ou cadeiras, use o assistente rápido no seu perfil.' },
   { id: 'n-app1', data: '2026-12-29', tit: 'O LEXDESK no ecrã principal do telemóvel', txt: 'Pode agora pôr o LEXDESK no ecrã principal, com ícone próprio, e abri-lo em ecrã inteiro como uma aplicação. No iPhone: no Safari, toque em Partilhar e depois em «Adicionar ao ecrã principal». No Android: no Chrome, abra o menu ⋮ e escolha «Instalar aplicação» ou «Adicionar ao ecrã principal». Mantendo o ícone premido, tem atalhos diretos para Praticar, Matéria, Lei e Flashcards (Android).' },
   { id: 'n-anim1', data: '2026-12-22', tit: 'Página de entrada animada', txt: 'A página de entrada ganhou movimento: o título aparece palavra a palavra, o simulador mostra a escolha da resposta certa, a calculadora faz a conta à sua frente e os cartões acompanham o rato. Quem prefere menos movimento (definição do sistema) continua a ver a página estática.' },
@@ -11354,6 +11358,7 @@ function oauthEstado() {
 var _loginBodyRF = loginBody;
 loginBody = function (modo) {
   var h = _loginBodyRF(modo), reg = modo === 'registo';
+  if (reg) return h;
   var bts = '<div class="oa">' + [['google', 'Google', I.google], ['apple', 'Apple', I.apple]].map(function (p) { return '<button type="button" class="oa-b oa-' + p[0] + '" data-a="oauth" data-id="' + p[0] + '">' + p[2] + '<span>Continuar com ' + p[1] + '</span></button>'; }).join('') + '</div><div class="oa-ou"><span>ou com email</span></div>';
   var marca = '<div style="display:flex;flex-direction:column;gap:12px;width:100%;text-align:left">';
   return h.replace(marca, marca + bts + '<span class="oa-nota">Ao continuar com Google ou Apple' + (reg ? '' : ' pela primeira vez') + ' confirma que tem pelo menos ' + LEGAL.idade + ' anos e aceita os Termos e a Política de privacidade.</span>');
@@ -11667,7 +11672,7 @@ function pcAbrir(passo) {
 function pcFechar() { var o = document.getElementById('pcx'); if (o) o.parentNode.removeChild(o); document.documentElement.classList.remove('pcx-on'); PC = null; }
 function pcCab(i, n) {
   var h = '<div class="pcx-cab">' + (i > 0 || PC.passo !== 'quem' ? '<button class="pcx-volta" data-a="pc-ant" aria-label="Voltar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>' : '<span class="pcx-logo">' + (I.scale || '') + '<b>LEX<i>DESK</i></b></span>') +
-    (n ? '<span class="pcx-np">Passo ' + i + ' de ' + n + '</span>' : '<span></span>') + '<button class="pcx-saltar" data-a="pc-saltar">Saltar</button></div>';
+    (n ? '<span class="pcx-np">Passo ' + i + ' de ' + n + '</span>' : '<span></span>') + '<span class="pcx-esp"></span></div>';
   if (n) { h += '<div class="pcx-prog" aria-hidden="true">'; for (var j = 1; j <= n; j++) h += '<span' + (j <= i ? ' class="on"' : '') + '></span>'; h += '</div>'; }
   return h;
 }
@@ -11676,20 +11681,19 @@ function pcQuem() {
     '<p class="pcx-lab">Quem é?</p><div class="pcx-ops" role="radiogroup" aria-labelledby="pcx-t">' + PC_TIPOS.map(function (t) {
       var on = PC.tipo === t[0] || (t[0] === 'lic' && PC.tipo === 'mest');
       return '<button class="pcx-op' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="pc-tipo" data-id="' + t[0] + '"><span class="pcx-op-i">' + pcSvg(t[3]) + '</span><span class="pcx-op-t"><b>' + t[1] + '</b><span>' + t[2] + '</span></span></button>';
-    }).join('') + '</div><button class="pcx-lk" data-a="pc-explorar">Só estou a explorar</button></div>' +
+    }).join('') + '</div></div>' +
     '<div class="pcx-pe"><button class="pcx-bt ouro" data-a="pc-seg"' + (PC.tipo ? '' : ' disabled') + '>Continuar</button>' + (sessaoAtiva() ? '' : '<p class="pcx-ja">Já tem conta? <button data-a="pc-entrar">Iniciar sessão</button></p>') + '</div></div>';
 }
 function pcUni() {
   var q = norm(PC.q).trim(), lista = INSTITUICOES.filter(function (i) { return !q || norm(i.nome + ' ' + (i.uo || '') + ' ' + (i.local || '') + ' ' + pcSig(i)).indexOf(q) >= 0; });
   var item = function (i) {
     var on = PC.inst === i.id;
-    return '<button class="pcx-uni' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="pc-inst" data-id="' + i.id + '"><span class="pcx-sig">' + esc(pcSig(i)) + '</span><span class="pcx-op-t"><b>' + esc(i.nome) + '</b><span>' + esc((i.local || '') + ' · ' + (i.tipo === 'Público' ? 'Pública' : 'Privada') + (PLANOS[i.id] ? '' : ' · plano aproximado')) + '</span></span>' + (on ? '<span class="pcx-ok" aria-hidden="true">✓</span>' : '') + '</button>';
+    return '<button class="pcx-uni' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="pc-inst" data-id="' + i.id + '"><span class="pcx-sig">' + esc(pcSig(i)) + '</span><span class="pcx-op-t"><b>' + esc(i.nome) + '</b><span>' + esc((i.local || '') + (PLANOS[i.id] ? '' : ' · plano aproximado')) + '</span></span>' + (on ? '<span class="pcx-ok" aria-hidden="true">✓</span>' : '') + '</button>';
   };
-  var pub = lista.filter(function (i) { return i.tipo === 'Público'; }), pri = lista.filter(function (i) { return i.tipo !== 'Público'; });
-  var grupo = function (t, l) { return l.length ? '<p class="pcx-gr">' + t + '</p>' + l.map(item).join('') : ''; };
+  lista = lista.slice().sort(function (a, b) { return a.nome.localeCompare(b.nome, 'pt'); });
   return '<div class="pcx-in">' + pcCab(1, pcSeq().length) + '<div class="pcx-corpo"><h1 class="pcx-h1" id="pcx-t">Onde estuda?</h1><p class="pcx-sub">Com a sua faculdade preenchemos as cadeiras do seu plano de estudos.</p>' +
     '<label class="pcx-pesq"><span class="sr-only">Pesquisar universidade</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="pcx-q" type="search" autocomplete="off" placeholder="Nome ou cidade, por exemplo «Porto»" value="' + esc(PC.q) + '"></label>' +
-    '<div class="pcx-lista" role="radiogroup" aria-labelledby="pcx-t">' + (lista.length ? grupo('Públicas', pub) + grupo('Privadas', pri) : '<p class="pcx-vazio">Nenhuma faculdade com esse nome.</p>') + '</div>' +
+    '<div class="pcx-lista" role="radiogroup" aria-labelledby="pcx-t" style="margin-top:14px">' + (lista.length ? lista.map(item).join('') : '<p class="pcx-vazio">Nenhuma faculdade com esse nome.</p>') + '</div>' +
     '<button class="pcx-lk" data-a="pc-inst" data-id="">A minha faculdade não está na lista</button></div>' +
     '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-seg"' + (PC.inst || PC.semInst ? '' : ' disabled') + '>Continuar</button></div></div>';
 }
@@ -11743,14 +11747,14 @@ function pcPergunta() {
   }).join('');
   var fb = r == null ? '' : '<div class="pcx-porq" role="status"><p class="pcx-k">Porquê</p><p>' + esc(q.e) + '</p></div>' +
     '<div class="pcx-parab"><span aria-hidden="true">' + (r === q.a ? '🏆' : '💡') + '</span><p>' + (r === q.a ? '<b>Muito bem, resposta certa.</b> Há muitas mais das suas cadeiras à sua espera.' : '<b>Quase.</b> É assim que se aprende: esta questão volta mais tarde para a rever.') + '</p></div>';
-  return '<div class="pcx-in">' + '<div class="pcx-cab"><span class="pcx-k" style="margin:0">⚡ A sua primeira pergunta</span><span></span><button class="pcx-saltar" data-a="pc-fim">Saltar</button></div>' +
+  return '<div class="pcx-in">' + '<div class="pcx-cab"><span class="pcx-k" style="margin:0">⚡ A sua primeira pergunta</span><span></span><span class="pcx-esp"></span></div>' +
     '<div class="pcx-corpo"><span class="pcx-chip vinho">' + esc(DISC[k] ? DISC[k].nome : '') + '</span><h1 class="pcx-h1 q" id="pcx-t">' + esc(q.q) + '</h1><div class="pcx-rs">' + ops + '</div>' + fb + '</div>' +
     '<div class="pcx-pe">' + (r == null ? '<p class="pcx-dica">Escolha uma resposta.</p>' : '<button class="pcx-bt" data-a="pc-fim">Ir para o meu painel</button><button class="pcx-lk c" data-a="pc-outra">Responder a mais uma</button>') + '</div></div>';
 }
 function pcPintar() {
   if (!PC) return;
   var o = document.getElementById('pcx');
-  if (!o) { o = document.createElement('div'); o.id = 'pcx'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'pcx-t'); o.className = 'novo'; setTimeout(function () { o.classList.remove('novo'); }, 450); document.body.appendChild(o); document.documentElement.classList.add('pcx-on'); }
+  if (!o) { o = document.createElement('div'); o.id = 'pcx'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'pcx-t'); o.className = 'pcx-novo'; setTimeout(function () { o.classList.remove('pcx-novo'); }, 450); document.body.appendChild(o); document.documentElement.classList.add('pcx-on'); }
   var f = { quem: pcQuem, uni: pcUni, ano: pcAno, cads: pcCads, pergunta: pcPergunta }[PC.passo] || pcQuem;
   var ae = document.activeElement, fid = ae && ae.id === 'pcx-q' ? ae.selectionStart : null, c0 = o.querySelector('.pcx-corpo'), st = c0 ? c0.scrollTop : 0, mesmo = o.dataset.passo === PC.passo;
   o.innerHTML = f(); o.dataset.passo = PC.passo;
@@ -11813,6 +11817,19 @@ vPainel = function () {
   if (i >= 0) { var j = h.indexOf('</section>', i); return h.slice(0, i) + c + (novo && j > 0 ? h.slice(j + 10) : h.slice(i)); }
   var k = h.indexOf('</section>'); return k > 0 ? h.slice(0, k + 10) + c + h.slice(k + 10) : c + h;
 };
+/* tutorial obrigatório: a página de entrada não tem «Saltar» e a escolha de fase continua no primeiro contacto */
+var _vBemvindoSK = vBemvindo;
+vBemvindo = function () { return _vBemvindoSK.apply(this, arguments).replace('<div class="bv3-skip"><button data-a="onb-saltar">Saltar por agora</button></div>', '').replace('<div class="bv-f"><button class="bv-skip" data-a="onb-saltar">Saltar por agora</button></div>', ''); };
+var _onbFimPC = A['onb-fim'];
+A['onb-fim'] = function (el) {
+  if (pcEstado() === 'feito' || !ONB.tipo) return _onbFimPC.apply(this, arguments);
+  var t = ONB.tipo === 'licd' ? 'lic' : ONB.tipo;
+  if (!PC_TIPOS.some(function (x) { return x[0] === t; }) && t !== 'mest') return _onbFimPC.apply(this, arguments);
+  pcAbrir('quem'); PC.tipo = t; if (t === 'lic') PC.ano = ONB.ano || null;
+  pcIr(pcSeq()[0] || 'quem');
+};
+A['onb-saltar'] = function () { pcAbrir('quem'); };
+A['pc-saltar'] = function () { };
 var _vMinhasDiscPC = vMinhasDisc;
 vMinhasDisc = function (pf) { return _vMinhasDiscPC.apply(this, arguments).replace('<button class="btn wine" data-a="perfil-edit">Definir perfil</button>', '<button class="btn wine" data-a="pc-abrir" data-id="uni">Escolher faculdade e cadeiras</button>'); };
 var _modCadeirasPC = modCadeiras;
@@ -11925,6 +11942,174 @@ render = function () {
 };
 A['pcs-sim'] = function () { A['pcs-nao'](); pcAbrir('quem'); };
 A['pcs-nao'] = function () { var s = document.getElementById('pcs'); if (s) s.parentNode.removeChild(s); };
+
+/* ===== PRIMEIRO CONTACTO por fase: estagiário, jurista, mestrado e docente ===== */
+var PC_AREAS = {
+  civil: ['Civil e processo civil', ['pc', 'obr', 'tgdc', 'reais', 'ce'], ['Civil', 'Processo Civil'], 0],
+  penal: ['Penal e processo penal', ['pp', 'pen'], ['Penal'], 4],
+  trab: ['Trabalho', ['trab', 'ptrab'], ['Laboral'], 0],
+  fam: ['Família e sucessões', ['fam'], ['Civil'], 0],
+  emp: ['Empresas e comercial', ['com', 'ins', 'banc'], ['Comercial'], 0],
+  adm: ['Administrativo', ['adm', 'dpa'], ['Administrativo'], 0],
+  fisc: ['Fiscal', ['fisc'], ['Fiscal'], 0]
+};
+var PC_MEST = [['civil', 'Direito Civil', ['tgdc', 'obr', 'reais', 'ce']], ['penal', 'Penal e Processo Penal', ['pen', 'pp']], ['publico', 'Direito Público', ['con', 'adm', 'dpa']], ['empresas', 'Direito das Empresas', ['com', 'ins', 'banc']], ['trabalho', 'Direito do Trabalho', ['trab', 'ptrab']], ['fiscal', 'Direito Fiscal', ['fisc']], ['ue', 'Europeu e Internacional', ['ue', 'dip', 'dipr']]];
+var PC_FASE_D = [['tema', 'A escolher o tema'], ['invest', 'A investigar'], ['escrever', 'A escrever'], ['fim', 'Quase a entregar']];
+pcSeq = function () { if (!PC) return []; var t = PC.tipo; return t === 'lic' ? ['uni', 'ano', 'cads'] : t === 'mest' ? ['uni', 'ano', 'mest'] : t === 'estag' ? ['estag'] : t === 'prof' ? ['area', 'ferr'] : t === 'doc' ? ['doc', 'docfim'] : []; };
+function pcPool(k) { return k === 'deont' ? (typeof Q_DEONT !== 'undefined' ? Q_DEONT : []) : QUESTOES.filter(function (q) { return q.d === k; }); }
+function pcQ(id) { return QUESTOES.filter(function (x) { return x.id === id; })[0] || (typeof Q_DEONT !== 'undefined' ? Q_DEONT.filter(function (x) { return x.id === id; })[0] : null); }
+function pcDiscNome(k) { return k === 'deont' ? 'Deontologia profissional' : DISC[k] ? DISC[k].nome : ''; }
+var _pcDiscPerguntaF = pcDiscPergunta;
+pcDiscPergunta = function () {
+  if (PC.k) return PC.k;
+  var c = [];
+  if (PC.tipo === 'estag') c = ['deont', 'pc', 'pp'];
+  if (PC.tipo === 'mest' && PC.dArea) c = (PC_MEST.filter(function (x) { return x[0] === PC.dArea; })[0] || [0, 0, []])[2];
+  for (var i = 0; i < c.length; i++) if (pcPool(c[i]).some(function (q) { return q.o && q.e; })) return (PC.k = c[i]);
+  return _pcDiscPerguntaF();
+};
+pcNovaQ = function () {
+  var k = pcDiscPergunta(), feitas = estUltimo(), base = pcPool(k).filter(function (q) { return q.o && q.e && q.id !== PC.qid; });
+  var l = base.filter(function (q) { return q.o.length <= 5 && q.q.length < 260 && feitas[q.id] == null; });
+  if (!l.length) l = base;
+  if (!l.length) { PC.k = 'pc'; l = pcPool('pc').filter(function (q) { return q.o && q.e; }); }
+  PC.qid = l[Math.floor(Math.random() * l.length)].id; PC.resp = null;
+};
+pcPergunta = function () {
+  if (!PC.qid) pcNovaQ();
+  var q = pcQ(PC.qid), r = PC.resp;
+  var ops = q.o.map(function (o, i) {
+    var cl = r == null ? '' : i === q.a ? ' certa' : i === r ? ' errada' : ' apagada';
+    return '<button class="pcx-r' + cl + '" data-a="pc-resp" data-id="' + i + '"' + (r == null ? '' : ' disabled') + '><span>' + esc(o) + '</span>' + (r != null && i === q.a ? '<b>✓ Certo</b>' : r === i ? '<b>✗</b>' : '') + '</button>';
+  }).join('');
+  var dest = PC.tipo === 'estag' ? 'Há mais questões de Deontologia e de processo no Treino para a Ordem.' : 'Há muitas mais da sua área à sua espera.';
+  if (PC.tipo === 'lic') dest = 'Há muitas mais das suas cadeiras à sua espera.';
+  var fb = r == null ? '' : '<div class="pcx-porq" role="status"><p class="pcx-k">Porquê</p><p>' + esc(q.e) + '</p></div>' +
+    '<div class="pcx-parab"><span aria-hidden="true">' + (r === q.a ? '🏆' : '💡') + '</span><p>' + (r === q.a ? '<b>Muito bem, resposta certa.</b> ' + dest : '<b>Quase.</b> É assim que se aprende: esta questão volta mais tarde para a rever.') + '</p></div>';
+  return '<div class="pcx-in"><div class="pcx-cab"><span class="pcx-k" style="margin:0">⚡ A sua primeira pergunta</span><span></span><span class="pcx-esp"></span></div>' +
+    '<div class="pcx-corpo"><span class="pcx-chip vinho">' + esc(pcDiscNome(q.d)) + '</span><h1 class="pcx-h1 q" id="pcx-t">' + esc(q.q) + '</h1><div class="pcx-rs">' + ops + '</div>' + fb + '</div>' +
+    '<div class="pcx-pe">' + (r == null ? '<p class="pcx-dica">Escolha uma resposta.</p>' : '<button class="pcx-bt" data-a="pc-fim">Ir para o meu painel</button><button class="pcx-lk c" data-a="pc-outra">Responder a mais uma</button>') + '</div></div>';
+};
+A['pc-resp'] = function (el) {
+  var q = pcQ(PC.qid); if (!q || PC.resp != null) return;
+  PC.resp = Number(el.dataset.id); var ok = PC.resp === q.a;
+  Store.put({ id: uid('at'), kind: 'attempt', discLabel: pcDiscNome(q.d), mode: 'primeira', total: 1, correct: ok ? 1 : 0, ms: 0, answers: [{ id: q.id, ok: ok }], createdAt: Date.now() });
+  pcPintar(); setTimeout(function () { var f = document.querySelector('#pcx .pcx-porq'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 40);
+};
+function pcLinha(dataA, id, on, t, s) { return '<button class="pcx-uni' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="' + dataA + '" data-id="' + id + '"><span class="pcx-op-t"><b>' + t + '</b>' + (s ? '<span>' + s + '</span>' : '') + '</span>' + (on ? '<span class="pcx-ok" aria-hidden="true">✓</span>' : '') + '</button>'; }
+function pcDataLonga(d) { return d.toLocaleDateString('pt-PT', { weekday: 'long', day: 'numeric', month: 'long' }); }
+function pcEstag() {
+  var fim = null;
+  if (PC.esIni && PC.esReg === 'novo') { fim = new Date(PC.esIni + 'T00:00:00'); fim.setMonth(fim.getMonth() + 12); }
+  return '<div class="pcx-in">' + pcCab(1, 0) + '<div class="pcx-corpo"><h1 class="pcx-h1" id="pcx-t">O seu estágio</h1><p class="pcx-sub">Com estes dados acompanhamos a data-limite e as obrigações do estágio. Pode alterá-los em «O meu estágio».</p>' +
+    '<p class="pcx-gr">Regime</p><div class="pcx-lista" role="radiogroup" aria-label="Regime do estágio">' +
+    pcLinha('pc-es-reg', 'novo', PC.esReg === 'novo', 'Regime atual', 'Estatuto alterado pela Lei n.º 6/2024: até 12 meses, com trabalho final de deontologia e relatório final') +
+    pcLinha('pc-es-reg', 'ant', PC.esReg === 'ant', 'Regime anterior', 'Inscrição ao abrigo do regime anterior à Lei n.º 6/2024') + '</div>' +
+    '<div class="pcx-g2"><label class="pcx-campo"><span>Data de inscrição <i>· opcional</i></span><input type="date" id="pcx-es-i" value="' + esc(PC.esIni || '') + '"></label><label class="pcx-campo"><span>Centro de estágio <i>· opcional</i></span><input id="pcx-es-c" maxlength="80" placeholder="Ex.: Porto" value="' + esc(PC.esCen || '') + '"></label></div>' +
+    (fim ? '<p class="pcx-info">Data-limite para o trabalho final: <b>' + esc(fim.toLocaleDateString('pt-PT', { day: 'numeric', month: 'long', year: 'numeric' })) + '</b>. Confirme-a no seu centro de estágio.</p>' : '') + '</div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-seg"' + (PC.esReg ? '' : ' disabled') + '>Continuar</button></div></div>';
+}
+function pcArea() {
+  return '<div class="pcx-in">' + pcCab(1, 2) + '<div class="pcx-corpo"><h1 class="pcx-h1" id="pcx-t">Em que área trabalha mais?</h1><p class="pcx-sub">Mostramos-lhe as ferramentas, a jurisprudência e as novidades dessa área. Pode mudar mais tarde.</p>' +
+    '<div class="pcx-lista" role="radiogroup" aria-labelledby="pcx-t" style="margin-top:18px">' + Object.keys(PC_AREAS).map(function (k) { return pcLinha('pc-area', k, PC.area === k, PC_AREAS[k][0], ''); }).join('') + '</div></div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-seg"' + (PC.area ? '' : ' disabled') + '>Continuar</button></div></div>';
+}
+function pcJurisRecente(discs, n) {
+  var l = [];
+  discs.forEach(function (d) { var T = (typeof JURIS_TEMAS !== 'undefined' && JURIS_TEMAS[d]) || {}; Object.keys(T).forEach(function (t) { (T[t] || []).forEach(function (j) { l.push(j); }); }); });
+  l.sort(function (a, b) { return String(b[2]).localeCompare(String(a[2])); });
+  var vistos = {}; return l.filter(function (j) { if (vistos[j[1]]) return false; vistos[j[1]] = 1; return true; }).slice(0, n);
+}
+function pcFerr() {
+  var A_ = PC_AREAS[PC.area] || PC_AREAS.civil, p = PRESETS[A_[3]], hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  var r = calcPrazo({ inicio: hoje, dias: p[1], dilacao: 0, urgente: false, carnaval: false, extra: [] }), penal = A_[3] === 4;
+  var fr = penal ? 'Se a acusação for notificada hoje, o prazo para requerer a abertura da instrução termina' : 'Se o seu cliente for citado hoje, o prazo para contestar termina';
+  var jur = pcJurisRecente(A_[1], 2);
+  return '<div class="pcx-in">' + pcCab(2, 2) + '<div class="pcx-corpo"><p class="pcx-k">Pronto a usar</p><h1 class="pcx-h1" id="pcx-t">Isto é o que o LEXDESK faz por si</h1>' +
+    '<section class="pcx-card"><p class="pcx-ck">⏱ Contador de prazos</p><p class="pcx-cg">' + fr + ' a <b>' + esc(pcDataLonga(r.termo)) + '</b>.</p><p class="pcx-cs">' + p[1] + ' dias (' + esc(p[2]) + '), com férias judiciais e encerramentos já contados. Com multa, até ' + esc(r.multa[2].toLocaleDateString('pt-PT', { day: 'numeric', month: 'long' })) + '.' + (A_[3] === 0 && PC.area !== 'civil' && PC.area !== 'fam' && PC.area !== 'emp' ? ' Exemplo em processo civil.' : '') + '</p><button class="pcx-cb" data-a="pc-ir" data-id="prazos">Calcular outro prazo</button></section>' +
+    (jur.length ? '<section class="pcx-card"><p class="pcx-ck">⚖ Jurisprudência recente · ' + esc(A_[0]) + '</p>' + jur.map(function (j) { var s = String(j[4]); return '<div class="pcx-ac"><b>' + esc(j[0]) + ' · ' + esc(jtData(j[2])) + '</b><p>' + esc(s.length > 170 ? s.slice(0, 168).replace(/\s+\S*$/, '') + '…' : s) + '</p>' + (j[5] ? '<a href="' + esc(j[5]) + '" target="_blank" rel="noopener">Ler o acórdão<span class="sr-only"> (abre noutra janela)</span></a>' : '') + '</div>'; }).join('') + '<button class="pcx-cb" data-a="pc-ir" data-id="jurisprudencia">Ver mais jurisprudência</button></section>' : '') +
+    '<section class="pcx-card"><p class="pcx-ck">📄 Gerador de minutas</p><p class="pcx-cs">Peças e requerimentos prontos a adaptar ao seu caso, com os artigos aplicáveis.</p><button class="pcx-cb" data-a="pc-ir" data-id="minutas">Abrir as minutas</button></section></div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-fim">Ir para o meu painel</button></div></div>';
+}
+function pcMest() {
+  var i = instById(PC.inst), tl = '';
+  if (PC.dEnt) {
+    var e = new Date(PC.dEnt + 'T00:00:00'), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    var ms = [[240, 'Tema e índice fechados'], [150, 'Revisão da literatura concluída'], [60, 'Primeira versão completa'], [21, 'Revisão final com o orientador'], [7, 'Formatação e últimos ajustes']];
+    var ini = { tema: 0, invest: 1, escrever: 2, fim: 3 }[PC.dFase || 'tema'];
+    var l = ms.slice(ini).map(function (m) { var d = new Date(e); d.setDate(d.getDate() - m[0]); return [d, m[1]]; }).filter(function (x) { return x[0] >= hoje; });
+    tl = '<div class="pcx-tl"><p class="pcx-gr" style="margin-top:0">Sugestão de calendário</p><ol>' + l.map(function (x) { return '<li><b>' + esc(x[0].toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' })) + '</b><span>' + x[1] + '</span></li>'; }).join('') + '<li class="fim"><b>' + esc(e.toLocaleDateString('pt-PT', { day: 'numeric', month: 'short', year: 'numeric' })) + '</b><span>Entrega da dissertação</span></li></ol><p class="pcx-fonte">Ajuste estas datas com o seu orientador. Ficam no planeador da dissertação.</p></div>';
+  }
+  return '<div class="pcx-in">' + pcCab(3, 3) + '<div class="pcx-corpo">' + (i ? '<span class="pcx-chip"><span class="pcx-sig sm">' + esc(pcSig(i)) + '</span>' + esc(i.nome) + '</span>' : '') +
+    '<h1 class="pcx-h1" id="pcx-t">A sua dissertação</h1><p class="pcx-sub">Indique a área e o ponto em que está. Com a data de entrega, sugerimos um calendário.</p>' +
+    '<p class="pcx-gr">Área</p><div class="pcx-chips" role="radiogroup" aria-label="Área da dissertação">' + PC_MEST.map(function (x) { var on = PC.dArea === x[0]; return '<button class="pcx-cp' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="pc-d-area" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<p class="pcx-gr">Em que ponto está?</p><div class="pcx-chips" role="radiogroup" aria-label="Ponto da dissertação">' + PC_FASE_D.map(function (x) { var on = (PC.dFase || '') === x[0]; return '<button class="pcx-cp' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-a="pc-d-fase" data-id="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<label class="pcx-campo" style="margin-top:16px"><span>Data de entrega <i>· opcional</i></span><input type="date" id="pcx-d-e" value="' + esc(PC.dEnt || '') + '"></label>' + tl + '</div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-seg"' + (PC.dArea ? '' : ' disabled') + '>Continuar</button></div></div>';
+}
+function pcDoc() {
+  var ds = discsAtivas().slice().sort(function (a, b) { return (DISC[a].nome || '').localeCompare(DISC[b].nome || '', 'pt'); });
+  return '<div class="pcx-in">' + pcCab(1, 2) + '<div class="pcx-corpo"><h1 class="pcx-h1" id="pcx-t">O que leciona?</h1><p class="pcx-sub">Preparamos o LEXDESK para as suas aulas.</p>' +
+    '<label class="pcx-campo" style="margin-top:20px">Faculdade<select id="pcx-doc-i"><option value="">Escolher…</option>' + INSTITUICOES.map(function (i) { return '<option value="' + i.id + '"' + (PC.docInst === i.id ? ' selected' : '') + '>' + esc(i.nome + (i.local ? ' (' + i.local + ')' : '')) + '</option>'; }).join('') + '<option value="outra"' + (PC.docInst === 'outra' ? ' selected' : '') + '>Outra</option></select></label>' +
+    '<label class="pcx-campo">Cadeira que leciona<select id="pcx-doc-d"><option value="">Escolher…</option>' + ds.map(function (k) { return '<option value="' + k + '"' + (PC.docDisc === k ? ' selected' : '') + '>' + esc(DISC[k].nome) + '</option>'; }).join('') + '</select></label></div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-seg"' + (PC.docDisc ? '' : ' disabled') + '>Continuar</button></div></div>';
+}
+function pcDocFim() {
+  var d = DISC[PC.docDisc];
+  return '<div class="pcx-in">' + pcCab(2, 2) + '<div class="pcx-corpo"><p class="pcx-k">Pronto a usar</p><h1 class="pcx-h1" id="pcx-t">Comece pelos seus alunos</h1>' +
+    '<section class="pcx-card"><p class="pcx-ck">✍ Questões e casos próprios</p><p class="pcx-cs">Crie perguntas e casos práticos' + (d ? ' de ' + esc(d.nome) : '') + ' e partilhe-os com a turma.</p><button class="pcx-cb" data-a="pc-ir" data-id="docente">Criar a primeira questão</button></section>' +
+    '<section class="pcx-card"><p class="pcx-ck">📡 Quiz ao vivo na aula</p><p class="pcx-cs">Os alunos respondem no telemóvel e vê os resultados em tempo real.</p><button class="pcx-cb" data-a="pc-ir" data-id="aula">Abrir a sala de aula</button></section>' +
+    (d ? '<section class="pcx-card"><p class="pcx-ck">📚 Matéria de ' + esc(d.nome) + '</p><p class="pcx-cs">Os temas, os artigos e as questões que os seus alunos usam para estudar.</p><button class="pcx-cb" data-a="pc-ir" data-id="guias">Ver a matéria</button></section>' : '') + '</div>' +
+    '<div class="pcx-pe"><button class="pcx-bt" data-a="pc-fim">Ir para o meu painel</button></div></div>';
+}
+var PC_PASSOS = { estag: pcEstag, area: pcArea, ferr: pcFerr, mest: pcMest, doc: pcDoc, docfim: pcDocFim };
+var _pcPintarF = pcPintar;
+pcPintar = function () {
+  if (!PC) return;
+  var f = PC_PASSOS[PC.passo];
+  if (!f) return _pcPintarF();
+  var o = document.getElementById('pcx');
+  if (!o) { _pcPintarF(); o = document.getElementById('pcx'); }
+  var c0 = o.querySelector('.pcx-corpo'), st = c0 ? c0.scrollTop : 0, mesmo = o.dataset.passo === PC.passo;
+  o.innerHTML = f(); o.dataset.passo = PC.passo;
+  if (mesmo) { var c1 = o.querySelector('.pcx-corpo'); if (c1) c1.scrollTop = st; }
+  if (S.pcFoco) { var b = o.querySelector('[data-a="' + S.pcFoco[0] + '"][data-id="' + S.pcFoco[1] + '"]'); if (b) b.focus({ preventScroll: true }); S.pcFoco = null; }
+};
+var _pcGuardarF = pcGuardar;
+pcGuardar = function () {
+  _pcGuardarF();
+  var t = PC.tipo;
+  if (t === 'estag') { var c = clone(esCfg() || esNovaCfg()); c.regime = PC.esReg || c.regime; if (PC.esIni) c.inscricao = PC.esIni; if (PC.esCen) c.centro = PC.esCen; if (c.regime === 'novo' && !c.meses) c.meses = 12; Store.put(c); }
+  if (t === 'prof' && PC.area) guardarPerfilUser({ areas: PC_AREAS[PC.area][2].slice(), areaPrat: PC.area });
+  if (t === 'mest') { var d = clone(diss()); if (PC.dEnt) d.entrega = PC.dEnt; if (PC.dArea) d.area = PC.dArea; if (PC.dFase) d.fase = PC.dFase; Store.put(d); }
+  if (t === 'doc') guardarPerfilUser({ doc: { inst: PC.docInst || '', disc: PC.docDisc || '' } });
+};
+A['pc-seg'] = function () {
+  var p = PC.passo, t = PC.tipo;
+  if (p === 'quem') { if (!t) return; var s = pcSeq(); if (s.length) pcIr(s[0]); return; }
+  if (p === 'uni') { pcIr('ano'); return; }
+  if (p === 'ano') { if (t === 'mest') pcIr('mest'); else if (PC.ano) pcIr('cads'); return; }
+  if (p === 'cads' || p === 'estag') { pcGuardar(); pcIr('pergunta'); return; }
+  if (p === 'mest') { if (!PC.dArea) return; pcGuardar(); pcIr('pergunta'); return; }
+  if (p === 'area') { if (!PC.area) return; pcGuardar(); pcIr('ferr'); return; }
+  if (p === 'doc') { if (!PC.docDisc) return; pcGuardar(); pcIr('docfim'); }
+};
+A['pc-ant'] = function () { var m = { cads: 'ano', mest: 'ano', ano: 'uni', uni: 'quem', estag: 'quem', area: 'quem', ferr: 'area', doc: 'quem', docfim: 'doc' }; pcIr(m[PC.passo] || 'quem'); };
+A['pc-es-reg'] = function (el) { PC.esReg = el.dataset.id; S.pcFoco = ['pc-es-reg', PC.esReg]; pcPintar(); };
+A['pc-area'] = function (el) { PC.area = el.dataset.id; S.pcFoco = ['pc-area', PC.area]; pcPintar(); };
+A['pc-d-area'] = function (el) { PC.dArea = el.dataset.id; PC.k = null; S.pcFoco = ['pc-d-area', PC.dArea]; pcPintar(); };
+A['pc-d-fase'] = function (el) { PC.dFase = el.dataset.id; S.pcFoco = ['pc-d-fase', PC.dFase]; pcPintar(); };
+A['pc-ir'] = function (el) { if (pcEstado() !== 'feito') pcGuardar(); var v = el.dataset.id; pcFechar(); go(v); window.scrollTo(0, 0); };
+document.addEventListener('change', function (ev) {
+  var t = ev.target; if (!PC || !t || !t.id) return;
+  if (t.id === 'pcx-es-i') { PC.esIni = t.value; pcPintar(); }
+  else if (t.id === 'pcx-d-e') { PC.dEnt = t.value; pcPintar(); }
+  else if (t.id === 'pcx-doc-i') { PC.docInst = t.value; }
+  else if (t.id === 'pcx-doc-d') { PC.docDisc = t.value; pcPintar(); var s = document.getElementById('pcx-doc-d'); if (s) s.focus(); }
+});
+document.addEventListener('input', function (ev) { var t = ev.target; if (PC && t && t.id === 'pcx-es-c') PC.esCen = t.value; });
+var _pcAbrirF = pcAbrir;
+pcAbrir = function (passo) { _pcAbrirF(passo); if (PC && PC.passo === 'pergunta' && pcSeq().length) { PC.passo = pcSeq()[0]; pcPintar(); pcFocar(); } };
 
 /* ===== LEXDESK — Jurisprudência essencial (sumários em texto original do LEXDESK, com ligação ao texto oficial) ===== */
 var JURIS = [];
@@ -15459,6 +15644,7 @@ var JURIS_TEMAS = {
   }
 };
 var JT_TRIB = { STJ: 'Supremo Tribunal de Justiça', TRL: 'Tribunal da Relação de Lisboa', TRP: 'Tribunal da Relação do Porto', TRC: 'Tribunal da Relação de Coimbra', TRG: 'Tribunal da Relação de Guimarães', TRE: 'Tribunal da Relação de Évora', TC: 'Tribunal Constitucional', STA: 'Supremo Tribunal Administrativo', TJUE: 'Tribunal de Justiça da UE' };
+(function(){var X={obr:{rc2:[['STJ','3515/2003','2004-03-25','Araújo Barros','Uniformização de jurisprudência: nos acidentes de viação em que não há culpa (responsabilidade pelo risco), os tetos indemnizatórios do art. 508.º, n.º 1, do CC deixaram de valer, por terem sido tacitamente revogados pelo regime do seguro obrigatório (art. 6.º do DL 522/85, na redação do DL 3/96).','https://trc.pt/jurisprudencia-fixada-stj-civel/']],inc:[['STJ','1508/2001','2002-05-09','Garcia Marques','Uniformização de jurisprudência: quando a indemnização em dinheiro é atualizada à data da decisão (art. 566.º, n.º 2, do CC), os juros de mora contam-se dessa decisão atualizadora e não da citação, para não compensar duas vezes a demora (arts. 805.º, n.º 3, e 806.º do CC).','https://trc.pt/jurisprudencia-fixada-stj-civel/']],garant:[['STJ','197/00','2001-01-23','Garcia Marques','Uniformização de jurisprudência: a fiança "omnibus" de obrigações futuras, em que o fiador garante tudo o que o devedor venha a dever por quaisquer operações, sem indicar a sua origem ou natureza, é nula por o objeto ser indeterminável (arts. 280.º e 628.º do CC).','https://trc.pt/jurisprudencia-fixada-stj-civel/']],transm:[['STJ','1730/13.2TBSTB.E1.S1-A','2021-11-10','João Cura Mariano','Uniformização de jurisprudência: o cofiador que pagou a dívida fica sub-rogado nos direitos do credor, mas contra os outros cofiadores só pode exigir a quota de cada um, segundo as regras do direito de regresso entre condevedores solidários (arts. 650.º, n.º 1, e 524.º do CC).','https://diariodarepublica.pt/dr/detalhe/acordao-supremo-tribunal-justica/6-2021-176714560']],promessa:[['STJ','92/05.6TYVNG-M.P1.S1','2014-03-20','Távora Victor','Uniformização de jurisprudência: na insolvência do promitente-vendedor, se o administrador recusar cumprir a promessa com traditio, o promitente-comprador só beneficia do direito de retenção do art. 755.º, n.º 1, al. f), do CC se for consumidor (destinar a coisa a uso particular).','https://vlex.pt/vid/acordao-n-92-05-1044031538']],compra:[['STJ','3655/06.9TVLSB.L2.S1-A','2023-04-20','José Rainho','Uniformização de jurisprudência: o prazo de caducidade de seis meses do art. 917.º do CC aplica-se também à venda de coisa genérica com defeitos, e não apenas à venda de coisa específica.','https://data.dre.pt/eli/acstj/7/2023/08/02/p/dre/pt/html']],arrend:[['STJ','1268/16.6T8FAR.E1.S2-A','2021-07-05','Ana Paula Boularot','Uniformização de jurisprudência: vendido em liquidação na insolvência um imóvel hipotecado que foi arrendado depois da hipoteca, o arrendamento não caduca: o adquirente sucede na posição de locador (art. 109.º, n.º 3, do CIRE e art. 1057.º do CC), não se aplicando o art. 824.º, n.º 2, do CC.','https://vlex.pt/vid/acordao-n-1268-16-1044014379']],extin:[['STJ','1736/19.8T8AGD-B.P1.S1','2022-06-30','Vieira e Cunha','Uniformização de jurisprudência: as prestações de um mútuo amortizado em quotas de capital e juros prescrevem em cinco anos (art. 310.º, al. e), do CC); havendo vencimento antecipado de todas, o prazo continua a ser de cinco anos e conta-se a partir desse vencimento.','https://jurisprudencia.pt/acordao/209516']]},fam:{regimes:[['STJ','985/20.0T8VCD-B.P1.S1','2025-06-25','Jorge Leal','Uniformização de jurisprudência: a casa de morada de família construída, na comunhão de adquiridos, com dinheiro comum, em terreno próprio de um dos cônjuges é coisa nova e bem próprio desse cônjuge; o património comum fica com um crédito de compensação a acertar na partilha.','https://jurisprudencia.pt/acordao/237508']]},pc:{rec:[['STJ','8344/17.6T8STB.E1-A.S1','2023-10-17','Ana Resende','Uniformização de jurisprudência: quem impugna a decisão sobre a matéria de facto não tem de indicar nas conclusões a decisão alternativa que propõe para cada ponto (art. 640.º, n.º 1, al. c), do CPC), bastando que ela resulte das alegações.','https://jurisprudencia.pt/acordao/219354']]}};Object.keys(X).forEach(function(d){JURIS_TEMAS[d]=JURIS_TEMAS[d]||{};Object.keys(X[d]).forEach(function(t){JURIS_TEMAS[d][t]=(JURIS_TEMAS[d][t]||[]).concat(X[d][t]);});});})();
 function jtDe(d, t) { return (JURIS_TEMAS[d] && JURIS_TEMAS[d][t]) || []; }
 function jtData(s) { var p = s.split('-'), m = ['jan.', 'fev.', 'mar.', 'abr.', 'mai.', 'jun.', 'jul.', 'ago.', 'set.', 'out.', 'nov.', 'dez.']; return +p[2] + ' ' + m[+p[1] - 1] + ' ' + p[0]; }
 function jtSecao(d, t) {
